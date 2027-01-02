@@ -22,6 +22,22 @@ references:
 - grp.nilpotent.false-three-subgroups-without-normality
 - grp.nilpotent.stability-group-nilpotent
 - tech.ask-what-the-proof-used
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality in $\Gamma$ requires invariance under every element of $\Gamma$, not only under the automorphisms in $A$.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: In $\Gamma=G\rtimes A$ the factor $G$ is present, so a careful check of normality of $G_i$ cannot ignore conjugation by $G$.
+- atom: grp.nilpotent.three-subgroups-lemma
+  capability: apply
+  reason: Step 4 applies the lemma with the normal subgroup $G_{i+j+1}$, whose normality in $\Gamma$ is what step 3 failed to establish.
+- atom: grp.nilpotent.stability-group
+  capability: read
+  reason: It defines the stability group $A$ of the chain and the condition on the subgroups $G_i$.
+- atom: grp.nilpotent.stability-group-nilpotent
+  capability: apply
+  reason: Its proof contains the valid computation and conclusion that steps 2 and 5 repeat, while its normality hypothesis is exactly what step 3 loses.
 annotations:
   technique_note:
   - '[[tech.ask-what-the-proof-used]].'

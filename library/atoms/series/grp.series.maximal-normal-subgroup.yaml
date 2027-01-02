@@ -15,6 +15,16 @@ source:
 references:
 - grp.homs.false-every-group-has-maximal-normal
 - grp.homs.maximal-normal-subgroup
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: A maximal normal subgroup is defined as a proper normal subgroup with no normal subgroup strictly between it and $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The conclusions are stated for the quotient group $G/M$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The theorem says that $G/M$ is simple when $M$ is a maximal normal subgroup.
 relations:
 - relation: specialises
   target: grp.order.maximal-normal-subgroup-exists

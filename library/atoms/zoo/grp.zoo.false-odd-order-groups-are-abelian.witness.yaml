@@ -14,6 +14,10 @@ refutes: grp.zoo.false-odd-order-groups-are-abelian
 references:
 - grp.homs.aut-of-cyclic
 - grp.solvable.feit-thompson
+requires:
+- atom: grp.zoo.c7-c3
+  capability: read
+  reason: The definition of the order-$21$ group supplies the permutation model in which the displayed products $ab$ and $ba$ are computed as different maps.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B5.lean
   declaration: Arche.Lessons.Sol.L8.B5.oddOrderWitness

@@ -20,6 +20,10 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.count.fibonacci
+  capability: apply
+  reason: The representation is built and compared using Fibonacci numbers, including $n-F_k<F_{k+1}-F_k=F_{k-1}$.
 proves: comb.count.zeckendorf
 parts:
 - id: idea

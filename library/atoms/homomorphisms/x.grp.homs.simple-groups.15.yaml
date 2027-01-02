@@ -19,6 +19,31 @@ task:
   form: prove
 references:
 - grp.homs.extension-closed-class
+requires:
+- atom: grp.homs.extension-closed-class
+  capability: state
+  reason: The hypotheses are exactly conditions (i), (ii) and (iii) of this theorem, together with the assumption that the class is not empty.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (a), (b) and (c) all speak of a normal subgroup belonging to the given class.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part (b) quantifies over every automorphism $f$ of $G$ and asks that $f(O)=O$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (c) concerns normal subgroups of the quotient group $G/O$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question speaks of a finite group and in part (d) of the order being a power of $2$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (d) asks for $O$ in $S_3$ and $S_4$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (d) asks for $O$ in the alternating group $A_5$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (d) asks for $O$ in $D_4$.
 relations:
 - relation: generalises
   target: grp.solvable.solvable-radical

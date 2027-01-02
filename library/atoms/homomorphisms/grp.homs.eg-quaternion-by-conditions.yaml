@@ -30,3 +30,13 @@ source:
   last: 370
 references:
 - grp.free.presentation
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The model of $Q_8$ in which $a=i$ and $b=j$ is used to show that a group satisfying the conditions exists.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The checks $i^4=1$, $j^2=-1=i^2$ and the value of $j i j^{-1}$ need the multiplication rules of $Q_8$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The final map sending $a^i b^j$ to $a'^i b'^j$ carries products to products and makes $G$ and $G'$ isomorphic, so the definition of an isomorphism is used.

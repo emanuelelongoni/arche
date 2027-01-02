@@ -26,6 +26,10 @@ references:
 - grp.foundations.eg-subgroups-of-c24
 - grp.foundations.lattice-of-z
 - grp.foundations.subgroups-of-infinite-cyclic
+requires:
+- atom: grp.foundations.subgroups-of-infinite-cyclic
+  capability: apply
+  reason: All computations use the formulas $\langle a^{j}\rangle\cap\langle a^{k}\rangle=\langle a^{\operatorname{lcm}(j,k)}\rangle$, $\langle a^{j}\rangle\vee\langle a^{k}\rangle=\langle a^{\gcd(j,k)}\rangle$ and $\langle a^j\rangle\subseteq\langle a^k\rangle$ exactly when $k\mid j$.
 annotations:
   technique_note:
   - None from the registry. Each answer is gcd and lcm arithmetic read off the theorem.

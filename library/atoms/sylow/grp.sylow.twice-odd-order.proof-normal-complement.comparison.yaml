@@ -18,3 +18,10 @@ source_proof_group:
 - grp.sylow.twice-odd-order.proof-normal-complement
 references:
 - grp.sylow.order-30
+requires:
+- atom: grp.sylow.twice-odd-order.proof-parity-of-translations
+  capability: read
+  reason: The comparison identifies this as the elementary proof using Cayley's theorem and the sign.
+- atom: grp.sylow.twice-odd-order.proof-normal-complement
+  capability: read
+  reason: The comparison says this proof quotes a theorem proved by the transfer and obtains a normal complement when a Sylow subgroup is central in its normaliser.

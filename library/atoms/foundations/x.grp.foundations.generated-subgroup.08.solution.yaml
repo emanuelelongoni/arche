@@ -16,6 +16,10 @@ references:
 - grp.cosets.centraliser
 - grp.cosets.normal-subgroup
 - grp.foundations.check-on-generators
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: Multiplying $gt=tg$ on both sides by $g^{-1}$ and reducing uses the group laws, including associativity and $g^{-1}g=gg^{-1}=e$.
 annotations:
   technique_note:
   - None from the registry. The step multiplies an equation by an inverse on both sides.

@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The question is about addition in $\mathbb{Z}/m$ and $\mathbb{Z}/n$, so the additive residue groups must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The expression $|x|$ and the requested order of $(x,y)$ are orders of elements.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) asks whether $G$ is cyclic, so the definition of a cyclic group is needed.

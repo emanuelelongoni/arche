@@ -1,6 +1,6 @@
 # Several goals at once
 
-A reader can have more than one goal: three subjects, a subject and a theorem, two questions. This page says how the next step is found then. The rules are in `web/lib/study/goals.ts`, and `web/tests/unit/goals.test.ts` plays them from the first step to the last on the real plan.
+A reader can have more than one goal: three subjects, a subject and a theorem, two questions. This page says how the next step is found then. **A journey made at [Find your way](../../../web/app/way/plan.js) has its order from there**, and `/next` follows it step by step, its larger texts included (`left` in `web/lib/study/next.ts`). So a reader never sees two different next steps. That page takes turns by almost the same rules. What is written below holds for goals set at `/next` itself, and for what the connector tells an assistant, which cannot read the journey yet. The rules are in `web/lib/study/goals.ts`, and `web/tests/unit/goals.test.ts` plays them from the first step to the last on the real plan.
 
 ## How goals lie to one another
 
@@ -41,7 +41,7 @@ Research speaks for mixing, but not about this very case. In a meta-analysis of 
 
 What the reader said (`Said`): `goal` is the first goal, `also` the others, `rest` those that rest, `turns: "one"` one after the other. Change them with `addGoal` and `dropGoal`, and call `data(goal, ...also)` first, because entries (`atom:`) are fetched.
 
-- `goals(d, b, log, s, now)` in `path.ts`: each goal with its state (`now`, `open`, `rest`, `within`, `reached`), readings had and in all, minutes for it alone, minutes until it is reached if all goes on as now (`until`), and what it shares with which other goal. With it the whole: each reading once, `apart` for the sum without sharing, and `order`, the steps as they will come.
+- How the goals lie to one another, and when each is reached, is worked out by `Plan.make` in `web/app/way/plan.js`.
 - `journey(…)`: the one order with its ties; each step says which goals it serves (`for`).
 - `pathOf(…, minutes, goal)`: the stations of one of the goals.
 - `choose(…)`: the next reading, and as other choices what other goals would bring.

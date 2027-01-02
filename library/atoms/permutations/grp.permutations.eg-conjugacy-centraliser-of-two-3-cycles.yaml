@@ -12,3 +12,13 @@ source:
   first: 396
   last: 398
 references: []
+requires:
+- atom: grp.permutations.centraliser-of-permutation
+  capability: apply
+  reason: The order $3^2\cdot 2!=18$ and the form $R\cup Rw$ come from the centraliser theorem with $m_3=2$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The computation $w(1\,2\,3)w^{-1}=(4\,5\,6)$ is the relabelling rule for conjugate cycles.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements of $R$ and the relabelling by $w=(1\,4)(2\,5)(3\,6)$ are read in cycle notation.

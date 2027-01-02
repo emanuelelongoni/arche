@@ -21,3 +21,16 @@ source_proof_group:
 references:
 - grp.free.reduced-words
 - grp.products.semidirect-product
+requires:
+- atom: grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs
+  capability: read
+  reason: The affine proof is one of the three proofs compared, and it borrows associativity from composition of maps and guesses the action on the normal forms $a^i b^j$.
+- atom: grp.free.metacyclic-by-generators.proof-check-the-formula-directly
+  capability: read
+  reason: The direct proof is one of the three proofs compared, and it checks associativity by algebra from the product rule.
+- atom: grp.free.metacyclic-by-generators.proof-recognise-a-semidirect-product
+  capability: read
+  reason: The semidirect proof is one of the three proofs compared, and it places the group inside a semidirect product.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The comparison says the semidirect proof takes associativity from the semidirect product, so the construction and multiplication there must be known.

@@ -28,6 +28,22 @@ references:
 - grp.foundations.order-of-element
 - grp.homs.characteristic-subgroup
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The sets $A_p$ and $B_p$ are the primary components of elements of $p$-power order.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: If $f(a)^{p^k}=e$, then the order of $f(a)$ divides $p^k$ and is therefore a power of $p$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: A homomorphism carries powers and the identity, so $f(a)^{p^k}=f(a^{p^k})=f(e)=e$.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: Part (b) uses that the inverse $f^{-1}$ of an isomorphism is again a homomorphism.
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: For finite $A$ and $B$ it writes $A$ and $B$ as internal direct products of the primary components, allowing $\varphi$ to be built component by component.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]].'

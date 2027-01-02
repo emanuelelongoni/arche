@@ -13,3 +13,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.classification.order-statistics
+  capability: read
+  reason: The task asks for two groups with the same statistics of element orders.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The two groups are also required to have centres of the same order.
+- atom: grp.classification.isomorphism-invariant
+  capability: read
+  reason: The task asks for an invariant that separates the two non-isomorphic groups.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The two groups found must be non-isomorphic.

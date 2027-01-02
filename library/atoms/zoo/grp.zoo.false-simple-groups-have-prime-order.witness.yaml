@@ -14,6 +14,13 @@ refutes: grp.zoo.false-simple-groups-have-prime-order
 references:
 - grp.sylow.no-simple-below-60
 - grp.zoo.a5-normal-subgroups
+requires:
+- atom: grp.zoo.a5
+  capability: read
+  reason: It gives the order of $A_5$ as $60$, the order of the counterexample.
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: It states that $A_5$ is simple, so this finite group of order $60$ refutes the claim.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B6.lean
   declaration: Arche.Lessons.Sol.L8.B6.simple_not_prime

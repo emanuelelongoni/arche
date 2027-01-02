@@ -16,6 +16,22 @@ references:
 - grp.foundations.pair-square-roots-of-one-mod-7-and-mod-8
 - grp.homs.cyclic-unit-groups
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The counterexample identifies $(\mathbb{Z}/8)^\times$ with the four invertible residues $\lbrace 1, 3, 5, 7 \rbrace$, whose group operation comes from that entry.
+- atom: grp.foundations.pair-square-roots-of-one-mod-7-and-mod-8
+  capability: apply
+  reason: The witness quotes from this comparison that modulo $8$ there are four solutions of $x^2 = 1$ and no element of order $4$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The phrase no element of order $4$ uses the definition of the order of an element.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: To refute cyclicity of this group of four residues, one must know what it means for a group to be cyclic.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: A cyclic group on these four residues would need a generator of order $4$, as this theorem on the order of a cyclic group gives.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B09.lean
   declaration: Arche.Lessons.Sol.L1.B09.units_mod_n_not_cyclic

@@ -17,3 +17,10 @@ source:
 references:
 - grp.classification.standard-invariants
 - grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The order statistics count the elements of each order $d$, and $s_d(G)$ uses that $x^d = e$ exactly when the order of $x$ divides $d$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The number $\operatorname{gnu}(n)$ counts the groups of order $n$ up to isomorphism.

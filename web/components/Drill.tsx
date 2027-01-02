@@ -1,7 +1,7 @@
 "use client";
 
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import type { DrillView } from "../lib/drill";
+import { answers, numberOf, shown, writtenOf, type DrillView } from "../lib/drill";
 import type { Result } from "../lib/study/drilled";
 import { shows } from "../lib/study/signs";
 import { Html } from "./Html";
@@ -39,9 +39,6 @@ export function Bubble({ answer, onAnswer, silent, was }: { answer: number; onAn
   );
 }
 
-/** What the reader typed as a whole number, with any sign for minus. */
-const whole = (s: string) => (/^[-−–]?\d+$/.test(s.trim()) ? Number(s.trim().replace(/[−–]/, "-")) : NaN);
-
 interface Props {
   drill: DrillView;
   onDone: (r: Result, given: unknown) => void;
@@ -54,15 +51,22 @@ interface Props {
 }
 /** One drill. `onDone` is told once how it went, and what was answered. */
 export function Drill({ drill: d, onDone, silent, alone, was }: Props) {
-  const before = Array.isArray(was?.given) ? (was.given as number[]) : typeof was?.given === "number" ? [was.given] : [];
-  const [picked, pick] = useState<number[]>(d.form === "numbers" ? [] : before);
-  const [typed, type] = useState<string[]>(() => d.rows?.map((_, i) => (before[i] === undefined ? "" : String(before[i]))) ?? []);
+  const before = Array.isArray(was?.given) ? (was.given as (number | string)[]) : typeof was?.given === "number" ? [was.given] : [];
+  const marked = before.map(Number);
+  const [picked, pick] = useState<number[]>(d.form === "numbers" ? [] : marked);
+  // Numbers are kept as they were typed, since 1.009 and 1009/1000 may be judged differently. Older answers were kept as numbers.
+  const [typed, type] = useState<string[]>(() => d.rows?.map((_, i) => (typeof before[i] === "number" ? shown(before[i]) : (before[i] ?? ""))) ?? []);
   const [tried, setTried] = useState<{ t: Tried | null; given: unknown }>({ t: null, given: null });
   const [result, setResult] = useState<Result | null>(was?.result ?? null);
   const [remark, setRemark] = useState("");
   const [mistake, setMistake] = useState<string | null>(null);
   const after = useRef<HTMLDivElement>(null);
   const over = result !== null;
+  const keys = d.written ?? writtenOf(d.answer);
+  // What was right when it was answered stays right, also if it was judged by an older rule.
+  const good = (i: number) => (result === "right" && typed[i] !== "") || answers(typed[i], keys[i]);
+  // Of an older answer sometimes nothing is left, or only rounded numbers. Then no row is marked, and the key is shown.
+  const lost = d.form === "numbers" && ((result === "wrong" && typeof before[0] === "number" && typed.every((_, i) => good(i))) || (result === "right" && typed.includes("")));
 
   const finish = (r: Result, given: unknown, more = "") => {
     if (over) return;
@@ -73,10 +77,10 @@ export function Drill({ drill: d, onDone, silent, alone, was }: Props) {
     }
     onDone(r, given);
   };
-  const ready = d.form === "numbers" ? typed.every((t) => !Number.isNaN(whole(t))) : d.form === "make" ? !!tried.t : picked.length > 0;
+  const ready = d.form === "numbers" ? typed.every((t) => !Number.isNaN(numberOf(t))) : d.form === "make" ? !!tried.t : picked.length > 0;
   const check = async () => {
     if (!ready || over) return;
-    if (d.form === "numbers") return finish(typed.every((t, i) => whole(t) === d.answer[i]) ? "right" : "wrong", typed.map(whole));
+    if (d.form === "numbers") return finish(typed.every((_, i) => good(i)) ? "right" : "wrong", typed.map((t) => t.trim()));
     if (d.form === "make") {
       const { t, given } = tried;
       return finish(t!.ok ? "right" : "wrong", given, (await import("../lib/say")).line(t!.say));
@@ -97,13 +101,15 @@ export function Drill({ drill: d, onDone, silent, alone, was }: Props) {
     if (result && !was) after.current?.scrollIntoView({ block: "nearest" });
   }, [result, was]);
 
+  // The key has a number that is not whole, so the reader is told how to write one.
+  const broken = d.form === "numbers" && d.answer.some((x) => !Number.isInteger(x));
   const Options = d.form === "fault" ? "ol" : "div";
   const Option = d.form === "fault" ? "li" : "div";
   return (
     <div className="drill">
       <Html className="drill__ask" html={d.question} />
       {d.many && !/Select all|Mark every/.test(d.question) && <p className="drill__tip">Mark all that apply.</p>}
-      {d.form === "yesno" && <Bubble answer={d.answer[0]} silent={silent} was={before[0]} onAnswer={(i) => finish(i === 2 ? "helped" : i === d.answer[0] ? "right" : "wrong", i, i === 2 ? `${YESNO[d.answer[0]]}.` : "")} />}
+      {d.form === "yesno" && <Bubble answer={d.answer[0]} silent={silent} was={marked[0]} onAnswer={(i) => finish(i === 2 ? "helped" : i === d.answer[0] ? "right" : "wrong", i, i === 2 ? `${YESNO[d.answer[0]]}.` : "")} />}
       {d.options && (
         <Options className="drill__opts" data-brief={d.brief || undefined} data-many={(d.brief && d.many && d.options.length > 5) || undefined}>
           {d.options.map((o, i) => (
@@ -113,6 +119,7 @@ export function Drill({ drill: d, onDone, silent, alone, was }: Props) {
           ))}
         </Options>
       )}
+      {broken && <p className="drill__tip">Write 0.75 or 3/4, and 1000 without a comma.{d.answer.every((k) => !k || Math.abs(k) >= 0.0005) && " Three digits after the point are enough."}</p>}
       {d.rows?.map((r, i) => (
         <label key={i} className="drill__row">
           <span>
@@ -121,15 +128,15 @@ export function Drill({ drill: d, onDone, silent, alone, was }: Props) {
           </span>
           <input
             // A telephone's number pad has no minus.
-            inputMode={d.answer[i] < 0 || d.case ? "text" : "numeric"}
+            inputMode={d.answer[i] < 0 || broken || d.case ? "text" : "numeric"}
             autoComplete="off"
             value={typed[i]}
             disabled={over}
-            data-mark={!over ? undefined : whole(typed[i]) === d.answer[i] ? "right" : "wrong"}
+            data-mark={!over || lost ? undefined : good(i) ? "right" : "wrong"}
             onChange={(e) => type((t) => t.map((x, j) => (j === i ? e.target.value : x)))}
             onKeyDown={(e) => e.key === "Enter" && void check()}
           />
-          {over && whole(typed[i]) !== d.answer[i] && <output>{String(d.answer[i]).replace("-", "−")}</output>}
+          {over && (lost || !good(i)) && <output>{shown(d.answer[i])}</output>}
         </label>
       ))}
       {d.form === "make" && (MAKERS[d.make ?? ""]?.({ set: (t, given) => setTried({ t, given }), over }) ?? <p>Nothing here can test an answer to this.</p>)}

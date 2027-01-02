@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The set $S=\{x\ge0:x^2\le a\}$ has a least upper bound $s\ge0$. It contains $0$. If $x>a+1$, then $x^2>x>a$, so $a+1$ is an upper bound.
 
-  *Step 2.* We have $s^2\ge a$. Suppose $s^2<a$. For $0<h\le1$ we have $(s+h)^2\le s^2+h(2s+1)$. Choose $h\le\frac{a-s^2}{2s+1}$. Then $(s+h)^2\le a$, so $s+h\in S$, although $s+h>s$.
+  *Step 2.* We have $s^2\ge a$. Suppose $s^2<a$. For $0<h\le1$ we have $(s+h)^2\le s^2+h(2s+1)$. Let $h$ be the smaller one of $1$ and $\frac{a-s^2}{2s+1}$. Then $(s+h)^2\le a$, so $s+h\in S$, although $s+h>s$.
 
   *Step 3.* We have $s^2\le a$. Suppose $s^2>a$. Then $s>0$. Put $h=\frac{s^2-a}{2s}$, so that $0<h\le\frac s2$, because $a\ge0$. For $x\ge s-h$ we have $x^2\ge(s-h)^2>s^2-2sh=a$, so $x\notin S$. Thus $s-h$ is an upper bound that is less than $s$, a contradiction.
 
@@ -26,7 +26,7 @@ proves: ana.line.square-root
 techniques:
 - atom: tech.go-to-the-border
   citation: Let $s$ be the least upper bound of all $x\ge0$ with $x^2\le a$. If $s^2<a$, some number above $s$ would
-    still belong to the set. If $s^2>a$, a number below $s$ would be a bound. So $s^2=a$.
+    still belong to the set. If $s^2>a$, a number below $s$ would be an upper bound. So $s^2=a$.
   distance: 1
   span:
   - s1
@@ -61,6 +61,7 @@ hypotheses:
 - hypothesis: $a\ge0$.
   used_in:
   - s1
+  - s3
 - hypothesis: Every nonempty bounded set has a least upper bound.
   used_in:
   - s1

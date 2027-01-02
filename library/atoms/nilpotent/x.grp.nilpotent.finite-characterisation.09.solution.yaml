@@ -24,6 +24,25 @@ references:
 - grp.products.normal-trivial-intersection-commute
 - grp.sylow.order-pq
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assessment of the normality steps and the choice of normal subgroups rests on the definition of a normal subgroup.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroups $\langle i\rangle$ and $\langle j\rangle$ each have index $2$ in $Q_8$, so this theorem makes them normal.
+- atom: grp.zoo.q8
+  capability: read
+  reason: It supplies the quaternion group $Q_8$ whose order-$4$ elements $i$ and $j$ form the counterexample.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It supplies the multiplication rules behind the computation $[i, j] = (-i)(-j) i j = (ij)(ij) = k^2 = -1 \ne 1$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It shows that $H=\langle i\rangle$ and $K=\langle j\rangle$ have order $4$ and that their intersection is $\lbrace \pm 1\rbrace$.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: Since $[i, j] = -1 \ne 1$, this criterion shows that $i$ and $j$ do not commute.
 annotations:
   technique_note:
   - '[[tech.trap-a-commutator-in-two-normal-subgroups]].'

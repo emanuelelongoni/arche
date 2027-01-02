@@ -23,3 +23,19 @@ references:
 - grp.classification.twice-odd-index-two
 - grp.zoo.c7-c3
 - x.grp.classification.order-30.15
+requires:
+- atom: grp.classification.twice-odd-index-two
+  capability: apply
+  reason: The existence of a subgroup $H$ of order $21$ and index $2$ in $G$ is the theorem applied to the order $42=2\cdot21$.
+- atom: grp.classification.eg-order-21
+  capability: apply
+  reason: The case split into cyclic $C_{21}$ and the non-abelian group of order $21$ uses the classification of order $21$.
+- atom: grp.zoo.c7-c3
+  capability: read
+  reason: The non-abelian candidate is the group where an element of order $3$ acts on the part of order $7$ with twist $2$.
+- atom: grp.classification.twice-odd-with-cyclic-half
+  capability: apply
+  reason: For cyclic $H$ this is the theorem on a cyclic half with $m=21$, whose solutions $t^2\equiv1$ give the four listed groups.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The entry uses the orders of the centres to tell the groups apart.

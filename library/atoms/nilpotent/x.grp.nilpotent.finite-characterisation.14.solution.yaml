@@ -24,6 +24,34 @@ references:
 - grp.nilpotent.subgroups-split-over-primes
 - grp.products.product-of-cyclics-cyclic-iff
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.nilpotent.subgroups-split-over-primes
+  capability: apply
+  reason: It gives $G \cong P_1 \times \cdots \times P_k$ and the order rule that makes $x=x_1\cdots x_k$ have order $p_1^{a_1} \cdots p_k^{a_k} = |G|$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $P_i$ and the final group are cyclic in the sense needed for the conclusions of parts (a) and (c).
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof computes the order $p_1^{a_1} \cdots p_k^{a_k}$ of $x$ and compares it with the order of the group.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $|G|$ generates a subgroup with $|G|$ elements, so it generates $G$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) uses the equalities $x_i y_i=y_i x_i$ in each $P_i$ to conclude $xy=yx$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The coordinatewise multiplication of $x=x_1\cdots x_k$ and $y=y_1\cdots y_k$ is the multiplication in the direct product.
+- atom: grp.zoo.s3
+  capability: read
+  reason: It provides $S_3$ and its nonabelian multiplication, which refutes part (c).
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The Sylow subgroups of $S_3$ have orders $2$ and $3$, so this theorem makes them cyclic.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: It identifies the Sylow subgroups of $S_3$ as having the full prime-power parts $2$ and $3$ of its order.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]].'

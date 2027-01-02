@@ -1,0 +1,72 @@
+id: ana.measure.missing-coefficients.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: Solvable would mean solvable at a bounded price
+gist: If every null sequence belonged to a function, partial sums of Fourier series would be bounded.
+body: |-
+  *The idea*
+
+  Suppose that every null sequence occurs. By the open mapping theorem it then occurs for a function whose size is at most a constant times the largest coefficient. The sequence that is $1$ for $|n|\le N$ and $0$ elsewhere has the largest coefficient $1$ for every $N$, and a function with these coefficients computes the $N$th partial sum.
+
+  *The argument*
+
+  Let $L^1$ be the space of the functions $f$ as in the claim, with $\|f\|_1=\int_0^1|f|$. It is complete by [[ana.measure.lp]]. Let $c_0(\mathbb Z)$ be the space of the $c=(c_n)$ with $c_n\to0$, with $\|c\|=\max|c_n|$. It is complete too: a Cauchy sequence converges uniformly in $n$, and the limit again tends to $0$.
+
+  *Step 1.* Part (a) holds. We have $|\hat f(n)|\le\|f\|_1$. By [[ana.measure.continuous-dense]] there is for each $\varepsilon>0$ a finite sum $g(x)=\sum c_ke^{2\pi ikx}$ with $\|f-g\|_1<\varepsilon$. For large $|n|$ we have $\hat g(n)=0$, so $|\hat f(n)|<\varepsilon$.
+
+  *Step 2.* Suppose that (b) is false. Then there is $C$ such that for every $N$ some $f$ has $\|f\|_1\le C$, $\hat f(n)=1$ for $|n|\le N$ and $\hat f(n)=0$ for $|n|>N$. The map $T:L^1\to c_0(\mathbb Z)$, $Tf=(\hat f(n))$, is linear and continuous by the first step, and by assumption it is surjective. Use [[ana.measure.open-mapping]].
+
+  *Step 3.* Then $|S_NP(0)|\le C\max|P|$ for every $N$ and every trigonometric polynomial $P(x)=\sum_na_ne^{2\pi inx}$. Take $f$ as in the second step. Then
+  $$\int_0^1f(x)P(-x)\,dx=\sum_na_n\hat f(n)=\sum_{|n|\le N}a_n=S_NP(0).$$
+
+  *Step 4.* This is a contradiction. By [[ana.fourier.divergence]] there is a continuous $g$ with period $1$ for which the numbers $S_Ng(0)$ are not bounded. For its Fejér means $P_M=\sigma_Mg$ we have $P_M\to g$ uniformly by [[ana.fourier.fejer]]. So for fixed $N$ both $S_NP_M(0)\to S_Ng(0)$ and $\max|P_M|\to\max|g|$ for $M\to\infty$, and the third step gives $|S_Ng(0)|\le C\max|g|$ for all $N$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+proves: ana.measure.missing-coefficients
+requires:
+- atom: ana.measure.open-mapping
+  capability: apply
+  reason: Solve with a bound on the size.
+- atom: ana.measure.lp
+  capability: apply
+  reason: The integrable functions form a complete space.
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: Approximate an integrable function by a finite sum of waves.
+- atom: ana.fourier.divergence
+  capability: apply
+  reason: Take a function with unbounded partial sums.
+- atom: ana.fourier.fejer
+  capability: apply
+  reason: Approximate it by trigonometric polynomials.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Coefficients tend to 0
+  output: Part (a) holds.
+- id: s2
+  title: A bounded price
+  output: If (b) is false, the sequences that are 1 up to N come from functions of bounded size.
+  after:
+  - s1
+- id: s3
+  title: A bound for partial sums
+  output: Then the partial sums at 0 are bounded by a constant times the maximum.
+  after:
+  - s2
+- id: s4
+  title: Divergence
+  output: This contradicts the existence of a divergent Fourier series.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $\int_0^1|f|<\infty$
+  used_in:
+  - s1

@@ -23,6 +23,25 @@ references:
 - grp.free.free-product-normal-form
 - grp.free.torsion-in-free-products
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.free.free-product
+  capability: apply
+  reason: The products $g \cdot h = [g, h]$ and $h \cdot g = [h, g]$, and the canonical map $\iota_G$, are read from the multiplication of reduced sequences.
+- atom: grp.free.free-product-normal-form
+  capability: apply
+  reason: Uniqueness of reduced sequences shows that $[g, h]$ and $[h, g]$ are different, and statement 2 shows that $\iota_G$ is injective when $H$ is trivial.
+- atom: grp.free.torsion-in-free-products
+  capability: apply
+  reason: The cited theorem gives that $[g, h]$ has infinite order because $[g, h]^n$ is a reduced sequence of length $2n$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Once the isomorphism between $G*H$ and $G$ is obtained, part 3 carries abelianness across it.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The two different sequences $[g, h]$ and $[h, g]$ show that $G \ast H$ is not abelian.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: That entry supplies the meaning of finite group and trivial group used in both claims.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]], used to tell elements apart: two elements are different because

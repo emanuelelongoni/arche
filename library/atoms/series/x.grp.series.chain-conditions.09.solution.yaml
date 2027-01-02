@@ -39,6 +39,37 @@ references:
 - tech.build-a-semidirect-product
 - tech.test-against-infinite-groups
 - x.grp.order.chains-and-antichains.15
+requires:
+- atom: grp.series.eg-chain-conditions-in-the-infinite-dihedral-group
+  capability: apply
+  reason: Part (a) uses the infinite dihedral group as a non-abelian group that satisfies Max and not Min.
+- atom: grp.abelian.prufer-group
+  capability: read
+  reason: Part (b) builds $D$ from the multiplicative group $\mu$ of complex roots of unity of $2$-power order, and part (e) uses the orders of elements of $\mu$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The group $D$ in part (b) is constructed as the semidirect product of $\mu$ by a group $\langle t \rangle$ of order $2$ acting by inversion.
+- atom: grp.series.max-and-min-are-independent
+  capability: apply
+  reason: The argument uses that the Prüfer group $\mu$ satisfies Min and does not satisfy Max.
+- atom: grp.series.chain-conditions-closure
+  capability: apply
+  reason: Part (b) uses part 1 to pass Min from $\mu$ and its quotient of order $2$ to $D$, and to infer that Max of $D$ would force Max on the subgroup $\mu$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proof determines the centre of $D$ as $\lbrace 1, -1 \rbrace$ and compares its order with the centre of a direct product.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Parts (c) and (d) use what Max, Max-n, Min and Min-n assert, including that Max implies Max-n.
+- atom: grp.series.endomorphisms-under-chain-conditions
+  capability: apply
+  reason: 'Parts (c) and (e) apply its two conclusions: Max-n forces surjective endomorphisms to be injective, and Min forces injective endomorphisms to be surjective.'
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Part (d) uses that in an abelian group every subgroup is normal, so Max-n and Min-n reduce to Max and Min.
+- atom: x.grp.order.chains-and-antichains.15
+  capability: apply
+  reason: Part (d) quotes the result that an abelian group satisfying Max and Min is finite.
 annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]] in (b); [[tech.test-against-infinite-groups]].'

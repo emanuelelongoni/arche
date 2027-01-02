@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-without-division" of the inquiry "determinant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.det.division.one-in-five/checks/
 mathematics: dev.lin.det.division.one-in-five/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -41,6 +43,8 @@ $$5x = 2b_1 - b_2 , \qquad 5y = 3b_2 - b_1 .$$
 If there are whole numbers $x$ and $y$, then $5$ divides $2b_1 - b_2$ and $3b_2 - b_1$. Conversely, if $5$ divides both, one can calculate $x$ and $y$, and [they satisfy the equations][^satisfy]. One of the two tests is enough, since $3(2b_1 - b_2) + (3b_2 - b_1) = 5b_1$: if $5$ divides the first number, it divides the second too.
 
 For each $b_1$ the test $5 \mid 2b_1 - b_2$ is passed by every fifth $b_2$. So the share is [one in five][^grid].
+
+::live lin-det/own-lattice show=reach
 
 [^grid]: ![grid]
   The points $(b_1, b_2)$ with whole coordinates. Large: the ones that are reached. The parallelogram has the sides $a_1$ and $a_2$, and the area $5$.
@@ -134,6 +138,8 @@ So *one* element of the ring, the determinant, tells whether the map is injectiv
 | neither | is injective, but not surjective | all others, such as $5$ |
 
 Exactly one of the three holds. Over a field the last line is empty.
+
+::live lin-det/own-lattice show=clock
 
 :::pause
 Why is the map not surjective if $\det A$ has no inverse?

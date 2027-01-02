@@ -20,6 +20,25 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: fld.finite.prime-base
+  capability: apply
+  reason: The characteristic $p$ of the field $F$ is used for the powers in $\operatorname{Tr}$ and for the additive character $\psi$.
+- atom: ring.characteristic.prime-power
+  capability: apply
+  reason: The additivity needed to treat $\psi$ as a character comes from the fact that in characteristic $p$ raising to a prime-power exponent preserves sums.
+- atom: ring.poly.too-many
+  capability: apply
+  reason: The fact that $\psi$ is not constant comes from $\operatorname{Tr}$ being a polynomial of degree $p^{r-1}<q$, too small to be constant on $q$ elements.
+- atom: grp.zoo.circle
+  capability: read
+  reason: The complex values of $\psi$ and the computations of $|g(\chi)|$ and $\overline{g(\chi)}$ use roots of unity and conjugation on the unit circle.
+- atom: grp.abelian.character
+  capability: read
+  reason: The maps $\chi$ and the additive maps built from $\psi$ are characters, whose homomorphism property is used in the shifts and sums.
+- atom: grp.abelian.orthogonality-relations
+  capability: apply
+  reason: The vanishing of $g(\epsilon)$ and of $\sum_t\chi(t)$ for $\chi\ne\epsilon$, and the values of $\sum_a\psi(a(t-u))$, are cases of the orthogonality relations.
 proves: nt.finite-equations.gauss-sums
 parts:
 - id: idea

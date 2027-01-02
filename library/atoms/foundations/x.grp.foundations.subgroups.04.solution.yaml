@@ -17,6 +17,13 @@ techniques: []
 references:
 - grp.foundations.lattice-of-z
 - grp.foundations.subgroup-tests
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: It shows $n\mathbb{Z}$ is a subgroup from $0=n\cdot0$ and closure under differences $nk-nl=n(k-l)$ in (a).
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Euclid's lemma says that if $2$ and $3$ both divide $x$ and are coprime then $6$ divides $x$, the step in (c).
 annotations:
   technique_note:
   - None from the registry. Part (a) is the one-step test, and (b) evaluates the inclusion at the element $m$.

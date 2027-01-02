@@ -1,0 +1,162 @@
+owner: dev.grp.reflections.crystal.five-arrows
+piles:
+- name: arrows
+  title: Shorter and shorter
+  show: 2
+  place: after the bench with the arrows
+  note: '*Add or subtract two arrows.* What is shorter than the shortest?'
+  items:
+  - id: dev.grp.reflections.crystal.five-arrows/eight-arrows
+    marks:
+      purpose: difference-of-neighbours
+      capability: apply
+      about:
+      - grp.reflections.crystal.proof-by-a-shortest-vector
+      needs: []
+      world: order 6 and 2
+      load: 1
+      belief: The difference of two neighbours is always shorter than the arrows.
+    form: numbers
+    question: A shortest arrow has the length $1$. How long is the difference of two neighbours among its images, for turns by
+    rows:
+    - $60°$
+    - $180°$
+    answer:
+    - 1
+    - 2
+    explanation: The length is $2\sin\frac t2$. For $60°$ it is exactly $1$, so nothing becomes shorter, and the order $6$ is allowed.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.reflections.crystal.five-arrows/six-impossible
+    marks:
+      purpose: equal-is-not-shorter
+      capability: reconstruct
+      about:
+      - grp.reflections.crystal
+      needs: []
+      world: order 6
+      load: 2
+      belief: An arrow of the same length already gives a contradiction.
+    form: fault
+    question: Somebody proves that no lattice has a turn of order $6$. Where is the mistake?
+    options:
+    - Let $v$ be a shortest arrow other than $0$.
+    - Its image $\sigma v$ under the turn by $60°$ lies in the lattice.
+    - So does $w = \sigma v - v$.
+    - $w$ has the length $2|v|\sin 30° = |v|$.
+    - This contradicts the choice of $v$.
+    answer: 4
+    explanation: $w$ is as long as $v$ and not shorter. A shortest arrow need not be the only one. The triangular lattice has six.
+    lean:
+      status: open
+      scope: To be written.
+- name: traces
+  title: Read the trace
+  show: 2
+  place: after the theorem in space
+  note: '*If a turn about $0$ carries a lattice to itself, its trace is whole.* In the plane it is $2\cos t$, in space $1 + 2\cos t$.'
+  items:
+  - id: dev.grp.reflections.crystal.five-arrows/trace-to-angle
+    marks:
+      purpose: angle-from-integer-matrix
+      capability: apply
+      about:
+      - grp.linear.crystallographic-restriction
+      needs: []
+      world: plane lattice
+      load: 1
+      belief: One needs the basis to find the angle.
+    form: numbers
+    question: A turn has the matrix $\begin{pmatrix} 2 & -1 \\ 7 & -3 \end{pmatrix}$ in some basis of a lattice.
+    rows:
+    - Its trace
+    - Its angle, between $0$ and $180$ degrees
+    - Its order
+    answer:
+    - -1
+    - 120
+    - 3
+    explanation: $2\cos t = -1$ gives $120°$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.reflections.crystal.five-arrows/space-order
+    marks:
+      purpose: rotation-of-space-lattice
+      capability: select
+      about:
+      - grp.linear.crystallographic-restriction
+      needs: []
+      world: lattice in space
+      load: 3
+      belief: Every matrix with whole entries and determinant 1 has one of the five orders.
+    form: choice
+    many: true
+    question: $M$ is a $3$ by $3$ matrix with whole entries and determinant $1$. What can one say?
+    options:
+    - If $M$ belongs to a rotation in some basis, then $M^{12} = 1$.
+    - $M$ always has a finite order.
+    - If the trace of $M$ is $5$, then $M$ belongs to no rotation.
+    answer:
+    - 0
+    - 2
+    notes:
+    - All five orders divide $12$.
+    - Take a matrix with ones on the diagonal and a single further entry.
+    - $1 + 2\cos t$ is at most $3$.
+    explanation: The theorem speaks about rotations. The matrix must keep lengths in some basis.
+    lean:
+      status: open
+      scope: To be written.
+- name: three
+  title: Modulo three
+  show: 2
+  place: after the proof modulo three
+  note: '*Compare orders.* What does $48$ allow?'
+  items:
+  - id: dev.grp.reflections.crystal.five-arrows/orders-in-plane
+    marks:
+      purpose: what-48-allows
+      capability: explain
+      about:
+      - grp.linear.finite-subgroups-of-integer-matrices
+      needs: []
+      world: 2 by 2 matrices
+      load: 2
+      belief: A divisor of the bound always occurs.
+    form: choice
+    many: true
+    question: What does the number $48$ alone say about finite subgroups of $GL_2(\mathbb Z)$?
+    options:
+    - None of them has $5$, $7$ or $10$ elements.
+    - There is one with $48$ elements.
+    - Their numbers of elements divide $48$.
+    answer:
+    - 0
+    - 2
+    notes:
+    - ''
+    - The bound need not be reached. The largest has $12$.
+    - ''
+    explanation: The number of elements divides $48$. It does not say which divisors occur.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.reflections.crystal.five-arrows/modulo-two
+    marks:
+      purpose: modulo-two-loses
+      capability: recognise
+      about:
+      - grp.linear.finite-subgroups-of-integer-matrices
+      needs: []
+      world: remainders modulo 2
+      load: 2
+      belief: With every prime number the remainders are enough.
+    form: yesno
+    question: Are the remainders modulo $2$ always enough to tell the elements of a finite subgroup of $GL_n(\mathbb Z)$ apart?
+    answer: false
+    explanation: $1$ and $-1$ have the same remainders modulo $2$, and $\lbrace 1, -1 \rbrace$ is a finite group.
+    lean:
+      status: open
+      scope: To be written.

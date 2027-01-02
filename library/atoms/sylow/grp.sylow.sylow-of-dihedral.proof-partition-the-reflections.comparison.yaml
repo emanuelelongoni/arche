@@ -17,3 +17,10 @@ source_proof_group:
 - grp.sylow.sylow-of-dihedral.proof-conjugate-by-rotations
 - grp.sylow.sylow-of-dihedral.proof-partition-the-reflections
 references: []
+requires:
+- atom: grp.sylow.sylow-of-dihedral.proof-conjugate-by-rotations
+  capability: read
+  reason: The comparison contrasts the conjugation proof, where the rotation $r$ sends $H_j$ to $H_{j-2}$ in one cycle, with the reflection-partition proof.
+- atom: grp.sylow.sylow-of-dihedral.proof-partition-the-reflections
+  capability: read
+  reason: The comparison uses this proof's claim that each reflection lies in exactly one Sylow $2$-subgroup and that the proof avoids conjugacy and counting.

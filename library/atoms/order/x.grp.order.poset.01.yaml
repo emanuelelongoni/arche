@@ -22,3 +22,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The exercise tests reflexivity, antisymmetry and transitivity and asks which relations are partial orders, so the definition of a partial order is used throughout.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (d) asks about the relation saying that $H$ is a normal subgroup of $K$ on the subgroups of $D_4$, so the meaning of a normal subgroup is needed.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (d) evaluates normality among the subgroups of $D_4$ and asks for elements where an axiom fails, so the data of $D_4$ are needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (e) uses the elements of $C_6$, the cyclic group of order $6$, and compares them by their element orders.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (e) compares $|x|$ and $|y|$ for elements of $C_6$, which are their element orders.
+- atom: grp.order.partition
+  capability: read
+  reason: Part (f) uses partitions of a set $X$ and their blocks in the definition of refinement.

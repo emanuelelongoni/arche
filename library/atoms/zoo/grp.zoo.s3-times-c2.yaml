@@ -12,6 +12,25 @@ source:
   first: 201
   last: 206
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: One factor is $S_3$, and the computations use its elements.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The factor $C_2$ is the cyclic group of order $2$ with elements $e$ and $c$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The notation $S_3\times C_2$ with componentwise multiplication is the direct product of groups.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 1 computes $Z(G)$ as the centre of $G$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part 2 identifies $G$ with the dihedral group of the regular hexagon.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part 2 states that $G$ is isomorphic to that dihedral group.
 relations:
 - relation: contrasts-with
   target: grp.products.internal-direct-product

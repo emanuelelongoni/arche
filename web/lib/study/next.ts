@@ -1,9 +1,10 @@
 // What this browser knows about the reader for the page `/next`, and what follows from it. The answers are in the
 // log of the drills (drilled.ts), so that everything a reader answers anywhere counts; here is only what they said.
+import { begin } from "../diagnostics/probe.ts";
 import { drilled, saidAt, toldKept, type Logged } from "./drilled.ts";
 import { believe, DAY, FEWEST, proposals, restOf, still, type Answer, type Asking, type Belief, type Evidence, type Rest } from "./known.ts";
 import { goalsOf, lanesOf, turn, type Lane, type Past, type Turn } from "./goals.ts";
-import { justRead, larger, type Place, type Work } from "./works.ts";
+import { justRead, larger, placeOf, type Place, type Step, type Work } from "./works.ts";
 import { below, endingTo, EVERYTHING, HAVE, READ, wayOf, wayTo, type Ending, type Entry, type Stop, type Way } from "./way.ts";
 import type { DrillView } from "../drill";
 import type { Reader } from "./reader";
@@ -82,6 +83,8 @@ export interface NextData {
   endings?: Record<string, Ending>;
   /** The larger texts: see works.ts. */
   works?: Work[];
+  /** The journey made at `/way`: all its steps in the order shown there, readings by their places, and for which goals it was worked out. */
+  journey?: { of: string; steps: (number | Step)[] };
 }
 
 /** What the belief about a reader needs, without what `/next` shows: for other pages, at `/next/known`. */
@@ -124,6 +127,10 @@ export interface Said {
   later: Record<string, number>;
   /** What they want to reach: see `stops` in way.ts. */
   goal: string | null;
+  /** Which primary goal came from Find your way, if any. */
+  journey?: string | null;
+  /** Named places added from search outside the course catalogue, e.g. a particular proof. */
+  places?: Record<string, { title: string; kind: string }>;
   /** Goals beside it that they study at the same time: see goals.ts. */
   also?: string[];
   /** Those of their goals that rest for now. */
@@ -142,7 +149,7 @@ export interface Said {
   set: Partial<Record<Field, number>>;
 }
 type Field = Exclude<keyof Said, "v" | "set">;
-const nothing = (): Said => ({ v: 1, from: null, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, also: [], rest: [], turns: null, way: null, grounds: [], fresh: {}, stretch: null, set: {} });
+const nothing = (): Said => ({ v: 1, from: null, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, journey: null, also: [], rest: [], turns: null, way: null, grounds: [], fresh: {}, stretch: null, set: {} });
 
 export function said(r?: Reader | null): Said {
   try {
@@ -158,10 +165,13 @@ export function say(change: (s: Said) => void): Said {
   const before = said();
   change(s);
   for (const f of Object.keys(s) as (keyof Said)[]) if (f !== "v" && f !== "set" && JSON.stringify(s[f]) !== JSON.stringify(before[f])) s.set[f] = Date.now();
+  const end = begin("progress");
   try {
     localStorage.setItem(saidAt(), JSON.stringify(s));
+    end?.("ok");
     toldKept();
   } catch {
+    end?.("failed");
     // Nothing can be kept here; the page works until it is closed.
   }
   return s;
@@ -240,6 +250,7 @@ export interface Scope extends Asking {
   among: boolean[];
   /** The subjects it speaks of, by their places. */
   trees: number[];
+  first?: boolean[];
 }
 /**
  * An assessment by its name.
@@ -262,7 +273,9 @@ export function scopeOf(d: NextData, name: string, s: Said, log: Logged[]): Scop
     return { among: all.map((i) => set.has(i)), trees: [...new Set([...set].map((i) => d.readings[i].tree))], fewest, most };
   };
   const inTree = all.filter((i) => d.readings[i].tree === tree);
-  if (kind === "tree") return of(below(d, inTree), 5, 12);
+  const come = (k: number) => farOf(d, s)[k] ?? 0;
+  const begin = (trees: number[]) => (trees.length ? { first: d.readings.map((r) => trees.includes(r.tree)) } : {});
+  if (kind === "tree") return { ...of(below(d, inTree), 5, 12), ...begin(come(tree) ? [tree] : []) };
   if (kind === "before") {
     const first = inTree.filter((i) => d.readings[i].needs.every((j) => d.readings[j].tree !== tree));
     return of(below(d, first), 2, 6);
@@ -282,7 +295,13 @@ export function scopeOf(d: NextData, name: string, s: Said, log: Logged[]): Scop
     return of([...had, ...inTree.filter((i) => d.readings[i].needs.some((j) => had.includes(j)))], 2, 6);
   }
   const some = d.subjects.flatMap(({ id }, k) => ((farOf(d, s)[k] ?? 0) > 0 || s.focus.includes(id) ? [k] : []));
-  return of(some.length ? below(d, all.filter((i) => some.includes(d.readings[i].tree))) : all, 6, Math.min(24, 8 + 4 * Math.max(1, some.length)));
+  // The first question comes from a subject in which they have come somewhere: one they want to study, or else where they are farthest.
+  const rank = (k: number) => (come(k) ? come(k) + (s.focus.includes(d.subjects[k].id) ? 1 : 0) : 0);
+  const best = Math.max(0, ...some.map(rank));
+  return {
+    ...of(some.length ? below(d, all.filter((i) => some.includes(d.readings[i].tree))) : all, 6, Math.min(24, 8 + 4 * Math.max(1, some.length))),
+    ...begin(best ? some.filter((k) => rank(k) === best) : []),
+  };
 }
 
 /** Whether a reading counts as had on the reader's way. */
@@ -294,6 +313,23 @@ export function walked(d: Placing, b: Belief, log: Logged[], way: Way): (i: numb
 export const active = (s: Said) => goalsOf(s).filter((g) => g !== EVERYTHING && !s.rest?.includes(g));
 /** Whether every goal rests: then nothing new is proposed, and only what was read comes back. */
 export const paused = (s: Said) => goalsOf(s).length > 0 && goalsOf(s).every((g) => s.rest?.includes(g));
+/** What the order of a journey depends on. */
+export const plannedBy = (s: Said) => JSON.stringify([s.goal, s.also ?? [], s.rest ?? [], s.turns ?? null]);
+/**
+ * What is left of the journey made at `/way`, in its order, without what was put off. Null if there is none: then the goals
+ * take turns as in goals.ts. A reader sees both pages, so only one of them may decide what comes next.
+ */
+export function left(d: NextData, b: Belief, log: Logged[], s: Said, now: number): (number | Step)[] | null {
+  if (!s.goal || s.journey !== s.goal || d.journey?.of !== plannedBy(s)) return null;
+  const has = walked(d, b, log, wayOf(s.way));
+  return d.journey.steps.filter((x) => {
+    const r = typeof x === "number" ? d.readings[x] : x;
+    const told = s.says[r.id];
+    const fresh = typeof x === "number" ? (s.fresh?.[d.subjects[d.readings[x].tree].id] ?? 0) : 0;
+    return !(told && told.at >= fresh ? told.has : typeof x === "number" && has(x)) && !((s.later[r.id] ?? 0) > now);
+  });
+}
+const isReading = (x: number | Step): x is number => typeof x === "number";
 /** The readings on the ways to all these goals; null, if there is none. */
 const wayAll = (d: NextData, s: Said) => (active(s).length ? new Set(active(s).flatMap((g) => [...wayTo(d, g)])) : null);
 /** So many of the last steps say whose turn it is. */
@@ -320,12 +356,16 @@ export function turnOf(d: NextData, b: Belief, log: Logged[], s: Said, now: numb
  * The next reading on the way to the goals: one that the reader does not seem to have and did not put off. What stands
  * before it was read, had or put off. Null if it is the turn of an entry, or if nothing is left.
  */
-export const onWay = (d: NextData, b: Belief, log: Logged[], s: Said, now: number): number | null => turnOf(d, b, log, s, now)?.step.of ?? null;
+export const onWay = (d: NextData, b: Belief, log: Logged[], s: Said, now: number): number | null => {
+  const way = left(d, b, log, s, now);
+  return way ? (way.find(isReading) ?? null) : (turnOf(d, b, log, s, now)?.step.of ?? null);
+};
 
 /** Whether an entry on the last stretch was read: only the reader can say so. */
 export const metEntry = (s: Said, e: Pick<Entry, "id">) => !!s.says[e.id]?.has;
-/** The next entry on the way to a goal, once the readings before it are read, had or put off, and it is its turn. */
-export const onLast = (d: NextData, b: Belief, log: Logged[], s: Said, now: number): Entry | null => turnOf(d, b, log, s, now)?.step.entry ?? null;
+/** The next entry on the way to a goal, if it is not a journey, once the readings before it are read, had or put off, and it is its turn. */
+export const onLast = (d: NextData, b: Belief, log: Logged[], s: Said, now: number): Entry | null =>
+  left(d, b, log, s, now) ? null : (turnOf(d, b, log, s, now)?.step.entry ?? null);
 /** What an entry gives to the way, as HTML. */
 export function whyEntry(end: Ending, e: Entry): string {
   const k = end.last.indexOf(e);
@@ -356,9 +396,11 @@ export function inStretch(d: NextData, b: Belief, log: Logged[], s: Said, now: n
   const has = walked(d, b, log, wayOf(s.way));
   const since = new Set(log.filter((l) => l.by !== "next" && l.at >= s.stretch.at).map((l) => readingOf(d, l.drill)));
   const off = (i: number) => (s.later[d.readings[i].id] ?? 0) > now;
+  const among = new Set(partsOf(d, s.stretch).flatMap((p) => p.read));
+  const way = left(d, b, log, s, now);
+  if (way) return way.filter(isReading).find((i) => among.has(i)) ?? null;
   const lanes = lanesOf(d, active(s), wayOf(s.way));
   if (lanes.length > 1) {
-    const among = new Set(partsOf(d, s.stretch).flatMap((p) => p.read));
     return turnOf(d, b, log, s, now, lanes.map((l): Lane => ({ ...l, read: l.read.filter((i) => among.has(i)), end: null })))?.step.of ?? null;
   }
   let best: number | null = null;
@@ -637,13 +679,16 @@ export function today(d: NextData, b: Belief, log: Logged[], s: Said, now: numbe
   if (reached) out.push({ kind: "assess", scope: "stretch", why: "reached" });
   const text = justRead(d, walked(d, b, log, wayOf(s.way)), log, s);
   if (text) out.push({ kind: "assess", scope: text, why: "text" });
-  const work = larger(d, walked(d, b, log, wayOf(s.way)), log, s, now, next ?? null);
+  const way = left(d, b, log, s, now);
+  const [step] = way ?? [];
+  const { lane, step: { entry } = {} } = (way ? null : turnOf(d, b, log, s, now)) ?? {};
+  // A journey has its larger texts in it, each in its place. On the last stretch to an entry nothing comes between.
+  const work = !way ? entry ? null : larger(d, walked(d, b, log, wayOf(s.way)), log, s, now, next ?? null) : step !== undefined && !isReading(step) ? placeOf(step) : null;
   if (work) {
     out.push({ kind: "work", place: work });
     // It takes as long as a reading, so a short day holds only one of them.
     if (minutes < 45) return out;
   }
-  const { lane, step: { entry } = {} } = turnOf(d, b, log, s, now) ?? {};
   if (entry) out.push({ kind: "step", step: { kind: "deepen", id: entry.id, href: entry.href, title: entry.title, why: whyEntry(lane!.end!, entry), from: entry.on, needs: [], last: true } });
   else if (next !== undefined) {
     const k = d.readings[next].tree;

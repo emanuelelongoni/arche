@@ -13,6 +13,16 @@ source:
   first: 191
   last: 197
 references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The relation $x \approx y$ is claimed to be an equivalence relation.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The order is defined on the set $X/{\approx}$ of classes.
+- atom: grp.order.poset
+  capability: read
+  reason: The conclusion is that the relation on the classes is a partial order.
 relations:
 - relation: uses
   target: grp.order.canonical-factorisation

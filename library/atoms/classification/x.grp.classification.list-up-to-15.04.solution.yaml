@@ -21,6 +21,13 @@ references:
 - grp.classification.order-statistics-complete-up-to-15.proof-abelian-subgroup-test
 - grp.foundations.cyclic-by-counting
 - tech.count-elements-by-order
+requires:
+- atom: grp.zoo.dic3-data-sheet
+  capability: apply
+  reason: The orders $1$, $2$, $3$, $4$, $6$ of the elements of $Dic_3$ and the square $a^3$ of each $a^i b$ come from this data sheet.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: An element satisfies $x^4=e$ exactly when its order divides $4$, which is how the sum $1+1+6=8$ is obtained.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]]: the step counts the solutions of $x^4 = e$ by sorting the elements

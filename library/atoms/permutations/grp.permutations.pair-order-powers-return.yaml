@@ -34,3 +34,13 @@ source:
 references:
 - grp.permutations.order-from-cycle-type
 - grp.permutations.power-of-a-cycle
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The cycle lengths are read off $\sigma = (1\,2\,3)(4\,5)$ and $\tau = (1\,2\,3\,4)(5\,6)$, which needs the cycle notation.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: That $\sigma$ first returns to the identity at the sixth power and $\tau$ at the fourth is the least common multiple of the cycle lengths, $\operatorname{lcm}(3, 2) = 6$ and $\operatorname{lcm}(4, 2) = 4$.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: The closing remark that $(1\,2\,3\,4)^2 = (1\,3)(2\,4)$ breaks the $4$-cycle into shorter cycles, in a number decided by a greatest common divisor, is this theorem.

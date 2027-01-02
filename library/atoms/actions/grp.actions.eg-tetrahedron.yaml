@@ -20,3 +20,25 @@ references:
 - grp.actions.cube-colourings.proof-sort-the-rotations-by-axis
 - grp.actions.distinct-colourings
 - grp.actions.orbit-stabiliser-finite-count
+requires:
+- atom: grp.actions.cube-colourings.proof-sort-the-rotations-by-axis
+  capability: apply
+  reason: Its list of signed permutation matrices supplies the identity, the three half turns and the eight third turns that make the $12$ rotations.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The stabiliser of $(1,1,1)$ has $3$ elements, so the group has $4 \times 3 = 12$ elements.
+- atom: grp.actions.cycle-index
+  capability: read
+  reason: The displayed polynomial $Z = \tfrac1{12}(a_1^4 + 8 a_1 a_3 + 3 a_2^2)$ is the cycle index of the action on the four faces.
+- atom: grp.actions.colouring-count
+  capability: apply
+  reason: It turns the cycle structure into the fixed-colouring terms that yield $\tfrac1{12}(k^4 + 11k^2)$.
+- atom: grp.actions.distinct-colourings
+  capability: apply
+  reason: It gives the counts $4!/12 = 2$ up to rotation and $4!/24 = 1$ up to all symmetries when four colours are distinct.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: It defines span, and the four vertices are seen to span the space, so a linear map is fixed by its values there.
+- atom: lin.maps.linear
+  capability: read
+  reason: The signed permutation matrices are linear maps, and the definition of linear map carries agreement on the four spanning vertices to every vector.

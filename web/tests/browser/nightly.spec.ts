@@ -26,6 +26,7 @@ test("the nightly copy is made for nobody but the schedule, holds everything, an
   await expect(drawn(pad)).toHaveCount(1);
   await settled(pad);
 
+  await sql("insert into study_editorial (id, reader, page, title, words) values (gen_random_uuid(), 'user-nightly', '/about', 'T', 'Of the night')");
   for (const [pathname, days] of [["nightly/old", 31], ["nightly/recent", 29]]) await fetch(`${NEON}/blob/older`, { method: "POST", body: JSON.stringify({ pathname, days }) });
   const made = await request.get("/api/nightly", { headers: secret });
   expect(made.status()).toBe(200);
@@ -42,6 +43,8 @@ test("the nightly copy is made for nobody but the schedule, holds everything, an
   await sql("create table study_readers (reader text primary key, version bigint not null, life bigint not null default 0)", [], "spare");
   await sql("create table study_papers (reader text not null references study_readers on delete cascade, id text not null, version bigint not null, body json, size int not null, stored timestamptz not null default now(), primary key (reader, id))", [], "spare");
   await sql("create table study_reviews (id uuid primary key default gen_random_uuid(), reader text not null, asked timestamptz not null default now(), exercise text, source text, remarks json, outcome text, disputed boolean not null default false, used json)", [], "spare");
+  await sql("create table study_editors (email text primary key, since timestamptz not null default now())", [], "spare");
+  await sql("create table study_editorial (id uuid primary key, reader text not null, page text not null, title text not null, spot json, words text not null, version text, made timestamptz not null default now(), changed timestamptz not null default now(), handed timestamptz, reply text, replied timestamptz, settled timestamptz)", [], "spare");
   const path = info.outputPath("copy.jsonl.gz");
   const back = (...more: string[]) => run("node", ["scripts/bring-back.mjs", path, ...more], { env: { ...process.env, DATABASE_URL: "postgresql://reader:none@db.test.invalid/spare", ARCHE_TEST_SQL: `${NEON}/sql` } });
   const all = "select id, version, body::text, size, stored from study_papers where reader = $1 order by id";
@@ -57,6 +60,7 @@ test("the nightly copy is made for nobody but the schedule, holds everything, an
   expect(was.length).toBeGreaterThan(0);
   const plain = (rows: string[][]) => rows.map(([id, version, body, size, at]) => [id, version, JSON.parse(body), size, Date.parse(at)]);
   expect(plain(is)).toEqual(plain(was));
+  expect(await sql("select reader from study_editorial where words = 'Of the night'", [], "spare")).toEqual([["user-new"]]);
   // Again changes nothing.
   await back("--write");
   expect(plain(await sql(all, ["user-new"], "spare"))).toEqual(plain(was));

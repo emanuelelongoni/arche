@@ -26,6 +26,25 @@ references:
 - grp.pgroups.false-unique-subgroup-of-each-order
 - grp.pgroups.subgroups-of-every-order
 - grp.sylow.existence
+requires:
+- atom: grp.pgroups.subgroups-of-every-order
+  capability: apply
+  reason: Parts (b) and (c) apply the theorem on normal subgroups of every order $p^k$ to groups of orders $2^5$ and $2^4$.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: Part (d) is witnessed by $A_4$, which has no subgroup of the required order.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: Part (e) uses that $C_6$ has exactly one subgroup of each order dividing $6$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: read
+  reason: It makes $C_6$ abelian before concluding that all its subgroups are normal.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: It supplies that every subgroup of the abelian group $C_6$ is normal.
+- atom: grp.pgroups.false-unique-subgroup-of-each-order.witness
+  capability: apply
+  reason: Part (a) quotes this false claim, whose counterexample $V_4$ has three normal subgroups of order $2$.
 annotations:
   technique_note:
   - None from the registry. Each part is settled by a witness or by applying a theorem directly; (c) combines

@@ -31,6 +31,31 @@ references:
 - grp.products.semidirect-direct-iff-trivial-action
 - grp.products.semidirect-structure
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Parts (a) and (b) test closure, identity, associativity and inverses against the group axioms.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (c) uses that the direct product is abelian, while the exhibited products $(2,0)(1,1)=(2,2)$ and $(1,1)(2,0)=(2,1)$ show that the new group is not.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) contrasts the rule $(ac,ad+b)$ with the componentwise rule $(ac,b+d)$ of a direct product.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Parts (c) and (d) decide isomorphism by a comparison of multiplications and by an explicit bijective homomorphism.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part (d) uses the automorphism group of the additive reals and sends $a$ to multiplication by $a$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (d) verifies that the action is a homomorphism and that the map sending pairs to pairs preserves products.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Part (d) writes the twisted multiplication $(b,a)(d,c)=(b+ad,ac)$ of a semidirect product.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (e) disproves normality of $A$ by exhibiting the conjugate $(a,1-a)$ outside it.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]]: reading the pairs as maps $x \mapsto ax + b$ gives associativity

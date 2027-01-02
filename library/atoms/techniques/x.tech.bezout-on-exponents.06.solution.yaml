@@ -20,6 +20,25 @@ references:
 - grp.foundations.order-divides-group-order
 - grp.foundations.order-of-element
 - grp.foundations.primitive-root-mod-p
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It makes invertible classes modulo $37$ a group of order $36$, and also makes $x$ a unit when $x^3$ is $2$ modulo $37$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It makes the order of $2$ divide $36$ and the order of a unit $x$ divide $36$, which are the divisibilities behind the tests in parts (a) and (b).
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It defines the order of $2$ as the least positive exponent giving $1$, which is the number shown to be $36$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It turns an order dividing $12$ or $18$ into the conclusion that $2^{12}$ or $2^{18}$ would be $1$, and an order dividing $36$ into the conclusion that $x^{36}$ is $1$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: It lets the prime exponents of $36$ show that a proper divisor of $36$ divides $12$ or $18$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It lets the twelfth power of $x^3$ be written as $x^{36}$, so the case $x^3$ equal to $2$ is compared through $2^{12}$.
 annotations:
   technique_note:
   - None from the registry in either part. (a) applies [[grp.foundations.order-of-element]], that the

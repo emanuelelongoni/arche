@@ -19,6 +19,16 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: grp.cohomology.cochains
+  capability: read
+  reason: The proof works with cocycles, coboundaries and the cohomology groups in the long sequence, whose definitions come from the cochain complex.
+- atom: mod.balance.exact
+  capability: read
+  reason: The proof checks exactness at $H^n(B)$, $H^n(C)$ and $H^{n+1}(A)$, so it uses what exactness of a sequence means.
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: To lift a cocycle value by value along the surjection $\pi$ for an arbitrary group, the proof chooses preimages in infinitely many places.
 proves: grp.cohomology.long-sequence
 parts:
 - id: idea

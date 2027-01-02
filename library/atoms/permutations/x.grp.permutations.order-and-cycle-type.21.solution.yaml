@@ -23,6 +23,13 @@ techniques: []
 references:
 - grp.permutations.power-of-a-cycle
 - grp.permutations.regular-representation
+requires:
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: The proof uses the formula for the powers of a cycle and the number and lengths of cycles in such a power.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The terms $10$-cycle, transposition, support and fixed point come from the definition of cycles of a permutation.
 annotations:
   technique_note:
   - None from the registry. Both parts read the cycles of a power off parts 1 and 2 of the theorem on

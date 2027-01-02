@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-gram-schmidt-s-procedure" of the inquiry "nearest" in docs/proposals/levels (issue 1297)
 checks: dev.lin.nearest.steps.parabola-and-lines/checks/
 mathematics: dev.lin.nearest.steps.parabola-and-lines/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -41,6 +43,8 @@ The best line is [horizontal][^parabola], at the height $\frac13$. And what is l
 $$1, \qquad x, \qquad x^2 - \tfrac13 .$$
 
 *What is left over is the next member.* This can be done with every list of vectors.
+
+::live lin-nearest/best-line
 
 [^parabola]: ![parabola]
   The parabola and its best line. The thin strokes are the differences. The average of the squares of the differences is $\frac{4}{45}$.
@@ -122,6 +126,8 @@ $$|\det A| \le \|a_1\|\,\|a_2\| \cdots \|a_n\| .$$
 
 If the columns are perpendicular to each other, equality holds.
 :::
+
+::live lin-nearest/own-rest show=box
 
 ::proofs heights
 

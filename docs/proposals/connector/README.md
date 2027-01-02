@@ -29,17 +29,17 @@ To let the assistant see what you did, download a copy on [your desk](https://ww
 | Part | Where |
 |---|---|
 | The tools `find`, `read`, `connections`, `answer_key`, `my_study`, `keep_note` | `web/lib/mcp/server.ts` |
-| The library as plain text, with solutions left out | `web/lib/mcp/tell.ts` |
+| The library as plain text, with solutions left out; an atom comes with the page that teaches it, where it has one | `web/lib/mcp/tell.ts` |
 | The search, the same as on /find: names, words, formulas and meaning ("The search" in `web/README.md`) | `web/lib/search` |
 | The reader's record, with the calculation of `/next` | `web/lib/mcp/study.ts` |
-| How an assistant should review an answer | `web/lib/mcp/skills/reading-an-answer` |
+| How an assistant should help with an exercise, and how it should review an answer | `web/lib/mcp/skills/helping-with-an-exercise`, `web/lib/mcp/skills/reading-an-answer` |
 | The address on the site | `web/app/mcp/route.ts` |
 | The reader's yes, and its end | `web/lib/account/assistants.ts`, `web/components/account/Connect.tsx` |
 | The program that serves it on one computer | `web/scripts/mcp.mjs` |
 
 ## Choices
 
-- **Solutions are withheld** by `find` and `read`. Only `answer_key` gives one, and says that it is for an answer already written. An assistant can still solve an exercise by itself.
+- **Solutions are withheld** by `find` and `read`, so that no assistant gives one away while it talks of something else. At each exercise `read` says that the library has an answer. The assistant is told to fetch it with `answer_key` before it gives any help, also when the reader is only stuck, and then to guide without giving it away unless the reader asks for the solution (Davide, 31 December 2026). So its help rests on the library's answer and not on its own.
 - **Every text says that it is a draft**, and gives its address on the site.
 - **A review made by somebody's assistant is no evidence of mastery.** Nothing is recorded from it.
 - **`keep_note` only adds**, and the note says that nobody at Archē has checked it.

@@ -12,3 +12,19 @@ source:
   last: 595
 refutes: grp.series.false-factors-of-an-abelian-minimal-normal-subgroup-are-permuted
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The claim concerns a finite minimal normal subgroup, and the witness is $V_4$ inside $A_4$.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: Since the only normal subgroups of $A_4$ are $1$, $V_4$ and $A_4$, the subgroup $V_4$ is minimal normal.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The three subgroups of order $2$ of $V_4$ are the only candidates for the simple factors.
+- atom: grp.products.internal-direct-product
+  capability: recognise
+  reason: You must see that any two of the three subgroups of order $2$ decompose $V_4$ as a direct product.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It computes how conjugation by $(1\,2\,3)$ moves the three double transpositions in a cycle.

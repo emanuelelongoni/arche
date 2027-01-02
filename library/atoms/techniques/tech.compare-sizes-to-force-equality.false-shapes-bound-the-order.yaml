@@ -11,3 +11,16 @@ source:
   first: 197
   last: 205
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The claim is written using a presentation with generators and relators, so the reader needs how a presented group is defined.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The conclusion identifies the group with the four-group, so the reader needs the definition of the Klein four-group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim says that the presented group maps onto the four-group, so the reader needs what a homomorphism between groups is.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Saying that the presented group is the four-group is a claim of isomorphism, so the reader needs what isomorphic groups are.

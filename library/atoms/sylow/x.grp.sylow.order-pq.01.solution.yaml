@@ -30,6 +30,10 @@ references:
 - grp.classification.order-up-to-15
 - grp.homs.aut-of-cyclic
 - grp.sylow.order-pq
+requires:
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: Every listed order is a product of two distinct primes, and this theorem gives one group when $p\nmid q-1$ and two when $p\mid q-1$.
 annotations:
   technique_note:
   - None from the registry. The classification is applied directly; the only work is the divisibility

@@ -35,6 +35,31 @@ references:
 - tech.act-by-conjugation-on-subgroups
 - tech.apply-dedekind-modular-law
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The solution starts from $G=NH$ and $N\cap H=1$ for a complement $H$ of the normal subgroup $N$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: It computes $N_G(H)$ and uses the defining property that its elements carry $H$ to itself under conjugation.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Dedekind's law gives $N_G(H)=N_G(H)\cap NH=(N_G(H)\cap N)H=N_N(H)H$ because $H\le N_G(H)$.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: Once $[n,h]\in N\cap H=1$, this criterion gives that $n$ commutes with every $h\in H$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The subgroups $N_N(H)$ and $C_N(H)$ are compared using the distinction between normalising and centralising.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Since $H\cap C_N(H)=1$, the proof gets $|N_G(H)|=|H||C_N(H)|$ from the product formula.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: With one orbit of complements under conjugation, the number of complements is the index $[G:N_G(H)]$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The final divisibility of $[N:C_N(H)]$ into $|N|$ is Lagrange's theorem.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]], [[tech.trap-a-commutator-in-two-normal-subgroups]] (here one

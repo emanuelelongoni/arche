@@ -21,6 +21,28 @@ references:
 - grp.products.false-one-normal-suffices
 - grp.products.normal-trivial-intersection-commute
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The example uses $S_3$, its elements $(1\,2)$, $(1\,3)$, $(1\,2\,3)$ and $A_3$, and their products as recorded in this data sheet.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The equalities $H\cap K=\lbrace e\rbrace$ and $A_3\cap K=\lbrace e\rbrace$, and the index $2$ of $A_3$, are read from the subgroups of $S_3$.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The sentence that a pair of noncommuting elements makes the group not abelian uses the definition of an abelian group.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Orders $2$, $3$ and $5$ are prime, so the groups in those cases are cyclic.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The cyclic groups of orders $2$, $3$ and $5$ are abelian, which is needed for the claim that every group of order less than $6$ is abelian.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The remaining case of order $4$ is settled by the classification into $C_4$ and $C_2\times C_2$, both abelian.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Because $A_3$ has index $2$ in $S_3$, this theorem gives that $A_3$ is normal.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

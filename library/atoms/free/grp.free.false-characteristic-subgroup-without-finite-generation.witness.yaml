@@ -12,3 +12,19 @@ source:
   last: 508
 refutes: grp.free.false-characteristic-subgroup-without-finite-generation
 references: []
+requires:
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The group $V$ is the direct sum of countably many copies of $C_2$, so each element has finite support.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: It lets $V$ be treated as a vector space over the field with two elements, whose subgroups are its subspaces.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: A subgroup $U$ is shown not to be characteristic by finding an automorphism of $V$ that moves an element of $U$ outside $U$.
+- atom: lin.coords.between
+  capability: apply
+  reason: The nonzero vectors $u$ and $v$ are each extended to a basis of the finite-dimensional space $V_m$.
+- atom: lin.bases.map-on-basis
+  capability: apply
+  reason: The linear map taking one basis of $V_m$ to the other is therefore invertible.

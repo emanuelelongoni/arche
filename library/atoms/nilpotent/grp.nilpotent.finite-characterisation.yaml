@@ -27,6 +27,28 @@ references:
 - grp.nilpotent.false-coprime-commuting-in-infinite-groups
 - grp.nilpotent.false-normaliser-condition-implies-nilpotent
 - grp.nilpotent.normaliser-condition
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Condition (a), with which the other six are compared, is that $G$ is nilpotent.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Condition (b) says that each proper subgroup $H$ is properly contained in $N_G(H)$.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Condition (c) says that every subgroup of $G$ is subnormal.
+- atom: grp.homs.unique-maximal-subgroup
+  capability: read
+  reason: Condition (d) is about maximal subgroups, which are defined there.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Conditions (e) and (f) are about the Sylow $p_i$-subgroups of $G$.
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: Condition (f) says that $G$ is the internal direct product $P_1 \times \cdots \times P_k$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Condition (g) concerns two elements whose orders are coprime.
 relations:
 - relation: uses
   target: grp.nilpotent.p-groups-nilpotent

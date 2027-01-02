@@ -17,6 +17,16 @@ references:
 - grp.linear.bn-pair-of-gl
 - grp.linear.eg-four-subgroups-above-b-in-gl3
 - grp.linear.parabolic-subgroups
+requires:
+- atom: grp.linear.bn-pair-of-gl
+  capability: apply
+  reason: When $w=s_i$, statement 3 gives that $B\cup BP_wB$ is a subgroup.
+- atom: grp.linear.parabolic-subgroups
+  capability: apply
+  reason: For a subgroup $H$ containing $B$, statement 3 writes $H=P_J$ with $J=\{i:P_{s_i}\in H\}$ and statement 2 writes $H$ as the union of the cells $C(v)$ for $v\in W_J$.
+- atom: grp.linear.bruhat
+  capability: apply
+  reason: The cells $C(v)$ are disjoint, so $H=B\cup BP_wB$ forces $W_J=\{e,w\}$.
 annotations:
   technique_note:
   - None from the registry. The solution applies the classification of the subgroups containing $B$.

@@ -34,6 +34,40 @@ references:
 - grp.sylow.no-simple-below-60
 - tech.act-by-conjugation-on-subgroups
 - tech.combine-all-conjugates
+requires:
+- atom: grp.actions.number-of-conjugates
+  capability: apply
+  reason: The theorem gives $[G:N_G(H)]=2$ from the two conjugates and identifies the number of conjugates with an index.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $N_G(H)$ has index $2$, so it is normal.
+- atom: grp.actions.action
+  capability: apply
+  reason: The second form of an action turns the action on the $n$ conjugates into a homomorphism to $S_n$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The conjugates form an orbit under conjugation, and comparable normalisers satisfy $N_G(gHg^{-1})=gNg^{-1}$.
+- atom: grp.actions.quotient-acts-faithfully
+  capability: apply
+  reason: The quotient by the kernel is isomorphic to the image of the permutation homomorphism, a subgroup of $S_n$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem makes the order of that image divide $n!$, so the index of the kernel divides $n!$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The intersection of the conjugate normalisers is normal because it is a kernel.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: A simple group has only the identity subgroup and $G$ as normal subgroups, and the kernel lies in $N\ne G$, so the kernel is the identity subgroup.
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: The theorem that $A_5$ is simple verifies that $A_5$ satisfies the hypothesis of part (c).
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The alternating group $A_5$ has order $60$, which is what is checked against $6!=720$.
+- atom: grp.zoo.a5-subgroups
+  capability: apply
+  reason: The subgroup theorem for $A_5$ gives that a subgroup of order $5$ has $6$ conjugates.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]], [[tech.combine-all-conjugates]].'

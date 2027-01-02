@@ -25,6 +25,31 @@ references:
 - grp.pgroups.non-abelian-order-p-cubed-odd
 - grp.products.internal-semidirect-product
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: apply
+  reason: It provides the multiplication and the elements $(0,b,c)$ and $(1,b,c+b)$ from which the shear is computed.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: It says the index-$p$ subgroup $N$ is normal.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: With the normal subgroup $N$ and complement $\langle X\rangle$ it gives $H_p = N\rtimes\langle X\rangle$.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: It identifies the group $N$ of order $p^2$ and exponent $p$ with $C_p\times C_p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes the order $p^2$ of $N$ inside $H_p$ of order $p^3$ give index $p$.
+- atom: grp.cosets.finite-subgroup-product-cardinality
+  capability: apply
+  reason: It gives $N\langle X\rangle$ the size $p^2\cdot p = p^3$ because $N\cap\langle X\rangle=\lbrace e\rbrace$.
+- atom: grp.pgroups.eg-recipes-coincide-at-p-equals-2
+  capability: apply
+  reason: It identifies $H_2$ with $D_4$ at $p=2$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: It supplies the group $D_4$ that is the answer for $p=2$.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'

@@ -18,3 +18,16 @@ source_proof_group:
 - grp.order.modular-lattice.proof-count-with-the-product-formula
 references:
 - grp.order.pentagon-criterion
+requires:
+- atom: grp.order.modular-lattice.proof-dedekind-law-for-products
+  capability: read
+  reason: The Dedekind proof is one of the two arguments compared and follows one element through a product.
+- atom: grp.order.modular-lattice.proof-count-with-the-product-formula
+  capability: read
+  reason: The counting proof is the other argument, using the product formula and finiteness instead of following an element.
+- atom: grp.order.pentagon-criterion
+  capability: read
+  reason: The comparison identifies the counting argument's cancellation with statement 2 of the pentagon criterion.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The comparison concerns the theorem on modular lattices and the replacement of a join by a product.

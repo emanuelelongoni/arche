@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The hypothesis uses $\varphi(n)$ in $\gcd(n, \varphi(n)) > 1$, so the definition of Euler's function is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claim to prove is that some group of order $n$ is not cyclic, so the definition of a cyclic group is needed.

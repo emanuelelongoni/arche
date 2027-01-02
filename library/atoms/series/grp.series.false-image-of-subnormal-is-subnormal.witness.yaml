@@ -13,3 +13,13 @@ source:
 refutes: grp.series.false-image-of-subnormal-is-subnormal
 references:
 - grp.series.false-every-subgroup-subnormal
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The subgroup $H = G$ has defect $0$, so the witness uses the definition of subnormality and defect.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The witness takes the image $f(H)$ under a homomorphism from $C_2$ to $S_3$.
+- atom: grp.series.false-every-subgroup-subnormal.witness
+  capability: apply
+  reason: The image $f(H)=\langle (1\,2)\rangle$ is the subgroup which the witness for the false claim proves not to be subnormal in $S_3$.

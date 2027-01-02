@@ -32,6 +32,16 @@ references:
 - grp.foundations.roots-of-identity-among-powers
 - grp.homs.aut-of-cyclic
 - tech.exponent-map
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The table identifies the twelve powers with all the units modulo $13$, so the meaning of the invertible classes modulo $13$ is needed.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: Each equation $x^a\equiv 2^b\pmod{13}$ becomes $at\equiv b\pmod{12}$, and the solution counts and solvability use the rule for a linear congruence.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The twelve powers in the table are all the units, so the exponent of a unit is unique modulo $12$ and $2^s=2^t$ exactly when $s\equiv t\pmod{12}$.
 annotations:
   technique_note:
   - '[[tech.exponent-map]]: a multiplicative equation in a cyclic group becomes a linear congruence between exponents

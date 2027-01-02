@@ -17,3 +17,19 @@ source:
   last: 365
 references:
 - grp.zoo.circle
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The additive source groups $\mathbb{Z}/n$ and their classes are the residue groups on which the exponential rule is defined.
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: The identity $e^{2\pi i k'/n}=e^{2\pi i k/n}(e^{2\pi i})^a$ is exactly the check that the rule does not depend on the representative $k$.
+- atom: grp.zoo.circle
+  capability: read
+  reason: The circle group, the complex exponential identities and the description of the image as $n$-th roots of unity are taken from that entry.
+- atom: grp.order.canonical-factorisation
+  capability: apply
+  reason: The final sentence uses the canonical factorisation of the exponential map into its fibres and its image to obtain both isomorphisms.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The bijection that turns addition into multiplication is claimed to be an isomorphism from $\mathbb{Z}/n$ to the group of $n$-th roots of unity.

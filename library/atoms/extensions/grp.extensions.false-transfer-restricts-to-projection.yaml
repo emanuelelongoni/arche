@@ -11,3 +11,13 @@ source:
   first: 299
   last: 307
 references: []
+requires:
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The claim concerns the transfer restricted to $H$, so the reader needs the definition of the transfer.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The target map $h \mapsto hH'$ is formed with the derived subgroup $H'$.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: Writing the competing map as $h \mapsto hH'$ uses the canonical projection onto the quotient by $H'$.

@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The question concerns the points of $P^{n-1}(\mathbb{F}_q)$ and the action of $H$ on them.
+- atom: grp.linear.points-and-hyperplanes
+  capability: read
+  reason: Parts (a)–(c) compare hyperplanes with points, so hyperplanes and their action must be understood.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Parts (a) and (b) ask for the number and sizes of orbits of $H$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Part (c) speaks of $H$ fixing a point or a hyperplane, that is, of common fixed points.

@@ -63,6 +63,37 @@ references:
 - tech.ask-what-the-proof-used
 - tech.pass-through-a-characteristic-subgroup
 - tech.take-a-self-centralising-normal-subgroup
+requires:
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Both $K(N)$ inside $N$ and the Klein subgroup inside $B$ are characteristic in a normal subgroup, so this proposition makes them normal in $G$.
+- atom: grp.pgroups.abelian-unique-subgroup-of-order-p
+  capability: apply
+  reason: A non-cyclic normal abelian subgroup $N$ has at least two involutions, which gives $\lvert K(N)\rvert\ge 4$.
+- atom: grp.pgroups.normal-subgroups-around-a-normal-subgroup
+  capability: apply
+  reason: The subgroup $K(N)$ of order at least $4$ contains a normal subgroup of order $4$ all of whose elements square to $e$, hence a normal Klein subgroup.
+- atom: grp.pgroups.maximal-normal-abelian-self-centralising
+  capability: apply
+  reason: A maximal normal abelian subgroup $A=\langle x\rangle$ satisfies $C_G(A)=A$, so it is proper when $G$ is not cyclic.
+- atom: grp.pgroups.unique-subgroup-of-order-p.proof-maximal-normal-abelian-subgroup
+  capability: apply
+  reason: The solution reuses the homomorphism $\rho:G\to U(2^m)$ and the involution outside $A$ established in the indicated steps of this proof.
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: The action data give the pair $(1+2^{m-1},0)$ for $B$ and identify it as $M_{2^{m+1}}$.
+- atom: grp.pgroups.modular-group-properties
+  capability: apply
+  reason: In the modular group the solutions of $b^2=e$ form a characteristic Klein subgroup, contradicting the assumption on $G$.
+- atom: grp.pgroups.cyclic-maximal-subgroup
+  capability: apply
+  reason: A non-abelian $2$-group with a cyclic subgroup of index $2$ is listed by that theorem as $D_4$, $Q_8$, $D_{2^{n-1}}$, $Q_{2^n}$, $SD_{2^n}$ or $M_{2^n}$.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: apply
+  reason: The final argument uses the standard pairs $(x,y)$ and the relation $yxy^{-1}=x^r$ for the dihedral and semidihedral groups.
+- atom: grp.pgroups.generalised-quaternion-properties
+  capability: apply
+  reason: A generalised quaternion group has only one involution, so it contains no Klein subgroup at all.
 annotations:
   technique_note:
   - '[[tech.ask-what-the-proof-used]]: the maximal-abelian-subgroup proof of the main theorem used "one involution" only to make

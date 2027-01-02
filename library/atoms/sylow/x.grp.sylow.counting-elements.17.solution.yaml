@@ -31,6 +31,34 @@ references:
 - tech.act-on-itself-by-translation
 - tech.pass-through-a-characteristic-subgroup
 - tech.track-a-parity-invariant
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The allowed values listed for $n_7$, $n_5$, $n_3$ and $n_2$ are obtained from the counting theorem.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The sum $15 \cdot 6 + 6 \cdot 4 + 7 \cdot 2 + 3 \cdot 1$ uses that distinct prime-order subgroups meet only at the identity and each contributes its prime minus one elements.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: An element $t$ of order $2$ is guaranteed to exist by Cauchy's theorem.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The product of $105$ disjoint transpositions is recognised as odd, and the sign map produces the homomorphism onto two signs.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: The map sending $g$ to left multiplication on the elements of $G$ is a homomorphism into the symmetric group by Cayley's theorem.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The kernel of an onto homomorphism to a group of two elements has order $105$, by Lagrange's theorem.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel $H$ of the sign homomorphism is normal because kernels of homomorphisms are normal subgroups.
+- atom: grp.sylow.order-pqr
+  capability: apply
+  reason: Applied to the subgroup $H$ of order $105$, the theorem on order $pqr$ gives a unique normal Sylow $7$-subgroup $R$.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: The subgroup $R$ is characteristic in $H$ because it is the unique subgroup of order $7$, and therefore it is normal in $G$ when $H$ is normal.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]], [[tech.pass-through-a-characteristic-subgroup]].'

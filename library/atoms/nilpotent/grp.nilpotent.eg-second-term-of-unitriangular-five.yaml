@@ -18,3 +18,19 @@ references:
 - grp.nilpotent.commutators-of-series-terms
 - grp.nilpotent.derived-length-bound
 - grp.nilpotent.unitriangular-nilpotent
+requires:
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: apply
+  reason: It identifies $U$ as class $4$ and describes $\gamma_k$ by the depth of $1+\alpha$, in particular $\gamma_4=\lbrace1+t e_{15}\rbrace$.
+- atom: grp.nilpotent.commutators-of-series-terms
+  capability: apply
+  reason: It yields $U''=[\gamma_2,\gamma_2]\le\gamma_4$.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The subgroups $\gamma_2$ and $\gamma_4$ in the computation are terms of the lower central series.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The notation $U''$, $U'''$ and the resulting derived series $U>\gamma_2>\gamma_4>1$ use the derived series.
+- atom: grp.nilpotent.derived-length-bound
+  capability: apply
+  reason: For class $4$ it gives the bound $\lfloor\log_2 4\rfloor+1$, which is attained by this derived length $3$.

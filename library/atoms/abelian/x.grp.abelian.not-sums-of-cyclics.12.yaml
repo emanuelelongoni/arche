@@ -12,3 +12,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The group $A=\mathbb{Z}[1/6]$ lies in the additive group $\mathbb{Q}$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The question asks for the order of $A/nA$, where $nA$ is the subgroup of $n$-th multiples.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The question takes the orders of the quotient groups $A/nA$ for $n=2,3,4,5,10,35,36$.

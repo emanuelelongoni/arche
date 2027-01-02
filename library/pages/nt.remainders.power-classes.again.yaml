@@ -1,0 +1,24 @@
+- part: The statement
+  ask: Which power tells you whether $c \ne 0$ is an $n$-th power modulo $p$, and how many $n$-th powers are there?
+  say: With $d = \gcd(n, p - 1)$ it is $c^{(p-1)/d}$. It is $1$ exactly for the $n$-th powers. There are $\frac{p-1}d$ of
+    them, and each is the $n$-th power of $d$ classes.
+- part: Is $2$ a cube?
+  ask: Is $2$ a cube modulo $31$? Decide it with one power.
+  say: $\gcd(3, 30) = 3$, and $2^{10} = 1024 = 33 \cdot 31 + 1$. So it is a cube.
+- part: The move it allows
+  ask: What can you do if $n$ has no common divisor with $p - 1$?
+  say: Every class is an $n$-th power, and the root is $c^u$ with $nu \equiv 1 \pmod{p-1}$.
+- part: Two proofs
+  ask: What do the two proofs count?
+  say: The first writes each class as a power of one $g$ and counts the exponents that are multiples of $d$. The second shows
+    that there are at least $\frac{p-1}d$ values and at most as many roots of $X^{(p-1)/d} - 1$.
+- part: No condition can be spared
+  ask: What goes wrong modulo $8$?
+  say: All four classes with an inverse have the square $1$. A polynomial can have more roots there than its degree, so the
+    roots do not run out.
+- part: Techniques
+  ask: A polynomial of degree $m$ has $m$ known roots modulo a prime. What do you know of any other class that satisfies it?
+  say: There is none. Whatever satisfies the equation is one of the $m$.
+- part: Its neighbours
+  ask: What does the theorem say for $n = 2$?
+  say: For an odd prime, $c \ne 0$ is a square exactly if $c^{(p-1)/2} = 1$. This is Euler’s criterion.

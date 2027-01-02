@@ -26,6 +26,25 @@ references:
 - grp.sylow.order-60-sylow-numbers
 - tech.follow-a-sylow-into-subgroup-or-quotient
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.sylow.order-60-sylow-numbers
+  capability: apply
+  reason: The values $n_3(G)=10$ and $n_2(G)=5$, and hence the normaliser orders, are taken from the Sylow numbers of a simple group of order $60$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The proof works throughout with the subgroups $N_G(T)$ and $N_G(S)$ and concludes $H=N_G(S)$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Converting $n_3(G)=10$ and $n_2(G)=5$ into $|N_G(T)|=6$ and $|N_G(S)|=12$ uses the Sylow counting theorem.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The implication from one Sylow $3$-subgroup to normality, and later from normality of $S$ in $N_G(S)$ to uniqueness, uses the normal-iff-unique criterion.
+- atom: grp.sylow.order-12
+  capability: apply
+  reason: The conclusion that $H$ has a normal subgroup of order $4$ and is isomorphic to $A_4$ when $n_3(H)\ne1$ is the theorem on groups of order $12$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The final conjugacy of the five subgroups of order $12$ uses that the five Sylow $2$-subgroups $S$ are conjugate.
 annotations:
   technique_note:
   - '[[tech.show-normal-by-uniqueness]], [[tech.follow-a-sylow-into-subgroup-or-quotient]].'

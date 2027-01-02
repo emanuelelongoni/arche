@@ -5,6 +5,8 @@ status: draft
 commission: the tangent "what-orbits-form" of the inquiry "gluing-spaces" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.built.orbit-space.when-orbits-stay-apart/checks/
 mathematics: dev.top.built.orbit-space.when-orbits-stay-apart/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -99,6 +101,8 @@ Let a group $G$ act on a space $X$ so that each map $x \mapsto gx$ is continuous
 We have shown that $X / G$ is a Hausdorff space if $E$ is closed. Conversely, let $X / G$ be a Hausdorff space and $(x, y)$ a pair outside $E$. The orbits of $x$ and $y$ have open sets $V$ and $V'$ around them without a common orbit. The points in the orbits of $V$ and the points in the orbits of $V'$ form open sets of $X$, and their product contains $(x, y)$ and no point of $E$.
 
 Now look at the lines again. For the shifts by whole numbers $E$ consists of the lines $y = x + n$. They keep their distance, and a point between two of them has room around it. For the shifts by fractions the lines $y = x + r$ come near to every point of the plane. But $(0, \sqrt 2)$ lies on none of them. So $E$ is not closed.
+
+::live top-built/own-shifts
 
 :::pause
 It remains to show the third statement. Let $G$ be finite and $X$ a Hausdorff space. Why is $E$ closed?

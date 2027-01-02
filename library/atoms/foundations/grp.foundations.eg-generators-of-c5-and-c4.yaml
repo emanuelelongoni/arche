@@ -16,3 +16,13 @@ references:
 - grp.foundations.generators-of-cyclic
 - grp.foundations.powers-of-a-power
 - lesson.grp.foundations.generators-and-totient
+requires:
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: Part 3 gives the criterion $\gcd(k,n)=1$ for $a^k$ to generate the cyclic group of order $n$, which is used for $C_5$ and $C_4$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_5$ and $C_4$ with generator $a$ are cyclic groups as defined there.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The notations $|a|=5$ and $|a|=4$ are the element orders defined there.

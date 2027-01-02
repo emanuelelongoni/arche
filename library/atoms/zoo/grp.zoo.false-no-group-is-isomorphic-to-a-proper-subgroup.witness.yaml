@@ -13,6 +13,16 @@ source:
 refutes: grp.zoo.false-no-group-is-isomorphic-to-a-proper-subgroup
 references:
 - grp.zoo.z-subgroups
+requires:
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: The subgroup $2\mathbb{Z}$ and its properness come from the description of the subgroups of $\mathbb{Z}$.
+- atom: grp.foundations.subgroup-conventions
+  capability: apply
+  reason: The reason $2\mathbb{Z}$ is proper is that $1 \notin 2\mathbb{Z}$, using the convention for a proper subgroup.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: To see that $a \mapsto 2a$ is an isomorphism onto $2\mathbb{Z}$, the reader needs the definition of an isomorphism of groups.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B4.lean
   declaration: Arche.Lessons.Sol.L8.B4.proper_copy

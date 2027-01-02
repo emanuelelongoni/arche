@@ -9,3 +9,10 @@ cluster: linear
 status: draft
 references:
 - grp.linear.special-linear-group
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The asserted subgroup consists of elements of $GL_n(F)$, so the ambient invertible matrix group must be understood.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: The subset is selected by the determinant-one condition and its closure uses the determinant of a product.

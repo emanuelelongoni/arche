@@ -29,6 +29,16 @@ references:
 - grp.linear.order-of-gl
 - grp.linear.orders-of-simple-psl
 - grp.linear.projective-groups
+requires:
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The table takes the orders $q-1$ and $d=\gcd(n,q-1)$ of the centres from this theorem.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Each value in the order column of $GL_n(\mathbb{F}_q)$ is evaluated with $(q^n - 1)(q^n - q)\cdots(q^n - q^{n-1})$.
+- atom: grp.linear.projective-groups
+  capability: apply
+  reason: The last two columns follow from $|PGL_n| = |GL_n|/(q - 1)$ and $|PSL_n| = |PGL_n|/d$.
 annotations:
   technique_note:
   - None from the registry. Each entry is read off a formula of this lesson or of [[grp.linear.order-of-gl]].

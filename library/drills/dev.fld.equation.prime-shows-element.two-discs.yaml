@@ -1,0 +1,190 @@
+owner: dev.fld.equation.prime-shows-element.two-discs
+piles:
+- name: maps
+  title: Maps instead of remainders
+  show: 2
+  place: after the proof with letters
+  note: '*A root need not have one natural image in characteristic $p$, but the ring of the roots has maps.* There are as many as symmetries, if the roots stay different.'
+  items:
+  - id: dev.fld.equation.prime-shows-element.two-discs/sqrt-two
+    marks:
+      purpose: maps-of-a-quadratic-ring
+      capability: apply
+      about:
+      - fld.equation.places-modulo-p
+      needs: []
+      world: square roots
+      load: 1
+      belief: There is one natural remainder of a root.
+    form: numbers
+    question: To which remainders modulo $7$ can a ring homomorphism from $\mathbb{Z}[\sqrt2]$ send $\sqrt2$? (Smaller one first.)
+    rows:
+    - first
+    - second
+    answer:
+    - 3
+    - 4
+    explanation: 'One needs a remainder with the square $2$: $3^2=9$ and $4^2=16$ both leave $2$. Each choice gives a homomorphism. It is tempting to take only $3$,
+      as one takes the positive root among real numbers. But a homomorphism knows nothing of positive and negative. It only has to respect $(\sqrt2)^2=2$.'
+    lean:
+      status: open
+  - id: dev.fld.equation.prime-shows-element.two-discs/how-many-maps
+    marks:
+      purpose: maps-count-symmetries
+      capability: apply
+      about:
+      - fld.equation.places-modulo-p
+      needs: []
+      world: cube roots
+      load: 2
+      belief: Every way to pair the roots comes from a map.
+    form: choice
+    question: Let $a,b,c$ be the three complex roots of $x^3-7x+7$. The group of this polynomial over $\mathbb{Q}$ has three elements. Let $p\ne7$ be a prime and $\Omega$ algebraically closed of characteristic $p$. How many
+      ring homomorphisms from $\mathbb{Z}[a,b,c]$ to $\Omega$ are there?
+    options:
+    - $1$
+    - $3$
+    - $6$
+    - It depends on $p$.
+    notes:
+    - ''
+    - ''
+    - Of the six ways to pair the roots only half respect all relations.
+    - ''
+    answer: 1
+    explanation: Between two maps there is exactly one symmetry. So there are as many as symmetries. The discriminant is $49$, so modulo $p\ne7$ the roots are different.
+    lean:
+      status: open
+  - id: dev.fld.equation.prime-shows-element.two-discs/bad-primes
+    marks:
+      purpose: excluded-primes
+      capability: recognise
+      about:
+      - fld.equation.places-modulo-p
+      needs: []
+      world: discriminants
+      load: 2
+      belief: A prime is bad if it divides a coefficient.
+    form: choice
+    many: true
+    question: For which primes may one *not* use the theorem with $x^4+8x+12$? Its discriminant is $576^2=2^{12}\cdot3^4$.
+    options:
+    - $2$
+    - $3$
+    - $5$
+    - $7$
+    notes:
+    - ''
+    - ''
+    - ''
+    - ''
+    answer:
+    - 0
+    - 1
+    explanation: Modulo $p$ the discriminant is $0$ exactly if two roots are equal.
+    lean:
+      status: open
+- name: cycles
+  title: What a prime shows
+  show: 2
+  place: after the solution of the riddle
+  note: '*Degrees of the factors, lengths of the cycles.* Powers of a symmetry are symmetries too.'
+  items:
+  - id: dev.fld.equation.prime-shows-element.two-discs/power-to-exchange
+    marks:
+      purpose: power-of-pattern
+      capability: apply
+      about:
+      - fld.equation.prime-shows-element
+      needs: []
+      world: cycle lengths
+      load: 2
+      belief: One needs a prime that shows the exchange itself.
+    form: numbers
+    question: Modulo some prime a polynomial of degree $10$ has irreducible factors of the degrees $2,3,5$, and no multiple root. Which is the smallest $m\ge1$ for
+      which the $m$th power of the symmetry is an exchange of two roots?
+    rows:
+    - $m$
+    answer:
+    - 15
+    explanation: $m$ must be odd and divisible by $3$ and by $5$. The cycles of length $3$ and $5$ must come to rest, and the cycle of length $2$ must not. One could
+      look for a prime with the degrees $2,1,\dots,1$ instead, but this is not needed, since the group contains all powers.
+    lean:
+      status: open
+  - id: dev.fld.equation.prime-shows-element.two-discs/impossible-pattern
+    marks:
+      purpose: pattern-excluded-by-group
+      capability: apply
+      about:
+      - fld.equation.everywhere-reducible
+      needs: []
+      world: quartics
+      load: 2
+      belief: Every pattern of degrees occurs for some prime.
+    form: choice
+    question: Let $f$ be a polynomial of degree $4$ with whole coefficients and leading coefficient $1$, irreducible over $\mathbb{Q}$, whose group over $\mathbb{Q}$ consists of the $12$ even permutations. Which
+      degrees of the irreducible factors cannot occur modulo a prime for which $f$ has no multiple root?
+    options:
+    - $1,3$
+    - $2,2$
+    - $1,1,2$
+    - $1,1,1,1$
+    notes:
+    - ''
+    - ''
+    - ''
+    - The identity has this pattern.
+    answer: 2
+    explanation: An exchange of two points is odd. A cycle of length four is odd as well, so $f$ is never irreducible modulo such a prime.
+    lean:
+      status: open
+  - id: dev.fld.equation.prime-shows-element.two-discs/same-place
+    marks:
+      purpose: conjugacy-only
+      capability: explain
+      about:
+      - fld.equation.prime-shows-element
+      needs: []
+      world: two primes
+      load: 3
+      belief: Two primes tell how the two symmetries lie to each other.
+    form: choice
+    question: Two primes show the patterns $1,1,1,2$ and $1,1,3$ for a polynomial of degree $5$. What does one know?
+    options:
+    - The two symmetries move disjoint sets of roots.
+    - There is a symmetry with the pattern $2,3$.
+    - There are symmetries with each of the two patterns. How they lie to each other one does not know from the primes.
+    notes:
+    - ''
+    - This would be so if they moved disjoint sets.
+    - ''
+    answer: 2
+    explanation: Another map $\varphi$ gives a conjugate symmetry. So the primes know the symmetries only up to conjugation. For example take $(x^3-x-1)(x-2)(x-3)$. Modulo $2$
+      the cubic has no root, so the pattern is $1,1,3$. Modulo $7$ the cubic is $(x+2)(x^2-2x+3)$, and the pattern is $1,1,1,2$. But every symmetry fixes the rational roots $2$ and $3$, so none has the pattern $2,3$. Now take $(x^3-x+7)(x^2+x+4)$. Modulo $2$ it is $(x^3+x+1)\,x\,(x+1)$, with the pattern $1,1,3$. Modulo $7$ it is $x(x-1)(x+1)(x^2+x+4)$, with the pattern $1,1,1,2$, since $x^2+x+4$ has the discriminant $-15$, which is $6$ modulo $7$ and not a square there. Here the two symmetries move disjoint sets of roots.
+    lean:
+      status: open
+  - id: dev.fld.equation.prime-shows-element.two-discs/irreducible-from-patterns
+    marks:
+      purpose: irreducible-by-two-primes
+      capability: apply
+      about:
+      - fld.equation.prime-shows-element
+      needs: []
+      world: factorisations
+      load: 2
+      belief: A polynomial that factors modulo two primes is reducible.
+    form: choice
+    question: A polynomial of degree $5$ with whole coefficients and leading coefficient $1$ is a product of irreducible factors of the degrees $1,4$ modulo $3$ and
+      of the degrees $2,3$ modulo $7$. What follows over $\mathbb{Q}$?
+    options:
+    - It is irreducible.
+    - It is reducible.
+    - Nothing.
+    notes:
+    - ''
+    - That a polynomial factors modulo these two primes does not make it reducible over $\mathbb{Q}$. A factor over $\mathbb{Q}$ with leading coefficient $1$ would have to keep its degree modulo both.
+    - Compare which degrees a factor could have.
+    answer: 0
+    explanation: If it were reducible, it would have a factor over $\mathbb{Q}$ with leading coefficient $1$ and a degree from $1$ to $4$. By the lemma of Gauss this factor has whole coefficients, so it keeps its degree modulo both primes. By the first prime the degree would be $1$ or $4$, and by the second $2$ or $3$.
+    lean:
+      status: open

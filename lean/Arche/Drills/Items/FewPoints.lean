@@ -9,9 +9,11 @@ import Mathlib.Tactic
 /-! Certificates for the drills of `library/drills/dev.grp.zoo.data-sheets.few-points.yaml`.
 
 Residues modulo `n` are elements of `ZMod n`, and maps are composed from right to left. The points
-`1, 2, 3, …` that a permutation moves are `0, 1, 2, …` here, and `[a, b, c].formPerm` is the cycle
-that sends `a` to `b`, `b` to `c` and `c` to `a`. `DihedralGroup n` is the group of the symmetries
-of a regular polygon with `n` corners. -/
+`1, 2, 3, …` that a permutation moves are `0, 1, 2, …` here, and for different `a`, `b`, `c`
+the permutation `[a, b, c].formPerm` is the cycle that sends `a` to `b`, `b` to `c` and `c` to `a`.
+For `n ≥ 3` the group `DihedralGroup n` is that of the symmetries of a regular polygon with `n`
+corners. `Nat.card` is the number of elements of a finite set, and `0` for an infinite one. So what
+is said below about sizes and orders is about numbers of elements only where the sets are finite. -/
 
 set_option autoImplicit false
 
@@ -55,7 +57,7 @@ theorem class_mul_centralizer (f : G) :
 theorem mem_carrier (f h : G) : h ∈ (ConjClasses.mk f).carrier ↔ IsConj f h := by
   rw [ConjClasses.mem_carrier_iff_mk_eq, ConjClasses.mk_eq_mk_iff_isConj, isConj_comm]
 
-/-- The size of a class divides the order of the group. -/
+/-- The size of a class divides the order of the group, both as `Nat.card`. -/
 theorem class_dvd (C : ConjClasses G) : Nat.card C.carrier ∣ Nat.card G := by
   obtain ⟨f, rfl⟩ := ConjClasses.exists_rep C
   rw [← class_mul_centralizer f,
@@ -129,7 +131,8 @@ theorem card_union {n : ℕ} {s : Fin n → ℕ} (e : Fin n ≃ ConjClasses G)
   rw [← Nat.card_congr (Equiv.ofBijective f bij), Nat.card_sigma, ← Finset.sum_coe_sort S s]
   exact Finset.sum_congr rfl fun i _ => he i
 
-/-- The sizes of the classes add up to the order of the group. -/
+/-- If a group has finitely many classes, of the positive sizes `s 0, s 1, …`, these add up to the
+order of the group. -/
 theorem HasClassSizes.card {n : ℕ} {s : Fin n → ℕ} (h : HasClassSizes G s) (pos : ∀ i, s i ≠ 0) :
     Nat.card G = ∑ i, s i := by
   obtain ⟨e, he⟩ := h
@@ -209,8 +212,8 @@ and `k = 2` and for no other numbers, and `3 = g(4)` is the only point that it l
 Such `f` and `g` exist.
 
 For all permutations `f` and `g` of any set: if `f` sends `z` to `w`, then `gfg⁻¹` sends `g(z)` to
-`g(w)`, and the points that `gfg⁻¹` leaves in their place are the `g(z)` with `f(z) = z`. Over every
-field, `gfg⁻¹` has the factor of `f`. -/
+`g(w)`, and the points that `gfg⁻¹` leaves in their place are the `g(z)` with `f(z) = z`. For
+permutations `f(x) = cx + k` and `g(x) = dx + l` of any field, `gfg⁻¹` has the factor `c`. -/
 theorem conjugate_a_map :
     (∀ f g h : Equiv.Perm (ZMod 5), (∀ x, f x = 2 * x + 1) → (∀ x, g x = 3 * x + 1) →
       (∀ x, h x = g (f (g⁻¹ x))) →
@@ -371,8 +374,9 @@ theorem sizes_gl : HasClassSizes (GL (Fin 3) (ZMod 2)) ![1, 21, 24, 24, 42, 56] 
 four things, `1, 2, 2, 5` those of the symmetries of a regular pentagon, and `1, 1, 2, 2, 2` those of
 the symmetries of a square. No group has the sizes `1, 1, 6, 6, 6` or `1, 1, 1, 1, 1, 3, 4`.
 
-The reasons hold for every group. The size of each class divides the order, and so no class of a
-group with `20` elements has `6` elements. A class has one element exactly if it is the class of an
+The reasons are general. In a finite group the size of each class divides the order, and so no class
+of a group with `20` elements has `6` elements. (For infinite groups the statement speaks of
+`Nat.card`, which is `0` for infinite sets.) A class has one element exactly if it is the class of an
 element of the centre, the centre has as many elements as there are such classes, and this number
 divides the order. So no group with `12` elements has exactly five classes with one element. -/
 theorem possible_class_equations :

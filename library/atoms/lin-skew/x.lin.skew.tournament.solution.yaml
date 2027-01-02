@@ -1,0 +1,70 @@
+id: x.lin.skew.tournament.solution
+kind: solution
+cluster: lin-skew
+status: draft
+title: An odd number of pairings
+gist: The number of pairings is odd, so a sum of signs over all pairings is odd.
+body: '*The answer*
+
+
+  (c) $x=(1,1,-3,3,-1)$ and its multiples.
+
+
+  *The argument*
+
+
+  *Step 1.* The number of pairings of $1,\ldots,2m$ is odd. The partner of $1$ can be chosen in $2m-1$ ways, that
+  of the smallest remaining number in $2m-3$ ways, and so on. So there are $(2m-1)(2m-3)\cdots3\cdot1$.
+
+
+  *Step 2.* Part (a) holds. Every term of the Pfaffian is $1$ or $-1$. A sum of an odd number of such terms is odd.
+  By [[comb.matchings.pfaffian]] the determinant is its square.
+
+
+  *Step 3.* Part (b) holds. Use [[lin.skew.odd-kernel]]. The entries $p_i=\pm\operatorname{Pf}(A_i)$ are odd by
+  the second step, so $p\ne0$, and the solutions are its multiples.
+
+
+  *Step 4.* Part (c) holds. The matrix is
+
+  $$A=\begin{pmatrix}0&1&1&1&1\\-1&0&1&1&-1\\-1&-1&0&1&1\\-1&-1&-1&0&1\\-1&1&-1&-1&0\end{pmatrix}.$$
+
+  Each row gives $0$ with $x=(1,1,-3,3,-1)$. For the first row this is $1-3+3-1$, for the second $-1-3+3+1$, for
+  the third $-1-1+3-1$, for the fourth $-1-1+3-1$, and for the fifth $-1+1+3-3$. By (b) there are no other solutions
+  than the multiples. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/symplectic.yaml
+  original: true
+references: []
+solves: x.lin.skew.tournament
+requires:
+- atom: lin.skew.odd-kernel
+  capability: apply
+  reason: Write down the solution.
+- atom: comb.matchings.pfaffian
+  capability: apply
+  reason: Know the determinant as a square.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number of pairings of $1,\ldots,2m$ is odd.
+  title: An odd number
+- id: s2
+  output: Part (a) holds.
+  title: Even size
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Odd size
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The example
+  after:
+  - s3

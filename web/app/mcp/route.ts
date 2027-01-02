@@ -6,6 +6,7 @@ import { loadSkills } from "@modelcontextprotocol/server/ext/skills/node";
 import path from "node:path";
 import { door, PRIVATE, whose } from "../../lib/account/assistants";
 import { studyOf } from "../../lib/account/study";
+import { begin, failure } from "../../lib/diagnostics/probe";
 import { archeServer, type Desk } from "../../lib/mcp/server";
 
 export const maxDuration = 30;
@@ -15,11 +16,17 @@ let skills: ReturnType<typeof loadSkills> | undefined;
 const LONGEST = 64 * 1024;
 /** Stands in the list of tools before anybody has signed in, so that an assistant knows what it could ask for. */
 const closed: Desk = { study: () => Promise.reject(new Error("Nobody is signed in.")) };
+/**
+ * What was wrong with a request, in our own words, for the log. The message itself can quote what was asked, so it is not
+ * written down. Whatever is not in this list is taken for a fault of ours.
+ */
+const amiss = (message: string) =>
+  ([[/^subscriptions\/listen refused/, "asks to be told of changes"], [/^Unsupported Media Type|^Not Acceptable/, "not the right form"], [/^Rejected inbound request|^Unsupported protocol version/i, "against the protocol"], [/^Parse error|^Invalid Request/, "not readable"]] as const).find(([is]) => is.test(message))?.[1];
 const handler = createMcpHandler(async ({ authInfo }) => archeServer(authInfo ? { study: () => studyOf(authInfo.extra!.reader as string) } : door() ? closed : null, [await (skills ??= loadSkills(path.join(/*turbopackIgnore: true*/ process.cwd(), "lib", "mcp", "skills")))]), {
   maxRequestBodySize: LONGEST,
   // Nothing here changes while somebody listens.
   maxSubscriptions: 0,
-  onerror: (e) => console.error("mcp", e.name),
+  onerror: (e) => (amiss(e.message) ? console.warn("mcp", amiss(e.message)) : console.error("mcp", e.name)),
 });
 
 /**
@@ -48,7 +55,22 @@ function asksForReader(body: string): boolean {
   }
 }
 
-async function answer(request: Request): Promise<Response> {
+function answer(request: Request): Promise<Response> {
+  const end = begin("request");
+  const pending = handle(request);
+  // Return the original promise and leave the stream alone. The tool times its own completion.
+  if (end) void pending.then((response) => {
+    try {
+      const status = response.status;
+      if (request.signal.aborted) end("cancelled");
+      else if (status === 408 || status === 504) end("timeout");
+      else end(response.ok ? "ok" : status < 500 ? "refused" : "failed");
+    } catch { end("unknown"); }
+  }, (e) => end(failure(e)));
+  return pending;
+}
+
+async function handle(request: Request): Promise<Response> {
   if (tooMany(request)) return new Response("Too many requests. Try again in a minute.", { status: 429, headers: { "retry-after": "60" } });
   const at = door();
   if (!at || request.method !== "POST" || Number(request.headers.get("content-length")) > LONGEST) return handler.fetch(request);

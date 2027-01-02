@@ -13,3 +13,16 @@ source:
 refutes: grp.extensions.false-abelian-subgroup-of-finite-index-suffices
 references:
 - grp.extensions.commutators-depend-on-cosets
+requires:
+- atom: grp.zoo.infinite-dihedral
+  capability: read
+  reason: The witness takes $D_\infty$ with $r(k)=k+1$ and $s(k)=-k$, whose elements are the maps used in the computation.
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroup $\langle r\rangle$ has index $2$, which gives $D_\infty$ an abelian subgroup of finite index.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The elements $[s,r^t]=s r^t s^{-1} r^{-t}=r^{-2t}$ are computed with the commutator convention $[a,b]=aba^{-1}b^{-1}$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Since $G'$ contains every commutator, the infinitely many distinct elements $r^{-2t}$ force $G'$ to be infinite.

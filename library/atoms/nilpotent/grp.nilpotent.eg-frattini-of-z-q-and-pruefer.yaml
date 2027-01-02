@@ -21,3 +21,19 @@ references:
 - grp.foundations.subgroups-of-z
 - grp.nilpotent.frattini-subgroup
 - grp.zoo.pruefer-group-subgroups
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The values $\Phi(\mathbb{Z}) = \lbrace 0 \rbrace$ and $\Phi(\mathbb{Q}) = \mathbb{Q}$ use the definition of the Frattini subgroup as the intersection of maximal subgroups.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: The maximal subgroups of $\mathbb{Z}$ are read off as the $p\mathbb{Z}$ from the list of all subgroups $n\mathbb{Z}$.
+- atom: grp.foundations.q-no-maximal-subgroup
+  capability: apply
+  reason: The equality $\Phi(\mathbb{Q}) = \mathbb{Q}$ rests on the fact that $\mathbb{Q}$ has no maximal subgroup.
+- atom: grp.nilpotent.frattini-subgroup
+  capability: apply
+  reason: The conclusion that every rational number is a non-generator, illustrated by leaving out $1/n!$, uses this theorem.
+- atom: grp.zoo.pruefer-group-subgroups
+  capability: apply
+  reason: The proper subgroups $\langle 1/p^k \rangle$ of $C_{p^\infty}$ forming a chain are described by that theorem.

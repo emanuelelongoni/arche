@@ -24,6 +24,16 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: nt.digits.expansion
+  capability: apply
+  reason: The comparison of $\varphi(x)+\varphi(z)=2\varphi(y)$ uses that digits smaller than $2m$ give a unique expansion in base $2m$, and that uniqueness also proves injectivity of $\varphi$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The fibre count for the map $x\mapsto\sum x_i^2$ on the $m^d$ points is what yields a value attained at least $\frac{m^{d-2}}d$ times.
+- atom: top.dyadic.floor
+  capability: apply
+  reason: The integer choices $d=\lceil\sqrt{\ln N}\rceil$ and $m$ equal to the integer part of $\frac12N^{1/d}$ rely on the floor inequality.
 proves: nt.additive.behrend
 parts:
 - id: idea

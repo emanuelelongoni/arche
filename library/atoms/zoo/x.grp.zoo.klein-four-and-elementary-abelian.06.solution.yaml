@@ -18,6 +18,19 @@ references:
 - grp.zoo.eg-subgroups-of-c2-cubed
 - grp.zoo.elementary-abelian-subgroup-count
 - grp.zoo.elementary-abelian-subgroups-are-subspaces
+requires:
+- atom: grp.zoo.elementary-abelian-subgroups-are-subspaces
+  capability: apply
+  reason: The assertion that step (1) is true is exactly the lemma that subgroups of an elementary abelian group are subspaces.
+- atom: grp.zoo.elementary-abelian-subgroup-count
+  capability: apply
+  reason: The corrected number $7$ comes from this theorem's count of subgroups of $C_p^n$, which is evaluated here through $\binom{3}{2}_2$ and $42/6=7$.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The discussion of a subspace of dimension $2$, and of when such a subspace has a basis made of standard vectors, uses the notion of a basis of a vector space.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: The phrase stating that only three subspaces are spanned by two standard vectors uses the span of a set of vectors.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by exhibiting one subspace with no basis of standard vectors.

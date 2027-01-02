@@ -14,6 +14,19 @@ solves: x.grp.nilpotent.normaliser-condition.13
 techniques: []
 references:
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $Q=G/M$ supplies the group in which $x$ is chosen and whose order gives $[G:M]=p$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The argument uses that $Q=\langle x\rangle$ has order $m$, so the powers of the cyclic generator and the subgroups $\langle x^d\rangle$ are available.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The infinite-order alternative is excluded because $x^2\ne e$ and $x=x^{2k}$ would force $x^{2k-1}=e$.
+- atom: grp.foundations.order-of-power
+  capability: read
+  reason: For an order $m$ and a divisor $d$, the formula for the order of $x^d$ gives $\langle x^d\rangle$ an order strictly between $1$ and $m$.
 annotations:
   technique_note:
   - None from the registry. The step reads off the subgroups of a cyclic group.

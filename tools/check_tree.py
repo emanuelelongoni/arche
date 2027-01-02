@@ -30,6 +30,21 @@ def git(*args):
     return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout
 
 
+def contents(commit, paths):
+    """(path, bytes) of each file at the commit, or in the index, from one git process. A path that is gone is left out."""
+    with subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as process:
+        for path in paths:
+            process.stdin.write(f"{commit}:{path}\n".encode())
+            process.stdin.flush()
+            head = process.stdout.readline().split()
+            if head[-1] == b"missing":
+                continue
+            raw = process.stdout.read(int(head[-1]) + 1)[:-1]
+            if head[-2] == b"blob":
+                yield path, raw
+        process.stdin.close()
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--base", help="check the files changed since this commit, not the staged ones")
@@ -37,11 +52,11 @@ if __name__ == "__main__":
     names = git("diff", "--name-only", "--diff-filter=AM", args.base, "HEAD") if args.base else \
         git("diff", "--cached", "--name-only", "--diff-filter=AM")
     failed = False
-    for path in names.splitlines():
+    for path, raw in contents("HEAD" if args.base else "", names.splitlines()):
         try:
-            text = git("show", f"HEAD:{path}" if args.base else f":{path}")
-        except (subprocess.CalledProcessError, UnicodeDecodeError):
-            continue  # a binary file, or one that is gone
+            text = raw.decode()
+        except UnicodeDecodeError:
+            continue  # a binary file
         for problem in problems(path, text):
             print(f"{path}: {problem}")
             failed = True

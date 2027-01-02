@@ -25,6 +25,22 @@ references:
 - grp.extensions.irreducibles-of-abelian-groups
 - grp.extensions.maschke
 - tech.eigenspaces-of-commuting-maps-are-invariant
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: It tells us that the reducibility of $\rho$ means the existence of an invariant subspace other than $0$ and $\mathbb{C}^2$, which is the line $W$.
+- atom: grp.extensions.maschke
+  capability: apply
+  reason: Because $G$ is finite and $|G|$ is invertible in $\mathbb{C}$, this theorem produces the invariant complement $U$ of $W$ used in the basis $w,u$.
+- atom: grp.extensions.commuting-maps-common-eigenvector
+  capability: apply
+  reason: It gives a common eigenvector $v \ne 0$ for the commuting maps $\rho(g)$ when $\rho(G)$ is abelian, so that $\mathbb{C}v$ is invariant.
+- atom: grp.linear.eg-diagonal-matrices-not-central
+  capability: apply
+  reason: It says that diagonal matrices commute with one another, so the diagonal matrices of $\rho(g)$ in the basis $w,u$ commute and $\rho(G)$ is abelian.
+- atom: lin.channels.closed
+  capability: recognise
+  reason: The common-eigenvector lemma is applied over $\mathbb{C}$, which that entry says is algebraically closed.
 annotations:
   technique_note:
   - '[[tech.eigenspaces-of-commuting-maps-are-invariant]], for the second half. The first half applies

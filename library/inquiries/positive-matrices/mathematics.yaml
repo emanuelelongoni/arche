@@ -1,0 +1,207 @@
+# The mathematics that the text states in its own words and that no entry holds. The certificates are still to be written.
+- id: growth
+  place: The law "Every rule has a number"
+  claim: For a list of forbidden blocks over a finite alphabet that leaves rows of every length, the n-th root of the number a(n) of allowed rows tends
+    to its infimum, which is at least 1.
+  lean:
+    status: open
+    scope: To be written.
+- id: blocks-as-places
+  place: '"What must one remember?", after try enclosed'
+  claim: Let k >= 1 and let a rule over a finite alphabet be given by a finite list of forbidden blocks with at most k + 1 signs. For n >= k the allowed rows of n signs correspond one to one to the walks with n - k arrows,
+    where the places are the allowed blocks of k signs and the arrows are the allowed blocks of k + 1 signs.
+  lean:
+    status: open
+    scope: To be written.
+- id: crossroads
+  place: try crossroads
+  claim: For a finite directed graph the number of walks with n steps grows exponentially exactly if some place has two different first returns; otherwise
+    it is at most C (n + 1)^s with the number s of places.
+  lean:
+    status: open
+    scope: To be written.
+- id: bricks
+  place: The law "The law of the bricks" and try bricks
+  claim: Let k >= 1, let l_1, ..., l_k be positive whole numbers with the greatest common divisor 1 and let x be the positive number with the sum of x^(-l_i) equal to 1. The number b(n) of series
+    of bricks with the total length n satisfies c x^n <= b(n) <= x^n for all large n with a fixed c > 0.
+  lean:
+    status: open
+    scope: To be written.
+- id: brick-ends
+  place: '"What must one remember?", after the law of the bricks'
+  claim: Take finitely many bricks, at least one, whose positive lengths l_i have the greatest common divisor 1. If every row of bricks is allowed, different rows of bricks give different rows, and every allowed row is a row of bricks with at most B more signs
+    at each end, then the n-th roots of the number a(n) of allowed rows and of b(n) tend to the same number x, and the sum of x^(-l_i) is 1.
+  lean:
+    status: open
+    scope: To be written.
+- id: disc-ends
+  place: try discs
+  claim: For the rule of at least two and at most ten zeros between ones, with nothing said about the zeros at the ends, there are at most (n + 1)^2 x^n
+    + 1 allowed rows, where x > 1 has x^(-3) + ... + x^(-11) = 1, and the growth is x.
+  lean:
+    status: open
+    scope: To be written.
+- id: joined-words
+  place: '"Can one really use the freedom?", after try dictionary'
+  claim: If allowed words, as many as one likes, can always be joined by exactly B signs between each two, then for every R < log2(lambda) there is a
+    dictionary of words of one length that carries, with the joining signs, at least R bits for each sign.
+  lean:
+    status: open
+    scope: To be written.
+- id: dictionary
+  place: try dictionary
+  claim: The largest set of words of three signs without neighbouring ones that may follow each other in any order has three elements.
+  lean:
+    status: open
+    scope: To be written.
+- id: machine
+  place: try split and try read_back
+  claim: The machine with two places in the text writes two bits as three signs without two neighbouring ones, and each pair of bits is determined by its
+    word and the next one.
+  lean:
+    status: open
+    scope: To be written.
+- id: converse
+  place: try no_better
+  claim: Let a machine with finitely many places write p bits as q signs in each step, so that the rows are allowed by a rule with the growth lambda. If for every m >= 1 all pm bits are determined by the
+    qm signs and by the first and the last place of the whole run, then p <= q log2(lambda).
+  lean:
+    status: open
+    scope: To be written.
+- id: ceiling
+  place: try ceiling
+  claim: The mean surprise of a choice with N possibilities is at most log2 N, with equality only for equal chances.
+  lean:
+    status: open
+    scope: To be written.
+- id: coin
+  place: try best_coin
+  claim: For 0 <= p <= 1 the number (p log2(1/p) + (1 - p) log2(1/(1 - p)))/(1 + p) is at most log2 of the golden ratio, with equality only for p = (3 -
+    sqrt 5)/2. A term 0 log2(1/0) counts as 0.
+  lean:
+    status: open
+    scope: To be written.
+- id: freest
+  place: The law "The freest writer" and try same_proof
+  claim: Let M be irreducible with entries m_ij >= 0, Mv = rho v, v > 0. For every stochastic matrix q with q_ij = 0 where m_ij = 0 and every stationary
+    distribution of q the mean of log2(m_ij/q_ij) is at most log2 rho, with equality only for q_ij = m_ij v_j/(rho v_i).
+  lean:
+    status: open
+    scope: To be written.
+- id: tenth
+  place: try tenth
+  claim: The number of rows of n signs 0, 1 with at most n/10 pairs of neighbouring ones is at most C (rho(t) t^(-1/10))^n for 0 < t <= 1, with rho(t) =
+    (1 + t + sqrt((1 - t)^2 + 4))/2. The growth of this number is the least value of rho(t) t^(-1/10), about 1.908, taken at exactly one t, about 0.4749. The share of pairs
+    t rho'(t)/rho(t) grows with t.
+  lean:
+    status: open
+    scope: To be written.
+- id: cold
+  place: '"What if nothing is forbidden, but everything costs?", after try no_jump'
+  claim: For an irreducible pattern of arrows with real prices c_ij and the weights 2^(-h c_ij) the number -log2(rho)/h tends for h to infinity to the least
+    mean price of a round trip.
+  lean:
+    status: open
+    scope: To be written.
+- id: brackets
+  place: try three_choices and try three_again
+  claim: The number of allowed rows of n brackets of two kinds lies between 3^n and (n + 1) 3^n.
+  lean:
+    status: open
+    scope: To be written.
+- id: two-writers
+  place: try two_writers
+  claim: The two writers of the text have the mean surprise log2 3 for each sign in the limit, and the shares 2/3 and 1/3 of opening brackets.
+  lean:
+    status: open
+    scope: To be written.
+- id: never-closed
+  place: try two_writers
+  claim: With the chance 1, in the rows of the writer from the left the share of the opening brackets among the first n signs that are never closed tends to
+    1/2.
+  lean:
+    status: open
+    scope: To be written.
+- id: stationary-brackets
+  place: '"What if the memory has no end?", after the piece'
+  claim: If before the row infinitely many brackets are open, whose kinds are independent and fair, the rows of the writer from the left have a law that is
+    the same from every sign on, and it is the law of the writer who begins with nothing open and takes a fair coin there.
+  lean:
+    status: open
+    scope: To be written.
+- id: sheet-limit
+  place: '"What if there are neighbours above and below?", before try below'
+  claim: The mn-th root of a(m, n) tends to its infimum kappa when both sides grow, and the m-th root of rho_m tends to kappa when m grows.
+  lean:
+    status: open
+    scope: To be written.
+- id: sheet-below
+  place: try below
+  claim: For sheets without neighbouring ones the growth kappa for each square is at least rho_(2q+2)/rho_(2q+1), with the growths rho_m of the strips.
+  lean:
+    status: open
+    scope: To be written.
+- id: sheet-above
+  place: try above
+  claim: The growth kappa is at most the 2q-th root of the growth of tubes with the circumference 2q.
+  lean:
+    status: open
+    scope: To be written.
+- id: chessboards
+  place: '"What if there are neighbours above and below?", on freezing'
+  claim: If a pattern of 0 and 1 on the squares of the plane repeats itself in two independent directions and has no neighbouring ones, at most half of its squares are ones, and exactly half only for the two chessboards.
+  lean:
+    status: open
+    scope: To be written.
+- id: even
+  place: try even_ones
+  claim: For rows of the signs 0 and 1 the rule that between two consecutive zeros there is an even number of ones, with nothing said about the ones before the first and after the last zero, is given by no finite list of blocks, and its growth is the golden ratio.
+  lean:
+    status: open
+    scope: To be written.
+- id: dearest
+  place: try dearest
+  claim: Among the rules that forbid a single block of three signs the growth is about 1.839 for 000 and 111, about 1.755 for 010 and 101, and the golden
+    ratio for the four others.
+  lean:
+    status: open
+    scope: To be written.
+- id: connected-groups
+  place: '"What must one remember?"'
+  claim: For a table with entries 0 and 1 that has a round trip but whose places need not be connected, the growth of the number of walks is the largest of the eigenvalues of its
+    groups of connected places.
+  lean:
+    status: open
+    scope: To be written.
+- id: fair-walk
+  place: try fair_walk
+  claim: Let A be a finite irreducible matrix with entries 0 and 1, Av = rho v, uA = rho u, both positive, with uv = 1. With p_ij = a_ij v_j/(rho v_i)
+    a walk that stands at i takes each given way with n steps to j with the chance v_j/(v_i rho^n), and the only stationary distribution is u_i v_i.
+  lean:
+    status: open
+    scope: To be written.
+- id: no-jump
+  place: try no_jump
+  claim: If the positive entries of an irreducible table change smoothly and stay positive, and the zeros stay zeros, then rho and the kept vectors with the sum 1 change smoothly.
+  lean:
+    status: open
+    scope: To be written.
+- id: no-machine
+  place: try no_machine
+  claim: No machine with finitely many places allows exactly the rows of two kinds of fitting brackets.
+  lean:
+    status: open
+    scope: To be written.
+- id: row-decides
+  place: try row_decides
+  claim: A rule for rows with s places allows walks of every length if it allows a walk with s steps.
+  lean:
+    status: open
+    scope: To be written.
+- id: for-nothing
+  place: try for_nothing
+  claim: If a rule is given by a finite list of blocks, its places are connected and one forbids a further block that occurs in arbitrarily long allowed rows, the growth
+    becomes smaller, or no long rows are left. For places that are not connected this can fail.
+  lean:
+    status: open
+    scope: To be written.

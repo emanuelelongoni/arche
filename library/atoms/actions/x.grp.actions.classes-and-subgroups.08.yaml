@@ -19,3 +19,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The proof begins with $N \trianglelefteq G$ and its missing step must use normality.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The symbols $\mathrm{cl}_N(x)$ and $\mathrm{cl}_N(y)$ denote classes in the subgroup $N$, so conjugacy classes must be understood.

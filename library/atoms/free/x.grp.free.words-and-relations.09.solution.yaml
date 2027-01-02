@@ -19,6 +19,16 @@ references:
 - grp.free.false-identity-and-inverses-suffice
 - grp.free.false-latin-square-with-identity-is-a-group
 - tech.look-at-the-smallest-case
+requires:
+- atom: grp.foundations.neutral-element
+  capability: apply
+  reason: The computations $(aa)b=b$ and $a(ab)=e$, and the forced two-element table, use the two-sided identity $e$.
+- atom: grp.foundations.associativity
+  capability: apply
+  reason: The witness is nonassociative because $(aa)b=b$ while $a(ab)=e$, whereas the one- and two-element tables are checked to be associative.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: apply
+  reason: With two elements the forced rule $xx=e$ gives the table of $C_2$, a group, so no smaller table can serve.
 annotations:
   technique_note:
   - '[[tech.look-at-the-smallest-case]].'

@@ -25,6 +25,40 @@ references:
 - grp.series.composition-factors-of-symmetric-groups
 - x.grp.series.jordan-holder.01
 - x.grp.series.jordan-holder.10
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The answers list composition factors and composition length, whose meaning is defined there.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $\langle a\rangle$ has index $2$ in $\mathrm{Dic}_3$, so it is normal and gives the series used in part (a).
+- atom: grp.series.composition-factors-of-abelian-and-dihedral-groups
+  capability: apply
+  reason: For $\mathrm{Dic}_3$ of order $12=2\cdot2\cdot3$, this theorem gives one $C_p$ for each prime factor.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The order of $GL_2(\mathbb{F}_2)$ is computed by the order formula for $GL_n(\mathbb{F}_q)$.
+- atom: grp.series.composition-series-exists
+  capability: apply
+  reason: A group of order $6$ has a composition series, so its factors can be determined from their prime orders.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: A simple factor of order less than $60$ is abelian, since there is no non-abelian simple group below order $60$.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: A simple abelian group has prime order, so the factors of the group of order $6$ have prime order.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: The product of the prime-order composition factors must be $6$, giving $C_2$ and $C_3$.
+- atom: grp.zoo.gl2-f2-on-three-vectors
+  capability: apply
+  reason: The group $GL_2(\mathbb{F}_2)$ acts faithfully on its three non-zero vectors and is isomorphic to $S_3$.
+- atom: grp.series.composition-factors-of-products
+  capability: apply
+  reason: The product theorem combines the factors of the two direct factors in parts (c) and (d).
+- atom: grp.series.composition-factors-of-symmetric-groups
+  capability: apply
+  reason: This theorem supplies the factors $C_2,C_3,C_2,C_2$ of $S_4$, the factor $A_5$ of $A_5$, and the factors $C_2,C_3$ of $S_3$.
 annotations:
   technique_note:
   - None from the registry. Each part reads the factors off a normal subgroup and its quotient, or off

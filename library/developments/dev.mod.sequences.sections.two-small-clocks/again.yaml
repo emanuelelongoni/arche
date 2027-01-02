@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Look for a way back'
+  ask: 'A clock with twelve hours can be replaced by two with four and three hours, but one with eight not by two with four and two. What is missing in the second case?'
+  say: 'One needs an hour over the class $1$ that generates a clock as small as the clock of the classes. For twelve hours it is $4$, since it leaves the remainder $1$ modulo $3$ and $3 \cdot 4 = 0$. For eight hours one would need an odd hour $b$ with $2b = 0$, and there is none.'
+- part: 'Three ways to say it'
+  ask: 'Let $0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$ be a short exact sequence of modules with a section $s$. How does one write each element of $B$ as a pair?'
+  say: 'The element $s(g(b))$ is the chosen one in the class of $b$. So $g$ kills $b - s(g(b))$, and this is $f(a)$ for exactly one $a$. The pair is $(a, g(b))$. Because $s$ is linear, sums go to sums, and $b \mapsto a$ is a way back to the left.'
+- part: 'Clocks in general'
+  ask: 'Why does the clock with $mn$ hours not come apart into clocks with $m$ and with $n$ hours if $m$ and $n$ have a common factor greater than $1$?'
+  say: 'A section would send $1$ to an hour $b = 1 + nl$ with $nb = 0$ modulo $mn$. Then $m$ divides $b$, so $mk = 1 + nl$ for some integer $k$. A common factor of $m$ and $n$ would divide $1$.'
+- part: 'How many ways back?'
+  ask: 'How do two sections of the same short exact sequence $0 \to A \to B \to C \to 0$ of modules differ?'
+  say: 'Both choose an element from the same class, so their difference dies in $C$ and comes from $A$. It is a linear map from $C$ to $A$. Conversely one may add any such map to a section. So if there is one section, there are as many as there are linear maps from $C$ to $A$.'

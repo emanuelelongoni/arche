@@ -16,3 +16,10 @@ source:
   last: 404
 references:
 - grp.series.abelian-composition-series
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The example asserts that the displayed groups have no composition series, so the reader must know what a composition series of a group is.
+- atom: grp.series.abelian-composition-series
+  capability: apply
+  reason: The statement that each displayed abelian infinite group has no composition series is precisely the contrapositive of the theorem that an abelian group has a composition series exactly when it is finite.

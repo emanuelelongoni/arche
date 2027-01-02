@@ -25,6 +25,25 @@ references:
 - grp.permutations.a5-simple
 - grp.permutations.sign
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: The solution starts from the simplicity of $A_5$ and uses its order $60$.
+- atom: grp.homs.homs-from-simple
+  capability: apply
+  reason: Because $A_5$ is simple, every homomorphism out of it is injective or trivial, which drives both parts.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: An injection $A_5 \to S_4$ would give a subgroup of order $60$ in a group of order $24$, impossible by Lagrange.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: 'The sign gives the homomorphism $\operatorname{sgn} \circ f : A_5 \to \lbrace 1, -1 \rbrace$ and forces the image to consist of even permutations.'
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: The map $\operatorname{sgn} \circ f$ is again a homomorphism out of $A_5$ because a composite of homomorphisms is a homomorphism.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It identifies $A_5$ with the even permutations in $S_5$, so the trivial sign on the image gives $H \le A_5$.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]]: both parts, and the step with the sign, rest on the kernel of

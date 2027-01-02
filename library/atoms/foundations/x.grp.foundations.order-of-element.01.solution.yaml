@@ -16,6 +16,10 @@ solves: x.grp.foundations.order-of-element.01
 techniques: []
 references:
 - grp.foundations.order-of-power
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Both parts use $|g^k| = 30/\gcd(30, k)$ and $|h^k| = 18/\gcd(18, k)$ to read off the requested orders.
 annotations:
   technique_note:
   - None from the registry. The solution applies the formula for the order of a power and computes greatest common

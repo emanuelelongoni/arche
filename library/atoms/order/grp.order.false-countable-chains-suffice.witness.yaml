@@ -17,3 +17,22 @@ source:
 refutes: grp.order.false-countable-chains-suffice
 references:
 - grp.order.bourbaki-witt
+requires:
+- atom: logic.sets.ordinals
+  capability: read
+  reason: The witness uses $\omega_1$ as the ordered set of countable ordinals and uses the union of a set of ordinals as its supremum.
+- atom: logic.sets.omega-one
+  capability: read
+  reason: The object $\omega_1$ is the first uncountable ordinal, and every countable part of it is bounded.
+- atom: logic.sets.arithmetic
+  capability: read
+  reason: The map $f(\alpha)=\alpha+1$ and the inequality $\alpha<\alpha+1$ use successor addition of ordinals.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The hypothesis is verified on every countable chain $C$ of $\omega_1$.
+- atom: grp.order.supremum
+  capability: read
+  reason: The witness asserts that every countable chain has a supremum in $\omega_1$, namely the union of its members.
+- atom: set.size.countable-union
+  capability: apply
+  reason: The union of the countable chain $C$ is countable because it is a countable union of countable ordinals, once countable choice supplies enumerations.

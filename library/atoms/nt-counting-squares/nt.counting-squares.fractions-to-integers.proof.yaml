@@ -3,16 +3,16 @@ kind: proof
 cluster: nt-counting-squares
 status: draft
 title: A line through the nearest integer point
-gist: The line from a rational point of the sphere to the nearest integer point meets the sphere again in a point
-  with a smaller denominator.
+gist: The line from a rational point that is not integral to an integer point nearer than one meets the sphere again
+  in a point with a smaller denominator.
 body: |-
   *The idea*
 
-  A line that meets the sphere $x\cdot x=n$ in a rational point and passes through an integer point meets it again in a rational point. If the integer point is nearer than $1$, the denominator becomes smaller.
+  Let $n$ be an integer. A line that meets the sphere $x\cdot x=n$ in a rational point and passes through another point, with integer coordinates, meets it again in a rational point (the same one, if the line is a tangent). If the first point is not integral and the integer point is nearer than $1$, the denominator becomes smaller. One stops at an integral point.
 
   *The argument*
 
-  Let $t\ge1$ be the least integer for which there is $x\in\mathbb Z^k$ with $x\cdot x=t^2n$.
+  Let $k\le3$, and let the integer $n$ be a sum of $k$ squares of rational numbers. Let $t\ge1$ be the least integer for which there is $x\in\mathbb Z^k$ with $x\cdot x=t^2n$.
 
   *Step 1.* There is $y\in\mathbb Z^k$ for which $z=\frac xt-y$ satisfies $z\cdot z\le\frac k4<1$. Choose for each coordinate of $\frac xt$ a nearest integer. If $z=0$, then $n=y\cdot y$, and we are done. So let $z\ne0$.
 
@@ -30,6 +30,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: top.dyadic.floor
+  capability: apply
+  reason: Assigning to each coordinate of $\frac xt$ a nearest integer gives $z\cdot z\le\frac k4<1$.
+- atom: geo.motions.space
+  capability: apply
+  reason: The calculation of $x'\cdot x'$ and of $(ty-x)\cdot(ty-x)$ uses the bilinear Euclidean scalar product.
 proves: nt.counting-squares.fractions-to-integers
 parts:
 - id: idea

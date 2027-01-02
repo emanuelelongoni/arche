@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The question concerns the residues coprime to $n$ forming a group under multiplication modulo $n$ for $n=8,10,12$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: One of the two possible isomorphism types is the cyclic group $C_4$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The other possible isomorphism type is the Klein four-group $V_4$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The task asks in each case whether the unit group is isomorphic to $C_4$ or to $V_4$ and requests an isomorphism.

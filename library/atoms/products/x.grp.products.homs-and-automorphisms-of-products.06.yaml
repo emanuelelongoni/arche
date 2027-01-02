@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The problem asks for the order of each automorphism group.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The groups to be found and decomposed are automorphism groups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: All three given groups and the requested product descriptions use cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The given groups and the required product decompositions are direct products.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The requested product descriptions are allowed to include symmetric groups.

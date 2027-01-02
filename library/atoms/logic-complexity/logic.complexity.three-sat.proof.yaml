@@ -16,6 +16,19 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: logic.complexity.cook-levin
+  capability: apply
+  reason: The proof starts from SAT, whose NP-completeness is the theorem of Cook and Levin, and replaces every long clause by short clauses.
+- atom: logic.complexity.np
+  capability: apply
+  reason: The proof notes that 3-SAT lies in $\mathbf{NP}$ because the truth values of the variables are certificates.
+- atom: logic.complexity.np-facts
+  capability: apply
+  reason: The reduction to 3-SAT together with membership in NP yields the claim by the facts on NP-complete problems.
+- atom: logic.sentences.values
+  capability: apply
+  reason: The equivalence between $l_1\vee\cdots\vee l_r$ and the new clauses is checked from the truth values of the literals, their negations and their disjunctions.
 proves: logic.complexity.three-sat
 parts:
 - id: idea

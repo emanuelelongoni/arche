@@ -12,3 +12,13 @@ source:
   last: 359
 refutes: grp.pgroups.false-count-mod-p-squared
 references: []
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The first witness is $V_4 = C_2 \times C_2$, an elementary abelian $2$-group.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The count is of subgroups of order $2$ in $V_4$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Each counted subgroup has order $2$, which is what makes the number three relevant.

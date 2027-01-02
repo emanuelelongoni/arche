@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) asks for a non-abelian group, while commutativity is the property being avoided.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Both parts ask about commutators and whether every commutator is central.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Whether a commutator is central means whether it lies in the centre of the group.

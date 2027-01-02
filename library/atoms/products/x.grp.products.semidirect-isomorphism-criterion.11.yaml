@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups under examination are $C_8 \rtimes_t C_2$ with cyclic factor $C_8$.
+- atom: grp.homs.aut-of-cyclic
+  capability: read
+  reason: The parameters $t \in \lbrace 1, 3, 5, 7 \rbrace$ are multipliers defining automorphisms of $C_8$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The question concerns elements in the semidirect product $C_8 \rtimes_t C_2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The task counts elements of order $2$ and of order $4$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The final task is to show that no two of the four groups are isomorphic.

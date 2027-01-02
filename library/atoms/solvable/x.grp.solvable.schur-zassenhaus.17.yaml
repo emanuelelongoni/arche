@@ -13,3 +13,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The question assumes $H$ is a complement of the normal Hall subgroup $N$, so the notion of a complement is in use.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The subgroup $N$ is a Hall subgroup, so the reader needs the condition defining Hall subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis that $H$ is not normal in $G$ requires the definition of normality in the ambient group.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The asserted equality $N_G(H)=H$ is a statement about the normaliser of $H$ in $G$.

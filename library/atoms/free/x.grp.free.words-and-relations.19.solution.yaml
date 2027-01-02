@@ -36,6 +36,31 @@ references:
 - grp.zoo.v4-characterisation
 - tech.detect-in-a-concrete-model
 - tech.separate-existence-completeness-distinctness
+requires:
+- atom: grp.free.eg-q8-from-a-template
+  capability: apply
+  reason: Steps (i) to (iv) of the example give $c=ab$, $a^4=e$, $b^2=a^2$ and $ba=a^3b$, and its matrix model supplies the eight different values of $a^ib^j$.
+- atom: grp.free.model-gives-lower-bound
+  capability: apply
+  reason: With the eight words normal forms and their different values in $Q$, the theorem gives the onto map $f:Q\to H$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem identifies $H$ with $Q/\ker f$, so the order of $H$ divides $8$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $Q/\ker f$ has order given by the index of $\ker f$ in $Q$, so its order and hence that of $H$ is a divisor of $8$.
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: In the case $|H|=4$ the kernel has order $2$, and the fact that $-I$ is the only element of $Q$ of order $2$ forces it to be $\{I,-I\}$.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: Every $X\in Q$ has $X^2\in\{I,-I\}$, so when $|H|=4$ every element of $H$ squares to $e$, and the characterisation gives $H\cong V_4$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: For the model $V_4$ the text takes two nonidentity elements $a=x$, $b=y$ and $c=xy$, using that all squares are $e$ and the elements commute.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: When $|H|=2$ the corollary identifies $H$ as $C_2$, while $|H|=1$ is $C_1$.
 annotations:
   technique_note:
   - '[[tech.detect-in-a-concrete-model]], [[tech.separate-existence-completeness-distinctness]].'

@@ -16,6 +16,25 @@ solves: x.grp.sylow.sylow-subgroups.07
 techniques: []
 references:
 - grp.sylow.first-facts
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The counterexample takes $G=S_3$ and uses a transposition as a $2$-subgroup of $S_3$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The example uses $A_3$ inside $S_3$ and the fact that $|A_3|=3$ is odd.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: An odd group of order $3$ has no nontrivial $2$-subgroup by Lagrange's theorem.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The solution identifies the trivial subgroup as the only $2$-subgroup of $A_3$ and a subgroup of order $2$ as a $2$-subgroup of $S_3$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The example shows that the trivial subgroup is not a Sylow $2$-subgroup of $S_3$ because a larger $2$-subgroup contains it.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: In part (b) the facts about containment and maximality of Sylow subgroups control both inclusions between the two Sylow sets.
 annotations:
   technique_note:
   - None from the registry. Part (b) passes between maximality in $H$ and in $G$ using the first facts.

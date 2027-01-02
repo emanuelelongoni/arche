@@ -12,3 +12,10 @@ source:
   last: 551
 references:
 - grp.foundations.coprime-factorisation
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statement mentions elements of orders $mn$, $m$ and $n$, so the order of an element is needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The two factors are required to commute, so the definition of commuting elements is needed.

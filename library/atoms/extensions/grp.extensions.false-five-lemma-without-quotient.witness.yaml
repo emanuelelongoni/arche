@@ -12,3 +12,19 @@ source:
   last: 394
 refutes: grp.extensions.false-five-lemma-without-quotient
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The map $\theta$ is defined on $V_4$ by its values on $e,t,n,tn$.
+- atom: grp.extensions.extension
+  capability: read
+  reason: The maps $\iota$ and $\pi$ belong to the extension structure that the witness keeps unchanged.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $\theta$, the projection onto the first factor, is asserted to be a homomorphism.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: The fact that a factor projection is a homomorphism is used when $\theta$ is identified as the projection onto the first factor.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The equality $\theta(t)=e$ together with the failure of injectivity shows that $\theta$ is not an isomorphism.

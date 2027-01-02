@@ -13,3 +13,10 @@ source:
 references:
 - grp.homs.inverse-of-isomorphism
 - grp.order.order-isomorphism
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The claim concerns a bijection between two partially ordered sets, so the definition of a partial order is needed.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The claim uses the condition that a bijection preserves the order and asks whether its inverse also preserves the order.

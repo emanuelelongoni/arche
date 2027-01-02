@@ -31,6 +31,31 @@ references:
 - grp.zoo.q8
 - grp.zoo.v4
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) shows $ij \ne ji$ makes the group not abelian, while part (b) uses abelian to say every element commutes with all.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The conclusion that $-1$ is the only involution in the quaternion group uses the definition as an element of order $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The computations that $-1$ has order $2$ and that $\pm i, \pm j, \pm k$ have order $4$ use the definition of order.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (a) uses the quaternion group with $i^2 = j^2 = k^2 = -1$ and $ij = k$, $ji = -k$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (b) uses that the Klein four-group is abelian and has three involutions.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (d) uses the three transpositions of $S_3$ and products such as $(1\,2)(2\,3) = (1\,2\,3)$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Part (c) computes $|c^{-1}| = 4/\gcd(4, -1) = 4$ from the order-of-a-power formula.
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: Part (e) excludes even finite groups with exactly two involutions because the number of involutions is odd.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

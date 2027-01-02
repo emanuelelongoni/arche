@@ -16,3 +16,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: For each listed group and for $p = 2$ and $p = 3$ the question asks about a Sylow $p$-subgroup $P$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The requested order of $N_G(P)$ is the order of the normaliser of that Sylow subgroup.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question asks whether $P$ lies in the centre of $N_G(P)$.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: The last of the three requests asks whether $G$ has a normal $p$-complement.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_{12}$ and $C_2 \times C_6$ are introduced using cyclic groups, so the notation for cyclic groups is needed.

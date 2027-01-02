@@ -12,3 +12,10 @@ source:
   last: 442
 refutes: grp.homs.false-monotone-bijection-inverse-monotone
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The two rules $\le_1$ and $\le_2$ on $X$ are checked as partial orders using the definition of a poset.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The identity map preserves the order because every relation $x \le_1 y$ is also a relation $x \le_2 y$.

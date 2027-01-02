@@ -14,3 +14,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The statement concerns a homomorphism $f:G\to H$ and the kernel $\ker f$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It asks whether $A$ and $f(A)$ are normal subgroups.

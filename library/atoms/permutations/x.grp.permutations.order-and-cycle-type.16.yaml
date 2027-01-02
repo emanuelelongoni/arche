@@ -16,3 +16,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The first requested output is the cycle type of the shuffle permutation, exactly the multiplicity data defined there.
+- atom: grp.foundations.order-of-element
+  capability: recognise
+  reason: The least number of shuffles restoring every position is the order of this permutation.

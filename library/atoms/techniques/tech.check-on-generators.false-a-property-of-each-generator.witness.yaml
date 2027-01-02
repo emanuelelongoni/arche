@@ -14,6 +14,16 @@ refutes: tech.check-on-generators.false-a-property-of-each-generator
 references:
 - grp.foundations.false-torsion-elements-form-subgroup
 - grp.zoo.infinite-dihedral
+requires:
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: It gives that the transpositions $(1\,2)$ and $(2\,3)$ generate $S_3$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The cycle type gives $(1\,2)$ and $(2\,3)$ order $2$, while $(1\,2)(2\,3)=(1\,2\,3)$ has order $3$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The cycle notation and composition are used to compute $(1\,2)(2\,3)=(1\,2\,3)$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B36.lean
   declaration: Arche.Lessons.Sol.L8.B36.property_of_generators

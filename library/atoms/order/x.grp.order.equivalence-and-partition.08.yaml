@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Parts (a) to (c) use the right cosets $Hx$ and the left cosets of $H$.
+- atom: grp.cosets.coset-partitions
+  capability: read
+  reason: Parts (b) and (c) compare the two partitions of the group into left and right cosets.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Part (a) asks to show that a certain condition defines an equivalence relation and identifies its classes.
+- atom: grp.order.partition
+  capability: read
+  reason: Parts (b) and (c) compare partitions and count their blocks.

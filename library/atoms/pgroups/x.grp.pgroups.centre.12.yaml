@@ -15,3 +15,28 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proof contains $Z(G)$ and writes $x \notin Z(G)$, so the centre's definition is needed to read both.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The proof works with $C_G(x)$ and its order, so the definition of a centraliser is needed.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The conclusion speaks of the class of $x$ and its size, so conjugacy classes must be understood.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The step saying that both orders are powers of $p$ and that $|Z(G)|$ divides $|C_G(x)|$ uses Lagrange's theorem for the subgroups $Z(G)$ and $C_G(x)$.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The formula calculating the class size as $p^n/|C_G(x)|$ is the finite class-size formula.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The proof inserts $|Z(G)| \ge p$, which is the nontrivial-centre result for a group of order $p^n$.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: The proof states that $C_G(x)$ is a subgroup before Lagrange's theorem can be applied to it.
+- atom: grp.cosets.centraliser-sandwich
+  capability: apply
+  reason: The proof states that $Z(G)$ is contained in $C_G(x)$, a fact about centralisers and the centre.

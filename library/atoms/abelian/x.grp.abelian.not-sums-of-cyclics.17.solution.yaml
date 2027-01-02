@@ -63,6 +63,37 @@ references:
 - tech.bezout-on-exponents
 - tech.distinguish-by-an-invariant
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The checks $0 = 0/1 \in R$, $-(a/b) = (-a)/b$ and $a/b + c/d = (a \cdot l/b + c \cdot l/d)/l \in R$ apply the subgroup tests.
+- atom: nt.primes.infinite
+  capability: apply
+  reason: For a denominator $b$ the proof needs a prime $q \nmid b$, which the infinitude of primes supplies.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: The description of $\langle a/b \rangle$ as the rationals $ka/b$ uses the generated cyclic subgroup.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: The conclusion $R \not\cong \mathbb{Z}$ and the check $\varphi(p^kA) = p^kA'$ use the definition of an isomorphism of groups.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: The definitions of $pR$, $p^k A$ and $h_p(a)$ use powers in an abelian group.
+- atom: nt.division.exponent
+  capability: apply
+  reason: The proof writes $m = p^v m'$ and uses the exponents $v_p(m)$ and $v_p(n)$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The step from $\gcd(m', p^{j-v}) = 1$ to $sm' + tp^{j-v} = 1$ uses Bézout's identity.
+- atom: grp.foundations.torsion
+  capability: apply
+  reason: Torsion-freeness of $A$ lets $p^v(m'a - p^{j-v}d) = 0$ be cancelled to $m'a = p^{j-v}d$.
+- atom: grp.abelian.finitely-generated-subgroups-of-q
+  capability: apply
+  reason: The existence of $m, n$ with $ma = nb$ for elements of a subgroup of $\mathbb{Q}$ is quoted from part 2 of that theorem.
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: Calling two sequences equivalent and taking the equivalence class attached to $A$ uses the notion of an equivalence relation and its classes.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]], [[tech.study-the-nth-power-map]], [[tech.bezout-on-exponents]]

@@ -23,6 +23,25 @@ references:
 - grp.zoo.q8-minimal-permutation-degree
 - grp.zoo.q8-subgroup-lattice
 - tech.let-the-group-act
+requires:
+- atom: grp.zoo.q8
+  capability: apply
+  reason: The quaternion group $Q_8$ has eight elements, as used when the orbit-stabiliser conclusion bounds the size of the set $X$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: Step A applies the subgroup lattice to each stabiliser, so the fact supplied there about non-trivial subgroups of $Q_8$ is used.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Step B uses the finite orbit-stabiliser formula with trivial stabiliser to obtain the size of the orbit.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: The faithful-action setup and the contradiction in D use the definition of a faithful action, whereby no element other than the identity fixes every point.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: Step A places an element in every point stabiliser and step B uses a trivial stabiliser, so the definition of point stabiliser is needed.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: Step B speaks of the orbit of a point and its size, so the notion of orbit under the action is used.
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]]: the embedding is read as an action, and the question becomes one about stabilisers

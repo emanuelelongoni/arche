@@ -34,6 +34,8 @@ export async function DELETE(request: Request) {
         db`delete from study_reviews where reader = ${who.id}`,
         db`delete from study_handwriting where reader = ${who.id}`,
         db`delete from study_assistants where reader = ${who.id}`,
+        db`delete from study_editorial where reader = ${who.id}`,
+        db`delete from study_editors where email = ${who.email.toLowerCase()}`,
         db`delete from study_readers where reader = ${who.id}`,
       ]);
     await empty();

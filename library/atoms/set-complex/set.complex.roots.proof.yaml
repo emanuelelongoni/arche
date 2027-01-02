@@ -1,0 +1,58 @@
+id: set.complex.roots.proof
+kind: proof
+cluster: set-complex
+status: draft
+title: Divide the angle
+gist: For $w\ne0$ take the positive $n$-th root of its length, and divide each possible angle of $w$ by $n$. This gives exactly $n$
+  different directions.
+body: |-
+  *The argument*
+
+  *Step 1.* The solutions of $z^n=1$ are the powers of $\zeta$. If $z^n=1$, then $|z|^n=1$, so $|z|=1$. If $\psi$ is the angle of $z$, then $n\psi$ is a number $k$ of whole turns by [[set.complex.turn]], so $\psi$ is $k$ times an $n$-th of a whole turn and $z=\zeta^k$. Conversely $(\zeta^k)^n=(\zeta^n)^k=1$. The powers $\zeta^k$ and $\zeta^l$ are equal exactly if $k-l$ is a multiple of $n$, because only then the angles differ by whole turns. So there are $n$ solutions.
+
+  *Step 2.* Every $w\ne0$ has exactly $n$ roots. The number $z_0$ has $|z_0|^n=|w|$, and $n$ times its angle is $\varphi$. So $z_0^n=w$. For $z\ne0$ we have $z^n=w$ exactly if $\bigl(\frac z{z_0}\bigr)^n=1$, and $0$ is no solution. So the solutions are the $\zeta^kz_0$. Each arises from the one before by an $n$-th of a whole turn about $0$. So for $n\ge3$ they are the corners of a regular polygon.
+
+  *Step 3.* For $n\ge2$ the $n$-th roots of unity have the sum $0$. Let $s=1+\zeta+\cdots+\zeta^{n-1}$ with $n\ge2$. Multiplying by $\zeta$ only moves each term to the next place, and the last one to the first. So $\zeta s=s$, that is $(\zeta-1)s=0$. As $\zeta\ne1$, we have $s=0$.
+
+  *Step 4.* The number $\zeta^k$ needs $\frac n{\gcd(k,n)}$ steps. By Step 1 $\zeta^{km}=1$ exactly if $n$ divides $km$. Divide by $g=\gcd(k,n)$. Then $\frac ng$ has to divide $\frac kg\,m$, and because $\frac ng$ and $\frac kg$ have no common divisor greater than $1$, it has to divide $m$.
+
+  *Step 5.* Quadratic equations can be solved. By Step 2 there is an $s$ with $s^2=b^2-4ac$, and $s=0$ if this number is $0$. Since $a\ne0$, the equation says the same as $(2az+b)^2=b^2-4ac=s^2$, that is, $(2az+b-s)(2az+b+s)=0$. A product is $0$ only if a factor is $0$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/quarter-turns.yaml
+  original: true
+references: []
+proves: set.complex.roots
+requires:
+- atom: set.complex.turn
+  capability: apply
+  reason: Lengths are multiplied and angles are added.
+- atom: set.complex.field
+  capability: apply
+  reason: A product is $0$ only if one factor is $0$, because one can divide.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Roots of one
+  output: The solutions of $z^n=1$ are the powers of $\zeta$.
+- id: s2
+  title: Roots of any number
+  output: Every $w\ne0$ has exactly $n$ roots.
+  after:
+  - s1
+- id: s3
+  title: The sum
+  output: For $n\ge2$ the $n$-th roots of unity have the sum $0$.
+  after:
+  - s1
+- id: s4
+  title: When a turn returns
+  output: The number $\zeta^k$ needs $\frac n{\gcd(k,n)}$ steps.
+  after:
+  - s1
+- id: s5
+  title: Quadratic equations
+  output: Quadratic equations can be solved.
+  after:
+  - s2

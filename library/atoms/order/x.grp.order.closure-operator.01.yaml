@@ -15,3 +15,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.closed-under-intersections
+  capability: read
+  reason: The question asks whether ten families are intersection-closed with the empty subfamily's intersection taken to be the whole set, exactly the notion defined there.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The family in (b) consists of the normal subgroups of $G$, so the definition of a normal subgroup is needed to identify its members.
+- atom: grp.cosets.index
+  capability: read
+  reason: The family in (f) consists of the subgroups of finite index in $\mathbb{Z}$, so the meaning of the index of a subgroup is needed.
+- atom: grp.order.poset
+  capability: read
+  reason: The families in (h) and (i) are transitive relations and partial orders on a set, so the order properties and the definition of a partial order are needed.
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: The family in (j) consists of the down-sets of a poset $P$, whose definition is supplied there.

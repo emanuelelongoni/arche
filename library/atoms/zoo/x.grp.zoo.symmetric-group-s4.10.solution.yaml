@@ -20,6 +20,25 @@ references:
 - grp.zoo.s3
 - grp.zoo.s4-normal-series
 - tech.build-normal-subgroups-from-classes
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The judgment of line (G) uses that $S_4'$ contains all commutators, so having generators that are commutators shows only $A_4 \le S_4'$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Line (C) is checked from the commutator definition, and line (F) is refuted by examining $x y x^{-1} y^{-1}$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The judgment of line (A) uses that an abelian quotient forces the derived subgroup inside it, while the judgment of line (B) uses that $S_4'$ is normal.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The assessment that line (A) stands alone uses the quotient by $A_4$ being an abelian group.
+- atom: grp.zoo.s4-normal-series
+  capability: apply
+  reason: It gives the exhaustive list $1$, $V$, $A_4$, $S_4$ of normal subgroups of $S_4$, which supplies the possibilities used when judging lines (B) and (D).
+- atom: grp.permutations.sign
+  capability: apply
+  reason: It gives the sign expression for a commutator as $+1$, while transpositions are odd, so line (F) is false.
 annotations:
   technique_note:
   - '[[tech.build-normal-subgroups-from-classes]]: line B rests on the list of normal subgroups, which was found

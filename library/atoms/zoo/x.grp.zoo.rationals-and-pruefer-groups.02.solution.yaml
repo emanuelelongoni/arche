@@ -21,6 +21,16 @@ techniques: []
 references:
 - grp.zoo.cn
 - grp.zoo.q-mod-z-torsion
+requires:
+- atom: grp.zoo.q-mod-z-torsion
+  capability: apply
+  reason: Part 1 gives that the order of a class is the reduced denominator of a representative, and the finite subgroups of $\mathbb{Q}/\mathbb{Z}$ identify the subgroup $\langle\overline{1/4}\rangle$.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: apply
+  reason: The addition $\overline{7/12}+\overline{5/18}=\overline{31/36}$ in part (d) uses the group operation on $\mathbb{Q}/\mathbb{Z}$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroup of order $4$ is written as $\langle\overline{1/4}\rangle$ and its four elements are listed.
 annotations:
   technique_note:
   - None from the registry. Each part reads off a reduced denominator.

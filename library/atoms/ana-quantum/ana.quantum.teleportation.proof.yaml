@@ -23,6 +23,25 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.quantum.state
+  capability: apply
+  reason: Outcome probabilities are squared coefficient lengths, and a mixed state is handled as a weighted sum of pure states.
+- atom: ana.quantum.eg-qubit
+  capability: read
+  reason: The proof uses the matrices $X$ and $Z$ and the Bell vector $\Phi$ defined there.
+- atom: lin.multilinear.tensor-basis
+  capability: apply
+  reason: The qubit is tensored with the Bell state and expanded in the basis $B_j$ of a tensor product and in a triple tensor product.
+- atom: lin.bilinear.maps
+  capability: apply
+  reason: The operators $U_j$ acting on the first tensor factor are used.
+- atom: lin.spectral.adjoint
+  capability: apply
+  reason: The inner-product computation uses the adjoint $U_j^*$ and the trace.
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: The trace calculation uses that $U_j^*U_j=1$ and that the listed matrices have trace zero.
 proves: ana.quantum.teleportation
 parts:
 - id: idea

@@ -9,6 +9,13 @@ source:
   first: 183
   last: 185
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The definition of $A_n$ supplies the group of even permutations in the statement and the stated order $12$ of $A_4$.
+- atom: grp.cosets.index-two-subgroup
+  capability: read
+  reason: The definition of a subgroup of index $2$ explains the kind of subgroup whose absence is asserted for every $A_n$.
 relations:
 - relation: generalises
   target: grp.permutations.a4-no-subgroup-of-order-6

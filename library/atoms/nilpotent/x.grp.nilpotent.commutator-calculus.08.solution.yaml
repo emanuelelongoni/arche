@@ -19,6 +19,22 @@ references:
 - grp.nilpotent.lower-against-upper
 - grp.nilpotent.three-subgroups-lemma
 - tech.rotate-with-three-subgroups-lemma
+requires:
+- atom: grp.nilpotent.three-subgroups-lemma
+  capability: apply
+  reason: Applying it to $K,H,K$ turns $[K,H,K]=[H,K,K]=1$ into $[K',H]=1$.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: Part 1 gives $[K,H]=[H,K]$ and part 4 turns $[K',H]=1$ into commutation of every element of $K'$ with every element of $H$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The identification $[K,K,H]=[K',H]$ uses $K'=[K,K]$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion of part (b) that $K'$ consists of central elements uses the definition of the centre.
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: The inequalities $[G,Z_2]\le Z_1$ and $[Z_1,Z_2]=1$ come from the definition of the upper central series and make $[G,Z_2,Z_2]=1$.
 annotations:
   technique_note:
   - '[[tech.rotate-with-three-subgroups-lemma]].'

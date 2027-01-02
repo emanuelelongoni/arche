@@ -35,3 +35,28 @@ references:
 - grp.nilpotent.eg-s3-a4-s4-three-ways
 - grp.nilpotent.p-nilpotent-for-all-p
 - grp.products.order-in-product
+requires:
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The table of orders in $C_3\times D_4$ is computed from the rule that the order of a pair is the least common multiple of the coordinate orders.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Case 2 studies $S_4$, its Sylow subgroups and its permutations.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: The text quotes the three Sylow $2$-subgroups and four Sylow $3$-subgroups of $S_4$ from this theorem.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The prompt and the comparison ask whether each group is nilpotent and use nilpotency of the two cases.
+- atom: grp.nilpotent.eg-s3-a4-s4-three-ways
+  capability: apply
+  reason: It gives the stated reason that $S_4$ is not nilpotent by its trivial centre.
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: The argument that $C_3\times D_4$ is nilpotent begins because its Sylow subgroups are a $3$-group and a $2$-group, each nilpotent.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: The direct product of the nilpotent $3$-group and $2$-group is again nilpotent, which gives the nilpotency of $C_3\times D_4$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Each Sylow subgroup of $C_3\times D_4$ is concluded to be normal from being the only one of its prime.

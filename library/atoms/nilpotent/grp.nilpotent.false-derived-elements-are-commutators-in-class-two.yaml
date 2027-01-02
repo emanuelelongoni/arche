@@ -11,3 +11,13 @@ source:
   first: 446
   last: 462
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Class $2$ is the case of nilpotency class two, so the definition of nilpotent group and its class is needed.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The claim says every element of $G'$ is a commutator, so the definition of the commutator of two elements is used.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The expression $G'$ denotes the derived subgroup, so its definition is needed.

@@ -23,3 +23,10 @@ source_proof_group:
 - grp.sylow.no-simple-below-60.proof-by-families
 references:
 - grp.sylow.false-every-test-passed-means-simple
+requires:
+- atom: grp.sylow.no-simple-below-60.proof-order-by-order
+  capability: read
+  reason: The first half of the comparison describes the algorithm, its table and its factorial step in the order-by-order proof.
+- atom: grp.sylow.no-simple-below-60.proof-by-families
+  capability: read
+  reason: The second half contrasts family shapes, named normal subgroups and the overlap $D$ in the family-by-family proof.

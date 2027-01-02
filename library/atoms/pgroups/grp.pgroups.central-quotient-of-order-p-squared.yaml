@@ -15,6 +15,37 @@ source:
   first: 182
   last: 190
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: 'The hypothesis is on $[G : Z(G)]$, and $Z(G)$ intervenes throughout.'
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The hypothesis $[G : Z(G)] = p^2$ is a condition on the index of the centre.'
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The statements concern the quotient groups $G/Z(G)$ and the quotient by it.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The quotient is identified with $C_p \times C_p$, where $C_p$ is cyclic of order $p$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The product $C_p \times C_p$ in part 1 is the direct product of two groups.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part 1 speaks of $G'$ and its inclusion in $Z(G)$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Part 2 says that every element of $G'$ is a commutator, using the definition of a commutator.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part 3 states that the conjugacy class of $x$ is the coset $xG'$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The set $xG'$ and the other sets called cosets are cosets as defined there.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The formula $G/Z(G) \cong C_p \times C_p$ uses the notion of isomorphism of groups.
 relations:
 - relation: generalises
   target: grp.pgroups.non-abelian-order-p-cubed-shape

@@ -28,6 +28,28 @@ references:
 - tech.act-on-itself-by-translation
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.track-a-parity-invariant
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies the element $t$ of order $2$.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Cayley's theorem supplies the injective homomorphism $\lambda:G\to\operatorname{Sym}(G)$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign of the product of $m$ disjoint transpositions is $(-1)^m=-1$ by the theorem on the sign.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel $K$ is normal and gives the quotient $G/K$ used afterwards.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index $2$ of $K$ gives $|K|=m$ from $|G|=2m$ by Lagrange's theorem.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The quotient $G/K$ has order $2$, so it is abelian by the theorem on groups of prime order.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Part 3 of the closure theorem gives solvability of $G$ from the solvable kernel $K$ and abelian quotient $G/K$.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]], [[tech.track-a-parity-invariant]], [[tech.assemble-from-normal-subgroup-and-quotient]].'

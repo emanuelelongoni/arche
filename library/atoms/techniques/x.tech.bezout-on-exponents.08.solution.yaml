@@ -25,6 +25,25 @@ references:
 - grp.permutations.power-of-a-cycle
 - grp.permutations.squares-in-sn
 - tech.bezout-on-exponents
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives the order $15$ from the cycle lengths $5$ and $3$ and is the order calculation behind the displayed square of a power.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The order $15$ means that powers may be reduced modulo $15$, which turns the sixteenth power into the original permutation.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: They turn the square of the eighth power into the sixteenth power and let a third power be taken cycle by cycle.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: It gives the displayed decomposition of the eighth power and says how many cycles of which length the third power of a cycle has.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: It decomposes any candidate permutation into disjoint cycles, so the cycles of its third power can be read one cycle at a time.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: Commuting disjoint cycles let a third power act on each cycle separately, which is why the cycles of the cube arise from the original cycles.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]] in (a). In (b) none from the registry: it reads the cycles of $\tau^3$

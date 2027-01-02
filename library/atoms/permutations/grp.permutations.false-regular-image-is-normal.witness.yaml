@@ -14,3 +14,16 @@ refutes: grp.permutations.false-regular-image-is-normal
 references:
 - grp.permutations.conjugation-relabels
 - grp.permutations.klein-four-in-s4
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The definition of a cyclic group supplies $C_4$ with its generator $x$ and elements $e, x, x^2, x^3$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The cycle notation supplies the permutations $(1\,2\,3\,4)$ and $(1\,3)(2\,4)$ displayed in $\lambda(C_4)$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The rule for conjugating a permutation gives that conjugating $(1\,2\,3\,4)$ by $(1\,2)$ relabels its entries and yields $(1\,3\,4\,2)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The definition of normality shows that a conjugate $(1\,3\,4\,2)$ not in $\lambda(C_4)$ means $\lambda(C_4)$ is not normal.

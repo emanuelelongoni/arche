@@ -13,6 +13,19 @@ source:
   first: 226
   last: 232
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The theorem forms $G\times C_m$ and $H\times C_m$ and compares them, so the direct product of groups is needed.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The factor $C_m$ is a cyclic group of order $m$, and its role in $G\times C_m$ must be understood.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The hypothesis $G\times C_m\cong H\times C_m$ and the conclusion $G\cong H$ use the notion of isomorphic groups.
+- atom: grp.classification.order-statistics
+  capability: read
+  reason: The notation $\operatorname{gnu}(n)$ for the number of isomorphism classes of groups of order $n$ is defined there.
 relations:
 - relation: uses
   target: grp.products.cancellation

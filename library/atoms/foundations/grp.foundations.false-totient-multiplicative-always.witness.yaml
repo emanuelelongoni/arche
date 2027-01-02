@@ -12,6 +12,10 @@ source:
   last: 400
 refutes: grp.foundations.false-totient-multiplicative-always
 references: []
+requires:
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The first counterexample evaluates Euler's function at $4$ and at $2$, so the definition of this counting function is needed to check the values.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B09.lean
   declaration: Arche.Lessons.Sol.L1.B09.totient_not_multiplicative

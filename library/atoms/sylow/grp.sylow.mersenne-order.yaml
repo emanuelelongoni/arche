@@ -12,6 +12,16 @@ source:
   last: 193
 references:
 - grp.sylow.order-12
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The numbers $n_q$ and $n_2$ count Sylow subgroups, so the definition of Sylow subgroup is needed.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The theorem speaks of $n_q$ and $n_2$ and their possible values, so the notation and basic counting restrictions are required.
+- atom: grp.sylow.normal-iff-unique
+  capability: read
+  reason: The final sentence that $G$ has a normal Sylow subgroup follows from the values being $1$, using that normal equals unique for Sylow subgroups.
 relations:
 - relation: generalises
   target: grp.sylow.order-12

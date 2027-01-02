@@ -17,3 +17,16 @@ source:
 references:
 - grp.homs.hom-preserves-structure
 - grp.homs.inversion-automorphism
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The example starts with an automorphism $f$ of $\mathbb{Z}$ and concludes the structure of $Aut(\mathbb{Z})$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The rule $f(n)=nm$ for every integer $n$ follows because a homomorphism carries integer multiples to integer multiples.
+- atom: grp.homs.inversion-automorphism
+  capability: apply
+  reason: The map $n\mapsto-n$ is an automorphism because inversion is an automorphism of an abelian group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The identification of the two automorphisms with $C_2$ uses the cyclic group of order $2$.

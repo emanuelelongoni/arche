@@ -1,0 +1,70 @@
+/* The circle and its lines, for the readings on functions of cos t and sin t. */
+.art .chord-a,
+.art .chord-b,
+.art .chord-own,
+.art .curve-all {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art .chord-a {
+  stroke: var(--canopy);
+}
+.art .chord-b {
+  stroke: var(--other);
+}
+.art .chord-own {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-dasharray: 2 7;
+}
+.art .curve-all {
+  stroke: var(--ink-4);
+  stroke-width: 7;
+  opacity: 0.45;
+}
+.circleduo {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+}
+.circleduo + .choose {
+  margin-top: 14px;
+}
+.rings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+.rings .art {
+  margin: 0;
+}
+.rings figure {
+  margin: 0;
+  text-align: center;
+}
+.rings [role="button"] {
+  cursor: pointer;
+}
+.rings [role="button"]:focus-visible .hit {
+  stroke: var(--moss);
+  stroke-width: 3;
+}
+.heights td,
+.heights th {
+  padding: 6px 18px 6px 0;
+  text-align: left;
+}
+@media (max-width: 999.98px) {
+  .circleduo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .circleduo > .art:first-child {
+    max-width: 380px;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 700px) {
+  .rings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

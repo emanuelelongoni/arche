@@ -11,7 +11,7 @@ piles:
     marks: {purpose: both-orders, capability: apply, about: [ana.exchange.limits, ana.exchange.false-iterated], needs: [],
       world: tables, load: 1, belief: The order never matters.}
     form: numbers
-    question: Calculate the limits in the given order.
+    question: Calculate the limits in the given order. Here $m$ and $n$ run through $1, 2, 3, \dots$
     rows:
     - '$\frac{2m + n}{m + n}$: first $n \to \infty$, then $m \to \infty$'
     - '$\frac{2m + n}{m + n}$: first $m \to \infty$, then $n \to \infty$'
@@ -35,7 +35,7 @@ piles:
     marks: {purpose: ways-to-the-corner, capability: apply, about: [ana.exchange.false-iterated], needs: [], world: tables,
       load: 1, belief: 'If both numbers grow, the limit is determined.'}
     form: numbers
-    question: With $m$ parts of syrup and $n$ parts of water the share of syrup is $\frac m{m + n}$. Now both grow beyond
+    question: With $m$ parts of syrup and $n$ parts of water, whole numbers from $1$ on, the share of syrup is $\frac m{m + n}$. Now both grow beyond
       every bound. What does the share tend to, in per cent?
     rows:
     - $n = 4m$
@@ -55,14 +55,14 @@ piles:
       path: lean/Arche/Drills/Items/SyrupAndWater.lean
       declaration: Arche.Drills.Items.SyrupAndWater.along_a_way
       scope: The share in per cent tends to 20, 50, 0 and 100 along the four ways. The formulas of the explanation for the
-        shares are proved for all numbers from 1 on.
+        shares are proved for all whole numbers from 1 on.
   - id: dev.ana.exchange.limits.syrup-and-water/which-corner
     marks: {purpose: value-at-the-corner, capability: recognise, about: [ana.exchange.limits, x.ana.exchange.table], needs: [],
       world: tables, load: 2, belief: 'If the limits in both orders agree, the table has a value at the corner.'}
     form: choice
     many: true
     question: In the row $m$ and the column $n$ of a table stands the given number. Which of the tables have a value at
-      the corner? (That is a number to which the entries come as close as you like as soon as $m$ and $n$ are *both* large
+      the corner? (Here $m$ and $n$ are whole numbers from $1$ on. A value at the corner is a number to which the entries come as close as you like as soon as $m$ and $n$ are *both* large
       enough.)
     options:
     - $\frac1{m + n}$
@@ -77,7 +77,7 @@ piles:
     answer:
     - 0
     - 3
-    explanation: If $m$ and $n$ are at least $K$, then $\frac1{m + n} \le \frac1{2K}$ and $\frac{m + n}{mn} = \frac1m +
+    explanation: If $m$ and $n$ are at least $K$, a whole number from $1$ on, then $\frac1{m + n} \le \frac1{2K}$ and $\frac{m + n}{mn} = \frac1m +
       \frac1n \le \frac2K$. So both have the value $0$. For the second table $n = m$ gives $\frac13$ and $n = 2m$ gives
       $\frac15$. In the third stands $1$ on the diagonal and $0$ everywhere else. Its limits in both orders are $0$, and
       still the corner has no value.
@@ -92,14 +92,14 @@ piles:
   title: At one pace
   show: 2
   place: after "can be sure"
-  note: '*Look for the worst point.* Fix $n$ and ask how large the error can be at any point. If the worst errors go to
-    $0$, the convergence is uniform. If not, there are bad points to run along with.'
+  note: '*Look for the worst point.* Fix $n$ and ask how large the error can be at any point. (There need not be a worst point. Then take the least upper bound.) If the least upper bounds of the errors go to
+    $0$, the convergence is uniform. If not, there are bad points for infinitely many $n$, to run along with.'
   items:
   - id: dev.ana.exchange.limits.syrup-and-water/how-late
     marks: {purpose: how-long-to-wait, capability: apply, about: [ana.exchange.uniform, ana.exchange.false-pointwise], needs: [],
       world: functions, load: 1, belief: 'If every point arrives, all arrive after some common time.'}
     form: numbers
-    question: The functions $x^n$ go to $0$ for $0 \le x < 1$. From which $n$ on is $x^n < \frac1{10}$? (Use a calculator.)
+    question: The functions $x^n$ go to $0$ for $0 \le x < 1$. What is the smallest $n \ge 1$ with $x^n < \frac1{10}$? (Then the later powers are below $\frac1{10}$ too. Use a calculator.)
     rows:
     - $x = 0.5$
     - $x = 0.8$
@@ -110,13 +110,13 @@ piles:
     - 230
     explanation: $\left(\frac12\right)^3 = 0.125$ and $\left(\frac12\right)^4 = 0.0625$. For $x = 0.8$ the 10th and the
       11th power are about $0.107$ and $0.086$. For $x = 0.99$ the 229th and the 230th are about $0.1001$ and $0.0991$.
-      A point closer to $1$ never waits less, and close to $1$ one waits as long as you like. So no $n$ will do for all $x$.
+      A point closer to $1$ never waits less, since for $x \le y$ we have $x^n \le y^n$. And close to $1$ one waits as long as you like. For given $N$ take $x$ between $10^{-1/N}$ and $1$. Then the powers up to $x^N$ are all at least $\frac1{10}$. So no $n$ will do for all $x$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/SyrupAndWater.lean
       declaration: Arche.Drills.Items.SyrupAndWater.how_late
       scope: The power is below 1/10 exactly from the 4th, the 11th and the 230th on for x = 0.5, 0.8 and 0.99, and the
-        values named are right to the digits given. For each x below 1 the powers go to 0. A point closer to 1 never waits
+        values named are right to the digits given. For 0 ≤ x < 1 the powers go to 0. A point closer to 1 never waits
         less, close to 1 one waits longer than any given n, and no n will do for all x.
   - id: dev.ana.exchange.limits.syrup-and-water/which-uniform
     marks: {purpose: find-the-worst-point, capability: recognise, about: [ana.exchange.uniform, ana.exchange.along-sequences],
@@ -138,10 +138,12 @@ piles:
     answer:
     - 0
     - 1
-    explanation: The values of $\frac xn$ and $\frac{\sin(nx)}n$ lie between $-\frac1n$ and $\frac1n$. The third has the
-      value $\frac12$ at $x = \frac1n$, for every $n$. The fourth has its largest value at $x = \frac n{n + 1}$. There it
-      is $\left(\frac n{n + 1}\right)^{n + 1}$, which is at least $\frac14$. So in the third a bad point runs to $0$, and
-      in the fourth the worst point runs to $1$.
+    explanation: The values of $\frac xn$ and $\frac{\sin(nx)}n$ lie between $-\frac1n$ and $\frac1n$. The third is $0$ at $x = 0$ and at most
+      $\frac1{nx}$ for $x > 0$, so it goes to $0$ at every point. But it has the value $\frac12$ at $x = \frac1n$, for every $n$. The fourth goes to $0$ at every point too. At $0$ and at $1$ it is $0$. For $0 < x < 1$
+      the value for $n + 1$ is $x\left(1 + \frac1n\right)$ times the value for $n$, and from some $n$ on this factor stays below a number that is less than $1$.
+      But at $x = \frac n{n + 1}$ the value is $\left(1 - \frac1{n + 1}\right)^{n + 1}$. It is at least $\frac14$. For put $u_k = \left(1 - \frac1k\right)^k$. Then $u_2 = \frac14$, and the $u_k$ grow, since for $k \ge 2$ the inequality of Bernoulli gives
+      $\frac{u_{k + 1}}{u_k} = \frac k{k + 1}\left(1 + \frac1{k^2 - 1}\right)^k \ge \frac k{k + 1}\left(1 + \frac k{k^2 - 1}\right) = \frac{k^3 + k^2 - k}{k^3 + k^2 - k - 1} > 1$. (Whoever knows slopes sees that this value is the largest one. The slope
+      $n x^{n - 1}(n - (n + 1)x)$ is positive before this point and negative after it.) So in the third a bad point runs to $0$, and in the fourth the worst point runs to $1$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/SyrupAndWater.lean
@@ -170,36 +172,37 @@ piles:
     notes:
     - To which map does this $\delta$ belong?
     - ''
-    - Then $n$ depends on $x$. What if $x$ moves?
+    - Then $n$ may depend on $x$. What if $x$ moves?
     answer: 1
     explanation: First comes one late $n$, which is good for all points together. This is where uniform convergence is used.
       Then $\delta$ is chosen for this one map $f_n$. Only then somebody may name a point $x$ closer than $\delta$ to $a$.
-      The $\delta$ cannot come first, for it belongs to one map, and another map may need a smaller one. And if $n$ were
-      chosen after $x$, it could change with $x$. Then one $\delta$ might have to serve infinitely many maps.
+      In this proof the $\delta$ cannot come first, for it is the $\delta$ of the map that was chosen. And if $n$ were
+      chosen after $x$, it could change with $x$. Then one $\delta$ would have to serve many maps, and we do not know yet that there is such a $\delta$. For $x^n$ at the point $1$, where
+      the convergence is only pointwise, there is none for $\varepsilon = \frac12$. However small $\delta$ is, take an $x < 1$ closer than $\delta$ to $1$. For all late $n$ we have $x^n < \frac12$, and this is not within $\frac12$ of $1^n = 1$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/SyrupAndWater.lean
       declaration: Arche.Drills.Items.SyrupAndWater.who_first
-      scope: For all metric spaces one n is good for all points, then one δ for this map fₙ, and every x closer than δ to
+      scope: For maps between any metric spaces that converge uniformly and are continuous at a, and for every ε > 0, one n is good for all points, then one δ for this map fₙ, and every x closer than δ to
         a has f(x) within three errors of f(a), so f is continuous at a. For xⁿ at the point 1 each x has a good n and this
-        n a δ, and still the limit jumps; and no δ serves for all late n. That the proof makes its choices in this order
-        is left to judgement.
+        n a δ, and still the limit is not continuous; and at the error 1/2 no δ serves for all late n. That the proof makes its choices in this order
+        is left to judgement. It is not claimed that no other proof exists.
   - id: dev.ana.exchange.limits.syrup-and-water/better-limit
     marks: {purpose: what-is-kept, capability: explain, about: [ana.exchange.continuous], needs: [], world: functions, load: 2,
-      belief: A uniform limit of functions with jumps has jumps.}
+      belief: A uniform limit of functions that are nowhere continuous is nowhere continuous.}
     form: yesno
     question: Functions $f_1, f_2, f_3, \dots$ on the real line converge uniformly to $f$. No $f_n$ is continuous at any
       point. Can $f$ be continuous everywhere?
     answer: true
-    explanation: 'Let $f_n$ be $\frac1n$ at the fractions and $0$ at all other points. Then $f_n$ jumps everywhere, but
-      only by $\frac1n$. The limit is $0$. A uniform limit of continuous functions is continuous. But this says nothing
-      about functions with jumps: the jumps can get lost.'
+    explanation: 'Let $f_n$ be $\frac1n$ at the fractions and $0$ at all other points. Then $f_n$ is continuous nowhere, since in every
+      interval with more than one point it has both values. But it is nowhere further than $\frac1n$ from $0$, so the limit is $0$, and the convergence is uniform. A uniform limit of continuous functions is continuous. But this says nothing
+      about points where the functions are not continuous. What breaks them there can get lost in the limit.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/SyrupAndWater.lean
       declaration: Arche.Drills.Items.SyrupAndWater.better_limit
       scope: The functions that are 1/n at the fractions and 0 elsewhere are continuous at no point, take both values in
-        every ball around every point, jump by at most 1/n, and converge uniformly to 0. In all metric spaces a uniform
+        every ball around every point, have values that differ by at most 1/n, and converge uniformly to 0. In all metric spaces a uniform
         limit of continuous maps is continuous.
 - name: corner
   title: What passes to the limit?
@@ -216,12 +219,12 @@ piles:
     rows:
     - the largest value of $f_n$
     - the area under $f_n$
-    - the slope of $f_n$ at $x = 1$
+    - the slope of $f_n$ at the end point $x = 1$, from the left
     answer:
     - 0
     - 0
     - 1
-    explanation: The largest value is $\frac1n$, so $f_n \to 0$ uniformly. The area is $\frac1{n(n + 1)}$. It cannot be
+    explanation: The largest value is $\frac1n$, and no value is negative, so $f_n \to 0$ uniformly. The area is $\frac1{n(n + 1)}$, for $\frac{x^{n + 1}}{n(n + 1)}$ has the slope $f_n(x)$, and by the fundamental theorem the area is the difference of its values at $1$ and at $0$. It cannot be
       larger than the largest value, because the interval has the length $1$, so it had to go to $0$, the area of the limit.
       The slope is $x^{n - 1}$, and at $x = 1$ it is always $1$. But the limit function $0$ has the slope $0$ there.
     lean:

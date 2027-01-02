@@ -1,0 +1,62 @@
+/* Grids of numbers in a plane: a point that is there, one that is meant, a cell, a circle. */
+.art .nt-dot {
+  fill: var(--ink-4);
+}
+.art .nt-dot[data-on] {
+  fill: var(--canopy);
+}
+.art .nt-dot[data-on="more"] {
+  fill: var(--other);
+}
+.art .nt-cell {
+  fill: color-mix(in srgb, var(--moss) 34%, transparent);
+  stroke: var(--canopy);
+  stroke-width: 2;
+}
+.art .nt-cell--small {
+  fill: color-mix(in srgb, var(--ink-4) 34%, transparent);
+  stroke: var(--ink-4);
+}
+.art .nt-ring {
+  fill: none;
+  stroke: var(--moss);
+  stroke-width: 2;
+}
+.art .nt-side {
+  stroke: var(--canopy);
+  stroke-width: 2;
+}
+.art .nt-block {
+  fill: color-mix(in srgb, var(--moss) 44%, var(--air-2));
+  stroke: var(--field);
+  stroke-width: 3;
+}
+.art .nt-block[data-twice] {
+  fill: color-mix(in srgb, var(--other) 34%, var(--air-2));
+}
+.nt-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.nt-flip {
+  min-width: 92px;
+  height: 46px;
+  padding: 0 12px;
+  font: inherit;
+  font-feature-settings: "lnum";
+  color: var(--ink);
+  background: color-mix(in srgb, var(--moss) 34%, var(--air-2));
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.nt-flip[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--other) 28%, var(--air-2));
+}
+.art .nt-name {
+  paint-order: stroke;
+  stroke: var(--field);
+  stroke-width: 6;
+}

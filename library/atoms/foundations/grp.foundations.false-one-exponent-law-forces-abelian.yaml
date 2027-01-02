@@ -12,3 +12,10 @@ source:
   last: 428
 references:
 - grp.foundations.square-law-abelian
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The law $(ab)^n = a^n b^n$ uses integer powers of $a$, $b$ and $ab$ for an integer $n$ distinct from $0$ and $1$, so integer powers must be understood.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The conclusion of the implication is that $G$ is abelian, so commutativity of all elements is the property being tested.

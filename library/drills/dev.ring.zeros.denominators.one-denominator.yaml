@@ -1,0 +1,351 @@
+owner: dev.ring.zeros.denominators.one-denominator
+piles:
+- name: denominators
+  title: One denominator
+  show: 2
+  place: before "Algebraic elements do not help"
+  note: '*Which prime factors can occur below?*'
+  items:
+  - id: dev.ring.zeros.denominators.one-denominator/which-fractions
+    marks:
+      purpose: ring-of-fractions
+      capability: apply
+      about:
+      - ring.zeros.finite-fields
+      needs: []
+      world: fractions
+      load: 2
+      belief: From $\frac16$ one gets only powers of $\frac16$.
+    form: choice
+    many: true
+    question: Which fractions can one get from $\frac16$ by adding, subtracting and multiplying? Integers may be used too.
+    options:
+    - $\frac12$
+    - $\frac5{72}$
+    - $\frac1{10}$
+    - $\frac7{27}$
+    notes:
+    - ''
+    - ''
+    - The prime factor $5$ cannot occur below.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: $\frac12=3\cdot\frac16$ and $\frac13=2\cdot\frac16$. So all fractions occur whose denominators have only
+      the prime factors $2$ and $3$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.denominators.one-denominator/smallest-missing-prime
+    marks:
+      purpose: missing-prime
+      capability: apply
+      about:
+      - ring.zeros.finite-fields
+      needs: []
+      world: fractions
+      load: 1
+      belief: With enough fractions no prime number is missing.
+    form: numbers
+    question: What is the smallest prime number $p$ such that $\frac1p$ cannot be got from these numbers by adding, subtracting
+      and multiplying?
+    rows:
+    - $\frac1{30}$
+    - $\frac38$ and $\frac29$
+    - $\frac12$, $\frac17$ and $\frac1{11}$
+    answer:
+    - 7
+    - 5
+    - 3
+    explanation: 'The prime factors of the denominators, in lowest terms, are $2,3,5$, then $2,3$, then $2,7,11$. No other prime factor can come in.
+      In the second row $\frac38\cdot\frac29=\frac1{12}$, and adding this again and again gives $\frac12$ and $\frac13$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.denominators.one-denominator/missing-polynomial
+    marks:
+      purpose: missing-irreducible
+      capability: apply
+      about:
+      - ring.comm.zariski
+      needs: []
+      world: polynomials
+      load: 3
+      belief: A field with two elements has only finitely many irreducible polynomials.
+    form: choice
+    question: $K$ is a finite field and $p\in K[t]$ is not constant. Why has $1+tp$ a prime factor that does not divide $p$?
+    options:
+    - It is not constant, and a common factor with $p$ would divide $1$.
+    - It is irreducible.
+    - $K$ has infinitely many elements.
+    notes:
+    - ''
+    - This need not hold.
+    - It is finite.
+    answer: 0
+    explanation: So also over a finite field there are infinitely many irreducible polynomials. This is Euclid's argument.
+    lean:
+      scope: To be written.
+      status: open
+- name: zariski
+  title: A field on a ring
+  show: 2
+  place: before "Why maximal ideals are points"
+  note: '*Take the equation of smallest degree, without a common factor.* Only the prime factors of $N$ count.'
+  items:
+  - id: dev.ring.zeros.denominators.one-denominator/make-integral
+    marks:
+      purpose: common-denominator-for-algebraic
+      capability: apply
+      about:
+      - ring.comm.integral
+      needs: []
+      world: algebraic numbers
+      load: 2
+      belief: An algebraic number is integral over the integers.
+    form: numbers
+    question: What is the smallest $N\ge1$ such that the number is integral over $\mathbb Z[\frac1N]$?
+    rows:
+    - $\frac{\sqrt2}3$
+    - $\frac{1+\sqrt5}2$
+    - a root of $10x^3+x+1$
+    answer:
+    - 3
+    - 1
+    - 10
+    explanation: The equations are $9x^2-2=0$, $x^2-x-1=0$ and $10x^3+x+1=0$. The polynomials are irreducible over $\mathbb Q$, and their
+      coefficients have no common factor. For the cubic a root in $\mathbb Q$ would be $-\frac1d$ with $d\ge1$, and then $d^2(d-1)=10$, which is
+      impossible. If the prime factors of the first coefficient divide $N$, one can divide by it. Conversely a monic equation over
+      $\mathbb Z[\frac1N]$ gives, multiplied by a power of $N$, an integer polynomial with a power of $N$ in front. By Gauss's lemma it is the
+      product of our polynomial and another one with integer coefficients. So the first coefficient of ours divides a power of $N$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.denominators.one-denominator/field-over-ring
+    marks:
+      purpose: field-integral-over-ring
+      capability: explain
+      about:
+      - ring.comm.going-up
+      needs: []
+      world: fractions
+      load: 3
+      belief: A field can be integral over the integers.
+    form: fault
+    question: Which is the first line that is wrong?
+    lines:
+    - $\mathbb Q$ contains $\mathbb Z$.
+    - Every element of $\mathbb Q$ satisfies an equation with integer coefficients.
+    - So $\mathbb Q$ is integral over $\mathbb Z$.
+    - So $\mathbb Z$ is a field.
+    answer: 2
+    explanation: The equation has to be monic. And $\frac12$ satisfies no monic equation with integer coefficients. For
+      multiplied by $2^n$, where $n$ is the degree, it would say that $1$ plus an even number is $0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.denominators.one-denominator/finite-dimension
+    marks:
+      purpose: which-fields-finitely-generated
+      capability: apply
+      about:
+      - ring.comm.zariski
+      needs: []
+      world: fields over the rational numbers
+      load: 2
+      belief: Every field that contains $\mathbb Q$ is generated by finitely many elements without dividing.
+    form: choice
+    many: true
+    question: Which fields are generated over $\mathbb Q$ by finitely many elements, by adding and multiplying alone?
+    options:
+    - $\mathbb Q(\sqrt2,\sqrt3)$
+    - $\mathbb Q(t)$
+    - $\mathbb R$
+    - the field of all algebraic numbers
+    notes:
+    - ''
+    - The powers of $t$ are independent.
+    - A space of finite dimension over $\mathbb Q$ can be written in a list, and $\mathbb R$ cannot.
+    - For each $n\ge1$ it contains a root of $x^n-2$. This polynomial is irreducible by Eisenstein's criterion for the prime number $2$, so the root has degree $n$.
+    answer:
+    - 0
+    explanation: By Zariski's lemma such a field has finite dimension over $\mathbb Q$. Conversely the elements of a finite basis
+      generate it. The first field is spanned by $1,\sqrt2,\sqrt3,\sqrt6$. The other three have infinite dimension.
+    lean:
+      scope: To be written.
+      status: open
+- name: points
+  title: Points
+  show: 2
+  place: before "From complex numbers to finite fields"
+  note: '*Which field is the quotient?*'
+  items:
+  - id: dev.ring.zeros.denominators.one-denominator/maximal-over-c
+    marks:
+      purpose: maximal-ideals-are-points
+      capability: recognise
+      about:
+      - ring.comm.weak-nullstellensatz
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: Every ideal generated by two polynomials is a point.
+    form: choice
+    many: true
+    question: Which ideals of $\mathbb C[x,y]$ are maximal?
+    options:
+    - $(x-1,y+i)$
+    - $(x)$
+    - $(x^2,y)$
+    - $(x-y,\,x+y-2)$
+    notes:
+    - ''
+    - It lies in $(x,y)$.
+    - It lies in $(x,y)$.
+    - It is the point $(1,1)$.
+    answer:
+    - 0
+    - 3
+    explanation: They are the ideals of all polynomials that are $0$ at one point.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.denominators.one-denominator/dimension-of-residue-field
+    marks:
+      purpose: residue-field
+      capability: apply
+      about:
+      - ring.comm.zariski
+      needs: []
+      world: several fields
+      load: 2
+      belief: The quotient by a maximal ideal is $K$.
+    form: numbers
+    question: What is the dimension over $\mathbb R$ or $\mathbb Q$ of the quotient by this maximal ideal?
+    rows:
+    - $(x^2+1)$ in $\mathbb R[x]$
+    - $(x^2-2,\,y-x)$ in $\mathbb Q[x,y]$
+    - $(x^3-2)$ in $\mathbb Q[x]$
+    - $(x-1,y)$ in $\mathbb Q[x,y]$
+    answer:
+    - 2
+    - 2
+    - 3
+    - 1
+    explanation: The quotients are $\mathbb C$, $\mathbb Q(\sqrt2)$, $\mathbb Q(\sqrt[3]2)$ and $\mathbb Q$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.denominators.one-denominator/where-counting-fails
+    marks:
+      purpose: counting-proof
+      capability: explain
+      about:
+      - ring.comm.countable-dimension
+      needs: []
+      world: algebraic numbers
+      load: 3
+      belief: The counting proof works over every algebraically closed field.
+    form: choice
+    question: Why does the proof with the fractions $\frac1{s-c}$ not work over the field of the algebraic numbers?
+    options:
+    - The fractions are dependent there.
+    - There are only as many algebraic numbers as can be written in a list.
+    - A polynomial that is not constant need not have a root there.
+    notes:
+    - They are independent there as well.
+    - ''
+    - This field is algebraically closed.
+    answer: 1
+    explanation: The polynomials with integer coefficients can be written in a list. Each one except $0$ has finitely many roots, and every algebraic number is one of these. So there are only as many fractions as can be written in a list, and this is no contradiction. Zariski's lemma holds over every field $K$, and $L=K$ follows from it over every algebraically closed one,
+      so also over the field of the algebraic numbers.
+    lean:
+      scope: To be written.
+      status: open
+- name: finite
+  title: Into finite fields
+  show: 2
+  place: before "What to take with you"
+  note: '*A reason knows its primes.*'
+  items:
+  - id: dev.ring.zeros.denominators.one-denominator/bad-primes
+    marks:
+      purpose: find-bad-primes
+      capability: apply
+      about:
+      - ring.zeros.finite-fields
+      needs: []
+      world: finite fields
+      load: 2
+      belief: If there is a complex solution, there is one in every characteristic.
+    form: choice
+    question: For which prime numbers has $15x=1$ no solution in any field of characteristic $p$?
+    options:
+    - $3$ and $5$
+    - only $5$
+    - all except $3$ and $5$
+    notes:
+    - ''
+    - In characteristic $3$ also $15=0$.
+    - There $15$ has an inverse.
+    answer: 0
+    explanation: In characteristic $3$ and $5$ the left side is $0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.denominators.one-denominator/primes-of-a-reason
+    marks:
+      purpose: read-the-integer
+      capability: apply
+      about:
+      - ring.zeros.finite-fields
+      needs: []
+      world: finite fields
+      load: 2
+      belief: If there is no complex solution, there is none in any characteristic.
+    form: numbers
+    question: The system has no complex solution. In which characteristic $p$ does it have one? Give the only $p$.
+    rows:
+    - $x=3$, $x=10$
+    - $x^2=2$, $x=3$
+    - $2x=1$, $x=3$
+    answer:
+    - 7
+    - 7
+    - 5
+    explanation: Each row demands $x=3$. The other equation then says $3=10$, $9=2$ and $6=1$. This holds exactly if $7=0$, $7=0$ and $5=0$. So $x=3$ is a solution in the characteristics $7$, $7$ and $5$, and in no other one.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.denominators.one-denominator/ax-other-way
+    marks:
+      purpose: injective-surjective
+      capability: explain
+      about:
+      - logic.types.ax
+      needs: []
+      world: complex numbers
+      load: 3
+      belief: For polynomial maps on $\mathbb C^n$ surjective also implies injective.
+    form: choice
+    many: true
+    question: Which statements hold for a polynomial map $f\colon\mathbb C\to\mathbb C$?
+    options:
+    - If $f$ is injective, it is surjective.
+    - If $f$ is surjective, it is injective.
+    - If $f$ is not constant, it is surjective.
+    notes:
+    - ''
+    - $x\mapsto x^2$ is surjective.
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: 'The third line is the theorem that $f(x)=c$ has a root. For maps of a finite set into itself injective and
+      surjective mean the same, but the proof carries only one direction over. Over an algebraically closed field a system without a solution has a
+      reason. "Injective" and "$c$ is not hit" say that certain systems have no solution. From "every $c$ is hit" over an algebraically closed field it does not follow that every $c$ in a finite field is hit from inside this field. Modulo $3$ the map $x\mapsto x^2$ hits every value over an algebraic closure, but no $x$ among $0,1,2$ has the square $2$.'
+    lean:
+      scope: To be written.
+      status: open

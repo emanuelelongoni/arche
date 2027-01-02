@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A list of points
+  ask: 'Why is a continuous function on the line known as soon as it is known at the fractions? Why does this not help in the dust?'
+  say: 'The fractions are dense: every non-empty open set contains one. If two continuous functions with real values differ somewhere, they differ on a non-empty open set, and so at a fraction. In the dust every single grain is an open set. So only the whole is dense, and no list contains it.'
+- part: A list of open sets
+  ask: 'There are too many open sets of real numbers for a list. How can a list still describe them all?'
+  say: 'Every open set $U$ is the union of those open intervals with fractions as ends that lie in $U$, and pairs of fractions can be listed. So $U$ is described by saying yes or no to each entry. A family of open sets with this property is called a base: for $x$ in an open $U$ some member $V$ satisfies $x \in V \subseteq U$.'
+- part: From points to sets
+  ask: 'In a space with a distance one replaces the centre $x$ of a ball in $U$ by a point $a$ of a dense set. Why must the radius be halved?'
+  say: 'The new ball has to contain $x$, and it has to stay in $U$. If $B(x, \varepsilon) \subseteq U$ and $2r \le \varepsilon$, choose $a$ with $d(x, a) < r$. Then $x$ lies in $B(a, r)$, and every point of this ball is nearer to $x$ than $2r \le \varepsilon$. So countably many balls around the points of a countable dense set form a base.'
+- part: And back again
+  ask: 'How does a countable base give a countable dense set? Why is no distance needed here?'
+  say: 'Choose one point from each non-empty member of the base. A non-empty open set $U$ contains a non-empty member of the base, and so one of the chosen points. The argument speaks of open sets only.'
+- part: When there is no distance
+  ask: 'Which space has a dense set with a single point and still no countable base? Where does the proof for distances break?'
+  say: 'Take the real numbers, and call a set open if it is empty or contains $0$. Then $\{0\}$ is dense, but every base must contain each of the sets $\{0, x\}$. Here $0$ lies in every open set around $x$, but if $x \ne 0$, then $x$ does not lie in every open set around $0$. For a distance, nearness is symmetric.'
+- part: A list around one point
+  ask: 'What does a countable local base at $p$ buy? Why do such lists at all points not make a countable base?'
+  say: 'If every open set around $p$ meets a set $A$, one can choose $x_n$ in $A$ from the first $n$ members of the list at once, and this sequence converges to $p$. But a space can have uncountably many points, and then the lists together may be too long. In the dust each grain has a local base with one set, and there is no countable base.'

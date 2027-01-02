@@ -16,3 +16,13 @@ references:
 - grp.foundations.order-divides-group-order
 - grp.foundations.order-of-power
 - grp.permutations.cycle-decomposition
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statement that $g=8$ has order $3$ uses the definition of the order of an element.
+- atom: grp.foundations.order-divides-group-order.proof-cycles-of-translation
+  capability: apply
+  reason: The four sets $\lbrace 0,8,4\rbrace$, $\lbrace 1,9,5\rbrace$, $\lbrace 2,10,6\rbrace$ and $\lbrace 3,11,7\rbrace$ are obtained as the cycles of the construction in the cycle proof of the order theorem.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The theorem identifies the four $3$-cycles as the disjoint cycle decomposition of $\sigma^8$, a power of the $12$-cycle $\sigma$.

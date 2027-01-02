@@ -21,6 +21,19 @@ references:
 - grp.zoo.q-and-q-mod-z
 - lesson.grp.order.chains-and-antichains
 - x.grp.order.chains-and-antichains.14
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The Prüfer group in the text is introduced as a subgroup of $\mathbb{Q}/\mathbb{Z}$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The first alternative is that $G$ is cyclic of order $p^k$.
+- atom: grp.order.poset
+  capability: read
+  reason: The condition that $\operatorname{Sub}(G)$ is a chain uses the order-theoretic notion of chain defined there.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The second alternative allows $G$ to be isomorphic to $C_{p^\infty}$.
 relations:
 - relation: generalises
   target: x.grp.order.chains-and-antichains.14

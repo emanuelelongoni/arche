@@ -19,3 +19,10 @@ source_proof_group:
 - grp.zoo.a4-automorphisms.proof-act-on-the-four-subgroups-of-order-three
 references:
 - grp.permutations.aut-of-sn
+requires:
+- atom: grp.zoo.a4-automorphisms.proof-conjugation-by-s4
+  capability: read
+  reason: The comparison explains the generator-image proof's use of the conjugation map $S_4 \to \mathrm{Aut}(A_4)$ and its upper bound from generator images.
+- atom: grp.zoo.a4-automorphisms.proof-act-on-the-four-subgroups-of-order-three
+  capability: read
+  reason: The comparison explains how this proof makes automorphisms permute four objects and gives the explicit map $\varphi \mapsto \bar\varphi$.

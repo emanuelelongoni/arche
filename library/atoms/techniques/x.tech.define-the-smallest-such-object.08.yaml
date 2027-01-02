@@ -15,3 +15,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The family consists of normal subgroups $N$ of $G$, and the answer $P$ is one too.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The condition is about the order of every element of $G/N$, so the quotient group construction must be known.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The phrase every element of $G/N$ has order dividing $n$ uses the order of a group element.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part (a) asks that every automorphism of $G$ map $P$ onto $P$, so automorphisms must be defined.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The groups $S_3$ and $S_4$ in part (b) are symmetric groups.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The group $Q_8$ in part (b) is the quaternion group whose elements determine the squares.

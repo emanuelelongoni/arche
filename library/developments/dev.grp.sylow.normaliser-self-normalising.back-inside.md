@@ -7,6 +7,8 @@ purpose: >-
   For a reader who knows Sylow's theorems and normalisers: how to bring a conjugate back inside a normal subgroup, why
   the normaliser of a Sylow subgroup contains no new p-elements and is its own normaliser, how large it is, and what the
   orbits of one Sylow subgroup on the others say about their number.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.normaliser, capability: apply}
   - {atom: grp.sylow.conjugacy, capability: apply}
@@ -61,6 +63,8 @@ The normaliser of $P$ consists of the elements that commute with $s$. These are 
 
 ::drills into-the-normaliser
 
+::live grp-sylow/back
+
 ## No other elements of $p$-power order
 
 Now let $S$ be a Sylow $p$-subgroup of $G$ itself. The normaliser $N_G(S)$ contains $S$. Does it contain other elements whose order is a power of $p$?
@@ -108,7 +112,11 @@ Both proofs do the same: *go away with $g$, and come back inside the subgroup*. 
 
 [^elsewhere]: Orthogonal matrices can already carry the standard chain of line, plane and so on to every other such chain. This is what [the procedure of Gram and Schmidt](/read/dev.lin.nearest.steps.parabola-and-lines) shows. So each invertible real matrix is an orthogonal one times an upper triangular one.
 
+::proofs two-proofs
+
 ::drills it-stops
+
+::live grp-sylow/climb show=one
 
 ## How large is it?
 
@@ -196,6 +204,8 @@ The group of the $20$ symmetries of a regular polygon with ten corners has five 
 :::
 
 ::drills orbits
+
+::live grp-sylow/own-sylows show=meet
 
 :::recall guess
 What did you say about $P$ in your guess? Where in this page was the same property used again?

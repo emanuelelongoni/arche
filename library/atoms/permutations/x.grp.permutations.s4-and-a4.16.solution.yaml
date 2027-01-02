@@ -34,6 +34,37 @@ references:
 - grp.sylow.existence
 - tech.ask-for-the-converse
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.pgroups.subgroups-of-every-order
+  capability: apply
+  reason: For a prime-power order the proof uses that a group of that order has a subgroup of every order dividing it.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: For $n = 2p$ and in part (d) the proof obtains elements of the needed prime orders from Cauchy's theorem.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Elements of orders $2$ and $p$ generate subgroups of those orders.
+- atom: grp.permutations.eg-subgroups-of-s4-by-order
+  capability: apply
+  reason: Part (b) lists the subgroup orders of $S_4$ as $1, 2, 3, 4, 6, 8, 12, 24$.
+- atom: grp.permutations.subgroups-of-a4
+  capability: apply
+  reason: Parts (b) and (c) use that $A_4$ has subgroups of orders $1, 2, 3, 4, 12$ and none of order $6$.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: In part (c) the subgroup of order $4$ is obtained as a Sylow $2$-subgroup.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: For $C_{12}$ the subgroup $\langle g^2 \rangle$ has order $6$ because a generator has order $12$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: For $D_6$ the rotations supply the subgroup of order $6$.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The subgroup $\langle a \rangle$ of $\mathrm{Dic}_3$ has order $6$ by the definition of $a$ as a generator of order $6$.
+- atom: grp.permutations.order-twice-odd
+  capability: apply
+  reason: Part (d) applies the theorem on groups of order twice an odd number with $a = 1$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]], [[tech.ask-for-the-converse]].'

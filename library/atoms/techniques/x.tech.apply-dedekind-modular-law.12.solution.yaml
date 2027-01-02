@@ -30,6 +30,22 @@ references:
 - tech.apply-dedekind-modular-law.eg-diamond-of-intervals
 - tech.apply-dedekind-modular-law.eg-overgroups-of-a-four-cycle
 - tech.tabulate-and-guess
+requires:
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Part (b) tests whether $HX$ is a subgroup and equates this with $HX=XH$, and part (c) keeps the subgroup condition on $HX$.
+- atom: grp.cosets.dedekind-intermediate
+  capability: apply
+  reason: The move turns a subgroup $L$ above $H$ into $L=H(K\cap L)=HX$, and is also what describes $L$ in part (c).
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Because $V_4$ is normal, $V_4X$ is a subgroup for every subgroup $X$ of $K$ in part (a).
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The four-group $V_4$ is normal and meets $K$ trivially because its nonidentity elements move $4$, which gives $V_4\cap K=\lbrace e\rbrace$.
+- atom: tech.apply-dedekind-modular-law.eg-overgroups-of-a-four-cycle
+  capability: read
+  reason: For $H=\langle(1\,2\,3\,4)\rangle$ the list of reached subgroups uses the subgroups of $S_4$ containing a $4$-cycle, as recorded in this example.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]]; [[tech.tabulate-and-guess]] in (a) and (b).'

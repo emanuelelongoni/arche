@@ -1,11 +1,13 @@
 // The larger texts on a way, on the real plan with invented texts.
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import "../../scripts/hooks.mjs";
 import type { Logged } from "../../lib/study/drilled.ts";
 import type { NextData, Said } from "../../lib/study/next.ts";
 import type { Level, Work } from "../../lib/study/works.ts";
 import { at, d as real, now, said, sure } from "./real.ts";
 
+const { endingOf } = await import("../../lib/ending.ts");
 const { onWay, today, turnOf } = await import("../../lib/study/next.ts");
 const { APART, CHAPTERS, justRead, larger, chapterOf, nextChapter } = await import("../../lib/study/works.ts");
 const { wayTo } = await import("../../lib/study/way.ts");
@@ -57,8 +59,8 @@ test("a long inquiry opens its readings, its chapters come in order, and the way
   const walk = play(d, said({ goal: "subject:groups" }));
   assert.deepEqual(walk.filter((x) => typeof x === "number"), plain, "no reading more, none less, and in the same order");
   for (const [q, n] of [["group-laws", 8], ["coset-actions", 7]] as const) {
-    const parts = walk.flatMap((x, k) => (typeof x === "string" && x.startsWith(`inquiry:${q}#`) ? [{ x, k }] : []));
-    assert.deepEqual(parts.map((p) => p.x), Array.from({ length: n }, (_, k) => `inquiry:${q}#${k + 1}`));
+    const parts = walk.flatMap((x, k) => (typeof x === "string" && x.startsWith(`page:/inquiry/${q}/`) ? [{ x, k }] : []));
+    assert.deepEqual(parts.map((p) => p.x), Array.from({ length: n }, (_, k) => `page:/inquiry/${q}/${k + 1}`));
     assert.ok(parts[0].k < walk.findIndex((x) => typeof x === "number" && real.readings[x].inquiry === q));
     // Never more than a few chapters in a row, and never long between them.
     for (let k = CHAPTERS; k < parts.length; k += CHAPTERS) assert.equal(parts[k].k - parts[k - 1].k, CHAPTERS + 1);
@@ -68,10 +70,10 @@ test("a long inquiry opens its readings, its chapters come in order, and the way
 test("an inquiry that is the goal: its text comes as soon as what it needs is there, long before its readings", () => {
   const d = having(text("inquiry:sylow", ["sylow"], [LAWS, "subgroups/test"], 7), text("inquiry:group-laws", ["group-laws"], [], 8));
   const walk = play(d, said({ goal: "sylow" }));
-  const first = walk.indexOf("inquiry:sylow#1");
+  const first = walk.indexOf("page:/inquiry/sylow/1");
   const reading = walk.findIndex((x) => typeof x === "number" && real.readings[x].inquiry === "sylow");
   assert.ok(first > 0 && first <= 8 && reading > 25, `${first} ${reading}`);
-  assert.ok(!walk.some((x) => typeof x === "string" && !x.startsWith("inquiry:sylow")), "nothing else holds it up");
+  assert.ok(!walk.some((x) => typeof x === "string" && !x.startsWith("page:/inquiry/sylow")), "nothing else holds it up");
   assert.ok([...wayTo(real, "sylow")].every((i) => walk.includes(i)));
 });
 
@@ -103,9 +105,9 @@ test("treatises stand between inquiries, after something they gather, and not on
 test("an arc waits until one has been in two subjects, and a subject page for something of its subject", () => {
   const d = having(text("arc:same", ["fibres", "adding-scaling"], []), text("subject:linear", ["adding-scaling", "elimination"], []));
   const walk = play(d, said({ goal: "subject:groups", also: ["subject:linear"] }));
-  const arc = walk.indexOf("arc:same");
+  const arc = walk.indexOf("page:/arc/same");
   for (const q of ["fibres", "adding-scaling"]) assert.ok(own(q).filter((i) => real.readings[i].role === "spine").every((i) => walk.indexOf(i) < arc && walk.includes(i)), q);
-  assert.ok(walk.findIndex((x) => typeof x === "number" && ["adding-scaling", "elimination"].includes(real.readings[x].inquiry)) < walk.indexOf("subject:linear"));
+  assert.ok(walk.findIndex((x) => typeof x === "number" && ["adding-scaling", "elimination"].includes(real.readings[x].inquiry)) < walk.indexOf("page:/subject/linear"));
 });
 
 test("on the page: instead of the reading on a short day, beside it on a long one; put off, and gone when all goals rest", () => {
@@ -121,9 +123,9 @@ test("on the page: instead of the reading on a short day, beside it on a long on
 test("after the last chapter some questions say what of its readings can be left out", () => {
   const w = text("inquiry:group-laws", ["group-laws"], [], 2);
   const d = having(w);
-  const s = said({ goal: "subject:groups", says: { "inquiry:group-laws#1": { has: true, at: 5 } } });
+  const s = said({ goal: "subject:groups", says: { "page:/inquiry/group-laws/1": { has: true, at: 5 } } });
   assert.equal(justRead(d, () => false, [], s), null);
-  s.says["inquiry:group-laws#2"] = { has: true, at: 6 };
+  s.says["page:/inquiry/group-laws/2"] = { has: true, at: 6 };
   assert.equal(nextChapter(s, w), null);
   assert.equal(justRead(d, () => false, [], s), "inquiry:group-laws");
   assert.ok(today(d, sure(() => false), [], s, now, 30).some((x) => x.kind === "assess" && x.why === "text"));
@@ -136,6 +138,16 @@ test("chapters do not take a goal's turn away", () => {
   const s = said({ goal: "subject:groups", also: ["subject:logic"] });
   const b = sure(() => false);
   const before = turnOf(real, b, [], s, now);
-  s.says["inquiry:group-laws#1"] = { has: true, at: now - 1 };
+  s.says["page:/inquiry/group-laws/1"] = { has: true, at: now - 1 };
   assert.deepEqual(turnOf(real, b, [], s, now)?.step, before?.step);
+});
+
+test("on the last stretch to an entry no larger text comes between", () => {
+  const id = "grp.nilpotent.closure-properties";
+  const d = { ...having(text("treatise:near", ["group-laws"], [])), endings: { [id]: endingOf(id)! } } as NextData;
+  const s = said({ goal: `atom:${id}` });
+  const b = sure(() => true);
+  assert.ok(larger(d, () => true, [], s, now, null), "it would come otherwise");
+  const items = today(d, b, [], s, now, 30);
+  assert.deepEqual(items.filter((x) => x.kind === "work" || x.kind === "step").map((x) => x.kind), ["step"]);
 });

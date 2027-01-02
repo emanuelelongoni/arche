@@ -39,3 +39,16 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.foundations.subgroups-of-infinite-cyclic
 - grp.foundations.subgroups-of-z
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The first case works in the additive group of residues modulo $12$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Both cases discuss subsets that are subgroups of the ambient group.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The second case uses the theorem that the subgroups of $\mathbb{Z}$ are exactly the sets $m\mathbb{Z}$.
+- atom: grp.foundations.lattice-of-z
+  capability: read
+  reason: The second case uses the statement that $m\mathbb{Z} \subseteq k\mathbb{Z}$ exactly when $k$ divides $m$.

@@ -13,3 +13,13 @@ source:
 refutes: grp.pgroups.false-order-two-primes-abelian
 references:
 - grp.sylow.order-pq
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The counterexample is $S_3$, whose six permutations and composition law are supplied by its data sheet.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The two products of transpositions in $S_3$ are read in cycle notation, so the cycle definition is needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The displayed products differ in their order, which is what makes $S_3$ refute the assertion that the group is abelian.

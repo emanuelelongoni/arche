@@ -32,6 +32,19 @@ references:
 - grp.permutations.sign-formulas
 - tech.check-well-definedness
 - tech.check-well-definedness.eg-projective-line
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign is a homomorphism to the abelian group $\lbrace 1,-1\rbrace$, so conjugating $\rho$ by $\pi$ leaves its sign unchanged.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: For a permutation with $c(\pi)$ cycles on $N$ letters the sign is $(-1)^{N-c(\pi)}$, which gives the final equality.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The cycles of $\rho$ are those of $\rho_X$ together with the $m-n$ fixed points outside $X$.
+- atom: grp.permutations.inversions
+  capability: apply
+  reason: The count of inversions of $(1\,2)$ and of $(1\,3)$ as one and three uses the definition of an inversion.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

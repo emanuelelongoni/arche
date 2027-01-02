@@ -20,3 +20,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The points $x_1,x_2,x_3$ lie in $P^{n-1}(F)$, and steps (2) and (3) concern when their non-zero representing vectors are independent.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The claim is about $PGL_n(F)$ being $3$-transitive on $P^{n-1}(F)$.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: The word $3$-transitive in the claim is the property being tested.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: Steps (2) and (3) use independence of the vectors $v_1,v_2,v_3$ and the implication from pairwise independence to independence.
+- atom: lin.coords.between
+  capability: apply
+  reason: Step (3) asserts that the independent triple extends to a basis of $F^n$.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: Step (4) asserts a matrix $A\\in GL_n(F)$ with $Av_i=u_i$ for every $i$.

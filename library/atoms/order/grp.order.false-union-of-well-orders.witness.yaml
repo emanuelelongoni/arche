@@ -12,3 +12,10 @@ source:
   last: 549
 refutes: grp.order.false-union-of-well-orders
 references: []
+requires:
+- atom: set.choice.well-order
+  capability: read
+  reason: The witness relies on each $A_n$ being well-ordered and on the union failing to have a least element, which is measured against the definition of a well-ordered set.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The sets $A_n$ are said to form a chain for the weakened order, so the definition of a chain is needed.

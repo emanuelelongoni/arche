@@ -14,6 +14,19 @@ refutes: grp.zoo.false-faithful-action-gives-trivial-centre
 references:
 - grp.products.semidirect-centre
 - grp.zoo.heisenberg-p
+requires:
+- atom: grp.products.dihedral-as-semidirect
+  capability: apply
+  reason: It identifies $D_4$ as a semidirect product of its cyclic rotations with a group of order $2$ acting by inversion.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It shows that the cyclic group $C_4$ carrying the action is abelian, so the witness satisfies the hypothesis.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: It gives that $r^2$ is central in $D_4$, the element whose centrality refutes the claim.
+- atom: grp.permutations.faithful-representation
+  capability: read
+  reason: It defines faithfulness, which lets the nontrivial inversion on the cyclic subgroup show that the action is faithful.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B2.lean
   declaration: Arche.Lessons.Sol.L8.B2.faithful_action_centre_witness

@@ -19,6 +19,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: grp.order.lattice
+  capability: read
+  reason: The diamond is a lattice whose order and joins decide which elements are irreducible.
+- atom: grp.order.m3-n5-criterion
+  capability: read
+  reason: It gives the five-element diamond $0<p,q,r<1$ with no two of $p,q,r$ comparable.
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: Because $p,q,r$ are pairwise incomparable, every one of their subsets is a down-set.
 refutes: alg.points.false-lower-sets
 relations:
 - relation: illuminates

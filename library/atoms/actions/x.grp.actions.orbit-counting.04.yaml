@@ -15,3 +15,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The sum is taken over the points $y$ of a fixed orbit $O$ containing $x$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The terms $|G_y|$ in the displayed sum are the orders of point stabilisers.

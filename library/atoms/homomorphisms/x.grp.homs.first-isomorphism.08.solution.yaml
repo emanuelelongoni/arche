@@ -22,6 +22,19 @@ references:
 - grp.homs.third-isomorphism
 - grp.order.map-between-quotients
 - tech.factor-through-the-quotient
+requires:
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: The solution justifies line G and the uniqueness of $g$ by applying the universal property to $F$.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Line C is accepted because $F$ is a composite of two homomorphisms and is therefore itself a homomorphism.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The quotient projection in line C is a homomorphism onto its quotient and has the identity coset used in line E.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Reading line A requires the defining condition for membership in the kernel of $F$.
 annotations:
   technique_note:
   - '[[tech.factor-through-the-quotient]].'

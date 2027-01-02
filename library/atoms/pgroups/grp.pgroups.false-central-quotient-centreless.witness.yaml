@@ -16,3 +16,16 @@ refutes: grp.pgroups.false-central-quotient-centreless
 references:
 - grp.nilpotent.central-series
 - grp.pgroups.centre-nontrivial
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The witness takes $D_4$ and uses its element $r^2$ to compute $Z(D_4)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The computation identifies $Z(D_4)$ as the two-element subgroup and then uses the centre of the quotient.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient of $D_4$ by $Z(D_4)$ has order $4$, and its element squares are read in the quotient group.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The quotient has order $4$, so the theorem on groups of order $4$ makes it abelian, and its lack of an element of order $4$ rules out $C_4$ and identifies it as $V_4$.

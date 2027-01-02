@@ -23,6 +23,28 @@ references:
 - grp.free.hopfian
 - grp.free.residually-finite
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.free.finitely-many-subgroups-of-index-n
+  capability: apply
+  reason: The set $\mathcal{S}_n$ of subgroups of index $n$ is finite by the theorem on finitely many subgroups of each finite index.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: For $L\in \mathcal{S}_n$, the preimage $\Phi(L)=\varphi^{-1}(L)$ is a subgroup of $G$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The equivalence $\varphi(g)L=\varphi(g')L$ exactly when $g^{-1}g'\in\varphi^{-1}(L)$ comes from the test for equality of cosets.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: To turn $\varphi(g^{-1}g')$ into the inverse-product condition on $\varphi(g)$ and $\varphi(g')$, the solution uses that a homomorphism preserves products and inverses.
+- atom: grp.homs.image-preimage-formulas
+  capability: apply
+  reason: Because $\varphi$ is onto, the image-preimage round trip gives $\varphi(\varphi^{-1}(L))=L$, making $\Phi$ injective.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: An injective map of the finite set $\mathcal{S}_n$ into itself is a bijection by the finite-set criterion.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Once the kernel of $\varphi$ is shown to be trivial, the kernel criterion gives that $\varphi$ is injective.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'

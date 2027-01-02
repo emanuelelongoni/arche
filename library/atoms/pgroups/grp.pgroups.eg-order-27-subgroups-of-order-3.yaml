@@ -23,3 +23,19 @@ references:
 - grp.pgroups.odd-non-cyclic-has-normal-rank-two
 - grp.pgroups.order-p-cubed
 - grp.zoo.heisenberg-p
+requires:
+- atom: grp.pgroups.order-p-cubed
+  capability: state
+  reason: The five groups and their names in the table come from this classification of groups of order $27$.
+- atom: grp.pgroups.odd-p-unique-order-p-criterion
+  capability: apply
+  reason: The claim that only the cyclic group has a single subgroup of order $3$ uses the criterion that for odd $p$ this forces cyclicity.
+- atom: grp.pgroups.modular-group-properties
+  capability: apply
+  reason: In $M_{27}$ the nine elements with $g^3 = e$ forming a normal subgroup $C_3 \times C_3$ is a property of the modular group.
+- atom: grp.zoo.heisenberg-p-exponent
+  capability: apply
+  reason: The exponent $3$ of $H_3$ is read from the power formula for the Heisenberg group.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: The four subgroups of order $9$ in $H_3$ being normal and isomorphic to $C_3 \times C_3$ uses the theorem on maximal subgroups of a $p$-group.

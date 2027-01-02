@@ -1,0 +1,256 @@
+owner: dev.ana.exp.powers.lilies-at-noon
+piles:
+- name: rule
+  title: Equal times, equal factors
+  show: 2
+  place: before "Between the fractions"
+  note: '*Think in factors, not in differences.* Between two measurements ask by which factor the quantity has grown, and
+    share this factor out equally among the parts of the time.'
+  items:
+  - id: dev.ana.exp.powers.lilies-at-noon/values-from-the-rule
+    marks:
+      purpose: powers-from-the-rule
+      capability: apply
+      about:
+      - ana.exp.powers
+      needs: []
+      world: growth
+      load: 1
+      belief: At half time there is half of the growth.
+    form: numbers
+    question: A function obeys $f(x+y)=f(x)f(y)$ for all real $x$ and $y$, and $f(2)=9$. Find its values.
+    rows:
+    - $f(1)$
+    - $f(0)$
+    - $f(-1)$
+    - $f(3)$
+    answer:
+    - 3
+    - 1
+    - 1/3
+    - 27
+    explanation: $f(1)^2=f(2)=9$, and every value is positive because it is a square and never $0$. So $f(1)=3$. Then $f(0)=1$,
+      $f(-1)=\frac13$ and $f(3)=27$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LiliesAtNoon.lean
+      declaration: Arche.Drills.Items.LiliesAtNoon.values_from_the_rule
+      scope: "For every function on the real line with the rule and f(2) = 9, without continuity, f(1) = 3, f(0) = 1, f(-1)
+        = 1/3 and f(3) = 27, and every value is a square, not 0 and positive. Such a function exists."
+  - id: dev.ana.exp.powers.lilies-at-noon/last-day-of-the-pond
+    marks:
+      purpose: equal-factors
+      capability: apply
+      about:
+      - ana.exp.powers
+      needs: []
+      world: growth
+      load: 1
+      belief: Half of the pond is covered after half of the time.
+    form: numbers
+    question: Lilies double their area from one day to the next. After $30$ days the pond is just full. After how many days
+      was the part in the row covered?
+    rows:
+    - One half
+    - One eighth
+    - 'Three quarters: give the last whole day on which less than this was covered'
+    answer:
+    - 29
+    - 27
+    - 29
+    explanation: One day before the end it is a half, three days before the end an eighth. After $29$ days it is one half,
+      and this is less than three quarters. After $30$ days it is all.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.exp.powers.lilies-at-noon/two-measurements
+    marks:
+      purpose: equal-factors
+      capability: apply
+      about:
+      - ana.exp.powers
+      needs: []
+      world: growth
+      load: 2
+      belief: The growth per hour is the same number of square centimetres each hour.
+    form: choice
+    question: A colony grows by equal factors in equal times. At noon it covers $2$, at $3$ p.m. it covers $6$. How much
+      at $6$ p.m.?
+    options:
+    - $18$
+    - $10$
+    - $12$
+    - $36$
+    notes:
+    - ''
+    - This adds $4$ in every three hours. But a larger colony grows by more, and only the factor stays.
+    - This doubles in the next three hours. From $2$ to $6$ the factor was $3$.
+    - This squares, and forgets that the colony did not begin with $1$.
+    answer: 0
+    explanation: In three hours it grows by the factor $3$. The next three hours are as long, so there is once more the
+      factor $3$.
+    lean:
+      scope: To be written.
+      status: open
+- name: monsters
+  title: What excludes them?
+  show: 2
+  place: before "A sum that does the same"
+  note: '*Which word did it?* The rule decides all fractions. For the other numbers one needs a second demand, and several
+    weak-looking demands are strong enough.'
+  items:
+  - id: dev.ana.exp.powers.lilies-at-noon/which-demand
+    marks:
+      purpose: what-excludes-wild-solutions
+      capability: recognise
+      about:
+      - ana.exp.powers
+      - ana.exp.false-only-powers
+      needs: []
+      world: the real line
+      load: 3
+      belief: The rule alone has only the powers as solutions.
+    form: choice
+    many: true
+    question: Let $f$ obey $f(x+y)=f(x)f(y)$ for all real $x,y$, with $f(1)=2$. Which of these further demands is enough
+      to conclude $f(x)=2^x$ for all $x$?
+    options:
+    - $f$ never falls.
+    - $f$ is continuous.
+    - All values of $f$ are positive.
+    - $f(x)\le100$ for all $x$ between $0$ and $1$.
+    notes:
+    - ''
+    - ''
+    - This follows from the rule already, and the wild solutions have it too.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The first two are in the theorem. A wild solution takes values larger than $100$ in every interval of positive length, so
+      the fourth demand excludes it as well. That all values are positive follows from the rule and $f(1)=2$, and so it
+      excludes nothing.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.exp.powers.lilies-at-noon/same-job
+    marks:
+      purpose: uniqueness-as-a-tool
+      capability: explain
+      about:
+      - ana.exp.powers
+      needs: []
+      world: the real line
+      load: 2
+      belief: Two functions with the same value at $1$ are equal.
+    form: choice
+    question: Let $a,b>0$. Why is $a^xb^x=(ab)^x$ for *every* real number $x$?
+    options:
+    - Both sides are continuous in $x$, turn sums into products and have the value $ab$ at $1$, and there is only one such
+      function.
+    - Because it is true for all whole numbers $x$.
+    - Because both sides have the same value at $x=1$.
+    - Because one may put the factors $a$ and $b$ in another order $x$ times.
+    notes:
+    - ''
+    - Whole numbers are not enough to fix a function. $\sin\pi x$ and $0$ agree at all of them.
+    - One common value proves nothing by itself. $x$ and $x^2$ agree at $x=1$ as well.
+    - For $x=\sqrt2$ there are no "$x$ times".
+    answer: 0
+    explanation: The theorem says that a continuous function that obeys the rule is known from its value at $1$. The product
+      $a^xb^x$ obeys the rule because $a^{x+y}b^{x+y}=(a^xb^x)(a^yb^y)$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.exp.powers.lilies-at-noon/free-at-root-two
+    marks:
+      purpose: powers-from-the-rule
+      capability: apply
+      about:
+      - ana.exp.powers
+      - ana.exp.false-only-powers
+      needs: []
+      world: the real line
+      load: 2
+      belief: The rule says nothing at all about numbers that are no fractions.
+    form: numbers
+    question: A function obeys $f(x+y)=f(x)f(y)$ for all real $x$ and $y$, with $f(1)=2$ and $f(\sqrt2)=3$. Find the values
+      that follow from this.
+    rows:
+    - $f(3-2\sqrt2)$
+    - $f\!\left(\sqrt{18}\right)$
+    - $f\!\left(\frac1{\sqrt2}\right)^2$
+    answer:
+    - 8/9
+    - 27
+    - 3
+    explanation: $3-2\sqrt2$ gives $2^3\cdot3^{-2}=\frac89$. As $\sqrt{18}=3\sqrt2$, the second value is $3^3$. And $\frac1{\sqrt2}$
+      is half of $\sqrt2$, so the square of its value is $3$. Since $3-2\sqrt2=0.17\ldots$ is positive and $\frac89<1$, such
+      lilies would retreat.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LiliesAtNoon.lean
+      declaration: Arche.Drills.Items.LiliesAtNoon.free_at_root_two
+      scope: "For every function with the rule, f(1) = 2 and f(√2) = 3, without continuity, the values are 8/9, 27 and 3.
+        Also the calculations of the explanation, 0.17 < 3-2√2 < 0.18, and that the value there is smaller
+        than f(0) = 1. Such functions exist. That the lilies retreat is certified only as this one comparison."
+- name: series
+  title: Use the series
+  show: 2
+  place: before "Two things are left open"
+  note: '*Sums on the left, products on the right.* The series is good for calculating near $0$, and the rule carries the
+    result everywhere else. Together they are stronger than each alone.'
+  items:
+  - id: dev.ana.exp.powers.lilies-at-noon/first-terms
+    marks:
+      purpose: exponential-series
+      capability: apply
+      about:
+      - ana.exp.series
+      needs: []
+      world: numbers
+      load: 2
+      belief: $e^{0.1}=1.1$ exactly.
+    form: numbers
+    question: Add the first four terms of the series, $1+x+\frac{x^2}2+\frac{x^3}6$, and round to four digits after the point.
+    rows:
+    - For $x=0.1$
+    - For $x=-0.1$
+    answer:
+    - '1.1052'
+    - '0.9048'
+    explanation: $1+0.1+0.005+0.000167=1.105167$ and $1-0.1+0.005-0.000167=0.904833$, rounded. The whole series have the
+      product $1$. The product of these two beginnings is $0.99999\ldots$
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ana.exp.powers.lilies-at-noon/slope-from-the-rule
+    marks:
+      purpose: slope-of-a-power
+      capability: apply
+      about:
+      - ana.exp.series
+      - ana.exp.powers
+      needs: []
+      world: the real line
+      load: 2
+      belief: The slope of $2^x$ is $x\,2^{x-1}$.
+    form: choice
+    question: Which statement about the slope of $f(x)=2^x$ is true?
+    options:
+    - It is $f(x)$ times the slope at $0$.
+    - It is $x\cdot2^{x-1}$.
+    - It is $2^x$.
+    - It is the same at every place.
+    notes:
+    - ''
+    - This is the slope of $t^n$ at $t=2$, with $x$ in the place of $n$. There the base moves and the exponent is fixed.
+    - This would need the slope $1$ at $0$. Only the base $e$ has it.
+    - Then the graph would be a line.
+    answer: 0
+    explanation: $\frac{2^{x+h}-2^x}h=2^x\cdot\frac{2^h-1}h$. The first factor is the value at $x$, and the second tends
+      to the slope at $0$, which is $\log2=0.693\ldots$
+    lean:
+      scope: To be written.
+      status: open

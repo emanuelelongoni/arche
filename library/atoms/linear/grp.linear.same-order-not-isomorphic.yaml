@@ -15,6 +15,28 @@ source:
   first: 292
   last: 300
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The transvections whose images are counted are transvections in $SL_3(\mathbb{F}_4)$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The group $PSL_3(\mathbb{F}_4)$ whose order, involutions and element orders are stated is defined as a projective linear group.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_8$ compared with $PSL_3(\mathbb{F}_4)$ is the alternating group on eight points.
+- atom: grp.linear.transvection
+  capability: read
+  reason: Statement 2 says that the elements of order $2$ in $PSL_3(\mathbb{F}_4)$ are images of transvections.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The distinction uses one class of $315$ involutions against classes of sizes $210$ and $105$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Both $PSL_3(\mathbb{F}_4)$ and $A_8$ are introduced as simple groups of order $20160$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The second and third distinctions are expressed through the orders $2$, $6$ and $15$ of elements.
 relations:
 - relation: contrasts-with
   target: grp.linear.exceptional-isomorphisms

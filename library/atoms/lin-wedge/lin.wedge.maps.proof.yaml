@@ -1,0 +1,56 @@
+id: lin.wedge.maps.proof
+kind: proof
+cluster: lin-wedge
+status: draft
+title: Send each factor
+gist: The map is forced on products, and everything else is read off in a good basis.
+body: '*The argument*
+
+
+  *Step 1.* The map $\Lambda^kf$ exists and is unique. The map $(v_1,\ldots,v_k)\mapsto f(v_1)\wedge\cdots\wedge
+  f(v_k)$ is alternating and multilinear. Use [[lin.exterior.power]].
+
+
+  *Step 2.* Part (a) holds. Both sides do the same with products of vectors, and these span the space.
+
+
+  *Step 3.* Part (b) holds. The image of $e_T=e_{t_1}\wedge\cdots\wedge e_{t_k}$ is the product of the columns $t_1,\ldots,t_k$
+  of $A$. Its coordinate at $S$ is the determinant of their entries in the rows $S$. For $k=n$ and $V=W$ there is
+  only one such determinant, and this is (d).
+
+
+  *Step 4.* Part (c) holds. Take a basis $e_1,\ldots,e_n$ of $V$ such that $e_{r+1},\ldots,e_n$ is a basis of the
+  kernel. Then $f(e_1),\ldots,f(e_r)$ are independent. Extend them to a basis of $W$. If $T\subseteq\{1,\ldots,r\}$,
+  then $e_T$ goes to a member of the basis of products, and different $T$ go to different members. All other $e_T$
+  go to $0$. So the rank is the number of sets $T$ with $k$ elements in $\{1,\ldots,r\}$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+proves: lin.wedge.maps
+requires:
+- atom: lin.exterior.power
+  capability: apply
+  reason: Define maps on products.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $\Lambda^kf$ exists and is unique.
+  title: The map
+- id: s2
+  output: Part (a) holds.
+  title: Two maps in a row
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The entries
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: The rank
+  after:
+  - s1

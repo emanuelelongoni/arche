@@ -23,6 +23,22 @@ references:
 - grp.pgroups.centre-nontrivial
 - grp.pgroups.false-infinite-p-group-has-centre
 - grp.products.wreath-product
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: apply
+  reason: The group $P=\mathbb{Z}[\tfrac1p]/\mathbb{Z}$ is infinite and has elements whose orders are powers of $p$, as stated in the definition of the Prüfer group.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The group $W$ is built as $B\rtimes P$ with the displayed product $(f,t)(g,u)=(f+t\cdot g,t+u)$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The power $(f,t)^{p^k}$ lies in $B$ and has order dividing $p$, so the criterion gives that the order of $(f,t)$ divides $p^{k+1}$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The proof checks directly that no element $(f,t)$ other than $(0,0)$ is central, so it uses the definition of the centre.
+- atom: grp.actions.eg-left-regular-action
+  capability: apply
+  reason: The final step that $f$ is constant uses that $P$ acts transitively on itself by translations.
 annotations:
   technique_note:
   - None from the registry. The solution builds a witness by a standard construction and checks the two

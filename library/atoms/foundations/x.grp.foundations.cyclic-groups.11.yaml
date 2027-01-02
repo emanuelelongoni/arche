@@ -22,3 +22,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim concerns an abelian group, and step 5 needs $ab = ba$ when it discusses the product $ab$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The assumption that $G$ has order $4$ fixes the size that steps 3 and 6 compare with a generated subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Steps 2 to 6 speak of elements of order $2$ or $4$, so their reasoning turns on this notion of order.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claim and step 6 use that $G = \langle ab\rangle$ says that the group is cyclic.
+- atom: grp.foundations.order-divides-group-order
+  capability: read
+  reason: Step 2 quotes the fact that every element order divides $4$, which is the divisibility statement for this finite group.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: read
+  reason: Step 3 uses that an element of order $4$ generates the whole group, which is the theorem comparing the order of a cyclic subgroup with the order of its generator.

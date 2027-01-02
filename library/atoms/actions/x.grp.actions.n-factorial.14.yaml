@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The problem asks for all simple groups with a subgroup of the given index.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The groups are to be found up to isomorphism.
+- atom: grp.cosets.index
+  capability: read
+  reason: Each case concerns a subgroup of index $n$, for $n=2,3,4,5$.

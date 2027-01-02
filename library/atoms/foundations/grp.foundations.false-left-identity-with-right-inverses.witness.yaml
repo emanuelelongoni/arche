@@ -12,6 +12,16 @@ source:
   last: 491
 refutes: grp.foundations.false-left-identity-with-right-inverses
 references: []
+requires:
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: The witness checks $(x \ast y) \ast z = z$ and $x \ast (y \ast z) = y \ast z = z$, so the operation is associative and forms a semigroup.
+- atom: grp.foundations.one-sided-axioms
+  capability: read
+  reason: It uses that every element is a left identity and that the equation $a \ast p = p$ makes $p$ a right inverse of every element with respect to $p$.
+- atom: grp.foundations.group
+  capability: read
+  reason: To show the semigroup is not a group, the witness notes that an identity $f$ would have to satisfy $x \ast f = x$ for both $x = p$ and $x = q$.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B06.lean
   declaration: Arche.Lessons.Sol.L1.B06.left_identity_right_inverses_false

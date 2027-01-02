@@ -19,6 +19,22 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: The construction and the question use the open sets of a space and of its new point $\infty$.
+- atom: top.sep.pairs
+  capability: read
+  reason: The space $X$ is assumed Hausdorff, so the separation condition named in the statement has to be known.
+- atom: top.family.compact
+  capability: read
+  reason: The new open sets are the complements of compact subsets $K\subseteq X$.
+- atom: top.built.subspace
+  capability: read
+  reason: Part (b) takes the two lines as a subspace of the plane.
+- atom: top.base.metric
+  capability: read
+  reason: The examples $[0,1)$, $\mathbb Q$ and the plane use their usual metric topologies.
 exercises:
 - atom: top.finite.new-point
   capability: apply

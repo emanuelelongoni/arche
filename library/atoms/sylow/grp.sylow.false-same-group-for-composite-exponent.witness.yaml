@@ -13,3 +13,25 @@ source:
 refutes: grp.sylow.false-same-group-for-composite-exponent
 references:
 - grp.zoo.f20
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Both compared groups are presentations with generators $a$ and $b$.
+- atom: grp.free.metacyclic-presentation
+  capability: apply
+  reason: With $q=5$, $n=4$ and $t=2$ or $4$ it gives both groups order $20$ with twenty distinct normal forms $a^i b^j$.
+- atom: grp.products.commutation-rule-powers
+  capability: apply
+  reason: It yields both $b^2 a b^{-2}=a^{16}=a$ for $t=4$ and the comparison $a^{i+2^j}b^j=a^{i+1}b^j$ for $t=2$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Reducing $a^{16}$ modulo the order $5$ of $a$ and multiplying the powers in the normal form use the laws of exponents.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The comparison of the two groups turns on whether the centre is trivial, so the definition of the centre is needed.
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: It lets the fact that $b^2$ commutes with both generators produce an element of the centre.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The witness concludes that the two groups are not isomorphic, so the meaning of a group isomorphism must be known.

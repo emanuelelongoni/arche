@@ -19,3 +19,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.pgroups.linear-code
+  capability: read
+  reason: The statements concern the binary Hamming code $H_3$ and its syndrome, so the definition of binary linear and Hamming codes is needed.
+- atom: grp.pgroups.hamming-code
+  capability: read
+  reason: The problem refers to the decoding rule of $H_3$, whose behaviour and syndrome properties are stated in the theorem on Hamming codes.
+- atom: grp.zoo.binary-words-hamming-weight
+  capability: read
+  reason: Statements (a) to (e) speak of letters changed and words differing in places, so Hamming distance and weight are needed.

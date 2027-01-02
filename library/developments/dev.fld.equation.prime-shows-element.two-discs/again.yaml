@@ -1,0 +1,24 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A number without a remainder
+  ask: What takes the place of the remainder of $i$ modulo $5$?
+  say: A ring homomorphism from the numbers $a+bi$ with whole $a,b$ to the remainders modulo $5$. There are two, with $i\mapsto2$ and $i\mapsto3$, and they
+    differ by the conjugation.
+- part: The ring of the roots
+  ask: Why is there a map from the ring $R$ of the roots to a field of characteristic $p$?
+  say: A rational number in $R$ is whole, so $\frac1p$ does not lie in $R$. So $R/pR$ is not zero. By the equation of the roots, finitely many products of powers of the
+    roots are enough to write each element of $R$ as a sum of whole multiples. So $R/pR$ is finite, and it has a quotient that is a finite field.
+- part: How much do two maps differ?
+  ask: Why does one symmetry serve all roots at once? What is the trick?
+  say: One puts a letter before each root and compares the images of $\prod_\sigma(T-\sum u_i\sigma(\alpha_i))$ under both maps. They agree, since the coefficients
+    are whole. A product of polynomials is $0$ only if a factor is, and this factor treats all roots at once.
+- part: The $p$th power is another map
+  ask: Let the roots stay different modulo the prime $p$. Which symmetry does $p$ show, and what are its cycles?
+  say: The $p$th power of a map is another map, so it differs from it by a symmetry $\sigma$. Its cycles have the lengths of the degrees of the irreducible
+    factors modulo $p$.
+- part: What no prime can show
+  ask: Why does $x^4+1$ factor modulo every prime?
+  say: Its group contains no cycle of length four. If the polynomial were irreducible modulo a prime, this prime would show one.
+- part: From below and from above
+  ask: What do primes show about the size of a group, and what do they not show?
+  say: They show elements, so they bound the group from below. That it is not larger needs another reason, for example a discriminant that is a square, or a bound for the
+    degree of the field of all roots.

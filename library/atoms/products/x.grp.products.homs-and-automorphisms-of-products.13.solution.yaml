@@ -20,6 +20,22 @@ references:
 - grp.products.aut-of-power
 - grp.products.factors-in-product
 - grp.products.goursat
+requires:
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: The images $M=\pi(G\times 1)$ and $N=\pi(1\times H)$ are normal in $S$ because a surjective homomorphism carries normal subgroups to normal subgroups.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: The factors $G\times 1$ and $1\times H$ commute elementwise and together give $G\times H$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Since $S$ is simple, each normal subgroup $M$ or $N$ is either trivial or all of $S$.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: If both $M$ and $N$ were $S$, then $S$ would commute elementwise with itself and so would be abelian, while $C_2$ is abelian in the counterexample.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The example uses the map $C_2\times C_2\to C_2$ given by $(x,y)\mapsto x+y$ on the cyclic group $C_2$.
 annotations:
   technique_note:
   - None from the registry; the solution uses that a simple group has only two normal subgroups and that

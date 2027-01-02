@@ -3,11 +3,11 @@ kind: proof
 cluster: ana-series
 status: draft
 title: Quotients of neighbours
-gist: The quotient of two neighbouring terms is a power to which Bernoulli's inequality applies.
+gist: The quotient of two neighbouring terms is a power times a simple factor, and Bernoulli's inequality bounds the power from below.
 body: |-
   *The idea*
 
-  Divide $x_{n+1}$ by $x_n$. The result contains the power $\bigl(1-\frac1{(n+1)^2}\bigr)^{n+1}$, and Bernoulli's inequality bounds it by $1-\frac1{n+1}$. This is exactly what is needed.
+  Divide $x_{n+1}$ by $x_n$. The result contains the power $\bigl(1-\frac1{(n+1)^2}\bigr)^{n+1}$, and Bernoulli's inequality bounds it from below by $1-\frac1{n+1}$. The other factor is $\frac{n+1}n$, so this is exactly what is needed.
 
   *The argument*
 
@@ -50,7 +50,7 @@ steps:
   - s1
   - s2
 hypotheses:
-- hypothesis: $n\ge1$.
+- hypothesis: $n\ge1$, and $n\ge2$ in the second step.
   used_in:
   - s1
   - s2

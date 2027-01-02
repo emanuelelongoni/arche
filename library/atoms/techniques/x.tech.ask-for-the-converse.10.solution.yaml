@@ -22,6 +22,19 @@ references:
 - grp.foundations.order-of-power
 - grp.foundations.totient-sum
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The generators of a cyclic subgroup of order $k$ are the powers with coprime exponent, which gives the count $\varphi(k)$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: Each solution of order $k$ generates a cyclic subgroup of order $k$, and the uniqueness of that subgroup puts it among the powers.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The missing step uses that every solution has order dividing $d$, as its order $k$ does.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: The number of generators in that cyclic subgroup of order $k$ is $\varphi(k)$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

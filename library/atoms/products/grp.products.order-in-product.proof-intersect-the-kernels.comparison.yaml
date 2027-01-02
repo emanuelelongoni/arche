@@ -3,14 +3,13 @@ kind: comparison
 cluster: products
 status: draft
 body: '**Comparing the two proofs.** Both rest on the same fact, that powers of a pair are taken entry
-  by entry. The power proof then works with single exponents and the definition of the order, and needs nothing
-  else. The kernel proof packages all exponents at once as a homomorphism $\mathbb{Z} \to G \times H$, given by
+  by entry. The power proof then works with single exponents. Besides the definition of the order it needs that $g^k = e$ exactly when $|g|$ divides $k$. The kernel proof packages all exponents at once as a homomorphism $\mathbb{Z} \to G \times H$, given by
   its two components, and reads the order off its kernel. It treats finite and infinite orders together,
   since infinite order is the case of kernel $\lbrace 0 \rbrace$, and it shows where the least common
   multiple comes from: $m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m, n)\mathbb{Z}$. The move of
   the kernel proof, that the kernel of a map into a product is the intersection of the kernels of its components,
-  is [[tech.map-into-a-product-by-components]]; it applies to any map into a product, while the power proof is
-  tied to powers of one element. A third way to see the result writes $(g, h) = (g, e)(e, h)$ as a product
+  is [[tech.map-into-a-product-by-components]]; it applies to any homomorphism into a product, while the power proof is
+  tied to powers of one element. A third way to see the result for finite orders writes $(g, h) = (g, e)(e, h)$ as a product
   of two commuting elements whose cyclic subgroups meet only in $(e, e)$; this is [[tech.compute-order-as-lcm]].
   It is a different argument, resting on the theorem on the order of a product of commuting elements ([[grp.foundations.order-of-commuting-product]])
   rather than on the formula $(\ast)$, though at bottom it uses the same fact as the power proof: the two entries
@@ -26,3 +25,25 @@ references:
 - grp.foundations.order-of-commuting-product
 - tech.compute-order-as-lcm
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.products.order-in-product.proof-kill-both-coordinates
+  capability: read
+  reason: The comparison begins with the power proof that takes powers of a pair entry by entry, so the reader must know what that proof does.
+- atom: grp.products.order-in-product.proof-intersect-the-kernels
+  capability: read
+  reason: The comparison sets the kernel proof beside the power proof and discusses its use of a homomorphism into the product and of its kernel.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Both proofs rest on the fact stated at the start that powers of a pair are taken entry by entry, which is the product operation on $G \times H$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The power proof works with single exponents and the definition of the order, so the term order of an element must be known.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel proof packages exponents as a homomorphism into the product and reads the order off its kernel, so homomorphism and kernel must be understood.
+- atom: tech.map-into-a-product-by-components
+  capability: recognise
+  reason: The comparison identifies the kernel proof's move as the technique that a kernel into a product is the intersection of the component kernels.
+- atom: grp.foundations.lattice-of-z-gcd-and-lcm
+  capability: read
+  reason: The kernel proof is said to show where the least common multiple comes from through $m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m, n)\mathbb{Z}$, so that identity is used.

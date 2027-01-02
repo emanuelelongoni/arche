@@ -20,6 +20,19 @@ references:
 - grp.zoo.dn-involutions
 - grp.zoo.q8
 - tech.count-elements-by-order
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The multiplication rule gives $(s r^k)^2 = r^{k - k} = e$, and the normal form distinguishes the $12$ reflections from the rotations.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The order of the rotation $r^k$ is read off as $12/\gcd(k,12)$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic-count
+  capability: apply
+  reason: The count of rotations of order $m$ is $\varphi(m)$, giving the listed numbers $1, 1, 2, 2, 2, 4$.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The symbol $\varphi(m)$ stands for Euler's function, whose values are being tabulated.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]]: the rotations are sorted by order using that a cyclic group of order $12$

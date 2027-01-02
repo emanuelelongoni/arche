@@ -12,3 +12,16 @@ source:
   last: 446
 refutes: grp.series.false-series-class-passes-to-quotients-without-quotient-closure
 references: []
+requires:
+- atom: grp.series.poly-x
+  capability: read
+  reason: The notions of a class $\mathcal{X}$ and a poly-$\mathcal{X}$ group are what the witness tests on $\mathbb{Z}$ and on its quotient.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: To see that every subnormal series of a group of order $2$ has a factor outside class 6, the reader needs the definition of a subnormal series and its factors.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The subgroup closure of class 6, consisting of the trivial group and the infinite cyclic groups, follows from the theorem that subgroups of cyclic groups are cyclic.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: It identifies the quotient $\mathbb{Z}/2\mathbb{Z}$ as a group of order $2$, which is finite and non-trivial, so it is not in class 6.

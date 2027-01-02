@@ -24,6 +24,19 @@ references:
 - grp.permutations.minimal-transposition-length
 - grp.permutations.smaller-generating-sets-of-an
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: All factors written in the answer are transpositions and cycles, and the product $(1\,6)(1\,2)(1\,4)(3\,5)$ is read in cycle notation.
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: Part (a) uses the first formula to write $(1\,4\,2\,6)=(1\,6)(1\,2)(1\,4)$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Part (b) uses that conjugating $(1\,5)$ by $(1\,3)$, which sends $1$ to $3$ and fixes $5$, gives the relabelled transposition $(3\,5)$.
+- atom: grp.permutations.minimal-transposition-length
+  capability: apply
+  reason: Part (c) uses $c(\sigma)=2$ and the displayed value $6-2=4$ for the least number of transpositions.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]], in (b).'

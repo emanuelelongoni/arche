@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { listed } from "../../lib/subjectKeys";
 import { open } from "./plates";
 
 const press = async (page: Page, slider: Locator, key: string, times: number) => {
@@ -93,6 +94,7 @@ test("a longer arrow swings further and not longer, and the reader's valley goes
 });
 
 test("the race and the fall answer for every height", async ({ page }) => {
+  test.skip(!listed("phys"), "Physics is not on the site: lib/subjectKeys.ts.");
   await open(page, "/read/dev.phys.force.drag.four-against-one");
   const race = page.locator(".plate", { hasText: "Let them fall" });
   await expect(race.locator(".big")).toHaveText("The single one arrives first, by 0.10 seconds.");

@@ -96,3 +96,23 @@ test("all answers are kept at hand, the old ones in brief, and the records keep 
   assert.deepEqual(back.kept.log, log);
   assert.deepEqual(back.store, []);
 });
+
+test("the way home follows the chosen goals and a later change of order or pause", () => {
+  const goal = "subject:analysis";
+  const first = said({
+    goal, journey: goal, also: ["subject:rings", "subject:groups"], rest: ["subject:rings"], turns: "one",
+    set: { goal: T, journey: T, also: T, rest: T, turns: T },
+  });
+  const a = done([], {}, first);
+  const x = meet(a, nothing).said!;
+  assert.equal(x.journey, goal);
+  assert.deepEqual(x.also, first.also);
+  assert.deepEqual(x.rest, first.rest);
+  assert.equal(x.turns, "one");
+  const b = done([], {}, said({ rest: [], turns: null, set: { rest: T + 1, turns: T + 1 } }));
+  for (const change of [meet(a, b), meet(b, a)]) {
+    assert.equal(change.said!.goal, goal);
+    assert.deepEqual(change.said!.rest, []);
+    assert.equal(change.said!.turns, null);
+  }
+});

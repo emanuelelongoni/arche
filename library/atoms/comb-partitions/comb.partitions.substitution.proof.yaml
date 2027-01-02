@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: ring.seq.series
+  capability: apply
+  reason: The series $a_nG^n$ and its coefficientwise calculations use formal series and convolution.
+- atom: ring.seq.series.order
+  capability: apply
+  reason: The assertion that the order of $a_nG^n$ is at least $n$ bounds each power and makes every coefficient a finite sum.
+- atom: grp.foundations.invertible-element
+  capability: apply
+  reason: The coefficient $u=[X^1]G$ must be a unit because the coefficient of $X$ in $G(F)$ is $uf_1$ and has to be $1$.
+- atom: ring.free.universal
+  capability: apply
+  reason: The universal property of the polynomial ring gives the homomorphism $R[X]\to R[\![X]\!]$ with $X\mapsto G$, so substitution of a polynomial $A$ into $G$ respects sums and products.
 proves: comb.partitions.substitution
 parts:
 - id: idea

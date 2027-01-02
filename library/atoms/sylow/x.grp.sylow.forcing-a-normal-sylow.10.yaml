@@ -22,3 +22,28 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Lines B and D speak of a Sylow $p$-subgroup $S$ of order $p^a$.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: Line F uses the action by left multiplication on the $m$ cosets to produce a homomorphism into $S_m$.
+- atom: grp.cosets.core
+  capability: read
+  reason: Line F calls the kernel $K$ of that action the core of $S$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Lines E and G use the quotient $G/K$ and its order.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: Line G says that $G/K$ is isomorphic to a subgroup of $S_m$.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Line G converts the isomorphism with a subgroup of $S_m$ into the divisibility $|G/K|$ divides $m!$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Line H speaks of the index of the kernel $K$ in $G$.
+- atom: grp.sylow.counting
+  capability: read
+  reason: Line H names the number $n_p$ of Sylow $p$-subgroups, the quantity of the counting theorem.

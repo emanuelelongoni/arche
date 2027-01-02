@@ -10,7 +10,7 @@ This is the working form of the gluing contract (second draft, in [docs/vision/g
 | `gist` | One sentence saying what the atom establishes or is for, in words the body does not open with. A problem's title and gist name its subject and keep its answer. | One line; needs a `title`; differs from the body's first sentence. |
 | `body` | The mathematics, standing alone. It does not open with its own heading, since the title is a field. | No opening heading when `title` is present. |
 | `parts` | The parts of a longer body, in order: `id`, `title`, and, where there is one, a `reason` that is true of this part of this atom and of no other. A reason that would fit any atom is left out. Each part begins at a line of the body holding its title alone in italics, such as `*The idea*`. A development may show one part without the others. | Every part has its heading line, in order. |
-| `requires` | Each prerequisite as an atom, a capability and a reason particular to this atom: what the reader does with the prerequisite here. The capability is one of `read`, `state`, `recognise`, `apply`, `select`, `reconstruct`, `explain`, as defined in the gluing trial. | The atom resolves. |
+| `requires` | Each prerequisite as an atom, a capability and a reason particular to this atom: what the reader does with the prerequisite here. The capability is one of `read`, `state`, `recognise`, `apply`, `select`, `reconstruct`, `explain`, as defined in the gluing trial. What to list and what to leave out: [PREREQUISITES.md](PREREQUISITES.md). | The atom resolves. |
 
 Rules for the body:
 

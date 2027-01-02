@@ -19,3 +19,19 @@ source_proof_group:
 - grp.nilpotent.nilpotent-implies-solvable.proof-compare-derived-and-lower-series
 references:
 - grp.nilpotent.derived-length-bound
+requires:
+- atom: grp.nilpotent.nilpotent-implies-solvable.proof-central-factors-are-abelian
+  capability: reconstruct
+  reason: This is the proof whose induction uses only that the factors of a central series are abelian.
+- atom: grp.nilpotent.nilpotent-implies-solvable.proof-compare-derived-and-lower-series
+  capability: reconstruct
+  reason: This is the proof that keeps the whole group in the second slot and compares the derived and lower series.
+- atom: grp.nilpotent.central-series-central-factors
+  capability: state
+  reason: The comparison reports that the central-factor proof uses only the abelian nature of the factors of a central series.
+- atom: grp.solvable.derived-series-descends-fastest
+  capability: state
+  reason: The general fact quoted is that a normal series of length $c$ with abelian factors forces derived length at most $c$.
+- atom: grp.nilpotent.derived-length-bound
+  capability: state
+  reason: The comparison says the inclusion is sharpened to $G^{(k)} \le \gamma_{2^k}(G)$ by this theorem.

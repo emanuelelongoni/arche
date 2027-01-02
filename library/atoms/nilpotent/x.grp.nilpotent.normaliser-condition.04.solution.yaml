@@ -25,6 +25,37 @@ references:
 - grp.pgroups.normalisers-grow.proof-fixed-cosets
 - grp.sylow.existence
 - tech.count-fixed-points-mod-p
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: 'If $H$ lies between $K$ and $G$ the solution writes $p = [G : H] = [G : K][K : H]$, which is this tower law.'
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The conclusion that $K = G$ or $K = H$ shows that $H$ has no subgroup strictly between it and $G$, which is the definition of maximal.
+- atom: grp.nilpotent.maximal-subgroups-normal
+  capability: apply
+  reason: Once $H$ is known to be maximal in the nilpotent group, this theorem gives that $H$ is normal.
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: The second sentence of part (a) applies the first to a group of order $p^n$, which is nilpotent only after this theorem is used.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The subgroup of order $p^{n-1}$ has index $p$ in a group of order $p^n$ by the order formula for subgroups.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: With $H$ a $p$-group acting on the $p^m$ cosets, this congruence says the number of fixed cosets is $0$ modulo $p$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The fixed condition $hgH = gH$ is rewritten as $g^{-1} h g$ lying in $H$, which is the coset equality test.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The cosets fixed by $H$ are exactly those with $g$ in $N_G(H)$, which uses the defining conjugation condition for the normaliser.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: 'This result gives that $N_G(H)$ is a subgroup containing $H$, so the number of those cosets is $[N_G(H) : H]$.'
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The final count is the index $[N_G(H) : H]$, so the notion of index for a subgroup of the normaliser is used.'
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]].'

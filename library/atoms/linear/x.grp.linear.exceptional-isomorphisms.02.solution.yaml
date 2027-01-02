@@ -34,6 +34,43 @@ references:
 - grp.sylow.sylow-of-gl
 - tech.count-elements-by-order
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Two subgroups of order $p$ meet only in the identity and each contains $p-1$ elements of order $p$, giving $48/6=8$ and $56/2=28$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: The group $U$ of invertible upper triangular matrices has diagonal entries $1$ and three free entries above the diagonal.
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: In $\mathbb{F}_2$ one has $2=0$, which gives $(I+N)^2 = I+N^2$.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The only possibly nonzero corner entry of $N^2$ is $xy$, and the powers $(I+N)^2$ and $(I+N)^4$ are computed by matrix multiplication.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: An element of the subgroup $U$ of order $8$ has order dividing $8$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $(I+N)^4 = I + N^4$ and $N^4 = 0$, while $(I+N)^2 \ne I$, the order of such an element is $4$.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: A Sylow $2$-subgroup of the group of order $168$ has order $8$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: All Sylow $2$-subgroups are conjugate, so each contains the same number of elements of order $4$ as $U$.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: Conjugation preserves element orders, so each conjugate of $U$ has two elements of order $4$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $4$ generates a subgroup of order $4$.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: Every such subgroup of order $4$ lies in some Sylow $2$-subgroup, so the $42$ elements of order $4$ are covered two at a time.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number $n_2$ divides $168/8=21$, and with $n_2 \ge 21$ this forces $n_2=21$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]] for $p = 7, 3$; [[tech.narrow-the-sylow-count]] for $p = 2$, where the divisibility

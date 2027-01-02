@@ -30,6 +30,28 @@ references:
 - tech.count-fixed-points-mod-p
 - tech.count-fixed-points-mod-p.false-only-itself-is-fixed
 - tech.interpret-the-fixed-points
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The set $\Omega$ of Sylow $p$-subgroups has size congruent to $1$ modulo $p$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The subgroup $Q$ acts on the Sylow subgroups in $\Omega$ by conjugation.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Since $Q$ is a $p$-group, the number of fixed Sylow subgroups is congruent to $|\Omega|$ modulo $p$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: A Sylow subgroup $R$ is fixed by $Q$ exactly when $Q\le N_G(R)$.
+- atom: grp.cosets.normalising-product
+  capability: apply
+  reason: Since $R$ is normal in $N_G(R)$ and $Q\le N_G(R)$, the product $QR$ is a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The order of $QR$ is $|Q||R|/|Q\cap R|$.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: Every Sylow $p$-subgroup $R$ of $G$ has order the largest power of $p$ dividing $|G|$, so the $p$-subgroup $QR$ containing $R$ equals $R$.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'

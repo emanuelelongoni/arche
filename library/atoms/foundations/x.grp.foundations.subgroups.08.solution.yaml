@@ -20,6 +20,13 @@ references:
 - grp.foundations.intersection-of-subgroups
 - grp.foundations.subgroup-tests
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The subgroup tests give the implications among the subgroup conditions that justify the steps after the one assuming an element of $S$ exists.
+- atom: grp.foundations.group
+  capability: apply
+  reason: The empty set is not a subgroup because a group has an identity, and that identity is absent here.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]]: the claim is the one-step test with the hypothesis $S \ne \emptyset$ removed, and

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-rules" of the inquiry "derivative-first" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.deriv.mean-value.two-cameras/checks/
 mathematics: dev.ana.deriv.mean-value.two-cameras/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -54,6 +56,8 @@ Divided by $h$ it is $\frac h{x^2(x + h)}$, and this goes to $0$. So the slope i
 :::
 
 Not every function has a slope everywhere. $|x|$ goes up by $|h|$ on both sides of $0$. No line $c\,h$ follows both, however much one magnifies.
+
+::live ana-deriv/magnify
 
 ## Calculating with errors
 
@@ -171,6 +175,8 @@ The proof is the story of the two cars. Subtract from $f$ the straight line that
 And if the needle really jumps from $140$ to $160$? Then at the moment of the jump the car has no speed. Its way has a kink there, like $|x|$, and our theorem says nothing. But a car with a speed at every moment cannot do this. Note that we never asked that the speed is continuous. Still, [it skips no value][^darboux]. That is a theorem of its own.
 
 [^darboux]: [Darboux's theorem](/atom/ana.deriv.darboux).
+
+::live ana-deriv/drive
 
 :::recall guess
 Yes, if the car has a speed at every moment between the cameras, as real cars do. Nobody has to have looked.

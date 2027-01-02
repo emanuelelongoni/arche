@@ -24,6 +24,28 @@ references:
 - grp.extensions.maschke
 - grp.extensions.maschke-converse
 - tech.average-over-the-group
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: It gives the rule for repeated action and lets $t$ permute the three terms $x$, its image, and its second image.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: It supplies addition, scalar multiplication and subspaces over the rationals and over the field with three elements in $F^3$.
+- atom: lin.maps.linear
+  capability: apply
+  reason: It makes the displayed maps linear and allows linear combinations such as $D^2u$ to stay in an invariant subspace.
+- atom: lin.spaces.kernel-image
+  capability: apply
+  reason: It makes the kernel $W$ of the displayed projection and its image subspaces of $F^3$.
+- atom: lin.invariant.subspace
+  capability: apply
+  reason: It is the condition checked on $W$, on $U$ and on the zero plane of the displayed sum when invariant planes are discussed.
+- atom: lin.maps.direct
+  capability: apply
+  reason: It turns the displayed decomposition of every vector with the intersection condition into the direct sum asked for, and makes a complement of $L$ a plane.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: Since $3$ is prime, it gives the field of residues modulo $3$ used as $F$, in which $1+1+1=0$ and division by $3$ is impossible.
 annotations:
   technique_note:
   - '[[tech.average-over-the-group]] in (a). In (b) none from the registry: no averaging is done; it computes

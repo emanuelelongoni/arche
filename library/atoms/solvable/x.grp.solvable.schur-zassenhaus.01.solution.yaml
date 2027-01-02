@@ -30,6 +30,40 @@ references:
 - grp.sylow.counting
 - tech.act-by-conjugation-on-subgroups
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: Each part first decides whether the order of $N$ is coprime to its index, which is the normal Hall condition.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The indices $3$, $2$ and $4$ in the four parts are computed from the orders of $G$ and $N$.
+- atom: grp.solvable.complement-of-normal-hall-subgroup-by-order
+  capability: apply
+  reason: For a normal Hall subgroup, complements are exactly the subgroups whose order is the complementary factor.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has exactly one subgroup of each order dividing its order, giving the single complement in $C_{12}$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: In part (b) the subgroup $N$ has index $2$ and is therefore normal.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order of a pair in $S_3 \times C_3$ is the least common multiple of the two coordinate orders, which identifies the elements of order $2$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The three transpositions of $S_3$ form one conjugacy class, so the three complements in part (b) lie in one class.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The orders of $D_4$ and its rotation subgroup show that $4$ and the index $2$ are not coprime in part (c).
+- atom: grp.products.affine-group
+  capability: apply
+  reason: The affine group description supplies the multiplier map, the translations and the point stabilisers used in part (d).
+- atom: grp.solvable.schur-zassenhaus-abelian-case
+  capability: apply
+  reason: Because the normal Hall subgroup $N$ is abelian, all its complements are conjugate.
+- atom: grp.actions.number-of-conjugates
+  capability: apply
+  reason: The number of conjugate complements is the normaliser index and is bounded by the index of a complement, giving exactly five in part (d).
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]], in the lemma that a subgroup of order $m$ is a complement.

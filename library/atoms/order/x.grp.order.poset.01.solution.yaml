@@ -32,6 +32,31 @@ references:
 - grp.order.false-normal-in-is-an-order
 - grp.order.order-isomorphism
 - grp.order.partition
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The checks for the various relations work directly with reflexivity, antisymmetry and transitivity as the axioms of a partial order.
+- atom: grp.order.eg-number-orders
+  capability: apply
+  reason: The example supplies the assertion in (a) that the relation is a partial order.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The reflexivity and antisymmetry checks for $H \trianglelefteq K$ use that a normal subgroup is a subgroup contained in the other and is normal in itself.
+- atom: grp.order.false-normal-in-is-an-order.witness
+  capability: apply
+  reason: The witness supplies the chain $\langle s \rangle \trianglelefteq \lbrace e, r^2, s, r^2 s \rbrace \trianglelefteq D_4$ and the failure of normality of $\langle s \rangle$ in $D_4$, which show nontransitivity.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It supplies the notion of order used when $a$ and $a^5$ are said to have order $6$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It gives the number of distinct powers and hence lets the solution say that $a$ and $a^5$ in $C_6$ are distinct.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives the order of the power $a^5$, so that $a^5$ has order $6$ once $a$ has order $6$.
+- atom: grp.order.partition
+  capability: read
+  reason: It supplies the fact that blocks of a partition are non-empty and pairwise disjoint, which forces $B = B'$ in the antisymmetry argument.
 annotations:
   technique_note:
   - None from the registry. Each part checks the three axioms from their definitions, and each failure

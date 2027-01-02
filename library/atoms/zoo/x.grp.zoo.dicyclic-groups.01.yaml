@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The question is about the twelve elements $a^i b^j$ of $\mathrm{Dic}_3$.
+- atom: grp.zoo.dicn-uniqueness
+  capability: read
+  reason: The form $a^i b^j$ with $0 \le i \le 5$ and $j \in \lbrace 0, 1 \rbrace$ lists the twelve elements of $\mathrm{Dic}_3$ exactly once.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for the order of each of the twelve elements and for the elements of order $2$.

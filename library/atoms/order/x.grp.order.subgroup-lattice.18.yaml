@@ -15,3 +15,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The question fixes $D_n$ by generators $r$ and $s$ and by its relations, so the dihedral group itself is part of the setting.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The question asks to describe $Sub(D_n)$ in terms of divisors, so the subgroup lattice notation is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question asks for a formula for the number of normal subgroups of $D_n$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The question asks for the number of conjugacy classes of subgroups of $D_n$.

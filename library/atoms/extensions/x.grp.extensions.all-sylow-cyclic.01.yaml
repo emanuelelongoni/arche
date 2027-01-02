@@ -14,3 +14,46 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks which of the listed groups have every Sylow subgroup cyclic, so it uses the definition of a Sylow $p$-subgroup and its full prime-power order.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The condition to be tested is that each Sylow subgroup be cyclic, so the definition of a cyclic group is needed for the property.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The quantity $m=|G'|$ is the order of the derived subgroup of each listed group.
+- atom: grp.cosets.index
+  capability: read
+  reason: The quantity $n=[G:G']$ is an index of a subgroup and so requires the definition of index.
+- atom: grp.extensions.all-sylow-cyclic
+  capability: read
+  reason: The request for the order of $r$ modulo $m$ uses the parameter $r$ supplied by the structure theorem for groups all of whose Sylow subgroups are cyclic.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The two groups $D_5$ and $D_6$ are instances of the dihedral groups whose definition fixes their rotations, reflections and orders.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The group $Q_8$ is one of the listed groups, and its definition supplies the elements whose Sylow subgroups are to be examined.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The dicyclic group of order $12$ is among the groups to test and is defined by its generators and relation.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The group $A_4$ is on the list, so its concrete description is needed to decide whether its Sylow subgroups are cyclic.
+- atom: grp.zoo.f20
+  capability: read
+  reason: The group $F_{20}$ is on the list, and its affine description is what allows its Sylow subgroups to be checked.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_2\times C_{10}$ is a direct product, whose componentwise operation supplies the group whose Sylow subgroups are examined.
+- atom: grp.zoo.s4
+  capability: read
+  reason: The group $S_4$ is on the list, and its description as permutations of four points is what makes its Sylow subgroups visible.
+- atom: grp.zoo.c7-c3
+  capability: read
+  reason: The non-abelian group $C_7\rtimes C_3$ is on the list, so its definition as the group of order $21$ is required.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The final requested datum is the order of $r$ modulo $m$, which uses the definition of the order of an element.

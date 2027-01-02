@@ -27,6 +27,25 @@ references:
 - grp.nilpotent.false-series-commutator-equality
 - grp.nilpotent.unitriangular-nilpotent
 - tech.filter-by-superdiagonals
+requires:
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: apply
+  reason: It supplies the upper unitriangular group $U_n$ and shows that its class is $n-1=c$.
+- atom: grp.nilpotent.derived-length-bound
+  capability: apply
+  reason: It bounds the derived length of $U_n$ above by $\lfloor\log_2 c\rfloor+1$.
+- atom: grp.solvable.derived-series
+  capability: apply
+  reason: The induction shows $U_n^{(k)}$ contains $1+e_{i,\,i+2^k}$ and hence that the derived series has not yet reached $1$.
+- atom: grp.nilpotent.dihedral-nilpotence-and-class
+  capability: apply
+  reason: It gives that $D_{2^c}$ has class $c$.
+- atom: grp.zoo.dn-derived-subgroup-and-quotients
+  capability: read
+  reason: It identifies the derived subgroup of the dihedral group as $\langle r^2\rangle$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since $\langle r^2\rangle$ is cyclic, it is abelian, so the derived series of $D_{2^c}$ stops after the second term.
 annotations:
   technique_note:
   - '[[tech.filter-by-superdiagonals]] in (a).'

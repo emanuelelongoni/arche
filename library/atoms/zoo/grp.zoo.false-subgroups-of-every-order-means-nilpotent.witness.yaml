@@ -18,6 +18,16 @@ references:
 - grp.zoo.s4-subgroups
 - grp.zoo.s4-subgroups-of-order-6
 - grp.zoo.s4-sylow-subgroups
+requires:
+- atom: grp.zoo.s4-subgroups
+  capability: apply
+  reason: It shows that $S_4$ has subgroups of all the listed orders, including $6$ and $8$.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: It gives that the centre of $S_4$ is trivial.
+- atom: grp.nilpotent.normal-meets-centre
+  capability: apply
+  reason: It says a non-trivial nilpotent group has non-trivial centre, which rules out $S_4$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B7.lean
   declaration: Arche.Lessons.Sol.L8.B7.every_order_not_nilpotent

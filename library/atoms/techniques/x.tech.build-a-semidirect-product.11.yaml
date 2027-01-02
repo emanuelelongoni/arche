@@ -20,3 +20,22 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.zoo.cn
+  capability: read
+  reason: It supplies the additive group $Z/7$ and the residue $x$ on which $x \mapsto -x$ acts.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It explains the cyclic group $C_4$ whose element $b$ and powers $b^j$ appear throughout the proof.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The notation $Z/7 \rtimes_f C_4$ and the multiplication used to compute $(x,b^j)^2$ are the semidirect product construction.
+- atom: grp.homs.aut-of-cyclic
+  capability: read
+  reason: It shows that the inversion $x \mapsto -x$ called $\iota$ is an automorphism and explains the target group $Aut(Z/7)$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Step 3 claims that $G$ is not abelian once the homomorphism $f$ is non-trivial, so commutativity is part of the question.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim concerns the elements of order $2$, and steps 4 and 5 test when squares are or are not $e$.

@@ -27,6 +27,31 @@ references:
 - grp.sylow.sylow-of-quotient
 - tech.follow-a-sylow-into-subgroup-or-quotient
 - x.grp.sylow.normalisers-and-inheritance.15
+requires:
+- atom: grp.sylow.p-core
+  capability: apply
+  reason: A normal $2$-subgroup such as $Z$ lies in every Sylow $2$-subgroup, so it lies in $P$.
+- atom: grp.sylow.sylow-of-quotient
+  capability: apply
+  reason: The images of the Sylow $2$-subgroups of $D_6$ in $D_6/Z$ are all the Sylow $2$-subgroups there, and part (c) gives the divisibility of $n_3(D_6/Z)$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The three Sylow $2$-subgroups of $D_6$ containing $Z$ give three different subgroups of $D_6/Z$ by the correspondence theorem.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The calculations use the definition and order of Sylow $2$- and $3$-subgroups in $D_6$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $D_6/Z$ is a group of order $6$, and $PZ/Z$ is the image of $P$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The proof establishes that $Z$ is a normal subgroup of $D_6$ so that the quotient and the normal $2$-subgroup argument apply.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: No element of a subgroup of order $4$ can have order $3$ or $6$, because its order would divide the order of the subgroup.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: Every element of $D_6$ is written as a rotation $r^i$ or a reflection $r^i s$, giving the elements of order $2$ and the elements of order $3$.
 annotations:
   technique_note:
   - '[[tech.follow-a-sylow-into-subgroup-or-quotient]].'

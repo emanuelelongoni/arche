@@ -23,6 +23,22 @@ references:
 - grp.sylow.order-pq-relation
 - grp.sylow.order-pq-structure
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.sylow.order-pq-structure
+  capability: apply
+  reason: Part 3 of the structure theorem says that in the non-abelian case $n_p=q$, so there is more than one subgroup of order $p$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: A subgroup of order $p$ in a group of order $pq$ has full $p$-power order, so it is a Sylow $p$-subgroup.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Since $n_p=q$ gives more than one subgroup of order $p$, the criterion that a normal Sylow subgroup is the only one shows that such a subgroup is not normal.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Fermat's little theorem makes $s^{q-1}\equiv 1 \pmod q$ a true starting congruence in line H.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The order criterion shows that $s^{q-1}\equiv 1 \pmod q$ together with order $p$ yields only that $p$ divides $q - 1$.
 annotations:
   technique_note:
   - '[[tech.take-an-outside-element-and-find-its-relations]].'

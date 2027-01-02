@@ -16,6 +16,19 @@ source:
 references:
 - grp.foundations.order-of-power-infinite
 - x.grp.foundations.cyclic-groups.04
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The theorem is about which elements $g^k$ of a cyclic group $G = \langle g \rangle$ generate all of $G$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The two parts are separated by whether the generator $g$ has finite or infinite order.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Both parts are restated as a description of the one-element generating sets of $G$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: In the finite case the number of generators is $\varphi(n)$, Euler's function.
 relations:
 - relation: uses
   target: grp.foundations.powers-of-a-power

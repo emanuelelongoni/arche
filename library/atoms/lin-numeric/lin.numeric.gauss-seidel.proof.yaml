@@ -22,6 +22,22 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: lin.dimension.injective-iff-surjective
+  capability: apply
+  reason: The solution $x_*$ exists because a positive definite matrix has zero kernel and hence is invertible in finite dimension.
+- atom: lin.rail.inner
+  capability: read
+  reason: The proof uses the inner product given by $A$ to define $|v|_A$ and to expand the value of $f$ around the solution.
+- atom: ana.near.norm
+  capability: read
+  reason: The function $|v|_A$ is treated as a norm, and norms provide the triangle and scaling estimates needed for the affine error map.
+- atom: top.compact.riesz-ball
+  capability: apply
+  reason: The finite-dimensional closed unit ball is compact, which supplies the compactness behind the maximum over the unit sphere.
+- atom: top.trace.extrema
+  capability: apply
+  reason: The greatest value $q$ of the continuous function on the compact unit sphere is supplied by the compactness and extreme-value result.
 proves: lin.numeric.gauss-seidel
 parts:
 - id: idea

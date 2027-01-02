@@ -26,6 +26,13 @@ references:
 - grp.free.homs-out-of-a-presentation
 - grp.free.pair-z-squared-and-s3-as-quotients
 - tech.abelianise
+requires:
+- atom: grp.free.pair-z-squared-and-s3-as-quotients
+  capability: apply
+  reason: The criterion that a word is a consequence of $c$ exactly when both its exponent sums are $0$ is taken from the comparison of the two quotient groups.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The certificates for (a) and (e) are checked by deleting inverse pairs in $a^{-1} c a$ and $b^{-1} c^{-1} b$.
 annotations:
   technique_note:
   - '[[tech.abelianise]]: the question is pushed into $\mathbb{Z} \times \mathbb{Z}$, where exponent sums

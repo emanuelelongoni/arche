@@ -21,3 +21,19 @@ source_proof_group:
 - grp.foundations.order-of-power.proof-divisor-case-then-bezout
 references:
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.foundations.order-of-power.proof-solve-the-divisibility
+  capability: reconstruct
+  reason: This is the exponent proof described as computing the whole set of exponents of $g^k$.
+- atom: grp.foundations.order-of-power.proof-divisor-case-then-bezout
+  capability: reconstruct
+  reason: This is the divisor-first proof described as using only that $|g|$ is least and Bézout's identity.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: read
+  reason: The comparison says the exponent proof needs the criterion for when an exponent gives the identity.
+- atom: nt.division.euclid
+  capability: read
+  reason: The comparison names Bézout's identity as what the divisor-first proof uses.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison uses that $|g|$ is the least positive exponent and speaks of the order of a power.

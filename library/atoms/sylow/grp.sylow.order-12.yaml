@@ -15,6 +15,22 @@ source:
   last: 214
 references:
 - grp.classification.order-12
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The statement is about Sylow $2$- and $3$-subgroups and their numbers $n_2,n_3$.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The notation $n_2,n_3$ and the inference $n_3=4$ come from the counting theorem.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part 2 states that each Sylow $3$-subgroup is its own normaliser.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Part 2 speaks of the action of $G$ by conjugation on its Sylow $3$-subgroups.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The target of the isomorphism is $A_4$, the even subgroup of $S_4$.
 relations:
 - relation: uses
   target: grp.sylow.self-normalising-sylow

@@ -33,6 +33,40 @@ references:
 - grp.permutations.generators-of-sn
 - grp.products.crt
 - grp.zoo.a4
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The proof uses what $d(G)$ means, especially that $d(G)\le 1$ means the group is cyclic.
+- atom: grp.zoo.cn
+  capability: read
+  reason: It supplies the cyclic groups $C_n$, their generators, and the facts that $C_1$ is trivial and every element of $C_2$ is its own inverse.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It justifies the lower bound $d(G)\ge 2$ for non-abelian $G$, since a cyclic group is abelian.
+- atom: grp.products.direct-product
+  capability: read
+  reason: It lets $(1,0)$ and $(0,1)$ generate $C_m \times C_n$ and gives the componentwise description of $C_2^n$ used in the counting.
+- atom: grp.products.crt
+  capability: apply
+  reason: It says $C_m \times C_n$ is cyclic exactly when $\gcd(m,n)=1$, giving the value $1$ or the lower bound $2$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal forms from that theorem show the rotation and reflection generate $D_n$, and $srs^{-1}=r^{-1}\ne r$ makes $D_n$ non-abelian for $n\ge 3$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The products $ij=k$ and $ij=k\ne -k=ji$ in $Q_8$ show that $i,j$ generate it and make it non-abelian.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: It shows that $(1\,2)$ and $(1\,2\,\cdots\,n)$ generate $S_n$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: 'It gives the elements and orders in $A_4$: $e$, three elements of order $2$ and eight of order $3$, so no element has order $12$.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It forces the order of $L=\langle (1\,2\,3),(1\,2)(3\,4)\rangle$ to be divisible by $3$ and by $2$ and to divide $12$.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: It excludes order $6$ for $L$, so $|L|=12$ and $L=A_4$.
 annotations:
   technique_note:
   - None from the registry. Each upper bound exhibits generators, and each lower bound uses that a group

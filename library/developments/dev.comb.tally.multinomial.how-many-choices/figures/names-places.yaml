@@ -1,0 +1,40 @@
+# The two counts of the words with prescribed letters. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal, the number of words with prescribed letters. The ground: if all fibres of a map have the same size, their number is multiplied
+  by that size. Left stem, from above: equal letters get names, and over each word lie equally many arrangements; so one divides. Right stem, from below: places are chosen
+  for one letter after another, and over each choice lie equally many words; so one multiplies. Below the right stem stands the number of selections, which rests on the same ground.
+caption: 'For PAPAYA there is $\frac{720}{12}$ on the left and $20 \cdot 3$ on the right. The numbers $\binom nk$ on the right have themselves been found by a division.'
+height: {wide: 620, narrow: 730}
+ground: {wide: 488, narrow: 590}
+rooms:
+  goal:
+    text: 'There are $\dfrac{n!}{k_1! \cdots k_r!}$ words with<br>$k_i$ letters $i$ for each $i$'
+    wide: [50, 60, 50, 100]
+    narrow: [50, 62, 84, 104]
+    tone: goal
+  names:
+    text: '**Give names**<br>to equal letters.<br>Over each word lie<br>$k_1! \cdots k_r!$<br>arrangements.'
+    wide: [23, 290, 33, 150]
+    narrow: [23, 300, 43, 172]
+  places:
+    text: '**Choose places**<br>for one letter<br>after another.'
+    wide: [77, 236, 33, 104]
+    narrow: [77, 262, 43, 116]
+  choose:
+    text: 'Forget the order:<br>$\binom nk$ choices'
+    wide: [77, 404, 33, 84]
+    narrow: [77, 468, 43, 100]
+  fibres:
+    text: 'If all fibres of a map have the same<br>size, one may multiply and divide by it'
+    wide: [50, 552, 58, 88]
+    narrow: [50, 662, 88, 96]
+    tone: ground
+struts:
+  - [names, goal, 14, -20]
+  - [places, goal, 14, 20]
+  - [choose, places, 14, 0]
+  - [fibres, names, 14, -20]
+  - [fibres, choose, 14, 14]
+routes:
+  - {text: from above, wide: [17, 150], narrow: [14, 160]}
+  - {text: from below, wide: [83, 150], narrow: [86, 160]}

@@ -32,3 +32,22 @@ references:
 - grp.order.false-set-of-cycle-lengths
 - grp.order.multiset-as-orbit
 - grp.series.jordan-holder
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: read
+  reason: Case 2 uses the unique subgroup of each order dividing $12$ to list the three chains of subgroups.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Case 1 writes permutations as cycles, shows fixed points as cycles of length $1$, and reads off cycle lengths.
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: The representation of a permutation as a product of disjoint cycles is what allows its cycle lengths to be listed.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: read
+  reason: The comparison says that disjoint cycles commute, so the order of listing them carries no information.
+- atom: grp.order.multiset
+  capability: read
+  reason: The shared notion is a record of each value with its number of occurrences, that is a multiset.
+- atom: grp.order.multiset-as-orbit
+  capability: read
+  reason: The comparison names the precise theorem that a list up to reordering is the same thing as a multiset.

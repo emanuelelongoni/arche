@@ -24,6 +24,25 @@ references:
 - grp.zoo.sl2-f3-not-s4
 - tech.classify-matrices-by-canonical-form
 - tech.count-elements-by-order
+requires:
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: The proof uses the defining determinant condition for an element of $SL_2(\mathbb{F}_p)$ when it substitutes into the matrix identity.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The proof shows $g^2 = I$ and eliminates $g = I$ in order to identify the unique element of order $2$.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Cayley–Hamilton gives $g^2 - (\operatorname{tr} g) g + I = 0$, which is then compared with $g^2 - I = 0$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The count of three elements of order $2$ is made in the direct product $C_2 \times C_2$.
+- atom: grp.zoo.cn
+  capability: apply
+  reason: The elements of order $2$ in each factor $C_2$ are read from the cyclic group of order $2$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphic copy of $C_2 \times C_2$ has the same three elements of order $2$ as $C_2 \times C_2$ itself.
 annotations:
   technique_note:
   - '[[tech.classify-matrices-by-canonical-form]], [[tech.count-elements-by-order]].'

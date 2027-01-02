@@ -32,6 +32,34 @@ references:
 - grp.products.semidirect-unique-factorisation
 - grp.solvable.schur-zassenhaus
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.products.semidirect-unique-factorisation
+  capability: apply
+  reason: It gives the unique factorisation of each coset $Nh$ and shows that a complement is a transversal.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: The formula $d(hh') = d(h)\varphi_h(d(h'))$ uses the way an element of $H$ moves past an element of $N$ in $N \rtimes H$.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Commutativity of $N$ makes the product $u=\prod_{h'\in H}d(h')$ independent of order and makes $n\mapsto n^m$ a homomorphism.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Each map $\varphi_h(n)=hnh^{-1}$ is a homomorphism, so it preserves products and powers.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The final formula $K=\lbrace vhv^{-1}:h\in H\rbrace=vHv^{-1}$ identifies $K$ as a conjugate subgroup.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $n^m=e$ it follows that the order of $n$ divides $m$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The order of $n$ also divides $|N|$, so coprimality of $|N|$ and $m$ forces $|n|=1$.
+- atom: grp.foundations.translations-are-bijections-finite
+  capability: apply
+  reason: Multiplication $h'\mapsto hh'$ permutes $H$, so multiplying the identity over all $h'$ transforms the left side to $u$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: The injective power map on the finite set $N$ is therefore bijective, allowing an $m$-th root $v$ of $u$.
 annotations:
   technique_note:
   - None from the registry. The move is to multiply an identity over every element of a finite group and

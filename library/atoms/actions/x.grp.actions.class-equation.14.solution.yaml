@@ -24,6 +24,40 @@ references:
 - grp.cosets.index-multiplicative
 - grp.cosets.quotient-by-centre-cyclic
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: The centre is normal and equals $G$ exactly when $G$ is abelian, ruling out index $1$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The proof compares $[G:Z(G)]$ with the index $[C_G(a):Z(G)]$ and with the class-size index.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof forms the quotient group $G/Z(G)$ and uses its order.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: If the index were a prime, $G/Z(G)$ would have prime order and hence be cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A cyclic quotient by the centre would make $G$ abelian, contradicting the hypothesis.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: If $a$ is central its class has one element, which is the first case in part (b).
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: For non-central $a$ the proof works with the centraliser $C_G(a)$.
+- atom: grp.cosets.centraliser-sandwich
+  capability: apply
+  reason: For non-central $a$, $C_G(a)$ contains $Z(G)$ and also $a$, and it is a proper subgroup of $G$.
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: The class size is $[G:C_G(a)]$, which is then compared with the index of the centre.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The index formula gives $[G:C_G(a)]=[G:Z(G)]/[C_G(a):Z(G)]$.
+- atom: grp.zoo.s3-classes-and-trivial-centre
+  capability: apply
+  reason: In $S_3$ the centre is trivial and the class of transpositions has $3=[G:Z(G)]/2$ elements, attaining the bound.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]], in (a). Part (b) applies the class-size theorem directly

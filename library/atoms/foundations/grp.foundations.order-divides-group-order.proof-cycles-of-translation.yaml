@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof: the cycles of left multiplication by $g$.**
 
-  *Idea.* Apply $x \mapsto gx$ again and again. Starting from any $x$, the walk $x, gx, g^2 x, \dots$ returns to $x$ after exactly $n = |g|$ steps and visits $n$ different elements. Different walks never meet, so $G$ is cut into pieces of $n$ elements each.
+  *Idea.* Apply $x \mapsto gx$ again and again. Starting from any $x$, the walk $x, gx, g^2 x, \dots$ returns to $x$ after exactly $n = |g|$ steps and visits $n$ different elements. The sets of elements that two walks visit are equal or disjoint, so $G$ is cut into pieces of $n$ elements each.
 
   *Proof.* Let $n = |g|$, which is finite by [[grp.foundations.finite-group-is-torsion]]. For $x \in G$ let $C(x) = \lbrace g^i x : i \in \mathbb{Z} \rbrace$, the *cycle* of $x$.
 

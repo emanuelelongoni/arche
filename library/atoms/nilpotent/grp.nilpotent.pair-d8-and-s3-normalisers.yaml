@@ -37,3 +37,28 @@ source:
   last: 157
 references:
 - grp.nilpotent.dihedral-nilpotent
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: Case 1 works with $D_8$, its rotation $r$ and reflection $s$, and the relation $srs=r^{-1}$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Case 2 works in $S_3$ with the transposition $(1\,2)$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Both cases compute normalisers $N_{D_8}(H)$ and $N_{S_3}(H)$ and iterate the normaliser construction.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The comparison identifies $Z(D_8)$ and asks what its elements add to the normaliser tower.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The tower of normalisers is compared stage by stage with $Z_2(D_8)$ and $Z_3(D_8)$.
+- atom: grp.nilpotent.dihedral-nilpotent
+  capability: apply
+  reason: The text uses that $D_8$ has class $3$ and hence $Z_3(D_8)=D_8$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $N_2$ is normal because it has index $2$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: In the last comparison the element $r^2$ moves $s$ by the commutator $[s,r^2]=r^4$.

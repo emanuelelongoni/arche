@@ -24,3 +24,13 @@ source:
   first: 663
   last: 680
 references: []
+requires:
+- atom: grp.linear.small-projective-groups-by-the-line
+  capability: apply
+  reason: The table gives the images of generators in the isomorphisms of $PGL_2(\mathbb{F}_q)$ for $q=2,3,4$ with permutation groups on the line.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The maps $z\mapsto z+1$, $z\mapsto 1/z$ and the others are read as permutations of the points $\infty,0,1,w,w+1$ of the line.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The parity of the listed permutations is compared with the determinant modulo squares, and on five points the group consists of the even permutations.

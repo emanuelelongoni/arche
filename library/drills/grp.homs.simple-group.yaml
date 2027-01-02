@@ -1,0 +1,110 @@
+owner: grp.homs.simple-group
+piles:
+- name: use-it
+  title: One element decides
+  show: 2
+  place: after the group with a subgroup of index five
+  note: '*Nothing or everything.* Look at a single element.'
+  items:
+  - id: grp.homs.simple-group/kills-one-element
+    marks:
+      purpose: homs-from-simple
+      capability: apply
+      about:
+      - grp.homs.simple-group
+      needs: []
+      world: A5
+      load: 1
+      belief: A homomorphism can forget a few elements of a simple group.
+    form: yesno
+    question: $f$ is a homomorphism from $A_5$ to some group, and $f((1\,2\,3)) = e$. Is $f((1\,2\,3\,4\,5)) = e$?
+    answer: true
+    explanation: What $f$ forgets is a normal subgroup with more than one element, so it is $A_5$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.homs.simple-group/index-bounds
+    marks:
+      purpose: bound-order-by-index
+      capability: apply
+      about:
+      - grp.homs.simple-group
+      needs: []
+      world: actions
+      load: 2
+      belief: The order of a simple group has nothing to do with the index of a subgroup.
+    form: numbers
+    question: A simple group has a subgroup of index $n \ge 2$. How many elements can it have at most, by the argument on the cosets?
+    rows:
+    - $n = 4$
+    - $n = 6$
+    answer:
+    - 24
+    - 720
+    explanation: It is isomorphic to a subgroup of $S_n$, which has $n!$ elements. More care gives smaller bounds.
+    lean:
+      status: open
+      scope: To be written.
+- name: recognise
+  title: Simple or not?
+  show: 2
+  place: after the pause on the sizes
+  note: '*Look for a report.* Determinant, sign, remainder, centre.'
+  items:
+  - id: grp.homs.simple-group/which-are-simple
+    marks:
+      purpose: recognise-simple-group
+      capability: recognise
+      about:
+      - grp.homs.simple-group
+      needs: []
+      world: examples
+      load: 2
+      belief: Simple means that there are few elements or few subgroups.
+    form: choice
+    many: true
+    question: Which of these groups are simple?
+    options:
+    - $A_7$
+    - $S_7$
+    - the cyclic group with $91$ elements
+    - the cyclic group with $101$ elements
+    - the rational numbers with addition
+    answer:
+    - 0
+    - 3
+    notes:
+    - ''
+    - The even permutations form a normal subgroup.
+    - $91 = 7 \cdot 13$.
+    - $101$ is prime.
+    - The whole numbers are a subgroup, and every subgroup is normal.
+    explanation: A commutative group is simple only if it has a prime number of elements.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.homs.simple-group/class-sizes-168
+    marks:
+      purpose: class-sizes-exclude
+      capability: apply
+      about:
+      - grp.homs.simple-group
+      needs: []
+      world: order 168
+      load: 3
+      belief: One has to know the elements to see that a group is simple.
+    form: choice
+    question: A group with $168$ elements has classes of sizes $1, 21, 42, 56, 24, 24$. What follows?
+    options:
+    - It is simple.
+    - It has a normal subgroup with $8$ elements.
+    - Nothing follows from the sizes alone.
+    answer: 0
+    notes:
+    - ''
+    - $8$ is not $1$ plus some of the other sizes.
+    - ''
+    explanation: A normal subgroup with more than one element has at least $1 + 21 = 22$ elements. The divisors of $168$ from there on are $24, 28, 42, 56, 84, 168$. The sums below $85$ are $22, 25, 43, 46, 49, 57, 64, 67, 70, 78, 81$, and none of them is a divisor. Only $168$ remains.
+    lean:
+      status: open
+      scope: To be written.

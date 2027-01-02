@@ -11,3 +11,10 @@ source:
   first: 438
   last: 446
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The quotient is taken by $Z(G)$, so the definition of the centre as the elements commuting with everything is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expression $G/Z(G)$ is a quotient group, so its construction from cosets of the normal subgroup $Z(G)$ is needed.

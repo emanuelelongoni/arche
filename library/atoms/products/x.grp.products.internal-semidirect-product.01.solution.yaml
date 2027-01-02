@@ -25,6 +25,16 @@ references:
 - grp.free.metacyclic-model-exists
 - grp.zoo.dn-normal-form
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.products.semidirect-unique-factorisation
+  capability: apply
+  reason: The selection of $k$ by the condition $g c^{-k}\in V$ is justified by unique factorisation.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The computations of products such as $(1\,2\,4)(1\,2\,3)$ and their action on points use cycle notation.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The product of two different involutions of $V$ being the third is read inside the group $A_4$ described there.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]]: both elements are pushed into the shape $v c^k$ and multiplied

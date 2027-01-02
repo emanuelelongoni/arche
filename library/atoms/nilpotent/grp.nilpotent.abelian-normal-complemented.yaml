@@ -9,3 +9,16 @@ source:
   first: 492
   last: 517
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis says that $A$ is an abelian normal subgroup, so commutativity of $A$ is part of the condition.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assumption that $A$ is normal in $G$ is essential to the complement statement.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The intersection $A\cap\Phi(G)=1$ uses the Frattini subgroup $\Phi(G)$ defined there.
+- atom: grp.products.complement
+  capability: read
+  reason: The conclusion is that $A$ has a complement in $G$, in the sense defined there.

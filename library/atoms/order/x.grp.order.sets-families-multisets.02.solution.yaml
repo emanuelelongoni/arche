@@ -21,6 +21,13 @@ techniques: []
 references:
 - grp.order.eg-images-under-squaring-and-sign
 - grp.order.maps-induced-on-subgroups
+requires:
+- atom: grp.order.eg-images-under-squaring-and-sign
+  capability: apply
+  reason: The four fibres over $0$, $1$, $4$ and $9$ used in every computation are taken from this example.
+- atom: grp.homs.image-and-preimage
+  capability: apply
+  reason: Each answer is obtained by taking an image and then the union of the corresponding fibres as a preimage.
 annotations:
   technique_note:
   - None from the registry. The answers are unions of fibres, read from the table of values.

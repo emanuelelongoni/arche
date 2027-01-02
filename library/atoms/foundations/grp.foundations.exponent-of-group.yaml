@@ -15,6 +15,10 @@ references:
 - grp.foundations.eg-zero-one-sequences
 - grp.foundations.false-torsion-group-finite-exponent
 - grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The definition asks for an integer $n \ge 1$ with $x^n = e$ for every $x$ in $G$, so powers of group elements must be understood.
 relations:
 - relation: equivalent-to
   target: grp.abelian.exponent-of-a-group

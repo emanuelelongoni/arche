@@ -15,6 +15,19 @@ techniques: []
 references:
 - grp.cosets.compatible-partition
 - grp.cosets.quotient-group
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The discussion of whether cosets commute uses the sets $aN$ and $Na$, so it relies on the definition of a coset.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assumption that $N$ is normal is what makes changing representatives harmless when the product of two cosets is formed.
+- atom: grp.cosets.coset-multiplication-well-defined
+  capability: apply
+  reason: The validity of the proposed operation on the cosets uses the theorem that multiplication through representatives is well defined exactly for normal subgroups.
+- atom: grp.foundations.group
+  capability: read
+  reason: The conclusion that the quotient is a group uses the group axioms of associativity, identity and inverses that are checked for the operation.
 annotations:
   technique_note:
   - None from the registry. The order is fixed by which line uses which earlier line.

@@ -25,6 +25,22 @@ references:
 - grp.pgroups.elementary-abelian
 - grp.solvable.minimal-normal-elementary-abelian
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: The first step that $G$ is abelian because every element satisfies $g^2=e$ is exactly the theorem that exponent two forces commutativity.
+- atom: lin.bases.finite-selection
+  capability: apply
+  reason: Since $G$ is finite, the choice of a basis $g_1,\dots,g_n$ uses the selection of a basis from a finite list.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The bijection from $\mathbb{F}_2^n$ to $G$ sending $(\lambda_1,\dots,\lambda_n)$ to $\lambda_1 g_1+\cdots+\lambda_n g_n$ depends on $g_1,\dots,g_n$ being a basis.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The final conclusion $G \cong C_2^n$ rests on the map being a bijection that respects addition, which is a group isomorphism.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The equality $\mathbb{F}_2^n=C_2^n$ in the conclusion uses the description of $C_2^n$ as an elementary abelian $2$-group.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]].'

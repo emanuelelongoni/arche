@@ -11,3 +11,10 @@ source:
   first: 432
   last: 440
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The condition in the claim is about non-abelian simple groups, so the definition of a simple group is required.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The conclusion is that every group whose order lies in the set is solvable, so the definition of a solvable group is required.

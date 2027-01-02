@@ -13,3 +13,19 @@ source:
 refutes: grp.permutations.false-normal-subgroup-contains-all-elements-of-order-p
 references:
 - grp.permutations.orders-in-a-quotient
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The first counterexample sits in the Klein four-group $V$, whose law makes it abelian with all nonidentity elements of order two.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The witness concludes that $N$ is normal because $V$ is abelian, using that every subgroup of an abelian group is normal.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim being refuted is about normality, so the reader needs the condition defining a normal subgroup of $V$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness counts $N$ as order $2$ and points to two further elements of order $2$, so the reader needs the definition of the order of an element.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $(1\,2)(3\,4)$ and the other nonidentity elements are written in cycle notation, so the definition of cycles is needed to see that they have order $2$.

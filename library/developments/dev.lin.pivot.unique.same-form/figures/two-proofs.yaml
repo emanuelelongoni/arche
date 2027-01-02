@@ -1,0 +1,48 @@
+# The two proofs that the row space decides the reduced matrix. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise from one root and meet at the top. Root: the shape of a reduced matrix, a staircase in which each pivot is 1 and alone in its column. In the middle, used by both: in a combination of the rows the coefficients stand
+  in the pivot columns. Left stem, from the space: vectors other than 0 of the space begin exactly at the pivot columns; so each row is the only vector of the space with a 1 in its own pivot column and 0 in the others. Right stem, from the first
+  difference: there is no first column in which the two matrices differ. At the top: two reduced matrices with the same row space are equal.
+caption: 'Both proofs read coefficients off in the pivot columns. The left one finds the matrix in the space, and the right one compares two matrices. Read it from the bottom.'
+height: {wide: 660, narrow: 740}
+ground: {wide: 504, narrow: 580}
+rooms:
+  goal:
+    text: 'Same shape and same row space:<br>the same reduced matrix'
+    wide: [50, 46, 50, 72]
+    narrow: [50, 44, 88, 76]
+    tone: goal
+  rows:
+    text: 'Only row $i$ has<br>$1$ at the $i$-th pivot<br>and $0$ at the others'
+    wide: [22, 182, 40, 100]
+    narrow: [25, 186, 47, 124]
+  difference:
+    text: 'There is no<br>first column in which<br>two of them differ'
+    wide: [78, 182, 40, 100]
+    narrow: [75, 186, 47, 124]
+  read:
+    text: 'In a combination of the rows<br>the coefficients stand<br>in the pivot columns'
+    wide: [50, 328, 40, 100]
+    narrow: [45, 346, 58, 96]
+    tone: shared
+  begin:
+    text: 'Vectors $\neq 0$ in the<br>space begin at pivots'
+    wide: [19, 424, 36, 80]
+    narrow: [22, 496, 43, 96]
+  shape:
+    text: 'The shape: a staircase, and each pivot<br>is $1$ and alone in its column'
+    wide: [50, 586, 58, 84]
+    narrow: [50, 666, 92, 88]
+    tone: ground
+struts:
+  - [rows, goal, 15, -30]
+  - [difference, goal, 15, 30]
+  - [read, rows, 13, 10]
+  - [read, difference, 13, -10]
+  - [begin, rows, 13, [-20, -58]]
+  - [shape, begin, 16, [-60, -20]]
+  - [shape, read, 14, [0, -12]]
+  - [shape, difference, 13, [90, 112]]
+routes:
+  - {text: from<br> the space, wide: [7, 330], narrow: [9, 416]}
+  - {text: at the first<br> difference, wide: [78, 440], narrow: [84, 520]}

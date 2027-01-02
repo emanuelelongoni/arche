@@ -4,6 +4,8 @@ title: When does a power minus a number factor?
 status: draft
 commission: the reading "power-minus-number" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.factoring.capelli.minus-four/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -41,22 +43,28 @@ Let $K$ be a field, $a$ in $K$ and $n \ge 1$. The polynomial $X^n - a$ is irredu
 
 It is surprising that there is no third reason, for no exponent and *over no field*. We want to see why, and where the strange number $-4$ comes from.
 
+For $a = -4$ this gives the claim of the opening. The number $-4$ is no square, since it is negative. For an odd prime number $q$ it is no $q$th power of a rational number, since the prime number $2$ occurs exactly twice in $4$. So the first reason never applies. And $-4 = -4 \cdot 1^4$, so the second applies whenever $4$ divides $n$.
+
 ::drills reasons
+
+::live ring-factoring/own-power
 
 ## One prime number
 
 First let $n = q$ be a prime number. Suppose that $X^q - a$ has a factor $g$ of degree $d$ with $0 < d < q$ and leading coefficient $1$. We want to show that $a$ is a $q$th power.
 
-In some larger field $X^q - a$ is a product of linear factors, and each root $\alpha$ satisfies $\alpha^q = a$.
+[In some larger field][^larger] $X^q - a$ is a product of linear factors, and each root $\alpha$ satisfies $\alpha^q = a$.
 
 :::pause
-Let $c$ be the product of the $d$ roots of $g$, each as often as it occurs in $g$. Why is $c$ in $K$? What is $c^q$? Now use that $d$ and $q$ have no common factor.
+Let $c$ be the product of the $d$ roots of $g$, each as often as it occurs in $g$. Why is $c$ in $K$? What is $c^q$? Now use that $d$ and $q$ have no common factor greater than $1$.
 +++
 Up to the sign, $c$ is the constant term of $g$. So it is in $K$. As each root has the $q$th power $a$, we get $c^q = a^d$.
 
 If $a = 0$, it is a $q$th power. Otherwise [choose integers $x$ and $y$ with $xd + yq = 1$][^bezout]. Then
 $$a = (a^d)^x(a^q)^y = (c^x)^q(a^y)^q = (c^xa^y)^q .$$
 :::
+
+[^larger]: One [adjoins a root](/read/dev.ring.quotient.kill.adjoin-root) $\alpha$ of an irreducible factor and divides by $X - \alpha$. Then one does the same with the quotient, until only linear factors are left. The roots need not be different.
 
 [^bezout]: [Which numbers can be reached from two?](/read/dev.nt.division.linear-equation.reached-from-two)
 
@@ -69,7 +77,7 @@ Now take $X^9 - 2$ over the rational numbers. A root $\alpha$ is a ninth root of
 [^tower]: ![tower]
   Each step multiplies the number of basis elements by $3$, if the polynomial of this step is irreducible.
 
-Since $2$ is not a cube of a rational number, $X^3 - 2$ is irreducible. So [the numbers $r + s\beta + t\beta^2$ with rational $r$, $s$, $t$ form a field][^adjoin] $L$, and $1, \beta, \beta^2$ is a basis of it. If now $X^3 - \beta$ is irreducible over $L$, then the nine products $\beta^j\alpha^r$ with $j, r \le 2$ are linearly independent over the rational numbers.
+Since $2$ is not a cube of a rational number, $X^3 - 2$ is irreducible. So [the numbers $r + s\beta + t\beta^2$ with rational $r$, $s$, $t$ form a field][^adjoin] $L$, and $1, \beta, \beta^2$ is a basis of it. If now $X^3 - \beta$ is irreducible over $L$, then the nine products $\beta^j\alpha^r$ with $j, r \le 2$ are linearly independent over the rational numbers. For let a sum of them with rational coefficients be $0$, and write it as $l_0 + l_1\alpha + l_2\alpha^2$ with $l_0, l_1, l_2$ in $L$. As $X^3 - \beta$ is irreducible over $L$, each $l_r$ is $0$. And as $1, \beta, \beta^2$ is a basis, all coefficients in $l_r$ are $0$.
 
 [^adjoin]: [How does one adjoin a root?](/read/dev.ring.quotient.kill.adjoin-root)
 
@@ -100,9 +108,12 @@ Let $\beta = (x + y\beta)^2$. Compare the coefficients, and calculate $a$.
 +++
 $(x + y\beta)^2 = x^2 + ay^2 + 2xy\beta$. So $x^2 + ay^2 = 0$ and $2xy = 1$. So $2$ and $x$ are not $0$ in $K$, and $y = \tfrac1{2x}$. Then
 $$a = -\frac{x^2}{y^2} = -4x^4 .$$
+Conversely let $a = -4x^4$ with $x$ in $K$. As $a$ is no square, $a \ne 0$, so $2x \ne 0$. With $y = \tfrac1{2x}$ both equations hold.
 :::
 
-*We did not guess the number $-4$. It was found by the calculation.* If $a$ is not of this form, $\beta$ is no square, and one can go on.
+*We did not guess the number $-4$. It was found by the calculation.* If $a$ is not of this form, $\beta$ is no square, and one can go on. Now try it over the rational numbers.
+
+::live ring-factoring/own-root
 
 :::pause
 For the next step we also have to know that $\beta$ is not $-4\gamma^4$ with $\gamma$ in the larger field, if $a$ is not of the form $-4x^4$. Why is this so?
@@ -150,7 +161,7 @@ Compare with your guess. Was the second reason among yours?
 
 Now the theorem follows [step by step][^induction]. For $n = 1$ there is nothing to prove, and for a prime number $n$ we are done. For all other $n$ take out one prime number $q$ of $n$, an odd one if there is one. Adjoin $\beta$ with $\beta^q = a$. Then ask the same question for $X^{n/q} - \beta$ over the larger field. We have seen that $\beta$ inherits the conditions. The exponent becomes smaller with every step, until it is a prime number.
 
-[^induction]: One proves it by induction on $n = qm$. Let $X^m - \beta$ be irreducible over the field $K(\beta)$ that $\beta$ generates over $K$, and let $\alpha^m = \beta$. Then the products $\beta^j\alpha^r$ with $0 \le j < q$ and $0 \le r < m$ are linearly independent over $K$, and they are the powers $1, \alpha, \dots, \alpha^{n - 1}$. So $X^n - a$ is irreducible, as for $X^9 - 2$. For an odd $q$ and a number $m$ that is divisible by $4$, one also has to exclude $\beta = -4\gamma^4$. Then $4$ divides $n$, too, so $a$ is not of the form $-4b^4$. But taking determinants, $\beta = -4\gamma^4$ gives $a = (-4)^qN(\gamma)^4 = -4\bigl(2^{q - 1}\bigr)^2N(\gamma)^4$, and $2^{q - 1}$ is a square, since $q - 1$ is even.
+[^induction]: One proves it by induction on $n = qm$. By condition (a) $a$ is no $q$th power, so $X^q - a$ is irreducible, and $1, \beta, \dots, \beta^{q - 1}$ are linearly independent over $K$. Let $X^m - \beta$ be irreducible over the field $K(\beta)$ that $\beta$ generates over $K$, and let $\alpha^m = \beta$. Then the products $\beta^j\alpha^r$ with $0 \le j < q$ and $0 \le r < m$ are linearly independent over $K$, for the same reason as the nine products above. They are the powers $1, \alpha, \dots, \alpha^{n - 1}$. So $X^n - a$ is irreducible, as for $X^9 - 2$. For an odd $q$ and a number $m$ that is divisible by $4$, one also has to exclude $\beta = -4\gamma^4$. Then $4$ divides $n$, too, so $a$ is not of the form $-4b^4$. But taking determinants, $\beta = -4\gamma^4$ gives $a = (-4)^qN(\gamma)^4 = -4\bigl(2^{q - 1}\bigr)^2N(\gamma)^4$, and $2^{q - 1}$ is a square, since $q - 1$ is even.
 
 With each step the field changes. So even if one wants to know the answer only for the rational numbers, this proof uses the theorem, for smaller exponents, over larger fields. *Here the more general statement is the easier one to prove.*
 

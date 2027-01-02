@@ -17,3 +17,25 @@ source_proof_group:
 - grp.sylow.product-with-normal-p-subgroup.proof-product-formula
 - grp.sylow.product-with-normal-p-subgroup.proof-second-isomorphism
 references: []
+requires:
+- atom: grp.sylow.product-with-normal-p-subgroup.proof-product-formula
+  capability: read
+  reason: This is the counting proof that uses only the size of the set $NT$.
+- atom: grp.sylow.product-with-normal-p-subgroup.proof-second-isomorphism
+  capability: read
+  reason: This is the quotient proof that shows the structure of $NT$ through a quotient.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The counting proof uses the product formula to count the set $NT$.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The quotient proof is the second isomorphism theorem applied to the normal subgroup $N$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The conclusion concerns a normal $p$-subgroup and a $p$-group quotient.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $K/N$ and its order are used in the formula for the order of $K$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The equality $|K| = |N| \cdot |K/N|$ comes from Lagrange's theorem in the quotient.

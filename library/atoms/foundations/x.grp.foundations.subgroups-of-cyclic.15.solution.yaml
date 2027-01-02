@@ -34,6 +34,22 @@ references:
 - grp.order.subgroup-lattice
 - tech.distinguish-by-an-invariant
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: apply
+  reason: It identifies $\operatorname{Sub}(C_n)$ with the divisor lattice $D(n)$ and supplies the divisor-lattice descriptions used in (a) and (b).
+- atom: grp.foundations.order-isomorphism
+  capability: apply
+  reason: It defines the order isomorphism $\varphi:D(m)\to D(n)$ whose preservation of order is used to compare the primes and exponents.
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: It supplies the facts that $\varphi$ carries the least element $1$, covering pairs and atoms to the corresponding ones.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Unique factorisation gives the bijection $p_1^{b_1}\cdots p_r^{b_r}\mapsto q_1^{b_1}\cdots q_r^{b_r}$ from $D(m)$ onto $D(n)$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: It says $p_1^{b_1}\cdots p_r^{b_r}$ divides $p_1^{c_1}\cdots p_r^{c_r}$ exactly when $b_i\le c_i$ for every $i$, making the bijection order-preserving both ways.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] for the conjecture; [[tech.distinguish-by-an-invariant]] for the converse, with

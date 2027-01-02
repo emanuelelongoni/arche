@@ -17,3 +17,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (b) asks for the orders $|M(C_4)|$, $|M(V_4)|$ and $|M(S_3)|$.
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The subgroup $\lambda(G)$ is the image of the left regular representation of $G$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Both $N(G)$ and $M(G)$ are defined as normalisers of subgroups of $\operatorname{Sym}(G)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (c) asks for a description of the index $[M(G):N(G)]$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (b) includes the specific group $V_4$ among $C_4$, $V_4$ and $S_3$.

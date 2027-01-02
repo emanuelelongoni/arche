@@ -18,6 +18,10 @@ solves: x.grp.order.sets-families-multisets.04
 techniques: []
 references:
 - grp.order.image-and-preimage
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: apply
+  reason: Every inclusion and exclusion in the proof is checked from the membership definitions of $f(A)$ and $f^{-1}(B)$.
 annotations:
   technique_note:
   - None from the registry. Each inclusion is proved by following one element through the definitions,

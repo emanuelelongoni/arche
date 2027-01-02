@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: The pigeonhole principle gives two of five points in one of the four parity classes and shows that $2^n+1$ points suffice for the $2^n$ classes.
+- atom: comb.tally.maps
+  capability: apply
+  reason: The four parity classes in $\mathbb{Z}^2$ and the $2^n$ parity classes in $\mathbb{Z}^n$ are counted by choosing one of two parities in each coordinate.
+- atom: geo.convex.hull
+  capability: read
+  reason: Convexity, meaning the polygon contains the segment joining two vertices, is what puts their midpoint inside.
+- atom: geo.convex.extreme
+  capability: recognise
+  reason: A vertex of a convex polygon is an extreme point and therefore cannot be the midpoint of two other points of the polygon.
 solves: x.geo.lattice.midpoint
 parts:
 - id: answer

@@ -7,6 +7,8 @@ purpose: >-
   For a reader who knows joins of subgroups, homomorphisms and the structure of finitely generated abelian groups: a law
   that always holds for sets, why only one half of it holds for subgroups, and why the whole law makes a group abelian
   and, if it is finite, cyclic.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.join-is-products-from-the-union, capability: apply}
   - {atom: grp.foundations.check-on-generators, capability: apply}
@@ -61,6 +63,8 @@ A join lies in a subgroup if both of its parts do. Now $A \cap B$ lies in $A$, a
 
 So the law can fail only in one way: an element of $A$ is made from elements of $B$ and $C$, but one cannot choose them all in $A$. This is what happened with $(1, 1) = (1, 0) + (0, 1)$.
 
+::live grp-order/three-subgroups
+
 ::drills one-half
 
 ## Where the law holds
@@ -76,7 +80,7 @@ It says that $\max(r, \min(s, t)) = \min(\max(r, s), \max(r, t))$. In this $s$ a
 :::
 
 [^heights]: ![heights]
-  For each prime one compares three heights. On the left $r$ is the largest of the three, in the middle it lies between $s$ and $t$, on the right it is the smallest. The dark line shows the height of both sides.
+  For each prime one compares three heights. On the left $r$ is the largest of the three, in the middle it lies between $s$ and $t$, on the right it is the smallest. The thick line shows the height of both sides.
 
 A positive integer is known if one knows its exponent for each prime. So the law holds for these three subgroups. If one of the three is $\lbrace 0 \rbrace$, both sides are easily seen to be equal. So the law holds in $\mathbb{Z}$. It also holds in the group of residues modulo $n$. There the subgroups correspond to the subgroups of $\mathbb{Z}$ that contain $n\mathbb{Z}$, and intersections and joins correspond as well. So the law holds in *every cyclic group*.
 

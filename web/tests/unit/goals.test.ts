@@ -4,14 +4,17 @@ import { test } from "node:test";
 import "../../scripts/hooks.mjs";
 import type { Logged } from "../../lib/study/drilled.ts";
 import type { NextData, Said } from "../../lib/study/next.ts";
+import type { Belief } from "../../lib/study/known.ts";
+import type { Step } from "../../lib/study/works.ts";
 import { d as real, now, said, sure } from "./real.ts";
 
 const { endingOf } = await import("../../lib/ending.ts");
 const { addGoal, dropGoal, goalsOf, lanesOf, RUN } = await import("../../lib/study/goals.ts");
-const { beliefOf, choose, holds, inStretch, onLast, onWay, scopeOf, today } = await import("../../lib/study/next.ts");
-const { goals, journey, pathOf } = await import("../../lib/study/path.ts");
+const { choose, holds, inStretch, left, onLast, onWay, plannedBy, scopeOf, today } = await import("../../lib/study/next.ts");
+const { journey, pathOf } = await import("../../lib/study/path.ts");
 const { compose, over, progress } = await import("../../lib/study/stretch.ts");
-const { wayTo } = await import("../../lib/study/way.ts");
+const { legs, wayTo } = await import("../../lib/study/way.ts");
+const { chapterOf } = await import("../../lib/study/works.ts");
 
 const MINUTE = 60_000;
 const want = (...all: string[]) => said({ goal: all[0], also: all.slice(1) });
@@ -76,25 +79,20 @@ test("nothing in common: the goals take turns, and an inquiry is not torn apart"
 test("something in common: it is read once, it counts for both, and both get something of their own soon", () => {
   const [a, b] = ["subject:linear", "subject:analysis"];
   const t = begin(want(a, b));
-  const g = goals(real, sure(() => false), [], t.s, now)!;
   const both = [...wayTo(real, a)].filter((i) => wayTo(real, b).has(i));
-  assert.equal(g.goals[0].shares[0].steps, both.length);
-  assert.equal(g.all, union(real, a, b).size);
-  assert.equal(g.apart - g.minutes, both.reduce((n, i) => n + real.readings[i].minutes, 0));
   const walk = play(real, t);
-  assert.equal(walk.length, g.all);
-  assert.deepEqual(walk, g.order, "what was foretold is what comes");
+  assert.deepEqual(new Set(walk), union(real, a, b));
+  assert.equal(walk.length, union(real, a, b).size);
   assert.ok(both.includes(walk[0] as number));
   for (const [own, other] of [[a, b], [b, a]]) assert.ok(walk.findIndex((i) => wayTo(real, own).has(i as number) && !wayTo(real, other).has(i as number)) < 12, own);
-  assert.equal(Math.max(...g.goals.map((x) => x.until!)), g.minutes);
 });
 
 test("one goal inside another costs nothing and comes first", () => {
   const s = want("subject:groups", "sylow");
-  const g = goals(real, sure(() => false), [], s, now)!;
-  assert.deepEqual(g.goals.map((x) => [x.state, x.within]), [["now", undefined], ["within", "subject:groups"]]);
-  assert.equal(g.minutes, goals(real, sure(() => false), [], want("subject:groups"), now)!.minutes);
-  assert.equal(g.goals[1].until, g.goals[1].minutes);
+  const walk = play(real, begin(s));
+  assert.deepEqual(new Set(walk), wayTo(real, "subject:groups"));
+  assert.deepEqual(new Set(walk.slice(0, wayTo(real, "sylow").size)), wayTo(real, "sylow"));
+  assert.deepEqual(lanesOf(real, goalsOf(s), "straight").map((l) => l.within), [["sylow"]]);
   assert.equal(lanesOf(real, ["sylow", "sylow"], "straight").length, 1);
 });
 
@@ -115,8 +113,6 @@ test("one after the other, a goal that rests, and one that goes on", () => {
   const t = begin({ ...want(a, b, c), rest: [b] });
   const only = play(real, t) as number[];
   assert.deepEqual(new Set(only), union(real, a, c));
-  const g = goals(real, sure((i) => t.has.has(i)), t.log, t.s, t.at)!;
-  assert.deepEqual(g.goals.map((x) => [x.state, x.until === null]), [["reached", false], ["rest", true], ["reached", false]]);
   const still = { ...want(a, b), rest: [a, b] };
   assert.deepEqual([choose(real, sure(() => false), [], still, now), compose(real, sure(() => false), [], still, now).parts], [[], []], "all rest: nothing new");
   assert.ok(!today(real, sure(() => false), [], still, now, 60).some((i) => i.kind === "read"));
@@ -142,8 +138,6 @@ test("whoever has the common part, or all of one goal, begins with the rest", ()
   const both = [...wayTo(real, a)].filter((i) => wayTo(real, b).has(i));
   assert.ok(!play(real, begin(want(a, b), both)).some((i) => both.includes(i as number)));
   const t = begin(want(a, b), wayTo(real, a));
-  const g = goals(real, sure((i) => t.has.has(i)), [], t.s, now)!;
-  assert.deepEqual(g.goals.map((x) => x.state), ["reached", "now"]);
   assert.deepEqual(new Set(play(real, t)), new Set([...wayTo(real, b)].filter((i) => !wayTo(real, a).has(i))));
 });
 
@@ -154,7 +148,6 @@ test("what is put off holds up neither goal", () => {
   s.later[real.readings[first].id] = now + 1e9;
   const next = onWay(real, sure(() => false), [], s, now);
   assert.ok(next !== null && next !== first);
-  assert.equal(goals(real, sure(() => false), [], s, now)!.goals.filter((x) => x.until === null).length, 1);
 });
 
 test("entries of the library beside a subject and beside one another", () => {
@@ -166,12 +159,9 @@ test("entries of the library beside a subject and beside one another", () => {
   assert.equal(lanesOf(d, [a, b], "straight").length, inner ? 1 : 2);
   for (const all of [[a, b], [a, "subject:combinatorics"], ["subject:topology", b, a]]) {
     const t = begin(want(...all));
-    const g = goals(d, sure(() => false), [], t.s, now)!;
     const walk = play(d, t);
-    assert.deepEqual(walk, g.order);
     const last = new Set(all.flatMap((q) => d.endings![q.slice(5)]?.last.map((e) => e.id) ?? []));
     assert.equal(walk.length, union(d, ...all).size + last.size);
-    assert.ok(goals(d, sure((i) => t.has.has(i)), t.log, t.s, t.at)!.goals.every((q) => q.state === "reached"));
     const j = journey(d, sure(() => false), [], want(...all), now)!;
     assert.equal(j.steps.length, walk.length);
     assert.equal(j.steps.filter((q) => q.state === "now").length, 1);
@@ -219,6 +209,35 @@ test("everything and something besides is that something, and old data still say
   addGoal(s, "all");
   assert.deepEqual([goalsOf(s), s.also], [["all"], []]);
   assert.deepEqual(goalsOf({ goal: "sylow" }), ["sylow"]);
-  const b = beliefOf(real, [], said({ goal: "sylow" }), now);
-  assert.equal(goals(real, b, [], said({ goal: "all" }), now), null);
+});
+
+test("a journey made at /way: its order, its larger texts in their places, and no turns of our own", () => {
+  const [a, b] = ["subject:groups", "subject:logic"];
+  const s: Said = { ...want(a, b), journey: a };
+  // An order that our own rules would not give: all of the second goal first.
+  const readings = [...new Set([b, a].flatMap((g) => legs(real, g, "straight").flatMap((l) => l.read)))];
+  const text: Step = { id: "page:/inquiry/x/1", href: "/inquiry/x/1", title: "x", question: "", minutes: 20 };
+  const steps = [...readings.slice(0, 2), text, ...readings.slice(2)];
+  const d: NextData = { ...real, journey: { of: plannedBy(s), steps } };
+  const nothing = sure(() => false);
+  assert.notEqual(onWay({ ...d, journey: undefined }, nothing, [], s, now), readings[0], "the test can tell the two orders apart");
+  const two = sure((i) => readings.slice(0, 2).includes(i));
+  const kinds = (b: Belief, minutes: number) => today(d, b, [], s, now, minutes).flatMap((x) => (x.kind === "read" ? [x.of] : x.kind === "work" ? [chapterOf(x.place.work, x.place.chapter)] : []) as (number | string)[]);
+  assert.deepEqual(kinds(nothing, 30), [readings[0]]);
+  assert.deepEqual(kinds(two, 30), [text.id]);
+  assert.deepEqual(kinds(two, 60), [text.id, readings[2]]);
+  s.says[text.id] = { has: true, at: now };
+  assert.deepEqual(kinds(two, 30), [readings[2]]);
+  assert.deepEqual(compose(d, two, [], s, now).parts.flatMap((p) => p.read).toSorted(), readings.slice(2, 14).map((i) => real.readings[i].id).toSorted());
+  // What the reader says of a reading counts for more than what the answers suggest, as it does at /way.
+  s.says[real.readings[readings[0]].id] = { has: false, at: now };
+  assert.deepEqual(kinds(two, 30), [readings[0]]);
+  s.later[real.readings[readings[0]].id] = now + 1;
+  assert.deepEqual(kinds(two, 30), [readings[2]]);
+  // Other goals than those it was worked out for, or a goal set at /next: then it does not hold.
+  assert.equal(left(d, two, [], { ...s, turns: "one" }, now), null);
+  assert.equal(left(d, two, [], { ...s, journey: null }, now), null);
+  const all: Said = { ...s, later: {}, says: Object.fromEntries(steps.map((x) => [typeof x === "number" ? real.readings[x].id : x.id, { has: true, at: now }])) };
+  assert.deepEqual(kinds.call(null, sure(() => true), 30), []);
+  assert.deepEqual(left(d, sure(() => true), [], all, now), []);
 });

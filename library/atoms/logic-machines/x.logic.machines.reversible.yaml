@@ -14,6 +14,10 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: logic.machines.system
+  capability: read
+  reason: A system $(C,s)$ with configurations and a successor map, and the stopping of a run from $c_0$, are the objects defined there.
 exercises:
 - atom: logic.machines.bounded-run
   capability: apply

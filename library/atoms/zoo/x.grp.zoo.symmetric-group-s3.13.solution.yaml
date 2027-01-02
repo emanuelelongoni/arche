@@ -26,6 +26,37 @@ references:
 - grp.zoo.s3-subgroup-lattice
 - grp.zoo.s4
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The solution uses homomorphisms, their kernels and their images when sorting maps $f$ by kernel.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of $f$ is normal in $S_3$, so it must be one of $1$, $A_3$ and $S_3$.
+- atom: grp.homs.order-of-image-index
+  capability: apply
+  reason: The image has as many elements as the kernel has cosets, giving image order $6$, $2$ or $1$ for the three kernels.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: For kernel $1$ the map $f$ is a bijective homomorphism and hence an automorphism of $S_3$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The proof speaks of an isomorphism onto a subgroup of order $2$ and of an isomorphism from $S_3$ to $C_6$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The theorem supplies the three normal subgroups and the three subgroups of order $2$ of $S_3$.
+- atom: grp.zoo.s3-automorphisms
+  capability: apply
+  reason: The entry supplies the six automorphisms of $S_3$ used in the kernel $1$ case.
+- atom: grp.zoo.eg-sign-and-the-quotient
+  capability: apply
+  reason: The sign map with kernel $A_3$, composed with an isomorphism onto a subgroup of order $2$, constructs the three homomorphisms with kernel $A_3$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group of order $6$ has exactly one subgroup of each order dividing $6$, in particular one of order $2$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The impossibility of an isomorphism from $S_3$ to $C_6$ uses that $S_3$ is not abelian.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]]: the homomorphisms are sorted by which normal subgroup is the kernel.'

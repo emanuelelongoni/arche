@@ -34,3 +34,19 @@ source:
 references:
 - grp.homs.correspondence
 - grp.order.poset
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The ten subgroups are written in terms of the rotation $r$ and the reflection $s$ of the square.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Subgroups such as $\langle r \rangle$ and $\langle rs \rangle$ are given by a generator.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The subgroups $K_1$ and $K_2$ are described as Klein four-groups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The theorem says which six of the ten subgroups are normal and that the reflection subgroups are not.
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: The diagram and the list of $15$ pairs say which subgroup covers which in the order by inclusion.

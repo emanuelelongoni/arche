@@ -18,6 +18,28 @@ source:
   first: 158
   last: 169
 references: []
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Every claim starts from an isomorphism $f \colon G \to H$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: One invariant is that $a$ and $f(a)$ have the same order.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: One invariant is that $G$ is abelian if and only if $H$ is.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: One invariant is being cyclic, with $f$ carrying a generator $a$ to a generator $f(a)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: One claim is that $f$ carries the centre $Z(G)$ onto $Z(H)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The theorem asserts that $[H : f(L)] = [G : L]$ for every subgroup $L$.'
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The theorem asserts that $f(L)$ is normal in $H$ exactly when $L$ is normal in $G$.
 relations:
 - relation: generalises
   target: grp.foundations.isomorphism-preserves-order

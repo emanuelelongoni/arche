@@ -1,0 +1,38 @@
+.cand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.cand__n {
+  min-height: 42px;
+  padding: 4px 13px;
+  font: inherit;
+  font-size: 15.5px;
+  color: var(--ink-2);
+  background: var(--air-2);
+  border: 0;
+  border-radius: 21px;
+  cursor: pointer;
+}
+.cand__n[aria-pressed="true"] {
+  color: var(--air);
+  background: var(--other);
+}
+.cand--of {
+  align-content: flex-start;
+  min-height: 116px;
+}
+.cand__h {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.cand__h + .cand__h {
+  margin-left: 12px;
+}
+.cand__h .cel {
+  min-width: 30px;
+  min-height: 34px;
+  padding: 2px 7px;
+}

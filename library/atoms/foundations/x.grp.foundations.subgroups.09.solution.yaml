@@ -23,6 +23,16 @@ references:
 - grp.foundations.order-divides-group-order
 - grp.foundations.translations-are-bijections
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: The proof of injectivity and the deduction that the value $a$ puts $e$ in $H$ both rely on cancellation.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: It uses finiteness of $H$ to turn injectivity of the map into surjectivity.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The final conclusion that $H$ is a subgroup from being non-empty and closed under products and inverses is the two-step test.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]]: line H gets surjectivity from injectivity on a finite set.'

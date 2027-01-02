@@ -37,6 +37,31 @@ references:
 - tech.compute-order-by-orbit-and-stabiliser
 - tech.stabilise-a-flag
 - x.grp.linear.gl-and-sl.08
+requires:
+- atom: grp.linear.counting-subspaces
+  capability: apply
+  reason: It gives $\binom{4}{2}_q = \frac{(q^4 - 1)(q^3 - 1)}{(q - 1)(q^2 - 1)}$ and the number of lines chosen first in the flag count.
+- atom: lin.spaces.quotient
+  capability: read
+  reason: The planes containing $L$ are counted through the quotient $\mathbb{F}_q^3 / L$.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: It makes $\mathbb{F}_q^3 / L$ two-dimensional and turns a plane containing $L$ into a one-dimensional subspace of the quotient.
+- atom: lin.bases.finite-selection
+  capability: apply
+  reason: Repeatedly selecting a basis from the finite vectors of each $W_k$ produces an adapted basis with $W_k = \langle w_1, \dots, w_k \rangle$.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: It provides the matrix carrying the standard ordered basis $e_1, \dots, e_n$ to $w_1, \dots, w_n$, hence carrying the standard flag to the given flag.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It converts transitivity and the computed value of $|B_n(\mathbb{F}_q)|$ into the number of flags.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Its second form, $q^{n(n-1)/2} \prod_{i=1}^n (q^i - 1)$, supplies the numerator divided by $|B_n(\mathbb{F}_q)|$.
+- atom: grp.linear.borel-subgroup
+  capability: apply
+  reason: It states that the stabiliser of the standard flag is $B_n(F)$ and gives $|B_n(F_q)|=(q-1)^n q^{n(n-1)/2}$, which the orbit-stabiliser count uses.
 annotations:
   technique_note:
   - '[[tech.stabilise-a-flag]], [[tech.compute-order-by-orbit-and-stabiliser]] (here run backwards, to find the

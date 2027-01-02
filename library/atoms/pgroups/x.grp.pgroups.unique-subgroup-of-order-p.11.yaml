@@ -15,3 +15,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The acting group $G$ is a $p$-group with exactly one subgroup of order $p$.
+- atom: grp.actions.action
+  capability: read
+  reason: The question assumes a group action on a finite set $\Omega$ and speaks of elements fixing every point.
+- atom: grp.actions.orbit
+  capability: read
+  reason: It asks that some orbit have exactly $|G|$ points.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The groups $Q_{16}$ and $D_4$ in the last two questions are described by that entry.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The last questions ask for a subgroup of the symmetric group $S_m$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: They ask when $Q_{16}$ or $D_4$ is isomorphic to a subgroup of $S_m$.

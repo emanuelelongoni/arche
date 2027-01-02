@@ -7,7 +7,7 @@ gist: A fraction goes to zero only if a multiple of its numerator does, and this
 body: |-
   *The idea*
 
-  An equation between fractions is an equation in the module after multiplication by some $u\in S$. Such a factor can be moved to the denominator.
+  An equation between fractions is an equation in the module after multiplication by some $u\in S$. If $u$ kills $g(b)$, then $ub$ can be lifted to $A$, and $\frac bs=\frac{ub}{us}$.
 
   *The argument*
 
@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: ring.comm.fractions
+  capability: apply
+  reason: The argument works with fractions such as $\frac bs$ and $\frac{g(b)}s$ and uses the criterion for a fraction to be zero.
+- atom: mod.balance.linear
+  capability: apply
+  reason: The objects $A,B,C,N,M$ are modules and $f,g$ are linear maps, so kernels, images and submodules are understood in the module sense.
+- atom: mod.exact.sequence
+  capability: apply
+  reason: The hypothesis and the conclusion are statements of exactness, and the proof shows exactness after passing to fractions.
+- atom: mod.kernel.quotient
+  capability: apply
+  reason: The final claim forms the quotient module $M/N$ and compares its localization with $S^{-1}M/S^{-1}N$.
 proves: ring.comm.fractions-exact
 parts:
 - id: idea
@@ -36,5 +49,5 @@ steps:
 lean:
   path: lean/Arche/Lessons/CommutativeRings/FractionsExact.lean
   declaration: Arche.Lessons.CommutativeRings.FractionsExact.fractions
-  scope: Moves a factor killing the numerator to the denominator to prove exactness, then applies it at all three
+  scope: Lifts ub if u kills the image g(b), and writes b/s as (ub)/(us), to prove exactness, then applies it at all three
     places of the submodule sequence to obtain injectivity and the quotient isomorphism over the localized ring.

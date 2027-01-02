@@ -16,3 +16,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The statement begins with $P$ a Sylow $p$-subgroup of a finite group $G$.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: Both assertions concern the existence of a normal $p$-complement.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Both conditions mention the normaliser $N_G(P)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The condition $P \le Z(N_G(P))$ is membership in the centre of the normaliser.

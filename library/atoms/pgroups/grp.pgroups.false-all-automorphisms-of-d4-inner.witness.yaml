@@ -15,3 +15,16 @@ references:
 - grp.homs.automorphisms-permute-classes
 - grp.homs.eg-aut-of-d4
 - grp.pgroups.eg-aut-of-d4-inside-d8
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: This defines $D_4$ with generators $r,s$ and the relation $sr=r^3s$, and lists the reflection $r^3s$.
+- atom: grp.homs.eg-aut-of-d4
+  capability: read
+  reason: This example shows that $D_4$ has eight automorphisms and that only four of them are inner.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The witness shows that $f_{1,3}$ is not inner.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: The argument that $r^3s$ cannot be the image of $s$ under an inner automorphism uses that inner automorphisms preserve the conjugacy class $\lbrace s,r^2s\rbrace$.

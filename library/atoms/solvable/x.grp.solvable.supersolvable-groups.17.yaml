@@ -12,3 +12,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The question asks how many of those subgroups satisfy the defining property of being supersolvable.
+- atom: grp.zoo.s4-subgroups
+  capability: state
+  reason: The reference to the $30$ subgroups of $S_4$ is the count and classification in the theorem on all subgroups of $S_4$.

@@ -19,3 +19,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim is about a normal subgroup of $S_5$ and about $N$ being a normal subgroup, so normality must be understood.
+- atom: grp.cosets.normal-union-of-classes
+  capability: state
+  reason: Step 1 uses that a normal subgroup is a union of conjugacy classes containing $\lbrace e\rbrace$, which is exactly this theorem.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Steps 1 and 3 use that the order of a subgroup of $S_5$ divides $120$, which is Lagrange's theorem.
+- atom: grp.zoo.s5-classes
+  capability: state
+  reason: Step 2 lists the sizes $1,10,15,20,20,30,24$, which are exactly the class sizes of $S_5$ in this theorem.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Step 5 forms the quotient $S_5/N$ and speaks of its order, so the quotient group construction is required.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Step 5 names a cyclic group of order $3$, so the definition of a cyclic group is needed to understand the asserted conclusion.

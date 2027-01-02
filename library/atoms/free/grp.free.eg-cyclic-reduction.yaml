@@ -14,3 +14,10 @@ source:
   last: 447
 references:
 - grp.free.free-groups-torsion-free
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: apply
+  reason: Stripping matching first and last letters in each displayed word to obtain $u$ and $c$ uses the definition and proposition on cyclic reduction.
+- atom: grp.free.free-groups-torsion-free
+  capability: apply
+  reason: The displayed power $w^n$ and its length $n + 4$ use the theorem on lengths of powers in a free group.

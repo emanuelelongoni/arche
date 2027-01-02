@@ -11,3 +11,13 @@ source:
   first: 454
   last: 462
 references: []
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim asks whether a group can be isomorphic to a subgroup of itself, so the notion of an isomorphism between groups is needed.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The comparison is with a proper subgroup of the same group.
+- atom: grp.foundations.subgroup-conventions
+  capability: read
+  reason: The word proper in the claim excludes the whole group, by this convention.

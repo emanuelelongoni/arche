@@ -17,3 +17,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $\tau=(5\,3\,4\,1\,2)$, $\mu=(3\,4\,2\,1\,5)$ and $\sigma=(5\,3\,4\,2)(6\,7)$ are written as cycles in $S_7$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Parts (a) to (c) ask whether and how elements carry $\tau$ to $\mu$ by conjugation.

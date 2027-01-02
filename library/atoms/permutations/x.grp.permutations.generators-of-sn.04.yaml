@@ -18,3 +18,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The permutation is specified by a row in $S_5$, so its ambient symmetric group is needed.
+- atom: grp.permutations.inversions
+  capability: read
+  reason: Part (a) asks for the inversions of the given permutation, so their definition is needed.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: It defines cycles and transpositions, which are needed to read and write the cycle notation occurring in parts (c) and (d).
+- atom: grp.permutations.generators-of-sn
+  capability: read
+  reason: The questions about adjacent transpositions use the adjacent swaps introduced with the generating sets of the symmetric group.

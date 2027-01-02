@@ -13,3 +13,16 @@ source:
   first: 134
   last: 140
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The element $c=[x,y]$ and the commutators on the right use the commutator notation.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The statement asserts $c^n\in Z(G)$ and uses the centre.
+- atom: grp.cosets.index
+  capability: read
+  reason: The integer $n$ is defined as the index $[G:Z(G)]$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The powers $c^{n+1}$, $[x,y^2]$ and the power $n-1$ require integer powers.

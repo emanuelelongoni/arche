@@ -21,6 +21,10 @@ references:
 - grp.sylow.counting
 - grp.sylow.sylow-of-sp
 - tech.count-elements-by-order
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It supplies $n_p \equiv 1 \pmod p$, which line E applies to the number of Sylow subgroups found in A.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

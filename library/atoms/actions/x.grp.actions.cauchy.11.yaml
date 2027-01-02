@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis singles out a unique element $t$ of order $2$, so the reader needs the definition of the order of an element.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (c) asks about an element of order $2$ in the centre, so the reader needs the definition of the centre.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (b) asks for two groups not isomorphic to each other, so the reader needs the definition of an isomorphism.

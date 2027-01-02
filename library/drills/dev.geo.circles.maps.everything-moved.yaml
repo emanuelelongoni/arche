@@ -1,0 +1,170 @@
+owner: dev.geo.circles.maps.everything-moved
+piles:
+- name: home
+  title: Bring infinity home
+  show: 2
+  note: '*A similarity leaves $\infty$ in its place.* Another map can be corrected.'
+  items:
+  - id: dev.geo.circles.maps.everything-moved/home-first
+    marks: {purpose: bring-it-home, capability: apply, about: [geo.circles.circle-maps], needs: [], world: a map that moves infinity, load: 1}
+    form: choice
+    question: A bijection $f$ of the plane with $\infty$ keeps circles and lines, and $f(\infty) = 5$. After which map $g$ does $g \circ f$ leave $\infty$ in its place?
+    options:
+    - $g(z) = \dfrac1{z - 5}$
+    - $g(z) = z - 5$
+    - $g(z) = \dfrac1z - 5$
+    - $g(z) = 5z$
+    notes:
+    - ''
+    - It carries $5$ to $0$ and leaves $\infty$.
+    - It carries $5$ to $\frac15 - 5$.
+    - It carries $5$ to $25$.
+    answer: 0
+    explanation: $g$ has to carry $5$ to $\infty$, so $5$ must be its pole. Every fractional linear map with this pole will do, and $\frac1{z - 5}$ is the
+      simplest. As $g$ keeps circles and lines, $g \circ f$ does, too. After this $g \circ f$ can be treated with theorems on lines.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.maps.everything-moved/home-not
+    marks: {purpose: test-a-map, capability: recognise, about: [geo.circles.circle-maps], needs: [], world: four maps, load: 1}
+    form: choice
+    question: Which of these maps does not keep circles and lines?
+    options:
+    - $x + yi \mapsto x + 2yi$
+    - $z \mapsto \frac1{\bar z}$
+    - $z \mapsto 3iz + 1$
+    - $z \mapsto \frac{z + 1}{z - 1}$
+    notes:
+    - ''
+    - This is the inversion in the unit circle.
+    - A turn, a stretching and a shift
+    - Every fractional linear map keeps them.
+    answer: 0
+    explanation: The map stretches in one direction only. It carries lines to lines, and that makes it tempting. But the image of the unit circle is not a circle. Its
+      horizontal diameter keeps the length $2$, and its vertical diameter gets the length $4$.
+      So keeping lines is not enough. In the proof this is the reason why after the theorem on lines one circle is still needed.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.maps.everything-moved/home-similar
+    marks: {purpose: use-the-theorem, capability: recognise, about: [geo.circles.circle-maps], needs: [], world: a map that fixes infinity, load: 2}
+    form: yesno
+    question: A bijection of the plane with $\infty$ keeps circles and lines and leaves $\infty$ in its place. Is it a similarity on the plane?
+    answer: true
+    explanation: It is $g(z)$ or $g(\bar z)$ with a fractional linear map $g$ that leaves $\infty$ in its place. So $g(z) = pz + q$. This is a turn, a stretching
+      and a shift, perhaps after a mirror. So the wrong list of the beginning is right under one more assumption, and this assumption was easy to overlook.
+    lean:
+      status: open
+      scope: To be written.
+- name: steps
+  title: Step by step
+  show: 2
+  note: '*What is still free after each step?*'
+  items:
+  - id: dev.geo.circles.maps.everything-moved/steps-infinity
+    marks: {purpose: follow-the-proof, capability: explain, about: [geo.circles.circle-maps.proof], needs: [], world: the riddle, load: 1}
+    form: choice
+    question: A bijection $h$ of the plane with $\infty$ keeps circles and lines, and $h(\infty) = \infty$. What follows if one only looks which figures contain $\infty$?
+    options:
+    - Lines go to lines.
+    - Circles keep their sizes.
+    - $h$ is continuous.
+    - $h$ is the identity on the real line.
+    notes:
+    - ''
+    - Stretchings also leave $\infty$ in its place.
+    - This is true, but it needs more than this look. It follows, for instance, from the theorem on maps that keep lines.
+    - For this one also needs $h(0) = 0$ and $h(1) = 1$.
+    answer: 0
+    explanation: A line is a figure that contains $\infty$, and a circle does not contain it. So with one point one can tell the two kinds apart. After
+      this the theorem on maps that keep lines can be used, and $h$ is affine. The larger part of the work was done there.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.maps.everything-moved/steps-test
+    marks: {purpose: use-one-circle, capability: apply, about: [geo.circles.circle-maps.proof], needs: [], world: a linear map, load: 2}
+    form: numbers
+    question: A linear map has $h(1) = 1$ and $h(i) = w = \frac{3 + 4i}5$. Compute $|1 + w|^2$. Which value would it need if the unit circle went to itself?
+    rows:
+    - $|1 + w|^2$
+    - the value needed
+    answer:
+    - 3.2
+    - 2
+    explanation: $|w| = 1$ holds, so four points of the unit circle go to points of the unit circle. But $\frac{1 + i}{\sqrt2}$ goes to $\frac{1 + w}{\sqrt2}$,
+      and $|1 + w|^2 = 2 + 2 \cdot \frac35 = 3.2$ instead of $2$. The image of a circle under such a linear
+      map is an ellipse, and one point more shows that here it is not a circle. Four points were not enough.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.maps.everything-moved/steps-riddle
+    marks: {purpose: use-the-result, capability: recognise, about: [geo.circles.circle-maps], needs: [], world: the riddle, load: 1}
+    form: choice
+    question: In the riddle of the beginning, where can the point $5 - 2i$ be?
+    options:
+    - At $5 - 2i$ or at $5 + 2i$
+    - Only at $5 - 2i$
+    - At one of four points
+    - Anywhere outside of the real line
+    notes:
+    - ''
+    - The mirror in the real line also satisfies all that was said.
+    - A mirror in the imaginary axis would move $1$.
+    - Two possibilities are left for all points together.
+    answer: 0
+    explanation: The map is $z$ or $\bar z$. If one learns that $2 + 3i$ is in its place, then $5 - 2i$ is, too, and every other point as well. So the choice
+      is made once for the whole plane and not for each point.
+    lean:
+      status: open
+      scope: To be written.
+- name: parity
+  title: Counting inversions
+  show: 2
+  note: '*Even or odd* tells whether the plane is turned over.'
+  items:
+  - id: dev.geo.circles.maps.everything-moved/parity-least
+    marks: {purpose: count-inversions, capability: apply, about: [geo.circles.circle-maps], needs: [], world: two maps, load: 1}
+    form: numbers
+    question: What is the smallest number of inversions (mirrors included) whose product is $z \mapsto 4z$? And for $z \mapsto -\bar z$?
+    rows:
+    - $4z$
+    - $-\bar z$
+    answer:
+    - 2
+    - 1
+    explanation: '$-\bar z$ is the mirror in the imaginary axis. For $4z$ one inverts in the circles around $0$ with the radii $1$ and $2$: $z \to \frac1{\bar
+      z} \to 4z$. One inversion is not enough, because it would turn the plane over. The second radius is $2$ and not $4$, since the radius is squared.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.maps.everything-moved/parity-shift
+    marks: {purpose: use-the-parity, capability: recognise, about: [geo.circles.circle-maps], needs: [], world: five inversions, load: 1}
+    form: yesno
+    question: Can the product of five inversions be a shift?
+    answer: false
+    explanation: An odd number of inversions gives a map $g(\bar z)$ with a fractional linear map $g$. If $g(\bar z) = z + b$ held for all $z$, then on
+      the real line $g(x) = x + b$, so $g(z) = z + b$ for all $z$, and $\bar z = z$ would hold everywhere. The number of inversions may change, but never
+      from odd to even.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.maps.everything-moved/parity-four
+    marks: {purpose: use-uniqueness, capability: apply, about: [geo.circles.circle-maps], needs: [], world: two maps that agree, load: 2}
+    form: choice
+    question: Two bijections of the plane with $\infty$ keep circles and lines. They agree at $0$, $1$, $\infty$ and at $1 + i$. What follows?
+    options:
+    - They are equal.
+    - They can still differ by the mirror in the real line.
+    - They agree on the real line only.
+    - Nothing, because four points are too few.
+    notes:
+    - ''
+    - After the first three points they can. But this mirror moves $1 + i$.
+    - The fourth point does not lie on it.
+    - Three points and a side are enough.
+    answer: 0
+    explanation: If they agree at $0$, $1$ and $\infty$, they are equal or differ by the mirror in the real line, which is the line through these points.
+      This mirror moves $1 + i$. So the fourth point decides. If it were on the real line, it would tell nothing new.
+    lean:
+      status: open
+      scope: To be written.

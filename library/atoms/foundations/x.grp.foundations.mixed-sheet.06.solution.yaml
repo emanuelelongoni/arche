@@ -29,6 +29,31 @@ references:
 - grp.foundations.wilson-theorem
 - tech.pair-off-with-an-involution
 - x.grp.foundations.subgroups.06
+requires:
+- atom: grp.foundations.wilson-theorem
+  capability: apply
+  reason: Part (a) starts from $28! \equiv -1 \pmod{29}$.
+- atom: grp.foundations.product-of-all-elements
+  capability: apply
+  reason: Parts (b), (c) and (d) determine the product or sum of all elements from the elements of order $2$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It identifies the finite groups $(\mathbb{Z}/18)^\times$, $(\mathbb{Z}/21)^\times$ and $(\mathbb{Z}/13)^\times$ in which the products are taken.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The product theorem and the square-subgroup result are applied to the additive and unit groups, so their abelian nature is used.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The arguments identify elements of order $2$ by checking which elements square to the identity.
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: Part (c) uses that $\mathbb{Z}/15$ has odd order and therefore has no element of order $2$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: It supplies the additive groups $\mathbb{Z}/10$ and $\mathbb{Z}/15$ used in part (c).
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: For $n=2$ it states that the set of squares $G^2$ is a subgroup of an abelian group $G$, which is the subgroup $S$ used in part (d).
 annotations:
   technique_note:
   - '[[tech.pair-off-with-an-involution]], through the product theorem: each answer is found by looking for the

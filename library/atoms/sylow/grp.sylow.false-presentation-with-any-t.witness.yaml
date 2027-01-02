@@ -13,3 +13,16 @@ source:
 refutes: grp.sylow.false-presentation-with-any-t
 references:
 - tech.bezout-on-exponents
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The counterexample works inside the group given by a presentation with generators $a$ and $b$, so the meaning of its three relations must be available.
+- atom: grp.products.commutation-rule-powers
+  capability: apply
+  reason: The step $a=b^2 a b^{-2}=a^4$ uses the formula $b^j a b^{-j}=a^{t^j}$ with $j=2$ and $t=2$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The passage from $a=a^4$ and $a^5=e$ to $a^3=e$ and to $a=(a^3)^2(a^5)^{-1}=e$ uses the laws of powers in a group.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: The map sending $a\mapsto 1$ and $b\mapsto -1$ gives a homomorphism out of the presentation once the three relations are respected.

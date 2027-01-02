@@ -25,6 +25,19 @@ references:
 - grp.foundations.units-mod-n-form-a-group.proof-bezout
 - grp.homs.aut-of-cyclic
 - tech.bezout-on-exponents
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The distributive law for residues gives $m_k(x + y) = k(x + y) = kx + ky$, and the same arithmetic shows that $m_u$ inverts $m_k$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: When $gcd(k, n) = 1$ the proof writes $uk + vn = 1$ using Bézout's identity.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: The step from an isomorphism $f$ to the formula for $f([x])$ uses the homomorphism condition in the definition.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Part 1 of the theorem on isomorphisms gives $f([x]) = x f([1])$ from $f([1]) = [k]$ and every element being a multiple of $[1]$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]] in (a): the inverse of $x \mapsto kx$ is $x \mapsto ux$ with $uk \equiv 1$. Part

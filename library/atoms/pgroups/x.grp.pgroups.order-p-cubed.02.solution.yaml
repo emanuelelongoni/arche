@@ -29,6 +29,19 @@ references:
 - grp.pgroups.eg-groups-of-order-27
 - grp.pgroups.order-p-cubed-invariants
 - tech.count-elements-by-order
+requires:
+- atom: grp.pgroups.order-p-cubed-invariants
+  capability: apply
+  reason: Substituting $p = 5$ in its table supplies the exponent, centre, element counts and subgroup counts recorded for the five groups.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: It supplies the notion of conjugacy class needed for the statement that every element of an abelian group is its own class and for counting classes.
+- atom: grp.pgroups.centraliser-sandwich
+  capability: apply
+  reason: For a non-abelian group of order $p^3$ it gives $|Z(G)| = p$ and that every element outside $Z(G)$ has a conjugacy class of $p$ elements, which yields the $p$ classes of size $1$ and the remaining classes of size $p$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: It defines abelian groups, whose commutativity is what makes every element its own class in the count of $125$ classes.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

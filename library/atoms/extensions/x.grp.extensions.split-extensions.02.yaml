@@ -15,3 +15,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.products.section-of-quotient-map
+  capability: read
+  reason: 'The missing step is part of a proof about a homomorphic section $s$ of $\pi : G \to Q$.'
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: 'The notation $\pi : G \to Q$, its kernel $N$ and the condition on $s$ require the homomorphism and kernel definitions.'

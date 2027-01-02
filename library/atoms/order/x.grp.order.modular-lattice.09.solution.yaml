@@ -25,6 +25,28 @@ references:
 - grp.order.diamond-isomorphism.proof-modular-law-twice
 - grp.order.eg-diamond-isomorphism-in-divisors-and-s4
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: The lists of elements in part (a), part (b) and part (c) are read as order intervals of the three lattices.
+- atom: grp.order.eg-divisors-as-exponent-vectors
+  capability: apply
+  reason: Part (a) computes the meet and join in $D(60)$ with greatest common divisor and least common multiple.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: Part (b) uses the orders and intersections of $\langle r\rangle$, $K_1$, $Z$ and $D_4$.
+- atom: grp.order.eg-normal-subgroup-lattices
+  capability: apply
+  reason: Part (b) works with the normal subgroups of $D_4$ and their relative positions.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The equality $\langle r\rangle K_1=D_4$ is checked by counting the product as having $4\cdot4/2$ elements.
+- atom: grp.order.pentagon-criterion
+  capability: apply
+  reason: Part (c) uses the meets and joins of the pentagon $N_5$ at $a=c$ and at $b$.
+- atom: grp.order.diamond-isomorphism.proof-modular-law-twice
+  capability: apply
+  reason: Part (c) locates the failing step in the cited proof at $(x\vee b)\wedge c=x\vee(b\wedge c)$ for $x=a$.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]]: part (c) removes modularity from the diamond isomorphism and finds what

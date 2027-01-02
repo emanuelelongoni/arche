@@ -13,3 +13,16 @@ source:
   first: 189
   last: 199
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The group in the claim is an abelian group of order $p^n$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The claim counts its subgroups of order $p$.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The comparison group $C_p^n$ refers to the elementary abelian group.
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  capability: read
+  reason: The comparison value $(p^n - 1)/(p - 1)$ is the number of order-$p$ subgroups of $C_p^n$ recorded by this count.

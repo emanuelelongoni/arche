@@ -15,3 +15,13 @@ references:
 - grp.series.eg-groups-without-minimal-normal-subgroups
 - grp.series.eg-infinite-simple-group
 - grp.zoo.z-subgroups
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The claim is that no series of $\mathbb{Z}$ is a chief series.
+- atom: grp.series.refinement
+  capability: read
+  reason: Inserting $2n\mathbb{Z}$ gives a proper refinement of any series of $\mathbb{Z}$.
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: Every term of a series of $\mathbb{Z}$ has the form $n\mathbb{Z}$.

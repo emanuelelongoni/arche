@@ -24,6 +24,34 @@ references:
 - grp.series.eg-v4-under-conjugation
 - grp.sylow.counting
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.series.eg-v4-under-conjugation
+  capability: apply
+  reason: It supplies the $G$-composition series of $V_4$ under $A_4$ and $S_4$ and of $K$ under $D_4$ used in (a), (b) and (c).
+- atom: grp.series.pair-v4-alone-and-v4-in-a4
+  capability: apply
+  reason: It supplies the $A_4$-admissible subgroups of $V_4$, the series $V_4>1$ in (a), and the cyclic permutation of $a,b,c$ by $(1\,2\,3)$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: It shows that $V_4$ is normal in $S_4$ and has three non-identity elements of order $2$, so each $c_g$ restricts to a permutation of $a,b,c$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It computes how conjugation by $(1\,2)$ fixes $a$ and interchanges $b$ and $c$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives the single subgroup of each order in $\langle r \rangle \cong C_6$, from which the two series in (d) follow.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It supplies the relation $srs^{-1}=r^{-1}$ used to see that $s$ acts by inversion on the factors.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: The list in (d) is checked against the definition of a $G$-composition series, since every subgroup of the rotation group must be admissible.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: It gives that each $c_g$ is an automorphism and that $c_{gh}=c_gc_h$, so restricting to $V_4$ yields the permutation homomorphism used in (a) and (b).
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It identifies the kernel index with the size of the image, which gives index $6$ for the kernel in $S_4$.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]] (part (d): each subgroup of the cyclic group $\langle

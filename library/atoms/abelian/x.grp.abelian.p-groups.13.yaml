@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question asks for exactly one of the listed groups up to isomorphism.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_{p^3}$, $C_{p^2}$ and $C_p$ are cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target groups $C_{p^2}\times C_p$ and $C_p\times C_p\times C_p$ are external direct products.

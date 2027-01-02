@@ -19,10 +19,36 @@ references:
 - grp.cosets.false-element-of-each-divisor-order
 - grp.sylow.false-element-of-full-p-power-order
 - grp.sylow.prime-power-subgroups
+requires:
+- atom: grp.sylow.prime-power-subgroups
+  capability: apply
+  reason: Every prime power dividing $360$ is the order of a subgroup by the theorem on subgroups of prime power order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A prime power not dividing $360$ cannot be the order of a subgroup by Lagrange's theorem.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Elements of orders $2$, $3$ and $5$ are produced by Cauchy's theorem.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness $C_2 \times C_2 \times C_2 \times C_3 \times C_3 \times C_5$ uses the componentwise operation of a direct product.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Each coordinate in the prime-order cyclic factors has order $1$ or the corresponding prime $2$, $3$ or $5$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Since every element has $30$-th power equal to $e$, its order divides $30$, by the order criterion.
 annotations:
   technique_note:
-  - None from the registry. Part (a) applies a theorem of this lesson; part (b) applies Cauchy's theorem
-    and exhibits an abelian group with small element orders.
+  - None from the registry. Part (a) applies a theorem of this lesson; part (b) applies Cauchy's theorem and exhibits
+    an abelian group with small element orders.
   related_uses:
-  - '[[grp.sylow.false-element-of-full-p-power-order]] is part (b) for $d = 8$ and $d = 9$; [[grp.cosets.false-element-of-each-divisor-order]]
-    is the same gap between subgroups and elements for other divisors.'
+  - The group of order $360$ in part (b), in which every order divides $30$, also refutes the claim of [[grp.sylow.false-element-of-full-p-power-order]]
+    for $2^3$ and for $3^2$; [[grp.cosets.false-element-of-each-divisor-order]] is the same gap between subgroups
+    and elements for other divisors.
+lean:
+  path: lean/Arche/Lessons/Astra/SylowExistence1/Order360.lean
+  declaration: Arche.Lessons.Astra.SylowExistence1.Order360.certificate
+  scope: Both complete lists for every prime power and all groups of order 360, via Sylow and Lagrange for subgroup
+    orders and Cauchy and Lagrange for element orders. The exact product of six cyclic groups has order 360 and
+    every element has order dividing 30.

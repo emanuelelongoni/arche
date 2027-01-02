@@ -19,3 +19,16 @@ source:
 references:
 - grp.nilpotent.eg-p-elements-in-a4-and-s4
 - grp.nilpotent.false-one-normal-sylow
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Condition (i) asserts that the finite group $G$ is nilpotent.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The sets $G_p$ and $G_{p'}$ are formed from elements whose orders are a power of $p$ or prime to $p$, so the $p$-element notion is needed.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: In the conclusion $G_p$ is said to be the only Sylow $p$-subgroup of $G$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The final decomposition $G = G_p \times G_{p'}$ uses the direct product of two groups.

@@ -25,6 +25,10 @@ references:
 - grp.zoo.dn-normal-form
 - grp.zoo.q8
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal form theorem gives the rules $\rho^k\sigma=\sigma\rho^{-k}$ and $\sigma\rho^k\sigma=\rho^{-k}$ used to reduce every expression modulo the order of $\rho$.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]].'

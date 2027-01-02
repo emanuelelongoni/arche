@@ -35,6 +35,25 @@ references:
 - grp.foundations.order-of-commuting-product
 - grp.foundations.order-of-element
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.foundations.order-of-commuting-product
+  capability: apply
+  reason: The proof starts from $k$ divides $L$ and in (b) uses that $k$ is a multiple of $L/d$, both stated by the theorem on the order of a commuting product.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The criterion in this definition turns $a^{L/p} = e$ into the assertion that $m$ divides $L/p$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: It allows the power of the product in $(ab)^{L/p} = e$ to be split into the powers $a^{L/p}$ and $b^{L/p}$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The whole proof compares $v_p(m)$, $v_p(n)$ and $v_p(k)$ with $v_p(L)$, so the rules for prime exponents and divisibility are used.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The first example in (d) takes $a = b = 1$ in $\mathbb{Z}/2$ and uses that the sum is $0$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The second example in (d) writes elements $(1, 0)$ and $(0, 1)$ in $\mathbb{Z}/2 \times \mathbb{Z}/2$ with componentwise sum.
 annotations:
   technique_note:
   - None from the registry exactly. The solution compares the exponent of one prime at a time in $k$ and $L$, which

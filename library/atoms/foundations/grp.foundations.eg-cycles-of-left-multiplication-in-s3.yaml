@@ -14,3 +14,13 @@ source:
   first: 333
   last: 340
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The elements and products of $S_3$ quoted in the two cycle decompositions are from this data sheet.
+- atom: grp.foundations.order-divides-group-order.proof-cycles-of-translation
+  capability: apply
+  reason: The cycle proof invoked here is the proof that counts the cycles of left multiplication.
+- atom: grp.foundations.abelian-group
+  capability: recognise
+  reason: The two products quoted to show that $S_3$ is not abelian use the definition of abelian group given there.

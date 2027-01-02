@@ -17,6 +17,28 @@ references:
 - grp.classification.false-order-8-split
 - grp.pgroups.order-p-squared
 - grp.products.internal-direct-product
+requires:
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The supposition writes $\mathrm{Dic}_3$ as an internal product of $H$ and $K$ with $H \cap K = \lbrace e \rbrace$, which is the definition of an internal direct product.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The equality $|H| \cdot |K| = 12$ for an internal direct product with trivial intersection uses the size formula for a subgroup product.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: A subgroup of even order contains an involution because its order is even, and Cauchy's theorem supplies an element of order $2$.
+- atom: grp.classification.eg-dic3-data
+  capability: apply
+  reason: The facts that $\mathrm{Dic}_3$ has only the involution $a^3$ and is not abelian are taken from this worked description of $\mathrm{Dic}_3$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of order $3$ is cyclic by the theorem on groups of prime order.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: A group of order $4$ is abelian by the theorem on groups of order $p^2$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The conclusion that an internal direct product of two abelian subgroups is abelian uses the recognition of a direct product.
 annotations:
   technique_note:
   - None from the registry. The solution pins down the orders of the factors with the unique involution

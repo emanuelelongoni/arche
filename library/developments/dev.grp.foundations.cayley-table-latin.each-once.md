@@ -6,6 +6,8 @@ commission: table in docs/proposals/levels/designs/group-laws.yaml
 purpose: >-
   For a reader who knows what a group is: why each equation ax = b or ya = b has exactly one solution, what this says about the table of a
   group, how small groups are found from it, and what the table does not show at once.
+raised: 2026-12-28
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.group, capability: apply}
   - {atom: grp.foundations.inverse-of-product, capability: read}
@@ -112,6 +114,8 @@ In the table of a finite group, every row and every column contains each element
 The row of $a$ lists the values of $x \mapsto ax$, and the column of $a$ lists those of $x \mapsto xa$. Both maps are bijections.
 :::
 
+::proofs count-or-undo
+
 The table shows more. If the rows and the columns are written in the same order, we have this:
 
 :::atom grp.foundations.cayley-table-symmetric | The mirror
@@ -213,6 +217,8 @@ What did you expect of the tables with four symbols, and what of those with five
 :::
 
 With four symbols there were so few tables that one could not notice this: the law of brackets asks for something more.
+
+::live grp-foundations/own-square
 
 ## What to take with you
 

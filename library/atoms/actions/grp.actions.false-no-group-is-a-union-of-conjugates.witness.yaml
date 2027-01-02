@@ -17,3 +17,28 @@ references:
 - grp.actions.action
 - grp.actions.coset-action
 - grp.actions.union-of-conjugates
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The witness starts with the general linear group $GL_2$ over the complex numbers, the invertible $2\times2$ matrices, so its definition is needed.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The subgroup $B$ is the group of invertible upper triangular matrices, so the definition of the triangular matrix groups is required.
+- atom: ana.complex.fundamental-algebra
+  capability: apply
+  reason: The existence of the root $\lambda$ uses the stated fact that every non-constant complex polynomial has a root.
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: The characteristic polynomial of $M$ is said to have degree $2$, so its definition is needed.
+- atom: lin.turn.eigen
+  capability: read
+  reason: The step producing $\lambda$ and $v$ with $Mv = \lambda v$ uses eigenvalues and eigenvectors.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The choice of $w$ making $v,w$ a basis of the complex plane uses the definition of a basis of a vector space.
+- atom: lin.bases.matrix
+  capability: read
+  reason: The matrix $P$ whose columns are $v,w$ is used to read off the first column of $P^{-1}MP$, so the column description of a matrix is needed.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The conclusion that $M$ lies in the conjugate $PBP^{-1}$ and that $G$ is a union of conjugates uses conjugate subgroups.

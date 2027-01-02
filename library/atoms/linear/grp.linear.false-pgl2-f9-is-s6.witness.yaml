@@ -15,6 +15,16 @@ references:
 - grp.linear.eg-three-groups-of-order-720
 - grp.permutations.order-from-cycle-type
 - grp.zoo.a5-automorphisms
+requires:
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: The maps $z \mapsto (1 + i)z$ and $z \mapsto (1 + i)/(z + 1)$ are elements of $PGL_2(\mathbb{F}_9)$ acting on the projective line.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The orders $8$ and $10$ of the two Möbius maps are read using the definition of the order of an element as the least positive exponent giving the identity.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: In $S_6$ the order of an element is the least common multiple of a partition of $6$, so it cannot be $8$ or $10$.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B10.lean
   declaration: Arche.Lessons.Sol.L4.B10.pgl2_f9

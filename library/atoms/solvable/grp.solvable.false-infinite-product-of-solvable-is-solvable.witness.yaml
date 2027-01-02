@@ -19,3 +19,31 @@ refutes: grp.solvable.false-infinite-product-of-solvable-is-solvable
 references:
 - grp.solvable.closure-properties
 - grp.solvable.solvable-residual
+requires:
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The groups $P_n$ and $P_n^\ast$ move disjoint sets of points, so their elements commute and $P_nP_n^\ast$ is a direct product.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The subgroup $B = P_nP_n^\ast$ is recognised as the internal direct product $P_n \times P_n$.
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The group $P = P_1 \times P_2 \times \cdots$ is the direct product of the infinite family with coordinatewise multiplication.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $P_{n+1}/B$ and the quotient homomorphisms are used in the extension step.
+- atom: grp.solvable.products-of-solvable-groups
+  capability: apply
+  reason: The induction showing each $P_n$ is solvable uses that a product of solvable groups is solvable.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Part 3 of the closure theorem combines the solvable normal subgroup $B$ and the quotient $P_{n+1}/B$ of order $2$.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The symbols $P_n^{(k)}$, $P^{(k)}$, and the derived lengths come from the derived series.
+- atom: grp.solvable.derived-series-functorial
+  capability: apply
+  reason: Parts 0 and 1 of the theorem on the derived series under homomorphisms give $\rho(P_{n+1}^{(k+1)}) = P_n^{(k)}$ and $\pi_n(P^{(k)}) = P_n^{(k)}$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Since $P_{n+1}/B$ is abelian, the criterion gives $P_{n+1}' \le B$.

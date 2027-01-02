@@ -13,6 +13,19 @@ source:
 refutes: grp.homs.false-same-order-isomorphic
 references:
 - grp.homs.isomorphism-invariants
+requires:
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The witness writes $C_4 = \lbrace e, c, c^2, c^3 \rbrace$ and counts the elements of order $2$ in it, so the cyclic group of order $4$ is used.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The group $V_4$ supplies the three non-identity elements, all of order $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The distinction between $C_4$ and $V_4$ is drawn by the number of elements of order $2$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Part 2 says an isomorphism carries elements of order $2$ to elements of order $2$, so the single such element in $C_4$ cannot match the three in $V_4$.
 lean:
   path: lean/Arche/Lessons/Sol/First/B03.lean
   declaration: Arche.Lessons.Sol.First.B03.same_order_not_isomorphic

@@ -44,6 +44,34 @@ references:
 - tech.count-two-ways
 - tech.list-the-possible-kernels
 - x.grp.classification.simple-groups-up-to-200.12
+requires:
+- atom: grp.classification.eg-order-168-sylow-numbers
+  capability: apply
+  reason: It gives $n_7=8$ and the normaliser of each Sylow $7$-subgroup order $21$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: It gives the transitivity of $G$ on $\Omega$ and the conjugacy of the order $3$ subgroups of $N_G(P)$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: It supplies the action by conjugation on subgroups and identifies the stabiliser with the normaliser, so $P$ inside $N_G(Q)$ means that $P$ fixes $Q$.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: It gives the kernel of the action on $\Omega$ and what it means for the action to be faithful.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: It turns the kernel of the action into the trivial subgroup once the kernel is normal and not all of $G$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: It establishes that the kernel of the action on $\Omega$ is a normal subgroup, so simplicity can be applied.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It says $21$ is forced at $7$ and that $N_G(P)$ has $1$ or $7$ subgroups of order $3$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It gives orbit sizes $1$ or $7$ for $P$ and the stabiliser order $21/7=3$ in $N_G(P)$.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: It gives that any subgroup of order $3$ fixes a number of points of $\Omega$ congruent to $8$ modulo $3$, hence at least two.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]], [[tech.list-the-possible-kernels]], [[tech.count-fixed-points-mod-p]],

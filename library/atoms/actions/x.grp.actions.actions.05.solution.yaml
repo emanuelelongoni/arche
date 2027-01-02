@@ -29,6 +29,25 @@ references:
 - grp.sylow.no-simple-below-60
 - tech.compare-the-order-with-n-factorial
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: The text uses the description of the kernel as an intersection of point stabilisers to conclude that $K$ is a subgroup whose order divides $7$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem leaves only the possibilities $|K|=1$ and $|K|=7$ for the kernel inside a group of order $7$.
+- atom: grp.actions.quotient-acts-faithfully
+  capability: apply
+  reason: Once $K=\{e\}$ is reached, the cited result for faithful actions forces the impossible divisibility that $7$ divides $5!=120$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The possible orders of elements of $S_4$ are read as $1,2,3,4$, so no element of order $8$ can receive the generator $c$ of $C_8$.
+- atom: grp.homs.order-of-image-element
+  capability: apply
+  reason: An injective homomorphism from $C_8$ into $S_4$ would send $c$ to an element of order $8$.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The proof uses the kernel of an action and the description of faithfulness as injectivity of the permutation representation.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]], [[tech.compare-the-order-with-n-factorial]].'

@@ -18,6 +18,22 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: nt.elliptic.curve
+  capability: apply
+  reason: Doubling a point uses $2P=O$ and the tangent line, both read from the definition of addition on a cubic.
+- atom: nt.elliptic.group
+  capability: apply
+  reason: Writing $2P$ and replacing $2P=O$ by $P=-P$ uses the group law on the points of the cubic.
+- atom: ring.free.roots
+  capability: apply
+  reason: The count that $f$ has $0$, $1$ or $3$ roots in $K$ uses that a cubic with two roots in $K$ also contains the third.
+- atom: ring.multiple.derivative
+  capability: apply
+  reason: The slope $\lambda=f'(x)/(2y)$ and the identity $f'(x)=3x^2+a$ require the formal derivative of $f$.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: The equation $y^2=f(x)$ and the evaluation $f'(x)=3x^2+a$ use substitution of $x$ into the polynomials.
 proves: nt.elliptic.two-torsion
 parts:
 - id: idea

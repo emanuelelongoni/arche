@@ -26,6 +26,22 @@ references:
 - grp.solvable.derived-subgroup
 - grp.solvable.false-derived-subgroup-is-set-of-commutators
 - tech.check-on-generators
+requires:
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The counterexample computes $[a,b]=[a,e]=e$, $[c,d]=[e,d]=e$ and $[(1\,2),(1\,3)]=(1\,2\,3)\ne e$ using the defining commutator bracket.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: The counterexample is taken in $S_3$, where the products $(1\,2)(1\,3)=(1\,3\,2)$ and $(1\,3\,2)^2=(1\,2\,3)$ are computed by composing permutations.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The repair replaces $C$ by $\langle C\rangle$, the smallest subgroup containing the set of commutators, and uses its description by words.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The repaired subgroup $\langle C\rangle$ is identified by the derived subgroup entry as the smallest normal subgroup whose quotient is abelian.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conjugation mapping $C$ into itself extends to $\langle C\rangle$, which is the normality check that allows step 5 to apply.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]] for the repair, which is commentary and not part of the answer: the

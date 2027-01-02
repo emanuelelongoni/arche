@@ -18,3 +18,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: It supplies $F_n=F(x_1,\dots,x_n)$ and its generators.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: It defines the endomorphisms and automorphisms of $F_n$ to which $M(\theta)$ is attached.
+- atom: grp.free.automorphisms-onto-gln-z
+  capability: read
+  reason: It supplies the exponent-sum description of words from which the maps $\sigma_{x_i}$ are obtained.
+- atom: lin.bases.matrix
+  capability: read
+  reason: It describes a matrix by its columns, which is how $M(\theta)$ records $\sigma_{x_i}(\theta(x_j))$.
+- atom: lin.pivot.invertible
+  capability: read
+  reason: It explains what it means for the matrices $M(\theta)$ and the $2\times2$ matrices over $\mathbb{F}_2$ to be invertible.

@@ -20,3 +20,16 @@ source_proof_group:
 references:
 - grp.abelian.false-quotient-is-a-complementary-subgroup
 - lesson.grp.abelian.finite-structure
+requires:
+- atom: grp.abelian.subgroups-and-quotients-match.proof-from-types
+  capability: recognise
+  reason: The type-comparison proof works subgroup by subgroup and shows which elementary divisors are dominated in a subgroup or a quotient.
+- atom: grp.abelian.subgroups-and-quotients-match.proof-through-the-dual
+  capability: recognise
+  reason: The duality proof produces a bijection sending each subgroup $H$ to a subgroup isomorphic to $G/H$.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: The type-comparison proof works with elementary divisors, whose existence and uniqueness are the structure theory of finite abelian groups.
+- atom: grp.abelian.subgroups-and-quotients-match
+  capability: state
+  reason: The comparison distinguishes whether subgroups and quotients of $G$ occur with the same types and whether their numbers agree.

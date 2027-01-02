@@ -13,3 +13,13 @@ source:
 refutes: grp.actions.false-divide-by-the-order-of-the-group
 references:
 - grp.actions.distinct-colourings
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The acting group is $C_2$, the cyclic group of order two, exchanging the two beads.
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The four colourings of two beads in two colours are maps from the beads to a two-colour set.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The colourings black-white and white-black form one orbit while the two constant colourings are fixed, giving three orbits.

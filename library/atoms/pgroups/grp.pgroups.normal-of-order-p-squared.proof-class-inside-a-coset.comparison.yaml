@@ -17,3 +17,16 @@ source_proof_group:
 - grp.pgroups.normal-of-order-p-squared.proof-p-part-of-the-automorphism-group
 - grp.pgroups.normal-of-order-p-squared.proof-class-inside-a-coset
 references: []
+requires:
+- atom: grp.pgroups.normal-of-order-p-squared.proof-class-inside-a-coset
+  capability: read
+  reason: The comparison sets out this proof's use of a conjugacy class lying in one coset of the centraliser.
+- atom: grp.pgroups.normal-of-order-p-squared.proof-p-part-of-the-automorphism-group
+  capability: read
+  reason: The comparison sets out this proof's dependence on the groups of order $p^2$ and on their automorphism groups.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The comparison works with $C_G(N)$ and with the centraliser of a single element of $N$ outside the centre.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: read
+  reason: The automorphism proof is said to need the two groups of order $p^2$, which this classification identifies.

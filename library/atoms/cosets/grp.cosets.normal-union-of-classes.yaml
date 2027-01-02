@@ -5,11 +5,11 @@ status: draft
 body: |-
   **Theorem (a normal subgroup is a union of classes).** Let $N \trianglelefteq G$.
 
-  1. $N$ is the disjoint union of the conjugacy classes of $G$ of its elements, and $\lbrace e \rbrace$ is one of them.
-  2. If $N$ is finite, then $|N|$ is the sum of the sizes of the classes it contains, each finite, and one of the summands is the $1$ of the class $\lbrace e \rbrace$.
+  1. $N$ is the disjoint union of the different conjugacy classes of $G$ of its elements, and $\lbrace e \rbrace$ is one of them.
+  2. If $N$ is finite, then $|N|$ is the sum of the sizes of the classes it contains, each class counted once and each finite, and one of the summands is the $1$ of the class $\lbrace e \rbrace$.
   3. If $G$ is finite, then $|N|$ is such a sum and also divides $|G|$.
 
-  Conversely, a *subgroup* that is a union of classes is normal (condition 5). A union of classes that contains $e$ and whose size divides $|G|$ need not be a subgroup ([[grp.cosets.false-union-of-classes-is-normal-subgroup]]): the theorem gives candidates, and each must still be tested.
+  Conversely, a *subgroup* that is a union of classes of $G$ is normal, since it contains every conjugate of each of its elements. A union of classes that contains $e$ and whose size divides $|G|$ need not be a subgroup ([[grp.cosets.false-union-of-classes-is-normal-subgroup]]): the theorem gives candidates, and each must still be tested.
 lean:
   path: lean/Arche/Lessons/Cosets/Statements/NormalUnionOfClasses.lean
   declaration: Arche.Lessons.Cosets.Statements.NormalUnionOfClasses.normalUnionOfClasses

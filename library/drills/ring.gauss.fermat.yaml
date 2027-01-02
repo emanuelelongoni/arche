@@ -1,0 +1,171 @@
+owner: ring.gauss.fermat
+piles:
+- name: use
+  title: Use the theorem
+  show: 2
+  place: after the table of primes
+  note: '*For a prime* the remainder modulo $4$ decides.'
+  items:
+  - id: ring.gauss.fermat/decide
+    marks:
+      purpose: decide-for-primes
+      capability: recognise
+      about:
+      - ring.gauss.fermat
+      needs: []
+      world: primes
+      load: 1
+      belief: One has to search for the squares.
+    form: choice
+    many: true
+    question: These numbers are all primes. Which are sums of two squares?
+    options:
+    - $101$
+    - $103$
+    - $1000003$
+    - $1000033$
+    notes:
+    - ''
+    - $103=4\cdot25+3$.
+    - 'The last two digits are enough: $03$ gives the remainder $3$.'
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: For the remainder modulo $4$ only the last two digits matter, because $100$ is a multiple of $4$. $101=10^2+1^2$. For $1000033$ one knows
+      that there are two squares, before anybody has found them.
+    lean:
+      status: open
+  - id: ring.gauss.fermat/find
+    marks:
+      purpose: find-the-squares
+      capability: apply
+      about:
+      - ring.gauss.fermat
+      needs: []
+      world: small primes
+      load: 1
+      belief: Both squares can be odd.
+    form: numbers
+    question: Write each prime as $x^2+y^2$ with $x>y>0$. Give $x$.
+    rows:
+    - $53$
+    - $73$
+    - $89$
+    - $97$
+    answer:
+    - 7
+    - 8
+    - 8
+    - 9
+    explanation: $49+4$, $64+9$, $64+25$ and $81+16$. One of the squares is always even and the other odd, because $p$ is odd. This halves the search.
+    lean:
+      status: open
+  - id: ring.gauss.fermat/which-half
+    marks:
+      purpose: which-half-is-deep
+      capability: explain
+      about:
+      - ring.gauss.fermat
+      needs: []
+      world: the theorem
+      load: 2
+      belief: Both directions are equally hard.
+    form: choice
+    question: Somebody finds by trying that a certain prime is not a sum of two squares. What does the theorem say about it?
+    options:
+    - It leaves the remainder $3$ modulo $4$.
+    - It leaves the remainder $1$ modulo $4$.
+    - Nothing. The theorem speaks only about primes that are sums.
+    - It is $2$.
+    notes:
+    - ''
+    - Then it would be a sum of two squares.
+    - It says "exactly if".
+    - $2=1+1$ is a sum of two squares.
+    answer: 0
+    explanation: 'This uses the deep half: if the remainder were $1$, there would have to be two squares. The easy half says that primes with the remainder
+      $3$ are never sums.'
+    lean:
+      status: open
+- name: changed
+  title: Not quite the theorem
+  show: 2
+  place: after the table on changes
+  note: '*Remove one word* and look for a number that shows the difference.'
+  items:
+  - id: ring.gauss.fermat/counterexamples
+    marks:
+      purpose: see-what-prime-is-for
+      capability: explain
+      about:
+      - ring.gauss.fermat
+      - nt.squares.which
+      needs: []
+      world: other numbers
+      load: 2
+      belief: Remainder 1 is enough for all numbers.
+    form: choice
+    many: true
+    question: Which numbers show that the word "prime" is needed in the theorem?
+    options:
+    - $33$
+    - $49$
+    - $57$
+    - $65$
+    notes:
+    - ''
+    - $49=7^2+0^2$ is a sum of two squares.
+    - ''
+    - $65=8^2+1^2$.
+    answer:
+    - 0
+    - 2
+    explanation: All four leave the remainder $1$. $33=3\cdot11$ and $57=3\cdot19$ contain primes with the remainder $3$ exactly once, and so they are not
+      sums of two squares. $49$ contains the $7$ twice.
+    lean:
+      status: open
+  - id: ring.gauss.fermat/longest-side
+    marks:
+      purpose: use-the-claim-on-triangles
+      capability: apply
+      about:
+      - ring.gauss.fermat
+      needs: []
+      world: right triangles
+      load: 2
+      belief: Every odd prime is the longest side of a triangle.
+    form: numbers
+    question: A right triangle has integer sides and the longest side $41$. Give the other two.
+    rows:
+    - the longer one
+    - the shorter one
+    answer:
+    - 40
+    - 9
+    explanation: $41=5^2+4^2$. So $41^2=(25-16)^2+(2\cdot5\cdot4)^2=9^2+40^2$. The squares for $p$ give the sides for $p^2$.
+    lean:
+      status: open
+  - id: ring.gauss.fermat/small-pair-fault
+    marks:
+      purpose: check-the-small-pair-proof
+      capability: explain
+      about:
+      - ring.gauss.fermat.proof-small-pair
+      - nt.squares.false-root-gives-form
+      needs: []
+      world: the form with 5
+      load: 3
+      belief: The proof works for every form.
+    form: fault
+    question: Somebody "proves" that $3=x^2+5y^2$ with integers. Which is the first line that does not follow?
+    lines:
+    - $1^2\equiv-5$ modulo $3$. So take $a=1$.
+    - There are $x,y$, not both $0$, with $x\equiv y$ modulo $3$ and $x^2,y^2<3$.
+    - So $3$ divides $x^2+5y^2$, and $0<x^2+5y^2<18$.
+    - So $x^2+5y^2=3$.
+    answer: 3
+    explanation: Between $0$ and $18$ there are five multiples of $3$. The pair $x=y=1$ gives $6$. With $x^2+y^2$ the bound is $2p$, and only one multiple
+      is left. This is the place where the form matters.
+    lean:
+      status: open

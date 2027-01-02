@@ -22,3 +22,31 @@ references:
 - grp.zoo.eg-a4-as-psl2-f3
 - grp.zoo.sl2-f3
 - x.grp.solvable.schur-zassenhaus.06
+requires:
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The group $G=SL_2(\mathbb{F}_3)$ and its matrices $i,j,u$ are introduced by that definition.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: The assertion that $Q$ is the only subgroup of order $8$ in $G$ is taken from the tabulated data for $SL_2(\mathbb{F}_3)$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The subgroup $Q$ is called a Sylow $2$-subgroup and the subgroups of order $3$ are called Sylow $3$-subgroups.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The claim that $Q$ is a normal Hall subgroup uses the definition of a Hall subgroup for $\pi=\lbrace2\rbrace$.
+- atom: grp.products.complement
+  capability: read
+  reason: The subgroups of order $3$ are counted as complements of the normal subgroup $Q$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Because the subgroup of order $8$ is unique, this criterion makes $Q$ a normal Sylow $2$-subgroup.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The four subgroups of order $3$ are Sylow $3$-subgroups, so conjugacy puts them in one conjugacy class.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof uses the quotient groups $G/Z$ and $Q/Z$ before passing back to the preimage $K$.
+- atom: grp.solvable.schur-zassenhaus.proof-reduce-to-abelian-by-frattini-argument
+  capability: reconstruct
+  reason: The second half runs Case 2 of this proof on $N=Q$, through $G/Z$ and the preimage $K=\langle u\rangle Z$, to obtain $H=\langle u\rangle$.

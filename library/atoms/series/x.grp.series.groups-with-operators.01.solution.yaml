@@ -23,6 +23,19 @@ references:
 - grp.cosets.normal-closure
 - grp.homs.inner-automorphisms
 - tech.check-on-generators
+requires:
+- atom: grp.series.operator-group
+  capability: apply
+  reason: A $W$-subgroup is one that every operator maps into itself, which is the test applied to each subgroup.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: Part (a) checks the operator $\alpha$ against the complete list of subgroups of $V_4$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: Part (b) goes through the ten subgroups of $D_4$ and keeps those preserved by conjugation by $r$.
+- atom: grp.products.eg-subgroups-of-c2-times-c4
+  capability: apply
+  reason: Part (c) needs the complete list of the eight subgroups of $C_4 \times C_2$.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]] (part (b): to show that the six subgroups are normal, check conjugation

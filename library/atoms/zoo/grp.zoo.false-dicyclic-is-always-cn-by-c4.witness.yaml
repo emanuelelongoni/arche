@@ -12,3 +12,13 @@ source:
   last: 477
 refutes: grp.zoo.false-dicyclic-is-always-cn-by-c4
 references: []
+requires:
+- atom: grp.zoo.dicn-small-and-odd-cases
+  capability: apply
+  reason: For $n = 2$ it identifies the dicyclic group with $Q_8$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It says that the only subgroup of order $2$ of $Q_8$ lies in every subgroup of order $4$, so no such pair meets only in the identity.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: A decomposition $C_2 \rtimes C_4$ would require subgroups of orders $2$ and $4$ meeting only in the identity.

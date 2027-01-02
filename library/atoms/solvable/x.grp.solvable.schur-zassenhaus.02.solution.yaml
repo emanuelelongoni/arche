@@ -20,6 +20,22 @@ references:
 - grp.solvable.normal-hall-subgroup-unique
 - grp.zoo.false-unique-subgroup-of-order-p-means-cyclic
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: apply
+  reason: It makes $N$ fail to be Hall because $|N|=2$ and $[C_4:N]=2$ are not coprime.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It shows that a cyclic group has only one subgroup of each order dividing its order, so $C_4$ has no other subgroup of order $2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It converts the two subgroup orders in $C_4$ into $[C_4:N]=2$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: It makes the subgroup $N$ normal in the abelian group $C_4$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It shows that the cyclic group $C_4$ is abelian.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: the first cyclic group that is not of prime order already

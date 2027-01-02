@@ -2,6 +2,8 @@
 
 A path at `/next` was made of readings only. This page says how the levels above them come in: inquiries, treatises, subject pages, arcs and the pages of the atlas. The owner asked for it on 28 December 2026. The rules are in `web/lib/study/works.ts`, the texts are gathered in `web/lib/works.ts`, and `web/tests/unit/works.test.ts` plays them on the real plan. Written by Opus 5.6; no reader has tried it.
 
+**On a journey made at Find your way** the larger texts have fixed places (`web/app/way/works.js`): an inquiry comes after its main readings, and a treatise after its inquiries. `/next` keeps to that. The moments below are chosen for everybody else. Whether an inquiry should come before its readings on a journey too, as the numbers here suggest, can be decided once its needs are written down.
+
 ## What the levels are for somebody who learns
 
 | Text | How long | What it gives that a reading does not | When it gives most |
@@ -29,7 +31,7 @@ The measure that makes one path possible: **a chapter of an inquiry takes about 
 5. **Treatises, subject pages, arcs and atlas pages** come between two inquiries, never in the middle of one, and at the moment given in the table.
 6. **Not too many.** Between two larger texts lie at least 12 readings on the direct way, 8 on the way with views and 4 from the ground up. On the direct way to groups, rings, linear algebra and analysis they add 10 to 21 % to the time of the readings, on the way with views 18 to 35 %.
 7. **After a long inquiry, some questions about its readings.** What the answers show need not be read again. This is how a long text can save time, and the only way in which it counts as evidence.
-8. **"Not this month" puts one off**, and "I have read this" ends it. If all goals rest, none is proposed.
+8. **"Not this month" puts one off**, and "I have read this" ends it, here and at Find your way. If all goals rest, none is proposed.
 9. **What nobody has written down is not guessed.** A text without a list of what it needs is not proposed. The list stands in `library/requires/<level>/<name>.yaml`; until it is there, the links in the `needs` of treatises, subject pages, arcs and atlas pages are used. A need that only one place uses is marked `light` and holds nothing up.
 
 ## Cases
@@ -53,6 +55,5 @@ The measure that makes one path possible: **a chapter of an inquiry takes about 
 
 - Most long inquiries stand in open pull requests, and none has its list of needs yet. Until then paths get treatises, subject pages, the arc and the atlas page only.
 - An inquiry's assignments, meant for work alone at its end, are not on the path yet.
-- The page of a chapter could mark itself as read. Now the reader says so at `/next`.
 - The map of a path (`journey`) and the coming weeks show readings only.
 - Where these texts stand on the new pages is for the navigation to decide. `larger()` gives the text whose turn it is, `open()` all that can be followed now.

@@ -1,0 +1,35 @@
+# The two proofs that u has no countable local base. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal: the picture u with all lamps on has no countable local base. The ground: an open set around u asks only about finitely many lamps, countably many lists make one
+  list, and the real numbers are on no list. Left stem, by a sequence: points of A chosen from the sets of a list, made to shrink, would converge to u, but some lamp is off in all of them. Right stem,
+  directly: no set of the list asks about some lamp t, and the pictures with t on form an open set around u that contains none of the sets.
+caption: 'The same thought twice: a lamp is left over. On the left it is off in every picture of a sequence. On the right no set of the list asks about it.'
+height: {wide: 566, narrow: 660}
+ground: {wide: 418, narrow: 494}
+rooms:
+  goal:
+    text: '$u$ has no countable<br>local base'
+    wide: [50, 50, 42, 82]
+    narrow: [50, 50, 74, 82]
+    tone: goal
+  sequence:
+    text: 'From a list one would get<br>a sequence in $A$ with<br>the limit $u$. But one<br>lamp is always off.'
+    wide: [24, 240, 40, 128]
+    narrow: [25, 256, 47, 156]
+  directly:
+    text: 'No $B_n$ asks about<br>some lamp $t$. The set<br>"$t$ is on" contains<br>no $B_n$.'
+    wide: [76, 240, 40, 120]
+    narrow: [76, 256, 46, 148]
+  ground:
+    text: 'An open set around $u$ asks only<br>about finitely many lamps.<br>No list has all real numbers.'
+    wide: [50, 486, 60, 118]
+    narrow: [50, 574, 88, 132]
+    tone: ground
+struts:
+  - [sequence, goal, 14, -20]
+  - [directly, goal, 14, 20]
+  - [ground, sequence, 14, -20]
+  - [ground, directly, 14, 20]
+routes:
+  - {text: by a sequence, wide: [18, 134], narrow: [15, 142]}
+  - {text: directly, wide: [82, 134], narrow: [85, 142]}

@@ -10,6 +10,22 @@ source:
   first: 242
   last: 254
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is normal in $G$, and normality is required for the products occurring in the statement.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The products $KN$ and $HN$ in the maps and intervals are products of subsets of a group.
+- atom: grp.cosets.index
+  capability: read
+  reason: The equality of cardinals between the two index expressions uses the index of a subgroup.
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: The intervals between the subgroup and its product are what the mutually inverse maps act between.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: The claim that the two maps are mutually inverse lattice isomorphisms needs the definition of a lattice homomorphism and isomorphism.
 relations:
 - relation: specialises
   target: grp.order.diamond-isomorphism

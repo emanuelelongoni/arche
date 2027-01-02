@@ -24,3 +24,19 @@ references:
 - grp.nilpotent.central-quotient-criterion
 - grp.nilpotent.lower-against-upper
 - grp.nilpotent.p-groups-nilpotent
+requires:
+- atom: grp.nilpotent.central-series.proof-squeeze-any-central-series
+  capability: read
+  reason: The comparison contrasts the squeezing proof's use of the definitions of the two series with the term-pairing proof.
+- atom: grp.nilpotent.central-series.proof-pair-the-two-series
+  capability: read
+  reason: The comparison describes how this proof applies the hypothesis to $G/Z(G)$ and pairs terms of equal index.
+- atom: grp.nilpotent.central-series-definition
+  capability: read
+  reason: The comparison says that the squeezing proof starts from an arbitrary central series and obtains the inclusions $\gamma_{c+1-i} \le G_i \le Z_i$.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The comparison refers to the terms $\gamma_i$ that the term-pairing proof commutes with $Z_i$.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The comparison refers to the upper terms $Z_i$ paired with $\gamma_i$ and to the inclusions between them.

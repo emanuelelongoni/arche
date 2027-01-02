@@ -18,6 +18,28 @@ references:
 - grp.homs.automorphisms-permute-classes
 - grp.homs.false-centreless-means-complete
 - grp.homs.false-every-automorphism-inner
+requires:
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: The error in the claim that $f(r)$ stays in its class is located by the fact that an automorphism carries a conjugacy class only onto the class of the image.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The product calculation for the witness and the conjugation of a rotation use the normal form of elements of $D_5$.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: In $D_5$ the rotations other than $e$ form the two classes $\lbrace r, r^4\rbrace$ and $\lbrace r^2, r^3\rbrace$, so $r^2$ is not conjugate to $r$.
+- atom: grp.zoo.dn-automorphisms
+  capability: apply
+  reason: The statement that all $20$ candidates occur as automorphisms is the theorem describing the automorphisms of a dihedral group by a unit and a translation parameter modulo $5$.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: The witness is checked to be a bijection preserving products, so it is an automorphism of $D_5$.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The distinction with inner automorphisms explains why an automorphism need not keep the class of $r$ fixed.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: In $D_5$ the elements of order $2$ are the five reflections and the elements of order $5$ are $r, r^2, r^3, r^4$, which gives the choices for $f(s)$ and $f(r)$.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by comparing step 4 with what [[grp.homs.automorphisms-permute-classes]]

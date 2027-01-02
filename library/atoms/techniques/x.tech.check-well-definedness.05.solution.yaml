@@ -24,6 +24,22 @@ references:
 - grp.zoo.dn
 - grp.zoo.euclidean-plane
 - tech.track-a-parity-invariant
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal form in $D_6$ shows that $rs$ is a reflection and that the rotations form the subgroup $\langle r\rangle$ of index $2$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Since $\langle r\rangle$ has index $2$, this theorem makes it normal and permits the quotient $D_6/\langle r\rangle$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $D_6/\langle r\rangle$ has order $2$, and its coset multiplication makes the rotation-reflections distinction multiplicative.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The map $\varepsilon$ sending rotations to $1$ and reflections to $-1$ is the canonical projection onto this quotient, hence a homomorphism.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: A homomorphism satisfies $f(xy)=f(x)f(y)$, so a product of $k$ reflections is sent to $(-1)^k$.
 annotations:
   technique_note:
   - '[[tech.track-a-parity-invariant]]: every reflection flips the value of $\varepsilon$.'

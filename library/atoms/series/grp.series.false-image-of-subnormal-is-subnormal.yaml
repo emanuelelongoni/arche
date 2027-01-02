@@ -12,3 +12,10 @@ source:
   last: 315
 references:
 - grp.series.subnormal-closure-properties
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The claim concerns the image of a subnormal subgroup, so the definition of a subnormal subgroup is needed.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The image is taken under an arbitrary homomorphism, so the notion of the image of a subgroup under a homomorphism is used.

@@ -17,3 +17,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: Part (a) assumes that the group $G$ is finitely generated.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Both parts assume that $Z(G)$ is finite.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Both parts assume that $G'$ is finite.

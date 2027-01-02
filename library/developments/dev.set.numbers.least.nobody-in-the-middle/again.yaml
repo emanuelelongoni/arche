@@ -1,0 +1,21 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Everything below
+  ask: In strong induction one may use the claim for everything below $n$. Why does this follow from ordinary induction?
+  say: 'One proves by ordinary induction a claim that says more: all $m < n$ have the property. For $n = 0$ there is nothing to show.
+    If it holds for $n$, the step gives the property for $n$ itself, and then all $m < n + 1$ have it, because $m < n + 1$ means $m
+    \le n$.'
+- part: The stamps, and the birthdays
+  ask: What must one ask at each number $n$ in such a proof? And where does the proof about the birthdays fail?
+  say: 'Whether the help that the step uses is really there. Where it is not, the number is a first case and has to be done by hand.
+    For the birthdays the step from $1$ to $2$ fails: the first one and the last one have nobody in the middle who joins them. All other
+    steps are right.'
+- part: One theorem, three proofs
+  ask: How do strong induction, a least element, and "no way down for ever" use the same fact, and when does one take which?
+  say: If a claim about natural numbers is false for some number, there is a smallest one for which it is false, and below it the claim
+    is true. Take strong induction if a thing breaks into smaller things of the same kind, a least element if you want to find something,
+    and the way down if something is to be impossible.
+- part: What does "below" mean?
+  ask: A game with a bag of sweets can last as long as the aunt likes. Why must it end all the same?
+  say: Call a bag lower if it has fewer red sweets, or as many red ones and fewer blue ones. Each move leads to a lower bag. In an endless
+    game the number of red ones would reach a least value, and from then on the blue ones would go down for ever, which is impossible.
+    Induction works wherever nobody can go down for ever.

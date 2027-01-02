@@ -17,6 +17,13 @@ references:
 - grp.permutations.subgroup-half-even
 - grp.zoo.a5-subgroups
 - grp.zoo.s4-subgroups-of-order-6
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign homomorphism shows that multiplying a permutation of these two blocks by $(a\,b)$ changes the sign.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Since $H$ is a subgroup of $A_5$, all its elements are even permutations of the two blocks.
 annotations:
   technique_note:
   - None from the registry. The step counts the even permutations in a set closed under multiplication by an odd

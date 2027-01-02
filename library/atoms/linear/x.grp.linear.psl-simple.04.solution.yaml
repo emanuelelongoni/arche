@@ -24,6 +24,22 @@ references:
 - grp.linear.psl-simple.proof-iwasawa-on-projective-space
 - grp.linear.sl-two-transitive-on-points
 - tech.catch-one-generator-and-conjugate
+requires:
+- atom: grp.linear.sl-two-transitive-on-points
+  capability: apply
+  reason: The missing step is precisely the transitivity of $SL_n(F)$ on the points of $P^{n-1}(F)$, giving $g \cdot \langle e_1 \rangle = \langle u \rangle$.
+- atom: grp.linear.point-stabiliser-structure
+  capability: apply
+  reason: Statement 5 describes $gQg^{-1}$ as the group of $I$ and the transvections with direction $g \cdot \langle e_1 \rangle$, which verifies step 3.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: With $d = \mathrm{diag}((\det g_0)^{-1}, 1, \dots, 1)$ one computes $\det(g_0d) = 1$.
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: The condition $g_0d \in SL_n(F)$ is exactly determinant $1$.
+- atom: grp.linear.iwasawa
+  capability: read
+  reason: Hypothesis (iii) is about conjugates by elements of $S = SL_n(F)$, which explains why a conjugate in $GL_n(F)$ alone is not enough.
 annotations:
   technique_note:
   - '[[tech.catch-one-generator-and-conjugate]]: one subgroup $Q$ is caught, and transitivity spreads it to all

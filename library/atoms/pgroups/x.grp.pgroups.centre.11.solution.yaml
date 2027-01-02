@@ -21,6 +21,34 @@ references:
 - grp.pgroups.normal-meets-centre
 - tech.act-by-conjugation-on-elements
 - tech.count-fixed-points-mod-p
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: In line E the congruence makes the number of fixed points divisible by $p$, since it is congruent to $p^n$ modulo $p$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Line A identifies the fixed points with the elements satisfying $gxg^{-1}=x$, which is exactly the definition of $Z(G)$.
+- atom: grp.actions.action
+  capability: read
+  reason: The ordering explanation says that C sets up the action and that E needs an action to speak of, so the meaning of an action is used.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The answer uses the fixed points introduced in line E when it identifies them with $Z(G)$ in line A.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: Line B is false because the class of a non-central element does not contain $e$, which follows from the basic properties of conjugacy classes.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: A class that does not contain $e$ cannot be a subgroup, so the subgroup requirement that $e$ belong is used to reject line B.
+- atom: grp.actions.cauchy
+  capability: state
+  reason: Line F cites Cauchy's theorem for an element of order $p$, but that theorem does not say its element is central.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The reflection $s$ in $D_4$ is said to have order $2$, and Cauchy's element has order $p$, so the notion of element order is used.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: In $D_4$ the reflection $s$ has order $2$ and is not central, which gives the counterexample showing that line F is unjustified.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]], [[tech.count-fixed-points-mod-p]].'

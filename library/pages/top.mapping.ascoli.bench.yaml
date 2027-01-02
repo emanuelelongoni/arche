@@ -1,0 +1,42 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$K$ is compact'
+- id: B
+  says: 'there is a common margin at each place for each error'
+- id: C
+  says: 'the values at each place lie in a compact set'
+lines:
+- says: 'At any one place $p$ some subsequence converges.'
+  uses: [C]
+- says: 'For each error $\varepsilon$ there are finitely many places such that each $x$ lies in the common margin of one of them.'
+  uses: [A, B]
+- says: 'Take these places for the errors $1, \frac12, \frac13, \dots$ and write them in one list.'
+  uses: [2]
+- says: 'A diagonal sequence $g_1, g_2, \dots$ converges at each place of the list.'
+  uses: [1, 3]
+- says: 'Let $x$ lie in the margin of $p$ for the error $\varepsilon$. By way of $p$, $d(g_k(x), g_m(x)) < 3 \varepsilon$ for all late $k$ and $m$, and one number serves for all $x$.'
+  uses: [2, 4]
+- says: 'So at each $x$ the values form a Cauchy sequence in a compact set, and they converge.'
+  uses: [5, C]
+- says: 'The convergence is uniform, and a uniform limit of continuous maps is continuous.'
+  uses: [5, 6]
+without:
+  A:
+    instead: '$K$ is any metric space'
+    stands: [1]
+    why: 'Line 2 falls. Infinitely many margins may be needed to cover $K$, and then no finite number of places decides.'
+    still: 'Line 1 stands. It speaks of one place only.'
+    example: 'On the whole line let $f_k$ be a tent of height $1$ over the interval from $k - 1$ to $k + 1$. No $f_k$ is steeper than $1$, and all values lie in $[0, 1]$. At the place $k$ the function $f_k$ is $1$ and every other one is $0$. So no subsequence converges uniformly.'
+  B:
+    instead: 'each single map is continuous'
+    stands: [1]
+    why: 'Line 2 falls. Each map has its own margins, and for infinitely many maps nothing may be left in common.'
+    still: 'Line 1 stands. It needs only the values at one place.'
+    example: 'On $[0, 1]$ let $f_k(x) = \sin(2^k \pi x)$. For $i < k$ and $x = 2^{-(i+1)}$ we have $f_i(x) = 1$ and $f_k(x) = 0$. So any two of them have at least the distance $1$, and no subsequence converges uniformly.'
+  C:
+    instead: 'the values may be anywhere'
+    stands: [2, 3]
+    why: 'Line 1 falls already. The values at one place need not have a convergent subsequence.'
+    still: 'Lines 2 and 3 stand. They speak of the places and not of the values.'
+    example: 'Let $K$ be any nonempty compact space and $f_k$ the constant function $k$. All places together are a common margin for every error. Two of these functions differ by at least $1$ everywhere.'

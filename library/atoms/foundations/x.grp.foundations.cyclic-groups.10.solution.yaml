@@ -16,6 +16,10 @@ references:
 - grp.foundations.cyclic-classification.proof-exponent-map
 - grp.foundations.false-infinite-order-element-generates
 - grp.foundations.order-of-power-infinite
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statement that $g^n=e$ holds for no $n\ge1$ is precisely what infinite order means, which shows that line G belongs to the finite case.
 annotations:
   technique_note:
   - None from the registry. The proof checks the three properties of an isomorphism one at a time.

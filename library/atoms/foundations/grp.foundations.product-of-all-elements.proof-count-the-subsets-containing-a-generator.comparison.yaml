@@ -19,3 +19,19 @@ source_proof_group:
 - grp.foundations.product-of-all-elements.proof-count-the-subsets-containing-a-generator
 references:
 - grp.abelian.product-of-all-elements-sharp
+requires:
+- atom: grp.foundations.product-of-all-elements.proof-pair-with-inverse-then-pair-by-translation
+  capability: reconstruct
+  reason: This is the double-pairing proof that pairs by a translation and compares the answers $a^m$.
+- atom: grp.foundations.product-of-all-elements.proof-count-the-subsets-containing-a-generator
+  capability: reconstruct
+  reason: This is the subset-product proof that uses the full description of $T$ and shows $|T|$ is a power of $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison says the subset-product proof counts elements of order $2$ and obtains $2^k-1$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The comparison works in a finite abelian group and states the product is $e$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The comparison says the double-pairing proof uses nothing about $T$ beyond its being a subgroup.

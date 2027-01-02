@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The products in the question use the cyclic groups $C_{13}$ and $C_4$.
+- atom: grp.homs.aut-of-cyclic
+  capability: read
+  reason: The subscripted products $C_{13} \rtimes_t C_4$ and the phrase different multipliers refer to automorphisms of cyclic groups.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The groups whose isomorphism classes are counted are semidirect products $C_{13} \rtimes C_4$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Parts (b) and (c) ask for the number of isomorphism classes and an explicit isomorphism.

@@ -1341,7 +1341,7 @@ Yes, if two questions are kept apart. How much does the problem itself enlarge a
    - *Needs* [Whose fault is a wrong answer?](#numerics): The condition number, here of a basis of eigenvectors.
    - *Needs* [Can a poor guess repair itself?](#numerics): Powers of a matrix tend to zero.
    - *Leads to* [What does one root sign look like in the group?](fields.md#radicals): Every polynomial with leading coefficient one is the characteristic polynomial of some matrix. So by the theorem on radicals no finite rule with the four operations and roots gives the eigenvalues of all matrices with rational entries from five rows on.
-   - *Leads to* [Why is there one dominant direction?](linear.md#positive-matrices): If all entries are positive, there is always one largest eigenvalue, and the repetition finds it.
+   - *Leads to* [Why does the beginning not matter?](linear.md#positive-matrices): If all entries are positive, there is always one largest eigenvalue, and the repetition finds it.
    - *Leads to* [How does orthogonality make a recursion?](analysis.md#orthogonal-polys): The zeros of orthogonal polynomials are the eigenvalues of symmetric matrices, and this is how machines find them.
    - *For the writer:* The wrong turn is to look for the zeros of the characteristic polynomial. For the eigenvalues $1$ to $20$ the rounding of one coefficient moves some zeros a great deal; the rates are calculated in the script. The proof of the repeated factorisation shows only the step $A^k=\hat Q_k\hat R_k$ in full, and the rest for subspaces: the first $j$ columns of $\hat Q_k$ span what $A^k$ makes of the first $j$ axes. Without conditions on the start the order of the eigenvalues can be another one, as [[lin.further.qr]] says. Practice uses shifts and a first step that makes most entries zero, and the page says so in a note. Picture: a line and a plane in space, turning into place.
 
@@ -1350,6 +1350,7 @@ Yes, if two questions are kept apart. How much does the problem itself enlarge a
 ### How can a motion be calculated in steps?
 
 1. **Do many small errors stay small?** 1 atoms.
+   - *Needs, traced:* [How well does a polynomial follow a function?](analysis.md#derivative-first) · [What is $e$?](analysis.md#series)
    - *Missing, statement:* A one-step method that is consistent of order p, with an increment that is Lipschitz in the state, converges with order p on a bounded time interval. Euler, Runge and Kutta in one theorem.
 2. **Why can a more exact rule give nonsense?** 0 atoms.
    - *Missing, statement:* Dahlquist's equivalence: a linear multistep method converges for all Lipschitz equations and all starting values that converge exactly if it is consistent and satisfies the root condition. The first place where accuracy and stability part.
@@ -1361,6 +1362,7 @@ Yes, if two questions are kept apart. How much does the problem itself enlarge a
 ### When may a grid replace the space?
 
 1. **What must be proved besides exactness?** 1 atoms.
+   - *Needs, traced:* [Can countably many thin sets fill the plane?](topology.md#baire)
    - *Missing, statement:* Lax's equivalence theorem: for a well-posed linear initial value problem and a consistent scheme, stability is the same as convergence. The principle of uniform boundedness at work.
 2. **How fast must a grid pass on the news?** 1 atoms.
    - *Needs, traced:* [Why are area and slope inverse to each other?](analysis.md#riemann-integral)

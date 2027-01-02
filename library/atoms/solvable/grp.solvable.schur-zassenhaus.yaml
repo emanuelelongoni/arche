@@ -11,6 +11,19 @@ source:
   first: 188
   last: 192
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed to be a normal Hall subgroup of $G$.
+- atom: grp.products.complement
+  capability: read
+  reason: The claim is that $N$ has a complement $H$ in $G$.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The conclusion says that $G$ is the semidirect product of $N$ by $H$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The complement is isomorphic to the quotient group $G/N$.
 relations:
 - relation: generalises
   target: grp.products.complement

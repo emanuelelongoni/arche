@@ -22,6 +22,22 @@ references:
 - grp.pgroups.counting-elements-of-order-p.proof-cyclic-shift-on-p-tuples
 - tech.build-a-set-to-act-on
 - tech.count-fixed-points-mod-p
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The ordering of B before C rests on B's definition of an action of $C$ on $X$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: To reject G the reader sees that $(e,\dots,e)$ is fixed by every rotation.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The solution says the orbit of $(e,\dots,e)$ has size $1$, which is why G is false.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Line D is the fixed-point congruence, and its conclusion together with A and C yields E.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Line F is wrong because it assumes that $G$ is a $p$-group, which is not given.
 annotations:
   technique_note:
   - '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'

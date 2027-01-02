@@ -21,6 +21,19 @@ references:
 - grp.homs.eg-c4-into-q8
 - grp.zoo.a4
 - tech.count-elements-by-order
+requires:
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It supplies the breakdown of the twelve elements of $A_4$ into the identity, three elements of order $2$ and eight elements of order $3$.
+- atom: grp.homs.counting-homs-from-cyclic
+  capability: apply
+  reason: It turns the counts of solutions of $x^2=e$, $x^3=e$ and $x^6=e$ into homomorphism counts and selects images of order exactly $2$, $3$ and $6$, giving $4,9,12$ and $3,8,0$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It gives $x^6=e$ for every element whose order is $1$, $2$ or $3$, because each of those orders divides $6$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion concerns a cyclic subgroup of order $6$ and identifies it with the image of an injective homomorphism from $C_6$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

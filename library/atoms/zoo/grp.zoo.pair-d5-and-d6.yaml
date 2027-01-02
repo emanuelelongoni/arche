@@ -32,3 +32,25 @@ source:
   first: 92
   last: 117
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The comparison works in $D_5$ and $D_6$, so the reader needs the definition of the dihedral group and its rotations and reflections.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It supplies the rules (N1), (N2) and (N3) used in $s r^k s = r^{-k}$ and the other conjugations.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The comparison computes the classes of conjugate elements, so the reader needs the definition of conjugacy classes.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion that the centre is trivial in $D_5$ and equals $\lbrace e, r^3 \rbrace$ in $D_6$ uses the definition of the centre.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: It converts the observation that only $e$ is alone in its class into the statement that the centre is trivial.
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: It classifies the subgroups of the dihedral group, covering the lists and the counts $8$ and $16$ for $D_5$ and $D_6$.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: It lists the normal subgroups of the dihedral group, giving the normal ones counted for $D_5$ and $D_6$.

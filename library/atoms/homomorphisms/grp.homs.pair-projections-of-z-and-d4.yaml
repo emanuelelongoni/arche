@@ -31,6 +31,22 @@ source:
 references:
 - grp.homs.kernel-normal
 - grp.homs.preimage-of-subgroup
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both cases send a group to its quotient, $\mathbb{Z}/6\mathbb{Z}$ or $D_4/N$, and multiply cosets.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The subgroup $6\mathbb{Z}$ is normal because $\mathbb{Z}$ is abelian.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The second case works inside the symmetry group $D_4$ of the square, with its rotation $r$ and reflection $s$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Each coset map is a homomorphism, and its kernel is what the two cases ask about.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Both cases collect every element sent into a subgroup of the quotient, which is the preimage of that subgroup.
 title: Two projections onto a quotient
 gist: In the integers modulo six and in the symmetries of a square modulo the half turn, the kernel of the projection
   and the preimage of a subgroup are computed by listing.

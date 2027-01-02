@@ -22,6 +22,22 @@ references:
 - grp.permutations.normal-subgroups-of-sn
 - grp.zoo.dn-normal-subgroups.proof-unions-of-classes
 - tech.build-normal-subgroups-from-classes
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal forms and multiplication rules in $D_n$ give $r (s r^k) r^{-1} = s r^{k-2}$ and express the final element as a rotation times $s$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $N$ forces it to contain the conjugate $r (s r^k) r^{-1}$ of $s r^k$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Because $N$ is a subgroup containing $r^{-2}$, it contains $\langle r^2 \rangle$, and containing $\langle r \rangle$ and $s$ makes it all of $D_n$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The order formula gives $r^2$ order $n/\gcd(2, n) = n$ when $n$ is odd.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since $r^2$ has order $n$, the cyclic subgroups it and $r$ generate have the same number of elements and hence coincide.
 annotations:
   technique_note:
   - '[[tech.build-normal-subgroups-from-classes]]: the proof uses that a normal subgroup containing an element contains

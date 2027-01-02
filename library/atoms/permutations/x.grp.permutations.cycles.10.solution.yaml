@@ -20,6 +20,19 @@ references:
 - grp.permutations.cycle-decomposition
 - grp.permutations.disjoint-permutations-commute
 - grp.permutations.orbits-of-a-permutation
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The reason that $d_2, \dots, d_s$ fix $z$ and that $d_1(z) \in D$ uses the cycle and support definitions.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The remark that the left-to-right product equals $\sigma$ only because disjoint cycles commute uses commutation of disjoint permutations, while the example $(1\,2)(2\,3)$ with $z = 2$ shows disjointness cannot be dropped.
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: apply
+  reason: Step (3) uses that the orbit of $z$ consists of the points $\sigma^k(z)$ with $k \ge 0$, which the orbit proposition supplies for a finite orbit.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The expression $\sigma^k(z)$ with $k \ge 0$ uses integer powers of the permutation.
 annotations:
   technique_note:
   - None from the registry. The step evaluates a product at a point, using disjointness.

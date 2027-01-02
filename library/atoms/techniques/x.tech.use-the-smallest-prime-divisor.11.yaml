@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement assumes that $N$ is a normal subgroup of $G$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks whether $N$ is contained in every Sylow $p$-subgroup of $G$, so the notion of a Sylow $p$-subgroup is needed.

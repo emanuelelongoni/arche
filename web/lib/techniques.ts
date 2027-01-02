@@ -132,6 +132,15 @@ export interface Exercise {
 }
 
 const LONGEST = 420;
+/**
+ * The first theorems of the practice, chosen by hand: whoever comes for the first time should know every word in them.
+ * The others follow in the order of chance.
+ */
+export const FIRST = [
+  "nt.primes.infinite", "comb.count.handshake", "nt.approx.root-two", "ana.series.telescoping", "comb.count.even-odd", "geo.plane.lattice-triangle",
+  "comb.ramsey.subset-sum", "nt.approx.root-n", "ana.cont.intermediate", "comb.graphs.eulerian", "ana.series.harmonic", "grp.foundations.even-order-has-involution",
+  "ana.ineq.exponential-tangent", "comb.graphs.bipartite", "lin.maps.agreement", "nt.squares.not-three", "ana.line.monotone", "ring.noncomm.unit-one-minus",
+];
 export const IN_A_SET = 6;
 let made: Exercise[][] | undefined;
 /** The exercises, in sets of six. Always the same ones for the same library, so that a page can be made of each. */
@@ -157,7 +166,8 @@ export function exerciseSets(): Exercise[][] {
     uses.set(about, m);
   }
   const list: Known[] = [...known].map((id) => ({ id, near: (loadAtom(id)?.details?.near ?? []).filter((n) => known.has(n)) }));
-  const pairs = choices(list, model, uses);
+  const place = new Map(FIRST.map((id, i) => [id, i]));
+  const pairs = choices(list, model, uses).sort((a, b) => (place.get(a.about) ?? FIRST.length) - (place.get(b.about) ?? FIRST.length));
   const exercises = pairs.map(({ about, technique, options }): Exercise => {
     const used = uses.get(about)!;
     const why = loadAtom(technique)?.relations ?? [];

@@ -25,6 +25,19 @@ references:
 - grp.series.eg-characteristic-series-of-small-groups
 - grp.series.operator-composition-series
 - grp.series.special-cases-of-operators
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: state
+  reason: A characteristic series consists of characteristic subgroups and admits no further characteristic subgroup between two terms.
+- atom: grp.series.refinement
+  capability: read
+  reason: Part 1 says that every series of characteristic subgroups can be refined to a characteristic series.
+- atom: grp.series.characteristically-simple-group
+  capability: read
+  reason: Part 3 says that each factor $G_i/G_{i+1}$ is characteristically simple.
+- atom: grp.series.chief-series
+  capability: read
+  reason: Part 4 compares the length $\operatorname{ch}(G)$ with the chief length $\operatorname{cl}(G)$ and with chief series.
 relations:
 - relation: specialises
   target: grp.series.operator-jordan-holder

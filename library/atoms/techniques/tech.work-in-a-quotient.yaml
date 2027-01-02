@@ -74,6 +74,16 @@ references:
 - tech.lift-from-a-quotient
 - tech.lift-from-a-quotient.false-lift-an-element-of-the-same-order
 - tech.send-it-through-a-map
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: For a group, step (b) requires $N$ to be normal so that the cosets form a quotient group.
+- atom: ring.quotient.ring
+  capability: read
+  reason: For a ring the part that counts as zero must be a two-sided ideal, and that entry gives the quotient ring and its kernel.
+- atom: lin.spaces.quotient-operations
+  capability: read
+  reason: For a vector space every subspace is allowed, and that entry gives the operations on the quotient.
 grain: strategy
 parts:
 - id: cue

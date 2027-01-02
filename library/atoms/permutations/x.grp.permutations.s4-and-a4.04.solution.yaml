@@ -25,6 +25,31 @@ references:
 - grp.permutations.a5-simple
 - grp.permutations.normal-subgroups-of-s4
 - tech.build-normal-subgroups-from-classes
+requires:
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The order $6$ of $S_3$ used in the list of possible normal subgroup orders comes from the order of the symmetric group.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The three classes of $S_3$ are taken by cycle type.
+- atom: grp.permutations.normal-iff-union-of-classes
+  capability: apply
+  reason: A normal subgroup is counted as the union of the conjugacy classes it contains.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Possible orders of normal subgroups are restricted to divisors of $6$ and of $8$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The order-$3$ candidate is identified as $A_3$, the alternating group.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The eight elements of $D_4$ are written as $r^j$ and $r^j s$ by the normal form theorem for dihedral groups.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The rule $s r^j s^{-1}=r^{-j}$ follows from conjugating a power of $r$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Each candidate set is accepted as a subgroup after checking its products and inverses.
 annotations:
   technique_note:
   - '[[tech.build-normal-subgroups-from-classes]].'

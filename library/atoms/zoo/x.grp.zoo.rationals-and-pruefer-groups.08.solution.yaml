@@ -17,6 +17,19 @@ techniques: []
 references:
 - grp.abelian.divisible-group
 - grp.zoo.q-no-minimal-or-maximal-subgroup
+requires:
+- atom: grp.zoo.q-subgroup-denominators
+  capability: read
+  reason: The discussion of $z/2$ as reduced and of the reduced denominator of $x/2$ needs the notion of reduced form and reduced denominator.
+- atom: grp.zoo.q-subgroup-exponent-sequence
+  capability: read
+  reason: The invariant formulation uses $m_2$, $D_M$ and the exponent data attached to the subgroup $S$.
+- atom: grp.zoo.q-subgroup-classification
+  capability: apply
+  reason: The identification of the arbitrary subgroup $S$ with its integers and denominator bound is what justifies reading $2S = S$ from $m_2$.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: It defines $\mathbb{Z}[1/p]$, hence $\mathbb{Z}[1/2]$, as the subgroup of rationals $a/2^k$ used in the counterexample.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the definitions; the false step is exposed by a subgroup

@@ -77,7 +77,7 @@ export const inquiry = (d: Pick<NextData, "readings">, id: string) => {
 };
 /**
  * What an aim asks for, in order; nothing, if there is no such aim. An aim is the name of an inquiry, or `idea:` with
- * a path of library/paths, `subject:` with a subject, `read:` with a reading, or `atom:` with an entry of the library.
+ * a path of library/paths, `subject:` with a subject, `read:` with a reading, `atom:` with an entry of the library, or `page:` with the address of a larger text.
  * For an entry these are the readings that lead to it. There may be none, although there is such an aim.
  */
 export function stops(d: NextData, goal: string | null): Stop[] {
@@ -87,6 +87,12 @@ export function stops(d: NextData, goal: string | null): Stop[] {
   if (kind === "atom") {
     const on = endingTo(d, goal)?.on ?? [];
     return on.length ? [{ read: on }] : [];
+  }
+  if (kind === "page") {
+    // A larger text chosen at /way: what it gathers and what it needs.
+    const w = d.works?.find((w) => id === w.href || id.startsWith(`${w.href}/`));
+    const read = [...new Set([...(w?.of.flat() ?? []), ...(w?.needs ?? []).map((n) => n.of)])];
+    return read.length ? [{ read }] : [];
   }
   if (kind === "read") return d.readings.flatMap((r, i) => (r.id === id ? [{ read: [i] }] : []));
   if (kind === "subject") {

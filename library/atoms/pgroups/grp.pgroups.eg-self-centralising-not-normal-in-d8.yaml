@@ -12,3 +12,13 @@ source:
   last: 352
 references:
 - grp.pgroups.normal-of-order-p-squared
+requires:
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The elements $r$ and $s$ and the subgroup $\langle r \rangle$ of $D_8$ use the definition of the dihedral group.
+- atom: grp.cosets.maximal-abelian-self-centralising
+  capability: apply
+  reason: The conclusion that no abelian subgroup contains $A$ strictly once $C_{D_8}(A) = A$ uses this proposition on maximal abelian subgroups and their centralisers.
+- atom: grp.pgroups.normal-of-order-p-squared
+  capability: apply
+  reason: 'The failure of the bound is measured by $A$ of order $p^2 = 4$ and $[D_8 : C_{D_8}(A)] = 4 > p$, using this theorem''s bound.'

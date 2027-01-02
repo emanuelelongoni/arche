@@ -15,3 +15,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The question works with the dihedral group $D_n$, its rotation $r$ of order $n$ and its reflection $s$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The elements are listed as $r^i$ and $sr^i$ with non-negative exponents, so the notation for integer powers is needed.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: All three requested computations are commutators in the notation fixed by that definition.

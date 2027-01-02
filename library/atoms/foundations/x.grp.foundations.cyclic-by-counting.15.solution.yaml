@@ -22,6 +22,13 @@ references:
 - grp.foundations.false-finite-subgroup-of-division-ring
 - grp.zoo.q8
 - tech.polynomial-root-bound
+requires:
+- atom: grp.foundations.eg-square-roots-of-minus-one-in-q8
+  capability: apply
+  reason: The quaternion rules in that entry allow the expansion $(x-i)(x+i)=x^2+1+(xi-ix)$ and the evaluation for $x=j$, where $(j-i)(j+i)=ji-ij=-2k$, and they supply inverses of nonzero quaternions.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: Step (2) holds exactly when $x$ commutes with $i$, and the condition $b=c=0$ is described as the quaternions that commute with $i$.
 annotations:
   technique_note:
   - '[[tech.polynomial-root-bound]], by its failure: the bound needs the identity $f(x) - f(c) = (x - c)\,q(x)$,

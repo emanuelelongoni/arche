@@ -16,6 +16,13 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: logic.automata.automaton
+  capability: read
+  reason: Part (a) asks for the smallest deterministic automaton for $L$.
+- atom: logic.automata.closure
+  capability: read
+  reason: Part (b) asks to build $L$ from $\{a\}$, $\{b\}$ and $\{\varepsilon\}$ with unions, products and the star, the operations on languages.
 exercises:
 - atom: logic.automata.kleene
   capability: apply

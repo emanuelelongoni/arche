@@ -1,0 +1,163 @@
+owner: top.compact.tychonoff
+piles:
+- name: closed-conditions
+  title: Which wishes are closed?
+  show: 2
+  note: '*Can the wish be spoiled by finitely many coordinates?* If every failure can be seen at finitely many places, the
+    wish is a closed set. Then the theorem can be used.'
+  items:
+  - id: top.compact.tychonoff/closed-wishes
+    marks:
+      purpose: closed-wishes
+      capability: recognise
+      about:
+      - top.compact.tychonoff
+      needs: []
+      world: functions
+      load: 2
+      belief: A limit of continuous functions at each place is continuous.
+    form: choice
+    many: true
+    question: The points are all functions $f$ from $\mathbb R$ to $[0, 1]$. Which wishes give a closed set in the product?
+    options:
+    - $f(x) \le f(y)$ whenever $x \le y$
+    - $f$ is continuous
+    - $f(x + y) = f(x) f(y)$ for all $x$ and $y$
+    - $f(x) = 1$ for some $x$
+    - $|f(x) - f(y)| \le |x - y|$ for all $x$ and $y$
+    notes:
+    - ''
+    - How do you see at finitely many places that $f$ is not continuous?
+    - ''
+    - Can a failure be seen at finitely many places?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: In the first, third and last wish each single condition concerns two or three places and is closed, and an
+      intersection of closed sets is closed. For the second and the fourth, each open set of the product around any function
+      contains functions of both kinds, for one can change values elsewhere.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.compact.tychonoff/infinitely-many-lists
+    marks:
+      purpose: use-compactness
+      capability: apply
+      about:
+      - top.compact.tychonoff
+      needs: []
+      world: yes and no
+      load: 1
+      belief: With uncountably many rules one can no longer go through them.
+    form: yesno
+    question: There are infinitely many lamps. Each rule speaks about finitely many lamps, and any finitely many rules can
+      be obeyed. Can all be obeyed if there are more rules than can be put in a list?
+    answer: true
+    explanation: The number of rules does not matter, and neither does the number of lamps. Each rule is a closed set in a
+      compact space, and any finitely many of them have a common point.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.compact.tychonoff/infinite-choice
+    marks:
+      purpose: use-compactness
+      capability: recognise
+      about:
+      - top.compact.tychonoff
+      needs: []
+      world: natural numbers
+      load: 1
+      belief: It only matters that each rule is finite.
+    form: yesno
+    question: Each of infinitely many places has infinitely many possible values $1, 2, 3, \dots$ Each rule speaks about finitely
+      many places, and any finitely many rules can be obeyed. Can all be obeyed?
+    answer: false
+    explanation: 'One place is enough for an example: the rules $f(1) > 1$, $f(1) > 2$, $f(1) > 3$ and so on. The set $1,
+      2, 3, \dots$, each number open by itself, is not compact.'
+    lean:
+      status: open
+      scope: To be written.
+- name: which-proof
+  title: Point by point
+  show: 1
+  note: '*Finitely many coordinates at a time.* An open set around a point says something about finitely many coordinates
+    and nothing about the others.'
+  items:
+  - id: top.compact.tychonoff/open-in-product
+    marks:
+      purpose: open-in-product
+      capability: recognise
+      about:
+      - top.compact.tychonoff
+      needs: []
+      world: lists
+      load: 1
+      belief: In a product of spaces in which each point is open, each point is open.
+    form: choice
+    many: true
+    question: In the product of infinitely many copies of $\lbrace 0, 1 \rbrace$, one for each $n = 1, 2, 3, \dots$, which
+      sets are open?
+    options:
+    - all lists with $a_1 = 1$ and $a_7 = 0$
+    - the single list $0, 0, 0, \dots$
+    - all lists in which a $1$ occurs somewhere
+    - all lists in which only finitely many $1$ occur
+    notes:
+    - ''
+    - How many places must be fixed?
+    - ''
+    - Change such a list far away.
+    answer:
+    - 0
+    - 2
+    explanation: If a $1$ occurs at the place $n$, it is there in all lists with $a_n = 1$. In the second and fourth sets,
+      however many places one fixes, the others can be filled with $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.compact.tychonoff/wrong-tychonoff
+    marks:
+      purpose: prove-tychonoff
+      capability: reconstruct
+      about:
+      - top.compact.tychonoff
+      needs: []
+      world: any space
+      load: 2
+      belief: If the shadows cover, the sets cover.
+    form: fault
+    question: Someone proves that a product of *nonempty* compact spaces $X_i$ is compact. Which is the first line that does
+      not follow?
+    lines:
+    - Let a covering of the product by open sets be given.
+    - For each $i$ the projections of these sets are open and cover $X_i$.
+    - For each $i$ finitely many of these projections cover $X_i$.
+    - So the sets that belong to them cover the product.
+    answer: 3
+    explanation: If the projections of some sets cover each factor, the sets need not cover the product. In a square four
+      small discs can cover each side with their shadows and leave most of the square free. Also there would be infinitely
+      many sets in all, finitely many for each $i$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.compact.tychonoff/empty-interior
+    marks:
+      purpose: open-in-product
+      capability: apply
+      about:
+      - top.compact.tychonoff
+      needs: []
+      world: cube
+      load: 2
+      belief: The product of open sets is open.
+    form: yesno
+    question: In the product of infinitely many copies of the interval $[0, 1]$, let $S$ be the set of all points whose coordinates
+      *all* lie strictly between $0$ and $1$. Is $S$ open?
+    answer: false
+    explanation: An open set around a point lets all but finitely many coordinates free. So it contains points with a coordinate
+      $0$. A condition on infinitely many coordinates at once is not open in general.
+    lean:
+      status: open
+      scope: To be written.

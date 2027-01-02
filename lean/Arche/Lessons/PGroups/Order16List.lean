@@ -15,7 +15,7 @@ variable {G H : Type} [Group G] [Group H]
 set_option maxHeartbeats 800000
 
 -- Step 1: abelian. Write the primary factors in decreasing order.
-/-- grp.pgroups.order-16-list.proof-by-largest-element-order. Cyclic factor of order n. -/
+/-- grp.pgroups.order-16-list.proof-by-largest-element-order. Cyclic factor of order n, for n > 0. -/
 abbrev C (n : ℕ) := Multiplicative (ZMod n)
 
 /-- grp.pgroups.order-16-list.proof-by-largest-element-order. Labels for the partitions of four. -/
@@ -141,7 +141,7 @@ theorem partitions (F : Factors) (card : Nat.card F.group = 16) :
 noncomputable def torsion (K : Type) [Group K] (n : ℕ) :=
   Nat.card {x : K // x^n = 1}
 
-/-- grp.pgroups.order-16-list.proof-by-largest-element-order. Transfer the torsion subgroup along an isomorphism. -/
+/-- grp.pgroups.order-16-list.proof-by-largest-element-order. An isomorphism restricts to a bijection between the sets of solutions of x^n = 1. -/
 theorem torsionCongr (e : G ≃* H) (n : ℕ) : torsion G n = torsion H n := by
   apply Nat.card_congr
   exact e.toEquiv.subtypeEquiv fun x => by

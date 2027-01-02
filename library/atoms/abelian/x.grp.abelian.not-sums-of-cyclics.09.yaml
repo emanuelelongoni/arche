@@ -19,3 +19,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: read
+  reason: The quoted argument ends by claiming that $\mathbb{Q}$ is a direct sum of cyclic groups.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Step (1) defines $H_n=\langle 1/n!\rangle$.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: Step (2) treats $H_n$ as a free abelian subgroup of the free abelian group $H_{n+1}$.
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: Steps (2) and (3) use decompositions such as $H_{n+1}=H_n\oplus K_n$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Step (5) calls $H_1$ cyclic and concludes that $K_n$ is cyclic.
+- atom: grp.foundations.subgroups-of-cyclic-are-cyclic
+  capability: read
+  reason: Step (5) uses that a subgroup of the cyclic group $H_{n+1}$ is cyclic.

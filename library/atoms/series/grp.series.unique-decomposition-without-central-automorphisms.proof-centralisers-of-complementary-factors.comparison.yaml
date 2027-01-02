@@ -22,3 +22,25 @@ source_proof_group:
 - grp.series.unique-decomposition-without-central-automorphisms.proof-no-homomorphisms-to-the-centre
 - grp.series.unique-decomposition-without-central-automorphisms.proof-centralisers-of-complementary-factors
 references: []
+requires:
+- atom: grp.series.unique-decomposition-without-central-automorphisms.proof-no-homomorphisms-to-the-centre
+  capability: read
+  reason: The comparison says this proof rests on Fitting's lemma, the theorem on sums, the exchange property and the central automorphism, and needs both chain conditions.
+- atom: grp.series.unique-decomposition-without-central-automorphisms.proof-centralisers-of-complementary-factors
+  capability: read
+  reason: The comparison says this proof uses commuting elements and Dedekind's law and obtains the splitting along a direct decomposition.
+- atom: grp.cosets.dedekind-law
+  capability: read
+  reason: The comparison says the centraliser proof uses Dedekind's law.
+- atom: grp.series.central-automorphism
+  capability: read
+  reason: The no-central-automorphism proof is compared through the central automorphisms that move decompositions, so that notion is needed.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The comparison distinguishes the proofs by saying that the no-central-automorphism proof needs both chain conditions.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The comparison contrasts groups with trivial centre and groups admitting a non-trivial homomorphism to their centre.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The comparison gives the centraliser of a subgroup in $V_4$ to show why the centraliser proof fails there.

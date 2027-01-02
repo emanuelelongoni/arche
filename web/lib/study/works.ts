@@ -8,9 +8,10 @@ import { EVERYTHING, wayOf, wayTo, type Way } from "./way.ts";
 
 export type Level = "inquiry" | "treatise" | "subject" | "arc" | "atlas";
 export interface Work {
-  /** `treatise:roots`. Under this name it is known or set aside, and under `inquiry:sylow#2` its second chapter. */
+  /** `treatise:roots`. Under this name it is set aside. */
   id: string;
-  level: Level;
+  /** A step of a journey can also be an entry of the library, or the front page of an inquiry. */
+  level: Level | "step";
   /** Without the number of a chapter, if it has chapters. */
   href: string;
   title: string;
@@ -24,15 +25,25 @@ export interface Work {
   /** What one must have, and before which chapter, counted from 0. What only one place in it uses is `light`. Null: nobody has said. */
   needs: { of: number; from: number; light?: boolean }[] | null;
 }
+/** A step of a journey made at `/way` that is no reading. */
+export interface Step {
+  /** Under this name `/way` marks it as done. */
+  id: string;
+  href: string;
+  title: string;
+  question: string;
+  minutes: number;
+}
 export interface Place {
   work: Work;
   /** The chapter, counted from 0. */
   chapter: number;
-  why: "aim" | "begun" | "opens" | "gathers" | "whole" | "joins";
+  why: "way" | "aim" | "begun" | "opens" | "gathers" | "whole" | "joins";
 }
 
 /** Why now, for the reader. */
-export const WHY: Record<Place["why"], string> = {
+const WHY: Record<Place["why"], string> = {
+  way: "This comes next on your journey.",
   aim: "This is the question that you want to answer.",
   begun: "You have begun this, and it goes on here.",
   opens: "You can begin with this now. It asks what your next readings answer piece by piece.",
@@ -40,6 +51,9 @@ export const WHY: Record<Place["why"], string> = {
   whole: "The subject as a whole, and how it came about.",
   joins: "One idea that runs through several subjects in which you have been.",
 };
+/** The reason and the time, in a sentence or two. The time of an entry is not known. */
+export const whyOf = ({ work, chapter, why }: Place) =>
+  WHY[why] + (work.minutes ? ` About ${work.minutes} minutes${work.chapters > 1 ? `, chapter ${chapter + 1} of ${work.chapters}` : ""}.` : "");
 export const hrefOf = ({ work, chapter }: Place) => (work.chapters > 1 ? `${work.href}/${chapter + 1}` : work.href);
 
 /** So many readings lie at least between two larger texts, on each way. An inquiry that is an aim waits for nothing. */
@@ -47,8 +61,11 @@ export const APART: Record<Way, number> = { straight: 12, views: 8, ground: 4 };
 /** So many chapters in a row, and as many readings before the next. */
 export const CHAPTERS = 3;
 
-export const chapterOf = (w: Work, k: number) => (w.chapters > 1 ? `${w.id}#${k + 1}` : w.id);
-const done = (s: Said, w: Work, k: number) => !!s.says[w.id]?.has || !!s.says[chapterOf(w, k)]?.has;
+/** The name under which a chapter, or a text without chapters, is marked as read: the same as at `/way`, so that a mark made on either page holds on both. */
+export const chapterOf = (w: Work, k: number) => (w.level === "step" ? w.id : `page:${w.chapters > 1 ? `${w.href}/${k + 1}` : w.href}`);
+/** A step of a journey as a text whose turn it is. */
+export const placeOf = (x: Step): Place => ({ work: { ...x, level: "step", chapters: 1, of: [], needs: null }, chapter: 0, why: "way" });
+const done = (s: Said, w: Work, k: number) => !!s.says[chapterOf(w, k)]?.has;
 /** The first chapter that was not read, or null after the last. */
 export const nextChapter = (s: Said, w: Work): number | null => {
   for (let k = 0; k < w.chapters; k++) if (!done(s, w, k)) return k;
@@ -99,6 +116,8 @@ export function open(d: NextData, has: (i: number) => boolean, s: Said, now: num
         return whole.length || (!all.length && about.some(has)) ? at("gathers", 2 + near) : [];
       case "arc":
         return trees.size >= 2 ? at("joins", 2 + trees.size / 4) : [];
+      case "step":
+        return [];
       case "atlas":
         return whole.length >= 3 && trees.size >= 2 ? at("joins", 2 + trees.size / 4) : [];
     }
@@ -141,7 +160,7 @@ export function larger(d: NextData, has: (i: number) => boolean, log: Logged[], 
 export function justRead(d: NextData, has: (i: number) => boolean, log: Logged[], s: Said): string | null {
   for (const w of d.works ?? []) {
     if (w.level !== "inquiry" || !w.of.length || nextChapter(s, w) !== null || had(d, w.of[0], has)) continue;
-    const at = Math.max(...Array.from({ length: w.chapters }, (_, k) => s.says[chapterOf(w, k)]?.at ?? s.says[w.id].at));
+    const at = Math.max(...Array.from({ length: w.chapters }, (_, k) => s.says[chapterOf(w, k)].at));
     if (!log.some((l) => l.by === "next" && l.at > at && w.of[0].includes(readingOf(d, l.drill)))) return w.id;
   }
   return null;

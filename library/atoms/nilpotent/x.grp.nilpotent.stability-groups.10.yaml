@@ -21,3 +21,28 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The hypothesis $g^{-1}\alpha(g)\in G'$ uses the derived subgroup $G'$.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The statement and the candidate lines use the terms $\gamma_i(G)$ of the lower central series.
+- atom: grp.products.semidirect-structure
+  capability: read
+  reason: Line B forms $\Gamma = G \rtimes A$ and computes commutators inside this semidirect product.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: read
+  reason: The lines use commutators of subgroups such as $[G, A, \gamma_i(G)]$ and $[\gamma_i(G), [G, A]]$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Line B explains that $A$ maps each $\gamma_m(G)$ onto itself because it is characteristic in $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Lines B and C use that each $\gamma_m(G)$ is normal in $\Gamma$ and that $\gamma_{i+2}(G)$ is a normal subgroup.
+- atom: grp.nilpotent.three-subgroups-lemma
+  capability: read
+  reason: Line C invokes the three subgroups lemma to deduce $[\gamma_i(G), G, A] \le \gamma_{i+2}(G)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The conclusion speaks of every factor $\gamma_i(G)/\gamma_{i+1}(G)$.

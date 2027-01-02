@@ -36,6 +36,49 @@ references:
 - tech.build-a-semidirect-product.eg-order-p-cubed
 - tech.build-a-semidirect-product.eg-smallest-non-abelian-odd-order
 - tech.tabulate-and-guess
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The constructions $Z/m \rtimes C_2$, $Z/7 \rtimes C_3$ and $(Z/p_i)^2 \rtimes C_{p_j}$ all use the semidirect product with a non-trivial action.
+- atom: tech.build-a-semidirect-product.eg-order-p-cubed
+  capability: apply
+  reason: It supplies the non-abelian groups of order $p^3$ used for $n=27$ and whenever $p^3$ divides $n$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes groups of prime order cyclic and forces coprime Sylow subgroups to have trivial intersection.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: It makes groups of orders $4$, $9$ and $25$, and the Sylow $3$-subgroup in the order $45$ case, abelian.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: It decides the orders $pq$ that occur, including $15$, $33$, $35$, $39$, $51$ and $55$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives the displayed product $(p_i^2-1)(p_i^2-p_i)$ for the order of $GL_2(F_{p_i})$.
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: It identifies $Aut((Z/p_i)^2)$ with $GL_2(F_{p_i})$, so the divisibility count produces an automorphism of order $p_j$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Since $p_j$ divides the order of $GL_2(F_{p_i})$, it supplies an element of order $p_j$ for the action.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The construction multiplies each non-abelian group by a cyclic group of the remaining order, using the direct product.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: It supplies a cyclic group of the remaining order in each of those direct products.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: For order $45$ it gives the two Sylow counts, dividing $9$ and $5$ and congruent to $1$ modulo $5$ and modulo $3$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Because both Sylow counts are $1$, it makes the Sylow $5$- and $3$-subgroups normal.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The two normal Sylow subgroups have trivial intersection, and the product formula shows their product has order $45$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: It turns the two normal Sylow subgroups with trivial intersection and product $G$ into an internal direct product.
 annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]] for every "no"; [[tech.tabulate-and-guess]] for (b). The "yes"

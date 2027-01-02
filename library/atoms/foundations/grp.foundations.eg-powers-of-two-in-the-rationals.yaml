@@ -15,3 +15,10 @@ source:
   last: 343
 references:
 - grp.foundations.order-of-power-infinite
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The example first checks that $2$ has infinite order in the non-zero rationals, since $2^k > 1$ for every $k \ge 1$.
+- atom: grp.foundations.order-of-power-infinite
+  capability: apply
+  reason: It shows that every $2^k$ with $k \ne 0$ has infinite order and that $2$ is a power of $2^k$ only when $k = \pm 1$.

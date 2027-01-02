@@ -15,3 +15,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.actions.necklace-count
+  capability: read
+  reason: The question concerns necklaces of $n$ beads in $k$ colours up to rotation, which is the setting of this theorem.
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: Primitivity is defined by no rotation other than the identity fixing the colouring, so the reader needs the action of rotations on colourings.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The divisibility claim uses Euler's function in its sum, whose meaning is fixed by this definition.

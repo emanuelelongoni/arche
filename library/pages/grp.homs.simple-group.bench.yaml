@@ -1,0 +1,67 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: $G$ has only the normal subgroups $\lbrace e \rbrace$ and $G$
+- id: B
+  says: $f$ is a homomorphism from $G$ to some group
+- id: C
+  says: $f$ does not send every element to $e$
+lines:
+- says: Let $K$ be the set of all $x$ with $f(x) = e$. It is a subgroup of $G$.
+  uses:
+  - B
+- says: If $k$ lies in $K$, then $f(gkg^{-1}) = f(g)\,e\,f(g)^{-1} = e$, so $gkg^{-1}$ lies in $K$.
+  uses:
+  - B
+- says: So $K$ is normal in $G$.
+  uses:
+  - 1
+  - 2
+- says: So $K = \lbrace e \rbrace$ or $K = G$.
+  uses:
+  - 3
+  - A
+- says: $K$ is not $G$.
+  uses:
+  - C
+- says: So $K = \lbrace e \rbrace$.
+  uses:
+  - 4
+  - 5
+- says: If $f(x) = f(y)$, then $f(xy^{-1}) = e$, so $xy^{-1}$ lies in $K$.
+  uses:
+  - B
+- says: So $x = y$, and $f$ is injective.
+  uses:
+  - 6
+  - 7
+without:
+  A:
+    instead: $G$ is any group
+    stands:
+    - 1
+    - 2
+    - 3
+    - 5
+    - 7
+    why: Line 4 falls. There may be a normal subgroup between.
+    still: What $f$ forgets is still a normal subgroup.
+    example: The turns of a cube, and $f$ says whether the four diagonals are permuted evenly. Twelve of the $24$ turns are forgotten.
+  B:
+    instead: $f$ is any map from $G$ to some group
+    stands:
+    - 5
+    why: The set $K$ need not be a subgroup, and $f(x) = f(y)$ says nothing about $xy^{-1}$.
+    still: $K$ is not all of $G$.
+    example: $x \mapsto x^2$ on $A_5$ sends $e$ and the $15$ elements of order two to $e$, and the others not.
+  C:
+    instead: $f(x) = e$ for all $x$
+    stands:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 7
+    why: Line 5 falls, because $K$ is now $G$.
+    still: It is still true that $K$ is one of the two normal subgroups.
+    example: This $f$ exists for every group. It is the report that says nothing.

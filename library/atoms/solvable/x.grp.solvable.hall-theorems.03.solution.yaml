@@ -41,6 +41,31 @@ references:
 - tech.carry-over-by-analogy
 - tech.follow-a-sylow-into-subgroup-or-quotient
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: Every part of the question concerns whether a subgroup contains the full prime part or has coprime complementary index, which is the definition of a Hall subgroup.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: For the counterexample in part (a), it supplies the order of $S_3$ and the two distinct subgroups of order $2$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Parts (b) and (c) use the tower law to factor the index through the intermediate subgroup.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: In part (d) the subgroup $K$ is solvable because subgroups of solvable groups are solvable.
+- atom: grp.solvable.hall-existence
+  capability: apply
+  reason: It supplies a Hall subgroup inside the solvable subgroup $K$ in part (d).
+- atom: grp.solvable.hall-containment
+  capability: apply
+  reason: It places that Hall subgroup of $K$ inside a conjugate of the given Hall subgroup of $G$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: In the counterexample for part (e), $V_4$ is normal in $S_4$ and hence has itself as its only conjugate.
+- atom: grp.solvable.pair-hall-subgroups-of-d15-and-a4xc5
+  capability: apply
+  reason: In part (f), the pair supplies the Hall subgroups of $D_{15}$ of orders $6$, $10$ and $15$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for the witnesses in (a) and (e); [[tech.carry-over-by-analogy]]

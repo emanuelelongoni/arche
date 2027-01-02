@@ -12,6 +12,22 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: top.knots.colouring
+  capability: read
+  reason: The colouring condition $2x=y+z$ and the counting of its solutions are what the first approach uses.
+- atom: top.knots.group
+  capability: read
+  reason: The correspondence between colourings and homomorphisms from the knot group to a dihedral group is part of the comparison.
+- atom: top.knots.jones
+  capability: read
+  reason: The polynomial that needs a sum over all ways to open the crossings is the invariant of the second approach.
+- atom: top.knots.two-trefoils
+  capability: read
+  reason: The comparison says that the polynomial distinguishes the two trefoils.
+- atom: top.knots.alternating
+  capability: apply
+  reason: It supplies the minimal-crossing statement for alternating diagrams, which is the crossing-number meaning of the polynomial's breadth.
 compares:
 - top.knots.trefoil.proof
 - top.knots.trefoil.proof-by-polynomial

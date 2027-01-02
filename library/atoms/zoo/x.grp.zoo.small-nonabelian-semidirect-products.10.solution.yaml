@@ -23,6 +23,13 @@ references:
 - grp.zoo.f20-not-dicyclic
 - grp.zoo.false-nontrivial-semidirect-products-of-same-factors-are-isomorphic
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.semidirect-isomorphism-criterion
+  capability: apply
+  reason: It states the criterion that makes the first half of step (5) true, so that only the claim about carrying $\psi$ to $\varphi$ remains in question.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives that the automorphisms of $C_4$ are only $g\mapsto g$ and $g\mapsto g^{-1}$, and that the automorphisms of $\mathbb{Z}/5$ form an abelian group.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

@@ -4,7 +4,7 @@
 import type { Logged } from "./drilled";
 import type { Belief } from "./known";
 import { goalsOf, lanesOf, turn } from "./goals.ts";
-import { active, asked, drawn, eased, holds, inStretch, metEntry, onLast, partsOf, pastOf, paused, readingOf, say, walked, type Kind, type NextData, type Said, type Stretch } from "./next.ts";
+import { active, asked, drawn, eased, holds, inStretch, left, metEntry, onLast, partsOf, pastOf, paused, readingOf, say, walked, type Kind, type NextData, type Said, type Stretch } from "./next.ts";
 import { EVERYTHING, inquiry, legs, wayOf, wayTo } from "./way.ts";
 
 /** Readings for each part. Twelve in all are about three weeks for somebody who reads one on most days. */
@@ -86,13 +86,15 @@ function onward(d: NextData, lacks: (i: number) => boolean, s: Said): Stretch["p
 }
 
 /** The next steps to several goals, in the turns in which they will come, as many as fit in the room. */
-function abreast(d: NextData, lacks: (i: number) => boolean, log: Logged[], s: Said, now: number): Stretch["parts"] {
+function abreast(d: NextData, b: Belief, lacks: (i: number) => boolean, log: Logged[], s: Said, now: number): Stretch["parts"] {
+  const journey = left(d, b, log, s, now)?.filter((x) => typeof x === "number");
   const lanes = lanesOf(d, active(s), wayOf(s.way));
   const past = pastOf(d, log, s);
   const done = new Set<number | string>();
   const out: Stretch["parts"] = [];
   for (let room = ROOM; room > 0; ) {
-    const next = turn(d, lanes, (i) => !lacks(i) || done.has(i), (id) => (s.later[id] ?? 0) > now, (id) => done.has(id) || metEntry(s, { id }), past, s.turns === "one");
+    const at = journey?.shift();
+    const next = journey ? (at === undefined ? null : { step: { of: at, entry: undefined } }) : turn(d, lanes, (i) => !lacks(i) || done.has(i), (id) => (s.later[id] ?? 0) > now, (id) => done.has(id) || metEntry(s, { id }), past, s.turns === "one");
     if (!next) break;
     const x = next.step.of ?? next.step.entry.id;
     done.add(x);
@@ -182,7 +184,7 @@ export function compose(d: NextData, b: Belief, log: Logged[], s: Said, now: num
   const has = walked(d, b, log, wayOf(s.way));
   const lacks = (i: number) => !has(i) && !((s.later[d.readings[i].id] ?? 0) > now);
   const [goal, ...more] = active(s);
-  const way = more.length ? abreast(d, lacks, log, s, now) : goal ? onward(d, lacks, { ...s, goal }) : [];
+  const way = more.length || left(d, b, log, s, now) ? abreast(d, b, lacks, log, s, now) : goal ? onward(d, lacks, { ...s, goal }) : [];
   return { at: now, parts: way.length ? way : mixed(d, b, lacks, log, s, now, mix) };
 }
 /** Whether it is time for a new one: there is none, the reader wants something else, or it was reached and looked at. */

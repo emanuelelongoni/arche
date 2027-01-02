@@ -25,6 +25,19 @@ references:
 - grp.foundations.false-one-sided-cancellation-suffices
 - grp.foundations.finite-cancellative-monoid
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Finiteness turns the injective maps sending $x$ to $ax$ and $x$ to $xa$ into surjective maps.
+- atom: grp.foundations.division-characterisation
+  capability: apply
+  reason: Once $aS=S$ and $Sa=S$ hold for every $a$, this theorem gives that the semigroup $S$ is a group.
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: Part (b) first observes that composition is associative, so $P$ is a finite non-empty semigroup to which part (a) applies.
+- atom: grp.foundations.group
+  capability: read
+  reason: The rest of part (b) uses that the group structure on $P$ has an identity element $u$ and an inverse $g$ for each $f$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]]: an injective translation of a finite set is onto.'

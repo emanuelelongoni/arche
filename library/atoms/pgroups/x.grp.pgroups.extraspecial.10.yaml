@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The groups whose maximal abelian subgroups are counted are extraspecial groups of orders $p^3$ and $p^5$.
+- atom: grp.cosets.maximal-abelian-self-centralising
+  capability: read
+  reason: The object counted is a maximal abelian subgroup, characterised here by self-centralisation among abelian overgroups.
+- atom: grp.pgroups.extraspecial-classification
+  capability: read
+  reason: The assertion that the answer does not depend on which group is taken refers to the two extraspecial groups of each order.

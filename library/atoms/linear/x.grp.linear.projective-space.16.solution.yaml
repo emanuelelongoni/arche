@@ -23,6 +23,13 @@ references:
 - grp.linear.primitive-iff-maximal-stabiliser
 - grp.linear.normal-subgroups-of-primitive-groups.proof-two-transitive-through-the-stabiliser
 - tech.fibres-are-cosets
+requires:
+- atom: grp.linear.sl-two-transitive-on-points
+  capability: apply
+  reason: The pairs $(x, y)$ and $(x, z)$ of distinct points are sent to one another by some $k \in G$ with $k \cdot x = x$ and $k \cdot y = z$.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: The choices $k \in S \le H$ and $s = (kh)^{-1}g \in S$ use that fixing $x$ is exactly the condition for membership in the stabiliser $S$.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]]: the elements carrying $x$ to $z$ form the coset $khS$, which is how $g$ is caught.'

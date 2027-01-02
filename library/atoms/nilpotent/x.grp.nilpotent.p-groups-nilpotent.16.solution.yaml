@@ -24,6 +24,25 @@ references:
 - grp.sylow.containment
 - grp.sylow.sylow-of-gl
 - tech.count-fixed-points-mod-p
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The number of vectors fixed by $P$ is congruent to $p^N\equiv0\pmod p$, which is the fixed-point congruence.
+- atom: lin.spaces.quotient-maps
+  capability: apply
+  reason: Since $L$ is preserved, each $\rho(g)$ induces a well-defined linear map on $V/L$ by the factorization stated there.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: The quotient $V/L$ has dimension $N-1$, allowing induction on $N$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: The final matrix of each $\rho(g)$ has $1$ on the diagonal and zeros below it, i.e. is upper unitriangular.
+- atom: grp.nilpotent.p-groups-nilpotent.proof-embed-in-unitriangular-matrices
+  capability: apply
+  reason: Part (c) compares with the matrix proof of embedding into $U_N(\mathbb{F}_p)$ and says that only the fixed-point step and the unitriangular theorem remain.
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: read
+  reason: The last sentence names the unitriangular theorem as one of the two ingredients that remain.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]].'

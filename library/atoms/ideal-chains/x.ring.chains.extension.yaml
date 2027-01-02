@@ -4,9 +4,9 @@ cluster: ideal-chains
 status: draft
 title: Ascending chains above and below an ideal
 gist: Compare the ascending chain condition in a ring with two tests involving a chosen ideal.
-body: Let $I$ be a two-sided ideal [[ring.split.ideals]] in a unital ring $R$. Prove that $R$ is Noetherian [[ring.chains.conditions]]
-  exactly when $R/I$ is Noetherian and every ascending sequence of two-sided ideals of $R$ contained in $I$ stabilises.
-  Use the quotient ideals of [[ring.quotient.over]].
+body: Let $I$ be a two-sided ideal [[ring.split.ideals]] in a unital ring $R$. Prove that $R$ is Noetherian [[ring.chains.conditions]],
+  that is, every ascending sequence of its two-sided ideals stabilises, exactly when $R/I$ is Noetherian and every ascending sequence of two-sided ideals of $R$ contained in $I$ stabilises.
+  For the ideals of $R/I$ you may use [[ring.quotient.over]] and [[ring.quotient.ideals]].
 requires:
 - atom: ring.split.ideals
   capability: read
@@ -17,6 +17,9 @@ requires:
 - atom: ring.quotient.over
   capability: read
   reason: Work with ideals containing the kernel when forming quotient ideals.
+- atom: ring.quotient.ideals
+  capability: read
+  reason: Every ideal of the quotient comes from an ideal containing the kernel.
 source:
   path: library/evidence/hilbert-basis.md
   original: true

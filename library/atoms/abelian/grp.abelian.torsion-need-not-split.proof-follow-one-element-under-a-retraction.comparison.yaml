@@ -17,3 +17,25 @@ source_proof_group:
 - grp.abelian.torsion-need-not-split.proof-a-complement-would-be-divisible
 - grp.abelian.torsion-need-not-split.proof-follow-one-element-under-a-retraction
 references: []
+requires:
+- atom: grp.abelian.torsion-need-not-split.proof-a-complement-would-be-divisible
+  capability: recognise
+  reason: The divisible-complement proof compared packages the coordinate fact as $P/T$ divisible and uses elements divisible by every prime.
+- atom: grp.abelian.torsion-need-not-split.proof-follow-one-element-under-a-retraction
+  capability: recognise
+  reason: The retraction proof compared follows one explicit element and finds a coordinate incompatible with a retraction.
+- atom: grp.abelian.torsion-need-not-split
+  capability: state
+  reason: The comparison refers to parts $3$, $4$ and $5$ and to the stronger form of part $4$ about maps $r$.
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The obstruction speaks of a torsion subgroup $T$ and of $G/T$, so the definition of the torsion subgroup is needed.
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: The obstruction is described through $G/T$ being divisible and through no non-zero element being divisible by all primes.
+- atom: grp.products.retraction-onto-subgroup
+  capability: read
+  reason: The second proof is formulated as a map $r$ from $G$ onto the torsion subgroup $T$, so the notion of a retraction is used.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The claim that the torsion subgroup cannot be a summand is the obstruction around which both proof descriptions turn.

@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The group $G$ consists of isometries of the plane, so the definition of a plane isometry is needed.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The question asks whether $G$ is isomorphic to $\mathbb{Z}^2 \times D_4$, so the group $D_4$ must be known.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The comparison is with the direct product $\mathbb{Z}^2 \times D_4$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The final task is to decide whether two groups are isomorphic.

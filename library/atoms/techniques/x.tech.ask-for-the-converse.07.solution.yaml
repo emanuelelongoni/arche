@@ -31,6 +31,31 @@ references:
 - grp.permutations.class-splitting-in-an
 - grp.zoo.a5
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It gives the even permutations of five points and the order $60$ used for the two classes of five-cycles.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The sign rule shows that $(2\,5)(3\,4)$ and $(1\,2\,3\,4\,5)$ are even, while $(2\,3\,5\,4)$ is odd.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The distinction between even and odd permutations is used to list the even cycle types and to compare the parities of the conjugators.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The finite orbit–stabiliser formula gives the centraliser order $120 / 24 = 5$ and the class size $60 / 5 = 12$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The centraliser of $x$ in $S_5$ and in $A_5$ is the subgroup whose order is being computed.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating a permutation relabels its entries, giving $g x g^{-1} = (g(1)\ g(2)\ g(3)\ g(4)\ g(5))$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: It supplies the order $120$ of $S_5$ used when dividing by $24$.
+- atom: grp.permutations.splitting-by-centraliser
+  capability: apply
+  reason: The splitting criterion says that an $S_5$-class in $A_5$ stays one $A_5$-class when an odd permutation commutes with it, as checked for $(1 2)(3 4)$ and $(1 2 3)$.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]] for the conjugator of $x$ and $x^{-1}$; otherwise none from the

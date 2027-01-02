@@ -20,3 +20,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The claim concerns $S = SL_n(F)$ and its subgroups $gQg^{-1}$.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The group $Q$ is made of $I$ and the transvections with direction $\langle e_1 \rangle$.
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The missing step must move the point $\langle e_1 \rangle$ of projective space to the direction $\langle u \rangle$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The claim says every transvection lies in a conjugate subgroup $gQg^{-1}$.

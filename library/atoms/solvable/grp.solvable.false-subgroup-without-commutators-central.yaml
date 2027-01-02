@@ -12,3 +12,10 @@ source:
   last: 386
 references:
 - grp.solvable.normal-subgroup-without-commutators-central
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The claim speaks of a subgroup containing no commutator other than the identity, so the definition of a commutator is needed.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion says the subgroup lies in the centre, so the definition of the centre of a group is needed.

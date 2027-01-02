@@ -19,3 +19,28 @@ references:
 - grp.permutations.generators-of-sn
 - grp.permutations.sign-is-unique
 - grp.permutations.sign-of-a-cycle
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It states the product-preserving property that defines the homomorphism $f$ used throughout the argument.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: It gives $f(g\tau g^{-1})=f(g)f(\tau)f(g)^{-1}$ and $f(gh^{-1})=f(g)f(h)^{-1}$ for the homomorphism $f$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: It makes any two transpositions conjugate in $S_n$, so $f$ takes one value $\varepsilon$ on them all.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: It gives the sign on transpositions, allowing comparison of $f$ with $\operatorname{sgn}$ there.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: It supplies the sign homomorphism and its multiplicativity used in $f(gh^{-1})=\operatorname{sgn}(g)\operatorname{sgn}(h)^{-1}$.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: It states that the transpositions generate $S_n$.
+- atom: grp.foundations.one-step-subgroup-test
+  capability: apply
+  reason: It shows that the set $E$ of permutations with $f(g)=\operatorname{sgn}(g)$ is a subgroup because it is closed under $gh^{-1}$.
+- atom: grp.foundations.check-on-generators
+  capability: apply
+  reason: Since $E$ contains every transposition and the transpositions generate $S_n$, it follows that $E=S_n$.

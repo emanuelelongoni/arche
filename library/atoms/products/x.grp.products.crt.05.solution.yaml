@@ -15,6 +15,13 @@ techniques: []
 references:
 - grp.products.cyclic-coprime-splitting.proof-bezout-map
 - grp.products.lcm-equals-product
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: If no prime divides all the numbers $d/d_i$, the proof concludes their greatest common divisor is $1$, and in part (b) it extracts a prime $p$ dividing two non-coprime $d_i$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The proof uses Euclid's lemma when it says a prime dividing $d$ divides some $d_j$ and when it says a product of factors prime to $p$ is not divisible by $p$.
 annotations:
   technique_note:
   - None from the registry. Both parts follow one prime through a product with Euclid's lemma.

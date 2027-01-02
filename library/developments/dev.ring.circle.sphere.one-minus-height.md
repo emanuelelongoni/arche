@@ -4,6 +4,8 @@ title: Why is factorisation unique on the sphere and not on the circle?
 status: draft
 commission: the reading "circle-and-sphere" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.circle.sphere.one-minus-height/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -60,6 +62,8 @@ On the circle we get $x^2 = 0$, and $x$ is not $0$. So $1 - y$ is not prime, ove
 
 One can see the difference between the two fields. Over the complex numbers $1 - z$ vanishes not at one point of the sphere but on [two lines][^lines], $x = iy$ and $x = -iy$ at the height $z = 1$. On the real sphere there are no lines. Only the point is left where the two lines meet.
 
+::live ring-circle/own-height
+
 [^lines]: These lines lie completely on the complex sphere, because $x^2 + y^2 = 0$ and $z = 1$ give $x^2 + y^2 + z^2 = 1$.
 
 ## A prime denominator repairs nothing
@@ -92,7 +96,7 @@ Let $a = \tfrac b{p^m} \cdot \tfrac c{p^n}$. Then $p^{m + n}a = bc$. If $m + n \
 
 Now we go up and come down again. Let $a$ divide $bc$ in $R$. In $R[\tfrac1p]$ factorisation is unique, so the irreducible element $a$ is prime there, and it divides $b$ or $c$ there. By the first step it divides $b$ or $c$ in $R$. So $a$ is prime in $R$.
 
-*The first step brings divisibility back from the fractions. This is where one needs that $p$ is prime.*
+*The first step brings divisibility back from the fractions, and the second keeps $a$ irreducible. Each of them needs that $p$ is prime.* The first can hold and the second fail. Among the numbers $a + bw$ with $w^2 = -5$ the number $2$ is irreducible and not prime. If $3$ divides a number $b$ of this ring after one has admitted $\tfrac12$, then $3$ divides some $4^mb$, and so also $b = 4^mb - (4^m - 1)b$. And $3$ is irreducible, but [$3 = \tfrac12(1 + w)(1 - w)$ can be split with $\tfrac12$](/read/dev.ring.circle.cut.one-point-removed).
 
 This also explains something about the circle. Over the real numbers the denominator $1 - y$ does repair the ring. So $1 - y$ cannot be [a product of prime elements][^product].
 
@@ -216,5 +220,5 @@ In (c) bring $y^2$ to the other side.
 
 (c) $(x - z)(x + z) = x^2 - z^2 = (1 - y)(1 + y)$. All four factors have degree $1$. As degrees add, the units have degree $0$, so they are constants, and elements of degree $1$ are irreducible. No two of the factors are proportional. So these are two different factorisations.
 
-(d) Lines. On the tower $1 - y$ vanishes on two lines that cross, and each line belongs to a different factor. On the real sphere $1 - z$ vanishes only at one point.
+(d) Lines. On the tower $1 - y$ vanishes on two lines that cross. On one of them the factor $x - z$ is $0$, and on the other the factor $x + z$. On the real sphere $1 - z$ vanishes only at one point.
 :::

@@ -1,0 +1,28 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: One solution gives them all
+  ask: You know one element $h$ that carries $x$ to $y$. Why do you know all of them?
+  say: If $g$ carries $x$ to $y$ as well, then $h^{-1}g$ goes to $y$ and comes back, so it leaves $x$ alone. So the elements that carry $x$ to
+    $y$ are exactly those of $hG_x$, and there are as many as there are elements in $G_x$. If no element carries $x$ to $y$, there is nothing
+    to describe.
+- part: Before going, or after arriving
+  ask: Why is the same set a left coset of one stabiliser and a right coset of another?
+  say: One can first make a move that leaves $x$ alone and then go to $y$ by $h$, or first go and then make a move that leaves $y$ alone. So $hG_x
+    = G_yh$, and $G_y = hG_xh^{-1}$.
+- part: No homomorphism in sight
+  ask: The theorem on the values of a homomorphism has the same form. Which of the two is a case of the other, and what does the other one do
+    without?
+  say: The theorem on homomorphisms is the case. A homomorphism $f \colon G \to H$ lets $G$ act on $H$ by $g \cdot y = f(g)y$, and the stabiliser
+    of $e$ is the kernel. In general the values are points and cannot be multiplied. One multiplies in $G$ alone.
+- part: A place for each coset
+  ask: Why may one define a map on the cosets of $G_x$ by $gG_x \mapsto g \cdot x$, and what does it match?
+  say: Two elements carry $x$ to the same place exactly when they lie in one coset of $G_x$. So the place does not depend on the name of the coset,
+    and different cosets have different places. The map is a bijection from the cosets to the orbit of $x$, also for an infinite group. If $G$
+    is finite, $|G| = |G \cdot x| \cdot |G_x|$.
+- part: An old count
+  ask: How does one get Lagrange's theorem from the count of an orbit, and when would that be arguing in a circle?
+  say: 'Let $G$ move the left cosets of a subgroup $H$. The orbit of the coset $H$ has $[G : H]$ points, and its stabiliser is $H$. It is no circle
+    if the count was made by piles, each as large as the stabiliser. It is one if the count itself was taken from Lagrange''s theorem.'
+- part: What did we use?
+  ask: Let maps move the points, some of which cannot be undone. What becomes of the equal piles, and at which steps?
+  say: 'They need not be equal. Inverses were used twice: to come from two solutions $g$, $h$ to $h^{-1}g$, and to see that different $k$ give
+    different $hk$. What remains is that $hk$ carries $x$ to the same place as $h$, if $k$ leaves $x$ alone.'

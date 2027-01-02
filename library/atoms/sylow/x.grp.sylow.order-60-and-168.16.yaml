@@ -19,3 +19,22 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The question concerns $A_6$, its subgroups of order $60$, and the group of even permutations of five points.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part (a) refers to the six Sylow $5$-subgroups of $A_5$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The image $K$ comes from the action of $A_5$ on its Sylow $5$-subgroups, which is the conjugation action on subgroups.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (b) asks one to show that every such subgroup is isomorphic to $A_5$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (a) asks whether $K$ is conjugate in $A_6$ to a point stabiliser.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (b) asks that every subgroup of order $60$ be its own normaliser in $A_6$.

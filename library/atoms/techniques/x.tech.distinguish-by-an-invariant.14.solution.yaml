@@ -27,6 +27,19 @@ references:
 - grp.free.schreier-index-formula
 - tech.distinguish-by-an-invariant
 - tech.distinguish-by-an-invariant.false-never-isomorphic-to-a-proper-subgroup
+requires:
+- atom: grp.free.schreier-index-formula
+  capability: apply
+  reason: For a subgroup $K$ of index $2$ it gives the rank $2(2-1)+1=3$.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: It counts homomorphisms to $C_2$ by choosing one image for each free generator, giving $2^3=8$ and $2^2=4$.
+- atom: grp.free.rank
+  capability: apply
+  reason: Free groups of different ranks are not isomorphic, so the counts $8$ and $4$ separate $K$ from $F$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: read
+  reason: It fixes that the cyclic group $C_2$ has $2$ elements, which is the base of the counts.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]], with the number of homomorphisms to $C_2$ as the invariant,

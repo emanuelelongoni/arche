@@ -32,6 +32,28 @@ references:
 - grp.pgroups.abelian-unique-subgroup-of-order-p
 - tech.count-elements-by-order
 - tech.drop-a-hypothesis
+requires:
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: The solution uses that $t^p-1$ has at most $p$ roots in $F$, and compares this with the direct use of $t^{p^k}-1$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies the subgroup of $G$ of order $p$ whose existence is asserted.
+- atom: grp.pgroups.abelian-unique-subgroup-of-order-p
+  capability: apply
+  reason: Since $G$ is abelian and has a unique subgroup of order $p$, this theorem forces $G$ to be cyclic.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A subgroup of order $p$ is cyclic and contains $p-1$ elements of order $p$, so counting those elements bounds the number of such subgroups.
+- atom: grp.linear.quaternions
+  capability: apply
+  reason: Part (b) computes in the unit quaternions, and uses that every $bi+cj+dk$ with $b^2+c^2+d^2=1$ satisfies $q^2=-1$.
+- atom: grp.pgroups.generalised-quaternion-properties
+  capability: apply
+  reason: The elements $\zeta^a j$ outside the cyclic part have square $-1$, producing the extra solutions of $q^4=1$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The solutions of $q^4=1$ are sorted as elements of orders $1,2,4$, while those of $q^2=1$ are the elements whose square is the identity.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]]: the number of solutions of $g^p = 1$ bounds the number of subgroups

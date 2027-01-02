@@ -3,17 +3,17 @@ kind: witness
 cluster: ring-points
 status: draft
 title: The integers inside the fractions
-gist: In a field zero is a maximal ideal, and its inverse image in the integers is zero, which is not maximal.
+gist: In the rational numbers zero is a maximal ideal. Its inverse image in the integers is zero, which is not maximal.
 body: |-
-  Let $f:\mathbb Z\to\mathbb Q$ be the inclusion and $M=\{0\}$. This is a maximal ideal, since $\mathbb Q$ has only the ideals $\{0\}$ and $\mathbb Q$. The inverse image is the ideal $\{0\}$ of $\mathbb Z$. It is contained in the proper ideal of the even numbers, so it is not maximal.
+  Let $f:\mathbb Z\to\mathbb Q$ be the inclusion and $M=\{0\}$. This is a maximal ideal, since $\mathbb Q$ has only the ideals $\{0\}$ and $\mathbb Q$: an ideal that contains $u\ne0$ contains $u^{-1}u=1$. The inverse image is the ideal $\{0\}$ of $\mathbb Z$. The ideal of the even numbers is proper and strictly larger, since it contains $2$. So $\{0\}$ is not maximal.
 
   *Where the argument breaks*
 
-  $M$ is the kernel of a surjective map $T\to K$ to a field. The composite $R\to T\to K$ has the kernel $f^{-1}(M)$, but it need not be surjective. Here it is the inclusion of $\mathbb Z$ in $\mathbb Q$.
+  $M$ is the kernel of a surjective map $g:T\to K$ to a field. The composite $g\circ f:R\to K$ has the kernel $f^{-1}(M)$, since $g(f(a))=0$ means $f(a)\in M$. But it need not be surjective. Here take $T=K=\mathbb Q$ and for $g$ the identity. The composite is the inclusion of $\mathbb Z$ in $\mathbb Q$, which does not reach $\tfrac12$.
 
   *What is true*
 
-  The inverse image of a prime ideal is prime, since the composite with a map to a field is a map to a field. If $f$ is surjective, then inverse images of maximal ideals are maximal. This is why one takes the prime ideals of a ring as its points, and not only the maximal ones: a ring homomorphism $R\to T$ then gives a map from the points of $T$ to the points of $R$.
+  The inverse image of a prime ideal is prime, since the composite with a map to a field is a map to a field. If $f$ is surjective, then inverse images of maximal ideals are maximal, since $g\circ f$ is then surjective too. This is why one takes the prime ideals of a ring as its points, and not only the maximal ones: a ring homomorphism $R\to T$ then gives a map from the points of $T$ to the points of $R$.
 source:
   path: docs/commissions/first-words/README.md
   original: true

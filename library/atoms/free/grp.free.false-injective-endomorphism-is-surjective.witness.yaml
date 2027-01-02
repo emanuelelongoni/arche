@@ -14,3 +14,10 @@ refutes: grp.free.false-injective-endomorphism-is-surjective
 references:
 - grp.free.false-surjective-endomorphism-is-injective
 - grp.free.free-group-small-rank
+requires:
+- atom: grp.free.free-group-small-rank
+  capability: apply
+  reason: The witness uses that $F(a)$ is infinite cyclic, so the powers $a^n$ are distinct and the map $a^n \mapsto a^{2n}$ is injective.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: The assignment $a \mapsto a^2$ defines a homomorphism $F(a) \to F(a)$ by the theorem on homomorphisms out of a free group.

@@ -5,7 +5,7 @@ piles:
   show: 2
   place: after "how often it is zero there"
   note: '*Count the factors $5$.* Every rational number except $0$ is a power of $5$, perhaps with a negative exponent,
-    times a fraction in which $5$ divides neither the numerator nor the denominator.'
+    times a fraction in which $5$ divides neither the numerator nor the denominator. To find it, take all factors $5$ out of the numerator and the denominator.'
   items:
   - id: dev.ring.points.near.around-a-prime/how-often-is-it-zero
     marks: {purpose: orders-at-a-prime, capability: apply, about: [ring.points.local-prime], needs: [], world: rational
@@ -23,8 +23,7 @@ piles:
     - 1
     - 0
     - -3
-    explanation: $75 = 5^2 \cdot 3$, then $\frac{15}2 = 5 \cdot \frac32$. In $\frac73$ there is no factor $5$. And $\frac3{125}
-      = 5^{-3} \cdot 3$.
+    explanation: $75 = 5^2 \cdot 3$, then $\frac{15}2 = 5 \cdot \frac32$. In $\frac73$ neither $7$ nor $3$ is divisible by $5$. And $\frac3{125} = 5^{-3} \cdot 3$. There is only one such $k$, for if $5^k \cdot \frac ab = 5^l \cdot \frac cd$ with $k < l$, then $ad = 5^{l - k}bc$ would be divisible by $5$, though neither $a$ nor $d$ is.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/AroundAPrime.lean
@@ -45,21 +44,19 @@ piles:
     - $\frac{15}4$
     notes:
     - ''
-    - What is the denominator of the inverse?
+    - What is $\frac1{35}$ in lowest terms?
     - ''
-    - What is the denominator of the inverse?
+    - Turn it over. What is the denominator in lowest terms?
     answer:
     - 0
     - 2
-    explanation: The inverse of $6$ is $\frac16$, and that of $\frac73$ is $\frac37$. Both are in the ring. The inverses
-      $\frac1{35}$ and $\frac4{15}$ have denominators that are divisible by $5$, so they are not.
+    explanation: The inverse of $6$ is $\frac16$, and that of $\frac73$ is $\frac37$. Both are in the ring. The inverses of $35$ and $\frac{15}4$ in $\mathbb{Q}$ are $\frac1{35}$ and $\frac4{15}$. These are in lowest terms, and the denominators are divisible by $5$. So they are not in the ring, and there the two numbers have no inverse.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/AroundAPrime.lean
       declaration: Arche.Drills.Items.AroundAPrime.inverse_near_five
       scope: The rational numbers whose denominator in lowest terms is not divisible by 5 form a subring of ℚ. All four
-        numbers lie in it, 6 and 7/3 have an inverse in it, and 35 and 15/4 have none. The inverses in ℚ are 1/6, 3/7, 1/35
-        and 4/15, and the last two do not lie in the ring.
+        numbers lie in it, 6 and 7/3 have an inverse in it, and 35 and 15/4 have none. The inverses in ℚ of 6, 35, 7/3 and 15/4 are 1/6, 1/35, 3/7 and 4/15. Those of 35 and 15/4 do not lie in the ring.
 - name: view
   title: What is still in view?
   show: 2
@@ -88,8 +85,7 @@ piles:
     answer:
     - 0
     - 1
-    explanation: The ring lies in $\mathbb{Q}$, so a product is $0$ only if a factor is. If the numerator of a product is
-      divisible by $7$, then so is the numerator of a factor. And $1$ is no multiple of $7$, as $\frac17$ is not in the
+    explanation: The ring lies in $\mathbb{Q}$, so a product is $0$ only if a factor is. A fraction with a denominator not divisible by $7$ is a multiple of $7$ in the ring exactly if its numerator is divisible by $7$. The product of two such fractions has the product of the numerators as a numerator, and if $7$ divides it, it divides one of the two. And $1$ is no multiple of $7$, as $\frac17$ is not in the
       ring. The multiples of $5$ are the whole ring, since $1 = 5 \cdot \frac15$. And $49 = 7 \cdot 7$, though $7$ is not
       a multiple of $49$.
     lean:
@@ -115,9 +111,7 @@ piles:
     - 3
     - 2
     - 1
-    explanation: In the first ring one finds $\lbrace 0 \rbrace$ and the multiples of $11$. In the second one finds $\lbrace
-      0 \rbrace$, the multiples of $2$ and those of $3$, since every other prime number has an inverse. In $\mathbb{Z}/12$
-      one finds the multiples of $2$ and those of $3$. Here $\lbrace 0 \rbrace$ is not prime, as $3 \cdot 4 = 0$. In a field
+    explanation: The first two are rings of fractions of $\mathbb{Z}$. Their prime ideals correspond to those prime ideals of $\mathbb{Z}$ that contain no denominator. The prime ideals of $\mathbb{Z}$ are $\lbrace 0 \rbrace$ and the multiples of $p$ for each prime number $p$. In the first ring $\lbrace 0 \rbrace$ and the multiples of $11$ remain, and in the second $\lbrace 0 \rbrace$, the multiples of $2$ and those of $3$. In $\mathbb{Z}/12$ a prime ideal contains $2 \cdot 2 \cdot 3 = 0$, so it contains $2$ or $3$. The multiples of $2$ and those of $3$ form maximal ideals, since the quotients are the fields $\mathbb{Z}/2$ and $\mathbb{Z}/3$. So there are no others. In a field
       $\lbrace 0 \rbrace$ is the only ideal except the whole field.
     lean:
       status: certified
@@ -132,7 +126,7 @@ piles:
   show: 2
   place: after "the choice may change from point to point"
   note: '*Which denominators do the work?* To see that $x$ is zero near a point, look for an element outside the prime ideal
-    that kills $x$. The elements that kill $x$ form an ideal, and this is what one can collect from all points.'
+    that kills $x$. The elements that kill $x$ form an ideal, for sums and multiples of them kill $x$ too. This is what one can collect from all points.'
   items:
   - id: dev.ring.points.near.around-a-prime/zero-near-two
     marks: {purpose: zero-near-a-point, capability: apply, about: [ring.comm.local-zero], needs: [], world: Z/12, load: 2,
@@ -141,7 +135,7 @@ piles:
     many: true
     question: For a prime ideal $P$ of a commutative ring $R$ let $R_P$ be the ring of all fractions $\frac as$ with $a$
       in $R$ and $s$ in $R$ outside $P$, where $\frac as = \frac bt$ means that $u(at - bs) = 0$ for some $u$ outside $P$.
-      Let $R = \mathbb{Z}/12$, the ring of remainders on division by $12$, and let $P$ consist of the even ones. For which
+      Let $R = \mathbb{Z}/12$, the ring of remainders on division by $12$, and let $P$ consist of the even ones. This is a prime ideal, the kernel of the map to $\mathbb{Z}/2$. For which
       of these $x$ is $\frac x1 = 0$ in $R_P$?
     options:
     - $4$
@@ -172,8 +166,7 @@ piles:
     many: true
     question: For a prime ideal $P$ of a commutative ring $R$ let $R_P$ be the ring of all fractions $\frac as$ with $a$
       in $R$ and $s$ in $R$ outside $P$, where $\frac as = \frac bt$ means that $u(at - bs) = 0$ for some $u$ outside $P$.
-      Which of these statements about elements of a commutative ring $R$ are true in $R$ whenever they are true for $\frac
-      x1$ and $\frac y1$ in $R_P$ for every maximal ideal $P$?
+      Take each statement below as a whole. For which of them is the following true for every commutative ring $R$ and all $x$ and $y$ in $R$? If for every maximal ideal $P$ the statement holds in $R_P$ for $\frac x1$ and $\frac y1$, then it holds in $R$ for $x$ and $y$.
     options:
     - $x = 0$
     - $x$ has an inverse
@@ -187,11 +180,8 @@ piles:
     answer:
     - 0
     - 1
-    explanation: If $x$ is $0$ near every maximal ideal, then the $r$ with $rx = 0$ form an ideal that lies in no maximal
-      ideal, so it contains $1$. If $\frac x1$ has an inverse in $R_P$, then $x$ is not in $P$. An $x$ in no maximal ideal
-      has an inverse, since the ideal of its multiples is all of $R$. For the others take $\mathbb{Z}/6$. Near the multiples
-      of $2$ the element $2$ is $0$ and $3$ is $1$. Near the multiples of $3$ the element $2$ has an inverse and $3$ is
-      $0$. But in $\mathbb{Z}/6$ neither $2$ nor $3$ is $0$, and $2$ has no inverse.
+    explanation: If $x$ is $0$ near every maximal ideal, then the $r$ with $rx = 0$ form an ideal, since sums and multiples of such $r$ kill $x$ too. It lies in no maximal ideal, so it contains $1$. If $\frac x1$ has an inverse in $R_P$, then $x$ is not in $P$. An $x$ in no maximal ideal
+      has an inverse, since the ideal of its multiples is all of $R$. For the others take $\mathbb{Z}/6$. Near the multiples of $2$ the denominator $3$ kills $2$, so $2$ is $0$. Near the multiples of $3$ the element $2$ is a denominator, so it has an inverse, and it kills $3$, so $3$ is $0$. These are the only maximal ideals, since one of them contains $2$ or $3$, as $2 \cdot 3 = 0$. But in $\mathbb{Z}/6$ neither $2$ nor $3$ is $0$, and $2$ has no inverse.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/AroundAPrime.lean

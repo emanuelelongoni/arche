@@ -17,3 +17,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question is about two different Sylow $p$-subgroups $P$ and $Q$ of order $p^n$ in a finite group.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (b) asks what it means for $Q$ to normalise $P$, namely $Q\le N_G(P)$.

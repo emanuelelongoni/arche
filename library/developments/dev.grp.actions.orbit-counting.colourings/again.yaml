@@ -1,0 +1,21 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: What a symmetry leaves unchanged
+  ask: A symmetry $g$ moves the points of a finite set. How many colourings in $k$ colours does it leave unchanged, and why?
+  say: As many as $k^{c(g)}$, where $c(g)$ is the number of cycles of $g$, the points that stay counted as cycles too. A colouring is unchanged
+    exactly when each cycle has a single colour. The number of colourings up to a finite group of symmetries is the average of these numbers.
+- part: Necklaces
+  ask: Why does it suffice, for a ring of $n$ beads, to know how many turns have each order?
+  say: All cycles of a turn are equally long, and their length is the order $d$ of the turn. So a turn of order $d$ leaves $k^{n/d}$ colourings
+    unchanged, and there are $\varphi(d)$ such turns, for each divisor $d$ of $n$.
+- part: Bracelets
+  ask: What changes if the ring may also be turned over, and why does it matter whether the number of beads is even?
+  say: There are $n$ reflections more. For odd $n$ each leaves one bead in its place. For even $n$ half of them leave two and the others none,
+    so they have different numbers of cycles. Two necklaces that are mirror images become one bracelet.
+- part: Cubes
+  ask: To count painted cubes one sorts the $24$ turns by their axes. What must one know about each kind?
+  say: 'How many turns there are of this kind, and into how many cycles one of them divides what is painted: faces, corners or edges. If all colours
+    are different, only the identity leaves a colouring unchanged, and one may simply divide by $24$.'
+- part: How many with two black beads?
+  ask: How does one get, from the same average, the number of colourings for each number of black beads?
+  say: Write for each cycle of length $i$ the factor $b^i + w^i$ in place of the number $2$. The average of the products is a polynomial, and
+    the coefficient of $b^2w^4$ counts the colourings with two black and four white beads, up to symmetry.

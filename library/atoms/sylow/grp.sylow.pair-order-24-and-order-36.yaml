@@ -34,3 +34,28 @@ source:
 references:
 - grp.sylow.eg-sylow-subgroups-of-s4
 - grp.sylow.simple-embeds-in-alternating
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Both cases begin with the allowed values of $n_2$ and $n_3$ supplied by the counting theorem.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The step that the kernel is not all of $G$ uses that the Sylow subgroups are conjugate.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Conjugation permutes the Sylow $2$-subgroups and the Sylow $3$-subgroups in the two cases.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Numbering the Sylow subgroups gives a homomorphism to $S_3$ or $S_4$ with a kernel.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusion is that no group of order $24$ or $36$ is simple, so the definition of simple is required.
+- atom: grp.sylow.eg-sylow-subgroups-of-s4
+  capability: read
+  reason: The concrete order $24$ case uses the three Sylow $2$-subgroups $D_a$, $D_b$, $D_c$ of $S_4$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel $K$ and the kernel of $\psi$ are used in showing that the map is not injective.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The second example uses $A_4 \times C_3$ and its $3$-cycles, and the first uses $S_4$.

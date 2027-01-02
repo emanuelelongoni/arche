@@ -17,3 +17,16 @@ source_proof_group:
 references:
 - grp.cosets.quotient-by-centre-cyclic
 - grp.homs.inner-automorphisms
+requires:
+- atom: grp.homs.inn-not-cyclic.proof-inside-inn
+  capability: read
+  reason: The comparison identifies the direct proof as the one that works with the conjugations themselves inside the inner automorphism group.
+- atom: grp.homs.inn-not-cyclic.proof-through-central-quotient
+  capability: read
+  reason: The comparison identifies the transport proof as the one that carries the statement across the isomorphism from the central quotient.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: read
+  reason: The comparison says the direct proof is the usual proof of this theorem carried out inside the inner automorphism group instead of the central quotient.
+- atom: grp.homs.inner-automorphisms
+  capability: read
+  reason: The comparison uses the theorem's isomorphism between the central quotient and the inner automorphism group to explain why the two settings are interchangeable.

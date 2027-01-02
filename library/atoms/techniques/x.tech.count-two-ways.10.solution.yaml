@@ -26,6 +26,19 @@ references:
 - grp.actions.orbit-counting
 - grp.actions.orbits-on-pairs
 - tech.count-orbits-by-averaging
+requires:
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The average of $|\operatorname{fix}(g)|$ equals the number of orbits, which is $1$ here.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The action has one orbit because it is transitive.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The sum is over the fixed points of each group element, and the identity fixes all of $X$.
+- atom: grp.actions.action
+  capability: read
+  reason: The identity acts as the identity on $X$, so it fixes every point.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]].'

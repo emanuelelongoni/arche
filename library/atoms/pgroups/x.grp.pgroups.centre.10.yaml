@@ -21,3 +21,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The quoted argument represents the conjugacy classes by $x_1,\ldots,x_m$ and uses their partition of $G$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Step (1) says the one-element classes are the elements of $Z(G)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The terms $[G:C_G(x_i)]$ use the centraliser of $x_i$.
+- atom: grp.cosets.class-size-is-index
+  capability: apply
+  reason: Step (2) asserts that the class of $x_i$ has $[G:C_G(x_i)]$ elements, which is the class-size theorem.
+- atom: grp.cosets.index
+  capability: read
+  reason: The notation $[G:C_G(x_i)]$ is the index of a subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Step (4) calls each index a divisor of $|G|$ greater than $1$, which comes from Lagrange applied to the centraliser.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: Step (1), that the classes partition $G$ and singleton classes are central, is the basic property of conjugacy classes.

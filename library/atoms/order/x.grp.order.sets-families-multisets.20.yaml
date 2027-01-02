@@ -18,3 +18,25 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.order.multiset
+  capability: read
+  reason: The invariant $\omega(G)$ is defined as a multiset of element orders, so repetitions are part of what parts (a) to (c) compare.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The entries of $\omega(G)$ are the orders of the elements, so computing $\omega$ for the listed groups uses that definition.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The notations $C_8$, $C_4$ and $C_2$ denote the cyclic groups of those orders described there.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_4 \times C_2$, $C_2 \times C_2 \times C_2$ and the other products in the question use the external direct product constructed here.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The group $D_4$ whose element orders part (a) records is the dihedral group defined there.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The group $Q_8$ whose element orders part (a) records is the quaternion group defined there.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Parts (b) and (c) ask for non-isomorphic groups, whose meaning is given by the definition of isomorphism.

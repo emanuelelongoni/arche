@@ -37,3 +37,28 @@ source:
   last: 167
 references:
 - grp.pgroups.maximal-subgroups
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The first case computes subgroups, squares and cosets in $D_4$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The second case is the direct product $C_4 \times C_2 = \langle a \rangle \times \langle b \rangle$.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: It tells which subgroups of these $2$-groups are maximal and that every proper subgroup lies in one of them.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: In both cases the maximal subgroups meet in the Frattini subgroup $\Phi$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both cases compare the quotient $G/\Phi$, a group of order $4$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The pairs that generate the group are found and counted in both cases.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The comparison asks which commutators occur, such as $[r,s] = r^2$ in $D_4$.
+- atom: grp.zoo.v4
+  capability: recognise
+  reason: In both cases the quotient by $\Phi$ has to be recognised as the four-group $V_4$.

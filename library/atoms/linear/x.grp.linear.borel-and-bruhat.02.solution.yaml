@@ -56,6 +56,40 @@ references:
 - grp.linear.eg-reduce-a-matrix-over-f5
 - tech.reduce-to-the-identity-by-generators
 - tech.separate-orbits-by-an-invariant
+requires:
+- atom: grp.linear.bruhat
+  capability: apply
+  reason: Statement 2 supplies $w(j)$ as the largest row where the block rank jumps, and this is applied to $h_1$ and $h_2$.
+- atom: lin.systems.rank
+  capability: apply
+  reason: The computation tracks ranks of blocks such as rows $2,3,4$ and uses the values $0,1,2,3$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The nonzero determinant $1$ of the three-row block is used to conclude that its rank is $3$.
+- atom: grp.permutations.inversions
+  capability: apply
+  reason: The inversions of $3421$ give length $5$, and those of $312$ give length $2$.
+- atom: grp.linear.bruhat-cell-size
+  capability: apply
+  reason: The cell sizes $2^5|B|=32\cdot64$ and $3^2\cdot216=1944$ come from the length formula of the cell-size theorem.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: The orders $|B|=2^6=64$ and $|B|=2^3\cdot3^3=216$ are those of the upper triangular group over the respective fields.
+- atom: grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
+  capability: apply
+  reason: Part (b) explicitly runs the row-reduction algorithm from bottom to top over $\mathbb{F}_3$.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: The row and column operations are left and right multiplication by elementary matrices, with $E_{ab}(c)^{-1}=E_{ab}(-c)$.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The effects of multiplying on the left by $E_{23}(1)$ and on the right by $E_{12}(2)$ follow from how the rows and columns of a product combine.
+- atom: grp.linear.bruhat-normal-form
+  capability: apply
+  reason: It both checks that $E_{23}(2)$ lies in $U_w$ and states that the resulting $u$ and $b$ are the only ones.
+- atom: ring.residues.classes
+  capability: apply
+  reason: All equations such as $-1=2$ and $-2=1$ are performed in $\mathbb{F}_3$.
 annotations:
   technique_note:
   - '[[tech.separate-orbits-by-an-invariant]] (proposed) in (a): the corner ranks do not change under $B$ on either

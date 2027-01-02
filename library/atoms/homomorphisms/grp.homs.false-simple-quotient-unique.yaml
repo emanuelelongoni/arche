@@ -12,3 +12,13 @@ source:
   last: 487
 references:
 - grp.series.jordan-holder
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The assertion quantifies over simple quotients, so the definition of a simple group is used.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The assertion speaks of quotients of a group, so the reader needs the construction of quotient groups.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: It claims all such quotients are isomorphic, which uses the definition of isomorphic groups.

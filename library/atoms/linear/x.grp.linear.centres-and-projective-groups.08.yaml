@@ -13,3 +13,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: 'The group $PGL_2(F)$ and the quotient map $\pi: GL_2(F) \to PGL_2(F)$ used in the quotient are defined there.'
+- atom: grp.linear.psl-inside-pgl
+  capability: read
+  reason: It identifies the subgroup $\pi(SL_2(F))$ appearing in the quotient.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $PGL_2(F)/\pi(SL_2(F))$ is formed in the sense defined there.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question asks for the order of this group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: When the group is infinite the question asks for the orders of its elements.
+- atom: lin.turn.fields
+  capability: read
+  reason: The field $\mathbb{C}$ is among the four fields $F$ considered.

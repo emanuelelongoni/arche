@@ -20,3 +20,22 @@ source:
   last: 176
 references:
 - grp.sylow.roots-of-one-mod-q
+requires:
+- atom: grp.sylow.roots-of-one-mod-q
+  capability: state
+  reason: The maps $x \mapsto cx+d$ take $c$ from the group $R$ of order $p$ of $p$-th roots of one modulo $q$ given by this lemma.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: '$\mathrm{Aff}_p(q)$ is formed inside the group of all permutations of $\mathbb{Z}/q$ under composition.'
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The first claim is that these affine maps form a subgroup of the permutation group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 2 states that $\alpha$ has order $q$ and $\beta_u$ has order $p$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part 2 states that $\alpha$ and $\beta_u$ generate $\mathrm{Aff}_p(q)$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part 3 states that $\mathrm{Aff}_p(q)$ is not abelian.

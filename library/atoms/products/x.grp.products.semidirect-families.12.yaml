@@ -23,3 +23,28 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The lines concern permutations in $S_4$ and the group of permutations of three pairings.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The entries $e$ and the double transpositions are written in cycle notation.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Line C says that an action on the pairings gives a homomorphism to the group of permutations.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The lines speak of the homomorphism $\theta$ and its kernel.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: Lines A and F both quote the first isomorphism theorem.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: One aims to prove that $V$ is a normal subgroup of $S_4$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $S_4/V$ is discussed in the lines.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The final claim is $S_4/V \cong S_3$.

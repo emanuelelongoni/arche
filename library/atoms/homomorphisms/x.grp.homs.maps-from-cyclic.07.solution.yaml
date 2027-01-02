@@ -20,6 +20,22 @@ references:
 - grp.abelian.divisible-group
 - grp.homs.false-hom-extends-from-subgroup
 - tech.extend-a-homomorphism-one-element-at-a-time
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: The example takes $L=2\mathbb{Z}$ as a subgroup of $\mathbb{Z}$ and describes its elements as $2k$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The calculations in $\mathbb{Z}/2$ use that $F(1)+F(1)$ is always $0$ and that $1+2\mathbb{Z}\ne0$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The solution checks the product-preserving condition when it proves that $\theta$ is a homomorphism and when it restricts the form of a hypothetical $F$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The groups $C_4$ and $C_2$ have orders $4$ and $2$, which gives $\theta(c^2c^2)=\theta(e)$ and that both elements of $C_2$ square to $e$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: It is used when the solution writes $F(2)=F(1)+F(1)$ and $F(c^2)=F(c)^2$.
 annotations:
   technique_note:
   - None from the registry. The solution finds an equation that the generator of $L$ satisfies in $G$

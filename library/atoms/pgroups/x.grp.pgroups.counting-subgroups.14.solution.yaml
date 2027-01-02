@@ -36,6 +36,22 @@ references:
 - tech.act-by-conjugation-on-subgroups
 - tech.count-fixed-points-mod-p
 - tech.interpret-the-fixed-points
+requires:
+- atom: grp.pgroups.counting-subgroups-containing
+  capability: apply
+  reason: It gives $|\mathcal{T}|\equiv1\pmod p$ for the subgroups of order $p^k$ containing $N$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: It provides the conjugation action on subgroups, so $gKg^{-1}$ and $gLg^{-1}$ remain subgroups of the same orders.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Applied to both actions, it says the number of fixed points is congruent to the set size modulo $p$, hence to $1$.
+- atom: grp.pgroups.counting-subgroups
+  capability: apply
+  reason: Applied to $N$, it gives $|\mathcal{U}|\equiv1\pmod p$ for the subgroups of $N$ of order $p^i$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The fixed points of conjugation on subgroups are exactly the normal subgroups, so the notion identifies the objects obtained.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'

@@ -18,6 +18,13 @@ references:
 - grp.nilpotent.coprime-orders-commute
 - grp.solvable.commutator
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Since $K$ is normal and $k \in K$, the conjugate $h k h^{-1}$ lies in $K$.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The subgroup $K$ contains $k^{-1}$ and is closed under products, so $c = (h k h^{-1}) \cdot k^{-1}$ lies in $K$.
 annotations:
   technique_note:
   - '[[tech.trap-a-commutator-in-two-normal-subgroups]].'

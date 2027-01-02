@@ -9,6 +9,16 @@ source:
 body: For a group G and a,b,h ∈ G with hah⁻¹ = b, all g satisfying gag⁻¹ = b form the left coset h C_G(a).
 references:
 - grp.cosets.centraliser
+requires:
+- atom: grp.actions.conjugation-action
+  capability: read
+  reason: The equation $gag^{-1}=b$ is an instance of conjugating an element, so the reader must know the conjugation move.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The symbol $C_G(a)$ denotes the centraliser of $a$, so the reader must know centralisers.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The conclusion is that the solutions form the left coset $h C_G(a)$, so the notion of a left coset is needed.
 relations:
 - relation: specialises
   target: grp.actions.transporter-is-coset

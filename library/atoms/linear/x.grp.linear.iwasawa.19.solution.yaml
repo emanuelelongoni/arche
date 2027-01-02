@@ -26,6 +26,31 @@ references:
 - grp.solvable.orders-pq-p2q-pqr-solvable
 - grp.solvable.p-groups-solvable
 - tech.iwasawa-criterion
+requires:
+- atom: grp.solvable.p-groups-solvable
+  capability: apply
+  reason: A finite group of prime-power order, here $G_x$, is solvable by this theorem.
+- atom: grp.linear.iwasawa-with-solvable-subgroup
+  capability: apply
+  reason: Statement 3 of the criterion is applied to conclude that the quotient $G/K$ is simple.
+- atom: grp.solvable.orders-pq-p2q-pqr-solvable
+  capability: apply
+  reason: A group whose order is a product of two distinct primes is solvable by this theorem.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Faithfulness says that the action kernel is $K = \lbrace e \rbrace$, so the quotient $G/K$ is $G$.
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The example $S_3$ is not perfect because $S_3' = A_3$, which is not all of $S_3$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The counterexample uses the six permutations of three letters described there, from which its natural action and point stabilisers are read.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: It gives $S_3' = A_3$, showing that $S_3$ is not perfect and has a proper nontrivial normal subgroup, so it is not simple.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The natural action of $S_3$ on three letters is claimed to be primitive, so the block condition on a transitive action must be checked.
 annotations:
   technique_note:
   - '[[tech.iwasawa-criterion]], in its form for solvable stabilisers.'

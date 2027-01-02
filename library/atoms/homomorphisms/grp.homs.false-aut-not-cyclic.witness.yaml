@@ -14,3 +14,10 @@ refutes: grp.homs.false-aut-not-cyclic
 references:
 - grp.cosets.quotient-by-centre-cyclic
 - grp.homs.inn-not-cyclic
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The theorem identifies $\operatorname{Aut}(C_3)$ with $(\mathbb{Z}/3)^\times$, which has $\varphi(3)=2$ elements.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The automorphism group has prime order $2$, so this corollary shows that it is cyclic, hence a non-trivial cyclic group.

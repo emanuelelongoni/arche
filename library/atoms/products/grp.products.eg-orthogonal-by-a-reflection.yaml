@@ -12,3 +12,25 @@ source:
   last: 494
 references:
 - grp.linear.odd-orthogonal-groups-split
+requires:
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The orthogonal group definition supplies $O(n)$ and the determinant map on it whose kernel is $SO(n)$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant rules give $\det(-I)=(-1)^n$ and the product calculations showing that $\langle\rho\rangle$ misses $SO(n)$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of a homomorphism is normal, so $SO(n)$, being the kernel of $\det$, is normal in $O(n)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The observation that a normal subgroup of order $2$ is central uses conjugation into the subgroup and the definition of normality.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The normal subgroup $SO(n)$ and the complement $\langle\rho\rangle$ recognise $O(n)=SO(n)\rtimes\langle\rho\rangle$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: For odd $n$, the normal subgroup $\{I,-I\}$ meets $SO(n)$ only in $I$ and completes it, giving the internal direct product $O(n)=SO(n)\times\{I,-I\}$.
+- atom: grp.linear.odd-orthogonal-groups-split
+  capability: state
+  reason: The theorem supplies the fact that the centre of $O(n)$ is $\{I,-I\}$, which rules out any other normal complement of order $2$.

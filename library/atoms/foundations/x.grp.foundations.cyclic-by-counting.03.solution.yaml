@@ -38,6 +38,31 @@ references:
 - grp.foundations.roots-of-identity-among-powers
 - tech.drop-a-hypothesis
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.foundations.cyclic-by-counting
+  capability: apply
+  reason: Part (b) is implication 4 to 1 and part (f) uses implication 1 to 3 of the counting criterion.
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: It gives part (c) for a generator, according to implication 1 to 2 of the criterion.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It shows that the powers of an element of order $d$ are $d$ distinct elements and that an element of order $n$ generates $G$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It shows that the $d$ powers of an element of order $d$ are solutions, so there are at least $d$ of them in part (e).
+- atom: grp.foundations.totient
+  capability: read
+  reason: Part (d) uses $\varphi(n)\ge1$ and the number $\varphi(d)$ of elements of order $d$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: It gives the transposition of order $2$ and the four solutions of $x^2=e$ that refute (e).
+- atom: grp.zoo.v4
+  capability: read
+  reason: It supplies the abelian group $V_4$ with four solutions of $x^2=e$ that refutes (f).
+- atom: grp.classification.eg-order-8-invariant-table
+  capability: read
+  reason: It tabulates that $Q_8$ has one element of order $2$ and no element of order $8$, so $x^2=e$ has two solutions and $x^p=e$ has one solution for every odd prime $p$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for the three witnesses, [[tech.drop-a-hypothesis]] in (a) and (e).'

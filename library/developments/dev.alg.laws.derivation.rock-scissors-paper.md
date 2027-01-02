@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-follows" of the inquiry "laws" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.laws.derivation.rock-scissors-paper/checks/
 mathematics: dev.alg.laws.derivation.rock-scissors-paper/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -73,6 +75,8 @@ Even the other usual laws of lattices do not give it. On $\{0, 1\}$ let $x \wedg
 Silly algebras are often the best. An operation that returns one of its arguments, one that returns always the same element, or a table with two or three elements refutes a great many things that do not follow.
 
 ::drills refute
+
+::live alg-laws/own-table
 
 ## There is no third case
 

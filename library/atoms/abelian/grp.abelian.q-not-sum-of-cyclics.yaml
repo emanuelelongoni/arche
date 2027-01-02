@@ -15,6 +15,16 @@ source:
   first: 170
   last: 178
 references: []
+requires:
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: read
+  reason: The theorem decides whether $\mathbb{Q}$ and its non-cyclic subgroups can be a direct sum of cyclic groups, which is the notion defined there.
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: Part 3 speaks of an element other than $0$ that is divisible by every $n \ge 1$, which is the divisibility defined there.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 2 excludes the subgroups of $\mathbb{Q}$ that are not cyclic, so the reader needs the definition of a cyclic group.
 relations:
 - relation: uses
   target: grp.abelian.divisible-group

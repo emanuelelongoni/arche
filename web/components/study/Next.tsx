@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { begin, failure } from "../../lib/diagnostics/probe";
 import { onDone, type Logged } from "../../lib/study/drilled";
 import { ask, DAY, type Belief } from "../../lib/study/known";
 import {
@@ -29,7 +30,7 @@ import {
 import { aim as aimOf } from "../../lib/study/path";
 import { compose, progress, settled } from "../../lib/study/stretch";
 import { EVERYTHING, wayTo } from "../../lib/study/way";
-import { chapterOf, hrefOf, WHY } from "../../lib/study/works";
+import { chapterOf, hrefOf, whyOf } from "../../lib/study/works";
 import { answered, Asking, Back, FromMemory } from "./Asked";
 import { Calendar } from "./Calendar";
 import { Grown } from "./Grown";
@@ -97,7 +98,11 @@ export function Next() {
   const [failed, fail] = useState(false);
   const fetchIt = useCallback(() => {
     fail(false);
-    data(said().goal, ...(said().also ?? [])).then(setData, () => fail(true));
+    const end = begin("placement");
+    data(said().goal, ...(said().also ?? [])).then(
+      (next) => { end?.("ok"); setData(next); },
+      (e) => { end?.(failure(e)); fail(true); },
+    );
   }, []);
   useEffect(fetchIt, [fetchIt]);
   if (d) return <Known data={d} />;
@@ -285,15 +290,17 @@ function Known({ data: d }: { data: NextData }) {
         <>
           <Link href={hrefOf(x.place)} className="next__title" dangerouslySetInnerHTML={{ __html: work.title }} />
           <p className="why">
-            <span dangerouslySetInnerHTML={{ __html: work.question }} /> {WHY[why]} About {work.minutes} minutes{work.chapters > 1 && `, chapter ${chapter + 1} of ${work.chapters}`}.
+            <span dangerouslySetInnerHTML={{ __html: work.question }} /> {whyOf(x.place)}
           </p>
           <p className="next__acts">
             <button type="button" className="rows__let" onClick={() => change((y) => void (y.says[chapterOf(work, chapter)] = { has: true, at: Date.now() }))}>
               I have read this
             </button>
-            <button type="button" className="rows__let" onClick={() => change((y) => void (y.later[work.id] = Date.now() + 28 * DAY))}>
-              Not this month
-            </button>
+            {why !== "way" && (
+              <button type="button" className="rows__let" onClick={() => change((y) => void (y.later[work.id] = Date.now() + 28 * DAY))}>
+                Not this month
+              </button>
+            )}
           </p>
         </>
       );
@@ -501,8 +508,8 @@ function Found({ data: d, belief: b, among, log, shown }: { data: NextData; beli
     <section className="next__found">
       <h2 className="t-h2">What the {log.length === 1 ? "question" : "questions"} showed</h2>
       <p>
-        {last.length ? <>You seem to have come as far as {listed(last.slice(0, 3).map(link))} </> : "Nothing seems to be there for certain yet, so it is best to begin at the beginning. "}
-        {edge.length > 0 && <>The next things within your reach, and probably new to you, are {listed(edge.slice(0, 3).map(link))}</>}
+        {last.length ? <>The furthest that you seem to have come: {listed(last.slice(0, 3).map(link))} </> : "Nothing seems to be there for certain yet, so it is best to begin at the beginning. "}
+        {edge.length > 0 && <>The next things within your reach, and probably new to you: {listed(edge.slice(0, 3).map(link))}</>}
       </p>
     </section>
   );

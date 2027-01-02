@@ -27,6 +27,19 @@ references:
 - grp.extensions.transfer-into-central-subgroup
 - tech.use-the-transfer
 - x.grp.extensions.schur-centre-finite-index.11
+requires:
+- atom: grp.extensions.transfer-into-central-subgroup
+  capability: apply
+  reason: Part 2 gives that when the centre has finite index, the corresponding power map $g \mapsto g^n$ is a homomorphism into the centre.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The quaternion group $Q_8$ is the non-abelian factor used in both examples.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It provides the multiplication from which the centre $\lbrace 1, -1 \rbrace$ and the fact that every element of $Q_8$ has order dividing $4$ are read.
+- atom: grp.products.product-centre-coordinatewise
+  capability: apply
+  reason: It computes the centre of a direct product as the product of the centres, giving $\mathbb{Z} \times \lbrace 1, -1 \rbrace$ and $C_3 \times \lbrace 1, -1 \rbrace$.
 annotations:
   technique_note:
   - '[[tech.use-the-transfer]]: the theorem on the transfer into the centre says which $n$ to try and

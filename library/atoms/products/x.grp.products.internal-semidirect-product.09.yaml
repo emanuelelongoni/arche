@@ -17,3 +17,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The groups $GL_n(F)$ and their matrix elements are the setting of all three parts.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The question concerns $SL_n(F)$ and its determinant-one matrices.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The recalled decomposition $GL_n(F)=SL_n(F)\rtimes D$ uses the semidirect-product notation.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) asks whether $D$ is normal, and parts (b) and (c) concern normal complements.
+- atom: grp.products.complement
+  capability: read
+  reason: Part (b) asks whether $SL_n(F)$ has a normal complement in $GL_n(F)$.
+- atom: set.numbers.rings
+  capability: read
+  reason: The groups are formed over a field $F$, so the field notion and its division law are needed.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The prime fields $\mathbb{F}_3$ in part (c) are defined there.

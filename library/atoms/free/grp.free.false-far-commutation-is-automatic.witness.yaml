@@ -32,3 +32,22 @@ references:
 - x.grp.free.presentations-of-standard-groups.08
 - x.grp.free.presentations-of-standard-groups.10
 - x.grp.free.presentations-of-standard-groups.13
+requires:
+- atom: grp.zoo.eg-roots-of-unity
+  capability: read
+  reason: The constant $\omega$ is used as a cube root of unity, so its powers and the inequality $\omega^2-\omega\ne0$ are read from roots of unity.
+- atom: geo.vanish.conjugation
+  capability: read
+  reason: The maps $z\mapsto\alpha\bar z+\beta$ and the calculation of their squares use complex conjugation.
+- atom: grp.free.presentation
+  capability: read
+  reason: The group $W$ is defined by the five relations $s_1^2=s_2^2=s_3^2=(s_1s_2)^3=(s_2s_3)^3=e$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Checking the five relators on the maps $\sigma_1,\sigma_2,\sigma_3$ gives a homomorphism from $W$ to the bijections of the plane.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The bijections of the plane form a symmetric group, and $S_4$ is the symmetric group on four points.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The assertions that the maps have order $3$ and that the translation has infinite order use the definition of order.

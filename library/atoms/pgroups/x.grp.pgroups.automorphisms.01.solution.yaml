@@ -31,6 +31,25 @@ references:
 - grp.homs.eg-units-mod-32
 - grp.pgroups.aut-acts-on-frattini-quotient
 - grp.pgroups.units-mod-prime-power
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The text uses that automorphisms of $C_m=\langle x\rangle$ are the maps $x\mapsto x^k$ with $k$ a unit modulo $m$.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: For an abelian $p$-group part 1 gives $\Phi(A)=A^p$, so the text obtains $\Phi(C_9)=\langle x^3\rangle$ and $\Phi(C_8)=\Phi(C_{16})=\langle x^2\rangle$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: For $C_8$ the four automorphisms form a group of order $4$ in which every element squares to the identity, hence it is $C_2\times C_2$.
+- atom: grp.pgroups.units-mod-prime-power
+  capability: apply
+  reason: For $C_{16}$ the units form $\langle -1\rangle\times\langle 5\rangle\cong C_2\times C_4$ by part 3.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The condition $x^k\Phi=x\Phi$ is reduced to $k\equiv1\pmod3$ before $K$ is counted.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: The order of the image is computed as $6/3=2$ from the orders of $\operatorname{Aut}(C_9)$ and $K$.
 annotations:
   technique_note:
   - None from the registry. The automorphism group of a cyclic group is read off [[grp.homs.aut-of-cyclic]],

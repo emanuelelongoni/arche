@@ -22,3 +22,22 @@ references:
 - grp.solvable.hall-existence
 - grp.sylow.no-simple-below-60
 - tech.ask-for-the-converse.false-one-hall-subgroup-is-enough
+requires:
+- atom: grp.solvable.hall-existence
+  capability: read
+  reason: It states that a finite solvable group has a Hall $\pi$-subgroup for every $\pi$, whose converse is being examined.
+- atom: grp.solvable.hall-converse
+  capability: read
+  reason: It states the true stronger converse, that a $p$-complement for every prime $p$ makes a finite group solvable.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: It states that there is no non-abelian simple group below order $60$, the cited fact that lets $A_5$ be the first test case.
+- atom: grp.zoo.a5-subgroups
+  capability: apply
+  reason: It gives the subgroup orders of $A_5$, in particular an $A_4$ of order $12$ but no subgroup of order $20$ or $15$.
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: It shows that $A_5$ has no normal subgroups other than ${e}$ and $A_5$.
+- atom: grp.solvable.simple-solvable-iff-cyclic-prime-order
+  capability: apply
+  reason: With the simplicity of $A_5$, it shows that $A_5$ is not solvable, since its order $60$ is not prime.

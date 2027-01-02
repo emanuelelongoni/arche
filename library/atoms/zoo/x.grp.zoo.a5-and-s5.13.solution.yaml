@@ -23,6 +23,31 @@ references:
 - grp.zoo.s5-normal-subgroups-and-subgroups
 - tech.list-the-possible-kernels
 - x.grp.zoo.symmetric-group-s4.12
+requires:
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: It makes the kernel of a homomorphism out of $A_5$ or $S_5$ a normal subgroup, which is the first restriction used in both counts.
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: It leaves only $A_5$ or $\lbrace e\rbrace$ as kernels of homomorphisms from $A_5$.
+- atom: grp.zoo.s5-normal-subgroups-and-subgroups
+  capability: apply
+  reason: It lists $\lbrace e\rbrace$, $A_5$ and $S_5$ as the normal subgroups of $S_5$, used both for an image of order $60$ and for the kernel $K$.
+- atom: grp.zoo.a5-automorphisms
+  capability: apply
+  reason: It gives $|\mathrm{Aut}(A_5)|=|S_5|=120$, the count of injective homomorphisms from $A_5$ into $S_5$.
+- atom: grp.homs.isomorphic-groups
+  capability: recognise
+  reason: An injective homomorphism from $A_5$ onto $A_5$ is an isomorphism, and the maps $\lbrace 1, -1 \rbrace \to \lbrace e, t \rbrace$ are isomorphisms, so this definition identifies the maps being counted.
+- atom: grp.homs.order-of-image-index
+  capability: apply
+  reason: It makes the image have order $2$ when the kernel is $A_5$, and supports the exclusion of a trivial kernel because $120>60$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: It supplies the sign homomorphism whose composition with the isomorphism $\lbrace 1, -1 \rbrace \to \lbrace e, t \rbrace$ gives each homomorphism with kernel $A_5$.
+- atom: grp.permutations.a5-census
+  capability: apply
+  reason: It gives $15$ elements of order $2$ in $A_5$, one for each possible image generator $t$.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]].'

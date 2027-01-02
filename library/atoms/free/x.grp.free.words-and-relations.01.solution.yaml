@@ -26,6 +26,16 @@ references:
 - grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs
 - grp.zoo.dn-normal-form
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The rule $s r^k s^{-1} = (srs^{-1})^k = r^{-k}$ for every integer $k$ is obtained from $srs^{-1} = r^{-1}$ by conjugating powers.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Reductions such as $r^{-1} = r^4$ with $r^5 = e$ and $s^2 = e$, and the step $r^{-3} r = r^{-2}$, use the laws of exponents.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: In part (c) the inverse of $r^4 s$ is written as $s^{-1} r^{-4}$ using the rule for the inverse of a product.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]].'

@@ -32,6 +32,28 @@ references:
 - grp.linear.stabilisers-on-the-line
 - tech.compute-order-by-orbit-and-stabiliser
 - tech.count-by-successive-choices
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The numerical values $|GL_2(\mathbb{F}_3)| = 48$ and $|GL_3(\mathbb{F}_3)| = 11232$ come from this theorem.
+- atom: lin.pivot.unit
+  capability: apply
+  reason: The determinant test shows that the lower-right block is invertible and that the scalar entry is non-zero.
+- atom: lin.exterior.block-triangular
+  capability: apply
+  reason: The block-triangular determinant rule gives $\det g = \det A$ in the vector case and $\det g = c \det A$ in the line and plane cases.
+- atom: grp.linear.counting-subspaces
+  capability: apply
+  reason: It gives the counts $13$ lines and $13$ planes that appear in the checks.
+- atom: grp.linear.counting-subspaces.proof-orbit-stabiliser-with-a-block-triangular-stabiliser
+  capability: apply
+  reason: The cited proof shows that a matrix fixes $\langle e_1, e_2 \rangle$ exactly when its first two columns have third entry $0$.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: It supplies transitivity on non-zero vectors, lines and planes, which is used in the final orbit checks.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: This formula turns $11232 / 432 = 26$ and $11232 / 864 = 13$ into the stated orbit sizes.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]], [[tech.compute-order-by-orbit-and-stabiliser]] (in the checks, run backwards:

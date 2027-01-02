@@ -11,3 +11,13 @@ source:
   first: 789
   last: 797
 references: []
+requires:
+- atom: grp.free.rank
+  capability: read
+  reason: The condition on the subgroup is that it has rank $3$, so the definition of rank of a free group is needed.
+- atom: grp.free.nielsen-schreier
+  capability: recognise
+  reason: A subgroup of a free group is itself free, which is what allows its rank to be spoken of at all.
+- atom: grp.cosets.index
+  capability: read
+  reason: The assertion concerns a subgroup of index $2$, so the definition of index is needed.

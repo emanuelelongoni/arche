@@ -1,0 +1,44 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$\nu$ is finite'
+- id: B
+  says: '$\mu(A) = 0$ implies $\nu(A) = 0$'
+- id: C
+  says: '$\mu$ is finite'
+lines:
+- says: 'Let $\sigma = \mu + \nu$. On the space $H$ of the functions with $\int g^2\,d\sigma < \infty$ the map $g \mapsto \int g\,d\nu$ is linear and continuous.'
+  uses: [A]
+- says: 'So there is $u \in H$ with $\int g\,d\nu = \int gu\,d\sigma$ for all $g \in H$, by the theorem of Riesz.'
+  uses: [1]
+- says: 'One may take $0 \le u \le 1$, since $0 \le \int_Au\,d\sigma = \nu(A) \le \sigma(A)$ for all $A$.'
+  uses: [2, C]
+- says: 'So $\int g(1 - u)\,d\nu = \int gu\,d\mu$ for all measurable $g \ge 0$, first for bounded ones, then by increasing limits.'
+  uses: [2, 3]
+- says: 'Let $N$ be the set where $u = 1$. With the function that is $1$ on $N$ and $0$ elsewhere this gives $\mu(N) = 0$.'
+  uses: [4]
+- says: 'So $\nu(N) = 0$.'
+  uses: [5, B]
+- says: 'For $A$ outside of $N$ put $g = \frac1{1 - u}$ on $A$ and $0$ elsewhere. This gives $\nu(A) = \int_A\frac u{1 - u}\,d\mu$.'
+  uses: [4]
+- says: 'With $h = \frac u{1 - u}$ outside of $N$ and $h = 0$ on $N$ we have $\nu(A) = \int_Ah\,d\mu$ for all $A$.'
+  uses: [5, 6, 7]
+without:
+  A:
+    instead: '$\nu$ may be infinite'
+    stands: []
+    why: 'Line 1 falls: $\int g\,d\nu$ need not exist for $g$ in $H$.'
+    still: The other lines rest on it. The theorem can be saved in another way, if $X$ is a union of countably many sets on which both are finite.
+    example: 'Let $\mu$ be the length on $[0, 1]$. Let $\nu(A) = 0$ if $\mu(A) = 0$, and $\nu(A) = \infty$ if not. If $h$ is finite everywhere, some set where $h \le m$ has a positive length, and there $\int h\,d\mu$ is finite. So there is no density with finite values.'
+  B:
+    instead: 'there may be sets with $\mu(A) = 0$ and $\nu(A) > 0$'
+    stands: [1, 2, 3, 4, 5, 7]
+    why: Line 6 falls. The set $N$ may carry a part of $\nu$.
+    still: 'Outside of $N$ there is a density. This is Lebesgue’s decomposition.'
+    example: 'Let $\mu$ be the length on $[0, 1]$, and let $\nu(A)$ be $1$ if $\frac12 \in A$ and $0$ if not. Then $u = 1$ at $\frac12$ and $u = 0$ elsewhere.'
+  C:
+    instead: '$\mu$ may be infinite'
+    stands: [1, 2]
+    why: 'Line 3 falls. The function that is $1$ on $A$ lies in $H$ only if $\mu(A)$ is finite. If $A$ is infinite in this sense, nothing is said about it.'
+    still: 'Line 1 needs only that $\nu$ is finite, by the inequality of Cauchy and Schwarz. If $X$ is a union of countably many sets on which $\mu$ is finite, everything can be saved.'
+    example: 'Let $\mu(A)$ be the number of points of a Borel set $A \subseteq [0, 1]$, and let $\nu$ be the length. Then $\mu(A) = 0$ implies $\nu(A) = 0$. Each function in $H$ is $0$ outside of a countable set, so $u = 0$ works in line 2. And there is no density.'

@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.metabelian-group
+  capability: read
+  reason: The question asks to show that $\mathrm{Aff}(F)$ is metabelian, so its defining condition must be understood.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The second part asks for the derived subgroup of $\mathrm{Aff}(F)$, which is the notion being computed.

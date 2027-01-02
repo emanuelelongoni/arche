@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: ring.divisors.matrices
+  capability: read
+  reason: The matrices $R$, $S$ and the block matrices $A\otimes B$ are multiplied to form the generated group.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The four matrices are asked to generate a group whose order and elements are then determined.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question asks for the centre of the generated matrix group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for the number of elements of order $2$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The last request is to identify the generated group up to isomorphism.

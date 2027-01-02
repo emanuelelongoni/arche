@@ -19,3 +19,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The question explicitly asks for the definition of a simple group used in Archē, and part (e) tests the clause is not trivial in that definition.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (a) concerns the trivial group and part (b) a group of prime order, so the definitions of the trivial group and of the order of a group are needed.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (c) asks whether $S_3$ is simple, so the reader must know which group $S_3$ denotes.

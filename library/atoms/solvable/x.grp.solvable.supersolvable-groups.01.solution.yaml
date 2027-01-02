@@ -21,6 +21,31 @@ references:
 - grp.solvable.eg-s4-has-subgroups-of-every-order
 - grp.solvable.p-groups-supersolvable
 - grp.solvable.supersolvable-closure
+requires:
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: The class and centre theorem identifies $I$ and $-I$ as the two elements of the centre $Z(Q_8)$, so the subgroup formed by them lies in the centre.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Both $\langle i \rangle$ and $A_3 \times C_3$ have index $2$, and $A_3$ does too in $S_3$, so the index-two theorem makes them normal.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The data sheet for $S_3$ identifies $A_3$ as the order-$3$ subgroup that is normal in $S_3$.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: The subgroup $\lbrace \pm 1 \rbrace$, lying in the centre of $Q_8$, is normal by the rule for subgroups of the centre.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The subgroup $A_3 \times 1$ and the copy $1 \times A_4$ are read from the coordinate factors of the direct products.
+- atom: grp.solvable.eg-a4-not-supersolvable
+  capability: apply
+  reason: The fact that $A_4$ is not supersolvable is what excludes a prime-order normal series for $C_2 \times A_4$.
+- atom: grp.solvable.supersolvable-closure
+  capability: apply
+  reason: Part 1 of the closure theorem says that a subgroup of a supersolvable group is supersolvable, applied to the copy $1 \times A_4$.
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: A normal series with prime-order factors is in particular one with cyclic factors, so the definition of supersolvable makes $C_2 \times A_4$ supersolvable.
 annotations:
   technique_note:
   - None from the registry. Parts (a) and (b) exhibit a series and check normality term by term; part

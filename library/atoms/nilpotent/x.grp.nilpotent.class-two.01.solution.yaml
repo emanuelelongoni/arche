@@ -19,6 +19,19 @@ references:
 - grp.nilpotent.pair-d4-and-order-27
 - grp.pgroups.class-two-identities
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The products $(-i)(-j)(ij)$ and $i^2 j^2=(-1)(-1)$ in the calculation come from the multiplication rule of $Q_8$.
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: It defines $[a,b]=aba^{-1}b^{-1}$, the commutator notation used for the values $[i,j]$ and $[i^3,j]$.
+- atom: grp.nilpotent.class-two-identities
+  capability: apply
+  reason: Identities 2 and 3 give $[i^3, j]=[i, j]^3$ and $(ij)^n=i^n j^n [j, i]^{n(n-1)/2}$.
+- atom: grp.nilpotent.eg-series-of-small-p-groups
+  capability: apply
+  reason: Its calculation for $Q_8$ shows that $Q_8$ has class $2$ and that its commutators lie in its centre.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

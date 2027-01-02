@@ -16,6 +16,10 @@ solves: x.grp.order.sets-families-multisets.03
 techniques: []
 references:
 - grp.order.image-and-preimage.proof-chase-one-element
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: apply
+  reason: The missing step is justified because $x \in f^{-1}(B)$ means $f(x) \in B$, and its negation is $f(x) \notin B$.
 annotations:
   technique_note:
   - None from the registry. Each step unpacks one definition at the single element $x$; the lesson calls

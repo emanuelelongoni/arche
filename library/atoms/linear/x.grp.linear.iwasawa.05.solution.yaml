@@ -18,6 +18,16 @@ references:
 - grp.cosets.normality-on-generators
 - grp.linear.false-iwasawa-with-any-abelian-subgroup
 - grp.linear.iwasawa.proof-normal-subgroup-times-point-stabiliser
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by $s$ is an automorphism, which gives $s(NA)s^{-1}=(sNs^{-1})(sAs^{-1})$.
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: The product set $NA$ is sent factorwise to the product of the images under conjugation.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $N$ in $G$ and of $A$ in $G_x$, with $s\in G_x$, identifies the two factors in $(sNs^{-1})(sAs^{-1})$ with $N$ and $A$.
 annotations:
   technique_note:
   - None from the registry. The solution conjugates a product of two subgroups factor by factor.

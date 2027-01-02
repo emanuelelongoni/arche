@@ -23,6 +23,22 @@ references:
 - grp.series.chain-conditions
 - grp.series.fitting-lemma
 - tech.iterate-until-the-chain-stabilises
+requires:
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: The proof uses the descending chain condition in (a) and both chain conditions in (b).
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: A non-zero power of $g$ equal to $e$ means that $g$ has finite order, contradicting the assumed infinite order.
+- atom: grp.series.max-forces-subgroups-finitely-generated
+  capability: apply
+  reason: Under the ascending chain condition the whole group $G$ is finitely generated.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: Finitely generated means that $G=\langle g_1,\ldots,g_r\rangle$ for finitely many elements, whose orders then bound $|G|$.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: In the abelian group $G=\langle g_1,\ldots,g_r\rangle$ every element is a product $g_1^{a_1}\cdots g_r^{a_r}$ with integers $a_i$.
 annotations:
   technique_note:
   - '[[tech.iterate-until-the-chain-stabilises]] in (a): a descending chain of subgroups is built from

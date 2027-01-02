@@ -13,3 +13,10 @@ source:
 refutes: grp.actions.false-number-of-conjugates-is-index
 references:
 - grp.actions.eg-reflection-subgroups-of-dihedral
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: It defines the index, which for the trivial subgroup of $C_2$ is $2$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: It defines conjugation of a subgroup, so the trivial subgroup has only itself as a conjugate.

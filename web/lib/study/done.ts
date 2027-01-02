@@ -38,6 +38,8 @@ const fits: Record<Field, (x: unknown) => boolean> = {
   lacks: isTexts,
   began: (x) => x === null || isTime(x),
   ended: (x) => x === null || isTime(x),
+  journey: (x) => x === null || typeof x === "string",
+  places: (x) => isRaw(x) && Object.values(x).every((p) => isRaw(p) && typeof p.title === "string" && typeof p.kind === "string"),
   goal: (x) => x === null || typeof x === "string",
   also: isTexts,
   rest: isTexts,
@@ -63,7 +65,7 @@ export function joinDone(here: Done, papers: Paper[], form: number): Done & { st
   // Which cases a page has drawn is not worth a record: that happens to whoever only reads. Those answered elsewhere count as met.
   const met = Object.fromEntries(Object.entries(here.kept.met).map(([k, v]) => [k, [...v]]));
   const oldest = log.size ? Math.min(...[...log.values()].map((l) => l.at)) : 0;
-  const said: Said = { v: 1, from: null, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, goal: null, also: [], rest: [], turns: null, way: null, grounds: [], fresh: {}, stretch: null, ...here.said, says: { ...here.said?.says }, later: { ...here.said?.later }, set: { ...here.said?.set } };
+  const said: Said = { v: 1, from: null, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, goal: null, journey: null, also: [], rest: [], turns: null, way: null, grounds: [], fresh: {}, stretch: null, ...here.said, says: { ...here.said?.says }, later: { ...here.said?.later }, set: { ...here.said?.set } };
 
   for (const p of papers)
     for (const t of p.things) {

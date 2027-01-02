@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: ring.divisors.matrices
+  capability: read
+  reason: The question concerns powers of an $m\times m$ matrix $A$ over the integers.
+- atom: grp.extensions.elementary-trace-identities
+  capability: read
+  reason: The expressions $\operatorname{tr}(A^p)$ and $\operatorname{tr}(A)$ require the trace as the sum of diagonal entries.
+- atom: nt.division.congruence
+  capability: read
+  reason: The question asks for the congruence $\operatorname{tr}(A^p)\equiv\operatorname{tr}(A)\pmod p$.

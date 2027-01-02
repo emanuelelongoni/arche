@@ -5,6 +5,8 @@ status: draft
 commission: the reading "have-we-found-all" of the inquiry "whole-numbers" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.whole.discriminant.have-we-found-all/checks/
 mathematics: dev.nt.whole.discriminant.have-we-found-all/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: nt.whole.norm-integral, capability: apply}
   - {atom: nt.whole.conjugates, capability: apply}
@@ -102,7 +104,7 @@ $$\omega_1' = \alpha - q\omega_1 = r\omega_1 + x_2\omega_2 + \dots + x_n\omega_n
 is whole as well. Put it in the place of $\omega_1$. This [makes the cell smaller][^smaller] by the factor $r$. By (b) the discriminant is multiplied by $r^2 < 1$, and it is not $0$. So its absolute value is smaller than ours, and this was the least. So there is no such $\alpha$.
 
 [^smaller]: ![smaller]
-  The white cell belongs to $\omega_1$ and $\omega_2$. The green one belongs to $\omega_1'$ and $\omega_2$. It has the same side $\omega_2$, and its height is smaller by the factor $r$.
+  The empty cell belongs to $\omega_1$ and $\omega_2$. The shaded one belongs to $\omega_1'$ and $\omega_2$. It has the same side $\omega_2$, and its height is smaller by the factor $r$.
 
 *Why all have the same discriminant.* Take two integral bases. Each member of one is an integer combination of the other. So there are two integer matrices whose product is the identity. Their determinants are integers with the product $1$, so they are both $1$ or both $-1$. By (b) the discriminant is multiplied by $(\pm1)^2 = 1$.
 
@@ -135,6 +137,8 @@ Did you guess that the integer measures the size of a cell?
 :::
 
 ::drills finer
+
+::live nt-whole/two-numbers
 
 ## Where $-23$ comes from
 
@@ -186,6 +190,8 @@ $$\operatorname{disc}(X^3 + pX + q) = -4p^3 - 27q^2 .$$
 
 ::drills polynomial
 
+::live nt-whole/third-degree show=roots
+
 ## When a square divides
 
 What if the discriminant is divisible by the square of a prime number?
@@ -211,6 +217,8 @@ For $\sqrt3$ only the prime $2$ can divide $f$, because $12 = 2^2 \cdot 3$. Ther
 For $\theta = \sqrt[3]{10}$ the discriminant is $-27 \cdot 10^2 = -2^2 \cdot 3^3 \cdot 5^2$. So $f$ divides $2 \cdot 3 \cdot 5 = 30$. We know a whole number with the denominator $3$, so $3$ divides $f$. Do $2$ and $5$ divide it too? This is the second problem below.
 
 ::drills search
+
+::live nt-whole/third-degree show=search
 
 :::write whole-proof proof | From memory: there is a finest grid
 Let $K$ be a number field of degree $n$. Prove that there are whole numbers $\omega_1, \dots, \omega_n$ in $K$ such that every whole number of $K$ is a combination of them with integer coefficients.

@@ -32,6 +32,25 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.extend-from-a-free-basis
 - tech.identify-a-quotient-by-a-surjection
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: 'The proof begins with the quotient map $q'' : \mathbb{Z}^n \to \mathbb{Z}^n / H''$.'
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It identifies $\mathbb{Z}^n / H$ with $\mathbb{Z}^n / H'$ from the kernel of $q' \circ \alpha$.
+- atom: grp.abelian.aligned-bases
+  capability: apply
+  reason: It supplies the bases $f_1, \dots, f_n$ and the divisors $d_1 \mid \cdots \mid d_k$ for both subgroups.
+- atom: grp.abelian.finitely-generated-invariants-unique
+  capability: apply
+  reason: It forces $n - k = n - k'$ and makes the lists $d_i$ and $d'_i$ greater than $1$ agree.
+- atom: grp.abelian.free-abelian-universal-property
+  capability: apply
+  reason: It produces the homomorphism $\alpha$ with $\alpha(f_i) = f'_i$.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: The inverse homomorphism with $f'_i \mapsto f_i$ shows that $\alpha$ is an automorphism.
 annotations:
   technique_note:
   - '[[tech.identify-a-quotient-by-a-surjection]] (the "if" part), [[tech.extend-from-a-free-basis]], [[tech.distinguish-by-an-invariant]].'

@@ -18,6 +18,16 @@ references:
 - grp.series.length-additive
 - grp.series.refine-to-composition-series
 - x.grp.series.composition-series.13
+requires:
+- atom: grp.series.composition-series
+  capability: apply
+  reason: A composition series has no repeated terms and its suffix from a term $C_p$ is again a composition series of that term.
+- atom: grp.series.refine-to-composition-series
+  capability: apply
+  reason: It bounds the length of any subnormal series without repetition by the length of a composition series, both for the two series in part (a) and for the chain built in part (b).
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: The hypothesis that $S$ is subnormal in $G$ gives a chain from $S$ to $G$, which is appended with $1$ to form a subnormal series of $G$ with $S$ as a term.
 annotations:
   technique_note:
   - None from the registry. Both parts apply the length bound of the theorem on refining to a composition

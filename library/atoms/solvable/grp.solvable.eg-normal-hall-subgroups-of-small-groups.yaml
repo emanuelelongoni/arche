@@ -27,3 +27,31 @@ references:
 - grp.zoo.dn-normal-subgroups
 - grp.zoo.dn-subgroups
 - grp.zoo.s4-normal-series
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The example tests which normal subgroups are Hall subgroups by comparing their orders with their indices.
+- atom: grp.products.complement
+  capability: read
+  reason: The lists give complements of each normal Hall subgroup in the sense of this definition.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: read
+  reason: The $S_3$ case uses the normal subgroup $A_3$ and the three subgroups of order $2$.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: read
+  reason: The $A_4$ case uses the list $1, V_4, A_4$ of normal subgroups.
+- atom: grp.solvable.pair-complements-in-d5-and-a4
+  capability: apply
+  reason: Case 2 of the pair shows that the four subgroups of order $3$ move transitively under $V_4$, so they form one conjugacy class of complements.
+- atom: grp.zoo.s4-normal-series
+  capability: read
+  reason: The $S_4$ case uses the normal subgroups $1, V_4, A_4, S_4$.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: read
+  reason: The $D_n$ case uses that the normal subgroups include the rotation subgroups of every order $k$ dividing $n$.
+- atom: grp.zoo.dn-subgroups
+  capability: read
+  reason: The complements of $N_k$ are recognised from the subgroups $\langle r^k, s r^i \rangle$ of order $2d$ containing a reflection.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A rotation complement of order $2d$ cannot lie in the cyclic rotation group of order $n$ unless $2d$ divides $n$.

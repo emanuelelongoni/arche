@@ -23,6 +23,13 @@ references:
 - grp.foundations.eg-totient-values
 - grp.foundations.totient-multiplicative
 - x.grp.foundations.group-axioms.11
+requires:
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: Each numerical answer applies the product formula over prime powers supplied by that theorem.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: The check that $97$ is prime uses that a composite number has a prime divisor no larger than its square root, which follows from this prime-divisor statement.
 annotations:
   technique_note:
   - None from the registry. The solution factorises and applies the product formula.

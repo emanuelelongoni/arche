@@ -34,6 +34,31 @@ references:
 - grp.free.von-dyck
 - grp.zoo.d4-realisations
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: It states that an assignment extends exactly when every relator has value $e$, and that the resulting homomorphism is onto exactly when the images generate the target.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The powers $x^{12}=e$ and $x^6=x^2\ne e$ in $C_4$ use the order $4$ of its generator.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The products of cycles such as $(1\,2)(1\,2\,3)$ are computed in cycle notation to test the commutator relator and $(uv)^4$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The orders of $(1\,2\,3)$, of transpositions and of the $4$-cycle are used to check the relator values.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: A subgroup of $S_3$ containing a $3$-cycle and a transposition has order divisible by $3$ and by $2$, so it is all of $S_3$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The orders of $S_3$ and $S_4$ give the bounds showing that the images in (c) and (g) are onto and not onto respectively.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: In (f) one needs $\rho^4=e$, $\sigma^2=e$ and $\rho^2\ne e$ for the standard generators of $D_4$.
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: Statement 2 with $n=4$ gives the domain order $8$ for the presentation in (g), so its image cannot be all of $S_4$.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]].'

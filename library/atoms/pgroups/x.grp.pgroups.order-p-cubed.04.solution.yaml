@@ -28,6 +28,22 @@ references:
 - grp.pgroups.subgroups-of-every-order
 - grp.products.internal-semidirect-product
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It describes the subgroups $\langle g^{p^i} \rangle$ of $C_{p^3}$ as a chain with one subgroup of each order.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Its requirement $N \cap Q = \lbrace e \rbrace$ is what rules out a decomposition of $C_{p^3}$ into two non-trivial factors.
+- atom: grp.pgroups.subgroups-of-every-order
+  capability: apply
+  reason: It supplies a subgroup of order $p^2$ in every group of order $p^3$ for part (b).
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It shows that a subgroup of order $p^2$ in a group of order $p^3$ has index $p$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: It supplies the fact that the subgroup of order $p^2$ is abelian.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for (a): the cyclic group is the first place to look for a

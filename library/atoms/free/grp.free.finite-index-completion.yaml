@@ -15,6 +15,22 @@ source:
   last: 310
 references:
 - grp.free.residually-finite
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The theorem is about a finitely generated subgroup $H$ of a free group.
+- atom: grp.free.free-group
+  capability: read
+  reason: The theorem concerns the free group $F = F(X)$ and uses free bases of its subgroups.
+- atom: grp.cosets.index
+  capability: read
+  reason: Both conclusions ask for subgroups $K$ of finite index, with bounds on the index.
+- atom: grp.free.core-graph
+  capability: read
+  reason: The bounds are given in terms of the number of vertices of $\mathrm{Core}(H)$.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The number $\ell(g)$ in statement 2 is the length of the word $g$.
 relations:
 - relation: uses
   target: grp.free.core-graph

@@ -35,3 +35,16 @@ source:
   last: 159
 references:
 - grp.zoo.dn
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: Both cases use $D_n$ with rotation $r$ and reflection $s$ satisfying $s r s^{-1} = r^{-1}$, and list the elements $r^i s$.
+- atom: grp.products.complement
+  capability: read
+  reason: The subgroups of order $2$ outside $R$ are exactly the complements of $R$, and their number is compared.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The question is how many conjugacy classes the complements form under conjugation by $D_n$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The shared explanation passes to $D_n / R = \lbrace e, t \rbrace$ and lets it act on the kernel by inversion.

@@ -19,3 +19,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: All statements are about whether listed permutations generate $S_3$, $S_4$ or $S_5$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The given generators are written in cycle and transposition notation.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Each item asserts or denies that the displayed set generates the corresponding symmetric group.

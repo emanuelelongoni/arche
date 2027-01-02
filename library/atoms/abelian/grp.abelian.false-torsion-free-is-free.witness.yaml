@@ -14,6 +14,16 @@ refutes: grp.abelian.false-torsion-free-is-free
 references:
 - grp.abelian.eg-q-has-no-basis
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The witness is the additive group $\mathbb{Q}$ of rational numbers, so that group must be known.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: The witness first says that $\mathbb{Q}$ is torsion-free, which uses the definition of a torsion-free group.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The relation $cb\cdot(a/b)-ad\cdot(c/d)=0$ is used to show that a basis has at most one element, so the notion of a basis is needed.
 lean:
   path: lean/Arche/Lessons/Sol/First/B04.lean
   declaration: Arche.Lessons.Sol.First.B04.torsion_free_not_free_witness

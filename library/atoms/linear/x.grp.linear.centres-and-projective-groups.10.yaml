@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The group $B_n(F)$ is the group of invertible upper triangular matrices named in part (a).
+- atom: grp.cosets.centre
+  capability: read
+  reason: Both parts ask for the centre of a group.
+- atom: fld.power.one-field
+  capability: read
+  reason: The field $\mathbb{F}_2$ in part (b) is the finite field described there.

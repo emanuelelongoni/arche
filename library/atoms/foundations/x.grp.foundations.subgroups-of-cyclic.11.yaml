@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The term cyclic group describes the group in which the subgroups $A$ and $B$ of coprime orders $r$ and $s$ are considered, so its definition is needed.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The expression $A\vee B$ in the question denotes the join of the two subgroups, so the definition of the join is needed to understand the claim about the order of $A\vee B$.

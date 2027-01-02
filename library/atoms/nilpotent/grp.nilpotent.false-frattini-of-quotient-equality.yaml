@@ -13,3 +13,13 @@ source:
 references:
 - grp.nilpotent.frattini-of-quotient
 - grp.pgroups.frattini-of-subgroups-and-quotients
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Both sides of $\Phi(G/N) = \Phi(G)N/N$ use the Frattini subgroup, so the reader needs the definition of $\Phi$ for these groups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The equality $\Phi(G/N) = \Phi(G)N/N$ is formed in the quotient by the normal subgroup $N$, so the quotient group construction is needed.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The expression $\Phi(G)N/N$ uses the product of the subgroups $\Phi(G)$ and $N$, so the product set of two subgroups is needed.

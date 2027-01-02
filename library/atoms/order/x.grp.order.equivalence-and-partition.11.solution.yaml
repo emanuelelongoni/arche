@@ -26,6 +26,25 @@ references:
 - grp.order.false-union-of-equivalences
 - grp.order.generated-equivalence
 - grp.products.direct-product
+requires:
+- atom: grp.order.generated-equivalence
+  capability: apply
+  reason: Part (a) cites statement 1 of the generated-equivalence theorem for the fact that the intersection of two equivalence relations is an equivalence relation.
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: Parts (b) and (c) specify equivalence relations by their blocks, using that a partition determines an equivalence relation.
+- atom: grp.order.partition
+  capability: read
+  reason: The argument about the union and the composite uses the blocks of set partitions and which pairs lie in the same block.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Parts (c) to (e) verify symmetry, transitivity and the class descriptions against the defining properties of an equivalence relation.
+- atom: grp.order.classes-equal-or-disjoint
+  capability: apply
+  reason: Part (d) uses that $x \sim y$ implies $[x]=[y]$ when it rewrites $[x]\cap Y$ as $[y]\cap Y$.
+- atom: grp.order.binary-relation
+  capability: read
+  reason: Parts (c) and (d) compute pairs in a composite and restrict the relation to $Y$, which uses relations as sets of pairs.
 annotations:
   technique_note:
   - None from the registry. Parts (a), (d) and (e) check the axioms one at a time, and (b) and (c) are

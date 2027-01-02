@@ -20,6 +20,28 @@ techniques:
 references:
 - grp.extensions.maschke
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The computation with pairs $(x,y)$ and with the diagonal and antidiagonal uses the coordinatewise structure of the direct product.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Viewing the additive group as a two-dimensional vector space over the prime field identifies the subgroups of order $p$ as the lines through $0$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The ambient group is abelian, so $\Delta$ and $\nabla$ are normal in $G$ and $0$ is normal in each, which lets these subgroups occur as terms of the series.
+- atom: grp.series.operator-group
+  capability: apply
+  reason: Whether one of these lines is a $\tau$-subgroup is decided by invariance under the operator $\tau$.
+- atom: grp.series.operator-composition-series
+  capability: apply
+  reason: The chains $G>\Delta>0$ and $G>\nabla>0$ are $\tau$-composition series exactly when their terms are $\tau$-subgroups and their factors are $\tau$-simple.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotients $G/\Delta$ and $G/\nabla$ are the groups on which the induced actions of $\tau$ are described.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The identifications of $G/\Delta$ and $G/\nabla$ with the prime field by the displayed maps use the first isomorphism theorem.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]] (the $\tau$-subgroups are the eigenlines of the matrix of $\tau$

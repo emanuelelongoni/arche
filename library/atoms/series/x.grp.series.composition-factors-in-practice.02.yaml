@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The question asks about $G$, and that entry identifies the general linear group over a field and the matrices that belong to it.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The requested order of the centre $Z(G)$ needs the definition of the centre as the elements commuting with all elements of the group.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The question asks for the composition factors with multiplicity and for the composition length, both defined there.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The requested number of composition series of $G$ depends on the definition of a composition series.

@@ -23,6 +23,34 @@ references:
 - grp.series.false-subnormal-series-is-normal-series
 - grp.series.refinement
 - grp.series.schreier-refinement
+requires:
+- atom: grp.series.refinement
+  capability: apply
+  reason: Part (a) uses the defining property of equivalent series to get a bijection of positions and isomorphisms $G_i/G_{i+1}\cong H_{\sigma(i)}/H_{\sigma(i)+1}$.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: The observation that an isomorphism sends a trivial group only to a trivial group rests on the definition of an isomorphism as a product-preserving bijection.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: The proof identifies a chain whose terms are normal in $G$ as a normal series and contrasts subnormal with normal series in the witness.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The proof uses that a subgroup normal in $G$ is normal in every subgroup containing it, and tests a failure of normality by conjugation.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The witness uses $D_4$, its elements $r$ and $s$, and the relation $r s r^{-1} = r^2 s$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The witness forms the subgroups $\langle s \rangle$ and $\langle s, r^2 \rangle$ and checks that $r^2 s$ is not in the first.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Part (d) identifies $K_j/K_{j+1}$ with $(K_j/G_{i+1})/(K_{j+1}/G_{i+1})$ by the third isomorphism theorem.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Part (d) starts from the abelian group $G_i/G_{i+1}$, and a subgroup of an abelian group remains abelian.
+- atom: grp.cosets.quotient-inherits
+  capability: apply
+  reason: The quotient $(K_j/G_{i+1})/(K_{j+1}/G_{i+1})$ of that abelian group is abelian because abelianness passes to a quotient.
 annotations:
   technique_note:
   - None from the registry. Each part reads off a definition or applies an isomorphism theorem once; the

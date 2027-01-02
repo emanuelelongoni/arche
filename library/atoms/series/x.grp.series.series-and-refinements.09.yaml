@@ -21,3 +21,28 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.series.poly-x
+  capability: read
+  reason: The problem is about an arbitrary class of groups $\mathcal{X}$ and uses closure under isomorphism and under subgroups.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The displayed steps concern subnormal series of $N$, of $G/N$ and of $G$, together with their factors.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The step claiming $N_j\trianglelefteq G$ from $N_j\trianglelefteq N$ and $N\trianglelefteq G$ turns on the meaning of normality.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The steps involve the quotient groups $G/N$, $Q_i/Q_{i+1}$ and $M_i/M_{i+1}$.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: The quotient map $\pi:G\to G/N$ and the preimages $M_i=\pi^{-1}(Q_i)$ are used.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: One displayed step asserts that a map into $Q_i/Q_{i+1}$ is a surjective homomorphism with kernel $M_{i+1}$.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: That same step deduces $M_i/M_{i+1}\cong Q_i/Q_{i+1}$ from the surjective homomorphism.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: The assertion that the preimages $M_i=\pi^{-1}(Q_i)$ are subgroups containing $N$, decrease with $i$ and are mapped onto $Q_i$ uses the correspondence along a quotient.

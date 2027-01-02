@@ -44,11 +44,11 @@ neighbours:
       - atom: ring.multiple.derivative
         name: The derivative of a polynomial, in algebra
         how: 'the same rule, with $\varepsilon^2 = 0$ in place of “small”'
-        says: 'Calculate with a new symbol $\varepsilon$ whose square is $0$. Multiply out: $(x + \varepsilon)^n = x^n + n\,x^{n-1}\varepsilon$. So $f(x + \varepsilon) = f(x) + f''(x)\,\varepsilon$ for each polynomial $f$, without any error. This works in every system in which one can add and multiply as usual, also where nothing is near to anything.'
+        says: 'Calculate with a new symbol $\varepsilon$ whose square is $0$. Multiply out: $(x + \varepsilon)^n = x^n + n\,x^{n-1}\varepsilon$. So $f(x + \varepsilon) = f(x) + f''(x)\,\varepsilon$ for each polynomial $f$, without any error. Take $n \ge 1$; a constant has the derivative $0$. The reason: in the product of $n$ brackets $x + \varepsilon$ only the terms with no $\varepsilon$ or one $\varepsilon$ are left, and there are $n$ of the second kind. This works in every commutative ring, also where nothing is near to anything. The link has the rule for $f''$, for coefficients in a field.'
       - atom: ring.differentials.derivation
         name: Derivations
         how: keeps the product rule and forgets the limits
-        says: 'A map $D$ with $D(uv) = u\,D(v) + v\,D(u)$ and $D(u + v) = D(u) + D(v)$. The derivative is one, on the functions that can be differentiated everywhere.'
+        says: 'A map $D$ with $D(uv) = u\,D(v) + v\,D(u)$ and $D(u + v) = D(u) + D(v)$. The derivative is one. It takes the functions on an interval that can be differentiated everywhere to functions on this interval, but $f''$ need not have a derivative itself: for $f(x) = x|x|$ it is $2|x|$. In algebra one also names the elements that $D$ has to send to $0$. Here these are the constants.'
   confused:
     items:
       - atom: ana.deriv.nowhere
@@ -63,13 +63,13 @@ neighbours:
     items:
       - atom: ana.deriv.chain
         name: The chain rule and the product rule
-        says: 'If $g$ has a derivative at $x$ and $f$ has one at $g(x)$, then the slopes are multiplied: $(f \circ g)''(x) = f''(g(x))\,g''(x)$. Here $f \circ g$ means: first $g$, then $f$.'
+        says: 'Let $g$ have a derivative at $x$, and let $f$ be defined on an interval that contains all values of $g$ and have a derivative at $g(x)$. Then the slopes are multiplied: $(f \circ g)''(x) = f''(g(x))\,g''(x)$. Here $f \circ g$ means: first $g$, then $f$.'
       - atom: ana.deriv.mean-value
         name: The mean value theorem
         says: If a function is continuous from one point to another and has a derivative everywhere between them, then its average slope between the two is its slope at some point between them. This leads from single points to whole intervals.
       - atom: ana.deriv.taylor
         name: Taylor's theorem
-        says: 'If one does not want a line but a curve of degree $2$, $3$, and so on, the derivative of the derivative, and so on, say which, as far as they exist. It also says how large the error is.'
+        says: 'If one does not want a line but a curve of degree $2$, $3$, and so on, the derivative of the derivative, and so on, say which, as far as they exist. For the error these numbers at the one point are not enough. The theorem writes it with one derivative more, taken at some place between. If you have a bound for that derivative on the way, you have one for the error.'
 ---
 
 ## How fast are you now?
@@ -104,7 +104,7 @@ In the last line you walk towards the house and then away from it. Just before $
 
 :::note
 ![ring]
-*Unroll the ring.* It is nearly a strip of length $2\pi r$ and width $h$. What this forgets has the area $\pi h^2$.
+*Unroll the ring.* (The strip is drawn shorter than it is.) It is nearly a strip of length $2\pi r$ and width $h$. What this forgets has the area $\pi h^2$.
 :::
 
 Why does the area of a disc grow with the length of its edge? Let the radius grow from $r$ to $r + h$. Then
@@ -113,7 +113,7 @@ $$\pi (r + h)^2 = \pi r^2 + 2 \pi r \cdot h + \pi h^2 .$$
 
 The last term is the error. Divided by $h$ it is $\pi h$, and this tends to $0$. So it does not count, and $2 \pi r$ is the derivative.
 
-This is the move: **near one point put the line in the place of the function, and calculate with the line**. What do two functions do when they are multiplied? Let both have a derivative at $x$. Write $f$ and $g$ for the values at $x$, and $f'$ and $g'$ for the slopes there. Up to errors that are small compared with $h$, the product at $x + h$ is
+This is the move: **near one point put the line in the place of the function, and calculate with the line**. What do two functions do when they are multiplied? Let both be defined on the same interval and have a derivative at $x$. Write $f$ and $g$ for the values at $x$, and $f'$ and $g'$ for the slopes there. Up to errors that are small compared with $h$, the product at $x + h$ is
 
 $$\begin{aligned}
 (f + f'h)(g + g'h) &= fg + (f'g + fg')\,h \\

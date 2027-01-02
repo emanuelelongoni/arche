@@ -25,6 +25,19 @@ references:
 - grp.permutations.cycle-decomposition
 - grp.permutations.order-from-cycle-type
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The sets $A$ and $B$ are the sets of points moved by $\sigma$ and $\tau$, and the pointwise argument uses the definition of fixed and moved points.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The proof works with the subgroups $\langle \sigma \rangle$ and $\langle \tau \rangle$ and their intersection, so it needs that powers of an element form the generated subgroup.
+- atom: grp.foundations.order-of-commuting-product
+  capability: apply
+  reason: It is applied to the commuting elements $\sigma$ and $\tau$ whose cyclic subgroups share only $e$, yielding $|\sigma\tau|=\operatorname{lcm}(|\sigma|,|\tau|)$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It converts the lengths of the two cycles into $|\sigma|=k$ and $|\tau|=l$ in the final formula.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]].'

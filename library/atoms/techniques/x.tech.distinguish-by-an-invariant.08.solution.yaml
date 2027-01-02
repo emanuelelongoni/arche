@@ -30,6 +30,25 @@ references:
 - tech.abelianise.false-trivial-abelianisation-means-trivial
 - tech.define-on-generators-and-check-relations
 - tech.detect-in-a-concrete-model
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group $G=\langle a,b\mid a^2,\ b^3,\ (ab)^5\rangle$ is read in the notation of generators and relators.
+- atom: grp.solvable.abelianisation
+  capability: apply
+  reason: The relations $2a=0$, $3b=0$, $5a+5b=0$ are the relations of the abelianisation $G^{\mathrm{ab}}$ of the presented group.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: It yields that every homomorphism from $G$ to an abelian group factors through the trivial quotient $G^{\mathrm{ab}}$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Since $\alpha^2=e$, $\beta^3=e$ and $(\alpha\beta)^5=e$ in $A_5$, von Dyck gives a homomorphism $G\to A_5$ with $a\mapsto\alpha$ and $b\mapsto\beta$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The model $A_5$ is the alternating group in which the permutations $\alpha=(1\,2)(3\,4)$ and $\beta=(1\,3\,5)$ are taken.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Cycle notation is used to compose $\alpha$ and $\beta$ and to identify $\alpha\beta=(1\,4\,3\,5\,2)$ as a $5$-cycle.
 annotations:
   technique_note:
   - '[[tech.detect-in-a-concrete-model]], with [[tech.define-on-generators-and-check-relations]] to produce

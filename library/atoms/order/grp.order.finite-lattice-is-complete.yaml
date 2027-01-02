@@ -17,3 +17,13 @@ source:
 references:
 - grp.order.false-bounded-lattice-is-complete
 - grp.order.false-meets-suffice
+requires:
+- atom: grp.foundations.poset
+  capability: read
+  reason: The theorem speaks of finite posets and of their greatest and least elements.
+- atom: grp.order.supremum
+  capability: read
+  reason: The hypotheses and conclusions concern infima and suprema of finite subsets and of pairs of elements.
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The claim that a finite poset is a complete lattice, and that a finite lattice has greatest and least elements, uses this definition.

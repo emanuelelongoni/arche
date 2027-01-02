@@ -12,3 +12,13 @@ source:
   last: 407
 references:
 - grp.sylow.existence.proof-embed-in-gl
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The statement is about $GL_n(\mathbb{F}_q)$ and its order, so the general linear group over a finite field must be understood.
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: read
+  reason: The unitriangular group named in the claim is defined among the triangular matrix subgroups, so that definition is needed.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The claim asks whether a Sylow $r$-subgroup can lie in the unitriangular group.

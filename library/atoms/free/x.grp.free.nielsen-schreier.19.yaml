@@ -16,3 +16,25 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The investigation concerns subgroups of $F(a,b)$ and their free bases.
+- atom: grp.cosets.index
+  capability: read
+  reason: The starting objects are subgroups of index $3$ and their three right cosets.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The question records the movement of the three cosets as pairs of permutations.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It asks which of the index-$3$ subgroups are normal.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: It asks which index-$3$ subgroups are conjugate to which.
+- atom: grp.free.schreier-transversal
+  capability: read
+  reason: It asks for a Schreier transversal of one subgroup of each kind.
+- atom: grp.free.schreier-basis
+  capability: read
+  reason: It asks for the free basis that the chosen Schreier transversal gives.

@@ -27,6 +27,25 @@ references:
 - grp.zoo.d4
 - grp.zoo.q8
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: Part (a) starts from the ten subgroups of $D_4$, including $P$ and $Q$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: Part (b) starts from the six subgroups of $Q_8$, namely $\lbrace1\rbrace$, $\lbrace\pm1\rbrace$, $\langle i\rangle$, $\langle j\rangle$, $\langle k\rangle$ and $Q_8$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: An automorphism permutes the two elements of order $4$ of $D_4$ and fixes the unique element of order $2$ in $\langle r\rangle$; in $Q_8$ it fixes $-1$ as the only element of order $2$.
+- atom: grp.zoo.d4-automorphisms
+  capability: apply
+  reason: The automorphism $f_{1,1}$ with $r\mapsto r$ and $s\mapsto rs$ sends $r^js$ to $r^{j+1}s$ and swaps $P$ with $Q$.
+- atom: grp.pgroups.pair-aut-d4-and-aut-q8
+  capability: apply
+  reason: Part (c) uses the lines spanned by $A$, $B$, $C$ and the images of $\operatorname{Aut}(D_4)$ and $\operatorname{Aut}(Q_8)$ on them.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Subgroups containing $\Phi$ correspond to subspaces of $G/\Phi(G)$, and $\alpha(H)=H$ is read from the action on $H/\Phi$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]] in part (c). Parts (a) and (b) test each subgroup against the

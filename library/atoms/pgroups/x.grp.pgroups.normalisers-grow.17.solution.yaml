@@ -50,6 +50,46 @@ references:
 - tech.choose-an-extremal-object
 - tech.climb-by-normalisers
 - tech.frattini-argument
+requires:
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Part (a) begins with a Sylow $p$-subgroup $P$ of $G$, whose existence is supplied there.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The argument supposes $N_G(P)$ is not $G$, later concludes it is, and uses $N_G(H)$ in part (b).
+- atom: grp.sylow.sylow-subgroup
+  capability: recognise
+  reason: It shows that $P$, already a Sylow subgroup of $G$ and lying in $M$, is also a Sylow subgroup of $M$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It supports the step that $P$ has the full $p$-part of the order of $M$ because it already has the full $p$-part of the order of $G$.
+- atom: grp.sylow.frattini-argument
+  capability: apply
+  reason: It gives $G = M N_G(P)$ once $M$ is normal and $P$ is Sylow in $M$.
+- atom: grp.nilpotent.direct-product-of-sylows
+  capability: apply
+  reason: It makes $G$ the direct product of its Sylow subgroups, so every element is uniquely a commuting product of elements from the $P_i$.
+- atom: grp.pgroups.p-group
+  capability: apply
+  reason: It supplies the element-order description used for the $x_i$ and the fact that a finite group is a $p$-group exactly when its order is a prime power.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: It produces the integer $u$ with the required residues modulo the pairwise coprime orders.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Because the $x_j$ commute, it lets $h^u$ be written as the product of their $u$-th powers.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It converts the prescribed congruences for $u$ into the values of the powers of the $x_i$.
+- atom: grp.pgroups.normalisers-grow
+  capability: apply
+  reason: It gives $y$ in $P_i$ that normalises $H_i$ and lies outside $H_i$, which is the normalising element sought.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: For $C_6$ it gives that every subgroup is normal once the group is seen to be abelian.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: '$C_6$ is cyclic, and this theorem makes it abelian.'
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]] (a maximal subgroup above $N_G(P)$) and [[tech.frattini-argument]]

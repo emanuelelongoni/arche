@@ -1,0 +1,21 @@
+- part: Only the ideal counts
+  ask: Why do two lists of polynomials with the same ideal have the same common zeros?
+  say: Where the members of one list are $0$, every combination $g_1f_1 + \cdots + g_kf_k$ is $0$ too. The members of the
+    other list are such combinations.
+- part: The leading coefficients
+  ask: An ideal of integer polynomials contains $X^2$. Why is it not enough to look at this leading coefficient?
+  say: With $X^2$ one removes only terms from degree $2$ on. The ideals $(X^2)$ and $(2, X^2)$ both contain $X^2$, and they
+    differ in the degrees $0$ and $1$. So one has to look at the lower degrees too, and add generators for what is still missing
+    there.
+- part: Always take the lowest
+  ask: How does a game in $R[X]$ become a game in $R$?
+  say: Name missing polynomials, always one of least degree, and suppose that this goes on for ever. The ideals of their leading coefficients stop growing, as $R$ is Noetherian. So $a_{m+1} = \sum r_ia_i$ for some $m$, with a sum over $i \le m$. Then $f_{m+1} - \sum r_iX^{d_{m+1} - d_i}f_i$ was missing too in that move. It is $0$ or has smaller degree, and both are impossible.
+- part: From one variable to many
+  ask: Why is $R[X, Y]$ Noetherian if $R$ is? And what about infinitely many variables?
+  say: $R[X, Y]$ consists of the polynomials in $Y$ with coefficients in $R[X]$, so one uses the theorem twice. With infinitely
+    many variables $(X_1) \subset (X_1, X_2) \subset \cdots$ never stops, if $1 \ne 0$ in $R$. If $1 = 0$, all these rings have only the element $0$ and are Noetherian.
+- part: Finitely many equations say everything
+  ask: Given are infinitely many polynomials in finitely many variables over a Noetherian ring. Why can a finite list for their
+    ideal be chosen among them?
+  say: Each generator is a finite combination of given polynomials. So all generators together use only finitely many of them,
+    and these generate the same ideal.

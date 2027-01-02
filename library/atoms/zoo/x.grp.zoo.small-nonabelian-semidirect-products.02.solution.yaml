@@ -19,6 +19,13 @@ techniques: []
 references:
 - grp.zoo.affine-group-of-fp
 - grp.zoo.euclidean-plane-classification
+requires:
+- atom: grp.zoo.f20
+  capability: read
+  reason: The maps $t_s$ and $m_2$ in $t_s\,m_2\,t_s^{-1}$ are the translation and multiplication maps of the group of affine maps defined there.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion that none of $f, f^2, f^3$ is the identity, while the fourth power is, gives the order $4$ by the definition of the order of an element.
 annotations:
   technique_note:
   - None from the registry. Each part is a direct calculation with the rule for composing maps $x \mapsto cx + k$.

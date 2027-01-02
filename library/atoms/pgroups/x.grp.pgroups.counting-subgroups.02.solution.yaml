@@ -26,9 +26,40 @@ references:
 - grp.pgroups.counting-elements-of-order-p
 - grp.zoo.dn-subgroup-count
 - tech.count-elements-by-order
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It gives the form $r^i s$ of the reflections and the distinct powers $r^i$ of $r$ in $D_n$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The condition $r^{2i}=e$ is equivalent to $n$ dividing $2i$, which leaves $i=0$ and, for even $n$, $i=n/2$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The calculation in $Q_8$ uses its elements, including $1$ and $-1$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The multiplication table shows that $1$ and $-1$ are the elements with square $e$ and that the other six have order $4$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order of a permutation is the least common multiple of its cycle lengths, which identifies $x^2=e$ in $S_4$.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: It supplies the counts of the six transpositions, the three double transpositions and the eight $3$-cycles in $S_4$.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: A $3$-cycle is even, so all eight of them lie in $A_4$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The solution identifies $A_4$ as the even permutations in $S_4$, which makes the $3$-cycles solutions in $A_4$ as well.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'
   related_uses:
-  - Cycle types in [[grp.permutations.conjugacy-is-cycle-type]]; the subgroups of order $2$ of $D_n$ in
-    [[grp.zoo.dn-subgroup-count]]; the count of elements of order $p$ in [[grp.actions.solutions-of-x-to-the-p]].
+  - Cycle types in [[grp.permutations.conjugacy-is-cycle-type]]; the subgroups of order $2$ of $D_n$ in [[grp.zoo.dn-subgroup-count]];
+    the count of elements of order $p$ in [[grp.actions.solutions-of-x-to-the-p]].
+lean:
+  path: lean/Arche/Lessons/EasyPieces/CountingInFourGroups.lean
+  declaration: Arche.Lessons.EasyPieces.CountingInFourGroups.main
+  scope: 'All counts of the text for D_n with n at least 3, Q8, S4 and A4: solutions, elements and subgroups of
+    the orders in question, the divisibilities and congruences, and for which primes each group is a p-group. The
+    derivations of single counts are left to the proof.'

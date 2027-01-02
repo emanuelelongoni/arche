@@ -27,6 +27,10 @@ references:
 - grp.sylow.twice-odd-order
 - tech.act-on-itself-by-translation
 - tech.track-a-parity-invariant
+requires:
+- atom: grp.sylow.twice-odd-order
+  capability: apply
+  reason: Since $90 = 2 \cdot 45$ with $45$ odd, the theorem supplies a normal subgroup of index $2$, hence of order $45$.
 annotations:
   technique_note:
   - None from the registry. The solution applies the theorem on order twice an odd number directly; the

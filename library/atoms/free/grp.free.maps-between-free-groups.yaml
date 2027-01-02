@@ -15,6 +15,25 @@ source:
   first: 176
   last: 184
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The theorem compares the free groups $F(X)$ and $F(Y)$ and the groups $F_m$, $F_n$ built on sets of generators.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: An injective map $\alpha\colon X\to Y$ extends to the homomorphism $\alpha_\ast\colon F(X)\to F(Y)$ used in statement 2.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The statements speak of homomorphisms, their images and kernels.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Statement 2 concludes that $F(X)$ is isomorphic to the subgroup $R = \alpha_\ast(F(X))$.
+- atom: set.size.same-size
+  capability: read
+  reason: Statement 1 compares $\lvert X\rvert$ and $\lvert Y\rvert$ by asking whether there is a surjection.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Statement 3 says that $F_m$ is a quotient of $F_n$, and the last sentence uses the same word quotient.
 relations:
 - relation: contrasts-with
   target: grp.free.conjugates-free-of-infinite-rank

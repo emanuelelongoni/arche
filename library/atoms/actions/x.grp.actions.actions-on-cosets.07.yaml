@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: It supplies the six elements of $S_3$ and the element $(1\,2)$ generating $H=\langle(1\,2)\rangle$ in the calculation.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: It makes $S_3/H$ a left-multiplication action, so its orbits can be asked for.
+- atom: grp.actions.orbit
+  capability: read
+  reason: It says what the orbits of this action on $S_3/H$ are.
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: It defines the double cosets $HgH$ whose sizes are requested.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: It fixes the order $\lvert G\rvert$ against which the size of a double coset is tested for divisibility.

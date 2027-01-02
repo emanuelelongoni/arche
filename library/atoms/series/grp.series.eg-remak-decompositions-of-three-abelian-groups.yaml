@@ -21,3 +21,19 @@ source:
 references:
 - grp.products.eg-aut-of-c4-times-c2
 - grp.series.remak-decompositions-and-central-automorphisms
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The item enumerates all Remak decompositions of $V_4$, $C_2 \times C_4$ and $C_6 \times C_2$, so the definition of such a decomposition is used.
+- atom: grp.series.central-automorphism
+  capability: read
+  reason: The explanation says that every automorphism of these abelian groups is central and applies the theorem about central automorphisms.
+- atom: grp.series.remak-decompositions-and-central-automorphisms
+  capability: apply
+  reason: The orbit statement and the counts $6/2 = 3$, $8/2 = 4$ and $12/4 = 3$ use this theorem and its part 3.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: The first count starts from $|\operatorname{Aut}(V_4)| = 6$ and the two automorphisms keeping the pair of subgroups.
+- atom: grp.products.eg-aut-of-c4-times-c2
+  capability: apply
+  reason: The second count uses $|\operatorname{Aut}(C_2 \times C_4)| = 8$ and the two automorphisms fixing the coordinate subgroups.

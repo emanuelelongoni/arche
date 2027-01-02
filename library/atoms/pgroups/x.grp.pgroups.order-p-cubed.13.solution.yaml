@@ -31,6 +31,34 @@ references:
 - grp.pgroups.order-of-aut-divides
 - tech.count-by-successive-choices
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It identifies the automorphisms of $C_{p^3}$ with powers $x\mapsto x^r$ for units $r$, giving $p^3-p^2$.
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  capability: apply
+  reason: It identifies automorphisms of $C_p^3$ with invertible linear maps of $\mathbb{F}_p^3$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives the number $(p^3-1)(p^3-p)(p^3-p^2)$ of invertible linear maps of $\mathbb{F}_p^3$.
+- atom: grp.pgroups.omega-and-p-th-powers
+  capability: apply
+  reason: It says the elements killed by $p$ in $C_{p^2}\times C_p$ form the subgroup $\Omega_1$ of order $p^2$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: It supplies the unique expression $ia+jb$ with $a=(1,0)$ and $b=(0,1)$ in $C_{p^2}\times C_p$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It determines orders coordinatewise, so the elements of order $p^2$ are the $p^3-p^2$ choices counted for $a'$.
+- atom: grp.cosets.finite-subgroup-product-cardinality
+  capability: apply
+  reason: It gives that $\langle a'\rangle+\langle b'\rangle$ has $p^2\cdot p$ elements once the two cyclic subgroups meet trivially.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: It defines an automorphism as a bijective homomorphism, the property verified for the map $ia+jb\mapsto ia'+jb'$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: It makes the conditions that $a'$ has order $p^2$ and $b'$ has order $p$ necessary for an automorphism.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]; [[tech.count-by-successive-choices]].'

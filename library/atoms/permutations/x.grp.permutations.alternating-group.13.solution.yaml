@@ -34,6 +34,40 @@ references:
 - grp.solvable.sn-not-solvable
 - tech.abelianise
 - tech.write-generators-as-commutators
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The computations rewrite $[x,y]$ using its defining product and use the commutator of cosets in the quotient.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The permutations $(a b)(d e)$ and $(a c)(d e)$ are claimed to be even because each is a product of two transpositions.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The cancellation of $(d e)$ uses that it commutes with the disjoint transpositions $(a b)$ and $(a c)$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: All products such as $(a b)(a c)=(a c b)$ and the listed double transpositions are computed in cycle notation.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The proof works inside $A_n$ and $A_4$, and uses the order $12$ of $A_4$ when forming the quotient.
+- atom: grp.permutations.eg-alternating-a4-not-generated-by-involutions
+  capability: read
+  reason: The closure and self-inverse property of the three non-identity elements of $V$ are the ones recorded in this non-example.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The normality of $V$ rests on conjugation preserving the cycle type $2^2$ inside $S_4$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The coset of $[x,y]$ is identified with the commutator of the cosets in $A_4/V$, using the quotient-group definition.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of order $3$, here $A_4/V$, is cyclic.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The identity $g[x,y]g^{-1}=[gxg^{-1},gyg^{-1}]$ is used to show conjugates of commutators are commutators.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Once all three non-identity elements of $V$ are commutators, the conclusion that the commutators generate $V$ uses the generated-subgroup definition.
 annotations:
   technique_note:
   - '[[tech.write-generators-as-commutators]] in (a): each member of the generating set of $3$-cycles

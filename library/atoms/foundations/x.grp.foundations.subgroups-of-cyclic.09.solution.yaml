@@ -20,6 +20,19 @@ references:
 - grp.foundations.eg-subgroups-of-c30-and-prime-powers
 - grp.foundations.subgroups-of-cyclic
 - lesson.grp.foundations.subgroups
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The number of subgroups of $C_n$ equals the number $\tau(n)$ of positive divisors of $n$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: Writing $n=p_1^{a_1}\cdots p_r^{a_r}$, the divisors are determined by prime exponents $0\le b_i\le a_i$, so $\tau(n)=(a_1+1)\cdots(a_r+1)$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The count $(a_1+1)\cdots(a_r+1)$ is the product of the numbers of choices for the individual prime exponents.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: It states that every integer is a product of primes and that its prime factors are unique, so the divisors of $n=p_1^{a_1}\cdots p_r^{a_r}$ are the products $p_1^{b_1}\cdots p_r^{b_r}$ with $0\le b_i\le a_i$, each occurring once.
 annotations:
   technique_note:
   - None from the registry. The count of subgroups is turned into a count of divisors and computed from the factorisation.

@@ -14,3 +14,19 @@ refutes: grp.pgroups.false-maximal-subgroups-prime-index
 references:
 - grp.pgroups.false-converse-of-lagrange
 - grp.pgroups.maximal-subgroups
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The subgroup $C$ sits inside $A_4$ and has order $3$, so you need the definition and order of $A_4$ to get index $4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem turns containment of $C$ into the possibilities $6$ or $12$ for the order of a strictly larger subgroup of $A_4$.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: The fact that $A_4$ has no subgroup of order $6$ rules out the only proper order that could occur between $C$ and $A_4$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Once the subgroup of order $6$ is excluded, $C$ is maximal by the definition that no subgroup lies strictly between it and $A_4$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The counterexample is made by reading the index of $C$ in $A_4$ as $4$, which is not prime.

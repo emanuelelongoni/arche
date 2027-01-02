@@ -1,0 +1,107 @@
+owner: grp.zoo.s4-cube
+piles:
+- name: translate
+  title: Translate
+  show: 2
+  place: after the examples of the move
+  note: '*From the cube to four things and back.* The table is the dictionary.'
+  items:
+  - id: grp.zoo.s4-cube/two-half-turns
+    marks:
+      purpose: product-of-two-edge-half-turns
+      capability: apply
+      about:
+      - grp.zoo.s4-cube
+      needs: []
+      world: cube
+      load: 2
+      belief: Two half turns about axes through edges always give a half turn.
+    form: numbers
+    question: Two half turns about axes through the middles of edges exchange the diagonals $1, 2$ and the diagonals $2, 3$. Do one after the other. The result is a rotation. By how many degrees does it turn, taken between $0$ and $180$, and how many diagonals does it keep?
+    rows:
+    - Degrees
+    - Diagonals kept
+    answer:
+    - 120
+    - 1
+    explanation: $(1\,2)(2\,3) = (1\,2\,3)$ is a cycle of three. It keeps the fourth diagonal, and that is the axis.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.zoo.s4-cube/commute
+    marks:
+      purpose: rotations-that-commute
+      capability: select
+      about:
+      - grp.zoo.s4-cube
+      needs: []
+      world: cube
+      load: 3
+      belief: Rotations about different axes never commute.
+    form: choice
+    many: true
+    question: Which pairs of rotations of the cube give the same result in both orders?
+    options:
+    - two half turns about two axes through faces
+    - two turns by $90°$ about two different axes through faces
+    - the half turns that exchange the diagonals $1, 2$ and the diagonals $3, 4$
+    - the half turns that exchange the diagonals $1, 2$ and the diagonals $2, 3$
+    answer:
+    - 0
+    - 2
+    notes:
+    - 'As permutations: $(1\,2)(3\,4)$ and $(1\,3)(2\,4)$.'
+    - One order gives a cycle of three and the other order a different one.
+    - Their axes are at a right angle.
+    - $(1\,2)(2\,3)$ and $(2\,3)(1\,2)$ are inverse to each other and not equal.
+    explanation: Translate into permutations. Exchanges without a common diagonal commute.
+    lean:
+      status: open
+      scope: To be written.
+- name: conditions
+  title: Other solids
+  show: 2
+  place: after the brick
+  note: '*Count rotations and count things.* The two numbers must agree.'
+  items:
+  - id: grp.zoo.s4-cube/octahedron
+    marks:
+      purpose: octahedron-faces
+      capability: recognise
+      about:
+      - grp.zoo.s4-cube
+      needs: []
+      world: octahedron
+      load: 2
+      belief: A solid with other faces has another group.
+    form: yesno
+    question: A regular octahedron has four pairs of opposite faces. Can one rotate it so that two of these pairs change places and the other two pairs stay where they are?
+    answer: true
+    explanation: The four pairs belong to the four long diagonals of a cube, and every permutation of these occurs.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.zoo.s4-cube/brick
+    marks:
+      purpose: rotations-of-a-square-brick
+      capability: apply
+      about:
+      - grp.zoo.s4-cube
+      needs: []
+      world: brick with a square top
+      load: 2
+      belief: Four diagonals always give 24 permutations.
+    form: numbers
+    question: A brick has a square top and is higher than it is wide. It has four long diagonals.
+    rows:
+    - Rotations that carry it to itself
+    - Permutations of the diagonals that these make
+    - Permutations of the diagonals that no rotation makes
+    answer:
+    - 8
+    - 8
+    - 16
+    explanation: There are four turns about the long axis and four half turns that exchange top and bottom. Different ones make different permutations, since they are among the rotations of a cube if one stretches the brick.
+    lean:
+      status: open
+      scope: To be written.

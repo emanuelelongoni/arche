@@ -30,3 +30,13 @@ source:
   first: 96
   last: 119
 references: []
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The question whether every element of $\mathbb{Z}^2$ is an integer combination in exactly one way is precisely the notion of a basis in a free abelian group.
+- atom: grp.abelian.index-is-determinant
+  capability: apply
+  reason: The determinant $1$ of the first pair and determinant $2$ of the second are read as basis index $1$ and index $2$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The first case says the integer combinations of the second pair form a subgroup of index $2$, so the index of a subgroup must be known.

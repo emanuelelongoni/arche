@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The statements in (a), (c) and (d) are about the groups $GL_n(\mathbb{F}_2)$ and $GL_2(\mathbb{F}_4)$, $GL_3(\mathbb{F}_4)$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: Each comparison uses the subgroup $SL_n(F)$ cut out by the determinant.
+- atom: grp.cosets.index
+  capability: read
+  reason: Statement (b) assumes that $SL_n(F)$ has index $2$ in $GL_n(F)$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Parts (c) and (d) ask whether a subgroup product is an internal direct product.

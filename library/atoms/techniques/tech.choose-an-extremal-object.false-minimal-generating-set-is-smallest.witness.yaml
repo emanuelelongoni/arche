@@ -14,6 +14,13 @@ refutes: tech.choose-an-extremal-object.false-minimal-generating-set-is-smallest
 references:
 - grp.classification.order-up-to-7
 - grp.pgroups.false-minimal-generating-sets-same-size
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The inclusion $g^3 (g^2)^{-1}=g$ is used to show that $\langle S\rangle$ contains $g$ and hence all of $C_6$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Because $C_6=\langle g\rangle$ has six elements, the listed subgroups $\langle g^2\rangle$ and $\langle g^3\rangle$ are proper.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B37.lean
   declaration: Arche.Lessons.Sol.L8.B37.minimal_generating_set

@@ -31,6 +31,19 @@ references:
 - tech.do-linear-algebra-over-fp
 - tech.do-linear-algebra-over-fp.eg-rank-of-a-free-group
 - x.tech.abelianise.11
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The space $V=F/F'F^2$ is a quotient group, so the images of words can be read in it.
+- atom: tech.do-linear-algebra-over-fp.eg-rank-of-a-free-group
+  capability: apply
+  reason: It identifies $F/F'F^2$ with $\mathbb{F}_2^3$ and sends $a,b,c$ to $e_1,e_2,e_3$ by exponent sums modulo $2$.
+- atom: grp.cosets.quotient-inherits
+  capability: apply
+  reason: If the three elements generated $F$, their images would generate $V$; instead the images span only a proper subspace.
+- atom: lin.bases.dependent
+  capability: apply
+  reason: The images $e_1+e_2$, $e_2+e_3$, $e_1+e_3$ have sum $0$, so one is redundant and their span has dimension at most $2$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]]; [[tech.abelianise]] only in the side remark on the abelianisation

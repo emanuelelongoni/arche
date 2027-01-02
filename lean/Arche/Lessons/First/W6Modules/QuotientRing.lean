@@ -76,7 +76,8 @@ section
 variable {M : Type v} [AddCommGroup M] [Module R M] [sM : Module (R ⧸ I) M]
   {N : Type w} [AddCommGroup N] [Module R N] [sN : Module (R ⧸ I) N]
 
-/-- Step 2, linear maps. `r` and `r + I` act by the same map. -/
+/-- Step 2, linear maps. The actions on `M` and on `N` are compatible, so on each of them `r` and `r + I`
+act by the same map. -/
 theorem linear_iff (hM : Compatible I M ‹_› sM) (hN : Compatible I N ‹_› sN) (f : M → N) :
     IsLinearMap R f ↔ IsLinearMap (R ⧸ I) f := by
   have eM : ∀ (r : R) (m : M), Ideal.Quotient.mk I r • m = r • m := hM
@@ -116,7 +117,8 @@ omit [I.IsTwoSided] in
 def product : Submodule R M := Submodule.span R {x | ∃ a ∈ I, ∃ m : M, x = a • m}
 
 omit [I.IsTwoSided] in
-/-- Step 3. `a(m + IM) = am + IM = 0`. -/
+/-- Step 3. For `a ∈ I` and `m ∈ M`, `am` belongs to the set that generates `IM`, so
+`a(m + IM) = am + IM = 0`. -/
 theorem quotient_killed : Kills I (M ⧸ product I M) := by
   intro a ha x
   obtain ⟨m, rfl⟩ := Submodule.Quotient.mk_surjective _ x
@@ -126,14 +128,14 @@ theorem quotient_killed : Kills I (M ⧸ product I M) := by
 variable {M} {N : Type w} [AddCommGroup N] [Module R N]
 
 omit [I.IsTwoSided] in
-/-- Step 3. The kernel of `f` contains the generators of `IM`, and hence `IM`. -/
+/-- Step 3. If `I` kills `N`, the kernel of `f` contains the generators of `IM`, and hence `IM`. -/
 theorem le_kernel (hN : Kills I N) (f : M →ₗ[R] N) : product I M ≤ LinearMap.ker f := by
   apply Submodule.span_le.mpr
   rintro _ ⟨a, ha, m, rfl⟩
   exact LinearMap.mem_ker.mpr ((map_smul f a m).trans (hN a ha (f m)))
 
 omit [I.IsTwoSided] in
-/-- Step 3. If `m - m' ∈ IM`, then `f m = f m'`. -/
+/-- Step 3. If `I` kills `N` and `m - m' ∈ IM`, then `f m = f m'`. -/
 theorem same_value (hN : Kills I N) (f : M →ₗ[R] N) (m m' : M)
     (h : (Submodule.Quotient.mk m : M ⧸ product I M) = Submodule.Quotient.mk m') :
     f m = f m' := by
@@ -141,7 +143,7 @@ theorem same_value (hN : Kills I N) (f : M →ₗ[R] N) (m m' : M)
   exact sub_eq_zero.mp ((map_sub f m m').symm.trans hk)
 
 omit [I.IsTwoSided] in
-/-- Step 3. The map `m + IM ↦ f m` is well defined, linear, and the only one. -/
+/-- Step 3. If `I` kills `N`, the map `m + IM ↦ f m` is well defined, linear, and the only one. -/
 theorem factor (hN : Kills I N) (f : M →ₗ[R] N) :
     ∃! g : (M ⧸ product I M) →ₗ[R] N, ∀ m, g (Submodule.Quotient.mk m) = f m := by
   let F : M ⧸ product I M → N :=

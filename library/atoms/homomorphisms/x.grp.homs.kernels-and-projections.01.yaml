@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.cn
+  capability: read
+  reason: It gives the residues $\mathbb{Z}/18\mathbb{Z}$ and reduction modulo $18$ on which $f(a)=\bar a$ is defined.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The problem asks for each subgroup of $\mathbb{Z}/18\mathbb{Z}$ and for images of the subgroups $m\mathbb{Z}$.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: It supplies the meaning of the preimage of a subgroup under $f$ and of $f(8\mathbb{Z})$, $f(12\mathbb{Z})$, $f(15\mathbb{Z})$.

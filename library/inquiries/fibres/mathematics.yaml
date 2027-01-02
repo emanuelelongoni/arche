@@ -1,0 +1,73 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: one-fair-die
+  place: 'The law "One fair die is enough", try crooked'
+  claim: 'Let $n \ge 1$, let $X$ be uniformly distributed on the remainders modulo $n$ and $Y$ a random remainder modulo $n$ that is independent of $X$. Then $X + Y$ is uniformly distributed and independent of $Y$.'
+  lean: {status: open}
+- id: two-unfair
+  place: 'Try twounfair'
+  claim: 'If $X$ takes $0$ and $3$ with the chance $\frac12$ each, $Y$ takes $1, 2, 3$ with the chance $\frac13$ each, and they are independent, then $X + Y$ is uniformly distributed modulo $6$. If $X$ and $Y$ are independent and take only the values $0$ and $1$, and $X + Y$ is even with the chance $\frac12$, then $X$ or $Y$ is uniformly distributed on $\{0, 1\}$.'
+  lean: {status: open}
+- id: rules-that-respect-products
+  place: 'The law "Rules that respect products", try squares'
+  claim: 'Let $f: G \to H$ be a homomorphism of groups, $G$ finite. For each $y$ in the image, the number of $x$ with $f(x) = y$ is the number of $x$ with $f(x) = 1$.'
+  lean: {status: open}
+- id: tables-by-determinant
+  place: 'Try tables'
+  claim: 'Let $p$ be a prime. Of the $p^4$ tables $a, b, c, d$ modulo $p$, exactly $p^3 - p$ have $ad - bc = t$ for each $t \ne 0$, and $p^3 + p^2 - p$ have $ad - bc = 0$.'
+  lean: {status: open}
+- id: circles-modulo-p
+  place: 'Try circle, and the passage after it'
+  claim: 'Let $p$ be an odd prime. If $-1$ is a square modulo $p$, then $x^2 + y^2 = c$ has $p - 1$ solutions modulo $p$ for each $c \ne 0$ and $2p - 1$ for $c = 0$. If it is not, these numbers are $p + 1$ and $1$.'
+  lean: {status: open}
+- id: more-than-half
+  place: 'Try morethanhalf'
+  claim: 'Let $S$ be a subset of a finite group $G$ with $2|S| > |G|$. Then every element of $G$ is a product $xy$ with $x, y$ in $S$.'
+  lean: {status: open}
+- id: three-with-a-coin
+  place: 'Try three'
+  claim: 'For no $k$ is there a map from the rows of $k$ coin tosses to a set with three elements such that each element has the same number of rows.'
+  lean: {status: open}
+- id: wrong-shuffle
+  place: 'Try naive'
+  claim: 'For $n > 2$, $n!$ does not divide $n^n$. So if for $i = 1, \dots, n$ in turn the places $i$ and $j_i$ are exchanged, with $(j_1, \dots, j_n)$ uniformly distributed on $\{1, \dots, n\}^n$, the resulting permutation is not uniformly distributed. For $n = 3$ three permutations come from $5$ of the $27$ rows and three from $4$.'
+  lean: {status: open}
+- id: right-shuffle
+  place: 'Try right'
+  claim: 'If for $i = 1, \dots, n$ in turn the places $i$ and $j_i$ are exchanged, where $i \le j_i \le n$, then each permutation of $n$ things comes from exactly one row $(j_1, \dots, j_n)$.'
+  lean: {status: open}
+- id: average-of-a-moved-set
+  place: 'The law "The average of a moved set", try discs'
+  claim: 'Let a finite group $G$ act transitively on a finite set $X$, $X$ not empty, and let $A, B \subseteq X$. Then $\frac1{|G|}\sum_{g \in G}|gA \cap B| = \frac{|A||B|}{|X|}$.'
+  lean: {status: open}
+- id: jailer
+  place: 'The law "The jailer''s board", try four, try impossible'
+  claim: 'Let $n \ge 1$. There is a map $f$ from the subsets of $\{0, \dots, n - 1\}$ to $\{0, \dots, n - 1\}$ such that for every subset $S$ and every $k$ there is a $j$ for which $f$ takes the value $k$ at the symmetric difference of $S$ and $\{j\}$, exactly if $n$ is a power of $2$. For every such $f$ each value is taken $\frac{2^n}n$ times.'
+  lean: {status: open}
+- id: caught-half
+  place: 'Try half'
+  claim: 'Let $D$ be a table of real numbers with $n$ columns that is not $0$. Then $Dx = 0$ for at most $2^{n-1}$ of the $2^n$ columns $x$ with the entries $0$ and $1$.'
+  lean: {status: open}
+- id: three-quarters
+  place: 'Try commute'
+  claim: 'If more than three quarters of the elements of a finite group satisfy $x^2 = 1$, the group is commutative. In the group of the symmetries of a square exactly three quarters do.'
+  lean: {status: open}
+- id: round-a-corner
+  place: 'Try corner'
+  claim: 'Let $f$ be a homomorphism from the remainders modulo $n$ to an abelian group and let $g$ differ from $f$ at a share of at most $\delta$ of the $n$ places. Then for each $x$ the equation $g(x + r) - g(r) = f(x)$ fails for a share of at most $2\delta$ of all $r$. If a result is wrong with a chance of at most $\frac15$, then at least five of nine independent ones are wrong with a chance of less than $\frac1{50}$.'
+  lean: {status: open}
+- id: last-seat
+  place: 'Try seat'
+  claim: 'Let $n \ge 2$ people with the numbers $1, \dots, n$ sit down in this order on seats $1, \dots, n$. The first takes a uniformly random seat, each other one the seat with his or her number if it is free and otherwise a uniformly random free seat. The last person sits on the seat $n$ with the chance $\frac12$.'
+  lean: {status: open}
+- id: sums-of-subsets
+  place: 'Try sums'
+  claim: 'Let $p$ be a prime and $0 < k < p$. For each remainder $r$ exactly $\frac1p\binom pk$ of the subsets of $\{0, \dots, p - 1\}$ with $k$ elements have a sum that leaves $r$ on division by $p$.'
+  lean: {status: open}
+- id: one-good-beginning
+  place: 'Try cycle'
+  claim: 'Let $n \ge 0$, and let a ring of $2n + 1$ numbers consist of $n + 1$ times $1$ and $n$ times $-1$. There is exactly one place from which all sums of $1, 2, \dots, 2n + 1$ consecutive numbers are positive. So there are $\frac1{2n+1}\binom{2n+1}n$ rows of $n$ times $1$ and $n$ times $-1$ all of whose initial sums are at least $0$.'
+  lean: {status: open}
+- id: orange
+  place: 'Try orange'
+  claim: 'The part of the unit sphere with $a \le z \le b$, where $-1 \le a \le b \le 1$, has the area $2\pi(b - a)$.'
+  lean: {status: open}

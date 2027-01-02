@@ -1,0 +1,113 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: crossed-pairs
+  place: 'The law "Rungs and crossed pairs", try nobody, try fewest'
+  claim: 'The least number of transpositions $(i\ i+1)$ whose product is a given permutation of $\{1, \dots, n\}$ is its number of inversions.'
+  lean: {status: open}
+- id: half-cannot-occur
+  place: 'Try unfair'
+  claim: 'Exactly $60$ of the permutations of five points are products of exactly $100$ transpositions of the form $(i\ i+1)$.'
+  lean: {status: open}
+- id: join-or-split
+  place: 'The law "Join or split", try join'
+  claim: 'Let $\sigma$ be a permutation of a finite set and $x \ne y$. The cycles of $\sigma (x\ y)$ are those of $\sigma$, except that the cycles of $x$ and $y$ are joined to one if they are different, and that the cycle is split into two if they are the same.'
+  lean: {status: open}
+- id: opposite-order
+  place: 'Try twoways'
+  claim: 'The permutation $i \mapsto n + 1 - i$ of $\{1, \dots, n\}$ has $\frac{n(n-1)}2$ inversions, and the least number of transpositions whose product it is, is $\lfloor \frac n2 \rfloor$.'
+  lean: {status: open}
+- id: trees-make-rings
+  place: 'The law "Trees make rings", try anyorder'
+  claim: 'Let $t_1, \dots, t_{n-1}$ be transpositions of $n \ge 1$ points. Their product is an $n$-cycle if and only if the graph with these $n - 1$ edges is connected.'
+  lean: {status: open}
+- id: shortest-ways
+  place: 'The law "Shortest ways", try shortestways'
+  claim: 'For $n \ge 2$ each $n$-cycle in $S_n$ is a product $t_1 \cdots t_{n-1}$ of transpositions for exactly $n^{n-2}$ tuples $(t_1, \dots, t_{n-1})$.'
+  lean: {status: open}
+- id: star
+  place: 'Try star'
+  claim: 'Each $n$-cycle in $S_n$ is a product of the transpositions $(1\ 2), \dots, (1\ n)$, each used once, in exactly one order.'
+  lean: {status: open}
+- id: one-helper
+  place: 'Try oneoutsider'
+  claim: '$(1\ 2)$ is not a product of different transpositions out of $(1\ 3)$ and $(2\ 3)$.'
+  lean: {status: open}
+- id: two-helpers
+  place: 'The law "Two helpers", try helpers'
+  claim: 'Let $\sigma$ be a permutation of $\{1, \dots, n\}$ with $m$ points that are not fixed, in $r$ cycles. Then $\sigma$, as a permutation of $\{1, \dots, n + 2\}$, is a product of $m + 2r$ different transpositions if $r$ is even and of $m + 2r + 1$ if $r$ is odd, each of which contains $n + 1$ or $n + 2$.'
+  lean: {status: open}
+- id: two-rounds
+  place: 'The law "Two rounds are enough", try polygon, try stilltwo'
+  claim: 'Every permutation $\sigma$ of a set, finite or not, is a product $\sigma = vu$ with $u^2 = v^2 = 1$.'
+  lean: {status: open}
+- id: n-mirrors
+  place: 'Try howmany'
+  claim: 'For $n \ge 3$ and an $n$-cycle $c$ in $S_n$ there are exactly $n$ pairs $(u, v)$ in $S_n$ with $u^2 = v^2 = 1$ and $vu = c$.'
+  lean: {status: open}
+- id: way-back
+  place: 'Try backwards'
+  claim: 'If $u^2 = v^2 = 1$ in a group and $c = vu$, then $ucu = c^{-1}$.'
+  lean: {status: open}
+- id: only-even-rings
+  place: 'The law "Only even rings", try evenrings'
+  claim: 'For even $n \ge 2$ exactly $\left(\prod_{i=1}^{n/2} (2i - 1)\right)^2$ permutations in $S_n$ have only cycles of even length, and this number divided by $n!$ is $\binom n{n/2} 2^{-n}$.'
+  lean: {status: open}
+- id: double-of-a-ring
+  place: 'The law "The double of a ring", try halves'
+  claim: 'The square of an $n$-cycle is an $n$-cycle if $n$ is odd, and has two cycles of length $\frac n2$ if $n$ is even. A permutation of a finite set is a square if and only if for each even $l$ its number of cycles of length $l$ is even.'
+  lean: {status: open}
+- id: thirteen-cards
+  place: 'Try thirteen'
+  claim: 'Let the permutation of $\{1, \dots, 13\}$ be the cycle $(1\ 8\ 4\ 7\ 13\ 5\ 9\ 2\ 12\ 3\ 6\ 11\ 10)$. There is exactly one permutation whose square it is, namely its seventh power.'
+  lean: {status: open}
+- id: ten-halves
+  place: 'The text after try thirteen'
+  claim: 'Exactly ten permutations of four points have the square $1$.'
+  lean: {status: open}
+- id: longest-way-back
+  place: 'The text before try powers'
+  claim: 'The largest order of an element of $S_{52}$ is $180180$.'
+  lean: {status: open}
+- id: prime-powers
+  place: 'Try powers'
+  claim: 'If a permutation of $n$ points has the order $M > 1$, there is a permutation of $n$ points of the order $M$ whose cycles of length larger than $1$ have lengths that are powers of different primes.'
+  lean: {status: open}
+- id: eight-rounds
+  place: 'Try fifteen'
+  claim: 'There are $15$ partitions of six points into pairs. For each of them exactly $8$ others have no pair in common with it.'
+  lean: {status: open}
+- id: six-schedules
+  place: 'Try schedules'
+  claim: 'There are exactly six sets of five partitions of six points into pairs in which each pair of points occurs once. Any two different ones have exactly one partition in common.'
+  lean: {status: open}
+- id: three-swaps
+  place: 'The law "Six things and six schedules", try trade'
+  claim: 'The action of $S_6$ on these six sets is faithful, and each transposition acts on them as a product of three disjoint transpositions.'
+  lean: {status: open}
+- id: only-six
+  place: 'Try onlysix'
+  claim: 'If $k \ge 2$ and $n \ge 2k$ and the number of products of $k$ disjoint transpositions in $S_n$ is $\frac{n(n-1)}2$, then $n = 6$ and $k = 3$.'
+  lean: {status: open}
+- id: endless-half
+  place: 'Try endlesshalf'
+  claim: 'A permutation of a set with exactly one infinite cycle is not a square. A permutation of a set whose cycles are exactly two infinite ones is a square.'
+  lean: {status: open}
+- id: no-memory
+  place: 'The law "No memory", try nosign'
+  claim: 'Let $X$ be an infinite set. There is no homomorphism from the group of all permutations of $X$ to $\{1, -1\}$ that sends the transpositions to $-1$.'
+  lean: {status: open}
+- id: take-out-and-insert
+  place: 'Try insert'
+  claim: 'The least number of moves, each of which takes one entry of a finite list of different numbers out and inserts it anywhere, after which the list is increasing, is the length of the list minus the length of a longest increasing sublist.'
+  lean: {status: open}
+- id: footrule
+  place: 'Try moved'
+  claim: 'For a permutation $\pi$ of $\{1, \dots, n\}$, $\sum_i |\pi(i) - i|$ is at most twice the number of inversions of $\pi$.'
+  lean: {status: open}
+- id: turnround
+  place: 'Try turnround'
+  claim: 'For permutations $a, b$ of a finite set, $ab$ and $ba$ have the same cycle type.'
+  lean: {status: open}
+- id: pancakes
+  place: 'Try pancakes'
+  claim: 'Let $n \ge 4$. Every permutation of $\{1, \dots, n\}$ becomes the identity by at most $2n - 3$ reversals of initial segments, and there is one that needs at least $n$.'
+  lean: {status: open}

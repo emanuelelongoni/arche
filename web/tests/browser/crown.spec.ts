@@ -85,7 +85,7 @@ test("the way back from a reading leads to where it stands", async ({ page }) =>
   await link.click();
   await expect(page).toHaveURL(new RegExp(href.replaceAll(".", "\\.")));
   await page.getByRole("link", { name: "Map", exact: true }).click();
-  await expect(said(page).getByRole("heading", { level: 2 })).toHaveText("Uniform fibres");
+  await expect(said(page).getByRole("heading", { level: 2 })).toHaveText("Equally often");
 });
 
 test("the arrow keys go from inquiry to inquiry", async ({ page }) => {

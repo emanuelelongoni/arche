@@ -1,0 +1,101 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: period-is-an-order
+  place: 'The law "The period is an order", try period'
+  claim: 'Let $n > 1$ be coprime to $10$ and $m$ a whole number with $0 < m < n$ coprime to $n$. The decimal digits of $\frac mn$ are purely periodic, and their least period is the order of $10$ modulo $n$.'
+  lean: {status: open}
+- id: rings-of-digits
+  place: 'Try rotate, try sizes'
+  claim: 'Let $p$ be a prime other than $2$ and $5$. The periods of $\frac mp$ and $\frac{m''}p$ with $0 < m, m'' < p$ are cyclic shifts of each other if and only if $m''$ is $m$ times a power of $10$ modulo $p$. The length of the period divides $p - 1$. It is $1$ only for $3$, $2$ only for $11$, $3$ only for $37$, $4$ only for $101$, $5$ only for $41$ and $271$, and $6$ only for $7$ and $13$.'
+  lean: {status: open}
+- id: two-halves
+  place: 'The law "Two halves", try halves'
+  claim: 'Let $p$ be a prime other than $2$ and $5$ and $0 < m < p$, and let the least period of $\frac mp$ have $2k$ digits. If $A$ and $B$ are the numbers formed by its first and last $k$ digits, then $A + B = 10^k - 1$.'
+  lean: {status: open}
+- id: three-thirds
+  place: 'Try thirds'
+  claim: 'With a period of $3k$ digits and its thirds $A, B, C$, the sum $A + B + C$ is $10^k - 1$ or $2(10^k - 1)$.'
+  lean: {status: open}
+- id: factors-in-steps
+  place: 'The law "Factors come in steps", try sixhundred'
+  claim: 'If $p$ and $q$ are primes and $q$ divides $2^p - 1$, then $q \equiv 1 \bmod p$. If the prime $q$ divides $2^{32} + 1$, then $q \equiv 1 \bmod 64$. And $641$ divides $2^{32} + 1$.'
+  lean: {status: open}
+- id: how-often
+  place: 'Try oldprimes'
+  claim: 'Let $q$ be a prime other than $2$ and $5$, $d$ the order of $10$ modulo $q$ and $m \ge 1$. If $q$ divides $10^d - 1$ exactly $v$ times and $m$ exactly $w$ times, it divides $10^{dm} - 1$ exactly $v + w$ times.'
+  lean: {status: open}
+- id: every-length
+  place: 'The law "Every length", try everylength'
+  claim: 'For every $k \ge 1$ there is a prime $q$ other than $2$ and $5$ such that the order of $10$ modulo $q$ is $k$.'
+  lean: {status: open}
+- id: nineteen-ones
+  place: 'The text after try everylength'
+  claim: '$\frac{10^{19} - 1}9$ is a prime, and it is the only prime modulo which $10$ has the order $19$.'
+  lean: {status: open}
+- id: one-long-element
+  place: 'The law "One long element", try twofiveseven'
+  claim: 'Let $n \ge 2$. If some unit modulo $n$ has the order $n - 1$, then $n$ is a prime. The order of $3$ modulo $257$ is $256$.'
+  lean: {status: open}
+- id: lucas-lehmer
+  place: 'The law "Lucas and Lehmer", try large, try converse'
+  claim: 'Let $p$ be an odd prime, $M = 2^p - 1$, $s_1 = 4$ and $s_{k+1} = s_k^2 - 2$. Then $M$ is a prime if and only if $M$ divides $s_{p-1}$.'
+  lean: {status: open}
+- id: cat-and-fibonacci
+  place: 'Try undo, try fibonacci'
+  claim: 'Let $N > 2$. The order of the matrix with the rows $(2, 1)$, $(1, 1)$ modulo $N$ is half of the least period of the Fibonacci numbers modulo $N$. The least period modulo $10$ is $60$.'
+  lean: {status: open}
+- id: upside-down
+  place: 'Try upside'
+  claim: 'Let $N$ be a prime for which the order of the matrix with the rows $(2, 1)$, $(1, 1)$ modulo $N$ is an even number $2k$. Then its $k$-th power is $-1$ modulo $N$.'
+  lean: {status: open}
+- id: rules-with-k
+  place: 'Try whichk'
+  claim: 'Let $k$ be a whole number. All integer sequences with $x_{n+1} = kx_n - x_{n-1}$ are periodic if and only if $k$ is $-1$, $0$ or $1$, and then the least common periods are $3$, $4$ and $6$.'
+  lean: {status: open}
+- id: three-four-six
+  place: 'The law "Three, four, six", try nofive'
+  claim: 'An element of finite order in the group of invertible $2 \times 2$ matrices over $\mathbb Z$ has the order $1$, $2$, $3$, $4$ or $6$.'
+  lean: {status: open}
+- id: five-by-division
+  place: 'Try lyness'
+  claim: 'If $x_0, x_1 > 0$ and $x_{n+1} = \frac{1 + x_n}{x_{n-1}}$, then $x_{n+5} = x_n$ for all $n$.'
+  lean: {status: open}
+- id: nine-by-folding
+  place: 'Try nine'
+  claim: 'If $x_{n+1} = |x_n| - x_{n-1}$ for all $n$, with real numbers, then $x_{n+9} = x_n$ for all $n$.'
+  lean: {status: open}
+- id: two-mirrors
+  place: 'Try mirrors'
+  claim: 'If $a$ and $b$ have the order $2$ in a group and $ab$ has the order $n \ge 2$, they generate a group with $2n$ elements.'
+  lean: {status: open}
+- id: three-orders
+  place: 'The law "Three orders, as you like", try trace, try choose'
+  claim: 'For all $k, m, n \ge 2$ there are a finite group and elements $a, b$ in it such that $a$, $b$ and $ab$ have the orders $k$, $m$ and $n$.'
+  lean: {status: open}
+- id: conjugates-commute
+  place: 'Try cubes'
+  claim: 'In a group with $x^3 = 1$ for all $x$, every $x$ commutes with $yxy^{-1}$ for every $y$.'
+  lean: {status: open}
+- id: twenty-seven
+  place: 'The law "Cubes", try twentyseven'
+  claim: 'A group generated by two elements in which $x^3 = 1$ for all $x$ has at most $27$ elements. The group of upper triangular matrices with three rows and ones on the diagonal over $\mathbb Z/3$ is generated by two elements, has $27$ elements and satisfies $x^3 = 1$ for all $x$.'
+  lean: {status: open}
+- id: torsion-abelian
+  place: 'Try roots'
+  claim: '$\mathbb Q/\mathbb Z$ is infinite and each of its elements has finite order. A finitely generated abelian group in which each element has finite order is finite.'
+  lean: {status: open}
+- id: tower-of-sevens
+  place: 'Try tower'
+  claim: '$7^{7^7} \equiv 43 \bmod 100$.'
+  lean: {status: open}
+- id: only-ones
+  place: 'Try ones'
+  claim: 'If $n \ge 1$ is coprime to $10$, then $n$ divides $\frac{10^k - 1}9$ for some $k \ge 1$. The least $k$ is $6$ for $n = 7$ and $9$ for $n = 9$.'
+  lean: {status: open}
+- id: seven-ones
+  place: 'Try sevenones'
+  claim: '$1111111 = 239 \cdot 4649$, and both factors are primes.'
+  lean: {status: open}
+- id: largest-order-divides
+  place: 'Try sametime'
+  claim: 'In a finite abelian group with the largest element order $m$, $x^m = 1$ for all $x$. In $S_3$ the largest order is $3$ and $x^3 \ne 1$ for some $x$.'
+  lean: {status: open}

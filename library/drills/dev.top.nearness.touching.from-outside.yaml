@@ -2,8 +2,8 @@ owner: dev.top.nearness.touching.from-outside
 piles:
 - name: touch
   title: Who touches whom?
-  show: 2
-  place: after the statement on the smallest closed set
+  show: 3
+  place: after the paragraph on dense sets
   note: '*Ask the points, one by one.* If a point has a smallest neighbourhood, look whether the set has a point in it.
     If there is no smallest one, ask this of every neighbourhood.'
   items:
@@ -71,11 +71,76 @@ piles:
         1}, and the other two have not. The boundary of the third set is the set of all x with 0 <= x <= 1, so it contains
         1/2, and the boundary of the set of whole numbers is this set itself, so it contains 5. Every open interval contains
         fractions and other numbers.
+  - id: dev.top.nearness.touching.from-outside/ball-with-its-rim
+    marks: {purpose: find-a-closure, capability: recognise, about: [top.nearness.closure-interior], needs: [], world: spaces with a distance,
+      load: 2, belief: 'The closure of the points nearer than r is always the set of the points at most r away.'}
+    form: choice
+    question: In a set with a distance, let $B$ consist of all points whose distance from $x$ is *less than* $1$, and let
+      $C$ consist of all points whose distance from $x$ is *at most* $1$. What can one say in every such set about $\overline
+      B$, the smallest closed set that contains $B$?
+    options:
+    - $\overline B = C$
+    - $\overline B \subseteq C$, and the two can be different
+    - $C \subseteq \overline B$, and the two can be different
+    notes:
+    - On the line and in the plane it is so. What about the integers?
+    - ''
+    - Is $C$ closed?
+    answer: 1
+    explanation: The points whose distance from $x$ is greater than $1$ form an open set, so $C$ is closed. It contains
+      $B$, so it contains $\overline B$. In the plane the two are equal, and this picture is what tempts one. But take
+      the integers with the usual distance and $x = 0$. Then $B = \lbrace 0 \rbrace$ is closed, and $C = \lbrace -1, 0,
+      1 \rbrace$. A point at the distance $1$ touches $B$ only if there are points of $B$ as near to it as one likes, so
+      ask whether the space has any points there.
+    lean:
+      status: open
+      scope: To be written.
+- name: twice
+  title: Out and back
+  show: 1
+  place: after the note on the third answer
+  note: '*Look at what is missing.* The second outside of an open set can only win points. Ask of each number that the set
+    lacks whether there are numbers outside the set as near to it as one likes.'
+  items:
+  - id: dev.top.nearness.touching.from-outside/out-and-back
+    marks: {purpose: double-outside, capability: apply, about: [top.nearness.touching, top.nearness.fourteen], needs: [],
+      world: real line, load: 2, belief: 'For an open set, the outside of the outside is the set again.'}
+    form: choice
+    many: true
+    question: The *outside* of a set of real numbers consists of all numbers around which there is an open interval without
+      a number of the set. For which of these sets is the outside of its outside the set itself?
+    options:
+    - all $x > 0$
+    - all $x$ except $5$
+    - all $x$ with $0 < x < 1$ or $1 < x < 2$
+    - all $x$ with $0 < x < 1$ or $2 < x < 3$
+    - all $x$ with $0 \le x \le 1$
+    - the empty set
+    notes:
+    - ''
+    - Is any number outside this set?
+    - What about $1$?
+    - ''
+    - What about $0$?
+    - ''
+    answer:
+    - 0
+    - 3
+    - 5
+    explanation: 'Each of the first four sets is open, so its second outside contains it, and it is easy to believe that
+      one always comes back to the same set. But one wins every missing number around which there is an open interval with no number
+      outside the set. These are $5$ for the second set and $1$ for the third. In the fourth set the gap from $1$ to $2$ has numbers that
+      are outside the set, so it stays open. The fifth set loses its ends, because an outside is always an open set. And
+      outside the empty set is the whole line, outside which there is nothing. Open sets that are their own second outside
+      are called *regular open*.'
+    lean:
+      status: open
+      scope: To be written.
 - name: closures
   title: Which come from a topology?
   show: 1
   place: after the proof on the four rules
-  note: '*Use small sets first.* Try the empty set, sets with one point, and the union of two of these. Then do the operation
+  note: '*Use small sets first.* Each of the operations adds something in a sensible way, and that is not enough. Try the empty set, sets with one point, and the union of two of these. Then do the operation
     twice.'
   items:
   - id: dev.top.nearness.touching.from-outside/which-are-closures
@@ -157,11 +222,11 @@ piles:
         in the explanation are proved, and that 1 does not touch the set of negative numbers. Touching means that every
         open interval around the point contains a number of the set.
 - name: game
-  title: Play it
+  title: Count them
   show: 1
   place: after the pause on fourteen
   note: '*Keep a list.* Write down the set and its complement, add to each what it touches, and go on until nothing new
-    appears. It is over sooner than one fears.'
+    appears. It is over sooner than one expects.'
   items:
   - id: dev.top.nearness.touching.from-outside/count-the-sets
     marks: {purpose: closure-and-complement, capability: apply, about: [top.nearness.fourteen], needs: [], world: real line,

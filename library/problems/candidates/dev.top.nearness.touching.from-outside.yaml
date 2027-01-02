@@ -1,0 +1,95 @@
+reading: dev.top.nearness.touching.from-outside
+candidates:
+- title: The smallest space with fourteen
+  asks: >-
+    From one subset of a space, closure and complement together make at most fourteen different sets. How many points
+    must a space have, so that some subset of it gives all fourteen?
+  decisions:
+  - count points and not sets, by looking for non-empty pieces of the space that no two of the sets share
+  - ask of each pair of sets that must be different which points tell them apart, and notice that one such piece needs two points
+  - describe a finite space by the smallest open set around each point, and build the example from the pieces that the first half has found
+  solution: >-
+    Seven.
+
+
+    *Names.* Let $kB$ be the closure of $B$ and $iB$ its interior. The fourteen sets are $A$, $kA$, $iA$, $ikA$, $kiA$, $kikA$,
+    $ikiA$ and their complements. If all are different, then these seven are. We use that $i$ and $k$ respect inclusion,
+    that $iA \subseteq ikiA \subseteq kiA \subseteq kikA \subseteq kA$, and that $ikA \subseteq kikA$. (The set $iA$ is open
+    and lies in $kiA$, so it lies in $ikiA$. And $iA \subseteq ikA$ gives $kiA \subseteq kikA$.)
+
+
+    *At least seven points.* Consider the six sets
+
+
+    - $iA$,
+
+    - $ikiA$ without $iA$,
+
+    - $kiA$ without $ikiA$,
+
+    - $D$, which is $ikA$ without $kiA$,
+
+    - $kA$ without $kikA$,
+
+    - the complement of $kA$.
+
+
+    No two of them have a common point. The first three lie in $kiA$, and $D$ does not meet $kiA$ but lies in $kikA$. The
+    fifth lies in $kA$ and does not meet $kikA$, and the sixth does not meet $kA$.
+
+
+    None of them is empty. If $iA$ is empty, so is $kiA$, and $iA = kiA$. The second, the third and the fifth are not empty,
+    because $iA \ne ikiA$, $ikiA \ne kiA$ and $kikA \ne kA$. If $kA$ is the whole space, then $ikA = kA$. And suppose that
+    $D$ is empty. Then $ikA \subseteq kiA$, so $kikA \subseteq kiA$, and the two are equal.
+
+
+    Moreover $D$ has two points at least. It is open, being the open set $ikA$ without a closed set. It lies in $kA$, so each
+    of its points touches $A$, and as $D$ is a neighbourhood of them, it contains a point of $A$. If it contained only points
+    of $A$, it would be an open set inside $A$, so it would lie in $iA \subseteq kiA$, but it does not meet $kiA$. So $D$
+    also contains a point that is not in $A$. Together these are $5 + 2 = 7$ points.
+
+
+    *Seven points suffice.* Let the points be $a, b, c, r, q, p, o$, and let the smallest open sets around them be
+
+
+    $a$: $\{a\}$; $b$: $\{a, b\}$; $c$: $\{a, c, r, q, o\}$; $r$ and $q$: $\{r, q\}$; $p$: $\{p, o\}$; $o$: $\{o\}$.
+
+
+    Call a set open if with each point it contains the whole set beside this point. This is a topology, and the set beside a
+    point is open, since with each of its points it contains the set beside that one. So it is the smallest open set around
+    the point. A point touches a set exactly if its smallest open set meets the set. Take $A = \{a, r, p\}$. Then
+
+
+    $kA = \{a, b, c, r, q, p\}$, $iA = \{a\}$, $ikA = \{a, b, r, q\}$, $kiA = \{a, b, c\}$, $kikA = \{a, b, c, r, q\}$, $ikiA
+    = \{a, b\}$.
+
+
+    These six sets and $A$ are different, and none of the seven contains $o$. Their complements all contain $o$. So there
+    are fourteen different sets.
+  needs: [dev.top.nearness.touching.from-outside]
+  uses_subjects: [topology]
+  for: reading
+  origin: >-
+    A known result (Herda and Metzler, Closure and interior in finite topological spaces, Colloquium
+    Mathematicum 15, 1966). The paper was not opened. The question and the proof are in our words.
+  found: >-
+    One would first try to build small spaces. Up to five points one finds at most ten sets, and sees no reason for it. Or
+    one starts from the set on the line with a slit, a single number and the fractions of an interval, and asks which of its
+    numbers are needed. Both lead to the same change of view. A space must have points that tell the sets apart, so one
+    draws the seven sets inside one another and asks for each difference whether it can be empty. This gives six points. That
+    the fractions and the other numbers in one interval cannot be replaced by a single point gives the seventh. The six
+    pieces then say which points the example has, and it only remains to choose the smallest open sets.
+  next:
+    ask: >-
+      Begin on the real line with a set that is made of finitely many intervals and finitely many single numbers. How many
+      different sets can closure and complement give now?
+    answer: >-
+      At most ten, and $(0,1) \cup (1,2) \cup \{3\}$ gives ten. Let $oB$ be the outside of $B$, let $sB$ be the complement,
+      and write all sets with $o$ and $s$ as in the reading. Every number except finitely many lies in $osA$, which is the
+      interior of $A$, or in $oA$. So every open interval meets $osA \cup oA$, and the sets $oosA$ and $ooA$ have no common
+      point. Both are open, so $ooA \subseteq ooosA$. Conversely the open set $osA$ misses $oA$, so $osA \subseteq ooA$, and
+      two more outsides give $ooosA \subseteq ooooA = ooA$. Hence $ooA = ooosA$. Taking the outside of both gives $oooA =
+      oooosA = oosA$. So of the seven sets $A$, $oA$, $ooA$, $oooA$, $osA$, $oosA$, $ooosA$ only the first five can be
+      different, and with their complements there are at most ten. Finitely many pieces cannot imitate what the fractions do
+      in an interval.
+  by: Opus 5.6

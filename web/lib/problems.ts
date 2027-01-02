@@ -13,7 +13,6 @@ interface RawHard {
   follows: string[];
   size: keyof typeof SIZES;
   lab?: string;
-  helps: string[];
   found: string;
   next: { ask: string; answer: string };
   origin: string;
@@ -27,7 +26,6 @@ export interface Hard {
   follows: Place[];
   size: string;
   lab?: string;
-  helps: string[];
   found: string;
   next: { ask: string; answer: string };
   origin: string;
@@ -45,7 +43,7 @@ const all = () =>
 /** What the page of a hard problem has beside its question and its solution, or null for any other problem. */
 export function hardOf(id: string): Hard | null {
   const h = all().get(id);
-  return h ? { id, follows: h.follows.map(placeOf), size: SIZES[h.size], lab: h.lab, helps: h.helps.map((x) => md(x)), found: md(h.found), next: { ask: md(h.next.ask), answer: md(h.next.answer) }, origin: inline(h.origin) } : null;
+  return h ? { id, follows: h.follows.map(placeOf), size: SIZES[h.size], lab: h.lab, found: md(h.found), next: { ask: md(h.next.ask), answer: md(h.next.answer) }, origin: inline(h.origin) } : null;
 }
 /** The hard problems that a reading leads to. */
 export const hardAfter = (dev: string): Place[] => [...all()].filter(([, h]) => h.follows.includes(dev)).map(([id]) => ({ href: `/atom/${id}`, title: labelHtml(id) }));

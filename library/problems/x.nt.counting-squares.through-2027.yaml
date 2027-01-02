@@ -1,14 +1,5 @@
 follows: [dev.nt.squares.ways.twenty-four-points]
 size: days
-helps:
-- |-
-  - Through how many crossings can a circle pass if its centre is a crossing? Why never through $2027$?
-  - Which numbers do you get with other centres that are easy to draw?
-  - Of which circles do you *know* how many crossings they meet, without drawing?
-- |-
-  Is there a circle through exactly $3$ crossings? Try centres on a line of the paper, for example $\left(\frac12, 0\right)$ and $\left(\frac13, 0\right)$. Write down what it means that $(x, y)$ lies on such a circle, and clear the denominators.
-- |-
-  For the centre $\left(\frac13, 0\right)$ the condition is $(3x - 1)^2 + (3y)^2 = n$. So the crossings on the circle are those ways to write $n$ as a sum of two squares in which the two numbers have certain remainders modulo $3$. You know how to choose $n$ with as many ways as you like. Which part of them has the right remainders?
 found: |-
   The formula for the number of ways gives multiples of $4$ only, because four quarter turns around a crossing change nothing. To get $2027$ one has to destroy this symmetry and keep the formula. So one moves the centre by a fraction. After clearing denominators the crossings of the small circle become *some* of the crossings of a large one, namely those with the right remainders. With the denominator $3$ and $n = 25^k$ it is exactly one quarter of them.
 next:

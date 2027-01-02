@@ -17,7 +17,6 @@ import { Turns } from "../../../components/Turns";
 import { Answer } from "../../../components/study/Answer";
 import { Live } from "../../../components/study/Live";
 import "../../../components/study/practice.css";
-import { Stuck } from "../../../components/study/Stuck";
 import { Ready, Routes } from "../../../components/study/Routes";
 import { Way } from "../../../components/Way";
 import { entriesOf } from "../../../lib/chapters";
@@ -307,11 +306,10 @@ export default async function AtomPage({ params, searchParams }: Props) {
         {hard && (
           <section className="work">
             <h2>Your work</h2>
-            <p>It stays here until you come back.</p>
+            <p>Nobody tells you how to begin. What you write stays here until you come back, and being stuck for days is normal.</p>
             <Answer id={id} title={plainTitle(id)} signs={signsIn(a.body)} unfolded />
           </section>
         )}
-        {hard && <Stuck id={id} title={plainTitle(id)} helps={hard.helps} lab={hard.lab && <Live name={hard.lab} state={{}} />} />}
         {a.kind === "problem" && !hard && <Answer id={id} title={plainTitle(id)} signs={signsIn(a.body)} />}
         {a.kind === "problem" && !hard && <NoIdea helps={helps} />}
         {near.solutions.length > 0 && (
@@ -324,6 +322,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
               <>
                 <h4>How one could find it</h4>
                 <Html className="atom__body" html={hard.found} />
+                {hard.lab && <Live name={hard.lab} state={{}} />}
                 <h4>And now?</h4>
                 <Html className="atom__body" html={hard.next.ask} />
                 <details className="more">

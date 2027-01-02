@@ -15,12 +15,12 @@ def test_library_is_in_form():
     assert problems.faults() == []
 
 
-def test_a_wrong_reading_and_a_missing_help_are_seen(tmp_path):
+def test_a_wrong_reading_and_a_hint_are_seen(tmp_path):
     h = yaml.safe_load(ONE.read_text(encoding="utf-8"))
-    h["follows"], h["helps"] = ["dev.no.such"], h["helps"][:2]
+    h["follows"], h["helps"] = ["dev.no.such"], ["a hint"]
     file = tmp_path / ONE.name
     file.write_text(yaml.safe_dump(h), encoding="utf-8")
-    assert problems.hard(file) == ["no reading dev.no.such", "has not three helps"]
+    assert problems.hard(file) == ["unknown key helps", "no reading dev.no.such"]
 
 
 def test_a_name_that_stands_twice_is_seen(tmp_path):

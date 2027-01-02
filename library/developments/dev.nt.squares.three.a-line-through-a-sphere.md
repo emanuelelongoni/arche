@@ -168,8 +168,6 @@ The nearest integer point is $(2, 1, 0)$. The difference is $\left(\frac13, -\fr
 
 :::write seven-times proof | Seven times a square
 $2 = \left(\frac12\right)^2 + 7\left(\frac12\right)^2$. Is $2$ of the form $x^2 + 7y^2$ with integers too? Draw the line through $\left(\frac12, \frac12\right)$ and $(1, 0)$ and find the second point on the curve $x^2 + 7y^2 = 2$. What is different here?
-+++ hint
-By which number is the denominator multiplied?
 +++
 No. For $y = 0$ one gets squares, and for $y \ne 0$ at least $7$.
 
@@ -180,8 +178,6 @@ The line works as always, but the denominator has *grown* from $2$ to $4$. Here 
 
 :::write three-odd proof | Sums of three odd squares
 Which positive integers are sums of three squares of *odd* numbers?
-+++ hint
-What is such a sum modulo $8$?
 +++
 Exactly the numbers that are $3$ modulo $8$. An odd square is $1$ modulo $8$, so the sum is $3$ modulo $8$. Conversely such a number is not of the form $4^a(8b + 7)$, so it is a sum of three squares, and only $1 + 1 + 1$ gives $3$ modulo $8$ from the remainders $0, 1, 4$.
 :::

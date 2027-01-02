@@ -1,8 +1,8 @@
 {
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
-const KEY = 'arche-problems-sums-squares';
-// What the reader has done here: words by field, the help opened, the paper.
-let S = { words: {}, help: {}, solved: {}, anyway: {}, paper: 'idle', end: 0, fast: false, marks: {} };
+const KEY = 'arche-problems-sums-squares-2';
+// What the reader has done here: words by field, the solutions opened, the paper.
+let S = { words: {}, solved: {}, paper: 'idle', end: 0, fast: false, marks: {} };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
@@ -19,23 +19,12 @@ addEventListener('hashchange', show);
 /* Words */
 const fill = () => $$('textarea').forEach(t => { if (S.words[t.id]) t.value = S.words[t.id]; });
 addEventListener('input', e => {
-  if (e.target.matches('textarea')) { S.words[e.target.id] = e.target.value; keep(); help(); moves(); }
+  if (e.target.matches('textarea')) { S.words[e.target.id] = e.target.value; keep(); moves(); }
 });
 
-/* The problems: help opens one step at a time, once something has been tried */
-const help = () => $$('.prob').forEach(p => {
-  const k = p.dataset.k, open = S.help[k] || 0, tried = $('.tried', p).value.trim().length >= 12, may = tried || S.anyway[k] || open > 0;
-  $$('.way', p).forEach((w, i) => { $('button', w).hidden = open > i; $('.said', w).hidden = open <= i; $('button', w).disabled = i > open || !may; });
-  if ($('.lab', p)) $('.lab', p).hidden = !open;
-  $('.anyway', p).hidden = may;
-  $('.solution', p).hidden = !S.solved[k]; $('.finish', p).hidden = !!S.solved[k];
-});
-$$('.prob').forEach(p => {
-  const k = p.dataset.k, put = (o, v) => { S[o][k] = v; keep(); help(); };
-  $$('.way button', p).forEach((b, i) => b.onclick = () => put('help', i + 1));
-  $('.anyway', p).onclick = () => put('anyway', true);
-  $('.finish', p).onclick = () => put('solved', true);
-});
+/* The problems */
+const solved = () => $$('.prob').forEach(p => { const k = p.dataset.k; $('.solution', p).hidden = !S.solved[k]; $('.finish', p).hidden = !!S.solved[k]; });
+$$('.prob').forEach(p => $('.finish', p).onclick = () => { S.solved[p.dataset.k] = true; keep(); solved(); });
 
 /* Squared paper */
 const W = 20, H = 12, lab = $('#lab'), NS = 'http://www.w3.org/2000/svg';
@@ -103,7 +92,7 @@ const result = () => {
   if (links.size) { line('Worth another visit before the next paper:'); const ul = document.createElement('ul'); links.forEach((t, h) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = h; a.textContent = t; li.append(a); ul.append(li); }); out.append(ul); }
 };
 
-const boot = d => { if (d && d.words) S = d; fill(); help(); moves(); draw(); paper(); show(); };
+const boot = d => { if (d && d.words) S = d; fill(); solved(); moves(); draw(); paper(); show(); };
 window.claude?.hot?.snapshot(() => S);
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
 }

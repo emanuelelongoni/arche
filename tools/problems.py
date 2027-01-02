@@ -12,7 +12,7 @@ import sys
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-HARD = {"follows", "size", "lab", "helps", "found", "next", "origin"}
+HARD = {"follows", "size", "lab", "found", "next", "origin"}
 SIZES = {"minutes", "evening", "days"}
 NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 
@@ -35,8 +35,6 @@ def hard(path, root=ROOT):
     bad += readings(h.get("follows") or [], root) if h.get("follows") else ["follows no reading"]
     if h.get("size") not in SIZES:
         bad.append(f"size is one of {', '.join(sorted(SIZES))}")
-    if len(h.get("helps") or []) != 3:
-        bad.append("has not three helps")
     if h.get("lab") and not (root / f"web/components/study/hands/{h['lab']}.tsx").is_file():
         bad.append(f"no tool {h['lab']}")
     return bad + texts("next", h.get("next") or {}, ("ask", "answer"))

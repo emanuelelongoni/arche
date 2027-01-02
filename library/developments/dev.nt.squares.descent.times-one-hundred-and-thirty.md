@@ -159,8 +159,6 @@ There are [at least six proofs](/atom/ring.gauss.fermat.comparison) of Fermat's 
 
 :::write descent proof | The whole descent
 Let $p$ be an odd prime, and let some multiple $mp$ with $1 \le m < p$ be a sum of two squares. Prove that $p$ is a sum of two squares.
-+++ hint
-Take the smallest such $m$ and suppose that it is larger than $1$.
 +++
 Let $m$ be the smallest number with $1 \le m < p$ for which $mp = x^2 + y^2$, and suppose $m > 1$. Choose $u \equiv x$ and $v \equiv y$ modulo $m$ with $|u|, |v| \le \frac m2$. Then $u^2 + v^2 \equiv x^2 + y^2 \equiv 0$, so $u^2 + v^2 = mm'$ with $0 \le m' \le \frac m2$.
 
@@ -196,8 +194,6 @@ Modulo $5$ the remainders of $71$ and $2$ are $1$ and $2$, with the sum of squar
 
 :::write twenty-seven proof | Twenty-seven
 $9^2 + 0^2 = 81 = 3 \cdot 27$, and $3 < 27$. Do the descent, to get a sum of two squares for $27$. What happens, and at which place does the proof need something that is missing here?
-+++ hint
-Which remainders do $9$ and $0$ have?
 +++
 Modulo $3$ both remainders are $0$. So the new multiple is $0$, and the step says only $0 = 0^2 + 0^2$.
 
@@ -206,8 +202,6 @@ In the proof $m^2$ would divide $mp$, so $m$ would divide $p$, and for a prime $
 
 :::write way-back proof | The way back
 The descent led from $469^2 \equiv -1$ modulo $1009$ to $1009 = 15^2 + 28^2$. Now somebody knows only $1009 = 15^2 + 28^2$. How do they find a number whose square is $-1$ modulo $1009$, without trying?
-+++ hint
-What does the sum say modulo $1009$?
 +++
 $28^2 \equiv -15^2$. If one could divide by $15$, then $\frac{28}{15}$ would be a square root of $-1$. Modulo a prime one can: one needs a $z$ with $15z \equiv 1$, and Euclid's algorithm finds it. $1009 = 67 \cdot 15 + 4$ and $15 = 4 \cdot 4 - 1$. So $1 = 4 \cdot 4 - 15 = 4 \cdot (1009 - 67 \cdot 15) - 15 = 4 \cdot 1009 - 269 \cdot 15$, and $z = -269$.
 
@@ -216,8 +210,6 @@ Then $28z = -7532 \equiv 540$ modulo $1009$, since $8 \cdot 1009 = 8072$. And $5
 
 :::write two-y proof | The form $x^2 + 2y^2$
 Let $p$ be an odd prime, and let $mp = x^2 + 2y^2$ with $1 < m < p$. Show that the descent works here too. So if $-2$ is a square modulo $p$, then $p = x^2 + 2y^2$ with integers $x, y$.
-+++ hint
-How large can $u^2 + 2v^2$ be, if $u$ and $v$ are at most $\frac m2$ in size?
 +++
 Choose $u \equiv x$ and $v \equiv y$ modulo $m$ with $|u|, |v| \le \frac m2$. Then $u^2 + 2v^2 \equiv 0$ modulo $m$, and $u^2 + 2v^2 \le \frac34m^2$. So $u^2 + 2v^2 = mm'$ with $m' \le \frac34m < m$. If $m' = 0$, then $m$ divides $x$ and $y$, and $m$ divides $p$, which cannot be.
 

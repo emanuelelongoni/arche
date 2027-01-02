@@ -148,8 +148,6 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 :::write root-thirty proof | The radius $\sqrt{30}$
 How many crossings lie in the disc with the radius $\sqrt{30}$ around a crossing, the centre included? Find the number with the odd numbers. Then draw the disc on squared paper and count column by column.
-+++ hint
-Divide $30$ by $1, 3, 5, \dots, 29$.
 +++
 $30 - 10 + 6 - 4 + 3 - 2 + 2 - 2 + 1 - 1 + 1 - 1 + 1 - 1 + 1 = 24$, for the divisors $1, 3, \dots, 29$. Four times this is $96$, and with the centre $97$.
 
@@ -158,8 +156,6 @@ Column by column: for $x = 0$, $\pm1$ and $\pm2$ we have $|y| \le 5$, for $x = \
 
 :::write another-centre proof | Another centre
 Now let the centre of the circle be any point of the paper, and not a crossing. Two things were said about the number of crossings in the disc: it is close to the area, and it is $1$ more than four times an alternating sum. Which of them is still true, and why?
-+++ hint
-Go through both proofs. Where does the centre come in?
 +++
 The first one stays true, with the same bound. The proof put a square around each *crossing* of the disc and compared the figure with two discs around the centre. It never used that the centre is a crossing.
 
@@ -168,8 +164,6 @@ The second one does not stay true. It sorted the crossings by $n = x^2 + y^2$, t
 
 :::write quarter proof | The number of divisors on average
 Let $\tau(n)$ be the number of all positive divisors of $n$. Show that $\tau(1) + \dots + \tau(N)$ differs from $N\left(1 + \frac12 + \frac13 + \dots + \frac1N\right)$ by at most $N$. Why does the cut at $\sqrt N$ not make the rest small here, as it did above?
-+++ hint
-Go through the divisors and count the multiples.
 +++
 Each $d \le N$ divides $\left\lfloor\frac Nd\right\rfloor$ of the numbers. So the sum is $\sum_{d=1}^N \left\lfloor\frac Nd\right\rfloor$. Each term differs from $\frac Nd$ by less than $1$, and there are $N$ terms. This gives the claim.
 

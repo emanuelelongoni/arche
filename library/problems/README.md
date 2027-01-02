@@ -2,7 +2,7 @@
 
 An **exercise** belongs to a reading and stands at its end. A **problem** belongs to itself: nobody tells the reader how to begin. Why it is made like this: [docs/proposals/problems](../../docs/proposals/problems/README.md). On trial on one path, sums of squares.
 
-A problem is hard if somebody who has mastered the readings before it has everything they need, does not see in ten minutes how to begin, and has to decide at least two things that the question does not suggest. It is not cut into (a), (b), (c).
+A problem is hard if somebody who has mastered the readings before it has everything they need, does not see in ten minutes how to begin, and has to decide at least two things that the question does not suggest. It is not cut into (a), (b), (c), and there are no hints (the owner, 2 January 2027).
 
 ## A hard problem: `<id of the problem>.yaml`
 
@@ -12,8 +12,7 @@ The question and the solution are atoms like any other problem. Title, gist and 
 |---|---|
 | `follows` | The readings after which one has everything one needs. They show the problem at their foot, so no reading is edited for it. |
 | `size` | Our guess: `minutes`, `evening` or `days`. The reader sees it only after the solution. |
-| `lab` | Optional: something to try things out on, from `web/components/study/hands`. It appears with the first help, because it can show what may be varied. |
-| `helps` | Three steps: a question back, a smaller question, the idea. None gives the solution. |
+| `lab` | Optional: something to try things out on, from `web/components/study/hands`. It appears with the solution, because it can show what may be varied. |
 | `found` | How one could come to the solution, with what one would try in vain |
 | `next` | `ask` and `answer`: a further question |
 | `origin` | Where the question comes from. No words of a book or a competition are copied. |

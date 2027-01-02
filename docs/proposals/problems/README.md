@@ -8,7 +8,7 @@ To try: make `prototype/index.html` with [build.mjs](prototype/build.mjs) and op
 
 ## The proposal in short
 
-1. **An exercise belongs to a reading. A problem belongs to itself.** A reading ends with four to six exercises that get harder, while the help gets less. A real problem has a page of its own, and readings point to it.
+1. **An exercise belongs to a reading. A problem belongs to itself.** A reading ends with four to six exercises that get harder, without hints. A real problem has a page of its own, and readings point to it.
 2. **Nobody tells you how to begin.** This is what makes a problem, and it is the only thing the reader is told about its difficulty.
 3. **Between the two stands the first move:** ten questions from a whole path, mixed, and for each one the reader says only what they would try first.
 4. **Papers of 30, 90 and 180 minutes** show what a reader can do alone, some time later, with nothing named. They give no score. They name the readings worth another visit.
@@ -49,13 +49,13 @@ Long calculations, heavy notation and missing theory make a question laborious. 
 
 The exercises have five jobs, in this order. A reading uses four to six exercises, and a job that does not fit is left out.
 
-| | Job | Help |
-|---|---|---|
-| 1 | Again, with one thing changed | a hint |
-| 2 | Does it apply? | a hint |
-| 3 | With something older | a question |
-| 4 | The idea, moved to another place | one sentence |
-| 5 | On your own | a general question, and an answer that also says how one could find it |
+| | Job |
+|---|---|
+| 1 | Again, with one thing changed |
+| 2 | Does it apply? |
+| 3 | With something older |
+| 4 | The idea, moved to another place |
+| 5 | On your own; the answer also says how one could find it |
 
 After the last one comes one line with a problem, if one fits: its title, its question, and no promise about its difficulty. This link lives in a file of the problem, which names the readings it follows. So problems can come later and no reading has to be edited.
 
@@ -64,7 +64,7 @@ This ladder is on trial in the first tests of the large run, by [docs/quality](.
 ## The page of a problem
 
 - **At first only the question**, with a place to work. What the reader writes stays for days.
-- **Help in steps, each opened by the reader:** a question back, a smaller question, the idea, the solution. Before the first step the reader says in one sentence what they tried. They can also just open it: a locked door teaches nothing. Something to try things out on comes with the first help, because it can show what may be varied.
+- **No hints** (the owner, 2 January 2027). The first version had help in three steps, and it is gone. Something to try things out on comes with the solution, because it can show what may be varied.
 - **After the solution:** how one could have found it, a further question, other solutions, and only now our guess of its size: minutes, an evening, days.
 - **On the desk:** the problems you carry, so that coming back is normal. A solved problem comes back once, a month later, as a question about its idea and not as a repetition.
 
@@ -79,7 +79,7 @@ Showing the size only afterwards has a price: nobody can choose a problem that f
 
 *Review* and *challenge* follow The Art of Problem Solving; the first moves are ours.
 
-The help fades along the path too. Early readings may name the tool. In the last third, exercises 4 and 5 do not, and the challenge problems never do.
+Early readings may name the tool in the question. In the last third, exercises 4 and 5 do not, and the challenge problems never do.
 
 ## A paper
 
@@ -109,11 +109,11 @@ What I opened and read:
 - [Knuth's ratings](https://www.informit.com/articles/article.aspx?p=3150366&seqNum=2), which measure time, from a minute to a research problem.
 - [A trial of mixed practice](https://gwern.net/doc/psychology/spaced-repetition/2019-rohrer.pdf) with 54 classes. A month later the mixed group had 61 per cent, the other 38. Mixed practice took more time. It was school mathematics, and whether the gain is as large in ours is not known.
 - [A study of hints](https://www.cs.cmu.edu/afs/cs.cmu.edu/Web/People/bmclaren/pubs/AnEtAl-RevisitingTheHintButton-LAK2026.pdf) with 999 pupils. Asking for hints too early went with smaller gains. This is a connection and not proof of a cause.
-- [Slides by Alan Schoenfeld](https://cwsei.ubc.ca/sites/default/files/cwsei/outcomes/events/Schoenfeld_talk_Apr-10.pdf). He asks students what they are doing, why, and how it helps. Hence the sentence before the first help.
+- [Slides by Alan Schoenfeld](https://cwsei.ubc.ca/sites/default/files/cwsei/outcomes/events/Schoenfeld_talk_Apr-10.pdf). He asks students what they are doing, why, and how it helps.
 
 What I know only from abstracts or search results, so take it as a direction: trying a problem before the theory helps older students on average; worked examples help beginners and hinder the advanced; tests help memory; time limits lower accuracy.
 
-What no source told me: how many problems a reader needs, whether the first moves work, and whether one sentence before the help is a good threshold or an annoyance. I have not read Pólya, or anything by or about Moore, for this page.
+What no source told me: how many problems a reader needs, and whether the first moves work. I have not read Pólya, or anything by or about Moore, for this page.
 
 ## Where the problems come from
 

@@ -211,8 +211,6 @@ $(4, 1, 1, 5)$: $5 < 8$, so $t = 0$. The partner is $(1, 4, 5, 1)$, and $5 + 4 =
 
 :::write a-million proof | A million
 In how many ways is $1\,000\,000$ a sum of four squares? Order and signs count.
-+++ hint
-Which divisors count?
 +++
 $1\,000\,000 = 2^6 \cdot 5^6$. The divisors that are not multiples of $4$ are the divisors of $5^6$ and their doubles. The sum of the divisors of $5^6$ is $\frac{5^7 - 1}4 = 19531$. So there are $8 \cdot 3 \cdot 19531 = 468\,744$ ways.
 

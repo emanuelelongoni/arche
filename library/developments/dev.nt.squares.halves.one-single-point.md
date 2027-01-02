@@ -153,8 +153,6 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 :::write five-factors proof | A factorisation of five
 Write $5 = \delta\bar\delta$ with a $\delta \in \mathcal H$ whose coordinates are halves of odd numbers. Then find an $\varepsilon$ of the norm $1$ for which $\delta\bar\varepsilon$ has integer coordinates, and calculate this product.
-+++ hint
-Four odd squares with the sum $20$.
 +++
 $20 = 9 + 9 + 1 + 1$, so take $\delta = \frac12(3 + 3i + j + k)$. For $\varepsilon$ it is enough that all differences are even: $\frac32 - \left(-\frac12\right) = 2$ and $\frac12 - \frac12 = 0$. So $\varepsilon = \frac12(-1 - i + j + k)$ and $\delta - \varepsilon = 2 + 2i$, that is, $\beta = 1 + i$.
 
@@ -163,8 +161,6 @@ $\delta\bar\varepsilon = \beta \cdot 2\bar\varepsilon + 1 = (1 + i)(-1 + i - j -
 
 :::write middles-plane proof | Middles in the plane
 Somebody wants to improve the numbers $x + yi$ as well and admits the middle $h = \frac12(1 + i)$ and all $h + x + yi$ with integers $x, y$. Every point of the plane is now much closer to one of the numbers. Why is this still a bad idea?
-+++ hint
-Which two things did we check for the middles in four dimensions?
 +++
 The products lead out of the set: $h^2 = \frac14(1 + 2i - 1) = \frac i2$. This is neither a number with integer coordinates nor a middle.
 
@@ -175,8 +171,6 @@ Could one admit the products too? Then $h^4 = -\frac14$ and $h^8 = \frac1{16}$ c
 
 :::write eisenstein proof | The same with a triangle
 Let $\Lambda'$ be the set of the complex numbers $a + b\sqrt{-3}$ with integers $a, b$. (a) How far is the middle of a cell from the corners? (b) Add the middles. Show that each complex number is closer than $1$ to a point of the larger set.
-+++ hint
-For (b) use the first set. When is the nearest point at the distance $1$?
 +++
 (a) The cells are rectangles with the sides $1$ and $\sqrt3$. The middle is at the distance $\sqrt{\frac14 + \frac34} = 1$ from the corners.
 
@@ -185,8 +179,6 @@ For (b) use the first set. When is the nearest point at the distance $1$?
 
 :::write how-far-help proof | How far do middles help?
 In $n$ dimensions take all points with integer coordinates and also all middles, the points whose coordinates are all halves of odd numbers. For which $n$ is every point of the space closer than $1$ to one of these points?
-+++ hint
-Where are the points now that are far from everything?
 +++
 One could think of the middles of the cells, as in the text. But these points belong to the set now. So one has to look for new holes, and they are where neither kind of point is near.
 

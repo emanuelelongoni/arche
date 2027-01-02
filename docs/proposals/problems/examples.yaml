@@ -5,7 +5,6 @@ ladder:
   title: Past 31
   ask: |-
     Build the smallest odd diameter $m$ for which the rule of the trap lets each of the chances $3, 7, 11, \dots, 31$ pass. So in each chance some bad prime occurs an odd number of times, and in $m^2$ it occurs more often.
-  help: Test each of the eight chances against your diameter. Is a common factor always enough?
   answer: |-
     $9388071 = 3^2 \cdot 7 \cdot 11 \cdot 19 \cdot 23 \cdot 31$.
 
@@ -14,7 +13,6 @@ ladder:
   title: A promise about one hundred million
   ask: |-
     Somebody uses the theorem on the next sum of two squares for $n = 10^8$ and says: "So the next *larger* sum of two squares is less than $284$ away." Has the theorem said this? How far is it really?
-  help: For this $n$, what could the theorem have found?
   answer: |-
     No. The theorem promises a sum of two squares that is at least $n$, and $n = 10000^2 + 0^2$ is one itself. So for this $n$ it may have found nothing but $n$.
 
@@ -23,7 +21,6 @@ ladder:
   title: Twice and three times
   ask: |-
     Between $1493$ and $1508$ there is no sum of two squares. Is there an *even* one between $2 \cdot 1493$ and $2 \cdot 1508$? Is there one that is divisible by $3$ between $3 \cdot 1493$ and $3 \cdot 1508$?
-  help: What do the factors $2$ and $3$ do to a sum of two squares?
   answer: |-
     *No* even one. In the factorisation of $2k$ each prime that is $3$ modulo $4$ occurs as often as in $k$. So $2k$ is a sum of two squares exactly if $k$ is one.
 
@@ -32,7 +29,6 @@ ladder:
   title: No row escapes
   ask: |-
     Start with any positive integer $a$ and go on in equal steps: $a,\ a + d,\ a + 2d,\ a + 3d, \dots$ with an integer $d \ge 1$. Show that infinitely many of these numbers are not sums of two squares.
-  help: In the reading you chose where to begin. Here you choose how far to go.
   answer: |-
     One number is spoiled if it contains one bad prime exactly once. So let the row walk to such a number.
 
@@ -41,7 +37,6 @@ ladder:
   title: Three neighbours   # the library's x.nt.counting-squares.three-neighbours, without its example and its second question
   ask: |-
     Are there infinitely many integers $n$ for which $n$, $n + 1$ and $n + 2$ are all sums of two squares?
-  help: Of which numbers do you see at once that they are sums of two squares? How near to each other do they stand?
   answer: |-
     *How one could find it.* The smallest example is $0, 1, 2$, and the next one is $8, 9, 10$. To try $72, 73, 74$ shows little. Ask instead which numbers need no work: squares, and squares plus $1$. They are neighbours already. So put $m^2$ and $m^2 + 1$ into the row, and only $m^2 - 1$ needs an idea. It is $(m - 1)(m + 1)$. For which $m$ is this a sum of two squares? It is one if both factors are. For $m = 9$ they are $8$ and $10$, and $80 = 8^2 + 4^2$.
 

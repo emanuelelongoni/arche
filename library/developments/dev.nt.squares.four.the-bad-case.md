@@ -144,8 +144,6 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 :::write forty-three proof | Forty-three
 $6^2 + 7^2 + 1^2 + 0^2 = 2 \cdot 43$. Do one step of the descent, and write $43$ as a sum of four squares.
-+++ hint
-Which remainders do the four numbers have modulo $2$?
 +++
 Modulo $2$ the smallest remainders of $6, 7, 1, 0$ are $0, 1, 1, 0$, with the sum of squares $2 = 2 \cdot 1$. So the new multiple is $1$.
 
@@ -158,16 +156,12 @@ Divide by $2$: $43 = 4^2 + 3^2 + 3^2 + 3^2$.
 
 :::write five-nonzero proof | Five squares, none of them zero
 Show that every integer $n > 169$ is a sum of five squares of *positive* integers. Use $169 = 13^2 = 12^2 + 5^2 = 12^2 + 4^2 + 3^2 = 10^2 + 8^2 + 2^2 + 1^2$.
-+++ hint
-Write $n - 169$ as a sum of four squares. How many of them are positive?
 +++
 $n - 169 > 0$ is a sum of four squares by the theorem, and at least one of them is positive. Leave out the zeros. Then $n - 169$ is a sum of one, two, three or four positive squares. Add $169$ as a sum of four, three, two or one positive squares. Together there are always five.
 :::
 
 :::write even-step proof | The separate step for even multiples
 Let $m$ be even and $mp = x_1^2 + x_2^2 + x_3^2 + x_4^2$. Show directly, without remainders modulo $m$, that $\frac m2p$ is a sum of four squares.
-+++ hint
-How many of the $x_j$ are odd? Then use $\left(\frac{x+y}2\right)^2 + \left(\frac{x-y}2\right)^2$.
 +++
 The sum is even, so an even number of the $x_j$ is odd. So one can order them in such a way that $x_1$ and $x_2$ are both even or both odd, and $x_3$ and $x_4$ too. Then $\frac{x_1 \pm x_2}2$ and $\frac{x_3 \pm x_4}2$ are integers, and the sum of their squares is $\frac{x_1^2 + x_2^2}2 + \frac{x_3^2 + x_4^2}2 = \frac m2p$.
 :::
@@ -176,8 +170,6 @@ The sum is even, so an even number of the $x_j$ is odd. So one can order them in
 
 :::write three-y proof | The form $x^2 + 3y^2$
 Let $p > 3$ be a prime for which $-3$ is a square modulo $p$. Show that $p = x^2 + 3y^2$ with integers $x, y$.
-+++ hint
-The estimate allows that nothing is gained. Where have you seen this?
 +++
 Try the descent. [The rule for products holds for this form](/read/dev.nt.squares.descent.times-one-hundred-and-thirty), and one gets a beginning: choose $x$ with $x^2 \equiv -3$ and $|x| < \frac p2$. Then $x^2 + 3 \cdot 1^2 = mp$ with $0 < mp < \frac{p^2}4 + 3 < p^2$, so $1 \le m < p$.
 

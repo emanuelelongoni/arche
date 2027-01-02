@@ -6,24 +6,18 @@ const write = async (page: Page, at: ReturnType<Page["locator"]>, words: string)
   await page.keyboard.type(words);
 };
 
-test("help with a hard problem opens step by step, and the tool comes with the first", async ({ page }) => {
+test("a hard problem has no hints, and its tool and its size come with the solution", async ({ page }) => {
   await open(page, "/atom/x.nt.counting-squares.exactly-2027");
-  const stuck = page.locator(".stuck");
-  const first = stuck.getByRole("button", { name: "A question back" });
-  await expect(first).toBeDisabled();
-  await expect(stuck.locator(".centre__sheet")).toHaveCount(0);
-  await write(page, stuck, "I counted around one crossing");
-  await first.click();
-  await expect(stuck).toContainText("5 crossings inside");
-  await stuck.getByRole("slider", { name: "Centre of the circle" }).focus();
-  for (let i = 0; i < 10; i++) await page.keyboard.press("ArrowRight");
-  await expect(stuck).toContainText("6 crossings inside");
-  await stuck.getByRole("button", { name: "A smaller question" }).click();
-  await stuck.getByRole("button", { name: "The idea" }).click();
-  await expect(stuck.locator(".practice__said")).toHaveCount(3);
+  const main = page.locator("main");
+  await expect(main).not.toContainText(/hint|No idea/i);
+  await expect(page.locator(".centre__sheet")).toBeHidden();
   await expect(page.getByText("We guess that it takes")).toBeHidden();
   await page.getByText("Show a solution").click();
   await expect(page.getByText("We guess that it takes")).toBeVisible();
+  await expect(main).toContainText("5 crossings inside");
+  await page.getByRole("slider", { name: "Centre of the circle" }).focus();
+  for (let i = 0; i < 10; i++) await page.keyboard.press("ArrowRight");
+  await expect(main).toContainText("6 crossings inside");
 });
 
 test("a first move is compared once something is written", async ({ page }) => {

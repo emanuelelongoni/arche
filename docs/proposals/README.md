@@ -12,6 +12,7 @@ Plans to think about. Nothing here is decided, and no agent builds from this fol
 | [shape/](shape/README.md) | Which mathematics can shape Archē itself, measured on the library, how the monthly research on it runs, and its record |
 | [illuminating-proofs/](illuminating-proofs/README.md) | A programme that looks for simpler proofs, or proofs that explain more, of what the library already proves, with a first trial on four theorems |
 | [problems/](problems/README.md) | Exercises that get harder, hard problems with pages of their own, and timed papers, with a prototype to try |
+| [paths/](paths/README.md) | The order of a reader's path: down through the levels with questions, up with answers, with the algorithm tried on all 107 goals |
 | [course-of-work.md](course-of-work.md) | How we get there: small iterations that grow three to five times after each success |
 
 The older plans are in [docs/vision](../vision/), chiefly [the strategy](../vision/strategy.md).

@@ -17,4 +17,14 @@ test("the plane is pressed onto a line for a square, and not for 2", async ({ pa
   for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowRight");
   await expect(plate).toContainText("Every multiple of 2 + s lies on the dark line");
   await expect(plate).toContainText("Pressed so far with s² = 1, 4");
+  // s² = 0 and a = s: the image of s is 0, in the middle of the picture and not beyond its edge.
+  await d.focus();
+  for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowLeft");
+  await page.getByRole("slider", { name: "The rational part of a" }).focus();
+  for (let i = 0; i < 2; i++) await page.keyboard.press("ArrowLeft");
+  await expect(plate).toContainText("Pressed onto a line.");
+  await expect(plate).not.toContainText("beyond the edge");
+  await d.focus();
+  for (let i = 0; i < 9; i++) await page.keyboard.press("ArrowRight");
+  await expect(plate).toContainText("beyond the edge");
 });

@@ -22,6 +22,13 @@ export default function PressFlat() {
   const zero = !x && !y;
   const box = [CX / S, CY / S] as const;
   const shows = (v: Two) => (v[0] !== 0 || v[1] !== 0) && Math.abs(v[0]) < box[0] - 1 && Math.abs(v[1]) < box[1] - 1;
+  const beyond = Math.abs(as[0]) > box[0] || Math.abs(as[1]) > box[1];
+  // A name stands to the left of its arrow, or to the right where the left is nearer to the name of 1.
+  const beside = ([p, q]: Two): Two => {
+    const l = Math.hypot(p, q);
+    const far = (k: number) => Math.hypot(p - (k * q * 24) / (l * S) - 1.34, q + (k * p * 24) / (l * S) + 0.67);
+    return far(1) > 0.5 ? [-q, p] : [q, -p];
+  };
   const draw = (l: [Two, Two]) => `M${to(l[0], S)}L${to(l[1], S)}`;
   return (
     <>
@@ -43,12 +50,12 @@ export default function PressFlat() {
             1
           </Name>
           {!zero && !(x === 1 && !y) && (
-            <Name v={a} s={S} side={[-y, x]}>
+            <Name v={a} s={S} side={beside(a)}>
               <tspan fontStyle="italic">a</tspan>
             </Name>
           )}
           {shows(as) && !(as[0] === x && as[1] === y) && !(as[0] === 1 && !as[1]) && (
-            <Name v={as} s={S} side={[-as[1], as[0]]}>
+            <Name v={as} s={S} side={beside(as)}>
               <tspan fontStyle="italic">as</tspan>
             </Name>
           )}
@@ -56,7 +63,7 @@ export default function PressFlat() {
         </Sheet>
         <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>
           <p className="lab">
-            1 goes to {said(a)}, and <i>s</i> goes to <i>as</i> = {said(as)}{zero || shows(as) ? "" : ", beyond the edge"}
+            1 goes to {said(a)}, and <i>s</i> goes to <i>as</i> = {said(as)}{beyond ? ", beyond the edge" : ""}
           </p>
           {zero ? (
             <>

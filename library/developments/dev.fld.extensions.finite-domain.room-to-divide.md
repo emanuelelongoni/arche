@@ -210,7 +210,7 @@ They part at the fifth decimal. Larger whole numbers do better: $13-42\sqrt2+36\
 :::pause no
 Is $\sqrt[3]2$ equal to $w+x\sqrt2+y\sqrt3+z\sqrt6$ for some rational numbers $w,x,y,z$?
 +++
-No. Otherwise count the coordinates of $L$ over $\mathbb{Q}(c)$, and then those over $\mathbb{Q}$.
+No. Otherwise $L$ would be a space over $\mathbb{Q}(c)$, with $n$ coordinates, say. Each of them is worth three rational ones, so $4=3n$.
 :::
 
 With $c$ the field $L$ would contain all of $\mathbb{Q}(c)$, and $3$ would have to divide $4$. So $\sqrt[3]2$ is not in $L$. We did not cube a sum of four terms, and we compared no coefficients.
@@ -232,7 +232,7 @@ Put any rational number $d$ in the place of $2$. Calculate with all $x+ys$, wher
 :::pause
 For which rational $d$ is there such an $a$?
 +++
-For those that are squares of rational numbers, and for no others. If $d=k^2$, take $a=k+s$: it is not $0$, and it sends $k-s$ to $0$. For every other $d$ one has to find an inverse of each $a\ne0$, and the trick from school finds it.
+For those that are squares of rational numbers, and for no others. If $d=k^2$, take $a=k+s$: it is not $0$, and it sends $k-s$ to $0$. For every other $d$ each $a\ne0$ has an inverse, which the trick from school finds, and what has an inverse loses nothing.
 :::
 
 The reason is the trick from school. Always
@@ -276,7 +276,7 @@ If $\frac de=u^2$ with $u$ in $K$, then $s^2=(ut)^2$, so $s=ut$ or $s=-ut$. Here
 Now let $K(s)=K(t)$. Then $s=x+yt$ with $x,y$ in $K$, and $d=s^2=x^2+ey^2+2xy\,t$. The coordinate of $t$ must be $0$. As $2\ne0$, one of $x$ and $y$ is $0$. If $y=0$, then $s$ would lie in $K$. So $x=0$ and $d=ey^2$, that is, $\frac de=y^2$.
 :::
 
-The third part says that two such square roots give the same field exactly when each is a multiple of the other by an element of $K$. If they are multiples, each field contains the other root. If the fields are equal, then $s=x+yt$ with $x,y$ in $K$. In its square $d$ the term $2xy\,t$ has to vanish, and $y=0$ would put $s$ into $K$. So $x=0$. For example, $\mathbb{Q}(\sqrt8)=\mathbb{Q}(\sqrt2)$, since $\frac82=2^2$. And $\mathbb{Q}(\sqrt2)\ne\mathbb{Q}(\sqrt3)$, which we know already.
+The third part says that two such square roots give the same field exactly when each is a multiple of the other by an element of $K$: for $s=ut$ or $s=-ut$ with $u$ in $K$ says the same as $\frac de=u^2$. If they are multiples, each field contains the other root. If the fields are equal, then $s=x+yt$ with $x,y$ in $K$. In its square $d$ the term $2xy\,t$ has to vanish, and $y=0$ would put $s$ into $K$. So $x=0$. For example, $\mathbb{Q}(\sqrt8)=\mathbb{Q}(\sqrt2)$, since $\frac82=2^2$. And $\mathbb{Q}(\sqrt2)\ne\mathbb{Q}(\sqrt3)$, which we know already.
 
 ::drills roots
 
@@ -355,9 +355,9 @@ But then all $u+va$ with real $u$ and $v$ are closed under products. They have t
 
 $$3=[A:F]\cdot2 .$$
 
-*Three cannot be handed out in twos.* [No other rule of this kind][^order] would have helped. With rational numbers this proof stops where it asks for the root $t$: $X^3-2$ has no rational one.
+*Three cannot be handed out in twos.* [There is no such rule][^order]. With rational numbers this proof stops where it asks for the root $t$: $X^3-2$ has no rational one.
 
-[^order]: Not even one with $ab\ne ba$, as long as $(ab)c=a(bc)$ and real numbers commute with everything. The $u+va$ still form a field $F$. And to count the coordinates of $A$ over $F$ one only needs to write the coefficients on the left.
+[^order]: Not even one with $ab\ne ba$, as long as $(xy)z=x(yz)$ and real numbers commute with everything. The $u+va$ still form a field $F$. And to count the coordinates of $A$ over $F$ one only needs to write the coefficients on the left.
 
 Four is $2\cdot2$, and counting does not forbid it. On 16 October 1843, on a walk along a canal in Dublin, Hamilton found a product for quadruples of real numbers in which one can divide by everything except $0$. [The price][^price] was that $ab$ and $ba$ may differ. [His quaternions](/read/dev.ring.witt.wedderburn.no-finite-quaternions) are the sums $x+yi+zj+wk$ with real $x,y,z,w$, where $i^2=j^2=k^2=-1$ and $ij=k=-ji$.
 

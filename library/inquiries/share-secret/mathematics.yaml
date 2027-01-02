@@ -1,0 +1,80 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: short-share
+  place: 'Try short'
+  claim: 'In a method of sharing with finitely many possible secrets and shares, a group $A$ learns nothing, so each value of its shares that can occur can occur with every secret. If $A$ together with one more person $X$ can always find the secret, then $X$ has at least as many possible shares as there are secrets.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsShareSecret1/Shares.lean
+    declaration: Arche.Lessons.Astra.ClaimsShareSecret1.Shares.short_share
+    scope: "Lower bound counts only actually occurring shares using the support of possible joint values"
+- id: seven-cards
+  place: 'The law "Seven cards" and the task before it'
+  claim: 'Anna and Ben have three of seven cards each and Clara has one, all deals with the same chance. After the two sentences of the text Anna and Ben know where all cards are. For Clara exactly four hands of Anna are still possible, all with the same chance, and each card that is not Clara''s is with Anna with the chance $\frac12$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsShareSecret1/Cards.lean
+    declaration: Arche.Lessons.Astra.ClaimsShareSecret1.Cards.seven_cards
+    scope: "Unique hands for both speakers and four equiprobable hands with half marginals for Clara under uniform deals and completions for every rule placing the own cards"
+- id: nothing-from-nothing
+  place: 'The law "Nothing from nothing"'
+  claim: 'Two people have independent sources of chance and nothing in common. They speak by turns, each sentence depending on the speaker''s own source and on what has been said, and in the end each has a number that depends on the own source and on what has been said. If the two numbers are surely equal, then the number is determined by what has been said.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsShareSecret1/Talk.lean
+    declaration: Arche.Lessons.Astra.ClaimsShareSecret1.Talk.nothing_from_nothing
+    scope: "For arbitrary possible private rows with all pairs allowed and pointwise agreement on completed runs the common value is constant on each transcript"
+- id: exponent
+  place: 'Try fast, try lists'
+  claim: '$g^a$ can be calculated with at most $2\log_2 a$ multiplications, for $a \ge 1$. If $y = g^x$ modulo a prime with $0 \le x < m^2$, then $x$ can be found from two lists of $m$ numbers, the $g^j$ and the $y g^{-mi}$ with $0 \le i, j < m$.'
+  lean:
+    status: open
+- id: splitting
+  place: 'The law "As hard as splitting"'
+  claim: 'Let $N$ be the product of two different odd primes, and let a map give for each square modulo $N$, of a number without a common divisor with $N$, one of its roots. For at least half of the $x$ without a common divisor with $N$, the greatest common divisor of $x - y$ and $N$ is one of the two primes, where $y$ is the root given for $x^2$.'
+  lean:
+    status: open
+- id: periods
+  place: 'Try period'
+  claim: 'If $r$ is even, $a^r \equiv 1$, and $a^{r/2}$ is neither $1$ nor $-1$ modulo $N$, then the greatest common divisor of $a^{r/2} - 1$ and $N$ is a divisor of $N$ other than $1$ and $N$. For $N = 91$ and $a = 2$ the least such exponent is $12$, and one finds $7$.'
+  lean:
+    status: open
+- id: colouring-game
+  place: 'Try caught'
+  claim: 'A net has $m \ge 1$ lines and no correct colouring. Whoever plays $t$ rounds without one, with each line chosen by chance after the colours of the round are fixed, gets through with a chance of at most $\left(1 - \frac1m\right)^t$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsShareSecret1/GamesColour.lean
+    declaration: Arche.Lessons.Astra.ClaimsShareSecret1.GamesColour.colouring_game
+    scope: "Survival bound for uniform edge draws after each three-colouring with arbitrary adaptive finite randomized choices"
+- id: dinner
+  place: 'Try dinner'
+  claim: 'Three people toss one coin for each pair, seen only by the two. Each says whether the own two coins are equal, and at most one of them, the one who has paid, says the opposite. Then the number of "different" is odd exactly if one of the three has paid. If one of the three has paid, somebody who has not paid sees and hears the same with the same chance whichever of the other two it was.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsShareSecret1/GamesDinner.lean
+    declaration: Arche.Lessons.Astra.ClaimsShareSecret1.GamesDinner.dinner
+    scope: "Parity for all outcomes and equality of the full observation distribution for each nonpayer under independent fair pair coins"
+- id: locks
+  place: 'Try locks'
+  claim: 'Eleven people, and locks with keys such that any six people can open all locks and no five can. Then there are at least $\binom{11}5 = 462$ locks, and each person has at least $\binom{10}5 = 252$ keys. Both numbers can be reached at once.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsShareSecret1/Locks.lean
+    declaration: Arche.Lessons.Astra.ClaimsShareSecret1.Locks.locks
+    scope: "Any finite lock family with the five and six rule needs 462 locks and 252 keys per person and both minima are attained together"
+- id: five-cards
+  place: 'Try shy'
+  claim: 'Two people lay two cards each and one heart between them, as the text says. The circle of the five cards has its two clubs next to each other exactly if both said yes, and the circles for the other three cases can be turned into one another. So after a turn by chance, with all five turns equally likely, the open cards come with the same chances in these three cases.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsShareSecret1/Five.lean
+    declaration: Arche.Lessons.Astra.ClaimsShareSecret1.Five.five_cards
+    scope: "Club adjacency under every cut exactly for two yes answers and rotational equivalence with identical event probabilities for all other inputs"
+- id: liar
+  place: 'Try liar'
+  claim: 'Let $p \ge 5$ be a prime, let $f$ be a polynomial of degree at most $2$ modulo $p$, and let at most one of its values at five different places be told wrongly. Then $f$ is the only polynomial of degree at most $2$ that agrees with at least four of the five. For $p = 11$ and the values $8, 3, 5, 10, 0$ at $1, \dots, 5$ it is $4 + 3x + x^2$, and the wrong value is the one at $3$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsShareSecret1/Liar.lean
+    declaration: Arche.Lessons.Astra.ClaimsShareSecret1.Liar.liar
+    scope: "Unique degree at most two fit with at most one error in five and the explicit polynomial and corrected place modulo 11"

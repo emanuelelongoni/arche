@@ -1,0 +1,17 @@
+.piece--star,.piece--mirrors,.piece--poles,.piece--hunt,.piece--rings,.piece--worlds,.piece--shop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px 40px;align-items:center}
+.piece--star>svg,.piece--mirrors>svg{grid-row:1/span 4}
+.piece--mirrors,.piece--star{grid-template-rows:1fr auto auto 1fr}
+.piece--hunt canvas,.piece--worlds canvas{border:0}
+.piece--bag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px}.piece--bag>*{grid-column:1/-1}.piece--bag>svg{grid-column:auto;border:1px solid var(--rule)}
+.set{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;margin:.5em 0}
+.ink{fill:var(--ink)}.glass{stroke-width:4}.glass--0{stroke:var(--quiet)}.glass--1{stroke:var(--gold)}.flag{fill:var(--ink)}.flag--mid{fill:#b9c3cb}.flag--end{fill:var(--you)}
+.arrow{stroke:#8da3af;stroke-width:5;fill:none}.arrow.tip{fill:#8da3af;stroke:none}.arrow--thin{stroke:#c9d3d9;stroke-width:3}.arrow--thin.tip{fill:#c9d3d9}.arrow--new{stroke:var(--you);stroke-width:7}.arrow--new.tip{fill:var(--you)}
+.piece--poles svg,.piece--rings svg{cursor:grab}.ball{fill:#eef4f7;stroke:#0f172030;stroke-width:.8}.face{stroke:#fff;stroke-width:1.6;stroke-linejoin:round;fill-opacity:.82}.pole circle{stroke:#fff;stroke-width:1.2}.pole--far{opacity:.35}.pole .halo{fill:none;stroke:var(--gold);stroke-width:3}
+.rod{stroke-width:2.6}.rod--0{stroke:var(--you)}.rod--1{stroke:#b32d17}.rod--2{stroke:#2d7a3e}.rod--all{stroke:#c78500}.rod--far{opacity:.22}.bead{fill:var(--ink);stroke:#fff;stroke-width:1}.bead--top{fill:var(--you)}.r0{color:var(--you)}.r1{color:#b32d17}.r2{color:#2d7a3e}
+.sheet{fill:#fff;stroke:#0f172022;stroke-width:1}.sheet--b{fill:#eaf0f3}.sheet.own{fill:#ffdf99;stroke:#8a6200;stroke-width:2;stroke-linejoin:round}.sheet--b.own{fill:#ffc64d}.order{font:600 17px Hanken,sans-serif;text-anchor:middle;fill:#fff}
+.piece--shop{align-items:start}.piece--shop>svg{border:1px solid var(--rule)}.piece--shop>svg.pale{opacity:.18}.comma{fill:var(--you)}.comma--b{fill:#b32d17}
+.stock .set{gap:6px}.stock .set>span{width:4.2em}.stock button{padding:6px 10px;white-space:nowrap}.basket{display:flex;flex-wrap:wrap;gap:6px;min-height:100px;align-content:flex-start;margin-top:10px}.chip{background:var(--gold);border-color:var(--gold)}
+.shelf{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;min-height:152px;align-content:flex-start}.shelf button{width:72px;height:72px;padding:2px;border-color:var(--rule)}.shelf button[aria-pressed=true]{background:#fff;border:3px solid var(--ink)}
+/* what a piece says may grow by a line or two, and the piece keeps its size */
+.piece--star .says,.piece--mirrors .says,.piece--poles .says,.piece--worlds .says,.piece--shop .says{min-height:4.6em}.piece--rings .says{min-height:6.2em}.piece--hunt .says,.piece--bag .says{min-height:3.1em}
+@media(max-width:760px){.piece--star>svg,.piece--mirrors>svg{grid-row:auto}.piece--star,.piece--mirrors{grid-template-rows:none}.body>.piece--bag{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.piece--pins .says{min-height:4.6em}.piece--star .says{min-height:7.7em}.piece--worlds .says{min-height:6.4em}.piece--rings .says{min-height:7.8em}.piece--tenth .says{min-height:3.1em}.basket{min-height:156px}.shelf{min-height:174px}.shelf button{width:50px;height:50px;min-height:0}}

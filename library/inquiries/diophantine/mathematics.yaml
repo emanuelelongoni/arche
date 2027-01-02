@@ -1,0 +1,102 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: hundred-twenty
+  place: 'Try sixty'
+  claim: 'The points with rational coordinates on $x^2 + xy + y^2 = 1$ are $(-1, 0)$, $(-1, 1)$ and the points $\left(\frac{1 - t^2}{1 + t + t^2}, \frac{2t + t^2}{1 + t + t^2}\right)$ with rational $t$. The triangle with the sides $3, 5, 7$ has an angle of $120°$ opposite $7$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDiophantine1/Lines.lean
+    declaration: Arche.Lessons.Astra.ClaimsDiophantine1.Lines.conic
+    scope: "Complete rational parametrization with vertical exceptions and the 3,5,7 angle in radians by the cosine rule."
+- id: tangent
+  place: 'Try tangent'
+  claim: 'The tangent to $y^2 = x^3 - 2$ at $(3, 5)$ meets the curve once more, in $\left(\frac{129}{100}, \frac{383}{1000}\right)$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDiophantine1/Lines.lean
+    declaration: Arche.Lessons.Astra.ClaimsDiophantine1.Lines.tangent
+    scope: "Checks the derivative of the positive branch and both directions of the real line and curve intersection."
+- id: bhaskara
+  place: 'Try bhaskara'
+  claim: 'For $w = \frac{39 + 5\sqrt{61}}2$, $w^3 = 29718 + 3805\sqrt{61}$ has the norm $-1$ and $w^6 = 1766319049 + 226153980\sqrt{61}$ the norm $1$. This is the smallest solution of $x^2 - 61y^2 = 1$ in positive whole numbers.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDiophantine1/Bhaskara.lean
+    declaration: Arche.Lessons.Astra.ClaimsDiophantine1.Bhaskara.certificate
+    scope: "Both powers of w and norms with simultaneous minimality in both positive Pell coordinates."
+- id: one-tree
+  place: 'The law "One tree", try down'
+  claim: 'Every solution of $x^2 + y^2 + z^2 = 3xyz$ in positive whole numbers arises from $(1, 1, 1)$ by finitely many exchanges of one of the three numbers for the other solution of the equation.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDiophantine1/Tree.lean
+    declaration: Arche.Lessons.Astra.ClaimsDiophantine1.Tree.certificate
+    scope: "Reverses the Archē Markov descent by proving involutivity of each exchange, preserving ordered triples and positivity."
+- id: twenty-five
+  place: 'The law "Fermat''s $25$ and $27$"'
+  claim: 'The only whole numbers with $y^2 + 2 = x^3$ are $x = 3$ and $y = \pm5$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDiophantine1/Mordell.lean
+    declaration: Arche.Lessons.Astra.ClaimsDiophantine1.Mordell.twenty_five
+    scope: "All integer solutions in both directions by the existing Archē SquarePlus result."
+- id: eleven
+  place: 'Try both, try eleven, try apart'
+  claim: 'The only whole numbers with $y^2 + 11 = x^3$ are $x = 3$, $y = \pm4$ and $x = 15$, $y = \pm58$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDiophantine1/Mordell.lean
+    declaration: Arche.Lessons.Astra.ClaimsDiophantine1.Mordell.eleven
+    scope: "Both directions for all integers by Euclidean division and cube extraction in the ring of discriminant minus eleven."
+- id: seven-more
+  place: 'Try mordell'
+  claim: '$y^2 = x^3 + 7$ has no solution in whole numbers.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDiophantine1/Seven.lean
+    declaration: Arche.Lessons.Astra.ClaimsDiophantine1.Seven.certificate
+    scope: "Rules out every integer solution via the prime divisor congruent to three modulo four of the quadratic factor."
+- id: two-and-three
+  place: 'Try harmony'
+  claim: 'The only pairs of neighbouring positive whole numbers with no prime factors except $2$ and $3$ are $1, 2$; $2, 3$; $3, 4$ and $8, 9$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDiophantine1/Harmony.lean
+    declaration: Arche.Lessons.Astra.ClaimsDiophantine1.Harmony.certificate
+    scope: "Classifies all positive consecutive pairs by their actual prime divisors in both directions."
+- id: always-a-square
+  place: 'Try ratio'
+  claim: 'If $a, b$ are positive whole numbers and $ab + 1$ divides $a^2 + b^2$, the quotient is a square.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDiophantine1/Ratio.lean
+    declaration: Arche.Lessons.Astra.ClaimsDiophantine1.Ratio.certificate
+    scope: "For positive naturals proves the natural quotient is square by descent allowing zero."
+- id: in-the-margin
+  place: 'Try area'
+  claim: 'The area of a right triangle with whole sides is never a square.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDiophantine1/Margin.lean
+    declaration: Arche.Lessons.Astra.ClaimsDiophantine1.Margin.certificate
+    scope: "No positive integral Pythagorean triple has leg product twice an integer square."
+- id: two-machines
+  place: 'Try two, try hilbert'
+  claim: 'Grant that each set of numbers that a program can print is the set of the $n$ for which some fixed polynomial equation $P(n, x, y, \dots) = 0$ can be solved in the numbers $0, 1, 2, \dots$. Then no method decides for every such equation whether it can be solved. And for each theory whose proofs a program can test and which proves of no solvable equation that it has no solution, there is an equation without a solution of which the theory does not prove this.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDiophantine1/TwoMachines.lean
+    declaration: Arche.Lessons.Astra.ClaimsDiophantine1.TwoMachines.certificate
+    scope: "Undecidability and incompleteness for every sound computable proof test on equations, using the proved representation theorem."
+- id: degree-four
+  place: 'Try and'
+  claim: 'Every equation $P = 0$ with whole coefficients can be replaced by one of degree at most four, with more unknowns, that can be solved in whole numbers from $0$ on exactly if the first one can.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDiophantine1/DegreeFour.lean
+    declaration: Arche.Lessons.Astra.ClaimsDiophantine1.DegreeFour.certificate
+    scope: "An integer polynomial of degree at most four with finitely many auxiliary natural variables, preserving solvability for each assignment."
+- id: tangents-never-return
+  place: 'The passage after try tangent'
+  claim: 'Begin with the point $(3, 5)$ of $y^2 = x^3 - 2$, and go from each point to the third point of its tangent with the curve. This never ends and no point occurs twice, so the curve has infinitely many points with two fractions as coordinates.'
+  lean:
+    status: open

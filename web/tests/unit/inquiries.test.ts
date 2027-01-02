@@ -44,11 +44,13 @@ test("a task and the question of an inquiry can be found for a review", () => {
       assert.ok(x?.question && (x.answer || b.kind === "answer"), `${name}/${b.arg}`);
       assert.doesNotMatch(x.question + x.answer + x.before, /\+\+\+|:::/, `${name}/${b.arg}`);
     }
-  for (const id of ["inquiry.none/a", "inquiry.polytopes/none", "inquiry.../a", "inquiry.polytopes/answer4"]) assert.equal(exercise(id), null, id);
+  for (const id of ["inquiry.none/a", "inquiry.homology/none", "inquiry.../a", "inquiry.homology/answer4"]) assert.equal(exercise(id), null, id);
 });
 
 test("a link leads to an entry, a reading or a source, also with a formula in its words", () => {
   for (const name of names) assert.doesNotMatch(JSON.stringify(written(name)), /\]\((?:[RQA]:|https?:|\/)/, name);
+  assert.match(JSON.stringify(written("contraction")), /href=\\"\/atom\/top\.dynamics\.tent\\"/);
+  assert.match(JSON.stringify(written("fixed-points")), /href=\\"https:\/\/en\.wikipedia\.org\/wiki\/PPAD_%28complexity%29\\"/);
   assert.match(md("[$a - |1 - 2t|$](A:top.dynamics.tent)"), /^<p><a href="\/atom\/top\.dynamics\.tent"><span class="m">/);
 });
 

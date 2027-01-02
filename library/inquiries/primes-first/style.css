@@ -1,0 +1,13 @@
+.wall{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}.wall span{font-size:15px;text-align:center;padding:7px 0;border-radius:3px;background:#f1f3f6;color:var(--quiet)}.wall .is-built{background:var(--you);color:#fff}
+.bill__part{fill:color-mix(in srgb,var(--you) 28%,#fff);stroke:#fff;stroke-width:1.5}.bill__one{fill:var(--you)}
+.bill__name,.stripes__name,.drift__name{font:26px Hanken,sans-serif;fill:var(--ink);text-anchor:middle}
+.stripes__in{fill:var(--you)}.stripes__out{fill:#cfd5dc}.stripes__mark{stroke:var(--gold);stroke-width:3}.stripes__name[text-anchor=end]{text-anchor:end}
+.piece--carry .slider span{width:9em}.sheet{width:max-content;font:22px/1.5 Hanken,sans-serif;font-variant-numeric:tabular-nums}.sheet div{display:flex}.sheet span{width:1.35em;text-align:center}.sheet__line{border-bottom:1.5px solid var(--ink)}.sheet__copy{color:var(--quiet)}.sheet__end{border-top:1.5px solid var(--ink);color:var(--you);font-weight:600}
+.lengths{display:grid;gap:7px}.lengths>div{display:grid;grid-template-columns:2.4em minmax(0,1fr) 2em;gap:12px;align-items:center}.lengths span{color:var(--quiet);text-align:right}.lengths__all{fill:#e6e9ee}.lengths__prime{fill:var(--you)}.piece .lengths svg{height:30px}
+.rounds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:30px}
+.rounds__way{fill:none;stroke-width:5;stroke-linejoin:round}.rounds__card{stroke:#fff;stroke-width:3}.rounds__name{font:600 22px Hanken,sans-serif;fill:#fff;text-anchor:middle}.rounds__name--k{fill:var(--ink)}
+.rounds__way--0{stroke:var(--you)}.rounds__card--0{fill:var(--you)}.rounds__way--1{stroke:#9a5b00}.rounds__card--1{fill:#9a5b00}.rounds__way--2{stroke:#0f1720}.rounds__card--2{fill:#0f1720}.rounds__way--3{stroke:#6b7682}.rounds__card--3{fill:#6b7682}
+.rounds__bar{fill:var(--you)}.rounds__law{stroke:var(--gold);stroke-width:5}
+.piece--table{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}.square__field{fill:#e6e9ee}.square__field--first{fill:var(--you)}.square__field--mark{fill:var(--gold)}.square__name{font:22px Hanken,sans-serif;fill:var(--ink);text-anchor:middle}.square__name--first{fill:#fff}
+.drift__all{fill:#aab3bd}.drift__table{fill:var(--you)}.drift__key i{display:inline-block;width:1em;height:1em;background:#aab3bd;vertical-align:-.12em;margin-right:.3em}.drift__key i+i,.drift__key i:last-of-type{background:var(--you);margin-left:1em}
+@media(max-width:760px){.wall{grid-template-columns:repeat(10,minmax(0,1fr))}.rounds,.piece--table{grid-template-columns:minmax(0,1fr);gap:14px}.bill__name,.stripes__name,.drift__name{font-size:38px}.piece .says{min-height:6em}.piece--cycles .says{min-height:4.5em}.square{max-width:330px}}

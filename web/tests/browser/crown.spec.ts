@@ -33,7 +33,7 @@ test("each level is one press away", async ({ page }) => {
   }
   await level(page, "Arcs").click();
   await said(page).getByRole("button", { name: "Taking apart and putting back" }).click();
-  await expect(said(page).locator("ol > li").first()).toContainText("Direct products");
+  await expect(said(page).locator("ol > li").first()).toContainText("Two at once");
   await expect(page).toHaveURL(/idea=apart-together/);
   await level(page, "Atlas").click();
   await said(page).getByRole("button", { name: "What becomes small when this becomes large?" }).click();

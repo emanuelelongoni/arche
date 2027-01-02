@@ -251,7 +251,8 @@ The colours $R$, $G$, $B$ of the red, the green and the blue lamp of an ordinary
 
 The region of all colours has [a border that is mostly curved][^border-of-colours]. Let us take the simplest region with a curved border, a disc in the real plane, with the centre $0$ and the radius $1$. Let $Z$ be a colour on the circle, and read $f(P) = \langle P, Z \rangle$ at every colour $P$ of the disc. Since $|P| \le 1$ and $|Z| = 1$,
 
-[^border-of-colours]: The pure lights of the rainbow form a curve, and a straight line of purples [joins its two ends](https://en.wikipedia.org/wiki/CIE_1931_color_space).
+[^border-of-colours]: ![all-colours]
+  The pure lights of the rainbow form the curve, and a straight line of purples joins its two ends. In the triangle lie the colours that a screen can show. The light with $490$ nanometres is the point outside it.
 
 $$\begin{aligned} 0 \le |P - Z|^2 &= |P|^2 - 2\langle P, Z \rangle + 1 \\ &\le 2 - 2 f(P) . \end{aligned}$$
 
@@ -268,9 +269,28 @@ The mixture $Z$ reads $1$, the highest value there is. So every lamp that shines
 [^border]: ![border]
   The line on which $f$ reads $1$ touches the disc only at $Z$. Lamps elsewhere in the disc all read less.
 
-> Every colour on the circle needs a lamp of its own.
+> If all lamps lie in the disc, every colour on the circle needs a lamp of its own.
 
-The circle has infinitely many points, and so neither a hundred lamps nor a million show the whole disc. But almost the whole disc is cheap. Put $n \ge 3$ lamps [evenly on the circle][^seven]. The sides of the polygon between them have the distance $\cos\frac{\pi}{n}$ from the centre, so every colour up to this distance can be shown. For $n = 23$ this is more than $0.99$.
+The circle has infinitely many points, and so neither a hundred such lamps nor a million show the whole disc. But almost the whole disc is cheap. Put $n \ge 3$ lamps [evenly on the circle][^seven]. The sides of the polygon between them have the distance $\cos\frac{\pi}{n}$ from the centre, so every colour up to this distance can be shown. For $n = 23$ this is more than $0.99$.
+
+And yet there are tables in which every colour is a mixture of the same *three* lamps. An international commission laid them down [in 1931](https://en.wikipedia.org/wiki/CIE_1931_color_space), from the measurements of Wright and Guild, and they are still in use. No weight in them is negative. The blue-green light that had the weight $-0.41$ has the weights $0.045$, $0.295$ and $0.660$ there. Even the standard for your screen uses these tables. It fixes the red lamp $R$ by the weights $0.64$, $0.33$ and $0.03$.
+
+:::pause
+The border of the region of all colours is curved, too. How can three lamps be enough?
++++
+Our proof was about lamps whose colours lie in the region. These three [lie outside it][^around]. No light has such a colour, so nobody can build these lamps. But one can calculate with them.
+:::
+
+[^around]: ![three-around]
+  The same region, and the three lamps of the tables around it. Their names there are X, Y and Z.
+
+The three lamps of the tables do not exist. Their colours lie outside the region of all colours, so no light has them. Such colours are called [imaginary](https://en.wikipedia.org/wiki/Impossible_color). One measures with three real lamps, carries one of them across where it is necessary, and then converts the weights.
+
+For the disc we can find three such lamps ourselves. Take three lines that touch the circle and form a triangle around the disc, and put a lamp at each corner. The weight of a lamp is $0$ on the opposite side of the triangle and $1$ at the lamp itself. The disc touches the line through this side, and it lies on the same side of this line as the lamp. So nowhere in the disc is the weight negative. One touching line has shown what lamps in the disc cannot do. Three of them show what lamps outside it could do.
+
+Where has the minus gone? Each of the three lamps lies outside the region of all colours, and this region contains all mixtures of real lights. So whoever writes one of the three as an average of real colours needs a negative weight.
+
+> The minus has moved from the colours into the lamps.
 
 [^seven]: ![seven-lamps]
   Seven lamps show at least the shaded disc.

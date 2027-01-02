@@ -147,3 +147,38 @@ with Fig("seven-lamps", 172) as f:
     poly(f, pts, "l")
     for p in pts:
         f.dot(*p)
+
+# The region of all colours (CIE 1931, 2 degrees): the weights of the pure lights with respect to the three lamps of the tables.
+PURE = {
+    380: (.1741, .0050), 420: (.1714, .0051), 440: (.1644, .0109), 450: (.1566, .0177), 460: (.1440, .0297), 465: (.1355, .0399), 470: (.1241, .0578),
+    475: (.1096, .0868), 480: (.0913, .1327), 485: (.0687, .2007), 490: (.0454, .2950), 495: (.0235, .4127), 500: (.0082, .5384), 505: (.0039, .6548),
+    510: (.0139, .7502), 515: (.0389, .8120), 520: (.0743, .8338), 525: (.1142, .8262), 530: (.1547, .8059), 540: (.2296, .7543), 550: (.3016, .6923),
+    560: (.3731, .6245), 570: (.4441, .5547), 580: (.5125, .4866), 590: (.5752, .4242), 600: (.6270, .3725), 620: (.6915, .3083), 700: (.7347, .2653)}
+SCREEN = [(.64, .33), (.30, .60), (.15, .06)]
+shares = lambda p: (p[0], p[1], 1 - p[0] - p[1])
+assert math.dist(mix((-.41, SCREEN[0]), (.64, SCREEN[1]), (.77, SCREEN[2])), PURE[490]) < .003
+assert all(min(shares(p)) > -1e-9 for p in [*PURE.values(), *SCREEN])
+
+
+def region(f, at):
+    """All colours."""
+    poly(f, [at(shares(p)) for p in PURE.values()], "wash")
+    poly(f, [at(shares(p)) for p in PURE.values()], "l")
+
+
+with Fig("all-colours", 208) as f:
+    at = on_map(232, -2, 200)
+    region(f, at)
+    r, g, b = (at(shares(p)) for p in SCREEN)
+    poly(f, (r, g, b), "l")
+    for v, s, o in ((r, "_R_", (24, 3)), (g, "_G_", (0, -10)), (b, "_B_", (-29, -16))):
+        f.dot(*v); label(f, v, s, *o)
+    d = at(shares(PURE[490])); f.dot(*d, "c"); label(f, d, "490", 20, 5, size=14)
+
+with Fig("three-around", 222) as f:
+    at = on_map(232, 12, 211)
+    region(f, at)
+    corners = [at(s) for s in ((1, 0, 0), (0, 1, 0), (0, 0, 1))]
+    poly(f, corners, "h")
+    for v in corners:
+        f.dot(*v, "c")

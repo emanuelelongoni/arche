@@ -1,13 +1,19 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: Touching
-  ask: 'When does a point not touch $A$? What does this say about the closure of $A$?'
-  say: 'When it has a neighbourhood without points of $A$, that is, when it lies in the interior of the complement of $A$. An interior is always open. So the closure is closed, and it is the smallest closed set that contains $A$.'
-- part: Rules once more
-  ask: 'Which four rules does the closure obey in every space, and which of them do the pixels break?'
-  say: 'Nothing touches the empty set, $A \subseteq \overline A$, closing twice gives nothing new, and $\overline{A \cup B} = \overline A \cup \overline B$. For pixels, adding all that touches gives more when it is done again. Any operation with the four rules is the closure of exactly one topology.'
-- part: Nothing is torn off
-  ask: 'What does a continuous map do with a point $x$ that touches a set $A$? How does one see from this that a map is not continuous?'
-  say: '$f(x)$ touches $f(A)$. A map that does this for every point and every set is continuous. So if $f$ is not continuous, there are a point $x$ and a set $A$ that $x$ touches, while $f(x)$ does not touch $f(A)$.'
-- part: The end of the game
-  ask: 'Why can closure and complement, done by turns, not go on finding new sets for ever?'
-  say: 'For an open set $U$ the sets $kU$ and $kskskU$ are equal. So the row that begins with $A$ has at most seven different sets, and so has the row that begins with the complement of $A$. Together these are at most fourteen, in any space.'
+  ask: 'An open set misses $A$. Why does it also miss every point that touches $A$? What does this say about the outside of $A$ and about its closure?'
+  say: 'An open set is a neighbourhood of each of its points, so it keeps $A$ away from all of them. So the outside of $A$ is the largest open set that misses $A$. Its complement, the closure, is the smallest closed set that contains $A$.'
+- part: Three are one
+  ask: 'Why is the third outside of an open set the first one again?'
+  say: 'Two open sets that miss each other lie outside each other. So an open set $U$ lies in its second outside. Since a larger set has a smaller outside, the third outside of $U$ lies in the first. And the first is itself an open set, so it lies in its own second outside, which is the third outside of $U$. For a set that is not open this can fail: for a single number on the line the third outside is the whole line.'
+- part: How many sets from one?
+  ask: 'Why can outside and complement, in any order, not go on finding new sets for ever?'
+  say: 'Two swaps cancel. A swap between two outsides can be left out, because an outside is open and so it is its own interior. And four outsides do the same as two. What remains is a block of at most three outsides, with or without a swap at each end, and the two rows without any outside. These are fourteen rows, for every set in every space.'
+- part: What makes it a space
+  ask: 'Which properties of the closure does the bound of fourteen use, and which one is missing in it that every space has?'
+  say: 'It uses $A \subseteq cA$, that a larger set has a larger closure, and that closing twice is closing once. Generating a subgroup has these properties too. In a space the closure of $A \cup B$ is also the union of the two closures, because two neighbourhoods of a point intersect in a neighbourhood, and the closure of the empty set is empty. An operation with the rules $c(\varnothing) = \varnothing$, $A \subseteq cA$, $ccA = cA$ and $c(A \cup B) = cA \cup cB$ is the closure of exactly one topology.'
+- part: What a continuous map keeps
+  ask: 'Why does a continuous map keep touching? And why do two continuous maps to the real line agree everywhere if they agree on a dense set?'
+  say: 'If an open set around $f(x)$ misses $f(A)$, then the points sent into it form an open set around $x$ that misses $A$. And if $f(x) < t < g(x)$, then $f$ is below $t$ and $g$ above $t$ on an open set around $x$. This set contains a point of the dense set, where the two agree, and that is impossible.'
+- part: Three noes
+  ask: 'An open set stands for a statement that a good enough measurement can confirm, and its outside for "no". Why can two noes be true where the statement is false?'
+  say: 'For "$x$ is not $1$" every measurement leaves numbers other than $1$, so it can never be refuted. Its "no" is the empty set, and the "no" of that is the whole line, with $1$ in it. Three noes are always one no, since the third outside of an open set is the first.'

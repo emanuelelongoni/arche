@@ -1,20 +1,4 @@
 # The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
-- id: m1
-  place: The opening and its pause
-  claim: On the real line let k be the closure (all x such that every open interval around x meets the set) and c the complement.
-    From the open interval (0,1), repeated use of k and c in any order gives exactly the four sets (0,1), [0,1] and their
-    complements.
-  lean:
-    path: lean/Arche/Developments/FromOutside/Claim1.lean
-    declaration: Arche.Developments.FromOutside.Claim1.certificate
-    scope: The whole claim. The set of all numbers that touch A is defined with open intervals, as in the text. The sets
-      of the four steps are also given one by one.
-    status: certified
-    axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
-    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Touching"'
   claim: 'Let X be a space, A a subset. With closure = all points of which every neighbourhood meets A, interior = all points
@@ -35,7 +19,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
-  place: '"Rules once more", its margin notes, its note and its two pauses'
+  place: '"What makes it a space" and its margin notes, and the drill on the ball with its rim'
   claim: 'In a space the closure satisfies the four rules. If an operation c on the subsets of X satisfies c({}) = {}, A
     in c(A), c(c(A)) = c(A), c(A u B) = c(A) u c(B), there is exactly one topology on X whose closure is c, and its closed
     sets are the F with c(F) = F. For the integers let p(A) be the set of all n such that n-1, n or n+1 lies in A: then
@@ -59,7 +43,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
-  place: '"Nothing is torn off"'
+  place: '"What a continuous map keeps", up to the end of the proof of the converse'
   claim: 'A map f : X -> Y between spaces is continuous if and only if for every x and every subset A of X, if x is in the
     closure of A then f(x) is in the closure of f(A). In the proof: if N is a neighbourhood of f(x) and the set of points
     sent into N is not a neighbourhood of x, then x touches the set A of the points not sent into N, and N contains no point
@@ -77,7 +61,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
-  place: '"The end of the game"'
+  place: '"How many sets from one?"'
   claim: 'Let k be the closure and c the complement in a space. For every B, ckcB is the interior of B. For every open U,
     k c k c k U = k U. For every A put U = ckA; then every set obtained from A by repeated use of k and c in any order is
     one of A, kA, U, kU, ckU, kckU, ckckU or one of the seven sets formed in the same way from cA. So there are at most
@@ -97,7 +81,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
-  place: The proof in writing and the three problems
+  place: The proof in writing, and the problems on finite sets, on the closure of a subgroup and on boundaries
   claim: (0) If U is open and V is the interior of its closure, then U is contained in V and U and V have the same closure;
     for U = (0,1) u (1,2) on the line V = (0,2). (1) The boundary of A is empty if and only if A is open and closed; it
     is closed; the boundary of the set of rational numbers is the real line, whose boundary is empty; the third boundary
@@ -119,7 +103,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
-  place: '"Touching" and "The end of the game", the set of the reader''s own'
+  place: The opening and "How many sets from one?", the set of the reader's own
   claim: Let A be a set of real numbers that meets each of the intervals (i, i+1), i = 0, ..., 4, and the two rays x < 0 and
     x > 5 in nothing, in the whole, in its rational numbers or in its irrational numbers, and that contains some of the integers
     0 to 5. The closure of A is the union of the closures of the intervals and rays that A meets, and of the integers that
@@ -130,3 +114,93 @@
     path: lean/Arche/Lessons/Astra/ClaimsDevTopNearnessTouchingFromOutside1/Intervals.lean
     declaration: Arche.Lessons.Astra.ClaimsDevTopNearnessTouchingFromOutside1.Intervals.certificate
     scope: "Full closure formula on the five unit intervals and two rays, with any subset of the six endpoints. Density on both sides gives the whole closed interval in the boundary in the rational and irrational cases."
+- id: m8
+  place: 'The opening, "Touching" and "Three are one"'
+  claim: >-
+    Let X be a space. For a subset A let oA be the set of all points that have a neighbourhood without points of A. (1)
+    oA is open, misses A, and contains every open set that misses A. Its complement is the closure of A, and the
+    interior of A is o(X without A). An open set that misses A contains no point of the closure of A. (2) If U and V are
+    open, then V lies in oU if and only if U and V are disjoint, and if and only if U lies in oV. So U lies in ooU, and
+    oooU = oU. For every subset A, oooo A = oo A, oA lies in oooA, and oooA = oA if and only if no point of A lies in
+    oooA. (3) On the real line, for U = (0,1) u (1,2): oU is the set of all x with x < 0 or x > 2, ooU = (0,2), oooU =
+    oU. For {0} the three outsides are the line without 0, the empty set and the line. For the set of the fractions they
+    are the empty set, the line and the empty set. (4) The set of all x with 0 <= x <= 1 misses (1,2) and contains 1,
+    which touches (1,2).
+  lean:
+    status: open
+    scope: To be written.
+- id: m9
+  place: '"How many sets from one?"'
+  claim: >-
+    Let o be as in m8 and let s be the complement, in any space. Then ss is the identity, oso = o and oooo = oo. Every
+    row of letters o and s is equal, as a map on subsets, to one of the 14 rows that consist of an s or nothing, n
+    letters o, and an s or nothing, with 1 <= n <= 3, or of no letter, or of s alone. The closure is so and the interior
+    is os, so from any A the moves o and s give the same sets as closure and complement. On the real line, for A = (0,1)
+    u (1,2) u {3} u (the fractions x with 4 <= x <= 5): oA is the complement of [0,2] u {3} u [4,5], ooA = (0,2) u
+    (4,5), oooA is the complement of [0,2] u [4,5], osA = (0,1) u (1,2), oosA is the complement of [0,2], ooosA = (0,2).
+    These six sets, A itself and the seven complements are fourteen different sets. In general on the line: if
+    A contains all numbers near 1 and not 1, then 1 lies in ooosA and not in osA; if 3 is in A and no other number near
+    3, then 3 lies in oooA and not in oA; if A contains exactly the fractions of (4,5) there, then (4,5) lies in ooA and
+    is disjoint from ooosA.
+  lean:
+    status: open
+    scope: To be written.
+- id: m10
+  place: '"What makes it a space", the first three paragraphs and the margin note on them'
+  claim: >-
+    Let c be an operation on the subsets of a set X such that A lies in cA, cA lies in cB if A lies in B, and ccA = cA.
+    Call W open if c fixes its complement, and let oA be the complement of cA. Then oA is the largest open set disjoint
+    from A, and repeated use of c and of the complement gives at most 14 sets from one. The third property is needed:
+    for subsets of the integers let p(A) be the set of all n such that n-1, n or n+1 lies in A; then p and the
+    complement give infinitely many sets from {0}. The operation that takes a set of integers to the subgroup that it
+    generates has the three properties, and 1 lies in the subgroup generated by the multiples of 2 and of 3, and in
+    neither of the two subgroups of multiples.
+  lean:
+    status: open
+    scope: To be written.
+- id: m11
+  place: '"What makes it a space", the rule on unions, and "Three noes"'
+  claim: >-
+    In any space o(A u B) is the intersection of oA and oB. On the real line 0 is in o{1/n} for each n = 1, 2, 3, ...,
+    and 0 touches the union of these sets. For every open U the set o(U u oU) is empty. On the line, for U = {x : x >
+    0}, the set U u oU is the line without 0. For U the line without 1, oU is empty and ooU is the line. Let U be a set
+    of numbers such that each x in U lies in an open interval I with I contained in U; then U is open, and x has an open
+    interval around it without numbers of U if and only if x is in oU.
+  lean:
+    status: open
+    scope: To be written.
+- id: m12
+  place: '"What a continuous map keeps", the last part, and the problem "Another target"'
+  claim: >-
+    Two continuous maps f and g from a space X to the real line that agree at all points of a dense set are equal; the
+    same holds for every target in which any two different points lie in disjoint open sets. It fails for the target
+    {0,1} with the open sets {}, {1}, {0,1}: on the real line the map that is 1 everywhere and the map that is 0 at 0
+    and 1 elsewhere are continuous, agree on the dense set of all numbers other than 0, and differ. If f is a continuous
+    function on the real line with f(x+y) = f(x) + f(y) for all x and y, then f(x) = f(1) x for all x.
+  lean:
+    status: open
+    scope: To be written.
+- id: m13
+  place: 'The problems on finite sets and on two dense sets'
+  claim: >-
+    On a finite set two topologies for which the same points touch the same one-point sets are equal. On the real
+    numbers the usual topology and the one in which every set is open have this relation in common (x touches {y} only
+    if x = y) and are different. If D and G are dense in a space and G is open, then their intersection is dense; so
+    finitely many dense open sets have a dense intersection. The fractions and the other real numbers are both dense in
+    the line and disjoint. A set is dense if and only if it has a point in each non-empty open set.
+  lean:
+    status: open
+    scope: To be written.
+- id: m14
+  place: 'The problems on the closure of a subgroup, on boundaries and on the other game with a swap'
+  claim: >-
+    (1) In a group with a topology for which inversion and all left and right translations are continuous the closure of
+    a subgroup is a subgroup. (2) For closed F the boundary of the boundary of F is the boundary of F; so from any
+    subset A of any space taking the boundary repeatedly gives nothing new after the second step, and for the fractions
+    on the line A, its boundary and its second boundary are different. (3) Let G be a group, H a subgroup different from
+    G. Then the complement of H generates G. For a subset A of a group let cA be the subgroup generated by A. Repeated
+    use of c and the complement gives at most 8 different sets from one subset, and exactly 8 from {2} in the integers
+    modulo 4.
+  lean:
+    status: open
+    scope: To be written.

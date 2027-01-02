@@ -1,12 +1,12 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: What the rational numbers see
-  ask: 'If one looks at $L$ only as a vector space over $\mathbb{Q}$, what is kept and what is forgotten?'
-  say: 'Kept are sums and rational multiples, and so the number of coordinates, the degree $[L:\mathbb{Q}]$. Forgotten is the product of two elements.
+  ask: 'Take a ring of real numbers such as all $p+qc+rc^2$ with $c=\sqrt[3]2$ and rational $p,q,r$. If one looks at it only as a vector space over $\mathbb{Q}$, what is kept and what is forgotten?'
+  say: 'Kept are sums and rational multiples, and so the number of coordinates. For a field $L$ it is the degree $[L:\mathbb{Q}]$. Forgotten is the product of two elements.
     $\mathbb{Q}(\sqrt2)$ and $\mathbb{Q}(\sqrt3)$ are the same as spaces, but only the first contains a number with the square $2$.'
 - part: Multiplying without loss
   ask: 'Why does every $a\ne0$ have an inverse in a commutative ring $A$ that contains a field $K$ and has finite dimension over it, if a product in
     $A$ is $0$ only when a factor is? What breaks if one of the two conditions is missing?'
-  say: 'Multiplication by $a$ is a linear map that loses nothing, and in finite dimension such a map reaches everything, so also $1$. In $K[X]$ the
+  say: 'Multiplication by $a$ is a linear map that loses nothing. So it sends a basis of $n$ elements to $n$ independent ones, and these span $A$. Everything is reached, also $1$. In $K[X]$ the
     dimension is infinite, and multiplication by $X$ misses $1$. In $K\times K$ multiplication by $(1,0)$ loses the second entry.'
 - part: 'The inverse, worked out'
   ask: 'The proof by dimension names no inverse. How does one find it all the same?'
@@ -14,13 +14,22 @@
     basis, they have exactly one solution for each $a\ne0$, because the inverse exists and has only one description.'
 - part: Coordinates of coordinates
   ask: 'Let $K\subseteq M\subseteq L$ be fields, with finite degrees. Why do the degrees multiply?'
-  say: 'An element of $L$ is $c_1y_1+\dots+c_ny_n$ with exactly one choice of the $c_j$ in $M$, and each $c_j$ is a combination of $x_1,\dots,x_m$
+  say: 'An element of $L$ is $t_1y_1+\dots+t_ny_n$ with exactly one choice of the $t_j$ in $M$, and each $t_j$ is a combination of $x_1,\dots,x_m$
     with exactly one choice of coefficients in $K$. So the products $x_iy_j$ are a basis of $L$ over $K$.'
+- part: As close as one likes
+  ask: 'The field $L$ of all $w+x\sqrt2+y\sqrt3+z\sqrt6$ with rational $w,x,y,z$ has many subspaces of dimension $3$. Why can none of them be a field, and what does this say
+    about $\sqrt[3]2$?'
+  say: 'If a field $F$ lies in $L$, then $L$ is a space over $F$, and $4=[L:\mathbb{Q}]=[L:F]\cdot[F:\mathbb{Q}]$. So $[F:\mathbb{Q}]$ divides $4$ and is not $3$. But
+    $\mathbb{Q}(\sqrt[3]2)$ has the degree $3$, so $\sqrt[3]2$ is not in $L$.'
 - part: Two coordinates
-  ask: 'Why does every extension $L/K$ of degree $2$ come from one square root, if $1+1\ne0$ in $K$?'
-  say: 'Take any $a$ in $L$ outside $K$. Then $1,a$ is a basis, so $a^2=pa+q$ with $p,q$ in $K$. Complete the square: $s=a-\frac p2$ has its square in
-    $K$ and is not in $K$ itself, so $L=K(s)$.'
+  ask: 'Let $d$ be in a field $K$. Calculate with all $x+ys$, where $x,y$ are in $K$, $s$ is a new letter and the only new rule is $s^2=d$. For which $d$ is this a field? And why does every extension of degree $2$ look like this, if $1+1\ne0$ in $K$?'
+  say: '$(x+ys)(x-ys)=x^2-dy^2$. If $d$ is not a square in $K$, this is $0$ only for $x=y=0$, and the product shows the inverse. If $d=k^2$, then $(k+s)(k-s)=0$, and it is
+    not a field. In an extension $L/K$ of degree $2$ take any $a$ outside $K$. Then $a^2=pa+q$ with $p,q$ in $K$, and $s=a-\frac p2$ has its square in $K$ but is not in $K$.'
 - part: Where nothing can be halved
-  ask: 'Does the statement on square roots survive in a field where $1+1=0$, perhaps with another proof?'
-  say: 'Not in general. The field with four elements has degree $2$ over $\lbrace0,1\rbrace$, but the only elements whose square is $0$ or $1$ are $0$
-    and $1$ themselves. So no square root of an element of $\lbrace0,1\rbrace$ generates it.'
+  ask: 'Over a field with $1+1\ne0$ every extension of degree $2$ comes from one square root. Is this still so where $1+1=0$? And what becomes of the trick of changing a sign?'
+  say: 'Not in general. The field with four elements has degree $2$ over $\lbrace0,1\rbrace$, but no square root of an element of
+    $\lbrace0,1\rbrace$ generates it. The trick survives, but without the change of a sign. If $a^2=pa+q$, then $b=p-a$ solves the same equation, and $(x+ya)(x+yb)=x^2+pxy-qy^2$ lies in the small field.'
+- part: Add, subtract, and then?
+  ask: 'The $p+qc+rc^2$ with $c=\sqrt[3]2$ and rational $p,q,r$ form a field. Why does no commutative ring with three coordinates over $\mathbb{R}$ do so?'
+  say: 'Suppose that $A$ is a field with $[A:\mathbb{R}]=3$, and take $a$ in $A$, not real. Then $1,a,a^2,a^3$ are not independent, so $a$ solves a real equation of degree at most $3$.
+    A real polynomial of degree $3$ has a real root and can be divided by $X-t$. So $a$ solves one of degree $2$, and all $u+va$ with real $u,v$ form a field of degree $2$. But $2$ does not divide $3$. Over $\mathbb{Q}$ there need not be such a root: $X^3-2$ has none.'

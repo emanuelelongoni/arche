@@ -1,0 +1,33 @@
+reading: dev.fld.extensions.finite-domain.room-to-divide
+candidates:
+- title: The real numbers in two coordinates
+  asks: >-
+    Every complex number is $x+yi$ for exactly one pair of real numbers $x,y$. Can the real numbers themselves be described in this way? That is, is there a field $K$ inside
+    $\mathbb{R}$, and a real number $s$, such that every real number is $x+ys$ for exactly one pair $x,y$ of numbers in $K$?
+  decisions:
+  - see that the question asks for a field of degree 2 below the real numbers, and that s may then be replaced by a square root of an element of K
+  - look for something that distinguishes the real numbers from other fields and can be said with products alone, since nothing at all is known about K
+  - apply it to the square root itself, and take the root of a root
+  solution: >-
+    No. Suppose that there are such $K$ and $s$. Then $1,s$ is a basis of $\mathbb{R}$ over $K$. So $s$ is not in $K$, and $s^2=ps+q$ with $p,q$ in $K$. Put $t=s-\frac p2$. Then $d=t^2=q+\frac{p^2}4$ lies in $K$,
+    and $1,t$ is a basis too. Also $1,-t$ is one, and $(-t)^2=d$. So we may choose the sign so that $t>0$.
+
+    Every positive real number is a square. So $t=u^2$ with a real number $u$, and $u=x+yt$ with $x,y$ in $K$. Hence $t=(x^2+dy^2)+2xy\,t$. The coordinates of $t$ are $0$ and $1$, so $x^2+dy^2=0$ and
+    $2xy=1$. But $d=t^2>0$, and so $x^2+dy^2=0$ gives $x=y=0$. Then $2xy=0$, a contradiction.
+  needs: [dev.fld.extensions.finite-domain.room-to-divide]
+  uses_subjects: [fields]
+  for: reading
+  origin: ours. That no field lies finitely many steps below the real numbers, except they themselves, follows from a theorem of Artin and Schreier. This is the first step, with a direct proof.
+  found: >-
+    One first tries to build such a $K$, by leaving out one number, say $\sqrt2$, and keeping as much as possible of the rest. One gets large fields without $\sqrt2$, but one cannot see that two coordinates are
+    enough. Counting does not help either, because $K$ would have to be infinite, and a dimension gives no contradiction. So one asks what $\mathbb{R}$ has and $K(\sqrt d)$ need not have. In $x+y\sqrt d$ one can change
+    the sign of $\sqrt d$, and sums and products do not notice. But in $\mathbb{R}$ the products know which of $\sqrt d$ and $-\sqrt d$ is positive, for only the positive one is a square. This is the
+    contradiction, and the solution writes it down in coordinates.
+  next:
+    ask: >-
+      Now let $K$ be a field inside $\mathbb{C}$ with $[\mathbb{C}:K]=2$, of which nothing else is known. How much does $K$ have to resemble the real numbers?
+    answer: >-
+      Very much: $\mathbb{C}=K(i)$, and of $z$ and $-z$ exactly one is a square in $K$, for every $z\ne0$ in $K$. For the first, $\mathbb{C}=K(t)$ with $t^2=d$ in $K$ and $t$ not in $K$. Every complex number is a square, so $t=(x+yt)^2$ with
+      $x,y$ in $K$, that is, $x^2+dy^2=0$ and $2xy=1$. So $y\ne0$ and $-d=k^2$ with $k=\frac xy\ne0$ in $K$. Then $(\frac tk)^2=-1$, so $\frac tk$ is $i$ or $-i$, and $\mathbb{C}=K(i)$ with $i$ not in $K$. For the second, let $z\ne0$ be in $K$. Then
+      $z=(x+yi)^2$ with $x,y$ in $K$, so $xy=0$, and $z=x^2$ or $-z=y^2$. Both cannot be squares in $K$, for then $-1$ would be a square in $K$, and $i$ would lie in $K$.
+  by: Opus 5.6

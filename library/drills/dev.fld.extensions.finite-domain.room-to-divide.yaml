@@ -1,9 +1,9 @@
 owner: dev.fld.extensions.finite-domain.room-to-divide
 piles:
 - name: coordinates
-  title: Closed under products?
+  title: Products and their coordinates
   show: 2
-  place: after the space has been compared with the products
+  place: after the four numbers have been shown to be a basis
   note: '*Sums come free, products do not.* Any list of numbers has its combinations, and they always form a space. Whether
     products stay inside is a new question. It is enough to multiply the numbers of the list with one another.'
   items:
@@ -23,7 +23,7 @@ piles:
     - 2
     - 2
     - -1
-    explanation: $(\sqrt2+\sqrt3)^2=2+3+2\sqrt6=5+2\sqrt6$. Next, $\sqrt2\,(1+\sqrt6)=\sqrt2+\sqrt{12}=\sqrt2+2\sqrt3$.
+    explanation: Whoever squares term by term gets $5$ and loses the two mixed products. They give the $\sqrt6$. $(\sqrt2+\sqrt3)^2=2+3+2\sqrt6=5+2\sqrt6$. Next, $\sqrt2\,(1+\sqrt6)=\sqrt2+\sqrt{12}=\sqrt2+2\sqrt3$.
       And $(1+\sqrt2)(1-\sqrt3)=1+\sqrt2-\sqrt3-\sqrt6$.
     lean:
       status: certified
@@ -31,6 +31,30 @@ piles:
       declaration: Arche.Drills.Items.RoomToDivide.coordinates_of_products
       scope: Different rational coordinates w, x, y, z give different numbers. For each of the three products all four coordinates
         are found, and with them the four numbers asked for. The calculations in the explanation are proved too.
+  - id: dev.fld.extensions.finite-domain.room-to-divide/inverse-coordinates
+    marks: {purpose: coordinates-in-an-extension, capability: apply, about: [fld.extensions.finite-domain], needs: [], world: real
+        numbers, load: 2, belief: The inverse of a sum is the sum of the inverses.}
+    form: numbers
+    question: Find integers $w,x,y,z$ with $\dfrac5{1+\sqrt6}+\dfrac1{\sqrt2+\sqrt3}=w+x\sqrt2+y\sqrt3+z\sqrt6$.
+    rows:
+    - $w$
+    - $x$
+    - $y$
+    - $z$
+    answer:
+    - -1
+    - -1
+    - 1
+    - 1
+    explanation: $(1+\sqrt6)(\sqrt6-1)=5$, so the first fraction is $-1+\sqrt6$. And $(\sqrt3+\sqrt2)(\sqrt3-\sqrt2)=1$,
+      so the second is $\sqrt3-\sqrt2$. There is no other choice of integers, because $1,\sqrt2,\sqrt3,\sqrt6$ are independent
+      over $\mathbb{Q}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/RoomToDivide.lean
+      declaration: Arche.Drills.Items.RoomToDivide.inverse_coordinates
+      scope: The sum of the two fractions has the coordinates -1, -1, 1, 1, and no other whole or rational numbers give
+        it. The two products and the values of the two fractions in the explanation are proved too.
   - id: dev.fld.extensions.finite-domain.room-to-divide/which-spans-are-rings
     marks: {purpose: closed-under-products, capability: recognise, about: [fld.tower.degree-notation], needs: [], world: real
         numbers, load: 2, belief: The combinations of a list of numbers are always closed under products.}
@@ -147,41 +171,10 @@ piles:
       scope: In every finite commutative ring with 1 ≠ 0, an element a such that av = 0 only for v = 0 has an inverse. The
         steps of the explanation are proved, also the one about maps of any finite set to itself. Modulo 6 exactly 1 and
         5 have inverses, and 2·3 = 0.
-- name: inverse
-  title: A system that must have a solution
-  show: 1
-  place: after the inverse has been calculated
-  note: '*Look for a short way first.* The equations always lead to the inverse. But when only one or two roots occur, a
-    product that you know from school may be quicker. Test your answer by multiplying.'
-  items:
-  - id: dev.fld.extensions.finite-domain.room-to-divide/inverse-coordinates
-    marks: {purpose: coordinates-in-an-extension, capability: apply, about: [fld.extensions.finite-domain], needs: [], world: real
-        numbers, load: 2, belief: The inverse of a sum is the sum of the inverses.}
-    form: numbers
-    question: Find integers $w,x,y,z$ with $\dfrac5{1+\sqrt6}+\dfrac1{\sqrt2+\sqrt3}=w+x\sqrt2+y\sqrt3+z\sqrt6$.
-    rows:
-    - $w$
-    - $x$
-    - $y$
-    - $z$
-    answer:
-    - -1
-    - -1
-    - 1
-    - 1
-    explanation: $(1+\sqrt6)(\sqrt6-1)=5$, so the first fraction is $-1+\sqrt6$. And $(\sqrt3+\sqrt2)(\sqrt3-\sqrt2)=1$,
-      so the second is $\sqrt3-\sqrt2$. There is no other choice of integers, because $1,\sqrt2,\sqrt3,\sqrt6$ are independent
-      over $\mathbb{Q}$.
-    lean:
-      status: certified
-      path: lean/Arche/Drills/Items/RoomToDivide.lean
-      declaration: Arche.Drills.Items.RoomToDivide.inverse_coordinates
-      scope: The sum of the two fractions has the coordinates -1, -1, 1, 1, and no other whole or rational numbers give
-        it. The two products and the values of the two fractions in the explanation are proved too.
 - name: towers
   title: What a degree allows
   show: 2
-  place: after "between the real and the complex numbers"
+  place: after the cube root has been kept out of the field with four coordinates
   note: '*Read the rule backwards.* From two degrees one finds a third. But the rule also forbids: the degree of a field
     in the middle divides the whole. It does not say that every divisor occurs.'
   items:

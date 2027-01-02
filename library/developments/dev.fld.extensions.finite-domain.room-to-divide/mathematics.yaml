@@ -1,12 +1,12 @@
 # The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
 - id: m1
-  place: The opening
-  claim: 1/(1+√2) = √2-1, (1+√2+√3)(1+√2-√3) = 2√2, and 1/(1+√2+√3) = (2+√2-√6)/4. The numbers w+x√2+y√3+z√6 with rational w,x,y,z are closed under sums
-    and products, and for each of them except 0 the inverse has this form too, in particular for 3-√2+5√3-7√6.
+  place: The opening, and "Coordinates of coordinates"
+  claim: 1/(1+√2) = √2-1. The numbers w+x√2+y√3+z√6 with rational w,x,y,z are closed under sums and products, and each of them except 0 has an inverse
+    of this form.
   lean:
     path: lean/Arche/Developments/RoomToDivide/Claim1.lean
     declaration: Arche.Developments.RoomToDivide.Claim1.certificate
-    scope: All parts of the claim, for real numbers. That inverses exist is taken from the theorem on rings of finite dimension without zero divisors, as
+    scope: All parts of the claim, for real numbers, and three worked fractions that the page no longer shows. That inverses exist is taken from the theorem on rings of finite dimension without zero divisors, as
       in the reading; the number 3-√2+5√3-7√6 is also shown to be different from 0.
     status: certified
     axioms:
@@ -88,7 +88,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
-  place: The problem "How many elements can a finite field have?"
+  place: 'The problem "Six elements", and the count q^n in "What the rational numbers see"'
   claim: If L is a finite field and K a subfield with q elements, L has q^n elements with n = [L:K]. No field with 8 elements has a subfield with 4 elements.
     In a finite field the least m > 0 for which m ones have the sum 0 is a prime number, the sums of ones form a subfield with m elements, and the number
     of elements of the field is a power of m. No field has exactly 6 elements.
@@ -103,14 +103,12 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
-  place: '"The inverse, worked out" and "Coordinates of coordinates"'
-  claim: For a = 1+√2+√3 the four products a·1, a·√2, a·√3, a·√6 are those given. For rational w,x,y,z the equation a(w+x√2+y√3+z√6) = 1 holds exactly when
-    w+2x+3y = 1, w+x+3z = 0, w+y+2z = 0, x+y+z = 0, and the only solution is 1/2, 1/4, 0, -1/4. √3 does not lie in Q(√2), and 1, √2, √3, √6 is a basis of
-    Q(√2,√3) over Q.
+  place: '"Coordinates of coordinates"'
+  claim: √3 does not lie in Q(√2), and 1, √2, √3, √6 is a basis of Q(√2,√3) over Q.
   lean:
     path: lean/Arche/Lessons/First/W7Extensions/FourNumbers.lean
     declaration: Arche.Lessons.First.W7Extensions.FourNumbers.four_numbers
-    scope: The certificate of the example on four numbers, which is used here as it stands. It proves the bases of the two steps and of the whole, the four
+    scope: The certificate of the example on four numbers, which is used here as it stands and proves more than the claim. It proves the bases of the two steps and of the whole, the four
       products, the equivalence of the equation with the system, and its only solution.
     status: certified
     axioms:
@@ -118,3 +116,93 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: 'The opening and "The inverse, worked out"'
+  claim: >-
+    Let c be the real cube root of 2. c is not rational. The numbers p+qc+rc² with rational p,q,r are closed under sums and products, each of them
+    except 0 has an inverse of this form, and 1, c, c² is a basis over Q, so that they are the field Q(c), of degree 3. (1+c+c²)(c-1) = 1. For a =
+    5-3c+2c² the products a·1, a·c, a·c² are 5-3c+2c², 4+5c-3c², -6+4c+5c², the equation a(p+qc+rc²) = 1 holds exactly when 5p+4q-6r = 1, -3p+5q+4r =
+    0 and 2p-3q+5r = 0, and the only solution is p = 37/283, q = 23/283, r = -1/283. For all p,q,r one has (p+qc+rc²)((p²-2qr)+(2r²-pq)c+(q²-pr)c²) =
+    p³+2q³+4r³-6pqr.
+  lean:
+    scope: To be written.
+    status: open
+- id: m10
+  place: '"Multiplying without loss"'
+  claim: >-
+    Let A be a commutative ring that contains a field K with the same 1, has the basis v_1,…,v_n over K, and in which a product is 0 only if a factor
+    is. If a ≠ 0, then av_1,…,av_n is a basis of A too. Multiplication by 1+√2 sends 1 to 1+√2, √2 to 2+√2 and -1+√2 to 1.
+  lean:
+    scope: To be written.
+    status: open
+- id: m11
+  place: '"As close as one likes"'
+  claim: >-
+    The real cube root of 2 is not w+x√2+y√3+z√6 for any rational w,x,y,z, and no field F with Q ⊆ F ⊆ Q(√2,√3) has the degree 3 over Q, although
+    Q(√2,√3) has subspaces of dimension 3. Every real number can be approximated as closely as one likes by numbers m+n√2 with integers m,n.
+    6√2-7√3+2√6 lies between 1.25990 and 1.25991, the cube root of 2 between 1.25992 and 1.25993, and 13-42√2+36√3-6√6
+    differs from the cube root of 2 by less than 10^-7.
+  lean:
+    scope: To be written.
+    status: open
+- id: m12
+  place: '"Two coordinates", and the tool "press-flat"'
+  claim: >-
+    Let K be a field and d in K. The pairs x+ys with x,y in K, multiplied with s² = d, form a commutative ring of dimension 2 over K, and (x+ys)(x-ys)
+    = x²-dy². An element a = x+ys ≠ 0 has an inverse exactly if x²-dy² ≠ 0, and then it is (x-ys)/(x²-dy²). If x²-dy² = 0 and a ≠ 0, then the
+    multiples of a form the line of the K-multiples of a, and 1 is not on it. Such an a ≠ 0 exists exactly if d is a square in K. So the ring is a
+    field exactly if d is not a square in K. For K = R multiplication by a multiplies areas in the plane of the points (x,y) by |x²-dy²|.
+  lean:
+    scope: To be written.
+    status: open
+- id: m13
+  place: 'The end of "Where nothing can be halved"'
+  claim: >-
+    Let L be an extension of degree 2 of any field K, a in L and not in K, a² = pa+q with p,q in K, and b = p-a. Then a+b = p, ab = -q, b² = pb+q, and
+    (x+ya)(x+yb) = x²+pxy-qy² for x,y in K, which is not 0 unless x = y = 0. If a = b, then 2a = p and 1+1 = 0 in K. In the field with four elements
+    w(w+1) = 1. If c' and c'' are the two solutions of x³ = 2 in C that are not real, and c the real one, then (5-3c'+2c'²)(5-3c''+2c''²) = 37+23c-c².
+  lean:
+    scope: To be written.
+    status: open
+- id: m14
+  place: 'The problem "Another root"'
+  claim: >-
+    Let u be the real number with u³ = u+1. There is exactly one, and it lies between 1.32 and 1.33. The numbers p+qu+ru² with rational p,q,r form a
+    field, and 1/(2+u) = (3-2u+u²)/7.
+  lean:
+    scope: To be written.
+    status: open
+- id: m15
+  place: 'The problem "All square roots at once"'
+  claim: >-
+    The set of all sums of finitely many rational multiples of square roots of positive integers is a field.
+  lean:
+    scope: To be written.
+    status: open
+- id: m16
+  place: 'The problem "Quotients from three coordinates"'
+  claim: >-
+    Let L = Q(√2,√3), and let V be a subspace of L of dimension 3 over Q. Every number in L is v/u with v,u in V and u ≠ 0. The quotients of numbers
+    in Q(√2) lie in Q(√2).
+  lean:
+    scope: To be written.
+    status: open
+- id: m17
+  place: '"Add, subtract, and then?", the pause, the figure "gaps" and its margin note'
+  claim: >-
+    Let c be the real cube root of 2, and let R[s] be the commutative ring of all p+qs+rs² with real p,q,r, multiplied with s³ = 2, of dimension 3 over
+    R. Then (s-c)(s²+cs+c²) = 0. With N = p³+2q³+4r³-6pqr one has (p+qs+rs²)((p²-2qr)+(2r²-pq)s+(q²-pr)s²) = N, and N is the product of p+qc+rc² and
+    ((p-qc)²+(qc-rc²)²+(rc²-p)²)/2. An element p+qs+rs² has no inverse exactly if p+qc+rc² = 0 or it is a real multiple of s²+cs+c². If p,q,r are rational
+    and not all 0, neither is the case.
+  lean:
+    scope: To be written.
+    status: open
+- id: m18
+  place: '"Add, subtract, and then?", the proof and the margin note on ab ≠ ba'
+  claim: >-
+    Let A be a ring, commutative or not, that contains R with the same 1, where real numbers commute with everything, and in which a product is 0 only if a factor
+    is. Then the dimension of A over R is not 3. If a in A is not real and solves a real equation of degree 2, then all u+va with real u,v form a field of degree 2
+    over R. The real quaternions have dimension 4, each of them except 0 has an inverse, and they do not commute.
+  lean:
+    scope: To be written.
+    status: open

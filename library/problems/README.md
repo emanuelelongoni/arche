@@ -12,7 +12,7 @@ The question and the solution are atoms like any other problem. Title, gist and 
 |---|---|
 | `follows` | The readings after which one has everything one needs. They show the problem at their foot, so no reading is edited for it. |
 | `size` | Our guess: `minutes`, `evening` or `days`. The reader sees it only after the solution. |
-| `lab` | Optional: something to try things out on, from `web/components/study/hands` |
+| `lab` | Optional: something to try things out on, from `web/components/study/hands`. It appears with the first help, because it can show what may be varied. |
 | `helps` | Three steps: a question back, a smaller question, the idea. None gives the solution. |
 | `found` | How one could come to the solution, with what one would try in vain |
 | `next` | `ask` and `answer`: a further question |

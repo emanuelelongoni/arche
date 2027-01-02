@@ -162,6 +162,14 @@ Which sign does an even divisor have?
 The even divisors must not be counted: for them $\chi(d) = 0$. Only $1, 5, 25, 125$ are odd, and all four are $1$ modulo $4$. So there are $4 \cdot 4 = 16$ ways. The factors $2$ make the number larger, and they give no new way.
 :::
 
+:::write visible-points proof | Ways without a common factor
+Let $n = p^a$ with a prime $p \equiv 1$ modulo $4$ and $a \ge 1$. Show that exactly $8$ of the ways $(x, y)$ have no common factor.
++++ hint
+When is $z = \varepsilon\pi^s\bar\pi^{a-s}$ divisible by $p$?
++++
+Let $p = \pi\bar\pi$. A way is $z = \varepsilon\pi^s\bar\pi^{a-s}$ with $0 \le s \le a$ and $\varepsilon \in \{1, i, -1, -i\}$. A common prime factor of $x$ and $y$ has a square that divides $p^a$, so it is $p$. If $0 < s < a$, then $\pi\bar\pi = p$ divides $z$. For $s = a$ and $s = 0$ it does not, since $z$ would then have to contain both $\pi$ and $\bar\pi$, and the factorisation is unique. So two values of $s$ remain and four of $\varepsilon$, together $8$.
+:::
+
 :::write many-ways proof | As many ways as you like
 (a) Show that for each $k \ge 1$ there is a number with exactly $4k$ ways. (b) Which is the smallest number with $24$ ways?
 +++ hint
@@ -174,20 +182,12 @@ For (a) one prime is enough. For (b) look at all products $\prod (a_p + 1) = 6$.
 
 ::problem x.nt.squares.two-representations
 
-:::write visible-points proof | Ways without a common factor
-Let $n = p^a$ with a prime $p \equiv 1$ modulo $4$ and $a \ge 1$. Show that exactly $8$ of the ways $(x, y)$ have no common factor.
-+++ hint
-When is $z = \varepsilon\pi^s\bar\pi^{a-s}$ divisible by $p$?
-+++
-Let $p = \pi\bar\pi$. A way is $z = \varepsilon\pi^s\bar\pi^{a-s}$ with $0 \le s \le a$ and $\varepsilon \in \{1, i, -1, -i\}$. A common prime factor of $x$ and $y$ has a square that divides $p^a$, so it is $p$. If $0 < s < a$, then $\pi\bar\pi = p$ divides $z$. For $s = a$ and $s = 0$ it does not, since $z$ would then have to contain both $\pi$ and $\bar\pi$, and the factorisation is unique. So two values of $s$ remain and four of $\varepsilon$, together $8$.
-:::
-
 :::write one-way-only proof | One way only
 Somebody has an odd number $n > 1$ and has looked for all ways to write it as a sum of two squares. Up to order and signs there is exactly one. Is $n$ a prime number? If this is not certain, what can you ask about the one way in order to decide it?
 +++ hint
 Look for an odd number with only one way that is not prime. What is striking about this way?
 +++
-It is not certain: $9 = 3^2 + 0^2$ and $45 = 6^2 + 3^2$ have only one way each. In both the two entries have a common factor. This suggests the question: *do $x$ and $y$ have a common factor?* (We count a common factor of $3$ and $0$ too: it is $3$.) We claim that $n$ is a prime exactly if they have none.
+It is not certain: $9 = 3^2 + 0^2$ and $117 = 9^2 + 6^2$ have only one way each. In both the two entries have a common factor. This suggests the question: *do $x$ and $y$ have a common factor?* (We count a common factor of $3$ and $0$ too: it is $3$.) We claim that $n$ is a prime exactly if they have none.
 
 *If $n$ is a prime,* a common prime factor of $x$ and $y$ would have a square that divides $n$. So there is none.
 

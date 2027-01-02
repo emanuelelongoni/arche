@@ -206,7 +206,7 @@ Let $u = 9$. Find the partner of $(k, l, x, e) = (2, 1, 1, 7)$ and of $(4, 1, 1,
 +++
 $(2, 1, 1, 7)$: $7 = 4 \cdot 1 + 3$, so $t = 1$ and $e' = 3$. The partner is $(1, 2, 3, 1 + 2) = (1, 2, 3, 3)$, and $3 + 6 = 9$. Here a division was needed.
 
-$(4, 1, 1, 5)$: $5 < 8$, so $t = 0$. The partner is $(1, 4, 5, 1)$, and $5 + 4 = 9$. The condition $5 < 8$ holds.
+$(4, 1, 1, 5)$: $5 < 8$, so $t = 0$. The partner is $(1, 4, 5, 1)$, and $5 + 4 = 9$. For the partner the condition is $5 < 2 \cdot 4$, and it holds.
 :::
 
 :::write a-million proof | A million

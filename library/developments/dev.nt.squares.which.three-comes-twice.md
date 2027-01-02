@@ -143,7 +143,7 @@ In which direction does the remainder decide?
 +++
 The first one is justified. $1\,000\,000\,007$ is $3$ modulo $4$, and squares are $0$ or $1$ there, so a sum of two squares is never $3$.
 
-The second one is not. The remainder $1$ forbids nothing, but it promises nothing either, as $21$ shows. And the answer is false: the digits of $1\,000\,000\,005$ add up to $6$, so $3$ divides it. The quotient $333\,333\,335$ has the sum of digits $26$, so $3$ does not divide it again. The bad prime $3$ occurs exactly once.
+The second one is not. The remainder $1$ forbids nothing, but it promises nothing either, as $21$ shows. And the answer is false: the digits of $1\,000\,000\,005$ add up to $6$, so $3$ divides it. The quotient $333\,333\,335$ has the sum of digits $29$, so $3$ does not divide it again. The bad prime $3$ occurs exactly once.
 :::
 
 :::write coprime-divisors proof | Divisors of numbers without a common factor

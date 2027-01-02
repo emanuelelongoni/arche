@@ -196,5 +196,5 @@ One could think of the middles of the cells, as in the text. But these points be
 
 *For $n \ge 8$.* Take a point with four coordinates $\frac12$ and all others $0$. Each integer point differs from it by at least $\frac12$ in four places, and each middle does so in the other $n - 4 \ge 4$ places. So all distances are at least $1$.
 
-So in eight dimensions the same thing happens again that made the middles necessary in four: one single distance is exactly $1$.
+So in eight dimensions the same thing happens again that made the middles necessary in four: no point of the space is farther than $1$ from the nearest point of the set, but some are exactly at the distance $1$.
 :::

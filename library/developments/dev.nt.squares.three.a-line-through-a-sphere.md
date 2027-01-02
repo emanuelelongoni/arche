@@ -175,7 +175,7 @@ No. For $y = 0$ one gets squares, and for $y \ne 0$ at least $7$.
 
 On the line the points are $(1, 0) + s\left(-\frac12, \frac12\right)$. Put this into the equation: $\left(1 - \frac s2\right)^2 + \frac{7s^2}4 = 2$, that is, $2s^2 - s - 1 = 0$. One solution is $s = 1$, so the other one is $-\frac12$. It gives the point $\left(\frac54, -\frac14\right)$. And $\frac{25}{16} + \frac7{16} = 2$.
 
-The line works as always, but the denominator has *grown* from $2$ to $4$. It is multiplied by the "distance" $x^2 + 7y^2$ of the two points, and here this is $\frac14 + \frac74 = 2$. *Only if it is below $1$ do the denominators fall.*
+The line works as always, but the denominator has *grown* from $2$ to $4$. Here it is multiplied by the "distance" $x^2 + 7y^2$ of the two points, and this is $\frac14 + \frac74 = 2$. *Only if it is below $1$ can one be sure that the denominator falls.*
 :::
 
 :::write three-odd proof | Sums of three odd squares

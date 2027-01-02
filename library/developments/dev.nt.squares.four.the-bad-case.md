@@ -153,7 +153,7 @@ Use the rule with $(a_1, a_2, a_3, a_4) = (6, 7, 1, 0)$ and $(b_1, b_2, b_3, b_4
 $$\begin{aligned}z_1 &= 0 + 7 + 1 - 0 = 8,\\ z_2 &= -6 + 0 + 0 - 0 = -6,\\ z_3 &= -6 - 0 + 0 + 0 = -6,\\ z_4 &= 0 - 7 + 1 + 0 = -6 .\end{aligned}$$
 Divide by $2$: $43 = 4^2 + 3^2 + 3^2 + 3^2$.
 
-(One may take $-1$ instead of $1$ as a remainder modulo $2$. Then one may get another sum.)
+(One may take $-1$ instead of $1$ as a remainder modulo $2$. Here this changes only the order and the signs.)
 :::
 
 :::write five-nonzero proof | Five squares, none of them zero

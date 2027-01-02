@@ -8,7 +8,7 @@ gist: Fix the quotient and one of the two numbers. The quadratic equation for th
 body: |-
   *The answer*
 
-  The quotient is always $3$, and there are infinitely many pairs: $(1, 1)$, $(2, 1)$, $(5, 2)$, $(13, 5)$ and so on.
+  The quotient is always $3$, and there are infinitely many pairs, for example $(1, 1)$, $(2, 1)$, $(5, 2)$ and $(13, 5)$.
 
   *The argument*
 
@@ -19,7 +19,7 @@ body: |-
 
   *Step 3.* The quotient is $3$. Suppose that $k$ is the quotient of some pair. Among all pairs with this quotient take one for which $x + y$ is smallest, and let $x \ge y$, since one may exchange the two numbers. If $x > y$, then $(x', y)$ would be a pair with the same quotient and a smaller sum. So $x = y$. Then $x^2$ divides $2x^2 + 1$, so it divides $1$. So $x = y = 1$ and $k = 3$.
 
-  *Step 4.* There are infinitely many pairs. Begin with $(1, 1)$. If $(x, y)$ is a pair with $x \ge y$, then $(3x - y, x)$ is one too, by the first step with the two numbers exchanged. And $3x - y \ge 2x > x$. So the larger number grows each time. $\blacksquare$
+  *Step 4.* There are infinitely many pairs. Begin with $(1, 1)$. If $(x, y)$ is a pair with $x \ge y$, its quotient is $3$ by the third step. So $(3x - y, x)$ is a pair too, by the first step with the two numbers exchanged. And $3x - y \ge 2x > x$. So the larger number grows each time. $\blacksquare$
 source:
   path: docs/proposals/problems/README.md
   original: true
@@ -52,6 +52,7 @@ steps:
   output: There are infinitely many pairs.
   after:
   - s1
+  - s3
 hypotheses:
 - hypothesis: $x$ and $y$ are positive integers.
   used_in:

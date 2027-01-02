@@ -304,12 +304,6 @@ export default async function AtomPage({ params, searchParams }: Props) {
             How one comes to this, step by step: <Link href={`/read/${page.reading.id}`} dangerouslySetInnerHTML={{ __html: page.reading.title }} />
           </p>
         )}
-        {hard?.lab && (
-          <section className="work">
-            <h2>Try it</h2>
-            <Live name={hard.lab} state={{}} />
-          </section>
-        )}
         {hard && (
           <section className="work">
             <h2>Your work</h2>
@@ -317,7 +311,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
             <Answer id={id} title={plainTitle(id)} signs={signsIn(a.body)} unfolded />
           </section>
         )}
-        {hard && <Stuck id={id} title={plainTitle(id)} helps={hard.helps} />}
+        {hard && <Stuck id={id} title={plainTitle(id)} helps={hard.helps} lab={hard.lab && <Live name={hard.lab} state={{}} />} />}
         {a.kind === "problem" && !hard && <Answer id={id} title={plainTitle(id)} signs={signsIn(a.body)} />}
         {a.kind === "problem" && !hard && <NoIdea helps={helps} />}
         {near.solutions.length > 0 && (

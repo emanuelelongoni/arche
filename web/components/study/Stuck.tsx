@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { usePaper } from "../../lib/study/store";
 import { Html } from "../Html";
 import { Answer } from "./Answer";
@@ -9,7 +9,7 @@ import "./practice.css";
 const NAMES = ["A question back", "A smaller question", "The idea"];
 const ENOUGH = 12;
 /** Help with a hard problem, one step at a time. The first opens when the reader has said what they tried, or wants it anyway. */
-export function Stuck({ id, title, helps }: { id: string; title: string; helps: string[] }) {
+export function Stuck({ id, title, helps, lab }: { id: string; title: string; helps: string[]; lab?: ReactNode }) {
   const name = `${id}/tried`;
   const [paper] = usePaper(`answer:${name}`, `${title}: what you tried`);
   const [open, setOpen] = useState(0);
@@ -29,6 +29,8 @@ export function Stuck({ id, title, helps }: { id: string; title: string; helps: 
           </div>
         ))}
       </div>
+      {/* Something to try things out on can give away what may be varied, so it comes with the first help. */}
+      {open > 0 && lab}
       {open < helps.length && (
         <p className="practice__acts">
           <button type="button" className="btn" disabled={!may} onClick={() => setOpen(open + 1)}>

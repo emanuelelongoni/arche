@@ -11,9 +11,9 @@ helps:
 - |-
   The count jumps by more than one only if several crossings are equally far from the centre. So do not look for a radius. Look for a *centre* from which no two crossings are equally far. If there is one, every number comes, one after the other.
 found: |-
-  One tries crossings as centres first, because all circles so far had one there. By symmetry the crossings then come in fours around the centre, and the count is always $1$ more than a multiple of $4$. But $2027$ is not. Centres in the middle of a square or of a side have a symmetry as well, and they leave out numbers too. What hurts each time is a *tie*. So the question turns round: not "which circle?" but "from where is there never a tie?"
+  One tries crossings as centres first, because nearly all circles so far had one there. By symmetry the crossings then come in fours around the centre, and the count is always $1$ more than a multiple of $4$. But $2027$ is not. Centres in the middle of a square or of a side have a symmetry as well, and they leave out numbers too. What hurts each time is a *tie*. So the question turns round: not "which circle?" but "from where is there never a tie?"
 next:
   ask: The centre $\left(\sqrt2, \frac13\right)$ has a coordinate that is no fraction. Is there also a centre with two fractions as coordinates from which there is never a tie?
   answer: |-
-    No. Let $M = \left(\frac uq, \frac vq\right)$ with integers $u, v$ and $q \ge 1$. We look for two different crossings $w$ and $-w$ around a crossing, turned so that the tie is certain. Take $w = (-2qv, 2qu)$, if $M$ is not the crossing $(0, 0)$. It is a crossing other than $(0, 0)$, and it is perpendicular to the direction from $(0, 0)$ to $M$. So $w$ and $-w$ are equally far from $M$, and they are different. If $M = (0, 0)$, take $(1, 0)$ and $(-1, 0)$.
+    No. Let $M = \left(\frac uq, \frac vq\right)$ with integers $u, v$ and $q \ge 1$. We look for a crossing $w \ne (0, 0)$ such that $w$ and $-w$ are equally far from $M$. This is so if $w$ is perpendicular to the direction from $(0, 0)$ to $M$. For $M \ne (0, 0)$ take $w = (-v, u)$. For $M = (0, 0)$ take $w = (1, 0)$.
 origin: The question comes from Hugo Steinhaus. The centre and the idea of the proof are well known and not ours. The words are.

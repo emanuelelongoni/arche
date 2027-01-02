@@ -182,7 +182,7 @@ The map does cut $G$ into its fibres. But the fibre that contains $a$ is the set
 
 ::drills fault
 
-With the rectangle $R$ the two cuts come apart. The map $g \mapsto g + R$ has fibres with two elements, $g$ and $g + 6$. The copies of $R$ have four, and they overlap.
+For the rectangle $R$ the fibres are not the copies. The map $g \mapsto g + R$ has fibres with two elements, $g$ and $g + 6$. The copies of $R$ have four, and they overlap.
 
 ## Counting
 
@@ -198,7 +198,7 @@ In particular, the order of $H$ [divides][^lagrange] the order of $G$.
 
 [^lagrange]: *Before there were groups.* In 1770 and 1771 Lagrange asked how many values an expression can take when its letters change places. The expression $x_1x_2 + x_3x_4$ takes three values under the $24$ permutations of its letters, each of them from eight permutations. These three sets of eight are the cosets of a subgroup. Roth tells the story, from page 100 on.
 
-One can count once more, without laying anything. The fibres of $\pi$ are the cosets, and each of them has $|H|$ elements. This count needs no group, only a map whose fibres are equally large.
+One can count once more, without laying anything. The fibres of $\pi$ are the cosets, and each of them has $|H|$ elements. The rule behind this count needs no group, only a map whose fibres are equally large.
 
 :::atom grp.order.uniform-fibres | Counting by uniform fibres
 Let $f : X \to Y$ be a map from a finite set, and suppose that every fibre that is not empty has $m$ elements. Then
@@ -299,15 +299,15 @@ Now let $G$ be finite, and let $n$ copies of a non-empty set $S$ lie without a c
 
 $$\frac{|G|}{|SS^{-1}|} \;\le\; n \;\le\; \frac{|G|}{|S|} .$$
 
-For the rectangle this says $2 \le n \le 3$. And for a subgroup? There $HH^{-1} = H$. *A subgroup blocks only what it covers.* Both ends of the line are the same number, and $n$ has no choice. This is Lagrange's theorem for the third time.
+For the rectangle this says $2 \le n \le 3$. And for a subgroup? There $HH^{-1} = H$. *A subgroup blocks only what it covers.* Both ends of the line are the same number, and $n$ has no choice: it is $|G| / |H|$. The copies cover $G$ and do not meet, so they are all the cosets, and $n = [G:H]$. This is a third proof of Lagrange's theorem.
 
 ::proofs three-counts
 
-In the first count the game goes on until the group is full, because every free place has room. The second needs no game and no group, only equal fibres, and so it serves far from here as well. The third says something about every piece, and it shows what the others lose: for each set that contains $e$ and is not a subgroup, a copy [blocks more than it covers][^more].
+In the first count the game goes on until the group is full, because every free place has room. The second needs no game, and its rule needs no group, only equal fibres. So the rule serves far from here as well. The third says something about every piece, and it shows what the other pieces lose: for each set that contains $e$ and is not a subgroup, a copy [blocks more than it covers][^more].
 
 [^more]: If $e \in S$, then each $s = se^{-1}$ lies in $SS^{-1}$. If nothing else lies there, then $S$ contains every $st^{-1}$, and is a subgroup.
 
-All of this holds for every non-empty set, however disorderly, and it gives something that one would not expect.
+The two bounds for $n$ hold for every non-empty set, however disorderly, and together they give something that one would not expect.
 
 :::pause
 Mark any $37$ of the $365$ days of a year, and think of the year as a ring. Write down all distances between two marked days, forwards and backwards, and also $0$. Show that there are nine days from which every day of the year can be reached by one of these distances.

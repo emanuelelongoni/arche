@@ -1,0 +1,74 @@
+# What the text states in its own words and no entry was found to hold. Each claim can be read without the page.
+# Common words. A POSITION is a two-player game in which Lia (Left) and Rob (Right) have each a set of moves to positions, and every play ends.
+# Who must move and cannot loses. G + H: a move is a move in one of the two. -G: the roles are exchanged. G >= 0: Lia wins if Rob begins.
+# G >= H: G + (-H) >= 0. G = H: both G >= H and H >= G. (In Lean: SetTheory.PGame, or IGame of CombinatorialGames.)
+# A ROW is a finite word w = w_0 ... w_(n-1) in L, R. Lia may cut it before any place with an L, Rob before any place with an R: the move at place i leaves w_0 ... w_(i-1).
+# Its VALUE is the sum of e_i s_i with e_i = 1 for L and -1 for R, where s_i = 1 as long as w_0 = ... = w_i, and s_i = s_(i-1)/2 for all later i.
+- id: order
+  place: 'The law "Ahead is an order", with the tries mirror, sides and spare'
+  claim: 'For positions $G, H, K, X, Z$: $G + (-G) = 0$. If $G \ge 0$ and $H \ge 0$ then $G + H \ge 0$. If $X + Z \ge 0$ and $Z = 0$ then $X \ge 0$. The relation $\ge$ is reflexive and transitive, and $G \ge H$ implies $G + K \ge H + K$. If $G = H$, then for each $K$ and each choice of who begins the same player wins $G + K$ and $H + K$.'
+  lean: { status: open }
+- id: value-decides
+  place: 'The law "The value decides", with the tries cost and cheapest'
+  claim: 'Let finitely many rows be given, and let $v$ be the sum of their values. In the sum of these positions: if $v > 0$, Lia wins whoever begins; if $v < 0$, Rob wins whoever begins; if $v = 0$, whoever begins loses. Each move of Lia makes $v$ smaller. If $v > 0$ and $s$ is the smallest of all numbers $s_i$ that occur, Lia has a move that makes $v$ smaller by exactly $s$.'
+  lean: { status: open }
+- id: names
+  place: 'Try names'
+  claim: 'The value is a bijection from the finite words in $L$, $R$ to the rational numbers of the form $a/2^n$ with $a \in \mathbb Z$, $n \in \mathbb N$.'
+  lean: { status: open }
+- id: shortest
+  place: 'Try shortest'
+  claim: 'Let $a < b$ be real numbers. Among the rows with value strictly between $a$ and $b$ there is exactly one of smallest length. The same holds for $a = -\infty$ or $b = \infty$.'
+  lean: { status: open }
+- id: simplest
+  place: 'The law "The simplest number"'
+  claim: 'Let $G$ be a position with finitely many moves, such that every move of Lia leads to a position equal to a row, and every move of Rob too, and such that the value of each of Lia''s is smaller than the value of each of Rob''s. Then $G$ is equal to the shortest row whose value is larger than all of Lia''s and smaller than all of Rob''s.'
+  lean: { status: open }
+- id: reals-are-rows
+  place: 'The law "Every real number is a row", with try third'
+  claim: 'Call an endless word $w_0 w_1 \dots$ in $L$, $R$ good if both letters occur infinitely often. Moves and the numbers $s_i$ are as for rows, and the value is the sum of the series of the $e_i s_i$. Then the value is a bijection from the finite rows and the good endless words to $\mathbb R$. For finitely many of these together, with the sum $v$ of their values: if $v > 0$ Lia wins, if $v < 0$ Rob wins, if $v = 0$ whoever begins loses.'
+  lean: { status: open }
+- id: third-row
+  place: 'Tries third and rhythm'
+  claim: 'The word $LRR$ followed by $LR$ repeated for ever has the value $\frac13$, and $LR$ repeated for ever has the value $\frac23$. The value of a good endless word is rational exactly if the word is periodic from some place on.'
+  lean: { status: open }
+- id: worse
+  place: 'Try worse'
+  claim: 'Let $G$ be a finite or endless word, as a position, and let $G''$ be what is left after a move of Lia in $G$, and $G''''$ what is left after a move of Rob. Then $G'' < G < G''''$, that is, Lia wins $G + (-G'')$ and $G'''' + (-G)$ whoever begins.'
+  lean: { status: open }
+- id: tiny
+  place: 'Tries tiny and hundred'
+  claim: 'Let $\varepsilon$ be the word $LRRR\dots$ and $\omega$ the word $LLL\dots$. Then $0 < n \varepsilon < 2^{-k}$ for all whole numbers $n \ge 1$, $k \ge 0$, where $n\varepsilon$ is a sum of $n$ copies and $2^{-k}$ stands for the row with this value. And $n < \omega - 1 < \omega$ for all whole $n \ge 0$.'
+  lean: { status: open }
+- id: conway-product
+  place: 'Chapter "Minus times minus"'
+  claim: 'Let $x, y$ be Conway''s numbers (surreal numbers). The product given by the conditions $xy > ay + xb - ab$ for options $a$ of $x$ and $b$ of $y$ on the same side, and $xy < ay + xb - ab$ for options on different sides, as the position with exactly these options, is a number, does not depend on the positions chosen for $x$ and $y$, and makes the numbers an ordered field. (Conway 1976. Only told in the text and used only for the product of the infinite and the infinitely small one. CombinatorialGames has the field of surreal numbers.)'
+  lean: { status: open }
+- id: omega-epsilon
+  place: 'Try endlesstiny'
+  claim: 'In the surreal numbers let $\omega = \{0, 1, 2, \dots \mid\ \}$ and $\varepsilon = \{0 \mid 1, \frac12, \frac14, \dots\}$. Then $\omega \cdot \varepsilon = 1$.'
+  lean: { status: open }
+- id: hot
+  place: 'Try hot'
+  claim: 'Let $G = \{1 \mid -1\}$. For each number $x$ (a position equal to a row, finite or endless): if $-1 \le x \le 1$, whoever begins wins $G + (-x)$; if $x > 1$ then $G < x$; if $x < -1$ then $G > x$. And $G + G = 0$.'
+  lean: { status: open }
+- id: cold-is-number
+  place: 'The law "Where nobody wants to begin"'
+  claim: 'Let $G$ be a position with finitely many moves in all. Suppose that for $G$ and every position $H$ that can come from $G$ by moves: each move of Lia in $H$ leads to a position smaller than $H$, and each move of Rob in $H$ to a position larger than $H$. Then $G$ is equal to a finite row.'
+  lean: { status: open }
+- id: star
+  place: 'Try star'
+  claim: 'Let $* = \{0 \mid 0\}$ and let $\varepsilon$ be the word $LRRR\dots$. Then $* + * = 0$, whoever begins wins $*$, and $-\varepsilon < * < \varepsilon$.'
+  lean: { status: open }
+- id: hole
+  place: 'Try hole'
+  claim: 'Let $K$ be a linearly ordered commutative group, written additively, with elements $u > 0$ and $\varepsilon > 0$ such that $n \varepsilon < u$ for all $n \ge 1$. Then the set $T = \{t \in K : nt < u \text{ for all } n \ge 1\}$ is not empty and bounded above by $u$, and it has no least upper bound.'
+  lean: { status: open }
+- id: cake
+  place: 'Try cake'
+  claim: 'A cake with $h$ rows and $w$ columns of squares is a position: Lia replaces it by the two cakes $h \times a$ and $h \times b$ with $a + b = w$, $a, b \ge 1$, and Rob by two cakes $a \times w$ and $b \times w$ with $a + b = h$, $a, b \ge 1$; the two cakes form a sum. For $n \ge 1$ the cake with $2$ rows and $n$ columns is equal to the whole number $\lfloor n/2 \rfloor - 1$.'
+  lean: { status: open }
+- id: half-omega
+  place: 'Try halfomega'
+  claim: 'Let $\omega = \{0, 1, 2, \dots \mid\ \}$ and let $h$ be the position in which Lia can move to each whole number $n \ge 0$ and Rob to each $\omega + (-n)$, $n \ge 0$. Then $h + h = \omega$.'
+  lean: { status: open }

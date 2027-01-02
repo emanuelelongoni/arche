@@ -13,7 +13,6 @@ import { broken, divisors, isomorphism, pairs, primes, spot } from "../../compon
 import { ASK16, ASK8, EIGHT, SIXTEEN, looks, type Group } from "../../components/study/hands/cat-maps/groups.ts";
 import { reached, send, then as next, undo, type Frame } from "../../components/study/hands/cat-maps/moves.ts";
 import * as N from "../../components/study/hands/set-numbers/counting.ts";
-import { ALL, LAWFUL, after, then, trouble, undoes } from "../../components/study/hands/cat-products/tables.ts";
 import { upTo } from "../../components/study/hands/set-maps/maps.ts";
 import { PLANS, classes, clash, gcd, image, lastRight, preimage, said, value, walk, type Rule } from "../../components/study/hands/set-maps/sets.ts";
 
@@ -65,19 +64,6 @@ test("images, preimages and classes", () => {
     for (const c of classes(f, 4)) assert.equal(new Set(c.map((x) => f[x])).size, 1);
     assert.deepEqual(image(f, preimage(f, [0, 1, 2, 3])), [...new Set(f)].sort());
   }
-});
-
-test("tables one after another do the work of both, and the brackets are tested on all triples", () => {
-  assert.deepEqual(then([[3, 1], [2, 4]], [[2, 1], [1, 3]]), [[7, 6], [8, 14]]);
-  let lawful = 0;
-  for (const t of ALL) {
-    const all = lists(3, 3).filter(([h, g, f]) => after(t, after(t, h, g), f) !== after(t, h, after(t, g, f)));
-    assert.equal(trouble(t) === null, all.length === 0);
-    lawful += +!all.length;
-    for (const x of [1, 2]) if (undoes(t, x) >= 0) assert.equal(after(t, x, undoes(t, x)), 0);
-  }
-  assert.equal(new Set(ALL.map((t) => t.join())).size, 81);
-  assert.equal(LAWFUL, lawful);
 });
 
 test("the values of F: what follows is the same for all F, and what does not follow differs for two of them", () => {

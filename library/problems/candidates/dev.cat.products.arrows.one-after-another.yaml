@@ -1,0 +1,41 @@
+reading: dev.cat.products.arrows.one-after-another
+candidates:
+- title: A quiz with ten states
+  asks: >-
+    A lamp has ten states, and each of its buttons says for each state which state comes next. It is used for a quiz in which the
+    first press wins: after one press, no second press changes anything, whichever button it is and whatever the state was before the
+    first. No two buttons do the same. How many buttons can such a lamp have?
+  decisions:
+  - give up the lamp whose states are the buttons and dark, which allows only nine buttons and looks as if nothing better were possible
+  - compare the states to which two different buttons lead, and see that they are the same states for all buttons
+  - see that a button is then a free choice for each remaining state, and that states have to be divided between two uses
+  solution: >-
+    One begins with the lamp of the reading, in which each button has its own state and one state is dark. It gives nine buttons. But a
+    button can do more than bring the dark lamp to one state: with two dark states it can send each of them somewhere else.
+
+    Let f and g be buttons. A state y = f(x) has been made by a press, so g(y) = y. So every state to which f leads is also one to which g
+    leads, and the other way round. So all buttons lead to the same states. Let there be k of these. Each of them is left as it is by every
+    button. Each of the other 10 − k states is sent by a button to one of the k. So there are at most k^(10 − k) different buttons.
+
+    Conversely, choose k states, and take as buttons all maps that leave these k as they are and send each of the other 10 − k to one of them.
+    After one press the lamp is in one of the k states, and no second press changes anything. So k^(10 − k) buttons are possible.
+
+    For k = 1, 2, …, 10 these numbers are 1, 256, 2187, 4096, 3125, 1296, 343, 64, 9, 1. The largest is 4096, for k = 4. The lamp can have 4096 buttons.
+  needs: [dev.cat.products.arrows.one-after-another]
+  uses_subjects: [categories, counting]
+  for: reading
+  origin: ours
+  found: >-
+    One tries small lamps. With three states there are two buttons, as in the quiz. With four states one expects three and finds four, by leaving
+    two states for the winners and using two dark ones. This shows that the winners are not as many as the buttons, and one asks what the
+    buttons have in common. In vain one tries to add more colours for more buttons.
+  next:
+    ask: Now the last press is to win. Two presses, one after the other, do what the second does alone, in every state. How many different buttons can a lamp with ten states have?
+    answer: >-
+      36. Here g(f(x)) = g(x) for all buttons f and g. If f sends x and y to the same state, then g(x) = g(f(x)) = g(f(y)) = g(y). So all
+      buttons sort the states into the same classes. And f(f(x)) = f(x), so f sends each class to one of its own members. So a button
+      chooses one member from each class, and every such choice will do, since f(x) lies in the class of x. The number of buttons is the
+      product of the sizes of the classes. The largest product of positive whole numbers with the sum 10 is 3 · 3 · 4 = 36. For a 1 can be
+      added to another number, a number n of at least 5 can be replaced by 3 and n − 3, a 4 by 2 and 2, and three 2 by two 3, and the product never falls.
+      So there are only 3 and at most two 2, and the sum 10 leaves 3 + 3 + 2 + 2.
+  by: Opus 5.6

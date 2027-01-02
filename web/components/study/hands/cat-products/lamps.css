@@ -1,0 +1,90 @@
+.bulb {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-3);
+  background: #3b3340;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1;
+}
+.bulb[data-lit="0"] {
+  background: #b23a2c;
+}
+.bulb[data-lit="1"] {
+  background: #2f5f97;
+}
+.bulb[data-lit="2"] {
+  background: #f3cf9f;
+  color: var(--ink);
+}
+.lampwork {
+  display: grid;
+  gap: 8px 10px;
+  align-items: center;
+  justify-content: start;
+  text-align: center;
+}
+.lampwork--states {
+  grid-template-columns: minmax(64px, 90px) repeat(2, minmax(0, 120px));
+}
+.lampwork--rule {
+  grid-template-columns: minmax(54px, 90px) repeat(3, minmax(0, 74px));
+}
+.lampwork > span {
+  color: var(--ink-3);
+  font-style: italic;
+  font-size: 0.95em;
+  line-height: 1.2;
+}
+.lampwork > span .bulb {
+  font-style: normal;
+}
+.lampwork > button,
+.presses button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 56px;
+  padding: 4px;
+  font: inherit;
+  color: inherit;
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.lampwork > button[data-same] {
+  background: var(--canopy-tint);
+  box-shadow: inset 0 0 0 2px var(--canopy);
+}
+:is(.lampwork, .presses) button:hover {
+  box-shadow: inset 0 0 0 2px var(--moss);
+}
+.pressed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  margin: 2px 0 12px;
+}
+.pressed i {
+  min-width: 30px;
+  text-align: center;
+  white-space: nowrap;
+}
+.presses {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.presses button {
+  min-width: 52px;
+  min-height: 46px;
+  font-style: italic;
+}

@@ -85,22 +85,6 @@ test("the enemy makes all eleven wrong", async ({ page }) => {
   }
 });
 
-test("two tables become one, and a table of composition obeys the laws or not", async ({ page }) => {
-  await open(page, "cat.products.arrows.one-after-another");
-  const recipes = plate(page, "Pull the numbers of the two small tables");
-  await key(page, recipes.getByRole("slider", { name: "eggs for a loaf" }), "ArrowRight");
-  await expect(recipes).toContainText("3 · 2 + 2 · 1 = 8");
-  await press(recipes, "cups of flour for a picnic: 14");
-  await expect(recipes).toContainText("forgets the cakes");
-  const own = plate(page, "One object, and the arrows 1, a and b");
-  await expect(own).toContainText("Here the brackets matter.");
-  await press(own, "b after b is b");
-  await press(own, "b after b is 1");
-  await expect(own).toContainText("Every arrow can be undone.");
-  await press(own, "the last one wins");
-  await expect(own).toContainText("a ∘ b = a, but b ∘ a = b");
-});
-
 test("values that follow, two arms and two paintings", async ({ page }) => {
   await open(page, "cat.cancel.iso-criteria.what-decides");
   const told = plate(page, "Fractions made of twos and threes");

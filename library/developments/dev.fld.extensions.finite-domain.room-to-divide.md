@@ -44,13 +44,13 @@ Let $L$ be a field, and let $K$ be a subset of it that is a field with the same 
 
 [^basis]: A family of vectors such that every vector is a combination of them in exactly one way: the coefficients are its *coordinates*. If one basis has $n$ elements, so has every other, and $n$ is the dimension of the space. [When does a family give every vector exactly one name?](/read/dev.lin.bases.basis.one-name)
 
-For example, every complex number is $a+bi$ for exactly one pair of real numbers. So $1,i$ is a basis of $\mathbb{C}$ over $\mathbb{R}$, and $[\mathbb{C}:\mathbb{R}]=2$. What is finite is the number of coordinates, not the number of elements. Only if $K$ itself is finite, with $q$ elements, can one count them all: each of the $n$ coordinates has $q$ possible values, so $L$ has $q^n$ elements.
+For example, every complex number is $a+bi$ for exactly one pair of real numbers. So $1,i$ is a basis of $\mathbb{C}$ over $\mathbb{R}$, and $[\mathbb{C}:\mathbb{R}]=2$. What is finite is the number of coordinates, not the number of elements. Only if $K$ itself is finite, with $q$ elements, can one count them all: each of the $n$ coordinates has $q$ possible values, so $L$ has $q^n$ elements. For example, a field with $8$ elements contains no field with $4$, for $8$ is not a power of $4$.
 
 How much did we forget? The number $\sqrt2$ is not rational, so $a+b\sqrt2=a'+b'\sqrt2$ with rational coefficients only if $a=a'$ and $b=b'$. The same holds for $\sqrt3$. Let $\mathbb{Q}(\sqrt2)$ be the set of the numbers $a+b\sqrt2$ with rational $a$ and $b$, and $\mathbb{Q}(\sqrt3)$ that of the numbers $a+b\sqrt3$. As spaces they are the same: send $a+b\sqrt2$ to $a+b\sqrt3$, and sums and rational multiples are respected. But in the first some element has the square $2$. In the second there is none. For
 
 $$(a+b\sqrt3)^2=a^2+3b^2+2ab\sqrt3$$
 
-can be $2$ only if $ab=0$, since $\sqrt3$ is not rational. Then $a^2=2$ or $3b^2=2$, and no rational number does that. So the space does not know which numbers its vectors are. The products know.
+can be $2$ only if $ab=0$, since $\sqrt3$ is not rational. Then $a^2=2$ or $3b^2=2$, and no rational number does that. So the space cannot tell the two fields apart. The products can.
 
 ## Multiplying without loss
 
@@ -210,7 +210,7 @@ They part at the fifth decimal. Larger whole numbers do better: $13-42\sqrt2+36\
 :::pause no
 Is $\sqrt[3]2$ equal to $w+x\sqrt2+y\sqrt3+z\sqrt6$ for some rational numbers $w,x,y,z$?
 +++
-No. If $c=\sqrt[3]2$ were in $L$, then the whole field $\mathbb{Q}(c)$ would be, and it would lie between $\mathbb{Q}$ and $L$. So $4=[L:\mathbb{Q}(c)]\cdot3$ for a whole number $[L:\mathbb{Q}(c)]$.
+No. Otherwise count the coordinates of $L$ over $\mathbb{Q}(c)$, and then those over $\mathbb{Q}$.
 :::
 
 With $c$ the field $L$ would contain all of $\mathbb{Q}(c)$, and $3$ would have to divide $4$. So $\sqrt[3]2$ is not in $L$. We did not cube a sum of four terms, and we compared no coefficients.
@@ -232,9 +232,7 @@ Put any rational number $d$ in the place of $2$. Calculate with all $x+ys$, wher
 :::pause
 For which rational $d$ is there such an $a$?
 +++
-For those that are squares of rational numbers, and for no others. If $d=k^2$, then $(k+s)(k-s)=k^2-d=0$, and neither factor is $0$. So multiplication by $k+s$ loses something.
-
-If $a=x+ys\ne0$ loses something, then $x^2-dy^2=0$. For otherwise $x-ys$, divided by $x^2-dy^2$, is an inverse of $a$, and what has an inverse loses nothing. Here $y\ne0$, since $y=0$ would give $x=0$. So $d=\left(\frac xy\right)^2$.
+For those that are squares of rational numbers, and for no others. If $d=k^2$, take $a=k+s$: it is not $0$, and it sends $k-s$ to $0$. For every other $d$ one has to find an inverse of each $a\ne0$, and the trick from school finds it.
 :::
 
 The reason is the trick from school. Always
@@ -247,11 +245,11 @@ So if $K$ has an element that is not a square in $K$, we can make an extension o
 
 $$a^2=pa+q,\qquad p,q\in K .$$
 
-This is a quadratic equation, and if one can divide by $2$ in $K$, we treat it as at school. [Complete the square][^middle]: let $s=a-\frac p2$. Then
+This is a quadratic equation, and if one can divide by $2$ in $K$, we treat it as at school. Complete the square: let $s=a-\frac p2$. Then
 
 $$s^2=a^2-pa+\frac{p^2}4=q+\frac{p^2}4 .$$
 
-So $s^2$ lies in $K$, while $s$ does not, and $1,s$ is a basis. All of $L$ comes from one square root, and the trick from school works everywhere in $L$.
+So $s^2$ lies in $K$, while $s$ does not, and $1,s$ is a basis. All of $L$ comes from [one square root][^middle], and the trick from school works everywhere in $L$.
 
 [^middle]: ![middle]
   The two solutions of $x^2=x+1$. Seen from the middle, $\frac12$, they are $s$ and $-s$, with $s^2=\frac54$.
@@ -268,17 +266,17 @@ Let $K$ be a field in which $1+1\ne0$.
 
 The first part is what we did, except for one thing. If $s^2$ were $k^2$ with $k$ in $K$, then $(s-k)(s+k)=0$, and $s$ would be $k$ or $-k$, and so lie in $K$.
 
-For the second, the elements $x+ys$ with $x,y$ in $K$ form a field, as we have seen. Every field that contains $K$ and $s$ contains them, so this field is $K(s)$. Since $d$ is not a square in $K$, the element $s$ is not in $K$. So $1$ and $s$ are independent, and the degree is $2$.
+For the second, look at the elements $x+ys$ with $x,y$ in $K$. They are closed under products, because $s^2=d$. So they are a ring inside a field, spanned by two elements, and there is room to divide: they form a field. Every field that contains $K$ and $s$ contains them, so this field is $K(s)$. Since $d$ is not a square in $K$, the element $s$ is not in $K$. So $1$ and $s$ are independent, and the degree is $2$.
 
-:::pause
-Prove the third part.
+:::write same-field proof | One field, two roots
+Prove the third part: let $d$ and $e$ in $K$ not be squares in $K$, and let $s^2=d$ and $t^2=e$ in one extension of $K$, where $1+1\ne0$. Show that $K(s)=K(t)$ exactly when $\frac de$ is a square in $K$.
 +++
 If $\frac de=u^2$ with $u$ in $K$, then $s^2=(ut)^2$, so $s=ut$ or $s=-ut$. Here $u\ne0$, because $d$ is not the square of $0$. So each of $s$ and $t$ is a multiple of the other by an element of $K$, and $K(s)=K(t)$.
 
 Now let $K(s)=K(t)$. Then $s=x+yt$ with $x,y$ in $K$, and $d=s^2=x^2+ey^2+2xy\,t$. The coordinate of $t$ must be $0$. As $2\ne0$, one of $x$ and $y$ is $0$. If $y=0$, then $s$ would lie in $K$. So $x=0$ and $d=ey^2$, that is, $\frac de=y^2$.
 :::
 
-The third part says that two square roots give the same field only if each is a multiple of the other by an element of $K$. For in $(x+yt)^2$ the term $2xy\,t$ has to vanish. So $\mathbb{Q}(\sqrt8)=\mathbb{Q}(\sqrt2)$, since $\frac82=2^2$. And $\mathbb{Q}(\sqrt2)\ne\mathbb{Q}(\sqrt3)$, which we know already.
+The third part says that two such square roots give the same field exactly when each is a multiple of the other by an element of $K$. If they are multiples, each field contains the other root. If the fields are equal, then $s=x+yt$ with $x,y$ in $K$. In its square $d$ the term $2xy\,t$ has to vanish, and $y=0$ would put $s$ into $K$. So $x=0$. For example, $\mathbb{Q}(\sqrt8)=\mathbb{Q}(\sqrt2)$, since $\frac82=2^2$. And $\mathbb{Q}(\sqrt2)\ne\mathbb{Q}(\sqrt3)$, which we know already.
 
 ::drills roots
 
@@ -286,7 +284,9 @@ The third part says that two square roots give the same field only if each is a 
 
 To complete the square we halved $p$. In $\mathbb{Z}/2$, the field with the elements $0$ and $1$, we have $1+1=0$, and nothing except $0$ can be halved. Is the first part of the statement false there, or does it only need another proof?
 
-There is [a field with four elements][^four] $0,1,w,w+1$, in which $1+1=0$ and $w^2=w+1$. [How it is made](/read/dev.ring.quotient.kill.adjoin-root) does not matter now. It is an extension of $\mathbb{Z}/2$ with the basis $1,w$, so its degree is $2$. Does it come from a square root? The squares are
+There is [a field with four elements][^four] $0,1,w,w+1$, in which $1+1=0$ and $w^2=w+1$. [How it is made](/read/dev.ring.quotient.kill.adjoin-root) does not matter now. It is an extension of $\mathbb{Z}/2$ with the basis $1,w$, so its degree is $2$.
+
+Does it come from a square root? The squares are
 
 $$\begin{gathered}0^2=0,\qquad 1^2=1,\\ w^2=w+1,\qquad (w+1)^2=w^2+1=w .\end{gathered}$$
 
@@ -295,7 +295,7 @@ $$\begin{gathered}0^2=0,\qquad 1^2=1,\\ w^2=w+1,\qquad (w+1)^2=w^2+1=w .\end{gat
 
 The only elements whose square lies in $\mathbb{Z}/2$ are $0$ and $1$, and these generate nothing new. So the first part is false without its condition. No square root of an element of $\mathbb{Z}/2$ generates this field, and the proof stops exactly where it halves.
 
-One says that a field in which $1+1=0$ has *characteristic* $2$. When you read "let the characteristic not be $2$", look for the place where somebody divides by two.
+One says that a field in which $1+1=0$ has *characteristic* $2$. When you read "let the characteristic not be $2$", look for a place where somebody divides by two, or needs $1\ne-1$.
 
 ::drills halves
 
@@ -343,9 +343,9 @@ The point (*p*, *q*) is the triplet *p* + *qs* + *s*². The triplets on the line
   $$\begin{gathered}\tfrac12\bigl((p-qc)^2+(qc-rc^2)^2\\+\,(rc^2-p)^2\bigr) ,\end{gathered}$$
   which is $0$ only if $p=qc=rc^2$. Then the triplet is $r(s^2+cs+c^2)$. And if $p+qc+rc^2=0$, put $c$ in the place of $s$: every multiple of the triplet becomes $0$, so none of them is $1$.
 
-If $p,q,r$ are rational and not all $0$, then $p+qc+rc^2\ne0$, because $1,c,c^2$ are independent over $\mathbb{Q}$. And no multiple of $s^2+cs+c^2$ except $0$ has rational coefficients, because $c$ is not rational. So Hamilton would have met triplets that spoil the division, and our rational ones lie between them and never touch one.
+If $p,q,r$ are rational and not all $0$, then $p+qc+rc^2\ne0$, because $1,c,c^2$ are independent over $\mathbb{Q}$. And no multiple of $s^2+cs+c^2$ except $0$ has rational coefficients, because $c$ is not rational. So Hamilton would have met triplets that spoil the division, and our rational ones, except $0$, lie between them and never touch one.
 
-Perhaps Hamilton only needed a better rule than $s^3=2$? Suppose that there is a rule with which one can multiply as usual and divide by everything except $0$. Then the triplets form a field $A$ that contains $\mathbb{R}$, and $[A:\mathbb{R}]=3$. Take an $a$ in $A$ that is not in $\mathbb{R}$. The four elements $1,a,a^2,a^3$ do not have room to be independent in three dimensions. So $f(a)=0$ for a polynomial $f\ne0$ with real coefficients and of degree at most $3$.
+Perhaps Hamilton only needed a better rule than $s^3=2$? Suppose that there is a rule with which one can multiply as usual and divide by everything except $0$, and that a real number still multiplies a triplet entry by entry. Then the triplets form a field $A$ that contains $\mathbb{R}$, and $[A:\mathbb{R}]=3$. Take an $a$ in $A$ that is not in $\mathbb{R}$. The four elements $1,a,a^2,a^3$ do not have room to be independent in three dimensions. So $f(a)=0$ for a polynomial $f\ne0$ with real coefficients and of degree at most $3$.
 
 If the degree is $3$, then $f$ has [a real root][^sign] $t$, and $f(X)=(X-t)\,g(X)$. Now $(a-t)\,g(a)=0$ and $a\ne t$, so $g(a)=0$. So in any case $a$ solves an equation of degree at most $2$. The degree is not $1$, since $a$ is not real. Hence $a^2=ya+x$ with real $x$ and $y$.
 
@@ -355,9 +355,9 @@ But then all $u+va$ with real $u$ and $v$ are closed under products. They have t
 
 $$3=[A:F]\cdot2 .$$
 
-*Three cannot be handed out in twos.* [No rule whatever][^order] would have helped. With rational numbers this proof stops where it asks for the root $t$: $X^3-2$ has no rational one.
+*Three cannot be handed out in twos.* [No other rule of this kind][^order] would have helped. With rational numbers this proof stops where it asks for the root $t$: $X^3-2$ has no rational one.
 
-[^order]: Not even one with $ab\ne ba$, as long as real numbers commute with everything. The $u+va$ still form a field $F$. And to count the coordinates of $A$ over $F$ one only needs to write the coefficients on the left.
+[^order]: Not even one with $ab\ne ba$, as long as $(ab)c=a(bc)$ and real numbers commute with everything. The $u+va$ still form a field $F$. And to count the coordinates of $A$ over $F$ one only needs to write the coefficients on the left.
 
 Four is $2\cdot2$, and counting does not forbid it. On 16 October 1843, on a walk along a canal in Dublin, Hamilton found a product for quadruples of real numbers in which one can divide by everything except $0$. [The price][^price] was that $ab$ and $ba$ may differ. [His quaternions](/read/dev.ring.witt.wedderburn.no-finite-quaternions) are the sums $x+yi+zj+wk$ with real $x,y,z,w$, where $i^2=j^2=k^2=-1$ and $ij=k=-ji$.
 
@@ -365,7 +365,7 @@ Four is $2\cdot2$, and counting does not forbid it. On 16 October 1843, on a wal
 
 ## What to take with you
 
-What does a small field see in a larger one? A space, and how many coordinates it has. It does not see which numbers the vectors are. But if the number of coordinates is finite, it alone decides a good deal. A field in between can only have a degree that divides it. That keeps $\sqrt[3]2$ out of $\mathbb{Q}(\sqrt2,\sqrt3)$, and it is the last step of the proof that triplets of real numbers never form a field. And one need not be told that the larger thing is a field: in a commutative ring where a product is $0$ only if a factor is, division comes of itself.
+What does a small field see in a larger one? A space, and how many coordinates it has. It does not see which numbers the vectors are. But if the number of coordinates is finite, it alone decides a good deal. A field in between can only have a degree that divides it. That keeps $\sqrt[3]2$ out of $\mathbb{Q}(\sqrt2,\sqrt3)$, and it is the last step of the proof that no field has three coordinates over the real numbers. And one need not be told that the larger thing is a field. If a commutative ring has finitely many coordinates over a field inside it, and a product in it is $0$ only if a factor is, then one can divide in it by everything except $0$.
 
 :::write whole-proof proof | Room to divide, with nothing in front of you
 Let $A$ be a commutative ring that contains a field $K$, with the same $1$. Suppose that $A$ has finite dimension over $K$, and that a product of two elements of $A$ is $0$ only if one of them is. Prove that every $a\ne0$ in $A$ has an inverse in $A$. Mark the place where each of the two conditions is used.
@@ -408,7 +408,7 @@ And indeed $(2+u)(3-2u+u^2)=u^3-u+6=7$. We did not need to know whether $1,u,u^2
 :::write all-roots proof | All square roots at once
 Let $R$ be the set of all sums of finitely many rational multiples of square roots of positive integers. For example, $3-\sqrt2+5\sqrt{10}$ is in $R$. Is $R$ a field?
 +++
-Yes. Sums and products stay inside, because $\sqrt m\sqrt n=\sqrt{mn}$. But there are infinitely many roots, and one sees no finite list that spans $R$. So the theorem cannot be used for $R$ itself. What helps is that each single number uses only finitely many roots.
+Yes. Sums and products stay inside, because $\sqrt m\sqrt n=\sqrt{mn}$. But there are infinitely many roots, and one sees no finite list that spans $R$. So we cannot use the theorem for $R$ itself. What helps is that each single number uses only finitely many roots.
 
 Let $a\ne0$ be in $R$, a combination of $\sqrt{m_1},\dots,\sqrt{m_k}$. For each part $S$ of the list $m_1,\dots,m_k$ let $r_S$ be the product of the roots that belong to $S$, and $1$ if $S$ is empty. Let $A$ be the set of all rational combinations of these $2^k$ numbers. In $r_Sr_T$ each root occurs at most twice, and where it occurs twice, it gives the integer $m_i$. So $r_Sr_T$ is an integer times another $r_U$, and $A$ is a ring. It is spanned by finitely many numbers and lies in the real numbers. So $A$ is a field, and $\frac1a$ lies in $A$. Since every $r_S$ is the square root of a positive integer, $A$ lies in $R$.
 

@@ -21,6 +21,7 @@ export default function PressFlat() {
   const inv = inverse(d, a);
   const zero = !x && !y;
   const box = [CX / S, CY / S] as const;
+  const shows = (v: Two) => (v[0] !== 0 || v[1] !== 0) && Math.abs(v[0]) < box[0] - 1 && Math.abs(v[1]) < box[1] - 1;
   const draw = (l: [Two, Two]) => `M${to(l[0], S)}L${to(l[1], S)}`;
   return (
     <>
@@ -41,11 +42,21 @@ export default function PressFlat() {
           <Name v={[1, 0]} s={S} side={[0.5, -1]}>
             1
           </Name>
+          {!zero && !(x === 1 && !y) && (
+            <Name v={a} s={S} side={[-y, x]}>
+              <tspan fontStyle="italic">a</tspan>
+            </Name>
+          )}
+          {shows(as) && !(as[0] === x && as[1] === y) && !(as[0] === 1 && !as[1]) && (
+            <Name v={as} s={S} side={[-as[1], as[0]]}>
+              <tspan fontStyle="italic">as</tspan>
+            </Name>
+          )}
           <Tip svg={svg} v={a} s={S} kind="a" name="The number a" most={MOST} on={(v) => put(d, v as Two)} />
         </Sheet>
         <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>
           <p className="lab">
-            1 goes to {said(a)}, and <i>s</i> goes to {said(as)}
+            1 goes to {said(a)}, and <i>s</i> goes to <i>as</i> = {said(as)}{zero || shows(as) ? "" : ", beyond the edge"}
           </p>
           {zero ? (
             <>

@@ -1,0 +1,151 @@
+# What the text states in its own words, for a certificate.
+- id: grow
+  place: 'Try front, try last, the paragraph after try front'
+  claim: 'Let $k \ge 1$ and $e \in \mathbb Z$ with $10^k \mid e^2 - e$. Then there is exactly one $d \in \{0, \dots, 9\}$ with $10^{k+1} \mid (e + 10^kd)^2 - (e + 10^kd)$.'
+  lean:
+    status: open
+- id: four
+  place: 'The law "Four endings", try partner'
+  claim: 'For every $k \ge 1$ there are exactly four $e \in \{0, 1, \dots, 10^k - 1\}$ with $10^k \mid e^2 - e$. They are $0$, $1$, one number $a$ with last digit $6$ and one number $b$ with last digit $5$, and $a + b = 10^k + 1$.'
+  lean:
+    status: open
+- id: doubling
+  place: 'Try doubling, the law "The repair"'
+  claim: 'Let $R$ be a ring, $e \in R$, $d = e^2 - e$ and $r = 3e^2 - 2e^3$. Then $r - e = -(2e - 1)d$ and $r^2 - r = 4d^3 - 3d^2$. In particular, for $e \in \mathbb Z$ and $10^k \mid e^2 - e$, one has $10^k \mid r - e$ and $10^{2k} \mid r^2 - r$.'
+  lean:
+    status: open
+- id: endless
+  place: 'The paragraph after try doubling, try zero'
+  claim: 'In the ring $\mathbb Z_{10} = \varprojlim \mathbb Z/10^k$ there is exactly one element $a$ with $a^2 = a$ whose image in $\mathbb Z/10$ is $6$, and exactly one $b$ with $b^2 = b$ whose image is $5$. They satisfy $a + b = 1$ and $ab = 0$, and $0, 1, a, b$ are all idempotents of this ring.'
+  lean:
+    status: open
+- id: count
+  place: 'Try count, try clubs'
+  claim: 'Let $n \ge 2$ be an integer with exactly $r$ different prime divisors. Then $\mathbb Z/n$ has exactly $2^r$ elements $e$ with $e^2 = e$.'
+  lean:
+    status: open
+- id: world
+  place: 'Try inside'
+  claim: 'The set $I = \{0, 4, 8, \dots, 96\}$ of multiples of $4$ in $\mathbb Z/100$ is closed under addition and multiplication, $76x = x$ for all $x \in I$, and with $76$ as its one it is a ring isomorphic to $\mathbb Z/25$. In it $8 \cdot 72 = 76$.'
+  lean:
+    status: open
+- id: split
+  place: 'The law "A switch splits a ring"'
+  claim: '(a) Let $R$ be a ring and $e \in R$ central with $e^2 = e$. Then $Re$ and $R(1-e)$ are rings with the identities $e$ and $1 - e$, and $r \mapsto (re, r(1-e))$ is an isomorphism of rings $R \to Re \times R(1-e)$. (b) In a product $A \times B$ of two rings $(1, 0)$ is a central element equal to its square.'
+  lean:
+    status: open
+- id: base-two-five
+  place: 'Try endless'
+  claim: 'The ring $\mathbb Z_{10} = \varprojlim \mathbb Z/10^k$ is isomorphic to $\mathbb Z_2 \times \mathbb Z_5$, by an isomorphism that sends the idempotent with image $6$ in $\mathbb Z/10$ to $(0, 1)$.'
+  lean:
+    status: open
+- id: pairs
+  place: 'The paragraphs before and after the table in "Clocks that know each other"'
+  claim: 'Let $m, n \ge 1$. The pair $(x \bmod m, x \bmod n)$ takes exactly $\operatorname{lcm}(m, n)$ values for $x \in \mathbb Z$, and integers $r, s$ have a common $x$ with $x \equiv r \pmod m$ and $x \equiv s \pmod n$ if and only if $\gcd(m, n) \mid r - s$.'
+  lean:
+    status: open
+- id: bearers
+  place: 'Try names'
+  claim: 'For $k \in \mathbb Z$ the residue of $365k$ modulo $20$ takes exactly four values. The smallest $k \ge 1$ with $20 \mid 365k$ and $13 \mid 365k$ is $52$.'
+  lean:
+    status: open
+- id: helly
+  place: 'The law "Two by two is enough", try helly'
+  claim: 'Let $m_1, \dots, m_n \ge 1$ and $r_1, \dots, r_n$ be integers. If for all $i, j$ there is an integer $x$ with $x \equiv r_i \pmod{m_i}$ and $x \equiv r_j \pmod{m_j}$, then there is an integer $x$ with $x \equiv r_i \pmod{m_i}$ for all $i$.'
+  lean:
+    status: open
+- id: three-lines
+  place: 'Try lines'
+  claim: 'There is no polynomial $f \in \mathbb R[x, y]$ with $f(t, 0) = 0$, $f(0, t) = 0$ and $f(t, t) = t$ for all real $t$. For each two of these three conditions there is a polynomial that satisfies both.'
+  lean:
+    status: open
+- id: catch
+  place: 'The law "The fast walker catches up", try catch'
+  claim: 'Let $p \ge 1$, let $f$ be a map of a set with $p$ elements to itself and $x_0$ an element, $x_{i+1} = f(x_i)$. Then there is $i$ with $1 \le i \le p$ and $x_i = x_{2i}$. (For $f(x) = x^2 + 1$ on $\mathbb Z/p$ and $p \mid n$ this is the law.)'
+  lean:
+    status: open
+- id: divisor
+  place: 'The law "One such number splits the clock", try idempotent'
+  claim: 'Let $n \ge 2$ and $e \in \mathbb Z$ with $n \mid e^2 - e$, $n \nmid e$ and $n \nmid e - 1$. Put $u = \gcd(e, n)$ and $v = \gcd(e - 1, n)$. Then $uv = n$, $1 < u < n$ and $1 < v < n$. Conversely, if $n = uv$ with $u, v > 1$ and $\gcd(u, v) = 1$, there is $e$ with $n \mid e^2 - e$, $n \nmid e$, $n \nmid e - 1$.'
+  lean:
+    status: open
+- id: club-laws
+  place: 'Try club'
+  claim: 'Let $R$ be a ring in which $x^2 = x$ for all $x$. Then $x + x = 0$ for all $x$, and $xy = yx$ for all $x, y$.'
+  lean:
+    status: open
+- id: finite-club
+  place: 'The law "A finite club", try members'
+  claim: 'Let $R$ be a finite ring in which $x^2 = x$ for all $x$. Then there is a finite set $M$ such that $R$ is isomorphic to the ring of all subsets of $M$, with the symmetric difference as sum and the intersection as product. In particular $|R| = 2^k$ for some $k \ge 0$.'
+  lean:
+    status: open
+- id: inner-club
+  place: 'Try mend, the paragraph after it'
+  claim: 'Let $R$ be a commutative ring and $E = \{e \in R : e^2 = e\}$. For $e, f \in E$ also $ef$, $e + f - ef$ and $e + f - 2ef$ lie in $E$. With the sum $e + f - 2ef$ and the product $ef$ the set $E$ is a ring with zero $0$ and one $1$, in which every element is its own square.'
+  lean:
+    status: open
+- id: cofinite
+  place: 'Try cofinite'
+  claim: 'The set $T$ of all $A \subseteq \mathbb N$ such that $A$ or $\mathbb N \setminus A$ is finite is closed under symmetric difference and intersection and contains $\mathbb N$. It is countably infinite. So there is no bijection from $T$ to the set of all subsets of any set.'
+  lean:
+    status: open
+- id: interval
+  place: 'Try jump'
+  claim: '(a) Let $I$ be an interval of $\mathbb R$ that is not empty. A continuous $f : I \to \mathbb R$ with $f^2 = f$ is constant $0$ or constant $1$. (b) On $[0, 1] \cup [2, 3]$ there are exactly four continuous real functions with $f^2 = f$.'
+  lean:
+    status: open
+- id: gap
+  place: 'The law "A ring that shows a gap", try gap'
+  claim: 'Let $X$ be a topological space that is not empty and $C(X)$ the ring of continuous functions $X \to \mathbb R$. There are rings $A, B$, both different from the zero ring, with $C(X) \cong A \times B$ if and only if $X$ is the union of two disjoint open subsets that are not empty. (For a partition of $X$ into two sets this openness is equivalent to: every real function on $X$ whose restrictions to the two parts are continuous is continuous.)'
+  lean:
+    status: open
+- id: cubic
+  place: 'Try cubic'
+  claim: 'The polynomial $3x^2 - 2x^3$ is the only real polynomial $r$ of degree at most $3$ with $r(0) = 0$, $r(1) = 1$, $r''(0) = r''(1) = 0$.'
+  lean:
+    status: open
+- id: nil
+  place: 'Try nil, the paragraph after it'
+  claim: '(a) Let $R$ be a ring, $e \in R$ and $N = e^2 - e$ with $N^4 = 0$. Put $r(x) = 3x^2 - 2x^3$. Then $r(r(e))$ is equal to its own square. (b) Let $R$ be a commutative ring and $\mathfrak n$ the ideal of its nilpotent elements. Then $R \to R/\mathfrak n$ restricts to a bijection between the elements of $R$ and of $R/\mathfrak n$ that are equal to their own squares.'
+  lean:
+    status: open
+- id: purify
+  place: 'Try purify'
+  claim: 'Let $r(x) = 3x^2 - 2x^3$ on $\mathbb R$. If $0 \le x < \frac12$, the iterates $r(r(\dots r(x)))$ converge to $0$. If $\frac12 < x \le 1$, they converge to $1$. For a real symmetric $2 \times 2$ matrix $P$ with eigenvalues in $[0, 1] \setminus \{\frac12\}$ the iterates of $P \mapsto 3P^2 - 2P^3$ converge to the orthogonal projection onto the sum of the eigenspaces for eigenvalues greater than $\frac12$.'
+  lean:
+    status: open
+- id: half-turn
+  place: 'Try half'
+  claim: 'For real $t$ let $e(t) = \frac12\begin{pmatrix} 1 + \cos t & \sin t \\ \sin t & 1 - \cos t \end{pmatrix}$ and $u(t) = (\cos\frac t2, \sin\frac t2)$. Then $e(t)^2 = e(t)$ and $e(t)v = \langle u(t), v\rangle u(t)$ for all $v \in \mathbb R^2$. Moreover $e(t + 2\pi) = e(t)$ and $u(t + 2\pi) = -u(t)$.'
+  lean:
+    status: open
+- id: band
+  place: 'The law "Once round, and through zero", try band, try double'
+  claim: 'Let $C$ be the ring of continuous functions $\mathbb R \to \mathbb R$ with period $2\pi$, let $e$ be as in `half-turn`, and $M = \{v \in C^2 : ev = v\}$, a $C$-module. (a) Every $v \in M$ has a zero. (b) $M$ is not isomorphic to $C$ as a $C$-module. (c) $M \oplus M \cong C \oplus C$ as $C$-modules.'
+  lean:
+    status: open
+- id: matrix-ring
+  place: 'Try centre'
+  claim: 'Let $C$ be the ring of continuous functions $\mathbb R \to \mathbb R$ with period $2\pi$. The only central elements $m$ of the ring of $2 \times 2$ matrices over $C$ with $m^2 = m$ are $0$ and $1$.'
+  lean:
+    status: open
+- id: cubes
+  place: 'Try cubes'
+  claim: 'The number of $x \in \mathbb Z/10^k$ with $x^3 = x$ is $6$ for $k = 1$, $9$ for $k = 2$ and $15$ for every $k \ge 3$.'
+  lean:
+    status: open
+- id: periodic
+  place: 'Try periodic'
+  claim: 'Let $a \in \mathbb Z_{10} = \varprojlim \mathbb Z/10^k$ with $a^2 = a$ and $a \ne 0, 1$, and let $a_0, a_1, \dots \in \{0, \dots, 9\}$ be its digits, $a = \sum a_i10^i$. Then there are no $p \ge 1$ and $m \ge 0$ with $a_{i + p} = a_i$ for all $i \ge m$.'
+  lean:
+    status: open
+- id: golden
+  place: 'Try golden'
+  claim: 'Let $r(x) = 3x^2 - 2x^3$ and $\varphi = \frac{1 + \sqrt5}2$. Then $r(\varphi) = 1 - \varphi$ and $r(1 - \varphi) = \varphi$. If $1 - \varphi < x < \varphi$ and no iterate $r(r(\dots r(x)))$ (with $x$ itself included) is $\frac12$, then the iterates converge to $0$ or to $1$.'
+  lean:
+    status: open
+- id: committees
+  place: 'Try committees'
+  claim: 'Let $F$ be a set of subsets of a finite set that is not empty and closed under symmetric difference and intersection. Then $|F| = 2^k$ for some $k \ge 0$.'
+  lean:
+    status: open

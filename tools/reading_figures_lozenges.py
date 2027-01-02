@@ -219,3 +219,51 @@ with df.Fig("tilt", 350, 720) as f:
             for i in KIND_OF:
                 (a, b), (c, d) = points[i], points[i + 1]
                 f.raw(f'<path d="M{n1(a)} {n1(b)}L{n1(c)} {n1(d)}" stroke-linecap="round" style="fill:none;stroke:{LINE[i]};stroke-width:3.4"/>')
+
+
+with df.Fig("slope", 176) as f:
+    # Half a ball from the side, and the cardboard that touches it at the distance r from the axis.
+    R, r, cx, cy = 104, .68, 128, 158
+    c = math.sqrt(1 - r * r)
+    u, v = cx + R * r, cy - R * c
+    f.raw(f'<path class="wash" d="M{cx - R} {cy}A{R} {R} 0 0 1 {cx + R} {cy}Z"/>')
+    f.path(f"M{cx - R} {cy}A{R} {R} 0 0 1 {cx + R} {cy}", "l")
+    f.line(cx - R - 14, cy, cx + R + 14, cy, "h")
+    f.path(f"M{cx} {cy}V{cy - R}", "h", ' stroke-dasharray="3 4"')
+    f.path(f"M{cx} {n1(v)}H{n1(u)}", "h", ' stroke-dasharray="3 4"')
+    f.path(f"M{cx} {cy}L{n1(u)} {n1(v)}", "l")
+    f.raw(f'<path d="M{n1(u - 42 * c)} {n1(v - 42 * r)}L{n1(u + 42 * c)} {n1(v + 42 * r)}" stroke-linecap="round" style="fill:none;stroke:var(--sun);stroke-width:4"/>')
+    a = math.asin(r)
+    f.path(f"M{cx} {cy - 34}A34 34 0 0 1 {n1(cx + 34 * r)} {n1(cy - 34 * c)}", "l")
+    f.text(cx + 48 * math.sin(a / 2), cy - 48 * math.cos(a / 2) + 5, "_α_")
+    f.text((cx + u) / 2, v - 7, "_r_")
+
+with df.Fig("ball", 640, 720) as f:
+    # Equilateral triangles on a ball, seen from above. Each was laid on the top and then slid straight down to its place.
+    R, cx, cy = 268, 360, 320
+    at = lambda p: f"{n1(cx + R * p[0])} {n1(cy - R * p[1])}"
+    polar = lambda s, deg: (s * math.cos(math.radians(deg)), s * math.sin(math.radians(deg)))
+    SIDES = [polar(1, 0), polar(1, 240), polar(1, 120)]  # at right angles to the upright, the falling and the rising sides
+    for k, kind in enumerate((2, 0, 1, 2, 0, 1)):
+        a, b = polar(1, 60 * k), polar(1, 60 * k + 60)
+        f.raw(f'<path d="M{at(a)}L{at(polar(1 / H, 60 * k + 30))}L{at(b)}A{R} {R} 0 0 1 {at(a)}Z" style="fill:{FILL[kind]}"/>')
+    f.raw(f'<circle cx="{cx}" cy="{cy}" r="{R}" class="l"/>')
+    parts = {0: "", 1: "", 2: ""}
+    for ring, many in enumerate((1, 6, 12, 18, 24, 24, 24)):
+        r = math.sin(math.radians(13 * ring))
+        for j in range(many):
+            p = polar(r, 360 * (j + .5 * (ring % 2)) / many)
+            g = polar(1, 360 * (j + .5 * (ring % 2)) / many)
+            squeeze = lambda q: tuple(q[i] - (1 - math.sqrt(1 - r * r)) * (q[0] * g[0] + q[1] * g[1]) * g[i] for i in (0, 1))
+            # The corner i lies opposite to the side i.
+            corner = [squeeze(polar(.122, d)) for d in (90, 330, 210)]
+            u = [1 - (p[0] * e[0] + p[1] * e[1]) ** 2 for e in SIDES]
+            for i in range(3):
+                x, y, z = corner[i], corner[(i + 1) % 3], corner[(i + 2) % 3]
+                v, w = u[(i + 1) % 3], u[(i + 2) % 3]
+                got = ((y[0] - x[0]) * (z[0] - x[0]) + (y[1] - x[1]) * (z[1] - x[1])) / (math.dist(x, y) * math.dist(x, z))
+                assert abs(got - (v + w - u[i]) / (2 * math.sqrt(v * w))) < 1e-9
+                kite = [x, [(x[m] + y[m]) / 2 for m in (0, 1)], (0, 0), [(x[m] + z[m]) / 2 for m in (0, 1)]]
+                parts[i] += "M" + "L".join(at((p[0] + q[0], p[1] + q[1])) for q in kite) + "Z"
+    for i, d in parts.items():
+        f.raw(f'<path d="{d}" style="fill:{FILL[i]};stroke:var(--ink-4);stroke-width:.7"/>')

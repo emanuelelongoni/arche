@@ -40,7 +40,7 @@ A turn of the hexagon by $120^\circ$ sends tilings to tilings and carries each o
 The left side of the hexagon consists of $n$ upright segments, where $n$ is the length of the side. Each of them belongs to a triangle in the hexagon, and the lozenge on this triangle is falling or rising. It has two upright sides. So it leads from our segment to one on the next vertical line, half a unit higher or half a unit lower. There the next lozenge begins. In this way [$n$ walkers][^walkers] cross the hexagon from left to right, in $2n$ steps. No two of them are ever on the same segment, because lozenges do not overlap.
 
 [^walkers]: ![walkers]
-  Five walkers in a hexagon with the side $5$. On the upright lozenges, the palest ones, nobody walks.
+  Five walkers in a hexagon with the side $5$. On the upright lozenges nobody walks.
 
 The walkers know the whole tiling. Where they walk, the lozenges are falling or rising. Every other upright segment inside the hexagon is the diagonal of an upright lozenge. Conversely, any $n$ walkers who [start on the left side, end on the right side][^conversely] and never meet give a tiling.
 
@@ -282,11 +282,28 @@ The distance from the centre says how steeply the cardboard is tilted, and the d
 
 So the border is a circle. It is the circle inscribed in the hexagon, which touches each side in its middle. *Hold an equilateral triangle over the table and tilt it: the angles of its shadow are the proportions of the three kinds, and where it stands upright, the order begins.*
 
+:::pause
+The shadow stays the same if every climb becomes a descent. So above each point inside the circle lay a tiny piece of this cardboard that slopes down towards the outside, with $\sin\alpha = r$. In the centre it lies flat, and near the border it almost stands upright. Hang the pieces at such heights that together they form one smooth surface. Which surface is it?
++++
+Half a ball with the radius $1$. At the distance $r$ from its axis it slopes down by just this angle.
+:::
+
+It is half a ball, standing on the hexagon, and its rim is the circle. [The slope is right everywhere][^slope]. So cover the ball with small equilateral triangles. Lay each of them flat on the top first, with one side at right angles to the upright sides of the hexagon. Then slide it straight down to its place, without turning it aside. Seen from far above, they have the angles of our shadows.
+
+[^slope]: ![slope]
+  The radius to a point of the ball forms the angle $\alpha$ with the vertical, and $\sin\alpha = r$. The cardboard is at right angles to this radius. So it slopes by $\alpha$.
+
+:::figure ball
+Half a ball covered with equal equilateral triangles, seen from far above. Each corner of a triangle has the colour of one kind, and its angle in the picture, divided by $180^\circ$, is the chance of this kind at this place, in the limit. In each of the six pieces outside, one kind is left.
+:::
+
+*The border is the outline of a ball.* The full moon looks like a flat disc too, and its round craters look narrow near the edge for the same reason. Beyond the outline there is no ball on which a triangle could lie.
+
 :::recall guess
 Compare your guess with the circle.
 :::
 
-If the hexagon is turned by $60^\circ$, nothing changes. So any shape with this symmetry was a sensible guess, a smaller hexagon or a star with six points. But the circle is more symmetric than the hexagon. This comes from the cardboard: one can tilt it towards every side, and always it stands upright after a quarter turn.
+If the hexagon is turned by $60^\circ$, nothing changes. So any shape with this symmetry was a sensible guess, a smaller hexagon or a star with six points. But the circle is more symmetric than the hexagon. This comes from the ball, whose outline has no corners and prefers no direction.
 
 This circle is not in the grid, which knows only three directions. Nor is it in the rules of tiling. The circle appears only when one asks what *most* tilings do.
 

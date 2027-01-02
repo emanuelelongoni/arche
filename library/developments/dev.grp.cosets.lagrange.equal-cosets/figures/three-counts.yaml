@@ -1,0 +1,39 @@
+# Three counts that give Lagrange's theorem. Every strut is a true dependence: what stands higher uses what stands lower.
+alt: >-
+  Three stems rise from one ground to one goal, Lagrange's theorem. The ground: all copies of H have as many elements as H, and since H is a
+  subgroup, two copies are equal or apart, and the copy at g is the copy at a exactly if g lies in it. Left stem: each free place takes a whole
+  new copy, until the group is full. Middle stem: the map g to gH has the cosets as its fibres. Right stem: the number of copies that end the
+  laying lies between two bounds, which are equal for a subgroup.
+caption: 'In all three the group is finite. That all copies have one size holds for every piece. The rest of the ground needs a subgroup.'
+height: {wide: 560, narrow: 720}
+ground: {wide: 420, narrow: 540}
+rooms:
+  goal:
+    text: '$|G| = [G:H] \cdot |H|$'
+    wide: [50, 56, 38, 80]
+    narrow: [50, 56, 70, 80]
+    tone: goal
+  laying:
+    text: 'Each free place<br>takes a full copy,<br>until $G$ is full'
+    wide: [16, 236, 27, 112]
+    narrow: [19, 250, 36, 136]
+  fibres:
+    text: 'The fibres of $g \mapsto gH$<br>are the cosets, with<br>$|H|$ elements each'
+    wide: [50, 236, 28, 112]
+    narrow: [50, 420, 56, 112]
+  bounds:
+    text: '$n\,|H| \le |G|$ and<br>$|G| \le n\,|HH^{-1}|$,<br>where $HH^{-1} = H$'
+    wide: [84, 236, 27, 112]
+    narrow: [80, 250, 38, 136]
+  ground:
+    text: 'All copies of $H$ have $|H|$ elements.<br>$H$ is a subgroup, so two copies are equal or apart,<br>and $gH = aH$ if and only if $g \in aH$'
+    wide: [50, 480, 66, 116]
+    narrow: [50, 632, 94, 136]
+    tone: shared
+struts:
+  - [laying, goal, 14, -16]
+  - [fibres, goal, 13, 0]
+  - [bounds, goal, 14, 16]
+  - [ground, laying, 13, -20]
+  - [ground, fibres, 13, 0]
+  - [ground, bounds, 13, 20]

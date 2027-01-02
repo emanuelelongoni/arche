@@ -52,3 +52,19 @@ test("the square gives three chords, the major chord twelve", async ({ page }) =
   await plate.getByRole("button", { name: "Try all the others, silently" }).click();
   await expect(plate).toContainText("3 different chords.");
 });
+
+test("what was laid with one piece is not kept for another", async ({ page }) => {
+  await open(page, COSETS);
+  const own = page.locator(".plate").filter({ has: page.getByRole("group", { name: "The marks of your piece" }) });
+  const stuck = page.locator(".plate").filter({ has: page.getByRole("group", { name: "Lay a copy where one fits" }) });
+  await stuck.getByRole("button", { name: "your piece" }).click();
+  for (const x of [1, 2, 6, 7, 8]) await stuck.getByRole("button", { name: `${x}, a copy fits`, exact: true }).click();
+  await expect(stuck).toContainText("6 copies lie");
+  await own.getByRole("button", { name: "1, free, but", exact: false }).or(own.getByRole("button", { name: "1, free, with room", exact: true })).first().click();
+  await expect(stuck).toContainText("1 copy so far.");
+  await own.getByRole("button", { name: "permutations of 1, 2, 3" }).click();
+  await expect(stuck).toContainText("It covers 3 places.");
+  const chord = page.locator(".plate").filter({ has: page.getByRole("group", { name: "Begin the chord on a note" }) });
+  await chord.getByRole("button", { name: "your piece" }).click();
+  await expect(chord).toContainText("On C the chord is C, C♯ and D♯.");
+});

@@ -34,8 +34,8 @@ $$gS = \lbrace gs : s \in S \rbrace .$$
 
 (On the ring one adds, and the copy is $g + S$.) If $S$ contains $e$, then the copy at $g$ covers $g$. Moving loses nothing, for [it can be undone][^undo]: $g^{-1}(gs) = s$. So $s \mapsto gs$ pairs the elements of $S$ with those of $gS$.
 
-[^undo]: ![undo]
-  Each element of $H$ is carried to one element of $gH$, and carried back.
+[^undo]: ![carried]
+  Each element of $S$ is carried to one element of $gS$, and carried back.
 
 If the piece is a subgroup, its copies have a name.
 
@@ -134,7 +134,7 @@ Take $s$ and $t$ in $S$. The element $g = st^{-1}$ carries $t$ to $s$, since $st
 It also says what mending does. Each clashing place $st^{-1}$ lies in every subgroup that contains the piece. So if one puts in one after another, in a finite group, one arrives at the smallest subgroup that contains the first marks. On the ring $0$ and $3$ grow to the square.
 
 :::recall guess
-This was your guess. If you said that the marks of the square are evenly spaced, you were right about the ring: its subgroups are the evenly spaced pieces through $0$. In $S_3$ nothing is evenly spaced. What remains is that the steps of the piece can be put together and taken back, and never lead out of it.
+This was your guess. If you said that the marks of the square are evenly spaced, you were right about the ring: its subgroups are the pieces through $0$ whose marks are evenly spaced all the way round. In $S_3$ nothing is evenly spaced. What remains is that the steps of the piece can be put together and taken back, and never lead out of it.
 :::
 
 Products and inverses are both needed. In $\mathbb{Z}$ the sums of numbers from $N = \lbrace 0, 1, 2, \dots \rbrace$ stay in $N$, but they cannot be taken back. Point at the free place $-1$, and the copy clashes [everywhere but there][^nested]. The piece $\lbrace -1, 0, 1 \rbrace$ contains every step back, but not $1 + 1$. Point at $2$, and it clashes at $1$.
@@ -182,6 +182,8 @@ The map does cut $G$ into its fibres. But the fibre that contains $a$ is the set
 
 ::drills fault
 
+With the rectangle $R$ the two cuts come apart. The map $g \mapsto g + R$ has fibres with two elements, $g$ and $g + 6$. The copies of $R$ have four, and they overlap.
+
 ## Counting
 
 Now let $G$ be finite. Lay copies of $H$ as long as a place is free. Each time there is room, and $|H|$ new places are taken. So it comes to an end, and at the end nothing is free. The number of copies is the number of left cosets of $H$. It is called the *index* of $H$ in $G$, written $[G:H]$.
@@ -196,7 +198,7 @@ In particular, the order of $H$ [divides][^lagrange] the order of $G$.
 
 [^lagrange]: *Before there were groups.* In 1770 and 1771 Lagrange asked how many values an expression can take when its letters change places. The expression $x_1x_2 + x_3x_4$ takes three values under the $24$ permutations of its letters, each of them from eight permutations. These three sets of eight are the cosets of a subgroup. Roth tells the story, from page 100 on.
 
-Where did the count itself use a group? Nowhere. It used a map, here $\pi$, whose fibres are all equally large.
+One can count once more, without laying anything. The fibres of $\pi$ are the cosets, and each of them has $|H|$ elements. This count needs no group, only a map whose fibres are equally large.
 
 :::atom grp.order.uniform-fibres | Counting by uniform fibres
 Let $f : X \to Y$ be a map from a finite set, and suppose that every fibre that is not empty has $m$ elements. Then
@@ -211,40 +213,18 @@ It counts the points that are reached. About the others it says nothing.
 
 ::drills fibres
 
+Lagrange's theorem knows something about groups that one has never seen. Let $G$ have a prime number $p$ of elements, and take any $g \ne e$ in it. The powers of $g$ form a subgroup with more than one element, and its order divides $p$. So its order is $p$, and it is all of $G$. A group of prime order consists of the powers of any one of its elements except $e$.
+
 :::note
 ![prime]
 In a group with $7$ elements the powers of any $g \ne e$ visit every element before they return.
 :::
 
-Lagrange's theorem knows something about groups that one has never seen. Let $G$ have a prime number $p$ of elements, and take any $g \ne e$ in it. The powers of $g$ form a subgroup with more than one element, and its order divides $p$. So its order is $p$, and it is all of $G$. A group of prime order consists of the powers of any one of its elements except $e$.
-
 ::drills squeeze
-
-## Twelve notes
-
-Lagrange's theorem can be heard. Let the twelve places be the twelve notes of an octave, with C at $0$, and count a note and its octave as the same. Then a piece is a chord, and to lay a copy at a place is to begin the same chord on another note. There are twelve notes on which to begin. For the square the theorem promises only three different chords. What do others give?
-
-::live grp-cosets/room show=chords
-
-:::pause
-Every chord of four notes gives at least three different ones. Why? And when does it give no more than three?
-:::
-
-Each note lies in some copy, namely in the one that begins on it. So the different copies together contain all twelve notes, and with four notes in each one needs at least three. Three are enough only if no two of them share a note, and only a subgroup can promise this. In the same way for every finite group $G$ and every subset $S$ that contains $e$: there are at least $|G| / |S|$ different copies of $S$, and *only a subgroup has so few.*
-
-The ring has six subgroups, and musicians have a name for every one of them:
-
-- $0$ is a single note, and $0, 6$ a tritone;
-- $0, 4, 8$ is an augmented triad, and $0, 3, 6, 9$, our square, a diminished seventh chord;
-- $0, 2, 4, 6, 8, 10$ is the whole-tone scale, and all twelve are the chromatic scale.
-
-A major chord has twelve different copies. So its notes tell on which of them it was begun. The notes of our square cannot tell this. It is a coset, and [each of its four notes names it equally well][^dim].
-
-[^dim]: *A door with four exits.* Composers use just this. They reach a diminished seventh chord in one key, take another of its notes for the first, and go on in a distant key. (*Open Music Theory*, [Reinterpreting diminished seventh chords](https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_%28Gotham_et_al.%29/05%3A_Chromaticism/5.07%3A_Reinterpreting_Diminished_Seventh_Chords).)
 
 ## When the group is infinite
 
-Before the count, nothing asked whether $G$ is finite. In $\mathbb{Z}$ the cosets of $3\mathbb{Z}$ are three infinite sets. They have the same size, and they are apart. [Each integer lies in exactly one of them][^transversal].
+Before the count we proved for every group, finite or not, that the cosets have one size and are equal or apart. In $\mathbb{Z}$ the cosets of $3\mathbb{Z}$ are three infinite sets. [Each integer lies in exactly one of them][^transversal].
 
 [^transversal]: Choose one place in each coset, as you did in the game. With $0, 1, 2$ for $3\mathbb{Z}$, every integer is one of these three numbers plus a multiple of $3$, in one way only. Such a choice gives every group [coordinates](/read/dev.grp.cosets.transversals.coordinates).
 
@@ -280,6 +260,28 @@ With $K = \lbrace e \rbrace$ this gives back $|G| = [G:H] \cdot |H|$.
 
 ::drills tower
 
+## Twelve notes
+
+Lagrange's theorem can be heard. Let the twelve places be the twelve notes of an octave, with C at $0$, and count a note and its octave as the same. Then a piece is a chord, and to lay a copy at a place is to begin the same chord on another note. There are twelve notes on which to begin. For the square the theorem promises only three different chords. What do others give?
+
+::live grp-cosets/room show=chords
+
+:::pause
+Every chord of four notes gives at least three different ones. Why? And when does it give no more than three?
+:::
+
+Each note lies in some copy, namely in the one that begins on it. So the different copies together contain all twelve notes, and with four notes in each one needs at least three. Three are enough only if no two of them share a note, and only a subgroup can promise this. In the same way for every finite group $G$ and every subset $S$ that contains $e$: there are at least $|G| / |S|$ different copies of $S$, and *only a subgroup has so few.*
+
+The ring has six subgroups, and musicians have a name for every one of them:
+
+- $0$ is a single note, and $0, 6$ a tritone;
+- $0, 4, 8$ is an augmented triad, and $0, 3, 6, 9$, our square, a diminished seventh chord;
+- $0, 2, 4, 6, 8, 10$ is the whole-tone scale, and all twelve are the chromatic scale.
+
+A major chord has twelve different copies. So its notes tell on which of them it was begun. The notes of our square cannot tell this. It is a coset, and [each of its four notes names it equally well][^dim].
+
+[^dim]: *A door with four exits.* Composers use just this. They reach a diminished seventh chord in one key, take another of its notes for the first, and go on in a distant key. (*Open Music Theory*, [Reinterpreting diminished seventh chords](https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_%28Gotham_et_al.%29/05%3A_Chromaticism/5.07%3A_Reinterpreting_Diminished_Seventh_Chords).)
+
 ## A piece that clashes
 
 Go back to the rectangle. Nobody points any more. You lay copies wherever one fits, until none fits. How many will lie?
@@ -297,11 +299,15 @@ Now let $G$ be finite, and let $n$ copies of a non-empty set $S$ lie without a c
 
 $$\frac{|G|}{|SS^{-1}|} \;\le\; n \;\le\; \frac{|G|}{|S|} .$$
 
-For the rectangle this says $2 \le n \le 3$. And for a subgroup? There $HH^{-1} = H$. *A subgroup blocks only what it covers.* Both ends of the line are the same number, $n$ has no choice, and this is Lagrange's theorem. For every other set that contains $e$, a copy [blocks more than it covers][^more].
+For the rectangle this says $2 \le n \le 3$. And for a subgroup? There $HH^{-1} = H$. *A subgroup blocks only what it covers.* Both ends of the line are the same number, and $n$ has no choice. This is Lagrange's theorem for the third time.
+
+::proofs three-counts
+
+In the first count the game goes on until the group is full, because every free place has room. The second needs no game and no group, only equal fibres, and so it serves far from here as well. The third says something about every piece, and it shows what the others lose: for each set that contains $e$ and is not a subgroup, a copy [blocks more than it covers][^more].
 
 [^more]: If $e \in S$, then each $s = se^{-1}$ lies in $SS^{-1}$. If nothing else lies there, then $S$ contains every $st^{-1}$, and is a subgroup.
 
-The left half of the line holds for every set, however disorderly, and it gives something that one would not expect.
+All of this holds for every non-empty set, however disorderly, and it gives something that one would not expect.
 
 :::pause
 Mark any $37$ of the $365$ days of a year, and think of the year as a ring. Write down all distances between two marked days, forwards and backwards, and also $0$. Show that there are nine days from which every day of the year can be reached by one of these distances.
@@ -333,11 +339,11 @@ Where does $g^2$ lie then, in $H$ or in $gH$?
 
 If $g^2$ were in $gH$, we could cancel a $g$, and $g$ would be in $H$. So $g^2$ lies in $H$. For the elements of $H$ this is clear anyway. So [a subgroup of index $2$ contains the square of every element](/atom/grp.cosets.index-two-contains-squares), in every group.
 
+Now let $c$ be a $3$-cycle. Since $c^3 = e$, we have $c = c^4 = (c^2)^2$. So every $3$-cycle is a square and lies in $H$. But $A_4$ has eight of them, and $H$ has room for six elements.
+
 :::note
 ![room]
 :::
-
-Now let $c$ be a $3$-cycle. Since $c^3 = e$, we have $c = c^4 = (c^2)^2$. So every $3$-cycle is a square and lies in $H$. But $A_4$ has eight of them, and $H$ has room for six elements.
 
 :::atom grp.permutations.a4-no-subgroup-of-order-6 | A divisor without a subgroup
 The group $A_4$ has order $12$ and no subgroup of order $6$.
@@ -351,7 +357,7 @@ Ask for less, then. Six elements that *promise* room do not exist in $A_4$. Are 
 
 ::live grp-cosets/room show=six
 
-There are. And one can find them without luck. Take $g = (1\,2)(3\,4)$. Since $g^2 = e$, multiplication by $g$ exchanges $x$ with $gx$, and cuts $A_4$ into [six pairs][^pairs]. Take one element from each pair, as you like, and call the set $S$. Then $gS$ consists of the six others. Of the $462$ sets of six elements that contain $e$, $84$ fill $A_4$ with two copies. A computer has counted them.
+There are, and one can find them without luck. Take $g = (1\,2)(3\,4)$. Since $g^2 = e$, multiplication by $g$ exchanges $x$ with $gx$, and cuts $A_4$ into [six pairs][^pairs]. Take one element from each pair, as you like, and call the set $S$. Then $gS$ consists of the six others. Of the $462$ sets of six elements that contain $e$, $84$ fill $A_4$ with two copies. A computer has counted them.
 
 [^pairs]: ![six-pairs]
   Multiplication by $g$ exchanges the two in each pair. So it carries the chosen six to the other six.
@@ -407,5 +413,5 @@ If $s$ lies in $S$, then so does $xs$ for each $x$ in $N$. So $S$ contains with 
 
 No number but $1$ divides both $12$ and $5$. So $N = \lbrace e \rbrace$, and $gS = g'S$ only if $g = g'$. There are $12$ different copies, whatever the group and whatever the five elements are.
 
-No number but $1$ divides both $12$ and $7$ either. So the major scale, with seven of the twelve notes, has twelve different copies, one for each key.
+No number but $1$ divides both $12$ and $7$ either. So the major scale, with seven of the twelve notes, has twelve different copies, one for each major key.
 :::

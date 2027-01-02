@@ -45,6 +45,18 @@ if reading("dev.grp.cosets.lagrange.equal-cosets"):
                     f.text(x, y + 4.5, str(k), size=13)
             f.text(cx, 142, name, size=14)
 
+    # A piece S and its copy gS, paired off: to multiply by g can be undone.
+    with Fig("carried", 172) as f:
+        for cx, tone, name in ((58, "a", "_S_"), (198, "b", "_gS_")):
+            f.raw(f'<ellipse class="wash" cx="{cx}" cy="78" rx="32" ry="70"/>')
+            for y in (34, 63, 92, 121):
+                f.dot(cx, y, tone, 4.6)
+            f.text(cx, 166, name)
+        for y in (34, 63, 92, 121):
+            f.path(f"M68 {y}C110 {y - 13} 146 {y - 13} 188 {y}", "l")
+        f.arrow(108, 14, 150, 14, 0); f.text(128, 9, "_g_ ·", size=13)
+        f.arrow(150, 146, 108, 146, 0); f.text(128, 164, "_g_⁻¹ ·", size=13)
+
     # A copy gH that meets an old copy aH at x: one step of H leads from x back to g, inside aH.
     with Fig("back", 158) as f:
         f.raw('<ellipse class="wash" cx="98" cy="76" rx="84" ry="54"/>')

@@ -94,7 +94,10 @@ const GROUPS = [
   { g: RING, name: "the ring", s: [0, 3] },
   { g: S3, name: "permutations of 1, 2, 3", s: [0, at(S3, "(1 2)"), at(S3, "(1 3)")] },
 ];
-const own = kept<{ which: number; s: number[]; found: number[][][] }>({ which: 0, s: GROUPS[0].s, found: [[], []] });
+/** `ring` is the last piece that lay in the ring: the chords keep it while the reader is among the permutations. */
+const own = kept<{ which: number; s: number[]; ring: number[]; found: number[][][] }>({ which: 0, s: GROUPS[0].s, ring: GROUPS[0].s, found: [[], []] });
+/** Says which piece it is, so that what was laid with another one is not taken for copies of it. */
+const key = (which: number, s: number[]) => `${which}:${s.join()}`;
 const set = (g: Group, s: number[]) => `{${s.map((x) => g.names[x]).join(", ")}}`;
 function Own() {
   const { which, s, found } = own.use();
@@ -102,13 +105,13 @@ function Own() {
   const bad = clashes(g, s);
   const put = (next: number[]) => {
     const fine = !clashes(g, next).length && !known(found[which], next);
-    own.set({ s: next, found: fine ? found.map((f, i) => (i === which ? [...f, next] : f)) : found });
+    own.set({ s: next, ring: which ? own.now().ring : next, found: fine ? found.map((f, i) => (i === which ? [...f, next] : f)) : found });
   };
   const [first] = bad;
   const wants = first === undefined ? [] : copy(g, first, s);
   return (
     <>
-      <Choose names={GROUPS.map((q) => q.name)} at={which} on={(i) => own.set({ which: i, s: GROUPS[i].s })} label="Where to lay" />
+      <Choose names={GROUPS.map((q) => q.name)} at={which} on={(i) => own.set({ which: i, s: GROUPS[i].s, ...(i ? {} : { ring: GROUPS[0].s }) })} label="Where to lay" />
       <div className="duo">
         <div>
           <Places
@@ -131,7 +134,7 @@ function Own() {
                   : `${size(g) / s.length} copies fill everything, wherever one points.`}
           </p>
           <p className="hands__acts">
-            {first !== undefined ? <Act on={() => put(sorted([...s, first]))}>Put {g.names[first]} into the piece</Act> : <Act on={() => own.set({ s: GROUPS[which].s })}>Begin again</Act>}
+            {first !== undefined ? <Act on={() => put(sorted([...s, first]))}>Put {g.names[first]} into the piece</Act> : <Act on={() => own.set({ s: GROUPS[which].s, ...(which ? {} : { ring: GROUPS[0].s }) })}>Begin again</Act>}
           </p>
           <p className="lab">{found[which].length ? `Without a clash so far: ${found[which].map((f) => (f.length === size(g) ? "everything" : set(g, f))).join("; ")}.` : "Is there a piece that clashes nowhere?"}</p>
         </div>
@@ -142,12 +145,14 @@ function Own() {
 
 // ── Laying until nothing fits ───────────────────────────────────────────────────────────────
 
-const stuck = kept<{ piece: number; laid: number[]; ends: number[] }>({ piece: 0, laid: [0], ends: [] });
+const stuck = kept<{ piece: number; of: string; laid: number[]; ends: number[] }>({ piece: 0, of: "", laid: [0], ends: [] });
 function Stuck() {
-  const { piece, laid, ends } = stuck.use();
+  const { piece, ...state } = stuck.use();
   const mine = own.use();
   const g = piece === 2 ? GROUPS[mine.which].g : RING;
   const s = [RECTANGLE, [0, 1, 3], mine.s][piece];
+  const of = key(piece === 2 ? mine.which : 0, s);
+  const { laid, ends }: { laid: number[]; ends: number[] } = state.of === of ? state : { laid: [0], ends: [] };
   const [full, no, fits] = [covered(g, laid, s), blocked(g, laid, s), open(g, laid, s)];
   const one = blocked(g, [0], s).length;
   const ended = fits.length || ends.includes(laid.length) ? ends : [laid.length];
@@ -166,7 +171,7 @@ function Stuck() {
             on={(x) => {
               const next = [...laid, x];
               const end = !open(g, next, s).length && !ends.includes(next.length);
-              stuck.set({ laid: next, ends: end ? sorted([...ends, next.length]) : ends });
+              stuck.set({ of, laid: next, ends: end ? sorted([...ends, next.length]) : ends });
             }}
           />
           <p className="lab ckey">Touch a place with a full green rim. Dashed: free, but no copy fits.</p>
@@ -182,7 +187,7 @@ function Stuck() {
             </p>
           )}
           <p className="hands__acts">
-            <Act off={laid.length === 1} on={() => stuck.set({ laid: [0] })}>
+            <Act off={laid.length === 1} on={() => stuck.set({ of, laid: [0], ends: ended })}>
               Begin again
             </Act>
           </p>
@@ -233,19 +238,21 @@ function Six() {
 /** The same ring, with the names of the notes. */
 const NOTES: Group = { ...RING, names: ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"] };
 const CHORDS = [[0, 4, 7], RECTANGLE, SQUARE, [0, 4, 8]];
-const chords = kept<{ which: number; from: number | null; begun: number[] }>({ which: 0, from: null, begun: [] });
+const chords = kept<{ which: number; of: string; from: number | null; begun: number[] }>({ which: 0, of: "", from: null, begun: [] });
 function Chords() {
-  const { which, from, begun } = chords.use();
+  const { which, ...state } = chords.use();
   const mine = own.use();
   // Each note has one height, so the same set of notes is the same sound.
-  const s = CHORDS[which] ?? (mine.which ? [0, 3] : mine.s);
+  const s = CHORDS[which] ?? mine.ring;
+  const of = key(0, s);
+  const { from, begun }: { from: number | null; begun: number[] } = state.of === of ? state : { from: null, begun: [] };
   const now = from === null ? [] : copy(RING, from, s);
   const before = from === null ? [] : begun.filter((x) => x !== from && same(copy(RING, x, s), now));
   const n = different(RING, s, begun);
   const all12 = begun.length === 12;
   const play = (x: number) => {
     pluck(copy(RING, x, s).map((k) => 261.63 * 2 ** (k / 12)));
-    chords.set({ from: x, begun: begun.includes(x) ? begun : sorted([...begun, x]) });
+    chords.set({ of, from: x, begun: begun.includes(x) ? begun : sorted([...begun, x]) });
   };
   return (
     <>
@@ -270,7 +277,7 @@ function Chords() {
           </p>
           <p className="hands__acts">
             <Act on={() => play(from === null ? 0 : (from + 1) % 12)}>{from === null ? "Begin on C" : "One note higher"}</Act>
-            <Act off={all12} on={() => chords.set({ from: from ?? 0, begun: all(RING) })}>
+            <Act off={all12} on={() => chords.set({ of, from: from ?? 0, begun: all(RING) })}>
               Try all the others, silently
             </Act>
           </p>

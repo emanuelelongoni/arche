@@ -55,7 +55,12 @@ candidates:
     One tries halves first. If the two halves have different averages, a span of half the length can be slid from one to the other, and on the way it has the right average. But if both halves have
     the right average, only the first or the second half is at hand, and the spans may close on a or on b, where f need not have a slope. With three parts there is one in the middle.
   next:
-    ask: Does the same hunt give one moment for two functions f and g at once?
+    ask: >-
+      Send this hunt after the second car of the reading, which drives at $120$ for the first $80$ seconds and at $165$ for the rest of the four minutes. Its needle never stands at
+      $150$. Where does the hunt end, and what are the averages on the way?
     answer: >-
-      Yes, by using it for (f(b) - f(a)) g - (g(b) - g(a)) f, which has the same value at a and at b. This is the mean value theorem for two functions.
+      It ends at the jump, and the average is $150$ every time. For if a span has the average $150$, one third of its time lies before the jump and two thirds after it, because
+      $\frac13 \cdot 120 + \frac23 \cdot 165 = 150$. So its thirds have the averages $120$, $165$ and $165$, and sliding from the first to the second gives a span a third as long that
+      is again cut one to two by the jump. Everything begins anew. The averages are $150, 150, 150, \dots$, and still there is no speed at the moment on which the spans close. So it is
+      not enough that the averages of the chosen spans settle. The last step of the proof needs the slope at $t$. Halving around the same moment gives $150, 135, 150, 135, \dots$
   by: Opus 5.6

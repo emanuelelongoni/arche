@@ -73,7 +73,7 @@ function Slides({ v: v0, w: w0 }: { v: P2; w: P2 }) {
       </Sheet>
       <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>
         <p className="big">
-          {box && all ? `The box ends ${Math.abs(all)} ${all > 0 ? "above" : "below"} the line.` : isZero(v) || isZero(w) ? "One side has become 0. There is no box." : there ? "The base is there. Now make the other side upright." : "Slide the tip of v into the ring, and make w upright."}
+          {box && all ? `The box ends ${Math.abs(all)} ${all > 0 ? "above" : "below"} the line.` : isZero(v) || isZero(w) ? "One side has become 0. There is no box." : there ? "The base is there. Now make the other side upright." : !all ? "Is there a box for these two sides?" : "Slide the tip of v into the ring, and make w upright."}
         </p>
         <p>
           <i>v</i> = {point(v)}, <i>w</i> = {point(w)}

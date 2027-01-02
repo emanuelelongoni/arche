@@ -64,7 +64,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
-  place: The problem "Another rule for stretching"
+  place: The problem "Another rule for stretching". Its last sentence, on products of matrices, belonged to a part that is no longer there.
   claim: 'Let K be a field and chi : K -> K with chi(ab) = chi(a)chi(b) and chi(0) = 0. The maps D : K^2 x K^2 -> K with D(v,w+cv) = D(v,w) = D(v+cw,w)
     and D(cv,w) = chi(c)D(v,w) = D(v,cw) for all v, w, c are exactly the maps chi(ad-bc) r with r in K, and r = D(e_1,e_2) if chi is not 0. For K the real
     numbers and chi(c) = |c| none of them with r other than 0 is linear in the second argument. The map A -> chi(det A) on square matrices respects products.'
@@ -210,6 +210,17 @@
     Let D((a,b),(c,d)) = ad - bc on the real plane. Let (p_0,u_0), (p_1,u_1), ... be pairs of vectors with p_{n+1} = p_n + u_n and u_{n+1} = u_n + c_n
     p_{n+1}, where the c_n are any real numbers. Then D(p_n,u_n) = D(p_0,u_0) for all n, and the triangle with the corners 0, p_n, p_{n+1} has the signed
     area D(p_0,u_0)/2. If D(p_0,u_0) is not 0, no p_n and no u_n is 0. For every vector x, D(p,u+x) = D(p,u) + D(p,x).
+  lean:
+    scope: To be written.
+    status: open
+- id: m20
+  place: >-
+    "Where one sign is not enough", on slides in space
+  claim: >-
+    There is a map D from pairs of vectors of R^3 to the real numbers with D(cv,w) = c D(v,w) = D(v,cw) and D(v,w+cv) = D(v,w) = D(v+cw,w) for all v, w and
+    all real c, whose size |D(v,w)| is the area of the parallelogram with the sides v and w, and no such map satisfies D(v,w+w') = D(v,w) + D(v,w') for v =
+    (1,0,0), w = (0,1,0), w' = (0,0,1). For example D(v,w) is the length of the cross product of v and w, with the sign of its first coordinate that is not
+    0, and 0 if v and w are dependent.
   lean:
     scope: To be written.
     status: open

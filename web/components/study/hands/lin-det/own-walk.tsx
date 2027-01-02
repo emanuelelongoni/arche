@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { Choose, Grip, signed } from "../kit";
 import { clamp } from "../numbers";
 import type { P2 } from "./areas";
-import { Low, mine } from "./own-worth";
+import { Low } from "./own-worth";
 import { sweeps, worth } from "./worth";
 import "./worth.css";
 
@@ -21,7 +21,7 @@ const way = (ps: P2[]) => ps.map(([x, y], i) => `${i ? "L" : "M"}${X(x)} ${Y(y)}
 /** One walks round a meadow and adds up what the triangles between the post O and the sides are worth. */
 export default function OwnWalk() {
   const svg = useRef<SVGSVGElement>(null);
-  const { low } = mine.use();
+  const [low, weigh] = useState(1);
   const [at, pick] = useState(0);
   const [{ corners, post }, set] = useState(FIELDS[0]);
   const [seen, note] = useState<{ post: string; low: number; sum: number }[]>([]);
@@ -47,7 +47,7 @@ export default function OwnWalk() {
         label="The path"
       />
       <p>
-        Pull the post <i>O</i>. Each side of the path forms a triangle with <i>O</i>. If the side runs to the left around <i>O</i>, it counts with the area of its triangle, and if it runs to the right, with <Low /> times this area.
+        Pull the post <i>O</i>. Each side of the path forms a triangle with <i>O</i>. If the side runs to the left around <i>O</i>, it counts with the area of its triangle, and if it runs to the right, with <Low low={low} on={weigh} /> times this area.
       </p>
       <div className="duo">
         <svg ref={svg} viewBox="0 0 480 420" className="art art--square lap" role="group" aria-label={`A closed path with ${corners.length} corners, and the post O at ${signed(post[0])} and ${signed(post[1])}`}>

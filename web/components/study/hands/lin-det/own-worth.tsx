@@ -6,9 +6,7 @@ import { clamp } from "../numbers";
 import { excess, worth } from "./worth";
 import "./worth.css";
 
-/** What a lower box of height 1 is worth. The tool that walks round a meadow takes it over. */
-export const mine = kept({ low: 1 });
-const own = kept({ h: 3, k: -2 });
+const own = kept({ h: 3, k: -2, low: 1 });
 const PICKS = [
   { name: "3 and −2", h: 3, k: -2 },
   { name: "the two squares", h: 1, k: -1 },
@@ -20,16 +18,14 @@ const X = (h: number) => X0 + h * SX;
 const Y = (d: number) => Y0 - d * SY;
 
 /** How much a lower box is worth, as a number to pull. */
-export const Low = () => {
-  const { low } = mine.use();
-  return <Scrub value={low} min={-1.5} max={1.5} step={0.25} px={18} label="The worth of a lower box of height 1" on={(low) => mine.set({ low })} />;
-};
+export const Low = ({ low, on }: { low: number; on: (low: number) => void }) => (
+  <Scrub value={low} min={-1.5} max={1.5} step={0.25} px={18} label="The worth of a lower box of height 1" on={on} />
+);
 
 /** The worth of a parallelogram over the height of its box, for two vectors w and w′ and for their sum. */
 export default function OwnWorth() {
   const svg = useRef<SVGSVGElement>(null);
-  const { low } = mine.use();
-  const { h, k } = own.use();
+  const { h, k, low } = own.use();
   const [p, q, r, e] = [worth(h, low), worth(k, low), worth(h + k, low), excess(h, k, low)];
   const grip = (one: "h" | "k", at: number) => {
     const put = (x: number) => own.set({ [one]: clamp(Math.round(x), -3, 3) || 0 });
@@ -39,7 +35,7 @@ export default function OwnWorth() {
   return (
     <>
       <p>
-        An upper box of height 1 is worth 1, and a lower one is worth <Low />. Pull this number, and pull the heights of <i>w</i> and <i>w</i>′ along the line. Or begin with
+        An upper box of height 1 is worth 1, and a lower one is worth <Low low={low} on={(low) => own.set({ low })} />. Pull this number, and pull the heights of <i>w</i> and <i>w</i>′ along the line. Or begin with
       </p>
       <Choose names={PICKS.map((g) => g.name)} at={PICKS.findIndex((g) => g.h === h && g.k === k)} on={(i) => own.set({ h: PICKS[i].h, k: PICKS[i].k })} label="Heights to begin with" />
       <div className="duo">
@@ -64,7 +60,7 @@ export default function OwnWorth() {
           <text x={X(h)} y={p < 0 ? Y0 - (h === k ? 38 : 16) : Y0 + (h === k ? 54 : 32)} className="cap">
             w
           </text>
-          <text x={X(k)} y={q < 0 ? Y0 - 16 : Y0 + 32} className="cap">
+          <text x={X(k)} y={q < 0 ? Y0 - 18 : Y0 + 32} className="cap">
             w′
           </text>
           <Grip svg={svg} kind="a" label="The height of the box for w" {...grip("h", h)} />

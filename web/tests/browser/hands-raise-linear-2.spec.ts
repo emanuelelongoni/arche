@@ -42,6 +42,9 @@ test("worths add up for −1, and then the post may stand anywhere", async ({ pa
   await expect(p.locator(".big")).toHaveText("Here the worths add up.");
   await press(slider(p, "The height of the box for w′"), "ArrowLeft", 3);
   await expect(p.locator(".big")).toHaveText("Here the worths add up.");
+  // The walk has a worth of its own, so that it does not open with the answer.
+  await expect(q.locator(".big")).toHaveText("The sum is 10.5.");
+  await press(slider(q, "The worth of a lower box"), "ArrowLeft", 8);
   await expect(q.locator(".big")).toHaveText("The sum is 5.5.");
   await press(slider(q, "The post O"), "ArrowRight", 9);
   await press(slider(q, "The post O"), "ArrowUp", 2);

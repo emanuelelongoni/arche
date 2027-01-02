@@ -35,7 +35,7 @@ Suppose that somebody gives each parallelogram another number $D(v, w)$, so that
 From $0 = 0 + 0$ one gets $D(v, 0) = D(v, 0) + D(v, 0)$, so $D(v, 0) = 0$. And $w + (-w) = 0$. So $D(v, w) + D(v, -w) = 0$.
 :::
 
-So $D(v, -w) = -D(v, w)$. *Numbers that add up, and that are never negative, are all $0$.* There is no way round it: one of the two squares must get a negative number.
+So $D(v, -w) = -D(v, w)$. *If the numbers over $v$ add up for all $w$, and none of them is negative, then all of them are $0$.* So unless both squares are to be worth nothing, one of them must get a negative number.
 
 Which one? Here one will say: the one below. But if $v$ stands upright, its line has no "below". For every vector $v$ somebody would have to say which side of its line is the negative one, and then all these choices would have to fit together, also when it is $v$ that is cut into a sum. These are infinitely many choices, and nobody has told us how to make them.
 
@@ -84,7 +84,7 @@ The box ends at the height $ad - bc$. If $c = 0$ and $ad \ne 0$, first add $v$ t
 $$a(d + tb) - b(c + ta) = ad - bc ,$$
 and in the same way for the other side. The number $ad - bc$ is called the *determinant* of the matrix with the columns $v$ and $w$.
 
-If $ad - bc = 0$, the two sides lie on one line. Then one of them is $0$, or a slide makes it $0$. Every other parallelogram slides to exactly one box on the base $(1, 0)$. It stands above the line if $ad - bc > 0$, and it hangs below if $ad - bc < 0$. For $(3, 1)$ and $(1, 2)$ one could also stop at [a box][^other-box] with other sides, but the area is the same.
+If $ad - bc = 0$, the two sides lie on one line. Then one of them is $0$, or a slide makes it $0$. Every other pair of sides, in its order, slides to exactly one box on the base $(1, 0)$. It stands above the line if $ad - bc > 0$, and it hangs below if $ad - bc < 0$. For $(3, 1)$ and $(1, 2)$ one could also stop at [a box][^other-box] with other sides, but the area is the same.
 
 [^other-box]: Subtract $\frac13v$ from $w$, which gives $(0, \frac53)$, and $\frac35$ of this from $v$, which gives $(3, 0)$. The area is $3 \cdot \frac53 = 5$.
 
@@ -95,7 +95,7 @@ So the infinitely many choices have shrunk to two kinds. What shall they be wort
 Let $D$ be any rule that obeys sliding, and stretching by positive factors. A box of the height $h > 0$ above the line is the upper unit square, stretched. So it is worth $h$ times as much as this square. In the same way a box below is worth so many lower unit squares. So $D$ is known as soon as we know two numbers:
 $$\begin{aligned} \alpha &= D\big((1, 0), (0, 1)\big) , \\ \beta &= D\big((1, 0), (0, -1)\big) . \end{aligned}$$
 
-These are the two squares from the beginning. First they refuted a claim, and now *everything else slides to one of them, stretched*:
+These are the two squares from the beginning. First they refuted a claim, and now *everything that is not flat slides to one of them, stretched*:
 $$D(v, w) = \begin{cases} \alpha \cdot (ad - bc) & \text{if } ad - bc \ge 0 , \\ \beta \cdot |ad - bc| & \text{if } ad - bc < 0 . \end{cases}$$
 
 If the two sides lie on one line, slides lead to a side $u$ and a side $0$. Twice $0$ is $0$, so $D(u, 0) = 2D(u, 0)$, and the value is $0$.
@@ -114,7 +114,7 @@ Let the upper square be worth $1$. How much must the lower one be worth, so that
 
 ::live lin-det/own-worth
 
-The heights themselves add up, whatever $v$ is, because $ad - bc$ is linear in $(c, d)$. So we only need to look at the heights. If both boxes are on the same side, nothing goes wrong.
+The heights themselves add up, whatever $v$ is, because $ad - bc$ is *linear* in $(c, d)$: sums in $(c, d)$ may be taken apart, and factors taken out. So we only need to look at the heights. If both boxes are on the same side, nothing goes wrong.
 
 :::pause
 Let the box for $w$ end at the height $p > 0$ and the box for $w'$ at $-q < 0$. By how much is $D(v, w) + D(v, w')$ larger than $D(v, w + w')$?
@@ -150,7 +150,7 @@ $$\begin{aligned} (v, w) &\to (v, v + w) \\ &\to (-w, v + w) \to (-w, v) . \end{
 [^turn]: ![turn]
   Three slides. At the end $-w$ is the first side and $v$ the second. All four areas are equal.
 
-By adding, subtracting and adding again slides can turn the pair, but they cannot exchange it. So $D(-w, v) = D(v, w)$ for every rule that slides do not change, the usual area included. *To name the sides in the other order is, for slides, the same as to turn one of them round.* And a side that is turned round points to the other side of the line. ([How much else can be done with slides alone](/read/dev.grp.linear.slides.turned-square) is a question of its own.)
+By adding, subtracting and adding again slides can turn the pair. But if the two sides do not lie on one line, slides cannot exchange them. So $D(-w, v) = D(v, w)$ for every rule that slides do not change, the usual area included. *To name the sides in the other order is, for slides, the same as to turn one of them round.* And a side that is turned round points to the other side of the line. ([How much else can be done with slides alone](/read/dev.grp.linear.slides.turned-square) is a question of its own.)
 
 So four wishes for a rule with sliding and positive stretching have come down to one equation, $\alpha + \beta = 0$:
 
@@ -197,17 +197,17 @@ This is called the *shoelace formula*. Carl Friedrich Gauss wrote to Wilhelm Olb
 :::pause
 Walk from $(0, 0)$ to $(2, 2)$, to $(2, 0)$, to $(0, 2)$ and back to $(0, 0)$. What is the sum? What has it measured?
 +++
-With the post at $(0, 0)$ the sides give $0$, $-2$, $2$ and $0$. The sum is $0$. The path crosses itself at $(1, 1)$ and has two loops, two triangles of area $1$. One is walked round to the right and the other to the left, so they cancel. For such a path the sum is not the size of a meadow.
+With the post at $(0, 0)$ the sides give $0$, $-2$, $2$ and $0$. The sum is $0$. The path crosses itself at $(1, 1)$ and has two loops, two triangles of area $1$. One is walked round to the right and the other to the left, so they cancel. For such a path the sum is not the size of a meadow. In his letter Gauss gives a figure whose border crosses itself once such an area too, the difference of its two parts.
 :::
 
 ::drills walk
 
 ## Flying past the post
 
-The meadow is gone, and only the post $O$ is left. A body flies past it, on a line that does not go through $O$. Let $p$ be the place of the body, seen from $O$, and let $u$ be the way that it makes in one second. If nothing acts on it, it makes the same way in each second. But at the end of a second it may get a push. Each push goes straight towards $O$ or straight away from it, and it may be as strong as one likes. It changes $u$ at once, and $p$ not at all. And in each second the line from $O$ to the body sweeps over a triangle.
+The meadow is gone, and only the post $O$ is left. A body flies past it, on a line that does not go through $O$. Let $p$ be the place of the body, seen from $O$, and let $u$ be the way that it makes in one second. If nothing acts on it, it makes the same way in each second. But at the end of a second it may get a push. Each push goes straight towards $O$ or straight away from it, and it may be as strong as one likes. It changes $u$ at once, and $p$ not at all. And in each second the line from $O$ to the body sweeps over a triangle. By strong pushes the body can come very near to $O$ or fly far away. Do the triangles become smaller and larger?
 
 :::pause no
-Can one choose the pushes so that the body turns back, and goes round $O$ in the other sense? And can one make a later triangle larger than the first one?
+Can one choose the pushes so that the body turns back, and goes round $O$ in the other sense?
 +++
 Look at the pair $(p, u)$. In one second it becomes $(p + u, u)$, and in a push it becomes $(p, u + cp)$ with some number $c$. Neither changes $D(p, u)$, and the triangle of the next second has the area $\frac12D(p, u)$, up to the sign. This sign says in which sense the body goes round $O$.
 :::
@@ -215,7 +215,7 @@ Look at the pair $(p, u)$. In one second it becomes $(p + u, u)$, and in a push 
 *To fly on is one slide, and to be pushed is the other.* A second adds the velocity $u$ to the place $p$. A push on the line through $O$ adds a multiple of $p$ to $u$. So $D(p, u)$ stays what it was, and [every triangle][^sky] has the area $\frac12D(p, u)$, with the same sign. However one pushes, the line to the body sweeps equal areas in equal times, and the body never begins to go round $O$ in the other sense.
 
 [^sky]: ![sky]
-  The body begins at the lower right. The six short arrows that start at the corners are the pushes, five towards $O$ and one away from it. All seven triangles have the same area.
+  The body begins at the lower right. The six short arrows that start at the corners are the pushes, drawn at half their length, five towards $O$ and one away from it. All seven triangles have the same area.
 
 Isaac Newton proved it in this way in his *Principia* of 1687, in [the first proposition on forces that point to a centre](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1846)/BookI-II). He too lets the force act in single pushes, and compares triangles between parallel lines. Then he makes the times between the pushes smaller and smaller. So he explained what Johannes Kepler had found for the planets: [the line from the sun sweeps equal areas in equal times](/atom/ana.ode.kepler). For this it does not matter how strong the sun pulls, only that it pulls towards itself.
 
@@ -225,7 +225,7 @@ A push to the left of the line from $O$ to the body makes the number larger, and
 
 ## Over every field
 
-Above and below belong to the real numbers. We would like to calculate in the same way over any field $K$. (Whoever has met no other field may think of the rational or the real numbers.) Many of them, for example the remainders after division by a prime number, know no above and no below. But to slide one only adds, subtracts, multiplies and divides, and this one can do in every field. We only need to say anew which factors may come out of a side. We take *all* of them. Over the real numbers this is the same as $\beta = -\alpha$, as we have seen.
+The body and the boxes obeyed the same slides. In a slide one only adds a multiple of one vector to another, and for this one needs no above and no below, which belong to the real numbers. We would like to calculate in the same way over any field $K$. (Whoever has met no other field may think of the rational or the real numbers.) Many fields, for example the remainders after division by a prime number, know no above and no below. But one can add, subtract, multiply and divide in every field, and this is enough for the way to the box. We only need to say anew which factors may come out of a side. We take *all* of them. Over the real numbers this is the same as $\beta = -\alpha$, as we have seen.
 
 :::atom lin.volume.plane | Two rules determine the area in a plane
 Let $K$ be a field, let $V$ be a vector space over $K$ with a basis $e_1, e_2$, and let $D : V \times V \to K$ be any map with the following two properties.
@@ -243,7 +243,7 @@ So $D$ is linear in each argument, although this was not assumed, and $D(v, v) =
 
 The proof is the way to the box. Let $h = ad - bc$. If $h \ne 0$, the same slides as before lead from $(v, w)$ to $(e_1, he_2)$. So $D(v, w) = D(e_1, he_2) = h\,D(e_1, e_2)$. If $h = 0$, one of the two vectors is a multiple of the other, and a slide makes it $0$. Then the factor $0$ comes out, and the value is $0$.
 
-*Linear* means that sums may be taken apart and factors taken out. The sums came by themselves, because $ad - bc$ is linear in $(a, b)$ and in $(c, d)$. *Once slides and all factors are allowed, the addition is no longer a wish. It is a consequence.*
+The sums came by themselves, because $ad - bc$ is linear in $(a, b)$ and in $(c, d)$. *In a plane, once slides and all factors are allowed, the addition is no longer a wish. It is a consequence.*
 
 ::drills slide
 
@@ -258,6 +258,21 @@ Two more things do not depend on the choice. Let $D$ be an area function that is
 
 ::drills unit
 
+:::write whole-proof proof | Two rules and a formula
+Let $V$ be a vector space over a field $K$ with a basis $e_1, e_2$, and let $D : V \times V \to K$ satisfy
+
+- $D(cv, w) = c\,D(v, w) = D(v, cw)$,
+- $D(v, w + cv) = D(v, w) = D(v + cw, w)$
+
+for all $v, w \in V$ and $c \in K$. Prove without looking back that $D(ae_1 + be_2, ce_1 + de_2) = (ad - bc)\,D(e_1, e_2)$.
++++
+Let $v = ae_1 + be_2$, $w = ce_1 + de_2$ and $h = ad - bc$. A slide does not change $h$, for example $a(d + tb) - b(c + ta) = ad - bc$.
+
+Let $h \ne 0$. If $c = 0$, then $a \ne 0$, and we add $v$ to $w$. So we may take $c \ne 0$. Add $\frac{1 - a}cw$ to $v$. Now $v = e_1 + b'e_2$. Subtract $cv$ from $w$. Now $w = d'e_2$, and since $h$ has not changed, $d' = h$. Subtract $\frac{b'}hw$ from $v$. Now $v = e_1$. So the value is $D(e_1, he_2) = h\,D(e_1, e_2)$.
+
+Let $h = 0$. If $v = 0$, the value is $0 \cdot D(v, w) = 0$. If $v \ne 0$, then $w$ is a multiple of $v$: for $a \ne 0$ we have $d = \frac{bc}a$ and $w = \frac cav$, and for $a = 0$ we have $b \ne 0$, so $c = 0$ and $w = \frac dbv$. Subtract this multiple from $w$. The value is $D(v, 0) = 0$.
+:::
+
 ## Where one sign is not enough
 
 In the plane a line has two sides. This is why there were two kinds of parallelograms, and why one sign was enough. How is it in space?
@@ -268,7 +283,11 @@ In space take $v = (1, 0, 0)$, $w = (0, 1, 0)$ and $w' = (0, 0, 1)$. Can one giv
 The parallelograms over $w$ and $w'$ are unit squares. The one over $w + w' = (0, 1, 1)$ is a rectangle with the sides $1$ and $\sqrt2$. But $\pm1 \pm 1$ is $2$, $0$ or $-2$, and never $\sqrt2$ or $-\sqrt2$.
 :::
 
-[The two squares][^book] are like two pages of a book that is half open. Closed, they lie on each other. Open and flat, they are our two squares, and they cancel. In between, no sign helps, because *around a line in space there are not two sides but a whole circle of directions*. There an area needs three numbers, and for them the addition holds again: this is [the product that remembers three shadows](/read/dev.lin.wedge.two.three-shadows).
+The third area is $\sqrt2$, and no signs make $1$ and $1$ into that. [The two squares][^book] are like two pages of a book that is half open. Closed, they lie on each other. Open and flat, they are our two squares, and they cancel. In between, no sign helps, because *around a line in space there are not two sides but a whole circle of directions*.
+
+Do slides help, as they did in the plane? In each plane through the origin choose one of the two senses of turning. Let $D(v, w)$ be the area, with a plus if the shorter turn from $v$ to $w$ has the chosen sense, with a minus if it has the other one, and $0$ if $v$ and $w$ are dependent. This $D$ obeys slides, and every factor comes out of a side, also a negative one. For neither a slide nor a factor other than $0$ leaves the plane of the two sides. But the areas do not add up, as the two squares show. *Slides settle everything within one plane, and they never lead from one plane to another.* This is where the theorem used that $V$ is a plane.
+
+So in space an area needs three numbers, and for them the addition holds again: this is [the product that remembers three shadows](/read/dev.lin.wedge.two.three-shadows).
 
 [^book]: ![book]
   Two unit squares over $v$ that stand at a right angle to each other. The broken rectangle over $w + w'$ has the area $\sqrt2$.
@@ -287,7 +306,7 @@ $f(v, w + cv) = f(v, w) + c\,f(v, v) = f(v, w)$, and in the same way for the oth
 One can also put $v + w$ into both places: $0 = f(v + w, v + w) = f(v, w) + f(w, v)$, since $f(v, v)$ and $f(w, w)$ are $0$.
 :::
 
-So whoever has linearity, and $0$ for equal vectors, has slides and the change of sign as well. And the other direction?
+So whoever has linearity, and $0$ for equal vectors, has slides and the change of sign as well. For a slide only adds a multiple of $f(v, v)$ or $f(w, w)$, and three slides turn $(v, w)$ into $(-w, v)$. And the other direction?
 
 :::atom lin.volume.false-exchange | Does a change of sign give zero for equal vectors?
 Let $K$ be a field, $V$ a vector space over $K$, and $f : V \times V \to K$ a map that is linear in each argument with $f(v, w) = -f(w, v)$ for all $v, w \in V$. Then $f(v, v) = 0$ for all $v \in V$.
@@ -299,21 +318,6 @@ So the rule for equal vectors is the stronger one. It says what one means, *a pa
 
 ::drills sign
 
-:::write whole-proof proof | Two rules and a formula
-Let $V$ be a vector space over a field $K$ with a basis $e_1, e_2$, and let $D : V \times V \to K$ satisfy
-
-- $D(cv, w) = c\,D(v, w) = D(v, cw)$,
-- $D(v, w + cv) = D(v, w) = D(v + cw, w)$
-
-for all $v, w \in V$ and $c \in K$. Prove without looking back that $D(ae_1 + be_2, ce_1 + de_2) = (ad - bc)\,D(e_1, e_2)$.
-+++
-Let $v = ae_1 + be_2$, $w = ce_1 + de_2$ and $h = ad - bc$. A slide does not change $h$, for example $a(d + tb) - b(c + ta) = ad - bc$.
-
-Let $h \ne 0$. If $c = 0$, then $a \ne 0$, and we add $v$ to $w$. So we may take $c \ne 0$. Add $\frac{1 - a}cw$ to $v$. Now $v = e_1 + b'e_2$. Subtract $cv$ from $w$. Now $w = d'e_2$, and since $h$ has not changed, $d' = h$. Subtract $\frac{b'}hw$ from $v$. Now $v = e_1$. So the value is $D(e_1, he_2) = h\,D(e_1, e_2)$.
-
-Let $h = 0$. If $v = 0$, the value is $0 \cdot D(v, w) = 0$. If $v \ne 0$, then $w$ is a multiple of $v$: for $a \ne 0$ we have $d = \frac{bc}a$ and $w = \frac cav$, and for $a = 0$ we have $b \ne 0$, so $c = 0$ and $w = \frac dbv$. Subtract this multiple from $w$. The value is $D(v, 0) = 0$.
-:::
-
 :::recall guess
 Whoever gave one of the squares a minus sign was right, and could not have done anything else if areas are to add up. What a guess can hardly see is that this one sign settles all others. You wrote:
 :::
@@ -323,11 +327,11 @@ Whoever gave one of the squares a minus sign was right, and could not have done 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Every parallelogram that is not flat slides to a box on one fixed base, above the line or below it. It ends at the height $ad - bc$.
+- Two sides that do not lie on one line slide, in their order, to a box on one fixed base, above the line or below it. It ends at the height $ad - bc$.
 - Slides and positive stretching leave two numbers free, the worth of the upper square and the worth of the lower one. The areas add up exactly if the two cancel.
 - The sign says in which sense one turns from the first side to the second. So an exchange of the sides changes it.
 - With the sign one can measure a meadow from any post. What one counts too much on one side, one takes away on another.
-- Over every field: slides, and every factor, force $ad - bc$ up to one factor, the choice of a unit.
+- In a plane over any field, slides and the rule for every factor force $ad - bc$, up to the choice of a unit. In space they do not force the areas to add up.
 - For more vectors the rule will be: linear in each vector, and $0$ if two vectors are equal. The change of sign follows, and over some fields it says less.
 :::
 

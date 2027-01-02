@@ -150,7 +150,7 @@ $$\begin{aligned} (v, w) &\to (v, v + w) \\ &\to (-w, v + w) \to (-w, v) . \end{
 [^turn]: ![turn]
   Three slides. At the end $-w$ is the first side and $v$ the second. All four areas are equal.
 
-By adding, subtracting and adding again slides can turn the pair. But if the two sides do not lie on one line, slides cannot exchange them. So $D(-w, v) = D(v, w)$ for every rule that slides do not change, the usual area included. *To name the sides in the other order is, for slides, the same as to turn one of them round.* And a side that is turned round points to the other side of the line. ([How much else can be done with slides alone](/read/dev.grp.linear.slides.turned-square) is a question of its own.)
+By adding, subtracting and adding again slides can turn the pair. So $D(-w, v) = D(v, w)$ for every rule that slides do not change, the usual area included. But if the two sides do not lie on one line, slides cannot exchange them. *To name the sides in the other order is, for slides, the same as to turn one of them round.* And a side that is turned round points to the other side of the line. ([How much else can be done with slides alone](/read/dev.grp.linear.slides.turned-square) is a question of its own.)
 
 So four wishes for a rule with sliding and positive stretching have come down to one equation, $\alpha + \beta = 0$:
 
@@ -197,7 +197,7 @@ This is called the *shoelace formula*. Carl Friedrich Gauss wrote to Wilhelm Olb
 :::pause
 Walk from $(0, 0)$ to $(2, 2)$, to $(2, 0)$, to $(0, 2)$ and back to $(0, 0)$. What is the sum? What has it measured?
 +++
-With the post at $(0, 0)$ the sides give $0$, $-2$, $2$ and $0$. The sum is $0$. The path crosses itself at $(1, 1)$ and has two loops, two triangles of area $1$. One is walked round to the right and the other to the left, so they cancel. For such a path the sum is not the size of a meadow. In his letter Gauss gives a figure whose border crosses itself once such an area too, the difference of its two parts.
+With the post at $(0, 0)$ the sides give $0$, $-2$, $2$ and $0$. The sum is $0$. The path crosses itself at $(1, 1)$ and has two loops, two triangles of area $1$. One is walked round to the right and the other to the left, so they cancel. For such a path the sum is not the size of a meadow. In his letter Gauss draws a figure whose border crosses itself once, and he gives it such an area too: the difference of its two parts.
 :::
 
 ::drills walk
@@ -285,9 +285,9 @@ The parallelograms over $w$ and $w'$ are unit squares. The one over $w + w' = (0
 
 The third area is $\sqrt2$, and no signs make $1$ and $1$ into that. [The two squares][^book] are like two pages of a book that is half open. Closed, they lie on each other. Open and flat, they are our two squares, and they cancel. In between, no sign helps, because *around a line in space there are not two sides but a whole circle of directions*.
 
-Do slides help, as they did in the plane? In each plane through the origin choose one of the two senses of turning. Let $D(v, w)$ be the area, with a plus if the shorter turn from $v$ to $w$ has the chosen sense, with a minus if it has the other one, and $0$ if $v$ and $w$ are dependent. This $D$ obeys slides, and every factor comes out of a side, also a negative one. For neither a slide nor a factor other than $0$ leaves the plane of the two sides. But the areas do not add up, as the two squares show. *Slides settle everything within one plane, and they never lead from one plane to another.* This is where the theorem used that $V$ is a plane.
+Do slides help, as they did in the plane? In each plane through the origin choose one of the two senses of turning. Let $D(v, w)$ be the area, with a plus if the shorter turn from $v$ to $w$ has the chosen sense, with a minus if it has the other one, and $0$ if $v$ and $w$ are dependent. This $D$ obeys slides, and every factor comes out of a side, also a negative one. For within one plane it is the area with a sign, which obeys both rules, and neither a slide nor a factor other than $0$ leaves the plane of two independent sides. If the sides are dependent, they stay so, and the value stays $0$. But the areas do not add up, as the two squares show. *Slides and factors settle each plane up to one factor, and they never lead from one plane to another.* This is where the theorem used that $V$ is a plane.
 
-So in space an area needs three numbers, and for them the addition holds again: this is [the product that remembers three shadows](/read/dev.lin.wedge.two.three-shadows).
+In space one takes three numbers for an area, and for them the addition holds again: this is [the product that remembers three shadows](/read/dev.lin.wedge.two.three-shadows).
 
 [^book]: ![book]
   Two unit squares over $v$ that stand at a right angle to each other. The broken rectangle over $w + w'$ has the area $\sqrt2$.
@@ -331,7 +331,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Slides and positive stretching leave two numbers free, the worth of the upper square and the worth of the lower one. The areas add up exactly if the two cancel.
 - The sign says in which sense one turns from the first side to the second. So an exchange of the sides changes it.
 - With the sign one can measure a meadow from any post. What one counts too much on one side, one takes away on another.
-- In a plane over any field, slides and the rule for every factor force $ad - bc$, up to the choice of a unit. In space they do not force the areas to add up.
+- In a plane over any field, slides and the rule for every factor force $ad - bc$ up to one factor, the choice of a unit. In space they do not force the areas to add up.
 - For more vectors the rule will be: linear in each vector, and $0$ if two vectors are equal. The change of sign follows, and over some fields it says less.
 :::
 

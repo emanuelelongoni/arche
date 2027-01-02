@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { corridor, cube, depth, doors, neighbours, nested, stepTo, through, trip, visits, type Net } from "../../components/study/hands/comb-corridors/nets.ts";
+import { corridor, cube, depth, doors, neighbours, nested, stepTo, through, trip, turned, visits, type Net } from "../../components/study/hands/comb-corridors/nets.ts";
 
 const nets: Net[] = [nested(0), nested(1), nested(2), nested(3), cube];
 const steps = (n: number) => corridor(nested(n)).length - 1;
@@ -80,4 +80,46 @@ test("a way of the reader's own grows along a road, is cut off where one goes ba
   assert.deepEqual(stepTo(next, path, given[1]), given.slice(0, 2));
   assert.deepEqual(stepTo(next, path, given[0]), path);
   assert.deepEqual(stepTo(next, given.slice(0, 2), "k"), given.slice(0, 2));
+});
+
+test("the round trip that was found, begun the other way round, is three doors longer with each piece, and three turns lead back", () => {
+  for (const n of [1, 2, 3, 4, 5]) {
+    const net = nested(n);
+    const [first, second, third] = [0, 1, 2].reduce<string[][][]>((walks) => [...walks, corridor(net, walks.length ? turned(walks[walks.length - 1].at(-1)!) : undefined)], []);
+    assert.equal(second.length - 1, 3 * n + 1);
+    assert.equal(visits(second.map((r) => depth(r[r.length - 1], n)), n).length, 1);
+    assert.deepEqual(turned(third.at(-1)!), first[0]);
+  }
+});
+
+/** The net with four towns, and a piece with n layers in the place of each. */
+function four(n: number): Net {
+  const one = nested(n);
+  const inner = one.roads.filter((r) => !r.some((t) => "uwz".includes(t)));
+  const roads = [1, 2, 3, 4].flatMap((i) => inner.map(([a, b]): [string, string] => [`${i}${a}`, `${i}${b}`]));
+  for (const [a, b] of ["1A 2A", "1B 3C", "1C 4B", "2B 4C", "2C 3A", "3B 4A"].map((r) => r.split(" "))) roads.push([`${a}1`, `${b}1`]);
+  return { roads, at: {}, from: "1A1", first: "2A1" };
+}
+
+test("with a piece in the place of each of four towns no road and no direction gives a short walk", () => {
+  const shortest = [1, 2].map((n) => {
+    const net = four(n);
+    for (const t of Object.values(neighbours(net))) assert.equal(t.length, 3);
+    const key = (c: string[]) => c.map((a, i) => [a, c[(i + 1) % c.length]].sort().join("-")).sort().join();
+    const seen = new Map([[key(trip(net)), trip(net)]]);
+    let least = Infinity;
+    for (const c of seen.values())
+      c.forEach((_, i) => {
+        const on = [...c.slice(i), ...c.slice(0, i)];
+        for (const start of [on, turned(on)]) {
+          const rooms = corridor(net, start);
+          least = Math.min(least, rooms.length - 1);
+          const end = rooms[rooms.length - 1];
+          if (!seen.has(key(end))) seen.set(key(end), end);
+        }
+      });
+    assert.equal(seen.size, 3);
+    return least;
+  });
+  assert.deepEqual(shortest, [20, 60]);
 });

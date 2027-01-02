@@ -160,6 +160,30 @@ No fixed power of the number of towns bounds the walk. Whether one takes $N^2$, 
 
 The first nets with such a long walk were found by Adam Krawczyk in 1999, twenty-one years after the walk itself. They look different from the ones here.
 
+## The same trip, backwards
+
+Somebody has walked through all the doors and has come to the second round trip. The traveller is soon bored again. At the beginning the old trip backwards did not count as another one. But one can begin a *walk* with it. The town $u$ stays the same, and now another road comes first and is kept.
+
+Is this walk as long as the other one? Walk to the end, turn the trip that you have found, and walk again.
+
+::live comb-corridors/walk show=turn
+
+With $16$ towns the first walk has $34$ doors, and the walk from its end, backwards, has $7$. With $22$ towns there are $99$ and $10$, with $28$ towns $275$ and $13$. One way each new piece more than doubles the walk. The other way it costs three doors.
+
+:::pause
+In the net with $10$ towns the trip that was found, backwards, is $u, z, w, B, E, k, F, C, D, A$. Here the roads that lead out at $A$, $B$ and $C$ go to $u$, $w$ and $z$. Write down the four doors. What does the end of the path do at $k$?
++++
+In the piece the path is first $BEkFCDA$, then $BADCFkE$, then $BADCFEk$, then $BADkEFC$. With the fourth door the end leaves the piece over the road from $C$ to $z$. The end never jumps over a road to $k$. It only stands there once, after the second door.
+:::
+
+On this way the walk meets the middle only once. Put a piece in the place of $k$. After two doors the end is in the inner piece. There the path has come in at the same corner, $B$, and there is the same work to do, only from its end to its beginning. Then follows one more door, and the end stands at $C$. So each layer adds three doors to those of the layers inside it, and at last one door leads out. With $n$ pieces these are $3n + 1$ doors. *To pass the middle twice doubles the walk. To stay there once adds three doors.*
+
+In the net with $604$ towns the walk over the one road has more than $10^{30}$ doors. Turn the trip round, and the walk over the other road has $301$.
+
+So should one begin with every road at once, in both directions, and see who arrives first? In these nets that is a good plan. But one can spoil it. [Put a piece in the place of each of the four towns][^four], each turned in its own way. Then the shortest of all walks, whatever trip, road and direction one begins with, has $20$ doors. With two layers in each piece it has $60$, and with three layers $158$. Whether it goes on growing like this, three numbers do not say.
+
+[^four]: The corners $A$, $B$, $C$ of the first piece are joined to $A$ of the second, $C$ of the third and $B$ of the fourth. The other three roads join $B$ of the second to $C$ of the fourth, $C$ of the second to $A$ of the third, and $B$ of the third to $A$ of the fourth. These nets have $28$, $52$ and $76$ towns. The numbers come from trying all walks by computer.
+
 ## Certain, and out of reach
 
 "A second round trip exists" is proved, for every net with three roads at each town. "Here it is" is another matter. *One can know that a thing is there, know the way to it, and still not live to arrive.*
@@ -189,7 +213,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If a finite house has no room with more than two doors, whoever enters at a dead end comes out at another dead end.
 - So one can prove that a thing exists by counting ends, without having seen it.
-- A proof may contain a method, and the method may be hopeless.
+- A proof may contain a method, and the method may be hopeless. In the same net it may be quick if one begins with another road.
 - To make a walk long, build a piece that behaves like a point from outside, in which the walk passes one point twice, and put it into itself there.
 - What one proves about the piece must be enough to use it again inside.
 :::

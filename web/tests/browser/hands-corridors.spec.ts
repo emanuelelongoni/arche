@@ -24,7 +24,7 @@ test("the walk leads through ten doors to a second round trip, and back", async 
 
 test("in nets within nets the innermost piece is visited again and again", async ({ page }) => {
   await open(page, READING);
-  const plate = page.locator(".plate", { has: page.getByRole("slider", { name: "The room" }) });
+  const plate = page.locator(".plate", { has: page.getByRole("slider", { name: "The room" }) }).first();
   await expect(plate).toContainText("comes into the innermost piece 3 times");
   await plate.getByRole("button", { name: "28 towns" }).click();
   await expect(plate).toContainText("comes into the innermost piece 26 times");
@@ -50,4 +50,19 @@ test("the reader finds a second round trip by hand, and meets the first one and 
   await plate.getByRole("button", { name: "Begin again" }).click();
   await go([3, 10, 9, 8, 5, 6, 7]);
   await expect(plate.locator(".big")).toHaveText("A dead end.");
+});
+
+test("a round trip that is turned round begins a much shorter walk", async ({ page }) => {
+  await open(page, READING);
+  const plate = page.locator(".plate", { has: page.getByRole("button", { name: "Turn this trip round" }) });
+  const turn = plate.getByRole("button", { name: "Turn this trip round" });
+  await plate.getByRole("button", { name: "One door further" }).click();
+  await expect(turn).toBeDisabled();
+  for (const doors of [34, 7, 24]) {
+    await plate.getByRole("button", { name: "Walk to the end" }).click();
+    await expect(plate.locator(".big")).toHaveText(`This is another round trip, after ${doors} doors.`);
+    await turn.click();
+    await expect(plate.locator(".big")).toHaveText("A round trip, begun the other way round.");
+  }
+  await expect(plate).toContainText("Doors of the walks before: 34, 7, 24.");
 });

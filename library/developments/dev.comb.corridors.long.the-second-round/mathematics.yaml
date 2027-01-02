@@ -70,3 +70,22 @@
   lean:
     status: open
     scope: To be written.
+- id: m9
+  place: 'The section "The same trip, backwards" and the tool "walk"'
+  claim: >-
+    Let n >= 1, let G_n be the graph of the proof of comb.corridors.long, with outer vertices u, w, z joined to the ports a, b, c of K_n, and let H be the Hamilton cycle that uses
+    the edges ua, uz, zw, wb. Fix the edge uz. The walk that begins in the room that goes around H from u over z has exactly 3n + 1 steps. It ends at the Hamilton cycle that does not
+    contain ua. The walk that begins in the room that goes around the same H from u over a has at least 2^n steps. For n = 100 the graph has 604 vertices and the numbers are 301 and at least 2^100 > 10^30.
+    For n = 1 the four rooms before the last are, in the piece, BEkFCDA, BADCFkE, BADCFEk, BADkEFC.
+  lean:
+    status: open
+    scope: To be written.
+- id: m10
+  place: 'The section "The same trip, backwards"'
+  claim: >-
+    Replace each of the four vertices of the complete graph on four vertices by a copy of K_n. Write Pi for the port P of the i-th copy. The six edges between the copies are
+    A1A2, B1C3, C1B4, B2C4, C2A3, B3A4. For n = 1, 2, 3 these graphs have 28, 52, 76 vertices and three Hamilton cycles each. Over all Hamilton cycles, all their edges uv and both orders of u and v,
+    the shortest walk from a room with one door to the other end of its corridor has exactly 20, 60, 158 steps.
+  lean:
+    status: open
+    scope: To be written. Computed by trying all walks from all three Hamilton cycles.

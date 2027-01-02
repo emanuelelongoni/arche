@@ -86,10 +86,13 @@ export const through = (room: Room, x: string): Room => {
   return [...room.slice(0, i + 1), ...room.slice(i + 1).reverse()];
 };
 
+/** The same round trip the other way round, from the same town. Another road comes first. */
+export const turned = ([first, ...rest]: Room): Room => [first, ...rest.reverse()];
+
 /** All rooms from a round trip to the other end of its corridor. */
-export function corridor(net: Net): Room[] {
+export function corridor(net: Net, start: Room = trip(net)): Room[] {
   const next = neighbours(net);
-  const rooms = [trip(net)];
+  const rooms = [start];
   let back = "";
   for (;;) {
     const room = rooms[rooms.length - 1];

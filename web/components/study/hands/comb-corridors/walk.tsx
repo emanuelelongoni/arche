@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState, type CSSProperties } from "react";
 import { Choose, Grip } from "../kit";
 import { clamp } from "../numbers";
-import { corridor, cube, depth, doors, neighbours, nested, visits, type Net } from "./nets";
+import { corridor, cube, depth, doors, neighbours, nested, turned, visits, type Net, type Room } from "./nets";
 import "./walk.css";
 
 type Kind = { name: string; net: Net; n: number };
@@ -14,15 +14,19 @@ const DEEP: Kind[] = [inside(1), inside(2), inside(3), inside(4)];
 const count = (k: number, one: string, many = `${one}s`) => `${k === 1 ? "one" : k} ${k === 1 ? one : many}`;
 const [LEFT, WIDE, FLOOR, STEP] = [16, 928, 128, 22];
 
-/** The reader bends the end of a path again and again. With show="depth" the page also draws how deep the end lies in nets within nets. */
+/** The reader bends the end of a path again and again. With show="depth" the page also draws how deep the end lies in nets within nets. With show="turn" each round trip can also be walked from backwards. */
 export default function Walk({ show }: { show?: string }) {
-  const deep = show === "depth";
+  const turns = show === "turn";
+  const deep = show === "depth" || turns;
   const kinds = deep ? DEEP : PLAIN;
   const [which, choose] = useState(deep ? 1 : 2);
   const [i, set] = useState(0);
+  // The round trip from which this walk begins, if it is not the given one, and the lengths of the walks before.
+  const [start, from] = useState<Room>();
+  const [before, keep] = useState<number[]>([]);
   const strip = useRef<SVGSVGElement>(null);
   const { net, n } = kinds[which];
-  const { next, rooms } = useMemo(() => ({ next: neighbours(net), rooms: corridor(net) }), [net]);
+  const { next, rooms } = useMemo(() => ({ next: neighbours(net), rooms: corridor(net, start) }), [net, start]);
   const last = rooms.length - 1;
   const room = rooms[i];
   const end = room[room.length - 1];
@@ -46,6 +50,8 @@ export default function Walk({ show }: { show?: string }) {
         on={(k) => {
           choose(k);
           set(0);
+          from(undefined);
+          keep([]);
         }}
         label="The net"
       />
@@ -90,7 +96,7 @@ export default function Walk({ show }: { show?: string }) {
         <div>
           <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as CSSProperties}>
             <p className="big">
-              {i === 0 ? "This is the round trip that is given." : i === last ? `This is a second round trip, after ${count(last, "door")}.` : `You have gone through ${count(i, "door")}.`}
+              {i === 0 ? (start ? "A round trip, begun the other way round." : "This is the round trip that is given.") : i === last ? `This is ${turns ? "another" : "a second"} round trip, after ${count(last, "door")}.` : `You have gone through ${count(i, "door")}.`}
             </p>
             <p>
               {closed
@@ -107,9 +113,24 @@ export default function Walk({ show }: { show?: string }) {
               Walk to the end
             </button>
             <button type="button" className="drill__link" disabled={i === 0} onClick={() => set(0)}>
-              Back to the first round trip
+              {turns ? "Back to the beginning of this walk" : "Back to the first round trip"}
             </button>
+            {turns && (
+              <button
+                type="button"
+                className="drill__link"
+                disabled={!closed}
+                onClick={() => {
+                  if (i === last) keep([...before, last]);
+                  from(turned(room));
+                  set(0);
+                }}
+              >
+                Turn this trip round
+              </button>
+            )}
           </p>
+          {before.length > 0 && <p className="lab">Doors of the walks before: {before.join(", ")}.</p>}
         </div>
       </div>
       {deep && (

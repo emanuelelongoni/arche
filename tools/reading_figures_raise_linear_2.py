@@ -103,6 +103,28 @@ with Fig("post", 200) as f:
     for p, n, dx, dy in zip(P, "PQR", (13, 11, 0), (-7, 6, -8)):
         f.text(at(p)[0] + dx, at(p)[1] + dy, f"_{n}_", size=13)
 
+# A body that flies past O and is pushed on the line through O. Each triangle has the same area.
+with Fig("sky", 236) as f:
+    p, u = (F(16, 5), F(-3, 5)), (F(0), F(7, 5))
+    pushes = [F(c, 10) for c in (-6, 2, -9, -3, -9, -6)]
+    at = lambda p: (114 + 39 * float(p[0]), 130 - 39 * float(p[1]))
+    places, kicks = [p], []
+    for c in pushes + [None]:
+        q = add(p, u)
+        assert det(p, q) == det(p, u) == F(112, 25)
+        places.append(q)
+        if c:
+            kicks.append((q, c))
+        p, u = q, add(u, q, c or 0)
+    assert len(places) == 8 and len(kicks) == 6 and [c > 0 for _, c in kicks].count(True) == 1
+    for i, (a, b) in enumerate(zip(places, places[1:])):
+        f.path(way([at((0, 0)), at(a), at(b)]), "wash", MORE if i % 2 else MORE.replace(".85", ".4"))
+        f.arrow(*at(a), *at(b), cut=(0, 0))
+    for q, c in kicks:
+        f.arrow(*at(q), *at(add(q, q, c / 2)), cut=(0, 0), k='l" style="stroke:var(--other)')
+    f.dot(*at((0, 0)), "x", 3)
+    f.text(at((0, 0))[0] + 8, at((0, 0))[1] + 17, "_O_", size=13)
+
 # Two squares on v that stand at a right angle to each other, and the rectangle over the sum.
 with Fig("book", 176) as f:
     iso = lambda x, y, z: (92 + 62 * x - 46 * y, 126 + 20 * x + 26 * y - 66 * z)

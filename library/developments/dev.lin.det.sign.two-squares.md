@@ -202,6 +202,27 @@ With the post at $(0, 0)$ the sides give $0$, $-2$, $2$ and $0$. The sum is $0$.
 
 ::drills walk
 
+## Flying past the post
+
+The meadow is gone, and only the post $O$ is left. A body flies past it, on a line that does not go through $O$. Let $p$ be the place of the body, seen from $O$, and let $u$ be the way that it makes in one second. If nothing acts on it, it makes the same way in each second. But at the end of a second it may get a push. Each push goes straight towards $O$ or straight away from it, and it may be as strong as one likes. It changes $u$ at once, and $p$ not at all. And in each second the line from $O$ to the body sweeps over a triangle.
+
+:::pause no
+Can one choose the pushes so that the body turns back, and goes round $O$ in the other sense? And can one make a later triangle larger than the first one?
++++
+Look at the pair $(p, u)$. In one second it becomes $(p + u, u)$, and in a push it becomes $(p, u + cp)$ with some number $c$. Neither changes $D(p, u)$, and the triangle of the next second has the area $\frac12D(p, u)$, up to the sign. This sign says in which sense the body goes round $O$.
+:::
+
+*To fly on is one slide, and to be pushed is the other.* A second adds the velocity $u$ to the place $p$. A push on the line through $O$ adds a multiple of $p$ to $u$. So $D(p, u)$ stays what it was, and [every triangle][^sky] has the area $\frac12D(p, u)$, with the same sign. However one pushes, the line to the body sweeps equal areas in equal times, and the body never begins to go round $O$ in the other sense.
+
+[^sky]: ![sky]
+  The body begins at the lower right. The six short arrows that start at the corners are the pushes, five towards $O$ and one away from it. All seven triangles have the same area.
+
+Isaac Newton proved it in this way in his *Principia* of 1687, in [the first proposition on forces that point to a centre](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1846)/BookI-II). He too lets the force act in single pushes, and compares triangles between parallel lines. Then he makes the times between the pushes smaller and smaller. So he explained what Johannes Kepler had found for the planets: [the line from the sun sweeps equal areas in equal times](/atom/ana.ode.kepler). For this it does not matter how strong the sun pulls, only that it pulls towards itself.
+
+And a push $x$ in any other direction? Here one needs the addition:
+$$D(p, u + x) = D(p, u) + D(p, x) .$$
+A push to the left of the line from $O$ to the body makes the number larger, and a push to the right makes it smaller. In physics $D(p, u)$, times the mass of the body, is called its *angular momentum* round $O$.
+
 ## Over every field
 
 Above and below belong to the real numbers. We would like to calculate in the same way over any field $K$. (Whoever has met no other field may think of the rational or the real numbers.) Many of them, for example the remainders after division by a prime number, know no above and no below. But to slide one only adds, subtracts, multiplies and divides, and this one can do in every field. We only need to say anew which factors may come out of a side. We take *all* of them. Over the real numbers this is the same as $\beta = -\alpha$, as we have seen.

@@ -24,6 +24,9 @@ const FURTHER = 4;
 /** The sign that is open at first, and its place: near the top on every screen. */
 const FIRST = "∞";
 const PLACE = 7;
+/** Without the bar above what follows, a root looks like a tick. */
+const ROOT = "√";
+const BAR = 55;
 
 const mixed = (s: string) => [...s].reduce((h, c) => Math.imul(h ^ c.codePointAt(0)!, 16777619) >>> 0, 2166136261);
 /** Like a printer's case, it has no order that one could read off. */
@@ -41,19 +44,20 @@ const sum = (of: number[]) => of.reduce((a, b) => a + b, 0);
 function inkOf({ sign, font }: Sign, pen: CanvasRenderingContext2D): Ink {
   pen.font = fontOf(font, 100);
   const m = pen.measureText(sign);
-  return { left: -m.actualBoundingBoxLeft, top: -m.actualBoundingBoxAscent, width: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, height: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent };
+  return { left: -m.actualBoundingBoxLeft, top: -m.actualBoundingBoxAscent, width: m.actualBoundingBoxLeft + m.actualBoundingBoxRight + (sign === ROOT ? BAR : 0), height: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent };
 }
 const fontOf = (font: Sign["font"], size: number) => `${font === "Math" ? "italic " : ""}${size}px KaTeX_${font}`;
 
 /** Rows of boxes that fill the sheet. The open one takes what it needs, and all the others make room: the sheet stays as large as it is. */
 function lay(signs: Sign[], open: number | null, room: number, phone: boolean): { boxes: Box[]; height: number; per: number } {
-  const per = phone ? 5 : Math.max(6, Math.round(room / 118));
+  const per = phone ? 5 : Math.min(14, Math.max(6, Math.round(room / 118)));
   const rows: number[][] = [];
   signs.forEach((_, i) => (rows[Math.floor(i / per)] ??= []).push(i));
   // No row of one or two: the last ones go to the rows before them.
   if (rows.length > 1 && rows.at(-1)!.length < per / 2) for (const [k, i] of rows.pop()!.entries()) rows[rows.length - 1 - (k % rows.length)].push(i);
-  const height = Math.round(rows.length * (phone ? 78 : Math.max(124, (room / per) * 1.08)));
   const tall = phone ? (room < 360 ? 430 : 384) : room < 1000 ? 430 : 372;
+  // However few the rows are, those beside an open one keep a height that one can press.
+  const height = Math.round(Math.max(rows.length * (phone ? 78 : Math.max(124, (room / per) * 1.08)), tall + (rows.length - 1) * 64));
   const heavy = rows.map((r) => (sum(r.map((i) => weight(signs[i]))) / r.length) ** 1.6);
   const at = open === null ? -1 : rows.findIndex((r) => r.includes(open));
   const rest = sum(heavy) - (at < 0 ? 0 : heavy[at]);
@@ -83,7 +87,7 @@ function fit(ink: Ink, w: number, h: number, most: number) {
   return { w: ink.width * Math.min(x, y * most), h: ink.height * Math.min(y, x * most) };
 }
 
-/** A printer's case with the signs of mathematics, each box the larger the more entries use the sign. One that is pressed opens, and shows entries that are written with it. */
+/** A printer's case with the signs of mathematics, each box roughly the larger the more entries use the sign. One that is pressed opens, and shows entries that are written with it. */
 export default function Signs() {
   const got = useData<Sign[]>("signs");
   const sheet = useRef<HTMLDivElement>(null);
@@ -110,9 +114,10 @@ export default function Signs() {
   }, [got]);
   useEffect(() => {
     if (!signs) return;
-    const look = () => measure(sheet.current!.clientWidth);
+    const of = sheet.current!;
+    const look = () => measure(of.clientWidth);
     look();
-    return onWidth(sheet.current!, look);
+    return onWidth(of, look);
   }, [signs]);
 
   if (!signs) return null;
@@ -124,6 +129,12 @@ export default function Signs() {
     if (e.detail > 1) return;
     go(i);
     turn(open === i ? null : i);
+    if (open === i) return;
+    // If the box will reach below the screen, the page follows it, but never so far that its sign is hidden.
+    const box = lay(all, i, room, phone).boxes[i];
+    const top = sheet.current!.getBoundingClientRect().top + box.y;
+    const below = top + box.h + 8 - innerHeight;
+    if (below > 0 && top > 80) scrollBy({ top: Math.min(below, top - 80), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
   /** The arrows go from box to box as one sees them. */
   const key = (e: KeyboardEvent, i: number) => {
@@ -135,7 +146,6 @@ export default function Signs() {
     const along = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     const down = { ArrowDown: 1, ArrowUp: -1 }[e.key];
     if (!along && !down) return;
-    e.preventDefault();
     let to = i + (along ?? 0);
     if (down) {
       const me = boxes[i];
@@ -144,11 +154,12 @@ export default function Signs() {
       to = boxes.findIndex((b) => b.y <= line && b.y + b.h > line && b.x <= middle && b.x + b.w > middle);
     }
     if (!all[to]) return;
+    e.preventDefault();
     go(to);
     (sheet.current!.children[to].firstElementChild as HTMLElement).focus();
   };
   return (
-    <div ref={sheet} className="signs" style={{ height }}>
+    <div ref={sheet} className="signs" role="group" aria-label="Signs of mathematics" style={{ height }}>
       {boxes.map((b, i) => {
         const s = all[i];
         const on = i === open;
@@ -162,6 +173,7 @@ export default function Signs() {
             <button type="button" aria-expanded={on} aria-label={s.name} tabIndex={i === here ? 0 : -1} style={{ width: w, height: h }} onClick={(e) => press(e, i)} onKeyDown={(e) => key(e, i)}>
               <svg aria-hidden="true" viewBox={`${ink.left} ${ink.top} ${ink.width} ${ink.height}`} preserveAspectRatio="none" style={{ width: size.w, height: size.h }}>
                 <text style={{ font: fontOf(s.font, 100) } as CSSProperties}>{s.sign}</text>
+                {s.sign === ROOT && <rect x={ink.left + ink.width - BAR - 1} y={ink.top} width={BAR + 1} height={4} />}
               </svg>
             </button>
             {on && (

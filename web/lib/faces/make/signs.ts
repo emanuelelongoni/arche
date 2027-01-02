@@ -6,8 +6,8 @@ import { LEFT_OUT } from "./hinge";
 
 /** The fonts that the formulas of the library are set in. */
 type Font = Sign["font"];
-/** A sign as it is printed, its font, how it is written in TeX, and how it is said. A command of TeX stands alone, without the letters of a longer one. */
-const SIGNS: [string, Font, string[], string][] = [
+/** A sign as it is printed, its font, how it is written in TeX, and how it is called: by its look where it means different things in different entries. A command of TeX stands alone, without the letters of a longer one. */
+export const SIGNS: [string, Font, string[], string][] = [
   ["=", "Main", ["="], "equals"],
   ["+", "Main", ["+"], "plus"],
   ["−", "Main", ["-"], "minus"],
@@ -17,8 +17,8 @@ const SIGNS: [string, Font, string[], string][] = [
   ["≠", "Main", ["\\ne", "\\neq"], "is not"],
   ["≡", "Main", ["\\equiv"], "congruent"],
   ["≅", "Main", ["\\cong"], "isomorphic"],
-  ["∼", "Main", ["\\sim"], "equivalent"],
-  ["≈", "Main", ["\\approx"], "approximately"],
+  ["∼", "Main", ["\\sim"], "tilde"],
+  ["≈", "Main", ["\\approx"], "double tilde"],
   ["∈", "Main", ["\\in"], "element of"],
   ["∉", "Main", ["\\notin"], "not an element of"],
   ["⊆", "Main", ["\\subseteq"], "part of"],
@@ -31,7 +31,7 @@ const SIGNS: [string, Font, string[], string][] = [
   ["⌊ ⌋", "Main", ["\\lfloor"], "rounded down"],
   ["∥", "Main", ["\\|", "\\lVert", "\\Vert"], "norm"],
   ["∣", "Main", ["\\mid"], "upright bar"],
-  ["→", "Main", ["\\to", "\\longrightarrow"], "arrow"],
+  ["→", "Main", ["\\to", "\\rightarrow", "\\longrightarrow", "\\xrightarrow"], "arrow"],
   ["↦", "Main", ["\\mapsto", "\\longmapsto"], "is sent to"],
   ["⇒", "Main", ["\\Rightarrow", "\\Longrightarrow", "\\implies"], "implies"],
   ["⇔", "Main", ["\\iff", "\\Leftrightarrow", "\\Longleftrightarrow"], "if and only if"],
@@ -56,8 +56,8 @@ const SIGNS: [string, Font, string[], string][] = [
   ["±", "Main", ["\\pm"], "plus or minus"],
   ["∘", "Main", ["\\circ"], "after"],
   ["∗", "Main", ["*", "\\ast"], "star"],
-  ["⊕", "Main", ["\\oplus", "\\bigoplus"], "direct sum"],
-  ["⊗", "Main", ["\\otimes", "\\bigotimes"], "tensor product"],
+  ["⊕", "Main", ["\\oplus", "\\bigoplus"], "circled plus"],
+  ["⊗", "Main", ["\\otimes", "\\bigotimes"], "circled times"],
   ["⋊", "AMS", ["\\rtimes"], "semidirect product"],
   ["⊴", "AMS", ["\\trianglelefteq"], "normal subgroup of"],
   ["!", "Main", ["!"], "factorial"],
@@ -71,8 +71,8 @@ const SIGNS: [string, Font, string[], string][] = [
   ["C", "AMS", ["\\mathbb C"], "complex numbers"],
   ["H", "AMS", ["\\mathbb H"], "blackboard H"],
   ["π", "Math", ["\\pi"], "pi"],
-  ["φ", "Math", ["\\varphi"], "phi"],
-  ["ε", "Math", ["\\varepsilon"], "epsilon"],
+  ["φ", "Math", ["\\varphi", "\\phi"], "phi"],
+  ["ε", "Math", ["\\varepsilon", "\\epsilon"], "epsilon"],
   ["δ", "Math", ["\\delta"], "delta"],
   ["λ", "Math", ["\\lambda"], "lambda"],
   ["σ", "Math", ["\\sigma"], "sigma"],
@@ -85,12 +85,15 @@ const SIGNS: [string, Font, string[], string][] = [
 ];
 const TITLES = 5;
 const LONGEST = 46;
-const KINDS = new Set(["definition", "theorem", "lemma", "proposition", "corollary", "example", "construction"]);
+/** Notions and examples. The titles of statements are left to other faces: alone they often say more than is proved. */
+const KINDS = new Set(["definition", "example", "construction"]);
+/** Titles that mislead, or say nothing, where nothing stands beside them. */
+const ALONE = new Set(["logic.compact.eg-characteristics", "ring.gcd.ipd", "cat.partners.eg-all-sets", "mod.lost.eg-clock"]);
 
-/** The signs in the formulas of a text, each with how often it stands there. Words within a formula are no signs. */
+/** The signs in the formulas of a text, each with how often it stands there. Words within a formula are no signs, a sign that is struck out is another one, and a small circle above is a degree. */
 export function signsIn(text: string) {
   const of = new Map<string, number>();
-  const maths = (text.match(/\$\$[\s\S]+?\$\$|\$[^$]+\$/g) ?? []).join(" ").replace(/\\(?:text|operatorname|mathrm|tag|label|begin|end)\*?\s*\{[^}]*\}/g, " ");
+  const maths = (text.match(/\$\$[\s\S]+?\$\$|\$[^$]+\$/g) ?? []).join(" ").replace(/\\(?:text|operatorname|mathrm|tag|label|begin|end)\*?\s*\{[^}]*\}/g, " ").replace(/\\not\s*(?:\\[a-zA-Z]+|[^\sA-Za-z\\])|\^\s*(?:\\circ(?![a-zA-Z])|\{\s*\\circ\s*\})/g, " ");
   for (const m of maths.matchAll(/\\mathbb\s*(?:\{\s*([A-Z])\s*\}|([A-Z]))|\\[a-zA-Z]+|\\[^a-zA-Z]|[^\sA-Za-z0-9]/g)) {
     const sign = m[1] ?? m[2] ? `\\mathbb ${m[1] ?? m[2]}` : m[0];
     of.set(sign, (of.get(sign) ?? 0) + 1);
@@ -110,7 +113,7 @@ export function signs() {
     const of = signsIn(body);
     const all = [...of.values()].reduce((x, y) => x + y, 0);
     const title = plainText(a.title).replace(/\s+/g, " ").trim();
-    const good = KINDS.has(a.kind) && !a.title.includes("$") && title.length <= LONGEST && /^\p{Lu}[\p{Script=Latin} ,'’-]+$/u.test(title) && !/ \p{L}$/u.test(title) && !LEFT_OUT.has(a.id);
+    const good = KINDS.has(a.kind) && !a.title.includes("$") && title.length <= LONGEST && /^\p{Lu}[\p{Script=Latin} ,'’-]+$/u.test(title) && !/ \p{L}$/u.test(title) && !LEFT_OUT.has(a.id) && !ALONE.has(a.id);
     SIGNS.forEach(([, , tex], i) => {
       const n = times(of, tex);
       if (!n) return;

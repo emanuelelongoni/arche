@@ -10,7 +10,7 @@ const chosen = (await import("../../lib/faces/make/formulas.json")).default as s
 const { MAKERS } = await import("../../lib/faces/make/all.ts");
 const { CLAIMS } = await import("../../lib/faces/make/claims.ts");
 const { says, words } = await import("../../lib/faces/make/numbers.ts");
-const { signsIn } = await import("../../lib/faces/make/signs.ts");
+const { SIGNS, signsIn } = await import("../../lib/faces/make/signs.ts");
 const { plainText } = await import("../../lib/render.ts");
 const { TOPS, under } = await import("../../lib/faces/make/descent.ts");
 const counted = (await import("../../lib/faces/make/numbers.json")).default as [number, string[]][];
@@ -113,14 +113,16 @@ test("plain text loses the stars of Markdown and keeps those of mathematics", ()
   assert.equal(plainText("* one\n* two"), "one\ntwo");
 });
 test("signs are counted as they stand in the formulas, and lead to entries that are written with them", () => {
-  const of = signsIn("A - sign, \\in and < outside. $a \\in \\mathbb{Z}$, $x \\notin \\mathbb Z \\text{ for all - } \\infty$ and $$\\int_0^1 f - g$$");
-  assert.deepEqual([of.get("\\in"), of.get("\\notin"), of.get("\\mathbb Z"), of.get("\\infty"), of.get("\\int"), of.get("-"), of.get("<")], [1, 1, 2, 1, 1, 1, undefined]);
+  const of = signsIn("A - sign, \\in and < outside. $a \\not\\in b$ $90^\\circ$ $a \\in \\mathbb{Z}$, $x \\notin \\mathbb Z \\text{ for all - } \\infty$ and $$\\int_0^1 f - g$$");
+  assert.deepEqual([of.get("\\in"), of.get("\\notin"), of.get("\\mathbb Z"), of.get("\\infty"), of.get("\\int"), of.get("-"), of.get("<"), of.get("\\circ")], [1, 1, 2, 1, 1, 1, undefined, undefined]);
   const { signs } = made<{ signs: { sign: string; name: string; many: number; of: [string, string][] }[] }>("signs");
   assert.ok(signs.length > 60);
   assert.equal(new Set(signs.map((s) => s.name)).size, signs.length);
   const ids = signs.flatMap((s) => s.of.map(([id]) => id));
   assert.equal(new Set(ids).size, ids.length);
   for (const s of signs) assert.ok(s.many >= s.of.length && s.of.length > 1 && s.of.every(([id, title]) => hasAtom(id) && !/[$\\*_]/.test(title)), s.name);
-  const all = signs.find((s) => s.sign === "∀")!;
-  for (const [id] of all.of) assert.ok(loadAtom(id)!.body.includes("\\forall"), id);
+  for (const s of signs) {
+    const tex = SIGNS.find(([, , , name]) => name === s.name)![2];
+    for (const [id] of s.of) assert.ok(tex.some((t) => loadAtom(id)!.body.replace(/(\\mathbb)\s*\{?\s*/g, "$1 ").includes(t)), `${s.name}: ${id}`);
+  }
 });

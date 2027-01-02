@@ -20,7 +20,7 @@ export const FACES: Record<FaceId, Face> = {
   spiral: { id: "spiral", look: "Crimson on pink. All questions of the catalogue in one spiral that winds inwards without end." },
   stripes: { id: "stripes", look: "Upright stripes in nine soft colours, a row for each subject. Each stripe is a family, as wide as it has entries." },
   hinge: { id: "hinge", look: "Black typewriter letters on vermilion. Titles that share one word, which stands on a strip of white, and turn to another when it is pressed." },
-  signs: { id: "signs", look: "Aubergine on mint. Signs of mathematics, each stretched to fill a box of a printer's case, the larger the more entries use it; one that is pressed swells, and the others make room." },
+  signs: { id: "signs", look: "Aubergine on mint. Signs of mathematics, each stretched to fill a box of a printer's case, roughly the larger the more entries use it; one that is pressed swells, and the others make room." },
 };
 
 /** The first day that has a face. At a release it is set to the day of the release, as long as no reader has seen one. */

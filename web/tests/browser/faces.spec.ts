@@ -377,7 +377,7 @@ test("a sign opens by hand and by keyboard, nothing is cut off, and the sheet ke
 test("every sign that opens has room for its entries, on each width", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const face = await open(page, "signs");
-  for (const width of [320, 390, 699, 700, 999, 1000, 1280, 1920]) {
+  for (const width of [320, 390, 699, 700, 999, 1000, 1280, 1920, 2560]) {
     await page.setViewportSize({ width, height: 800 });
     await expect(async () => expect((await face.locator(".signs").boundingBox())!.width).toBeLessThanOrEqual(width)).toPass();
     const short = await face.locator(".signs").evaluate(async (sheet) => {
@@ -386,6 +386,7 @@ test("every sign that opens has room for its entries, on each width", async ({ p
         if (b.getAttribute("aria-expanded") === "false") b.click();
         await new Promise((r) => requestAnimationFrame(r));
         const box = b.parentElement!.getBoundingClientRect();
+        for (const other of sheet.querySelectorAll("button")) if (other.offsetHeight < 36 || other.offsetWidth < 26) out.push(`${other.ariaLabel} beside ${b.ariaLabel}: ${other.offsetWidth} × ${other.offsetHeight}`);
         for (const a of b.parentElement!.querySelectorAll("a")) {
           const r = a.getBoundingClientRect();
           if (r.top < box.top || r.bottom > box.bottom || r.right > box.right + 1) out.push(`${b.ariaLabel}: ${a.textContent}`);
@@ -396,6 +397,30 @@ test("every sign that opens has room for its entries, on each width", async ({ p
     });
     expect(short, String(width)).toEqual([]);
   }
+});
+
+test("on a phone two quick taps leave a sign open and in sight, and leaving by an entry trips nothing", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true, timezoneId: "Europe/Rome", reducedMotion: "reduce" });
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on("pageerror", (e) => e.message.includes("reading 'getBoundingClientRect'") || errors.push(e.message));
+  const face = await open(page, "signs");
+  const norm = face.getByRole("button", { name: "norm", exact: true });
+  await norm.evaluate((e) => e.scrollIntoView({ block: "center" }));
+  const at = (await norm.boundingBox())!;
+  await norm.dblclick();
+  await expect(norm).toHaveAttribute("aria-expanded", "true");
+  await expect(page).toHaveURL(/\/$/);
+  await expect(async () => {
+    const box = (await norm.locator("..").boundingBox())!;
+    expect(box.y).toBeLessThan(at.y);
+    expect(box.y + box.height).toBeLessThanOrEqual(664);
+  }).toPass();
+  await norm.locator("..").getByRole("link").first().click();
+  await expect(page).toHaveURL(/\/atom\//);
+  await page.waitForTimeout(300);
+  expect(errors).toEqual([]);
+  await context.close();
 });
 
 test("where the library has no signs, the page is whole", async ({ page }) => {

@@ -113,7 +113,7 @@ Under the page of the day stands the whole catalogue, or something very large cu
 | `spiral` | Crimson on pink: every question of the catalogue on one spiral, which winds as the page is scrolled. |
 | `stripes` | Upright stripes in nine soft colours: a row for each subject, a stripe for each family, one open in each row. |
 | `hinge` | Black typewriter letters on vermilion: titles that share one word, which stands on a strip of white. A press on another word turns them all to that one. |
-| `signs` | Aubergine on mint: signs of mathematics, each stretched to fill a box of a printer's case, the larger the more entries use it. One that is pressed swells and shows entries written with it, and the others make room. |
+| `signs` | Aubergine on mint: signs of mathematics, each stretched to fill a box of a printer's case, roughly the larger the more entries use it. One that is pressed swells and shows entries written with it, and the others make room. |
 
 ## The crown
 

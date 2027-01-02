@@ -1,0 +1,52 @@
+reading: dev.ring.quotient.kill.what-else-is-zero
+candidates:
+- title: The smallest exception
+  asks: A commutative ring with an identity $1$ has two elements $x$ and $y$ with $x^2 = 0$ and $y^2 = 0$, but $xy \ne 0$. What is the least number
+    of elements that such a ring can have?
+  decisions:
+  - build a finite example from the two conditions, instead of searching among known rings
+  - see that this needs a proof from below, and make many elements from x, y and xy alone
+  - tell these elements apart by multiplying with y and with x, although nothing is known about 1 + 1
+  - find a second family of the same size, and a reason why the two families have no element in common
+  solution: 'The least number is 16.
+
+
+    *An example.* Take the polynomials in $s$ and $t$ with coefficients in $\mathbb{Z}/2$, and set $s^2$ and $t^2$ to zero.
+    Every element of the quotient is the class of exactly one $a + bs + ct + dst$ with $a, b, c, d$ in $\mathbb{Z}/2$, because
+    each term of a polynomial in the ideal is divisible by $s^2$ or by $t^2$. So there are $2^4 = 16$ elements. The classes
+    $x$ and $y$ of $s$ and $t$ have the square $0$, and $xy \ne 0$.
+
+
+    *Not fewer.* Let $R$ be any commutative ring with an identity $1$ and with such $x$ and $y$. Consider the eight sums $ax + by + cxy$, where $a$,
+    $b$ and $c$ are $0$ or $1$. They are different. For suppose that two of them are equal, and subtract. This gives $ax +
+    by + cxy = 0$, where now $a$, $b$, $c$ are $0$, $1$ or $-1$. Multiply by $y$. Since $y^2 = 0$, only $axy = 0$ remains.
+    But neither $xy$ nor $-xy$ is $0$, so $a = 0$. Multiply by $x$, and $b = 0$ follows in the same way. Then $cxy = 0$, and
+    so $c = 0$.
+
+
+    Let $u$ be one of these eight elements. In $u^3$ every product contains $x$ twice or $y$ twice, so $u^3 = 0$. Hence $(1
+    + u)(1 - u + u^2) = 1 + u^3 = 1$, and $1 + u$ is a unit. But $u$ itself is no unit. Otherwise $u^3 = 0$ would be a unit,
+    and $R$ would be the zero ring, in which $xy = 0$. So the eight elements $1 + u$ are different from the eight elements
+    $u$, and they are different from each other. Together these are 16 elements.'
+  needs:
+  - dev.ring.quotient.kill.what-else-is-zero
+  uses_subjects:
+  - rings
+  for: reading
+  origin: ours. The ring with 16 elements is well known. We have not searched the literature for the question.
+  found: 'The last exercise of the reading gives the infinite ring $\mathbb{Z}[s, t]/(s^2, t^2)$. To make it small one replaces
+    the integers by $\mathbb{Z}/2$, and 16 appears at once. One then tries in vain to do with less: with $\mathbb{Z}/m$, where
+    there is no such pair, or by setting something more to zero, which always seems to destroy $xy$. To see why, ask which
+    elements the ring cannot do without. These are $x$, $y$, $xy$ and their sums, and $1$. That the sums are different looks
+    difficult, because $1 + 1$ may be anything. But one may multiply, and by $y$ everything except one term disappears.'
+  next:
+    ask: And if there are $n$ elements $x_1, \dots, x_n$, each with the square $0$, whose product is not $0$?
+    answer: The least number is $2^{2^n}$. The polynomials in $n$ letters over $\mathbb{Z}/2$, with the squares of the letters
+      set to zero, have a class for each sum of products of different letters. There are $2^n$ such products, the empty one
+      included, and so $2^{2^n}$ classes. In any such ring take the $2^n - 1$ products of the $x_k$ with $k$ in a non-empty
+      set $S$, and all their sums with coefficients $0$ and $1$. If two of these sums are equal, subtract, and take a smallest
+      set $S$ whose coefficient is not $0$. Multiply by all $x_k$ with $k$ not in $S$. Every other product that still occurs
+      contains one of these $x_k$, so it becomes $0$, and $\pm x_1 \cdots x_n = 0$ remains. This is a contradiction. So there
+      are $2^{2^n - 1}$ different sums. Each of them, raised to the power $n + 1$, is $0$, and adding $1$ to them gives as
+      many units. For three elements the least number is $256$.
+  by: Opus 5.6

@@ -40,7 +40,7 @@ Coins of $4$ and $6$ pay only even amounts, so there is no last one. But if the 
 
 Why? Nothing in the missing numbers $1, 2, 4, 7$ looks like a mirror image. And a few small coins prove nothing about $97$ and $101$.
 
-To say that $7$ cannot be paid is to speak of all ways to pay at once. We can survey them better if we first [allow change][^easier]. With coins of $3$ and $5$ one can then pay $1$: give two threes, and get a five back. And whoever can pay $1$ can pay everything. Can one reach $1$ from $97$ and $101$ too? And what can one reach from two numbers, if not everything?
+To say that $7$ cannot be paid is to speak of all ways to pay at once. We can survey them better if we first [allow change][^easier]. With coins of $3$ and $5$ one can then pay $1$: give two threes, and get a five back. And whoever can pay $1$ can pay everything. Can one pay $1$ with coins of $97$ and $101$ too, if change is given? And what can one pay with two kinds of coins, if not everything?
 
 [^easier]: *Take a condition away.* If a question is too hard, drop one of the things it asks for. Answer what is left, and then put the condition back.
 
@@ -113,7 +113,7 @@ Changing the sign of $a$ or of $b$, or exchanging the two, changes neither what 
 
 Nobody had to factorise anything. We found what $1071$ and $462$ have in common without knowing a single prime factor of either.
 
-The result can also be checked without doing the divisions again.
+Can one check the result without doing the divisions again?
 
 :::pause yes
 Somebody hands you a positive number $t$ and does not say how it was found. You check that $t$ divides $a$ and $b$, and that $t = ax + by$ for certain integers $x$ and $y$. Is this enough to know that $t$ is the greatest common divisor?
@@ -183,7 +183,7 @@ $$\Bigl( x_0 + k\,\frac{b}{d}, \ \ y_0 - k\,\frac{a}{d} \Bigr)$$
 with an integer $k$, and each comes from exactly one $k$.
 :::
 
-The shortest way back, if one moves at all, is $\bigl(\frac bd, -\frac ad\bigr)$ or its opposite, and in the books of $1071$ and $462$ it was the last line: $22 = \frac{462}{21}$ and $51 = \frac{1071}{21}$. In the plane [the solutions lie on a line, equally spaced][^lines]. Equations between polynomials with integer coefficients, for which one wants only solutions in integers, are called *Diophantine*. This is the linear one with two unknowns.
+The shortest way back, if one moves at all, is $\bigl(\frac bd, -\frac ad\bigr)$ or its opposite, and in the books of $1071$ and $462$ it was the last line: $22 = \frac{462}{21}$ and $51 = \frac{1071}{21}$. In the plane [the solutions lie on a line, equally spaced][^lines]. Equations between polynomials with integer coefficients, for which one wants only solutions in integers, are called *Diophantine*. Ours, $ax + by = c$, is the linear one with two unknowns.
 
 [^lines]: ![lines]
   The points $(x, y)$ with integer coordinates. The light ones on the line through $0$ solve $3x + 5y = 0$, the dark ones $3x + 5y = 8$. The arrow is the shift by $(5, -3)$. In the shaded part no coordinate is negative.
@@ -361,7 +361,7 @@ Let $m$ be the largest amount that cannot be paid.
 
 *What is impossible.* There are $100$ different whole amounts from $1$ to $m$ that cannot be paid, so $m \ge 100$. And if $n$ can be paid, $m - n$ cannot. So of the $m + 1$ amounts from $0$ to $m$ at least half cannot be paid. This gives $m + 1 \le 200$, and $m \le 199$.
 
-*What is possible.* Two kinds of coins give only one of these numbers. They leave $\frac{(a - 1)(b - 1)}{2} = 100$ amounts, and then the last one is $ab - a - b = (a - 1)(b - 1) - 1$, which is always $199$. So allow many kinds, and choose first which amounts shall be missing. Let $m$ be any number from $100$ to $199$. Besides $m$, the numbers from $1$ to $99$ shall be missing. Take as coins all values from $100$ to $2m + 1$ except $m$.
+*What is possible.* Two kinds of coins give only one of these numbers. They leave $\frac{(a - 1)(b - 1)}{2} = 100$ amounts, and then the last one is $ab - a - b = (a - 1)(b - 1) - 1$, which is always $199$, as with coins of $2$ and $201$. So allow many kinds, and choose first which amounts shall be missing. Let $m$ be any number from $100$ to $199$. Besides $m$, the numbers from $1$ to $99$ shall be missing. Take as coins all values from $100$ to $2m + 1$ except $m$.
 
 - No amount from $1$ to $99$ can be paid, because each coin is worth at least $100$.
 - The amount $m$ cannot be paid. There is no coin of this value, and two coins are worth at least $200$.
@@ -373,7 +373,7 @@ So exactly $100$ amounts are missing, and $m$ is the last of them. All numbers f
 :::write one-floor-up proof | Two very long numbers
 The number $2^{1000} - 1$ has $302$ digits, and $2^{360} - 1$ has $109$. Find their greatest common divisor, and prove that your answer is right.
 +++
-*How one may come to it.* A few common prime factors are found soon, such as $3$, but nobody tells us when we have them all. And a division with remainder takes long in decimal digits, and one does not see what the remainder is. So try small exponents: $2^6 - 1 = 63$ and $2^4 - 1 = 15$ have the greatest common divisor $3 = 2^2 - 1$, and $2^6 - 1 = 63$ and $2^3 - 1 = 7$ have $7 = 2^3 - 1$. It looks as if the same thing happened one floor higher, in the exponents. Then a division of the exponents must also be a division of the numbers.
+*How one may come to it.* A few common prime factors are found soon, such as $3$, but nobody tells us when we have them all. And a division with remainder takes long in decimal digits, and the digits of the remainder do not show how it comes from the two exponents. So try small exponents: $2^6 - 1 = 63$ and $2^4 - 1 = 15$ have the greatest common divisor $3 = 2^2 - 1$, and $2^6 - 1 = 63$ and $2^3 - 1 = 7$ have $7 = 2^3 - 1$. It looks as if the same thing happened one floor higher, in the exponents. Then a division of the exponents must also be a division of the numbers.
 
 *The step.* Let $m, n \ge 1$ and $m = qn + r$ with $0 \le r < n$. Then
 

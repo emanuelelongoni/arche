@@ -83,8 +83,8 @@ export default function OwnPair({ show = "steps" }: { show?: "steps" | "books" }
     );
   }
   const steps = euclid(a, b);
-  const room = laid && d > 1 ? ` Along the sides of the rectangle there is room for exactly ${a / d} and ${b / d} of them.` : "";
-  const last = `The last squares have the side ${d}.${room}`;
+  const room = laid && d > 1 && a !== b ? ` Along the sides of the rectangle there is room for exactly ${a / d} and ${b / d} of them.` : "";
+  const last = a === b ? "The rectangle is a square itself." : `The last squares have the side ${d}.${room}`;
   return (
     <>
       <p>Pull the corner of the rectangle. Its sides are your two numbers.</p>
@@ -113,14 +113,14 @@ export default function OwnPair({ show = "steps" }: { show?: "steps" | "books" }
               : a < b
                 ? `The first division only exchanges the two numbers. ${last}`
                 : steps.length === 1
-                  ? `${b} fits into ${a} exactly ${count(steps[0].q, "time")}, so one division is enough.${room}`
+                  ? `${b} fits into ${a} exactly ${count(steps[0].q, "time")}, so one division is enough. ${last}`
                   : d === 1
                     ? "The last squares have the side 1."
                     : last}
           </p>
-          {b > 0 && d > 1 && (
+          {b > 0 && d > 1 && a !== b && (
             <button type="button" className="drill__link" aria-pressed={laid} onClick={() => own.set({ laid: !laid })}>
-              {laid ? "Hide the count" : "Lay the last square along both sides"}
+              {laid ? "Hide the count" : "Count the last squares along both sides"}
             </button>
           )}
         </div>

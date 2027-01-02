@@ -18,7 +18,7 @@ test("two numbers of one's own: the row of amounts turned round, the last square
   await press(coins, "a coin of 1");
   await expect(coins).toContainText("Every amount can be paid.");
   await expect(steps).not.toContainText("there is room for");
-  await press(steps, "Lay the last square along both sides");
+  await press(steps, "Count the last squares along both sides");
   await expect(steps).toContainText("there is room for exactly 15 and 11 of them.");
   await key(steps, "The corner of the rectangle", "ArrowRight");
   await expect(steps).toContainText("46 = 1 · 33 + 13");

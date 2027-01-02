@@ -3,19 +3,19 @@
   ask: 'Two numbers are too large to see what can be reached from them. By which pair may one replace them, and why is nothing gained or lost?'
   say: 'Take the smaller number $b > 0$ away from the larger one $a \ge 0$ as often as it fits, $a = qb + r$. The pair $b, r$ reaches the same
     numbers as $a, b$: a step of $r$ is a step of $a$ and $q$ steps of $b$ back, and a step of $a$ is $q$ steps of $b$ and one of $r$.'
-- part: What else stays the same
-  ask: 'Two sets stay the same in every division. Which ones, and why do they meet in one positive number at the end?'
-  say: 'The numbers that are reached, and the common divisors. At the end the pair is $d, 0$. From it one reaches the multiples of $d$, and its
-    common divisors are the divisors of $d$. The number $d$ itself belongs to both. This holds for $a \ge 0$ and $b \ge 1$.'
+- part: The last square
+  ask: 'The last number by which one divides in Euclid''s algorithm is $d$. Why does it divide both numbers, and why is no common divisor greater?'
+  say: 'Let $a \ge 0$ and $b \ge 1$. What is reached from them are exactly the multiples of $d$. Both $a$ and $b$ are reached, so $d$ divides them. And $d$ itself
+    is reached, so $d = ax + by$ with integers $x$ and $y$, and every common divisor of $a$ and $b$ divides $d$. So $d$ is the greatest common divisor, and also the least positive number that is reached.'
 - part: Keeping the books
   ask: 'Why is it worth while to keep the last line, the one that reaches $0$?'
-  say: 'It is a way back to $0$. One can add it to any solution of $ax + by = c$ and gets another solution. The line before it reaches $\gcd(a,
+  say: 'It is a way back to $0$, and the shortest one if $a$ and $b$ are at least $1$. One can add it to any solution of $ax + by = c$ and gets another solution. The line before it reaches $\gcd(a,
     b)$, and so it proves that this number is the greatest common divisor.'
 - part: One way, and all the others
   ask: 'Somebody has one solution of $ax + by = c$ in integers. How do they get all of them, and what do they need for the proof?'
   say: 'Add all the ways back to $0$. For $a, b \ne 0$ and $d = \gcd(a, b)$ these are the multiples of $\left(\frac bd, -\frac ad\right)$. That
     there are no others needs Euclid''s lemma: if $c$ divides $ab$ and is coprime to $a$, it divides $b$.'
 - part: Without change
-  ask: 'With coins of coprime values, why is exactly half of the amounts from $0$ to the last bad one impossible?'
-  say: 'Among all ways to reach $n$ in integers there is exactly one with $0 \le x < b$, and $n$ can be paid exactly if its $y$ is not negative.
-    The half turn $(x, y) \mapsto (b - 1 - x, -1 - y)$ exchanges good and bad. So of $n$ and $ab - a - b - n$ exactly one can be paid.'
+  ask: 'There are infinitely many ways to reach $n$ with integers. Why is it enough to look at one of them, if one wants to know whether $n$ can be paid without change? And where does the mirror come from?'
+  say: 'Let the coins have coprime values $a, b \ge 1$. Exchange $b$ coins of $a$ for $a$ coins of $b$ until $0 \le x < b$. There is exactly one such way, and it has the most coins of $b$ among
+    the ways with $x \ge 0$. So $n$ can be paid exactly if its $y$ is not negative. The half turn $(x, y) \mapsto (b - 1 - x, -1 - y)$ exchanges the two cases. So of $n$ and $ab - a - b - n$ exactly one can be paid.'

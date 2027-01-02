@@ -17,7 +17,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
-  place: '"Smaller numbers, the same question" and "What else stays the same"'
+  place: '"Smaller numbers, the same question", "The last square" and "Keeping the books"'
   claim: For all integers a, b, q, r with a = qb + r, the set of all ax + by with integers x, y equals the set of all bx + ry, and the common divisors of
     a and b are those of b and r. The set of all ax + by and the set of common divisors do not change if the sign of a or of b is changed. The three divisions
     of 1071 and 462 hold; the numbers reached from 1071 and 462 are exactly the multiples of 21, the common divisors exactly the divisors of 21. Each of
@@ -37,7 +37,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
-  place: The pause and the note on "Where two bounds meet"
+  place: '"The last square", before and after the theorem'
   claim: Let a, b, t be integers, t > 0, t a common divisor of a and b, and t = ax + by for some integers x, y. Then every common divisor of a and b divides
     t, and t = gcd(a, b). Every common divisor of a and b is at most every positive number of the form ax + by.
   lean:
@@ -104,7 +104,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
-  place: The problem "Euclid one floor up"
+  place: The problem "Two very long numbers"
   claim: For m, n >= 1 the greatest common divisor of 2^m - 1 and 2^n - 1 is 2^gcd(m,n) - 1. If m = qn + r with q, r >= 0, then 2^m - 1 = 2^r (2^(qn) -
     1) + (2^r - 1), and 2^n - 1 divides 2^(qn) - 1.
   lean:
@@ -119,3 +119,39 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: "\"The last square\""
+  claim: "Let a and b be integers, not both 0. The greatest common divisor of a and b is the least positive integer of the form ax + by with integers x and y."
+  lean:
+    scope: To be written.
+    status: open
+- id: m9
+  place: "\"One way, and all the others\", after the theorem; \"Keeping the books\"; the tool with the books"
+  claim: "Let a >= b >= 1 be integers and d = gcd(a, b). In the books of Euclid's algorithm, which begin with the lines (a, 1, 0) and (b, 0, 1) and in which each later line is the line two places above it minus the quotient times the line just above it, the last line is (0, b/d, -a/d) or (0, -b/d, a/d). The same holds for 1 <= a < b, where the first quotient is 0. Every pair of integers (u, v) with au + bv = 0 is a multiple of (b/d, -a/d)."
+  lean:
+    scope: To be written.
+    status: open
+- id: m10
+  place: "\"Without change\", first paragraphs"
+  claim: "Let a, b >= 1 be coprime integers and n an integer. Among all pairs of integers (x, y) with ax + by = n and x >= 0 there is one with the least x. It is the only pair with 0 <= x < b, and it has the greatest y. If its y is negative, n is not ax + by with integers x, y >= 0."
+  lean:
+    scope: To be written.
+    status: open
+- id: m11
+  place: "\"A third kind of coin\""
+  claim: "With coins of 3, 4 and 5 exactly the integers 1 and 2 among those n >= 0 cannot be paid, and with coins of 4, 5 and 6 exactly 1, 2, 3 and 7. For every integer n exactly one of n and 7 - n can be paid with coins of 4, 5 and 6. With coins of 3, 4 and 5 there is no integer m such that for every integer n exactly one of n and m - n can be paid. The triples (-4, 3, 0) and (-5, 0, 3) solve 3u + 4v + 5w = 0, and they are not integer multiples of one triple of integers."
+  lean:
+    scope: To be written.
+    status: open
+- id: m12
+  place: "The problem \"One, with the fewest coins\""
+  claim: "The least value of |x| + |y| for integers x, y with 97x + 101y = 1 is 49, and it is taken only at (25, -24)."
+  lean:
+    scope: To be written.
+    status: open
+- id: m13
+  place: "The problem \"Six, ten and fifteen\""
+  claim: "The integers n >= 0 that are not 6x + 10y + 15z with integers x, y, z >= 0 are 1, 2, 3, 4, 5, 7, 8, 9, 11, 13, 14, 17, 19, 23 and 29. So the largest integer that cannot be paid with coins of 6, 10 and 15 is 29."
+  lean:
+    scope: To be written.
+    status: open

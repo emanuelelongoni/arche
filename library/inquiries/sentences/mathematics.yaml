@@ -1,0 +1,59 @@
+# What the text states in its own words and no entry was found to hold. Each claim can be read without the page.
+# Common words. A COLLECTION is a set X with a list N(x), a subset of X, for each x. (It may be infinite.) A FIT is a map c : X -> {true, false}
+# such that for each x: c(x) = true exactly if c(y) = false for all y in N(x). An ODD RING is a closed walk x_0, x_1, ..., x_m = x_0 with x_(i+1) in N(x_i), m odd.
+- id: rings
+  place: 'The law "Rings of notes"'
+  claim: 'Let $n \ge 1$, and let $s : \mathbb Z/n \to \{\text{same}, \text{opposite}\}$. Count the maps $c : \mathbb Z/n \to \{0, 1\}$ such that for each $i$: $c(i) = c(i+1)$ if $s(i)$ is "same", and $c(i) \ne c(i+1)$ if $s(i)$ is "opposite". If the number of $i$ with "opposite" is even, there are exactly two, and they differ at every $i$. If it is odd, there is none.'
+  lean: { status: open }
+- id: guard-dog
+  place: 'Try force'
+  claim: 'Let $(X, N)$ be a collection and $a \in X$. Add one new element $L$ with $N(L) = \{L, a\}$. Then $c \mapsto c|_X$ is a bijection from the fits of the larger collection to the fits $c$ of $(X, N)$ with $c(a) = $ true.'
+  lean: { status: open }
+- id: riddles
+  place: 'The law "Notes can ask every riddle"'
+  claim: 'For every $k \ge 0$ and every $F : \{0,1\}^k \to \{0, 1\}$ there are a finite collection $X$ and elements $p_1, \dots, p_k \in X$ such that $c \mapsto (c(p_1), \dots, c(p_k))$ is a bijection from the fits of $X$ to the $v$ with $F(v) = 1$.'
+  lean: { status: open }
+- id: no-ring
+  place: 'The law "No ring, one truth"'
+  claim: 'A finite collection without any closed walk of length $\ge 1$ has exactly one fit.'
+  lean: { status: open }
+- id: richardson
+  place: 'The law "Without odd rings there is a fit", with tries cluster and richardson'
+  claim: 'A finite collection without an odd ring has a fit. (Richardson 1953: a finite digraph without odd directed cycles has a kernel.)'
+  lean: { status: open }
+- id: two-fits
+  place: 'Try cluster'
+  claim: 'Let a collection with at least two elements have no odd ring, and let there be a walk from each element to each other one. Then there is a fit, and the map that gives each element the opposite value is a fit too.'
+  lean: { status: open }
+- id: yablo
+  place: 'The law "Nobody is right", with tries finitepart, nexttwo and laterones'
+  claim: 'On $\mathbb N$: (1) $N(n) = \{m : m > n\}$ has no fit. (2) $N(n) = \{m : m > n + 1\}$ has no fit. (3) $N(n) = \{n+1, n+2\}$ has exactly three fits, $c_r(n) = $ true exactly if $n \equiv r \pmod 3$. (4) On $\{0, \dots, k\}$ with $N(n) = \{m : n < m \le k\}$ there is exactly one fit, and only $k$ is true. (5) There is no $c : \mathbb N \to \{0,1\}$ such that for all $n$: $c(n) = 1$ exactly if there is $m > n$ with $c(m) = 0$. (6) There is none such that for all $n$: $c(n) = 1$ exactly if there are infinitely many $m > n$ with $c(m) = 0$.'
+  lean: { status: open }
+- id: short-lists
+  place: 'The law "Short lists are safe"'
+  claim: 'Let $X$ be any set and let each $N(x)$ be finite. If there is no odd ring, there is a fit.'
+  lean: { status: open }
+- id: careful
+  place: 'Try careful'
+  claim: 'For a collection $(X, N)$ let $G$ be the smallest set of pairs $(x, v)$ with $v \in \{\text{true}, \text{false}\}$ such that $(x, \text{true}) \in G$ if $(y, \text{false}) \in G$ for all $y \in N(x)$, and $(x, \text{false}) \in G$ if $(y, \text{true}) \in G$ for some $y \in N(x)$. Then no $x$ has both values in $G$, and each fit $c$ has $c(x) = v$ for all $(x, v) \in G$.'
+  lean: { status: open }
+- id: draw
+  place: 'The law "What the silence means"'
+  claim: 'Let $(X, N)$ be finite, and $G$ as in the claim careful. Consider the game in which two players move in turn from $x$ to an element of $N(x)$; whoever cannot move loses, and an infinite play is a draw. If $(x, \text{false}) \in G$, whoever has to move at $x$ has a winning strategy. If $(x, \text{true}) \in G$, the other player has one. If $x$ has no value in $G$, each of the two has a strategy with which they do not lose.'
+  lean: { status: open }
+- id: degrees
+  place: 'Try halves'
+  claim: 'For every collection $(X, N)$ there is $d : X \to [0, 1]$ with $d(x) = 1 - \sup \{d(y) : y \in N(x)\}$ for all $x$, where the supremum of the empty set is $0$. It can be chosen with values in $\{0, \frac12, 1\}$. For $X = \mathbb Z/n$ with $n$ odd and $N(x) = \{x + 1\}$ the only such $d$ is the constant $\frac12$.'
+  lean: { status: open }
+- id: hundred
+  place: 'Try hundred'
+  claim: 'Let $n \ge 1$ and $c : \{1, \dots, n\} \to \{0, 1\}$, and let $f$ be the number of $k$ with $c(k) = 0$. If $c(k) = 1 \Leftrightarrow f = k$ for all $k$, and $n \ge 2$, then $c(k) = 1$ exactly for $k = n - 1$, and this $c$ has the property. If $c(k) = 1 \Leftrightarrow f \ge k$ for all $k$, then $n$ is even and $c(k) = 1$ exactly for $k \le n/2$, and for even $n$ this $c$ has the property.'
+  lean: { status: open }
+- id: take-one-three-four
+  place: 'Tries fours and takeaway'
+  claim: 'The collection on $\mathbb N$ with $N(n) = \{n - 1, n - 2, n - 3\} \cap \mathbb N$ has exactly one fit, in which $n$ is true exactly if $4$ divides $n$. With $N(n) = \{n - 1, n - 3, n - 4\} \cap \mathbb N$ there is exactly one fit, in which $n$ is true exactly if $n$ leaves the remainder $0$ or $2$ on division by $7$.'
+  lean: { status: open }
+- id: neighbours
+  place: 'Try neighbourhood'
+  claim: 'For $n \ge 1$ let $a_n$ be the number of fits of $\{1, \dots, n\}$ with $N(i) = \{i - 1, i + 1\} \cap \{1, \dots, n\}$. Then $a_1, a_2, a_3 = 1, 2, 2$ and $a_n = a_{n-2} + a_{n-3}$ for $n \ge 4$.'
+  lean: { status: open }

@@ -1,0 +1,60 @@
+reading: dev.grp.cosets.lagrange.equal-cosets
+candidates:
+- title: Almost a subgroup
+  asks: >-
+    Let $G$ be a finite commutative group, written with $+$, and let $S$ be a non-empty subset. Let $D$ be the set of all
+    differences $s - t$ with $s$ and $t$ in $S$. If $S$ is a subgroup, then $D$ has as many elements as $S$. Suppose now
+    only that $D$ has fewer than one and a half times as many elements as $S$. Show that $D$ is a subgroup all the same.
+    Can "one and a half" be replaced by a larger number?
+  decisions:
+  - leave D alone, and ask for each d in D how often it is a difference, that is, how much S and d + S have in common
+  - see that two translates of S by elements of -S lie together inside D, which is so small that they have more than |S|/2 elements in common
+  - prove closure under sums by letting two majorities of one and the same translate meet, and not by calculating with differences
+  - look for the bound among the smallest sets, where D is not a subgroup and the inequality just fails
+  solution: >-
+    Every $d$ in $D$ is a difference of elements of $S$ in more than $\frac12\lvert S\rvert$ ways. For let $d = a - b$ with
+    $a, b \in S$. The sets $S - a$ and $S - b$ lie in $D$ and have $\lvert S\rvert$ elements each. Since $D$ has fewer than
+    $\frac32\lvert S\rvert$ elements, they have more than $\frac12\lvert S\rvert$ elements in common. Each common element is
+    $s - a = t - b$ with $s, t \in S$, so $s = t + d$. So $S$ and $d + S$ have more than $\frac12\lvert S\rvert$ elements in
+    common.
+
+    Now let $d$ and $d'$ be in $D$. We look at the one set $d + S$. More than half of its elements lie in $S$, as just
+    shown. And $S$ and $d' + S$ have more than $\frac12\lvert S\rvert$ elements in common. Move both by $d$: then
+    $d + S$ and $d + d' + S$ have more than $\frac12\lvert S\rvert$ elements in common. So more than half of the elements of
+    $d + S$ lie in $d + d' + S$. Two parts of one finite set that are both larger than its half have a common element. So
+    some element lies in $S$ and in $d + d' + S$, which says that $d + d'$ is a difference of two elements of $S$. So $D$ is
+    closed under sums. It contains $0$, since $S$ is not empty, and with $s - t$ also $t - s$. So $D$ is a subgroup.
+
+    The number cannot be larger. In $\mathbb{Z}/n$ with $n \ge 4$ take $S = \lbrace 0, 1 \rbrace$. Then
+    $D = \lbrace -1, 0, 1 \rbrace$ has $3 = \frac32 \cdot 2$ elements and is not a subgroup, since $1 + 1$ is not in it.
+  needs: [dev.grp.cosets.lagrange.equal-cosets]
+  uses_subjects: [groups]
+  for: reading
+  origin: >-
+    Known, in our words. G. A. Freiman proved it in 1973 for all groups, for the set of the quotients
+    (so T. Sanders, arXiv 1212.0457, who also gives the example with two elements). The solution is written by us.
+  found: >-
+    One first tries to write $(s - t) + (s' - t')$ as one difference, and nothing can be cancelled. Small examples on a ring
+    show that the sets with a small $D$ are subgroups, or a subgroup with fewer than a third of its elements missing, moved by some element.
+    In them every difference occurs very often. So the question becomes "how often?", and this is the size of an overlap of
+    two translates. The condition on the size of $D$ is what forces two translates inside $D$ to overlap in more than half.
+  next:
+    ask: >-
+      Let $G$ be any finite group and $S$ a non-empty subset, and suppose that $SS^{-1}$, the set of all $st^{-1}$, has fewer
+      than $\frac32\lvert S\rvert$ elements. Is $SS^{-1}$ a subgroup?
+    answer: >-
+      Yes. But the argument above speaks first about the other set, $K = S^{-1}S$. Let $x = b^{-1}a$ with $a, b \in S$. The
+      sets $Sa^{-1}$ and $Sb^{-1}$ lie in $SS^{-1}$, so they have more than $\frac12\lvert S\rvert$ elements in common. If
+      $sa^{-1} = tb^{-1}$, then $s = tx$. So for more than half of the $t$ in $S$ also $tx$ is in $S$. This holds for each $x$
+      in $K$. Let $x, y \in K$. Then $x^{-1} \in K$, and two majorities in $S$ have a common element $u$, with $ux^{-1}$ and
+      $uy$ in $S$. So $xy = (ux^{-1})^{-1}(uy)$ lies in $K$, and $K$ is a subgroup.
+      Now count the pairs $(t, x)$ with $t \in S$, $x \in K$ and $tx \in S$. For each $t$ there are $\lvert S\rvert$ of them,
+      and for each $x$ more than $\frac12\lvert S\rvert$. So $\lvert S\rvert^2 > \frac12\lvert S\rvert\lvert K\rvert$, and
+      $\lvert K\rvert < 2\lvert S\rvert$. Fix $s$ in $S$ and put $A = s^{-1}S$. It lies in $K$ and has more than half of its
+      elements. So for each $k$ in $K$ the sets $A$ and $kA$ meet, and $k \in AA^{-1}$. So $AA^{-1} = K$, and
+      $SS^{-1} = sAA^{-1}s^{-1} = sKs^{-1}$ is a subgroup.
+  by: Opus 5.6
+- pick: x.grp.cosets.cosets.19
+  why: >-
+    One set that represents the left and the right cosets at once. The question names no method, and the reading gives the two
+    cuts and the count. The decision is to see that a matching is asked for. The old version of the reading had it as its last problem.

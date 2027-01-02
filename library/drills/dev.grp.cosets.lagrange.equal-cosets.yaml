@@ -3,7 +3,7 @@ piles:
 - name: cosets
   title: Cosets by hand
   show: 4
-  place: after the statement "The sets we are looking at"
+  place: after the three copies in S_3
   note: '*By hand, once.* The three sets above were given without the work. Do one yourself, now: the order of composition
     is better met here than three pages on. The second question is about the commonest wrong picture, that cosets
     are smaller subgroups.'
@@ -88,7 +88,7 @@ piles:
 - name: any-subset
   title: What needs a subgroup
   show: 2
-  place: after the question "And what about H?"
+  place: after "the copies of the rectangle have the same size too"
   note: '*On which side?* That $h \mapsto gh$ can be undone is easy to follow, and easy to misplace. In the second
     question neither coset need be $H$ itself, and then the side on which one multiplies begins to matter.'
   items:
@@ -119,11 +119,16 @@ piles:
     notes:
     - 'It sends $ah$ to $aha^{-1}b$, and $a^{-1}b$ is on the wrong side of $h$.'
     - ''
-    - 'It sends $ah$ to $a^{-1}bah$. Nothing cancels.'
-    - 'It sends $ah$ to $baha^{-1}$. The last factor spoils it.'
+    - 'It sends $ah$ to $a^{-1}bah$, and nothing need cancel there.'
+    - 'It sends $ah$ to $baha^{-1}$, and the last factor need not go away.'
     answer: 1
     explanation: '$ba^{-1}(ah) = bh$. Undo the move from $H$ to $aH$, then make the move from $H$ to $bH$. Both
-      are multiplications on the left, so the one map $x \mapsto ba^{-1}x$ does it.'
+      are multiplications on the left, so the one map $x \mapsto ba^{-1}x$ does it.
+
+
+      The others fail in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, $a = (1\,3)$ and $b = (1\,2)$, where $bH = H$.
+      There $xa^{-1}b$ sends $a(1\,2)$ to $(1\,3\,2)$, $a^{-1}bx$ sends $a$ to $(2\,3)$, and $bxa^{-1}$ sends $a(1\,2)$
+      to $(1\,2\,3)$. None of these lies in $H$.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Reading.lean
@@ -134,7 +139,7 @@ piles:
 - name: tiles
   title: Make one yourself
   show: 3
-  place: after the live translates
+  place: after "To fill the ring is less than to promise it"
   note: '*Now with a purpose.* A set chosen at random shows little. A task gives a reason to choose, and this one
     also corrects a hasty conclusion: that a set which is no subgroup can never tile.'
   items:
@@ -179,8 +184,9 @@ piles:
     question: 'Now find a set $S$ of three elements of $\mathbb{Z}/12$, containing $0$, for which *no* choice of
       four translates works.'
     make: notile
-    explanation: '$\lbrace 0, 1, 3 \rbrace$ is one. To be sure, one has to see that every choice fails: here the
-      program has tried them all. Which sets tile is a good question, and it returns at the end.'
+    explanation: '$\lbrace 0, 1, 3 \rbrace$ is one. To be sure, one has to see that every choice fails. The program does
+      this for your set: it covers one free place after the other, and goes back when it is stuck. The set passes only if
+      no way is left. Which sets tile is a good question, and it returns at the end.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Reading.lean
@@ -213,7 +219,7 @@ piles:
     explanation: |-
       $\lbrace 0, 1 \rbrace$ moved by the even numbers. $\lbrace 0, 2 \rbrace$ moved by $0$ and $1$ covers $0$ to $3$; then repeat every $4$. $\lbrace 0, 5 \rbrace$ moved by $0$ to $4$ covers $0$ to $9$; then repeat every $10$.
 
-      For $\lbrace 0, 1, 3 \rbrace$, suppose the set itself is one of the pieces. Which piece contains $2$? It could be $\lbrace 2, 3, 5 \rbrace$, $\lbrace 1, 2, 4 \rbrace$ or $\lbrace -1, 0, 2 \rbrace$, and each of these overlaps $\lbrace 0, 1, 3 \rbrace$.
+      For $\lbrace 0, 1, 3 \rbrace$, move all pieces together until the set itself is one of them. They still cover $\mathbb{Z}$ without overlap. Which piece contains $2$? It could be $\lbrace 2, 3, 5 \rbrace$, $\lbrace 1, 2, 4 \rbrace$ or $\lbrace -1, 0, 2 \rbrace$, and each of these overlaps $\lbrace 0, 1, 3 \rbrace$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Reading.lean
@@ -221,14 +227,14 @@ piles:
       scope: The translates of {0, 1} by the even numbers, of {0, 2} by the numbers 4k and 4k + 1, and of {0, 5}
         by the numbers 10k + r with r from 0 to 4 cover Z without overlap. No set of translates of {0, 1, 3}, finite
         or infinite, does. A translate of {0, 1, 3} that contains 2 is one of the three named and overlaps {0, 1,
-        3}. The nonexistence is proved for any set of translates; the reduction “suppose the set itself is one of
-        the pieces” is not stated separately.
+        3}. The nonexistence is proved for any set of translates; the reduction “move all pieces together until the
+        set itself is one of them” is not stated separately.
 - name: criterion
   title: One product decides
   show: 5
-  place: after "Until now all we had asked of H"
-  note: '*This one has to become quick.* Every later page uses the criterion, and the inverse should land on the
-    right side without thought. It is the one place in this reading where repetition is the point. Where the test
+  place: after the statement "The criterion for equal cosets"
+  note: '*This one has to become quick.* Every later page uses the criterion, and for $aH = bH$ the inverse
+    has to come on the left, $a^{-1}b$, without thought. It is the one place in this reading where repetition is the point. Where the test
     on the other side would have misled you, the answer says so.'
   items:
   - check: dev.grp.cosets.lagrange.equal-cosets.check-02
@@ -242,10 +248,10 @@ piles:
 - name: share
   title: What do the elements of a coset share?
   show: 4
-  place: after the pile "criterion" and the passage on circles
+  place: after the passage on circles
   note: '*With less help each time.* The circles were done for you. Here the group changes and the work is the same:
     turn “$a^{-1}b \in H$” into a question that $a$ and $b$ answer separately. A question with answers is a map,
-    and its fibres are the cosets. That is where the next section begins.'
+    and its fibres are the cosets.'
   items:
   - id: dev.grp.cosets.lagrange.equal-cosets/share-determinant
     marks:
@@ -309,7 +315,8 @@ piles:
     answer: 2
     explanation: 'In additive writing $a^{-1}b$ is $-x + y$, and it has to be an integer. What $x$ and $y$ share
       is their place between one integer and the next: $-0.2$ and $0.8$ are in one coset, and $x - \lfloor x \rfloor$
-      is $0.8$ for both. This is how a clock reads time.'
+      is $0.8$ for both. For if $y = x + n$ with an integer $n$, then $\lfloor y \rfloor = \lfloor x \rfloor + n$, and the two
+      places agree. And if they agree, then $y - x = \lfloor y \rfloor - \lfloor x \rfloor$ is an integer. This is how a clock reads time.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/ReadingShare.lean
@@ -393,8 +400,8 @@ piles:
 - name: fault
   title: Find the line that fails
   show: 2
-  place: after "The short proof is a good one"
-  note: '*Try a proof where its conclusion is false.* You have just seen this done once. Both proofs here look sound,
+  place: after the question "Why the criterion is still needed"
+  note: '*Try a proof where its conclusion is false.* The rectangle did this for the sizes. Both proofs here look sound,
     and both faults are ones that people really make.'
   items:
   - id: dev.grp.cosets.lagrange.equal-cosets/fault-closed-is-not-enough
@@ -447,7 +454,7 @@ piles:
     - 'So $Hb = Ha$.'
     answer: 2
     explanation: |-
-      $H$ absorbs only what stands next to it, and here $a$ is in the way. With $H = \lbrace e, (1\,2) \rbrace$, $a = (1\,3)$ and $b = (1\,2\,3)$ in $S_3$, the left cosets are equal and the right ones are not. (Products are composed from right to left.)
+      $Hh = H$ holds where $h$ stands next to $H$, and here $a$ is between them. One would need $aha^{-1} \in H$, and nobody has said that. With $H = \lbrace e, (1\,2) \rbrace$, $a = (1\,3)$ and $b = (1\,2\,3)$ in $S_3$, the left cosets are equal and the right ones are not. (Products are composed from right to left.)
 
       ![sides]
     lean:
@@ -459,7 +466,7 @@ piles:
 - name: conditions
   title: Three properties, three conditions
   show: 3
-  place: after "The work has not gone away"
+  place: after the three properties of the relation
   note: '*Which pays for which?* One broken example does not show it. Several do, when each breaks a different property.'
   items:
   - check: dev.grp.cosets.lagrange.equal-cosets.check-03
@@ -552,21 +559,6 @@ piles:
         g^2H different from gH gives g^2H = H; for index 3 this fails in S3 with H = {e, (1 2)} and g = (1 2 3),
         and in Z with H = 3Z and g = 1, where H, 1 + H and 2 + H are all different. That this is the step where
         the argument breaks, and the remark on the word so, are left to judgement.
-- name: place
-  title: Which coset, and where in it
-  show: 3
-  place: after "this is division with remainder"
-  note: '*Any choice will do.* Most of us expect $T$ to be the remainders. The sets here are odd ones on purpose,
-    so that only the definition helps.'
-  items:
-  - check: dev.grp.cosets.lagrange.equal-cosets.check-07
-    marks:
-      purpose: coordinates
-      needs:
-      - permutations
-      world: S3
-      load: 2
-  - family: place
 - name: infinite
   title: Without finiteness
   show: 1

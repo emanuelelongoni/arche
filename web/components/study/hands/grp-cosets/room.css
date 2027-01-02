@@ -1,0 +1,90 @@
+/* Places that stand in a ring, or in a row, and pieces laid on them. */
+.berth-ring {
+  position: relative;
+  width: min(100%, 380px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.berth-ring::before {
+  content: "";
+  position: absolute;
+  inset: 11%;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+}
+.berth-ring .berth {
+  position: absolute;
+  translate: -50% -50%;
+}
+.berth-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.page .plate .berth-row + .ckey {
+  margin-top: 16px;
+}
+.berth {
+  box-sizing: border-box;
+  min-width: 50px;
+  min-height: 50px;
+  padding: 2px 10px;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  font-feature-settings: "lnum";
+  color: var(--ink-2);
+  background: var(--air-2);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 25px;
+  cursor: pointer;
+}
+.berth:hover:not(:disabled) {
+  border-color: var(--canopy);
+}
+.berth:disabled {
+  cursor: default;
+}
+.berth[data-look="0"] {
+  color: var(--air);
+  background: var(--canopy);
+  border-color: var(--canopy);
+}
+.berth[data-look="1"] {
+  color: #2b2a22;
+  background: #f3cf9f;
+  border-color: #f3cf9f;
+}
+.berth[data-look="2"] {
+  color: var(--ink);
+  background: var(--moss-soft);
+  border-color: var(--moss);
+}
+.berth[data-look="3"] {
+  color: var(--air);
+  background: var(--ink-3);
+  border-color: var(--ink-3);
+}
+/* A place that is free and blocked, and a place that two copies want. */
+.berth[data-mark="blocked"] {
+  border: 2px dashed var(--miss);
+}
+.berth[data-mark="fits"] {
+  border: 2.5px solid var(--canopy);
+}
+.berth[data-mark="reached"] {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 2px;
+}
+.berth[data-mark="shared"] {
+  outline: 4px solid var(--miss);
+  outline-offset: 2px;
+}
+@media (max-width: 720px) {
+  .berth {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 2px 8px;
+    font-size: 16px;
+  }
+}

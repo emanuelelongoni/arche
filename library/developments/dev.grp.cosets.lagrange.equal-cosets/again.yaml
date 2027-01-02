@@ -2,18 +2,30 @@
 - part: The sizes are the easy half
   ask: 'Why has $gH$ as many elements as $H$? What must one know about $H$ for this?'
   say: 'The map $h \mapsto gh$ is undone by multiplying by $g^{-1}$, so it pairs the elements off. About $H$ one needs nothing: it works for every subset.'
-- part: 'When are two cosets the same?'
-  ask: 'By which elements can the coset $aH$ of a subgroup $H$ be named, and why?'
-  say: 'By its own elements, and by no others. If $aH = bH$, then $b \in bH = aH$. And if $b = ah$ with $h \in H$, then $bH = a(hH) = aH$, because $hH = H$. This is where one needs that $H$ is a subgroup.'
-- part: Two ways to see the cut
-  ask: 'A map gives a cut for nothing, and so does an equivalence relation. What is still to be shown?'
-  say: 'That the pieces are the cosets. The piece that contains $a$ is the set of all $g$ with $gH = aH$, and the criterion for equal cosets says that this set is $aH$.'
+- part: Room for one, room for all
+  ask: 'Copies of a subgroup $H$ lie in a group, and $g$ is a free place. Why does the copy $gH$ clash with none of them?'
+  say: 'If $gH$ met a copy $aH$, then $gh = ah''$ with $h, h'' \in H$. So $g = a(h''h^{-1})$ would lie in $aH$, and the place would not be free. If one lays a copy at a place of $aH$, it lies exactly on $aH$. So two left cosets are equal or have no element in common.'
+- part: Who can promise it?
+  ask: 'Let $S$ contain $e$, and suppose that there is room for a copy of $S$ at every place outside $S$. Why is $S$ a subgroup?'
+  say: 'For $s, t \in S$ the copy at $st^{-1}$ carries $t$ to $s$, so it meets $S$. So $st^{-1}$ cannot lie outside $S$. With $s = e$ this gives the inverses, and then $s(t^{-1})^{-1} = st$ gives the products.'
+- part: One question for all elements
+  ask: 'The map $g \mapsto gS$ has fibres for every subset $S$. What is special about them if $S$ is a subgroup $H$?'
+  say: 'They are the cosets themselves. The fibre over $aH$ is the set of all $g$ with $gH = aH$, and by the criterion this holds if and only if $g \in aH$. For other subsets the fibres cut $G$ too, but they need not be the copies of $S$.'
 - part: Counting
-  ask: 'How does Lagrange''s theorem come out of the two halves? What does it not say?'
-  say: 'The cosets cut the finite group $G$ into $[G:H]$ pieces, and each has $|H|$ elements. So $|G| = [G:H] \cdot |H|$. It does not give a subgroup for each divisor: $A_4$ has order $12$ and no subgroup of order $6$.'
+  ask: 'How does Lagrange''s theorem come out of the game?'
+  say: 'Let $G$ be finite. As long as a place is free there is room for a whole copy of $H$, and it takes $|H|$ new places. So it ends with $G$ full, after $[G:H]$ copies, and $|G| = [G:H] \cdot |H|$.'
 - part: When the group is infinite
-  ask: 'What remains of the theorem when nothing can be counted?'
-  say: 'Coordinates. Choose one element in each left coset of $H$, and let $T$ be the set of these. Then every $g$ is $th$ with $t \in T$ and $h \in H$ in one way only.'
+  ask: 'What remains without counting, and what does not?'
+  say: 'In every group the left cosets of one subgroup have the same size and are equal or apart. But the sizes of $G$ and $H$ no longer give the index: $2\mathbb{Z}$ and $3\mathbb{Z}$ are equally large, and have the indices $2$ and $3$ in $\mathbb{Z}$.'
 - part: Cutting the pieces again
   ask: 'For $K \le H \le G$, why is each coset of $H$ cut into the same number of cosets of $K$?'
   say: 'Multiplying by $g$ carries $H$ to $gH$, and it carries the cosets of $K$ in $H$ to cosets of $K$ in $gH$. So $[G:K] = [G:H]\,[H:K]$.'
+- part: Twelve notes
+  ask: 'Let $S$ be a subset of a finite group $G$ with $e \in S$. Why has $S$ at least $|G|/|S|$ different copies, and why has only a subgroup so few?'
+  say: 'Each $g$ lies in the copy $gS$, so the different copies together cover $G$, and each has $|S|$ elements. So few are enough only if no two of them meet, and among the sets that contain $e$ only subgroups have this. On the ring of twelve notes the square gives three chords. The major chord gives twelve, since its marks are $4$, $3$ and $5$ places apart, and only the full turn brings it back onto itself.'
+- part: A piece that clashes
+  ask: 'Copies of a non-empty set $S$ are laid in a finite group, without a clash, until no further one fits. Between which two numbers is their number, and why is there only one for a subgroup?'
+  say: 'At the end every place is blocked, and the copy at $t$ blocks $tSS^{-1}$. So the number is at least $|G|/|SS^{-1}|$, and it is at most $|G|/|S|$. For a subgroup $SS^{-1} = S$, and the two are equal.'
+- part: Six out of twelve
+  ask: 'Why has $A_4$ no subgroup with six elements? And what does it have?'
+  say: 'A subgroup of index $2$ contains every square. Each $3$-cycle is a square, $c = (c^2)^2$, and $A_4$ has eight of them, too many for six places. But it has sets of six elements with which two copies fill $A_4$: take one element from each of the six pairs $x, gx$ with $g = (1\,2)(3\,4)$.'

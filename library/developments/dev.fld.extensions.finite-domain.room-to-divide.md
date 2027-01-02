@@ -313,9 +313,59 @@ So the trick was never about signs. The partner $b$ solves [the same equation][^
 
 [^two]: $b^2=(p-a)b=pb-ab=pb+q$. The two are equal only if $2a=p$, and for an $a$ outside $K$ this needs $1+1=0$. Why nobody can tell such partners apart from below: [Why is there no preferred square root of minus one?](/read/dev.fld.embeddings.splitting-unique.no-preferred-root)
 
+## Add, subtract, and then?
+
+Early in October 1843, whenever William Rowan Hamilton came down to breakfast, his sons used to ask him: "Well, Papa, can you multiply triplets?" He shook his head: ["No, I can only add and subtract them."][^papa] The complex numbers are pairs of real numbers, and one can multiply them, and divide by all except $0$. He was looking for the same with three.
+
+[^papa]: So he wrote to his son Archibald on 5 August 1865. The letter is printed in R. P. Graves, *Life of Sir William Rowan Hamilton*, volume II, p. 434.
+
+So he had a space, and no product for it. But we have one. The triplets $p+qc+rc^2$ can be multiplied, and one can divide by each of them except $0$. Could we have helped him?
+
+Our $p,q,r$ are rational, and his were real. Let us give him our rule all the same. Take all $p+qs+rs^2$ with *real* $p,q,r$, where $s$ is a new letter and the only new rule is $s^3=2$.
+
+:::pause
+Find such a triplet that is not $0$ and has no inverse.
++++
+Now $c=\sqrt[3]2$ may itself be a coefficient. So $s-c$ is a triplet, and
+
+$$(s-c)(s^2+cs+c^2)=s^3-c^3=0 .$$
+
+Neither factor is $0$. So multiplication by $s-c$ loses something, and what has an inverse loses nothing.
+:::
+
+The triplet $s-c$ is not $0$, but its product with $s^2+cs+c^2$ is $s^3-c^3=0$. How many others have no inverse? [Only the multiples][^bad] of $s^2+cs+c^2$, and the triplets with $p+qc+rc^2=0$. Here are those with $r=1$.
+
+:::figure gaps
+The point (*p*, *q*) is the triplet *p* + *qs* + *s*². The triplets on the line have no inverse, and neither has the single point beside it. All the others have one. The small dots are the points with whole *p* and *q*. The line and the single point miss them, and they miss every other point with rational *p* and *q* too.
+:::
+
+[^bad]: The formula beside the fraction with $283$ holds for $s$ as it does for $c$. So there is an inverse if $N=p^3+2q^3+4r^3-6pqr$ is not $0$. And $N$ is the product of $p+qc+rc^2$ and
+  $$\begin{gathered}\tfrac12\bigl((p-qc)^2+(qc-rc^2)^2\\+\,(rc^2-p)^2\bigr) ,\end{gathered}$$
+  which is $0$ only if $p=qc=rc^2$. Then the triplet is $r(s^2+cs+c^2)$. And if $p+qc+rc^2=0$, put $c$ in the place of $s$: every multiple of the triplet becomes $0$, so none of them is $1$.
+
+If $p,q,r$ are rational and not all $0$, then $p+qc+rc^2\ne0$, because $1,c,c^2$ are independent over $\mathbb{Q}$. And no multiple of $s^2+cs+c^2$ except $0$ has rational coefficients, because $c$ is not rational. So Hamilton would have met triplets that spoil the division, and our rational ones lie between them and never touch one.
+
+Perhaps Hamilton only needed a better rule than $s^3=2$? Suppose that there is a rule with which one can multiply as usual and divide by everything except $0$. Then the triplets form a field $A$ that contains $\mathbb{R}$, and $[A:\mathbb{R}]=3$. Take an $a$ in $A$ that is not in $\mathbb{R}$. The four elements $1,a,a^2,a^3$ do not have room to be independent in three dimensions. So $f(a)=0$ for a polynomial $f\ne0$ with real coefficients and of degree at most $3$.
+
+If the degree is $3$, then $f$ has [a real root][^sign] $t$, and $f(X)=(X-t)\,g(X)$. Now $(a-t)\,g(a)=0$ and $a\ne t$, so $g(a)=0$. So in any case $a$ solves an equation of degree at most $2$. The degree is not $1$, since $a$ is not real. Hence $a^2=ya+x$ with real $x$ and $y$.
+
+[^sign]: For large $x$ the values $f(x)$ and $f(-x)$ have different signs. In between the graph must cross the axis.
+
+But then all $u+va$ with real $u$ and $v$ are closed under products. They have two coordinates, and in $A$ a product is $0$ only if a factor is. So they form a field $F$ with $[F:\mathbb{R}]=2$, and
+
+$$3=[A:F]\cdot2 .$$
+
+*Three cannot be handed out in twos.* [No rule whatever][^order] would have helped. With rational numbers this proof stops where it asks for the root $t$: $X^3-2$ has no rational one.
+
+[^order]: Not even one with $ab\ne ba$, as long as real numbers commute with everything. The $u+va$ still form a field $F$. And to count the coordinates of $A$ over $F$ one only needs to write the coefficients on the left.
+
+Four is $2\cdot2$, and counting does not forbid it. On 16 October 1843, on a walk along a canal in Dublin, Hamilton found a product for quadruples of real numbers in which one can divide by everything except $0$. [The price][^price] was that $ab$ and $ba$ may differ. [His quaternions](/read/dev.ring.witt.wedderburn.no-finite-quaternions) are the sums $x+yi+zj+wk$ with real $x,y,z,w$, where $i^2=j^2=k^2=-1$ and $ij=k=-ji$.
+
+[^price]: It had to be paid. If real numbers commute with everything in a ring of finite dimension over $\mathbb{R}$, and one can divide in it by everything except $0$, then [it is $\mathbb{R}$, $\mathbb{C}$ or the quaternions](/atom/ring.noncomm.frobenius), up to the names of the elements.
+
 ## What to take with you
 
-What does a small field see in a larger one? A space, and how many coordinates it has. It does not see which numbers the vectors are. But if the number of coordinates is finite, it alone decides a good deal. A field in between can only have a degree that divides it. And one need not be told that the larger thing is a field: in a commutative ring where a product is $0$ only if a factor is, division comes of itself.
+What does a small field see in a larger one? A space, and how many coordinates it has. It does not see which numbers the vectors are. But if the number of coordinates is finite, it alone decides a good deal. A field in between can only have a degree that divides it. That keeps $\sqrt[3]2$ out of $\mathbb{Q}(\sqrt2,\sqrt3)$, and it is the last step of the proof that triplets of real numbers never form a field. And one need not be told that the larger thing is a field: in a commutative ring where a product is $0$ only if a factor is, division comes of itself.
 
 :::write whole-proof proof | Room to divide, with nothing in front of you
 Let $A$ be a commutative ring that contains a field $K$, with the same $1$. Suppose that $A$ has finite dimension over $K$, and that a product of two elements of $A$ is $0$ only if one of them is. Prove that every $a\ne0$ in $A$ has an inverse in $A$. Mark the place where each of the two conditions is used.

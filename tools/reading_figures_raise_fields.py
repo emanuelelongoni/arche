@@ -59,6 +59,24 @@ def room_to_divide():
             parts.append(text(x + dx, y + dy, name.replace("a", '<tspan font-style="italic">a</tspan>')).replace("<text", "<text" + halo, 1))
     save("dev.fld.extensions.finite-domain.room-to-divide", "reach", 720, 330, parts)
 
+    gaps()
+
+
+def gaps():
+    """The triplets p + qs + s² with s³ = 2 and real p, q that have no inverse: a line and one point, and no rational point on them."""
+    unit, cx, cy, half_w, half_h, c = 80, 360, 165, 4.3, 1.9, 2 ** (1 / 3)
+    at = lambda p: (cx + unit * p[0], cy - unit * p[1])
+    parts = [path("h", at((-half_w, 0)), at((half_w, 0))), path("h", at((0, -half_h)), at((0, half_h)))]
+    parts += [dot("b", *at((i, j)), 3) for i in range(-4, 5) for j in range(-1, 2)]
+    line = inside((-c * c, 0), (-c * c - c, 1), half_w, half_h)
+    parts.append(path("l", *map(at, line)).replace("<path", '<path style="stroke-width:2.5"'))
+    parts.append(dot("a", *at((c * c, c)), 7))
+    halo = ' style="font-size:26px;paint-order:stroke;stroke:var(--ground);stroke-width:6px"'
+    for p, name, dx, dy in (((half_w, 0), "p", -6, 32), ((0, half_h), "q", 20, 14)):
+        x, y = at(p)
+        parts.append(text(x + dx, y + dy, f'<tspan font-style="italic">{name}</tspan>').replace("<text", "<text" + halo, 1))
+    save("dev.fld.extensions.finite-domain.room-to-divide", "gaps", 720, 330, parts)
+
 
 FIGURES = {"room-to-divide": room_to_divide}
 

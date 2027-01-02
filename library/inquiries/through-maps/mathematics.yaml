@@ -1,0 +1,101 @@
+# What the text states in its own words, for a certificate.
+- id: constant-maps
+  place: 'Try constant'
+  claim: 'Let $X$ be a nonempty set and $M$ a set of maps $X \to X$ that contains all constant maps and is closed under composition. For $c \in M$: $c$ is constant if and only if $c \circ g = c$ for all $g \in M$. If $c$ is the constant map to $x$ and $f \in M$, then $f \circ c$ is the constant map to $f(x)$.'
+  lean:
+    status: open
+- id: points-in-the-table
+  place: 'The law "The points are in the table", try names'
+  claim: 'Let $X, X''$ be nonempty sets and $M, M''$ sets of maps $X \to X$ and $X'' \to X''$, each containing all constant maps and closed under composition. Let $T : M \to M''$ be a bijection with $T(f \circ g) = T(f) \circ T(g)$ for all $f, g \in M$. Then there is exactly one bijection $h : X \to X''$ with $T(f) = h \circ f \circ h^{-1}$ for all $f \in M$.'
+  lean:
+    status: open
+- id: two-values
+  place: 'Try pairs'
+  claim: 'Let $P$ be a partially ordered set, $a, b \in P$ with $a \not\ge b$, and $z \le w$ in $P$. There is a monotone map $f : P \to P$ with $f(a) = z$ and $f(b) = w$.'
+  lean:
+    status: open
+- id: order-up-to-reversal
+  place: 'The law "The order, except for up and down", try reversal'
+  claim: 'Let $P, P''$ be nonempty partially ordered sets and let $T$ be a bijection from the set of monotone maps $P \to P$ to the set of monotone maps $P'' \to P''$ with $T(f \circ g) = T(f) \circ T(g)$. Then there is a bijection $h : P \to P''$ such that either $x \le y \iff h(x) \le h(y)$ for all $x, y$, or $x \le y \iff h(y) \le h(x)$ for all $x, y$.'
+  lean:
+    status: open
+- id: ten-maps
+  place: 'Tries ten and lying'
+  claim: 'There are exactly $10$ monotone maps from $\{1 < 2 < 3\}$ to itself, and exactly $8$ of them satisfy $e \circ e = e$. For every set $X$ and map $e : X \to X$: $e \circ e = e$ if and only if $e(y) = y$ for all $y \in e(X)$.'
+  lean:
+    status: open
+- id: parts-alike
+  place: 'The law "Parts that look alike", try alike'
+  claim: 'Let $P$ be a partially ordered set and $e, e'' : P \to P$ monotone with $e \circ e = e$, $e'' \circ e'' = e''$. There is an order isomorphism between $e(P)$ and $e''(P)$ (with the order of $P$) if and only if there are monotone $a, b : P \to P$ with $b \circ a = e$ and $a \circ b = e''$.'
+  lean:
+    status: open
+- id: table-of-a-part
+  place: 'Try own-table'
+  claim: 'Let $P$ be a partially ordered set, $e : P \to P$ monotone with $e \circ e = e$, and $Q = e(P)$. Restriction to $Q$ is a bijection from the set of all $e \circ f \circ e$ with $f : P \to P$ monotone to the set of monotone maps $Q \to Q$, and it respects composition.'
+  lean:
+    status: open
+- id: chains-are-folds
+  place: 'Try crown'
+  claim: 'Let $P$ be a partially ordered set and $C \subseteq P$ finite, nonempty and totally ordered. There is a monotone $e : P \to P$ with $e \circ e = e$ and $e(P) = C$. Let $P_0$ have the points $u, v, m, s, t$ with $u, v < m < s, t$ and no other relations than those that follow. There is no monotone $e : P_0 \to P_0$ with $e \circ e = e$ and $e(P_0) = \{u, v, s, t\}$.'
+  lean:
+    status: open
+- id: covered-point
+  place: 'Tries corner and shadow, the law "Folded to a point"'
+  claim: 'Let $N$ be a finite nonempty simple graph, and write $N[v]$ for the set of $v$ and its neighbours. The cop chooses a vertex, then the robber chooses one; then they move in turn, the cop first, each to a vertex of $N[v]$ if they are at $v$; the cop wins if both are at some time at the same vertex. The cop has a winning strategy if and only if the vertices can be written $v_1, \dots, v_n$ so that for each $i < n$ there is $j > i$ with $N[v_i] \cap \{v_i, \dots, v_n\} \subseteq N[v_j]$.'
+  lean:
+    status: open
+- id: rings-and-trees
+  place: 'Tries round and two'
+  claim: 'In the game of `covered-point` the cop has no winning strategy on the cycle with $n$ vertices for $n \ge 4$, and has one on every finite tree. With two cops, who both may move in each turn of the cops, the cops have a winning strategy on every cycle with $n \ge 3$ vertices.'
+  lean:
+    status: open
+- id: odd-rings
+  place: 'The law "Odd rings", try turns'
+  claim: 'For $m, n \ge 3$ let $C_m, C_n$ be the cycles with $m$ and $n$ vertices. A map $C_m \to C_n$ that sends adjacent vertices to adjacent vertices exists if and only if $m$ is even, or $m$ and $n$ are both odd and $m \ge n$.'
+  lean:
+    status: open
+- id: core
+  place: 'The law "The core of a network", tries smallest and same-core'
+  claim: 'For simple graphs let maps send adjacent vertices to adjacent vertices. Let $G$ be a finite nonempty simple graph, and let $e : G \to G$ be a map with $e \circ e = e$ for which $|e(G)|$ is as small as possible; let $C$ be the induced subgraph on $e(G)$. Every map $C \to C$ is an automorphism. If $H$ is finite, there are maps $G \to H$ and $H \to G$, and $D$ is obtained from $H$ in the same way, then $C$ and $D$ are isomorphic.'
+  lean:
+    status: open
+- id: wheels
+  place: 'Try wheel'
+  claim: 'Let $W_n$ be the graph with a cycle of $n \ge 3$ vertices and one more vertex adjacent to all of them. If $n$ is even, there is a map $e : W_n \to W_n$ that sends adjacent vertices to adjacent ones, with $e \circ e = e$ and an image that is a triangle. If $n$ is odd, every map $W_n \to W_n$ that sends adjacent vertices to adjacent ones is bijective.'
+  lean:
+    status: open
+- id: weights
+  place: 'The law "The weight of a kind", tries ways, itself'
+  claim: 'Let the symmetric group $S_n$ act on a finite set $X$. Choose one element in each orbit, $x_1, \dots, x_k$, and let $s_i$ be the number of elements of $S_n$ that fix $x_i$. Then $\sum_i 1/s_i = |X| / n!$. In particular the sum is $n^n / n!$ for the set of all maps $\{1, \dots, n\} \to \{1, \dots, n\}$ with the action $b \cdot f = b f b^{-1}$, and $1$ for the subset of bijections.'
+  lean:
+    status: open
+- id: four-points
+  place: 'Tries eleven and average'
+  claim: 'There are exactly $11$ simple graphs with $4$ vertices up to isomorphism. Their numbers of automorphisms are $24, 4, 2, 8, 2, 6, 6, 2, 8, 4, 24$, and the sum of the reciprocals is $8/3$. For each $n \ge 1$, if $k$ is the number of simple graphs with $n$ vertices up to isomorphism, the average of the number of automorphisms over all $2^{n(n-1)/2}$ simple graphs on $\{1, \dots, n\}$ is $k\, n! / 2^{n(n-1)/2}$.'
+  lean:
+    status: open
+- id: only-one-map
+  place: 'The law "Only one map", tries no-colours, everywhere, still'
+  claim: 'Let $G$ be the simple graph on $\{0, \dots, 7\}$ with the edges $12, 14, 24, 23, 34, 35, 45, 16, 27, 56, 50, 60, 67, 70$. The only map $G \to G$ that sends adjacent vertices to adjacent vertices is the identity. The induced subgraph without $1$ has no proper colouring with three colours. For $v \neq 1$ the induced subgraph without $v$ has one.'
+  lean:
+    status: open
+- id: any-table
+  place: 'Try any'
+  claim: 'Let $M$ be a monoid. The maps $f : M \to M$ with $f(ac) = f(a) c$ for all $a, c \in M$ are exactly the maps $a \mapsto ma$ with $m \in M$. Sending $m$ to this map is a bijection, and it sends products to composites.'
+  lean:
+    status: open
+- id: line-in-the-table
+  place: 'Try line'
+  claim: 'Let $T$ be a bijection of the set $C(\mathbb R, \mathbb R)$ of continuous maps to itself with $T(f \circ g) = T(f) \circ T(g)$. Then there is a homeomorphism $h : \mathbb R \to \mathbb R$ with $T(f) = h \circ f \circ h^{-1}$ for all $f$.'
+  lean:
+    status: open
+- id: chessboard
+  place: 'Try king'
+  claim: 'Let $m, n \ge 2$. In the game of `covered-point` the cop has a winning strategy on the graph with the vertices $\{1..m\} \times \{1..n\}$ in which different $(i, j)$ and $(k, l)$ are adjacent if $|i - k| \le 1$ and $|j - l| \le 1$. The cop has none on the graph in which they are adjacent if $|i - k| + |j - l| = 1$.'
+  lean:
+    status: open
+- id: inside-each-other
+  place: 'Try inside'
+  claim: 'Let $G, H$ be finite simple graphs with injective maps $G \to H$ and $H \to G$ that send adjacent vertices to adjacent vertices. Then $G$ and $H$ are isomorphic. There are infinite simple graphs $G, H$ with such injective maps that are not isomorphic.'
+  lean:
+    status: open

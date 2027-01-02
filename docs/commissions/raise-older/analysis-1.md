@@ -29,9 +29,16 @@ This lane holds the tool folders `ana-near`, `ana-deriv`, `ana-line`, `ana-serie
 
 ## Third
 
-- `dev.ana.cont.extreme.fastest-kilometre` (7) What does a closed interval give?
-- `dev.ana.cont.injective-monotone.first-arrivals` (2) When can a function be undone?
-- `dev.ana.series.stirling.pack-of-cards` (2) How is a sum compared with an integral?
-- `dev.ana.rates.swing.the-shadow-of-a-wheel` (1) Why does nearly everything swing in the same way?
+These belong to the core of a first degree, so they are counted as 9.
+
+- `dev.ana.cont.extreme.fastest-kilometre` (9) What does a closed interval give? *Now 7.*
+- `dev.ana.cont.injective-monotone.first-arrivals` (9) When can a function be undone? *Now 2.*
+- `dev.ana.rates.swing.the-shadow-of-a-wheel` (9) Why does nearly everything swing in the same way? *Now 1.*
+- `dev.ana.series.stirling.pack-of-cards` (9) How is a sum compared with an integral? *Now 2.*
+
+## Last
+
+No other reading of the plan rests on these, now or later, and they are not in the core.
+
 - `dev.ana.cont.continuous-at-irrationals.marks-everywhere` (0) How bad can a function be?
 - `dev.ana.tauberian.methods.doubling-for-ever` (0) How far can a divergent series be summed?

@@ -21,9 +21,11 @@ This lane holds the tool folders `lin-spaces`, `lin-bases`, `lin-dimension`, `li
 
 - `dev.lin.systems.how-many-solutions` (30) How many solutions does a system of linear equations have?
 - `dev.lin.bases.matrix.two-tables` (13) What does a matrix know about a map?
+- `dev.lin.pivot.unique.same-form` (10) Why does every road lead to the same reduced matrix? *Counted as 10: 3 now, 63 when the plan is written.*
 
 ## Third
 
-- `dev.lin.pivot.unique.same-form` (3) Why does every road lead to the same reduced matrix?
-- `dev.lin.pivot.lu.factorisation` (0) When is elimination a factorisation?
-- `dev.lin.systems.obstruction.no-solution` (0) What prevents a system from being solvable?
+These belong to the core of a first degree, so they are counted as 9.
+
+- `dev.lin.pivot.lu.factorisation` (9) When is elimination a factorisation? *Now 0.*
+- `dev.lin.systems.obstruction.no-solution` (9) What prevents a system from being solvable? *Now 0.*

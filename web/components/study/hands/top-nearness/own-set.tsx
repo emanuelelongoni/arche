@@ -114,7 +114,7 @@ function Fourteen({ a }: { a: Pieces }) {
         <p className="big">{many === 14 ? "Fourteen different sets. No set in any space gives more." : `${many} different sets.`}</p>
         <p>
           {many === 14 ? (
-            "Take something away again, and see which two become one."
+            "Take one of its pieces away again. Do two sets become one?"
           ) : twice < 0 ? (
             "The seven on one side are different, but one of them is the swap of another."
           ) : (

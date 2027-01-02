@@ -101,7 +101,7 @@ The same inclusion is used twice. For $U$ it says that the second outside contai
 
 For a set $A$ that is not open we can begin one step later, because $oA$ is open. So $ooooA = ooA$, whatever $A$ is, and from the first outside on at most three different sets come up.
 
-And when is $oooA = oA$? We know $oA \subseteq oooA$ for every $A$. The set $oooA$ is open, and $oA$ is the largest open set that misses $A$. So *the two are equal exactly if no point of $A$ lies in the third outside of $A$.* A single number lies in its own third outside. The fractions do not, although they aren't an open set: their outsides are empty, the whole line, empty.
+And when is $oooA = oA$? We know $oA \subseteq oooA$ for every $A$. The set $oooA$ is open, and $oA$ is the largest open set that misses $A$. So the two are equal exactly if no point of $A$ is outside $ooA$. That means: *the third outside is the first exactly if every point of $A$ touches the second outside of $A$.* For a single number the second outside is empty, and nothing touches the empty set. For the fractions it is the whole line, so they pass the test, although they aren't an open set.
 
 :::recall third
 This was your guess. That the set is open is enough, but it is not necessary. Does your guess allow the fractions?
@@ -174,10 +174,12 @@ So let $A$ consist of the numbers between $0$ and $1$, those between $1$ and $2$
 [^seven]: ![seven]
   The seven sets that are bounded, all different. The dotted piece has only fractions. The other seven are their swaps, and these are not bounded.
 
+So fourteen is reached on the line, by two intervals with a slit between them, a single number, and the fractions of an interval.
+
 ::drills game
 
 :::recall guess
-This was your guess. "Infinitely many" is right as soon as touching twice can bring more than touching once. This never happens in a space, but it can happen elsewhere.
+This was your guess. In a space it is never infinitely many, and one reason is that touching twice brings no more there than touching once. Where it does bring more, there can be infinitely many.
 :::
 
 ## What makes it a space
@@ -245,7 +247,7 @@ A map $f : X \to Y$ between spaces is continuous if and only if the following ho
 :::pause
 For the converse, suppose that $f$ keeps touching in this sense, and let $V$ be an open set of $Y$. We want to show that the points sent into $V$ form an open set. To which set $A$ should one apply the assumption?
 +++
-To the set $A$ of all points that are *not* sent into $V$. The set $f(A)$ is what $V$ misses.
+To the set $A$ of all points that are *not* sent into $V$. Then $V$ misses $f(A)$.
 :::
 
 Let $A$ consist of all points that are not sent into $V$, and let $x$ be a point that is. Then $V$ is an open set around $f(x)$ that misses $f(A)$, so $f(x)$ does not touch $f(A)$. By assumption $x$ does not touch $A$. So $x$ has a neighbourhood without points of $A$, and that means that all its points are sent into $V$. The set of the points sent into $V$ is a neighbourhood of each of its points, so it is open.
@@ -265,7 +267,7 @@ A continuous function $f$ on the real line has the property $f(x + y) = f(x) + f
 From the rule $f(0) = 0$ and $f(-x) = -f(x)$, and $f$ of a sum of $n$ equal numbers is $n$ times the value of one of them. So $n f(\tfrac mn) = f(m) = 5m$, and $f(q) = 5q$ for every fraction $q$. The function $5x$ is continuous too, and it agrees with $f$ on a dense set. So $f(x) = 5x$ for all $x$, and $f(\sqrt2) = 5\sqrt2$.
 :::
 
-One value and a rule on sums [determine the whole function][^additive], because the fractions touch everything.
+One value and a rule on sums [determine the whole function][^additive], because every number touches the set of the fractions.
 
 [^additive]: It is enough that $f$ is continuous at one point. [What happens without any continuity](/read/dev.ana.cont.continuous-at-irrationals.marks-everywhere).
 
@@ -351,13 +353,15 @@ The proof works for each $Y$ in which any two different points lie in two open s
 :::
 
 :::write subgroup proof | The closure of a subgroup
-A set $H$ of real numbers contains $0$, with $x$ also $-x$, and with $x$ and $y$ also $x + y$. Show that its closure has the same three properties. Use no intervals, but only that for each number $a$ the maps $x \mapsto x + a$ and $x \mapsto -x$ are continuous.
+A set $H$ of real numbers contains $0$, with $x$ also $-x$, and with $x$ and $y$ also $x + y$. Show that its closure has the same three properties. Use no intervals, but only that for each number $a$ the maps $x \mapsto x + a$ and $x \mapsto -x$ are continuous. Then suppose that $H$ contains positive numbers as small as you like. What is its closure now?
 +++
 The closure $\overline H$ contains $H$, so it contains $0$. Let $x$ touch $H$. The map $t \mapsto -t$ is continuous, so $-x$ touches the set of all $-h$ with $h \in H$, and this set is $H$.
 
 For sums one would like to add two points of the closure at once, but only one of them may move. So one goes in two steps. Let $h \in H$. The map $t \mapsto t + h$ is continuous and sends $H$ into $H$. So for each $x$ in $\overline H$ also $x + h$ is in $\overline H$. Now fix $x$ in $\overline H$. We have just seen that the map $t \mapsto x + t$ sends $H$ into $\overline H$. If $y$ touches $H$, then $x + y$ touches a subset of $\overline H$. So it touches $\overline H$, and since $\overline H$ is closed, $x + y$ lies in it.
 
 No interval was used. So the same proof works for every group that is also a space, if taking inverses is continuous and so are the products with a fixed element, from the left and from the right.
+
+If $H$ contains positive numbers as small as you like, its closure is the whole line. Take any open interval, and let $h$ be a positive number in $H$ that is smaller than the length of the interval. All integer multiples of $h$ are in $H$, and they follow each other in steps of $h$, so one of them lies in the interval. So every open interval contains a number of $H$.
 :::
 
 :::write boundary proof | The boundary of a boundary

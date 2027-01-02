@@ -140,5 +140,5 @@ for w, (x, y) in places.items():
         u, v = places[w[:-1]]
         out = -1 if w[-1] == "a" else 1
         parts += [arrow((u, v), (x, y), gap=15), bow((x, y), (u, v), 18 * out, gap=15, c="x"), T((u + x) / 2 - 9 * out, (v + y) / 2 + 2, it(w[-1]), size=13)]
-    parts.append(T(x, y + 5, it(w)) if w else T(x, y + 5, "empty", size=13))
+    parts.append(T(x, y + 5, it(w)) if w else T(x, y + 10, "empty", size=13))
 write("texts", 178, parts)

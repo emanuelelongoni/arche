@@ -17,7 +17,7 @@ test("a lamp for the quiz needs a third state, and a rule builds its lamp or not
   await expect(lamp).toContainText("The first press wins.");
 
   const rule = plate(page, "Can you repair the game");
-  await expect(rule).toContainText("No lamp carries out this rule.");
+  await expect(rule).toContainText("No lamp with three different buttons carries out this rule.");
   await expect(rule).toContainText("These three presses end in r or in p.");
   await press(rule, "first r, then p: p", "first r, then p: s", "first p, then r: p", "first p, then r: s");
   await expect(rule).toContainText("You are two changes away from the game");

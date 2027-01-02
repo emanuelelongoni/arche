@@ -28,6 +28,8 @@ If this is true of both states, then neither button ever changes anything, and t
 So there must be a state to which no button leads. It means that nobody has pressed yet.
 :::
 
+Two states are not enough. A state to which some button leads may not change any more. So the two buttons can differ only at a state to which no button leads, and from there they lead to two different states. That makes three.
+
 With a third state the quiz is easy. [From *dark*, red leads to red and blue leads to blue][^buzzer]. Nothing leads back to dark, and in red and in blue both buttons do nothing.
 
 [^buzzer]: ![buzzer]
@@ -82,7 +84,7 @@ It remembers what has been done so far: red first, or blue first, or nothing. So
 
 Does this lamp obey the rule? Start in the state $u$. First $f$ and then $g$ lead to $g \circ (f \circ u)$. The button $g \circ f$ leads to $(g \circ f) \circ u$. These are equal, because the brackets do not matter. From dark, both ways lead to $g \circ f$. And different buttons do different things, for in the dark they already part.
 
-> A rule that names one button for every two can be carried out by a lamp with different buttons exactly if the brackets do not matter.
+> A rule that names one button for every two can be carried out by a lamp in which different buttons do different things exactly if the brackets do not matter.
 
 ::live cat-products/own-rule
 
@@ -91,8 +93,6 @@ Only one thing is special in this lamp, the dark. Let us give it a name too. Add
 ## Arrows with two ends
 
 A button leads from the states of a lamp to the states of the same lamp. Most maps lead from one set to another, for example from words to letters, if each word goes to its first letter, and from letters to numbers, if each letter goes to its place in the alphabet. These two can be done one after the other, but only in this order. So for maps in general one has to say where each of them begins and where it ends. And each set needs its own map that does nothing.
-
-Let us keep only what the lamps have taught us.
 
 :::atom cat.products.arrows | Categories
 A *category* consists of *objects* and of *arrows*, also called *morphisms*, each from one object to one object. We write $f : A \to B$ if $f$ goes from $A$ to $B$. Moreover
@@ -110,7 +110,9 @@ and $1_B \circ f = f = f \circ 1_A$ for every $f : A \to B$.
 [^brackets]: ![brackets]
   Whichever bow one takes, one has done first $f$, then $g$, then $h$. The law is called *associativity*.
 
-All [sets][^sets] with all maps between them form a category. But the definition does not say what an object is made of, nor what an arrow does. It only says which arrow does the work of two. Samuel Eilenberg and Saunders Mac Lane introduced categories in 1945.
+All [sets][^sets] with all maps between them form a category. But the definition does not say what an object is made of, nor what an arrow does. It only says which arrow does the work of two. Samuel Eilenberg and Saunders Mac Lane [introduced categories in 1945][^paper].
+
+[^paper]: In their paper "General theory of natural equivalences".
 
 [^sets]: All sets together [do not form a set](/atom/cat.size.russell). So we speak of "the objects" and do not ask for a set of them.
 
@@ -174,7 +176,7 @@ Let some objects be given, and for each a set. For any objects $A$ and $B$ let i
 Then the objects form a category, with the allowed maps as arrows. An arrow is a map together with its two objects, so the same map between other objects is another arrow.
 :::
 
-The second check takes one line. For homomorphisms of groups it is
+The second check takes one line. For homomorphisms of groups, the maps with $f(xy) = f(x)f(y)$, it is
 
 $$\begin{aligned} g(f(xy)) &= g(f(x)f(y)) \\ &= g(f(x))\,g(f(y)) , \end{aligned}$$
 
@@ -211,7 +213,7 @@ $$b_{i1}a_{1j} + b_{i2}a_{2j} + \cdots + b_{in}a_{nj} .$$
 
 There is no choice. Put in $1$ at place $j$ and $0$ elsewhere, and out of a table comes its column $j$. So column $j$ of $BA$ is what $B$ makes of column $j$ of $A$. This gives the formula, and it shows that different tables of the same shape do different things. The table found in this way is right for every other column too, since tables turn sums into sums and multiples into multiples.
 
-So the numbers $1, 2, 3, \dots$ are the objects of a category, with tables as arrows. With the formula the law about brackets is a page full of sums. Now it costs nothing.
+So the numbers $1, 2, 3, \dots$ are the objects of a category, with tables as arrows. With the formula the law about brackets is a calculation with double sums. Now it costs nothing.
 
 :::write whole-proof proof | The laws for tables, without a sum
 Two tables of the same shape that do the same work are equal, and for tables $A : m \to n$ and $B : n \to p$ the table $BA$ does the work of first $A$, then $B$. Use only this, and the table $I_n$ that leaves every column of $n$ numbers as it is. Prove that $C(BA) = (CB)A$ for $C : p \to q$, and that $I_nA = A = AI_m$. Say each time what comes out for a column that is put in.
@@ -221,7 +223,7 @@ Let $v$ be a column of $m$ numbers. The table $C(BA)$ first does the work of $BA
 $I_nA$ makes $Av$ and then leaves it as it is. $AI_m$ leaves $v$ as it is and then makes $Av$. So both do the work of $A$, and have its shape.
 :::
 
-Tables of the same shape could also be multiplied entry by entry. There too the brackets do not matter, and the table full of ones changes nothing. So the tables with two rows and two columns, as arrows from one object to itself, are like the switch and the alarm: one list of arrows, and two categories. But entry by entry does not say how many eggs one needs.
+Tables of the same shape could also be multiplied entry by entry. There too the brackets do not matter, and the table full of ones changes nothing. So the tables with two rows and two columns, as arrows from one object to itself, also belong to two categories. Here even the arrow that does nothing is another one each time. But entry by entry does not say how many eggs one needs.
 
 ::drills tables
 
@@ -282,7 +284,9 @@ These are the laws of a category, and nothing else.
 
 > In a category let the arrows that end at each object form a set. Then every arrow $f : A \to B$ is a map, from the set of arrows that end at $A$ to the set of arrows that end at $B$. Composites become composites of maps, identities become identity maps, and different arrows from $A$ to $B$ become different maps.
 
-So nobody chose the two laws by taste. Arrows that form sets obey them exactly if they can be read as maps. *And what an arrow moves is always at hand: the arrows before it.* For a group this is [Cayley's theorem](/read/dev.grp.actions.regular.two-translations). Carried further, the same idea is the *Yoneda lemma*.
+So nobody chose the two laws by taste. Arrows that form sets obey them exactly if they can be read as maps. *And what an arrow moves is always at hand: the arrows before it.*
+
+For a group this is [Cayley's theorem](/read/dev.grp.actions.regular.two-translations). Carried further, the same idea is the [*Yoneda lemma*](/read/dev.cat.natural.power-maps.a-rule-for-everyone).
 
 :::pause
 Can one of the three equations be spared? Take two different arrows $1$ and $a$ from one object to itself. Compose them first by the rule $x \circ y = x$, and then by the rule $x \circ y = y$. Which equation fails each time, and what do the buttons of the lamp do?
@@ -292,7 +296,7 @@ With $x \circ y = x$ only the second equation fails: $1 \circ a = 1$. Each butto
 With $x \circ y = y$ only the third fails: $a \circ 1 = 1$. No button does anything, and so $a$ and $1$ do the same.
 :::
 
-None can be spared. Each of these two rules breaks one of the last two equations and no other. And rock, paper, scissors, with a button $1$ added, breaks only the first.
+None can be spared. The rule $x \circ y = x$ breaks only the second equation, and $x \circ y = y$ only the third. And rock, paper, scissors, with a button $1$ added, breaks only the first.
 
 What becomes of an order? Take the divisors of $6$, with an arrow from $a$ to $b$ if $a$ divides $b$. Over $b$ stand the arrows that end at $b$, one for each divisor of $b$. So [$2$ becomes $\{1, 2\}$, and $6$ becomes $\{1, 2, 3, 6\}$][^divisors]. And the arrow from $2$ to $6$ sends each divisor of $2$ to itself, as a divisor of $6$. The arrow that seemed to move nothing has become the map that puts one set into the other.
 
@@ -330,7 +334,7 @@ So for equations one may think of elements in every category, even where there a
 **The delete key.** Would finite sets be enough too? Take a keyboard with the letters $a$ and $b$ and a delete key $d$. [Its states are the texts on the screen][^texts], of any length. A letter adds itself at the end. Delete takes the last letter away, and does nothing if there is none. So $d \circ a = 1$ and $d \circ b = 1$: each letter can be taken back at once. But first delete and then $a$ turns $bb$ into $ba$.
 
 [^texts]: ![texts]
-  Each letter leads up to a longer text. Delete, in red, leads back down.
+  Each letter leads up to a longer text. Delete, in red, leads back down. On the empty text it does nothing.
 
 A real telephone has room for only so much.
 
@@ -354,7 +358,7 @@ Take the positive whole numbers, with an arrow from $a$ to $b$ if $a$ divides $b
 (For sets it is true. If $B$ is not empty, send all of $A$ to one element of $B$. If $B$ is empty, the empty map leads from $B$ to $A$.)
 :::
 
-This is the border. The theorem speaks of arrows that are given, and of when they are equal. It does not say that an arrow *exists*. Among the arrows over $2$ and over $3$ there are maps as well, but no arrow of the category belongs to them.
+This is the border. The theorem speaks of arrows that are given, and of when they are equal. It does not say that an arrow *exists*. Take divisibility again, now for all positive whole numbers. No arrow leads from $2$ to $3$, and none from $3$ to $2$. There are maps between the set of arrows over $2$ and the set of arrows over $3$, but no arrow of the category belongs to them.
 
 ::drills transfer
 

@@ -79,7 +79,7 @@ export default function OwnRule() {
           </div>
           {bad.length ? (
             <>
-              <p className="big">No lamp carries out this rule.</p>
+              <p className="big">No lamp with three different buttons carries out this rule.</p>
               <p>
                 {fails(rule, three) ? `These three presses end in ${NAMES[one]} or in ${NAMES[two]}.` : "These three presses agree. Others do not."} Of the 27 ways to press three buttons, {bad.length} {bad.length === 1 ? "goes" : "go"} wrong.{" "}
                 {!fails(rule, three) && (

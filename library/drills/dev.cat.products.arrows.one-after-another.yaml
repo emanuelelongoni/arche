@@ -280,24 +280,21 @@ piles:
     question: In how many ways can one say what the composites are, so that a category results? In each case all objects
       and arrows are listed, and it is known which arrows are the identities.
     rows:
-    - One object, with the arrows $1$ and $a$
+    - 'Two objects $X$ and $Y$, with $1_X$, $1_Y$, an arrow $a : X \to X$ and an arrow $f : X \to Y$'
     - Two objects $X$ and $Y$, with $1_X$, $1_Y$ and two arrows from $X$ to $Y$
     - 'Two objects $X$ and $Y$, with $1_X$, $1_Y$, an arrow $f : X \to Y$ and an arrow $g : Y \to X$'
     answer:
     - 2
     - 1
     - 1
-    explanation: In the first case $a \circ a$ can be $1$ or $a$, and both work. In the second case every two arrows that
+    explanation: In the first case $f \circ a$ must be $f$, the only arrow from $X$ to $Y$. But $a \circ a$
+      can be $1_X$ or $a$, and both work. In the second case every two arrows that
       can be composed contain an identity, so nothing is left to choose. In the third case $g \circ f$ goes from $X$ to
       $X$, and the only such arrow is $1_X$. In the same way $f \circ g = 1_Y$.
     lean:
-      status: certified
-      path: lean/Arche/Drills/Items/OneAfterAnother.lean
-      declaration: Arche.Drills.Items.OneAfterAnother.how_many_completions
-      scope: 'The composition laws that satisfy the laws of a category, for the listed objects, arrows and identities, are
-        counted: 2, 1 and 1. In the first case a∘a can be 1 and can be a; in the second any two arrows that can be composed
-        contain an identity; in the third g∘f = 1_X and f∘g = 1_Y always. The counts are for one set of names of the objects
-        and arrows; that other names change nothing is not stated.'
+      status: open
+      scope: The first row is new. Arche.Drills.Items.OneAfterAnother.how_many_completions proves the second and the third row, and
+        for the first row only the case of one object with the arrows 1 and a.
 - name: transfer
   title: Of all maps, and of all arrows?
   show: 1

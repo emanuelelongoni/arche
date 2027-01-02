@@ -182,7 +182,7 @@ This was your guess. "Infinitely many" is right as soon as touching twice can br
 
 ## What makes it a space
 
-What did we use? Write $cA$ for the set of all points that touch $A$. We needed three things: that $A \subseteq cA$, that $A \subseteq B$ gives $cA \subseteq cB$, and that $ccA = cA$. [Everything about outsides follows from these three][^operator].
+What did we use? Write $cA$ for the set of all points that touch $A$. We needed three things: that $A \subseteq cA$, that $A \subseteq B$ gives $cA \subseteq cB$, and that $ccA = cA$. [What we have found about outsides so far follows from these three][^operator].
 
 [^operator]: Call a set open if its swap $F$ has $cF = F$, and let $oA = scA$. Then $oA$ is open by the third property and misses $A$ by the first. If $W$ is open and misses $A$, then $A \subseteq sW$, so $cA \subseteq csW = sW$ by the second, and $W \subseteq oA$. So $oA$ is the largest open set that misses $A$, and nothing else was used.
 
@@ -276,6 +276,19 @@ You can measure an unknown number $x$ as exactly as you like, but never without 
 [^confirm]: Every $x$ in $U$ has an open interval around it that lies in $U$. [Which properties can be confirmed by measuring?](/read/dev.top.sierpinski.restore.two-point-maps)
 
 When does a measurement show that the statement is *false*? When the interval around $x$ contains no number of $U$. This is possible for the numbers in $oU$. So let $oU$ stand for "no". Two noes are not always a yes. The statement "$x$ is not $1$" can never be refuted, because every open interval contains numbers other than $1$. So its "no" is the empty set, and its "no, no" is the whole line, with the number $1$, for which the statement is false.
+
+Here "no, no" goes wrong at one number only. It can go wrong at nearly all numbers between $0$ and $1$. Write all fractions between them in a row, $\tfrac12, \tfrac13, \tfrac23, \tfrac14, \tfrac34$ and so on, with growing denominators. Put an open interval of length $\tfrac1{2000}$ around the first one, an interval of length $\tfrac1{4000}$ around the second, and go on like this, each time with half the length. All the lengths together make $\tfrac1{1000}$. Now a number $x$ between $0$ and $1$ is chosen at random, and somebody says: "It lies in one of these intervals." If this is true, a good enough measurement shows it.
+
+:::pause
+You bet against it. How good is your bet? And if you have won, which measurement shows it?
++++
+The chance that $x$ lies in one of the intervals is at most the sum of their lengths, and that is $\tfrac1{1000}$. So you win with a chance of at least $\tfrac{999}{1000}$. To show it, a measurement must leave no number of these intervals possible. But each open interval around $x$ contains fractions between $0$ and $1$, and each of these lies in its own interval. So there is no such measurement.
+:::
+
+*You will hardly ever lose this bet, and no measurement will ever show that you have won.* The intervals cover at most a thousandth of the way from $0$ to $1$, but every measurement leaves some fraction possible, and each fraction has its interval. If you lose, a measurement can show it. So between $0$ and $1$ [the "no" is empty, and "no, no" is everything][^bet].
+
+[^bet]: ![bet]
+  The set $U$ of the bet and its three outsides, among the numbers between $0$ and $1$. Here the lengths make $\tfrac1{10}$ together and not $\tfrac1{1000}$, or one would see nothing. Most of the intervals are too short for the eye even so.
 
 *But three noes are always one no.* This is $oooU = oU$.
 

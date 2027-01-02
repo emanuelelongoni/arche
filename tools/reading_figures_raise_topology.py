@@ -103,6 +103,20 @@ with Fig("between", 182) as f:
     f.text(x, 173, "_x_"); f.text(20, t - 6, "_t_")
     f.text(232, F(232) - 9, "_f_"); f.text(232, G(232) - 9, "_g_")
 
+# Small open intervals around all fractions between 0 and 1, of total length 1/10, to scale, and the three outsides.
+with Fig("bet", 168) as f:
+    X = lambda t: 50 + 196 * t
+    fractions = [(p, q) for q in range(2, 40) for p in range(1, q) if math.gcd(p, q) == 1]
+    for i, name in enumerate(("_U_", "1st", "2nd", "3rd")):
+        y = 18 + 36 * i
+        f.text(20, y + 5, name, size=14)
+        number_line(f, X, y, [I(0, 1)] if i == 2 else [], 0, 1)
+    for n, (p, q) in enumerate(fractions[:12], 1):
+        w = .1 / 2 ** n
+        f.raw(f'<rect class="a" x="{X(p / q - w / 2):.2f}" y="13" width="{196 * w:.2f}" height="10"/>')
+    for t in (0, 1):
+        f.text(X(t), 154, str(t))
+
 # Measurements that decide whether x > 0, and one that does not.
 with Fig("silent", 104) as f:
     X = lambda u: 128 + 50 * u

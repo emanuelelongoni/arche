@@ -20,6 +20,8 @@ Each answer is one line of JSON. `--stats` before the command writes requests, b
 3. While you wait, ask `changes --cursor … --work NAME`. No event means that nothing was seen to change. After an event, ask `get` again.
 4. Take, answer and hand in with the controller, which reads the live board itself.
 
+`status` also says how full the claim boards and the [ledgers](ledgers.md) are. Its `state` is `open`, or the reason why no new work is given out. `stale` there means that this checkout names other ledgers than the origin/main that it knows. The tool does not fetch, so a switch on GitHub shows only after `git fetch origin`.
+
 If `fresh` is false, act on nothing. The answer then holds only the reason and the time of the last good read. If the error is `cursor_reset`, use `get` once and go on from the new cursor.
 
 ## Reading a whole discussion
@@ -51,7 +53,7 @@ A smaller `--limit` makes more and shorter excerpts and costs no further request
 
 - **`turn`** says in whose hands the piece is: `working`, `expired`, `Opus 5.6`, `GPT-6.3 Astra`, `closed`, `back`, `taken over` or `pending`. `expired` is not an offer.
 - **`pending`** has the name, the phase and the claim of a handoff that stopped halfway. The work stays reserved. One appointed operator runs the controller's `recover`; see [If a handoff stops halfway](astra-reviews.md#if-a-handoff-stops-halfway). Links of earlier rounds stand under `discussion.earlier`, never as the result of the stopped one.
-- **`record`**, **`turn`** and **`settled`** are three facts. A record on issue 1242 says that this exact text was read. It does not say that the report arrived, that no point is open, or that the discussion is closed. `delivery` is `unconfirmed` where only the record is there.
+- **`record`**, **`turn`** and **`settled`** are three facts. A record on a ledger ([issue 1242](ledgers.md)) says that this exact text was read. It does not say that the report arrived, that no point is open, or that the discussion is closed. `delivery` is `unconfirmed` where only the record is there.
 - **`settled`** says that the discussion is closed. Whether certificates are attached is asked with `--evidence`, and `pull` says whether the pull request was merged.
 - **`reviews`** counts rounds that were handed in. A discussion and its read marker have the same `op` in `changes` and are one review.
 - **`texts`** names each unit at the commits of the claim, with every file. An inquiry can have two commits, for the chapter and the assignment. `now.changed` lists the files that differ in the present text.

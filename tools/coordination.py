@@ -39,6 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import astra  # noqa: E402
 import astra_acceptance  # noqa: E402
 import astra_work as w  # noqa: E402
+import ledgers  # noqa: E402
 from board_snapshot import instant  # noqa: E402
 
 REPO = "emanuelelongoni/arche"  # fixed here: no variable of the environment can point this tool elsewhere
@@ -195,7 +196,7 @@ READ = re.compile(r"([A-Za-z0-9][\w.-]*), round \d+: read, (see |the report foll
 
 
 def tracked():
-    return (*w.BOARDS, astra.LEDGER)
+    return (*w.BOARDS, *astra.LEDGERS)
 
 
 def text_time(when):
@@ -222,6 +223,11 @@ def kept(issue, row):
         claim = w.CLAIM.search(body) if astra.ours(row) else None
         text = claim[0] if claim else body.strip() if body.strip() in ("/arche pause", "/arche resume") else ""
     elif astra.ours(row):
+        if issue in astra.LEDGERS:
+            try:
+                astra.marks_in(row)
+            except RuntimeError as error:
+                raise Refusal("inconsistent", f"{error}. The controller cannot read it either.", "after_refresh") from None
         text = "\n".join(m[0] for pattern in (astra.RECORD, astra.SAME) for m in pattern.finditer(body))
     return dict(n=issue, c=row["created_at"], u=row["updated_at"], d=digest(row), t=text,
                 a=row["author_association"], l=row["user"]["login"], **meaning(row))
@@ -595,7 +601,9 @@ def within(boards):
     """Run functions of the controller on our copy: no request, no write, only reads of Git, and GitHub's clock."""
     if astra.REPO != REPO:
         raise Refusal("forbidden", "GITHUB_REPOSITORY names another repository.", "never")
-    ours = {(astra, "comments"): boards.rows, (astra, "gh"): no_write, (astra, "git"): git, (astra, "shown"): shown,
+    ours = {(astra, "comments"): boards.rows,
+            (astra, "history"): lambda n: list(boards.rows(n)), (astra, "count"): lambda n: len(list(boards.rows(n))),
+            (astra, "gh"): no_write, (astra, "git"): git, (astra, "shown"): shown,
             (w, "now"): lambda: boards.hub.date}
     before = {(place, name): getattr(place, name) for place, name in ours}
     for (place, name), value in ours.items():
@@ -728,6 +736,7 @@ def status(hub, waiting=None, after=0, full=False):
         mine = [dict(name=c["name"], kind=c["kind"], round=c.get("round", 1), hours=round(w.age(c), 1), comment=c["comment"])
                 for c in claims if side and turns.get(c["comment"]) == side and c["comment"] > after]
     out = dict(envelope(boards), paused=said["paused"], board=said["board"], remaining=said["remaining"],
+               ledger=said["ledger"], state=said["state"], reason=said["reason"], capacity=said["capacity"],
                pending=said["pending"][:SHOWN], turns=dict(collections.Counter(turns.values())),
                resume=[r["name"] for r in said["resume"]],
                conflicts=[dict(type="claim_deleted", name=c["name"], url=c["url"]) for c in lost_claims(boards, claims)][:SHOWN])
@@ -771,6 +780,9 @@ def odd(claim):
         assignment_sha=claim.get("assignment_sha") is None or bool(SHA.fullmatch(str(claim["assignment_sha"]))),
         start=claim.get("start") is None or bool(BRANCH.fullmatch(str(claim["start"]))),
         lane=claim.get("lane") is None or bool(NAME.fullmatch(str(claim["lane"]))),
+        trail=isinstance(claim.get("trail", []), list) and all(
+            isinstance(t, dict) and t.keys() == {"on", "said"} and type(t["on"]) is int and t["on"] > 0
+            and LINK.fullmatch(str(t["said"])) for t in claim.get("trail", [])),
         left=all(isinstance(x, str) and re.fullmatch(r"[\w./#:'-]+", x) for x in claim.get("left") or []))
     return [k for k, fine in good.items() if not fine]
 
@@ -808,6 +820,9 @@ class Task:
         place = claim.get("place")
         self.pull = pull_request(hub, boards, place) if place and place not in tracked() else None
         self.records = boards.records()
+        late = ledgers.behind()
+        if late:
+            self.gap(f"Records may be missing: {late}.")
 
     def gap(self, text):
         if text not in self.gaps:
@@ -953,7 +968,8 @@ def get(hub, name, evidence=False):
             raise Refusal("inconsistent", f"The claim has fields that the controller does not write: {', '.join(wrong)}.",
                           "after_refresh", link=claim["url"])
         chain = rounds(claim, claims)
-        said = [c["said"] for c in chain if c.get("said") and LINK.fullmatch(str(c["said"]))]
+        said = [s for c in chain for s in (c.get("said"), *(t["said"] for t in reversed(c.get("trail", []))))
+                if s and LINK.fullmatch(str(s))]
         current = claim.get("said") if claim["state"] == "done" and turn != "pending" else None
         conflicts = [dict(type="claim_deleted", url=c["url"]) for c in lost]
         conflicts += [dict(type="same_name", url=c["url"]) for c in others]
@@ -1012,7 +1028,7 @@ def changes(hub, cursor=None, work=None, limit=SHOWN, full=False):
 def concerns(hub, boards, claims, work):
     """Whether an event touches this piece: its claims, its pull request, or a branch that it reads or writes."""
     chain = [c for c in claims if c["name"] == work]
-    places = {c.get("place") for c in chain} - {None, *tracked()}
+    places = ({c.get("place") for c in chain} | {t["on"] for c in chain for t in c.get("trail", [])}) - {None, *tracked()}
     refs = {f"comment:{c['comment']}" for c in chain} | {f"comment:{i}" for i, c in boards.state["gone"].items() if c["name"] == work}
     branches = {c["start"] for c in chain if "start" in c} | {w.branch_of(work)}
     for number in places:
@@ -1077,8 +1093,12 @@ def discussion(hub, name):
     if not claim:
         raise Refusal("not_found", "No claim has this name.", "never", True)
     chain = rounds(claim, claims)
-    places = list(dict.fromkeys(c["place"] for c in reversed(chain) if type(c.get("place")) is int))
-    linked = {int(LINK.fullmatch(c["said"])[1]) for c in chain if c.get("said") and LINK.fullmatch(str(c["said"]))}
+    if any("trail" in odd(c) for c in chain):
+        raise Refusal("inconsistent", "The claim does not say clearly where the discussion was before.", "after_refresh", link=claim["url"])
+    trail = [t for c in reversed(chain) for t in c.get("trail", [])]
+    places = list(dict.fromkeys([t["on"] for t in trail] + [c["place"] for c in reversed(chain) if type(c.get("place")) is int]))
+    links = [c.get("said") for c in chain] + [t["said"] for t in trail]
+    linked = {int(LINK.fullmatch(s)[1]) for s in links if s and LINK.fullmatch(str(s))}
     named = re.compile(rf"(?<![\w.-]){re.escape(claim['name'])}(?![\w-]|\.\w)")
     marks = tuple(f"<!-- arche-op {c['comment']}-" for c in chain)
     ids = {c["comment"] for c in claims}
@@ -1289,11 +1309,15 @@ def schemas():
         "on": number, "was": either(number, sha), "work": name, "op": text, "round": number,
         "state": {"enum": ["working", "done", "back"]}, "turn": {"enum": [w.OPUS, w.ASTRA, w.CLOSED, w.PENDING]}, "phase": phase,
         "branch": text, "sha": sha, "withdrawn": flag, "same_text": flag})
+    occupied = listed(shape({"issue": number, "active": flag, "comments": number, "free": number},
+                            {"reserved": number, "margin": number, "open_to_new_work": number}))
+    room = shape({"limit": number, "boards": occupied, "ledgers": occupied})
     who = {"ref": text, "author": text, "at": text}
     more_who = {"edited": when, "deleted": flag}
     answers = {
         "status": (shape({}, {"waiting": {"enum": ["opus", "astra"]}, "after": number, "full": flag}), shape(
-            {**base, "paused": flag, "board": number, "remaining": number, "pending": listed(waiting, SHOWN),
+            {**base, "paused": flag, "board": number, "remaining": number, "ledger": number, "reason": text,
+             "state": {"enum": ["blocked", "stale", "paused", "full", "waiting", "empty", "open"]}, "capacity": either(room, none), "pending": listed(waiting, SHOWN),
              "turns": shape({}, {t: number for t in turns}), "resume": listed(name), "conflicts": listed(conflict, SHOWN)},
             {"more_pending": number, "next_after": either(number, none), "waiting": listed(shape(
                 {"name": name, "kind": text, "round": number, "hours": {"type": "number"}, "comment": number}), SHOWN)})),

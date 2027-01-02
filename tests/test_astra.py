@@ -53,10 +53,12 @@ def github(monkeypatch):
     def gh(path, body=None):
         issue = int(path.split("/")[1])
         some = said.setdefault(issue, [])
+        if path.count("/") == 1:
+            return {"comments": len(some)}
         if body is None:
             page = int(path.rsplit("=", 1)[1])
             return some[(page - 1) * 100:page * 100]
-        some.append({"body": body["body"], "author_association": "NONE", "user": {"login": "github-actions[bot]"},
+        some.append({"id": sum(map(len, said.values())) + 1, "body": body["body"], "author_association": "NONE", "user": {"login": "github-actions[bot]"},
                      "html_url": f"https://x/{issue}#{len(some)}"})
         return some[-1]
     monkeypatch.setattr(astra, "gh", gh)

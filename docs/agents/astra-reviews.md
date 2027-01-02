@@ -4,6 +4,8 @@ Astra has two jobs, by the owner's word of 25 December 2026: it writes the Lean 
 
 `tools/astra_work.py` works out what is missing from the repository and gives each session a piece that no other session has. New claims go to [issue 3191](https://github.com/emanuelelongoni/arche/issues/3191). The dispatcher also reads every claim on [issue 1686](https://github.com/emanuelelongoni/arche/issues/1686), which reached GitHub’s comment limit. The record on [issue 1242](https://github.com/emanuelelongoni/arche/issues/1242) includes a fingerprint of the exact text, so a text that changes later comes back. `python3 tools/astra_work.py board` shows who has what and what is left. `python3 tools/astra.py queue` lists the texts to review.
 
+The issue with the review evidence can fill too: [ledgers.md](ledgers.md) says how much room is left, what stops first, and how the owner opens a successor.
+
 When a board fills, append the new issue number to `BOARDS` in `tools/astra_work.py` and keep the earlier issues open. Existing claims retain their original comment IDs. Refresh the controller from main before resuming, keep your current piece and check for a posted report before retrying an interrupted handoff.
 
 The order, after the answers that wait for Astra: first the texts that the [plan](astra-batch/plan.json) wants read soon, under `first` (`pull:<number>` there stands for all texts of an open pull request); what an earlier session left behind; the pieces that no program can find, under `asked`; then certificates and reviews in turns, both beginning with the open pull requests that are not drafts: those under `pulls_first` in its order, then those with the label `astra-first`, then the oldest first. A pull request that proves what our texts take on trust, or that a release waits for, gets the label from its writer: `gh api repos/emanuelelongoni/arche/issues/<number>/labels -f "labels[]=astra-first"`. A merged text that an open pull request changes is read only there, in its newer form. Certificates after that: open claims of pages and drills, then proofs before the witnesses of false statements before solutions of exercises, first the statements that most others need, and last a further proof of a statement that has a certificate already. Reviews after that: what is not in `main` yet comes first; readings, treatises, subjects, pages, inquiries and designs before drills and atoms.
@@ -111,7 +113,7 @@ A piece that comes back has the same name and a higher round. Opus 5.6 has answe
 
 ## Whose turn it is
 
-Reports and answers go to the pull request in question, or to issue 1242 for reviews of merged texts. A certificate report without a pull request and its replies go to the current board. The first line names the piece and round, followed by **Next: Opus 5.6**, **Next: GPT-6.3 Astra** or **Settled**. The tool updates the original claim with the same information, even when it lives on an earlier board. Only the tool writes these lines.
+Reports and answers go to the pull request in question, or to the active ledger (issue 1242) for reviews of merged texts. If a discussion began on an earlier ledger, its next comment begins with a link to the last one there. A certificate report without a pull request and its replies go to the current board. The first line names the piece and round, followed by **Next: Opus 5.6**, **Next: GPT-6.3 Astra** or **Settled**. The tool updates the original claim with the same information, even when it lives on an earlier board. Only the tool writes these lines.
 
 A piece ends when Astra settles it. The writer closes it (`--close`) only where nothing is left to check: a certificate was accepted, or the report had no finding. If the two still disagree after four rounds, the question goes to the owner in three sentences.
 
@@ -271,7 +273,7 @@ Keep the local report until you have checked the result.
 The claim temporarily stores the public report and delivery details before publication.
 A claim with `state=done` and `turn=handoff pending` still reserves the work. Neither side should answer it.
 Recovery checks all pages for the same claim comment ID, phase and step. It reuses matching posts, and can recreate missing ones, so investigate intentional deletions before recovery.
-The discussion precedes its review records on #1242. The final turn changes after delivery.
+The discussion precedes its review records on the ledger. The claim names both destinations before anything is written there. If the ledger changed in between, `recover` looks on all of them first, and only then writes to the active one. The final turn changes after delivery.
 
 Claude Code's access to GitHub puts its attribution at the very end of a comment, behind the hidden records, and moves it
 there if the text holds it already. The tool therefore takes one attribution off the end of a report before it stores the

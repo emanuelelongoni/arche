@@ -85,6 +85,8 @@ def github(monkeypatch):
                         some.remove(c) if method == "DELETE" else c.update(body)
             return None
         some = said.setdefault(int(parts[1]), [])
+        if len(parts) == 2:
+            return {"comments": len(some)}
         if body is None:
             page = int(path.rsplit("=", 1)[1])
             return some[(page - 1) * 100:page * 100]

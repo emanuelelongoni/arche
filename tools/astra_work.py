@@ -44,6 +44,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import astra  # noqa: E402
+import ledgers  # noqa: E402
 
 # Append a new issue when the current one fills. Earlier claims can still change turns in place.
 BOARDS = (1686, 3191)
@@ -867,7 +868,13 @@ def note_same(library, read, _, same):
     for number, _, tree, units in library.pulls:
         found = astra.unchanged(tree, library.bases[number], units, read, same)
         if found:
-            astra.note_same(number, tree, found)
+            try:
+                astra.note_same(number, tree, found)
+            except ledgers.Stop as full:
+                if full.state != "full":
+                    raise
+                print(full)  # certificates go on; `admit` gives out no review
+                return count
         count += len(found)
     return count
 
@@ -909,6 +916,8 @@ def next_piece(kind, wait, lane=None, *, selector=None):
             claim = choose(kind, claims, library, todo, records, lane)
         if claim and claim["kind"] == "certify":
             certificate_identity(claim, library, claims)
+        if claim:
+            ledgers.admit(claim, claims, BOARDS, BOARD)
         return claim
 
     for _ in range(6):
@@ -919,7 +928,10 @@ def next_piece(kind, wait, lane=None, *, selector=None):
             time.sleep(300)
             claim = pick()
         if not claim:
-            open_ones = [c["name"] for c in board() if c.get("turn") == OPUS]
+            claims = board()
+            state, reason, _ = ledgers.situation(claims, BOARDS, BOARD, left=0, read=False)
+            print(f"State: {state}{reason and ', ' + reason}")
+            open_ones = [c["name"] for c in claims if c.get("turn") == OPUS]
             print("Nothing is left to take now." + (f" {len(open_ones)} pieces wait for an answer of {OPUS}." if open_ones else ""))
             return 0
         claim.update(state="working", at=now().isoformat(timespec="seconds"))
@@ -937,6 +949,9 @@ def next_piece(kind, wait, lane=None, *, selector=None):
     if claim.get("round", 1) > 1:
         print(f"Round {claim['round']}. The answer to your report: {claim['said']}\n"
               f"Read the whole discussion there: gh api --paginate 'repos/{astra.REPO}/issues/{claim['place']}/comments?per_page=100'\n")
+        if claim.get("trail"):
+            print("It began elsewhere. Read these places too: " + ", ".join(f"#{t['on']} ({t['said']})" for t in claim["trail"])
+                  + f"\nAll of it at once: python3 tools/coordination.py read discussion:{claim['name']} --all\n")
     if claim["kind"] == "review":
         last = {r["unit"]: r["sha"] for r in astra.records()[0]}
         for unit in claim["units"]:
@@ -1068,18 +1083,54 @@ def heading(claim, turn):
         "Settled.**" if turn == CLOSED else f"Next: {turn}.**")
 
 
+def family(issue):
+    """(the issues among which a continued discussion may lie, the one of them that takes new comments)"""
+    for some, active in ((astra.LEDGERS, astra.LEDGER), (BOARDS, BOARD)):
+        if issue in some:
+            return some, active
+    return (issue,), issue
+
+
+def leave(claim):
+    """The claim keeps where its last word stands, so that all of the discussion can still be found from a new place."""
+    said, trail = claim.get("said"), claim.get("trail", [])
+    if said and all(t["said"] != said for t in trail):
+        on = re.search(r"/(?:issues|pull)/(\d+)#", said)  # `place` can have moved on without a trail before 30 December 2026
+        claim["trail"] = [*trail, {"on": int(on[1]) if on else claim["place"], "said": said}]
+
+
+def move(claim, place):
+    """Let the discussion go on elsewhere."""
+    if claim.get("said") and claim.get("place") not in (None, place) and "from" not in claim["pending"]:
+        leave(claim)
+        claim["pending"]["from"] = claim["said"]
+    claim["place"] = place
+
+
 def start_handoff(before, claim, turn, text, *, marks=(), certificate=None):
-    """The existing claim holds the complete recoverable intent until the last PATCH."""
-    if claim["kind"] == "review" and claim.get("place", astra.LEDGER) != astra.LEDGER:
-        claim["place"] = writers(claim) or astra.LEDGER
-    if claim.get("place") in BOARDS:
-        claim["place"] = BOARD
-    claim.setdefault("place", astra.LEDGER if claim["kind"] == "review" else BOARD)
+    """The existing claim holds the complete recoverable intent until the last PATCH.
+
+    It names the destination of every step before that step is tried: `place` for the discussion, `pending.ledger` for the
+    records, and in the certificate the pull request that gets a notice.
+    """
+    ledgers.follow_main()
+    place = claim.get("place", astra.LEDGER if claim["kind"] == "review" else BOARD)
+    if claim["kind"] == "review" and place not in astra.LEDGERS:
+        place = writers(claim) or astra.LEDGER
+    place = family(place)[1]
     body = astra.quiet(text).replace("<!--", "&lt;!--").replace("\r\n", "\n").strip()
     phase = "answer" if before["state"] == "done" else "report"
     pending = dict(turn=turn, phase=phase, marks=list(marks), certificate=certificate,
                    digest=hashlib.sha256(body.encode()).hexdigest())
+    if claim["kind"] == "review":
+        pending["ledger"] = astra.LEDGER
     claim.update(state="done", turn=PENDING, pending=pending, at=now().isoformat(timespec="seconds"))
+    move(claim, place)
+    needs = defaultdict(int, {} if certificate and certificate["open"] else {place: 1})
+    needs[astra.LEDGER] += bool(marks)
+    if certificate and certificate["home"]:
+        needs[certificate["home"]] += 1
+    ledgers.fits(needs)
     visible = f"{pending_line(claim)}\n\n{body}"
     if len(written(claim, visible)) > 65000:
         sys.exit("astra: shorten the report to fit its recovery record")
@@ -1094,25 +1145,57 @@ def deliver(claim, *, retry):
     """Recover from the durable claim, including when a POST succeeded but its reply was lost."""
     op = claim["pending"]
     raw = pending_report(claim)
+    if op.get("ledger", astra.LEDGERS[0]) not in astra.LEDGERS:
+        raise ledgers.Stop("blocked", f"{claim['name']} was to be delivered to #{op['ledger']}, which is not among the ledgers "
+                           f"{astra.LEDGERS}. An issue that was active once has to stay listed: docs/agents/ledgers.md")
+    stored = raw
     key = f"{claim['comment']}-{op['phase']}"
     final = dict(claim, turn=op["turn"])
     del final["pending"]
     head = heading(final, final["turn"])
 
+    def pin(step, issue):
+        """Name the new destination in the claim before anything is written there."""
+        pending_report(claim)
+        if step == "discussion":
+            move(claim, issue)
+            final.update({k: claim[k] for k in ("place", "trail") if k in claim})
+        if issue in astra.LEDGERS:
+            op["ledger"] = issue
+        update(claim, f"{pending_line(claim)}\n\n{stored}")
+
     def once(issue, step, text, *marks):
+        """The comment of this step: the one that is there, on whichever issue it was tried, or a new one."""
         marker = f"<!-- arche-op {key}-{step} -->"
+
+        def whole(link):
+            follows = f"This goes on from {link}\n\n" if link else ""
+            return "\n".join([text(follows).replace("<!--", "&lt;!--"), *marks, marker])
         # Look also at the first try: another writer may have delivered under this claim.
-        matches = [c for c in astra.comments(issue) if astra.ours(c) and marker in c["body"]]
-        expected = "\n".join([text.replace("<!--", "&lt;!--"), *marks, marker])
+        some, active = family(issue)
+        rows = {n: astra.history(n) for n in some}
+        matches = [c for n in some for c in rows[n] if astra.ours(c) and marker in c["body"]]
+        # Tried before a switch, it has no link to the place from which it moved since, or an earlier one.
+        links = {None, op.get("from"), *(t["said"] for t in claim.get("trail", []))}
         for c in matches:
-            if not arrived(c["body"], expected):
+            if not any(arrived(c["body"], whole(link)) for link in links):
                 sys.exit(f"astra: conflicting {step} for {key} at {c['html_url']}. Reconcile before continuing.")
         if matches:
             if len(matches) > 1:
                 print(f"Duplicate {step} for {key}. Using the earliest copy.")
-            return min(matches, key=lambda c: c["id"])["html_url"]
+            found = min(matches, key=lambda c: c["id"])
+            if step == "discussion":
+                final["place"] = next(n for n in some if found in rows[n])
+            return found["html_url"]
+        if len(rows[active]) >= ledgers.LIMIT:
+            raise ledgers.Stop("full", f"#{active} takes no more comments. {claim['name']} stays pending with its report. "
+                               "Recover it once the owner has opened a successor: docs/agents/ledgers.md")
+        if issue != active:
+            pin(step, active)
+            return once(active, step, text, *marks)  # look again: another recovery may have ended before this edit
         pending_report(claim)
-        return astra.comment(issue, text, *marks, marker)
+        follows = f"This goes on from {op['from']}\n\n" if op.get("from") else ""
+        return astra.comment(active, text(follows), *marks, marker)
 
     cert = op["certificate"]
     if cert and cert["open"]:
@@ -1138,16 +1221,18 @@ def deliver(claim, *, retry):
             if retry and astra.git("ls-remote", "origin", f"refs/heads/{branch}").split()[:1] != [cert["sha"]]:
                 sys.exit("astra: certificate branch moved before recovery")
             pull = astra.gh("pulls", {"title": cert["title"], "base": claim["start"], "head": branch, "body": body})
+        leave(final)
         final["place"] = pull["number"]
         raw = f"{cert['count']} certificates wait for their check. The report is at the top."
 
-    final["said"] = once(final["place"], "discussion", f"{head}\n\n{raw}\n")
+    final["said"] = once(final["place"], "discussion", lambda follows: f"{head}\n\n{follows}{raw}\n")
     if op["marks"]:
-        once(astra.LEDGER, "ledger", f"{claim['name']}, round {claim.get('round', 1)}: read, {final['said']}",
+        # Before 30 December 2026 the claim did not name the ledger: there was only the first one.
+        once(op.get("ledger", astra.LEDGERS[0]), "ledger", lambda _: f"{claim['name']}, round {claim.get('round', 1)}: read, {final['said']}",
              *op["marks"])
     if cert and cert["home"]:
         where = f"#{final['place']}" if cert["count"] else final["said"]
-        once(cert["home"], "notice", f"**{claim['name']}: for the writer of this pull request.** "
+        once(cert["home"], "notice", lambda _: f"**{claim['name']}: for the writer of this pull request.** "
              f"{cert['count']} certificates of {cert['author']} wait to be accepted, {len(claim['left'])} left out: "
              f"{where}. What to do: \"How a finished batch is accepted\" in docs/agents/astra-reviews.md on main.\n")
     pending_report(claim)
@@ -1157,6 +1242,7 @@ def deliver(claim, *, retry):
 
 
 def recover(name):
+    ledgers.follow_main()
     claims = board()
     pending = [c for c in claims if c["name"] == name and c.get("pending") and not followed(c, claims)]
     if len(pending) != 1:
@@ -1243,7 +1329,8 @@ def local_claims(claims):
 
 
 def status(claims):
-    return {"board": BOARD, "ledger": astra.LEDGER, "remaining": max(0, 2500 - claims.comment_count),
+    state, reason, room = ledgers.situation(claims, BOARDS, BOARD)
+    return {"state": state, "reason": reason, "capacity": room, "board": BOARD, "ledger": astra.LEDGER, "remaining": max(0, ledgers.LIMIT - claims.comment_count),
             "paused": claims.paused,
             "pending": [dict(name=c["name"], url=c["url"], phase=c["pending"]["phase"])
                         for c in claims if c.get("pending")],
@@ -1323,7 +1410,7 @@ def show_board(unit=None, lane=None):
         print(f"wait for {OPUS}, the longest first:")
         homes = {branch: number for number, branch, _, _ in library.pulls}
         for c in sorted(late, key=lambda c: c["at"]):
-            home = homes.get(c.get("start")) if c["kind"] == "certify" else c["place"] if c["place"] != astra.LEDGER else None
+            home = homes.get(c.get("start")) if c["kind"] == "certify" else c["place"] if c["place"] not in astra.LEDGERS else None
             print(f"  {age(c):5.1f} hours  {f'for #{home}' if home else 'merged text':12}  {c['name']}  {c.get('said', c['url'])}")
     counts, proofs = defaultdict(int), defaultdict(int)
     for (place, _, kind), *_ in uncertified(library, *taken(claims), everything=True):

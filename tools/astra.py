@@ -14,7 +14,7 @@ page of an atom, one file of drills, one family of drills, one story of the day 
 everything that belongs to it. `<kind>:<id>` names it: `reading:dev.grp.cosets.product-formula.size`,
 `page:grp.cosets.coset`, `drills:practise`, `family:squeeze`, `atom:grp.cosets.coset`.
 
-Nothing keeps a list by hand. Each review leaves a record on issue LEDGER with a fingerprint of the exact
+Nothing keeps a list by hand. Each review leaves a record on the issue LEDGER with a fingerprint of the exact
 text that was read. A unit is in the queue unless a record holds the fingerprint of its present text, so a
 review that failed, was cut short or was never asked for leaves its unit there, and so does a later change.
 The text is that of main, except where branch AHEAD has changed it: finished work waits there for the next
@@ -39,7 +39,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = os.environ.get("GITHUB_REPOSITORY", "emanuelelongoni/arche")
-LEDGER = 1242
+LEDGERS = (1242,)  # every issue that holds records, in the order in which they were opened; none is ever taken out
+LEDGER = 1242  # the one of them that takes new evidence. docs/agents/ledgers.md, before you change either
 AHEAD = "origin/claude/inquiry-uniform-fibres"
 MODEL = "gpt-6.3-astra"
 NAME = "GPT-6.3 Astra"
@@ -54,6 +55,7 @@ BOTS = {"github-actions[bot]", "chatgpt-codex-connector[bot]"}  # Codex in the c
 RECORD = re.compile(r"<!-- astra-record (\{.*?\}) -->")
 SAME = re.compile(r"<!-- astra-same (\{.*?\}) -->")
 WANTED = re.compile(r"<!-- astra-wanted (\[.*?\]) -->")
+MARK = re.compile(r"<!-- astra-(?:record|same|wanted)\b")
 TOGETHER = 6  # atoms in one review
 KINDS = {"reading": "library/developments", "treatise": "library/treatises", "subject": "library/subjects",
          "arc": "library/arcs", "atlas": "library/atlas", "inquiry": "library/inquiries",
@@ -274,24 +276,64 @@ def comments(issue):
         page += 1
 
 
+def count(issue):
+    """How many comments GitHub says there are."""
+    return gh(f"issues/{issue}")["comments"]
+
+
+def history(issue):
+    """All comments of an issue or pull request, oldest first, or an error: never a part that looks like the whole.
+
+    A comment deleted while the pages are read moves another one past the reader. Then the counts differ.
+    """
+    for _ in range(3):
+        before = count(issue)
+        found = {c["id"]: c for c in comments(issue)}
+        if before == len(found) == count(issue):
+            return [found[i] for i in sorted(found)]
+    said = f"#{issue} did not fit its count of comments in three reads"
+    if os.environ.get("ARCHE_GITHUB_STALE"):  # the desk shows old answers of different ages, and nothing may be written then
+        print(f"astra: {said}. Shown as it is.", file=sys.stderr)
+        return [found[i] for i in sorted(found)]
+    raise RuntimeError(f"{said}. Its history is incomplete, so nothing may rest on it")
+
+
 def ours(comment):
     return comment["author_association"] in TRUSTED or comment["user"]["login"] in BOTS
+
+
+def marks_in(comment):
+    """[("read", record), ("wanted", atoms), ("same", record)] in one comment of a ledger, if its writer counts."""
+    out = []
+    if ours(comment) and len(MARK.findall(comment["body"])) != sum(len(p.findall(comment["body"])) for p in (RECORD, WANTED, SAME)):
+        raise RuntimeError(f"a review record is cut off: {comment['html_url']}")
+    for kind, pattern in (("read", RECORD), ("wanted", WANTED), ("same", SAME)) if ours(comment) else ():
+        for found in pattern.findall(comment["body"]):
+            try:
+                value = json.loads(found)
+                if kind == "wanted" and not all(isinstance(u, str) for u in value) or kind != "wanted" and not (
+                        value["unit"] and value["text"] and value["sha"] and (kind == "read" or value["was"])):
+                    raise ValueError
+            except (KeyError, TypeError, ValueError):
+                raise RuntimeError(f"a review record cannot be read: {comment['html_url']}") from None
+            out.append((kind, value))
+    return out
 
 
 def ledger():
     """(what was read, which atoms a pull request asked for, which texts kept the mathematics of an earlier one).
 
-    From those who may write here and the workflow. A text that kept the mathematics of one that was read counts as read.
+    From those who may write here and the workflow, on all ledgers together, in the order of the comments. A text that
+    kept the mathematics of one that was read counts as read, also where the two records stand on different issues.
     """
     read, wanted, same = [], set(), []
-    for c in comments(LEDGER):
-        if ours(c):
-            for found in RECORD.findall(c["body"]):
-                read.append({**json.loads(found), "url": c["html_url"]})
-            for found in WANTED.findall(c["body"]):
-                wanted |= set(json.loads(found))
-            for found in SAME.findall(c["body"]):
-                same.append({**json.loads(found), "url": c["html_url"]})
+    said = sorted(((c, n) for n in LEDGERS for c in history(n)), key=lambda x: x[0]["id"])
+    for c, n in said:
+        for kind, found in marks_in(c):
+            if kind == "wanted":
+                wanted |= set(found)
+            else:
+                (read if kind == "read" else same).append({**found, "url": c["html_url"], "ledger": n})
     done, more = {(r["unit"], r["text"]) for r in read}, True
     while more:  # one change after another
         more = [s for s in same if (s["unit"], s["was"]) in done and (s["unit"], s["text"]) not in done]
@@ -404,13 +446,24 @@ def unchanged(tree, base, units, read, same):
     return out
 
 
+def to_ledger(*posts):
+    """Post these comments, each a tuple for `comment`, on the active ledger if there is room for all of them."""
+    import ledgers
+    ledgers.follow_main()
+    ledgers.fits_beside_work({LEDGER: len(posts)})
+    return [comment(LEDGER, *post) for post in posts]
+
+
 def note_same(number, tree, found):
     """Put on record that these texts of a pull request keep the mathematics of their earlier ones."""
+    posts = []
     for i in range(0, len(found), 60):  # a comment holds 65,536 characters
         some = found[i:i + 60]
-        comment(LEDGER, f"#{number} at `{tree.sha[:9]}` leaves the mathematics of these texts as it was:\n\n"
+        posts.append((f"#{number} at `{tree.sha[:9]}` leaves the mathematics of these texts as it was:\n\n"
                 + "\n".join(f"- `{u}`: {quiet(why)}" for u, _, why in some) + "\n",
-                *(same_mark(u, tree, old, why) for u, old, why in some))
+                *(same_mark(u, tree, old, why) for u, old, why in some)))
+    if posts:
+        to_ledger(*posts)
 
 
 def comment(issue, text, *marks):
@@ -574,10 +627,10 @@ def pull_units(number):
 def want(units, pr=None):
     """Mark the atoms among these units as asked for, so that the queue holds them. Returns how many."""
     atoms = [u for u in units if u.startswith("atom:")]
-    for i in range(0, len(atoms), 500):
-        some = atoms[i:i + 500]
-        comment(LEDGER, f"Asked for in #{pr}: {len(some)} atoms.\n" if pr else "Asked for.\n",
-                f"<!-- astra-wanted {json.dumps(some)} -->")
+    parts = [atoms[i:i + 500] for i in range(0, len(atoms), 500)]
+    if parts:
+        to_ledger(*((f"Asked for in #{pr}: {len(some)} atoms.\n" if pr else "Asked for.\n",
+                     f"<!-- astra-wanted {json.dumps(some)} -->") for some in parts))
     return len(atoms)
 
 
@@ -592,7 +645,7 @@ def api(args):
     place = args.pr or LEDGER
     if not args.dry_run:
         want(todo, args.pr)
-    spent, unread, stop = 0.0, [], ""
+    spent, unread, stop, closed = 0.0, [], "", ""
     for some in portions(todo):
         size = tokens(bundle(tree, some)) + 3000
         most = cost(size, MAX_OUTPUT, args.window)
@@ -602,6 +655,13 @@ def api(args):
             continue
         why = stop or (f"larger than {MAX_INPUT} tokens" if size > MAX_INPUT else
                        "this run has reached its limit" if spent + most > args.limit else "")
+        if not why:
+            import ledgers
+            try:  # before anything is paid: the record, the discussion of a merged text, and the word on what was not read
+                ledgers.follow_main()
+                ledgers.fits_beside_work({LEDGER: 1 if args.pr else 3})
+            except ledgers.Stop as full:
+                stop = why = closed = full.reason
         if not why:
             spent += most  # until the true cost is known; a failed review may have cost something too
             try:
@@ -622,7 +682,9 @@ def api(args):
     if args.dry_run:
         print(f"at most {spent:.2f} USD in all")
         return 0
-    if unread:
+    if unread and place == LEDGER and closed:
+        print(f"Nothing was written to #{LEDGER}: {closed}")
+    elif unread:
         comment(place, f"**Not read by {NAME}.** Once merged, these are in the queue for the next batch:\n\n"
                 + "\n".join(unread))
     elif args.pr and not todo:
@@ -698,8 +760,8 @@ def main(argv=None):
     if args.command == "mark":
         tree = Tree(args.sha)
         lines = [record(u, tree, way="earlier", review=args.note) for u in args.units]
-        print(comment(LEDGER, f"Read before this record was kept, at `{tree.sha[:9]}`. {quiet(args.note)}:\n\n"
-                      + "\n".join(f"- `{u}`" for u in args.units) + "\n", *lines))
+        print(*to_ledger((f"Read before this record was kept, at `{tree.sha[:9]}`. {quiet(args.note)}:\n\n"
+                      + "\n".join(f"- `{u}`" for u in args.units) + "\n", *lines)))
         return 0
 
     todo = queue(*present(args.ref, AHEAD if args.ref == "origin/main" else None), *records())

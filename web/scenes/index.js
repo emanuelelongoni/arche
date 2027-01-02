@@ -19,6 +19,7 @@ const SCENES = {
   zero: () => import("./zero.js"),
   groups: () => import("./groups.js"),
   linear: () => import("./linear.js"),
+  rings: () => import("./rings.js"),
   best: () => import("./best.js"),
   lists: () => import("./lists.js"),
 };

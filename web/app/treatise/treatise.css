@@ -433,6 +433,12 @@
   --k: #FF8A5C;
   --ff: Ysabeau,sans-serif;
 }
+.treatise[data-style=rings] {
+  --b: #0B474E;
+  --c: #F3F5E7;
+  --k: #FFC72E;
+  --ff: Hanken,sans-serif;
+}
 .treatise[data-style=halves] {
   --b: #F08A4B;
   --c: #1D0F2B;
@@ -494,6 +500,9 @@
   background: none;
 }
 .treatise:is([data-style="waves"], [data-style="primes"], [data-style="bells"], [data-style="squares"], [data-style="roots"], [data-style="lists"], [data-style="linear"]) .top {
+  --sign: var(--c);
+}
+.treatise[data-style="rings"] .top {
   --sign: var(--c);
 }
 .treatise .pin {

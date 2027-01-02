@@ -20,22 +20,16 @@ Now wire the lamp for a quiz, where *the first press wins*. After one press, a s
 
 :::pause
 Red and blue alone are not enough. Why not, however one wires them? And what could a third state be good for?
-+++
-Look at a state to which some button leads. It was made by a press, so no press may change it any more.
-
-If this is true of both states, then neither button ever changes anything, and the two do the same. If it is true of only one state, then both buttons lead to it from everywhere, and again they do the same.
-
-So there must be a state to which no button leads. It means that nobody has pressed yet.
 :::
 
-Two states are not enough. A state to which some button leads may not change any more. So the two buttons can differ only at a state to which no button leads, and from there they lead to two different states. That makes three.
+Two states are not enough. A state to which some button leads may not change any more. So the two buttons can differ only at a state to which no button leads, and from there they lead to two different states. That makes three, and the third one means that nobody has pressed yet.
 
 With a third state the quiz is easy. [From *dark*, red leads to red and blue leads to blue][^buzzer]. Nothing leads back to dark, and in red and in blue both buttons do nothing.
 
 [^buzzer]: ![buzzer]
   The lamp for the quiz.
 
-Both of our lamps obey a rule. It says which one button does the work of two, pressed one after the other. Can every such rule be built, if one may take as many states as one likes?
+Both of our lamps obey a rule. It says which one button does the work of two, pressed one after the other. Can every such rule be built with buttons that all do different things, if one may take as many states as one likes?
 
 :::write guess line
 Whatever it is that is done, "first this, then that" should obey some rules. Guess one or two of them in one line.
@@ -66,7 +60,7 @@ $$h \circ (g \circ f) = (h \circ g) \circ f .$$
 The brackets must not matter. You wrote:
 :::
 
-Two other guesses are tempting. That the order of two presses does not matter? It does in the quiz, which can be built, and it does not [in this game][^game], which cannot. That each press can be undone? In the quiz no press leads back to dark.
+Two other guesses are tempting. That the order of two presses does not matter? It does in the quiz, which can be built, and it does not [in this game][^game], which cannot be built with three different buttons. That each press can be undone? In the quiz no press leads back to dark.
 
 [^game]: So the law about brackets does not follow from $x \circ y = y \circ x$ and $x \circ x = x$. [How one shows such a thing in general](/read/dev.alg.laws.derivation.rock-scissors-paper).
 
@@ -284,9 +278,9 @@ These are the laws of a category, and nothing else.
 
 > In a category let the arrows that end at each object form a set. Then every arrow $f : A \to B$ is a map, from the set of arrows that end at $A$ to the set of arrows that end at $B$. Composites become composites of maps, identities become identity maps, and different arrows from $A$ to $B$ become different maps.
 
-So nobody chose the two laws by taste. Arrows that form sets obey them exactly if they can be read as maps. *And what an arrow moves is always at hand: the arrows before it.*
+So nobody chose the two laws by taste. Arrows that form sets obey them exactly if they can be read as maps in this way: composites as composites, identities as identity maps, and different arrows from $A$ to $B$ as different maps. *And what an arrow moves is always at hand: the arrows before it.*
 
-For a group this is [Cayley's theorem](/read/dev.grp.actions.regular.two-translations). Carried further, the same idea is the [*Yoneda lemma*](/read/dev.cat.natural.power-maps.a-rule-for-everyone).
+That the elements of a group can be read as maps in this way is [Cayley's theorem](/read/dev.grp.actions.regular.two-translations). Carried further, the same idea is the [*Yoneda lemma*](/read/dev.cat.natural.power-maps.a-rule-for-everyone).
 
 :::pause
 Can one of the three equations be spared? Take two different arrows $1$ and $a$ from one object to itself. Compose them first by the rule $x \circ y = x$, and then by the rule $x \circ y = y$. Which equation fails each time, and what do the buttons of the lamp do?
@@ -369,7 +363,7 @@ One question of this kind is asked everywhere. When does an arrow have another o
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- To find out whether a rule can be true of maps, do any three things one after the other, and set the brackets in two ways.
+- To find out whether a rule can be true of maps that are all different, set the brackets in two ways for every three things done one after the other.
 - If nothing is there to be moved, let the arrows move the arrows before them. A state is what has been done so far.
 - To see that the laws hold, look for something that the arrows move: composites one after the other, identities not at all, and different arrows from $A$ to $B$ differently. For sets with structure, check only that identities and composites are allowed.
 - An order says whether one gets from $A$ to $B$. A category says in which ways, and which ways are the same.

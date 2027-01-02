@@ -1,0 +1,90 @@
+.face[data-face="signs"] {
+  --ground: #86f2c6;
+  --ink: #35093b;
+}
+.signs {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2px solid var(--ink);
+}
+.signs > div {
+  --go: 0.55s cubic-bezier(0.2, 0.75, 0.1, 1);
+  position: absolute;
+  box-sizing: border-box;
+  overflow: hidden;
+  box-shadow: inset -1px -1px 0 var(--ink), inset 1px 1px 0 var(--ink);
+  transition: left var(--go), top var(--go), width var(--go), height var(--go), background 0.2s, color 0.2s;
+}
+.face .signs button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  transition: width var(--go), height var(--go);
+}
+.face .signs :focus-visible {
+  outline-offset: -5px;
+}
+.signs svg {
+  display: block;
+  overflow: visible;
+  fill: currentColor;
+  transition: width var(--go), height var(--go);
+}
+.signs > .is-open {
+  background: var(--ink);
+  color: var(--ground);
+}
+@media (hover: hover) {
+  .signs > div:not(.is-open):hover {
+    background: var(--ink);
+    color: var(--ground);
+  }
+}
+.signs ul {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: signs-come 0.35s 0.2s backwards;
+}
+@keyframes signs-come {
+  from {
+    opacity: 0;
+  }
+}
+.signs li a {
+  display: block;
+  padding: 12px 22px 12px 4px;
+  font: 400 24px / 1.15 var(--serif);
+}
+.signs li a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+@media (max-width: 699px) {
+  .signs ul {
+    justify-content: flex-start;
+    height: auto;
+  }
+  .signs li a {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 3px 12px;
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signs :is(div, button, svg, ul) {
+    transition: none;
+    animation: none;
+  }
+}

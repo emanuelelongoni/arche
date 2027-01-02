@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
 import type { Hinge as Titles } from "../../lib/faces/data";
 import { onWidth, useData } from "./parts";
 import "./hinge.css";
@@ -62,7 +62,8 @@ export default function Hinge() {
   const [room, measure] = useState<{ letter: number; wide: number; many: number } | null>(null);
   const focus = useRef<string | null>(null);
 
-  useEffect(() => {
+  // A layout effect, since only its clean-up comes before the elements leave the page.
+  useLayoutEffect(() => {
     if (!all?.size || !got?.words.length) return;
     let here = true;
     const look = () => {

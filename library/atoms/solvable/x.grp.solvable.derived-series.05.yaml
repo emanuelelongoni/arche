@@ -16,3 +16,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The question uses the derived series and the derived length $d$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: It speaks of a solvable group and its abelian series.

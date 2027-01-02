@@ -1,0 +1,28 @@
+id: x.logic.machines.fraction-lists
+kind: problem
+cluster: logic-machines
+status: draft
+title: Three lists of fractions
+gist: Find lists that take a maximum and a difference, and read one that is given.
+body: |-
+  Start each list with $2^a3^b$, where $a,b\in\mathbb N$.
+
+  (a) Where does the list $\frac56,\frac52,\frac53$ stop?
+
+  (b) Find a list that stops at $5^{|a-b|}$.
+
+  (c) In which order must the fractions $\frac12$ and $\frac56$ stand if the list is to stop at $3^{b-a}5^a$ for all $a\le b$? What does the other order give?
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.machines.fractions
+  capability: read
+  reason: The questions ask where a list of fractions stops and which order of $\frac12$ and $\frac56$ gives a prescribed final number, so the rule of repeatedly multiplying by the first admissible fraction is needed.
+exercises:
+- atom: logic.machines.fractions
+  capability: apply
+cue: named
+difficulty:
+- notation

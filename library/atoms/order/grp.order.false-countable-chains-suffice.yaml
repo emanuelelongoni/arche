@@ -12,3 +12,13 @@ source:
   last: 531
 references:
 - grp.order.bourbaki-witt
+requires:
+- atom: grp.order.bourbaki-witt
+  capability: state
+  reason: The claim modifies the hypothesis of the fixed-point theorem of Bourbaki and Witt, so its exact statement about chains and suprema is needed for comparison.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The weakening restricts the hypothesis to countable chains, finite or countably infinite, so the definition of a chain is needed.
+- atom: grp.order.supremum
+  capability: read
+  reason: The claim requires only that these countable chains have suprema, so the definition of a supremum is what that requirement means.

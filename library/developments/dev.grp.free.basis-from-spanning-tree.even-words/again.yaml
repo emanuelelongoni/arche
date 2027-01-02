@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Shortening is not enough
+  ask: Why can words obey a relation, although no product of two of them is shorter than one of them?
+  say: A word in the middle of a product can be eaten from both sides, one half by each neighbour. For $ba^{-1} \cdot ab \cdot b^{-2}$ this happens to $ab$. It is enough if each word has a letter that survives in every product in which no word stands beside its own inverse.
+- part: A plan of the subgroup
+  ask: How does one see a subgroup $H$ of a free group as a picture?
+  say: The cosets $Hg$ are the points, and from $Hg$ the letter $x$ leads to $Hgx$. The words of $H$ are those that lead from $H$ back to $H$. At each point there is only one step for each letter and each inverse, so a walk that never turns back at once reads a reduced word.
+- part: A tree costs nothing
+  ask: How does one find generators of $H$ from a spanning tree?
+  say: 'For each arrow outside the tree, from $p$ to $q$ with the letter $x$, take $t_p x t_q^{-1}$: in the tree to $p$, along the arrow, and in the tree back. If one walks a word of $H$ and writes down the generator of each arrow outside the tree that is used, or its inverse if the arrow is walked backwards, one gets the word as a product.'
+- part: Nobody reaches the middle
+  ask: Why do the generators from a spanning tree obey no relation?
+  say: Take a product of at least one generator or inverse, in which the generator of an arrow never stands beside its own inverse. It is read by a walk that takes the arrows outside the tree in turn and travels between them directly in the tree. Such a way in the tree never turns back at once. A step in the tree and a step outside it use different arrows. And two steps outside the tree that follow each other are not the same arrow forwards and backwards. So the walk reads a reduced word with at least one letter, and this is not $e$.
+- part: Three points
+  ask: How does one see on the plan whether a word lies in $H$, and how that $H$ is not normal?
+  say: Walk the word from the point $H$ and see whether it leads back there. Here $a$ is in $H$, since it leads from $1$ to $1$. But $bab^{-1}$ leads from $1$ to $2$, to $3$, and stays at $3$, so it is not in $H$, and $H$ is not normal.
+- part: Why a tree?
+  ask: What does the proof gain when the words $t_p$ come from a tree, and what can go wrong with other representatives?
+  say: In a tree each beginning of a chosen word is a chosen word. So for an arrow outside the tree nothing cancels in $t_p x t_q^{-1}$, for otherwise the arrow would be in the tree. The letter in the middle survives. With other representatives one still gets generators, but they can obey a relation, as $a^{-2}$ and $a^4$ do for $\langle a^2 \rangle$.

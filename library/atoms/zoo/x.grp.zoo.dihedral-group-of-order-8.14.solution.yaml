@@ -19,11 +19,11 @@ source:
 solves: x.grp.zoo.dihedral-group-of-order-8.14
 techniques:
 - atom: tech.count-elements-by-order
-  citation: '[[tech.count-elements-by-order]] (the count of involutions inside and outside $\langle a
-    \rangle$), [[tech.take-an-outside-element-and-find-its-relations]].'
+  citation: '[[tech.count-elements-by-order]] (the count of involutions inside and outside $\langle a \rangle$),
+    [[tech.take-an-outside-element-and-find-its-relations]].'
 - atom: tech.take-an-outside-element-and-find-its-relations
-  citation: '[[tech.count-elements-by-order]] (the count of involutions inside and outside $\langle a
-    \rangle$), [[tech.take-an-outside-element-and-find-its-relations]].'
+  citation: '[[tech.count-elements-by-order]] (the count of involutions inside and outside $\langle a \rangle$),
+    [[tech.take-an-outside-element-and-find-its-relations]].'
 references:
 - grp.classification.order-8
 - grp.pgroups.order-p-cubed
@@ -31,11 +31,40 @@ references:
 - grp.zoo.q8
 - tech.count-elements-by-order
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The set of the $x$ with $x^2=e$ contains $e$ and is closed under products and inverses, so the subgroup tests make it a subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The resulting subgroup has $6$ elements, and $6$ does not divide $8$, which Lagrange's theorem forbids.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since $a$ has order $4$, the theorem gives $\langle a\rangle=\lbrace e,a,a^2,a^3\rbrace$ with four elements.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: An element of order $8$ would make $G$ cyclic, and cyclic groups are abelian, contradicting the earlier conclusion.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality gives that $b a b^{-1}$ lies in $\langle a\rangle$.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: The conjugate $b a b^{-1}$ has the same order $4$ as $a$, so it is $a$ or $a^{-1}$.
+- atom: grp.zoo.d4-recognition
+  capability: apply
+  reason: With $a$ of order $4$ and $b$ outside $\langle a\rangle$ satisfying $bab^{-1} = a^{-1}$, this lemma gives the isomorphism $r^i s^j \mapsto a^i b^j$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Since $\langle a\rangle$ has index $2$, this theorem gives that it is normal in $G$.
 annotations:
   technique_note:
-  - '[[tech.count-elements-by-order]] (the count of involutions inside and outside $\langle a \rangle$),
-    [[tech.take-an-outside-element-and-find-its-relations]].'
+  - '[[tech.count-elements-by-order]] (the count of involutions inside and outside $\langle a \rangle$), [[tech.take-an-outside-element-and-find-its-relations]].'
   related_uses:
-  - The same steps with one element of order $2$ in place of five lead to $Q_8$ ([[grp.zoo.q8]]), and
-    the whole classification of groups of order $8$ runs this way ([[grp.classification.order-8]]); the
-    general move is used for groups of order $p^3$ in [[grp.pgroups.order-p-cubed]].
+  - The same steps with one element of order $2$ in place of five lead to $Q_8$ ([[grp.zoo.q8]]), and the whole
+    classification of groups of order $8$ runs this way ([[grp.classification.order-8]]); the general move is used
+    for groups of order $p^3$ in [[grp.pgroups.order-p-cubed]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B17.lean
+  declaration: Arche.Lessons.Sol.L8.B17.ex14
+  scope: Every group of order 8 with exactly five elements of order 2 is isomorphic to DihedralGroup 4, without
+    classifying groups of order 8. The isomorphism is stated as existing, not by its formula.

@@ -17,3 +17,13 @@ task:
   marking: judged
   form: example-hunt
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: All three parts ask for groups with composition series of a specified number or length.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) asks for a group that is not cyclic, and part (a) asks for one with exactly two composition series, so the reader needs cyclic groups.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (b) asks for a group of least possible order, so the reader needs the order of a group.

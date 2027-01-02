@@ -1,0 +1,53 @@
+id: x.fld.between.closures.solution
+kind: solution
+cluster: fld-between
+status: draft
+title: Everything, a square, itself
+gist: An infinite group has the whole group as its closure, the fourth power has the square in its closure, and
+  modulo p the step by one has a fixed field of degree p.
+body: |-
+  *The answer*
+
+  (a) The whole group $G$. (b) $\mathbb Q(x^2)$, and $\mathbb Q(x^2+x)$ itself. (c) The elements of $\mathbb F_p(x^p-x)$.
+
+  *The argument*
+
+  *Step 1.* The closure in (a) is $G$. The substitutions $x\mapsto2^nx$ with whole numbers $n$ are all different, so the group is infinite. By [[fld.between.eg-one-variable]] its closure is $G$.
+
+  *Step 2.* The closure of $\mathbb Q(x^4)$ is $\mathbb Q(x^2)$, and $\mathbb Q(x^2+x)$ is closed. An automorphism that fixes $x^4$ sends $x$ to $ux$ with $u\in\mathbb Q(x)$ and $u^4=1$. If $u^2\ne1$, then $u^2=-1$, and putting a suitable rational number for $x$ would give a rational square root of $-1$. So $u=\pm1$, and the group of $\mathbb Q(x^4)$ has the elements $x\mapsto\pm x$. By [[fld.between.closed-steps]] $L$ has degree $2$ over its fixed field, which contains $\mathbb Q(x^2)$. As $L$ has degree at most $2$ over $\mathbb Q(x^2)$, the two are equal. The substitution $x\mapsto-1-x$ has order $2$ and fixes $x^2+x$. The variable $x$ is a root of $X^2+X-(x^2+x)$. So by the same comparison of degrees $\mathbb Q(x^2+x)$ is the fixed field of a group with two elements, and it is closed.
+
+  *Step 3.* In (c) the fixed field is $\mathbb F_p(x^p-x)$. The substitution $x\mapsto x+1$ generates a group with $p$ elements. So $L$ has degree $p$ over the fixed field. The function $u=x^p-x$ is fixed, since $(x+1)^p-(x+1)=x^p-x$. The variable $x$ is a root of $X^p-X-u$, so $L$ has degree at most $p$ over $\mathbb F_p(u)$. The two fields are equal. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.between.closures
+requires:
+- atom: fld.between.eg-one-variable
+  capability: apply
+  reason: An infinite group of substitutions fixes only the constants.
+- atom: fld.between.closed-steps
+  capability: apply
+  reason: Finite groups are closed, with the order as the degree.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The closure in (a) is $G$.
+  title: An infinite group
+- id: s2
+  output: The closure of $\mathbb Q(x^4)$ is $\mathbb Q(x^2)$, and $\mathbb Q(x^2+x)$ is closed.
+  title: Two fields
+- id: s3
+  output: In (c) the fixed field is $\mathbb F_p(x^p-x)$.
+  title: One step modulo p
+lean:
+  path: lean/Arche/Lessons/Next/N3Between/Closures.lean
+  declaration: Arche.Lessons.Next.N3Between.Closures.closures
+  scope: 'Parts (a), (b) and (c), the last for every prime number p. The proof follows the three steps: infinitely
+    many substitutions 2^n x, the group of Q(x^4) from the fourth roots of 1 in Q(x), and the comparison of the
+    degree over the fixed field with the degree of a polynomial that has x as a root. The function f(x+1) is the
+    image of f under the automorphism that sends x to x+1.'

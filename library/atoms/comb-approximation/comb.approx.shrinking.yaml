@@ -1,0 +1,31 @@
+id: comb.approx.shrinking
+kind: statement
+cluster: comb-approximation
+status: draft
+title: What shrinks by a fixed share is soon gone
+gist: If each step covers at least the a-th part of what is open, then about a times the logarithm of the size is
+  enough. This judges two greedy rules at once.
+body: |-
+  (a) Let $n\ge1$ be an integer and $a$ a real number with $1\le a\le n$. A set of $n$ elements is covered step by step. Suppose that each step, as long as $r>0$ elements are not covered, covers at least $1$ and at least $\frac ra$ of them. Then all elements are covered after at most
+  $$a\Bigl(1+\ln\frac na\Bigr)$$
+  steps.
+
+  (b) Let $U$ be a set with $n\ge1$ elements that is the union of $k$ of the given sets, where $k$ is as small as possible. Then the greedy rule of [[comb.approx.set-cover]] chooses at most $k\bigl(1+\ln\frac nk\bigr)$ sets.
+
+  (c) Let $G$ be a graph with $n\ge1$ vertices in which every vertex has at least $\delta\ge0$ neighbours. Choose vertices one after the other. Each time take a vertex that, together with its neighbours, contains the most vertices that are neither chosen nor joined to a chosen one. Stop when there are no such vertices. The chosen vertices form a dominating set with at most $n\,\frac{1+\ln(\delta+1)}{\delta+1}$ elements.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: comb.approx.set-cover
+  capability: read
+  reason: The greedy rule for sets, to which part (b) is applied.
+relations:
+- relation: illuminates
+  target: comb.approx.set-cover
+  reason: The bound there is found by sharing prices among the elements. Here one looks only at how many elements
+    are left.
+- relation: illuminates
+  target: comb.probabilistic.alteration
+  reason: Part (c) gives the same bound, and a rule that finds the set.

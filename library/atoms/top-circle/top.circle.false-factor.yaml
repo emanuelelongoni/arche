@@ -1,0 +1,18 @@
+id: top.circle.false-factor
+kind: refuted-claim
+cluster: top-circle
+status: draft
+title: Is every map of the circle a rotation, if one looks coarsely enough?
+gist: It is claimed that the rotation with the same rotation number is always a factor of an orientation-preserving
+  homeomorphism of the circle.
+body: Let $F:\mathbb R\to\mathbb R$ be continuous and strictly increasing with $F(x+1)=F(x)+1$, and let $\rho=\rho(F)$.
+  Then there is a continuous nondecreasing function $h:\mathbb R\to\mathbb R$ with $h(x+1)=h(x)+1$ and $h(F(x))=h(x)+\rho$
+  for all $x$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.circle-maps.semiconjugacy
+  capability: read
+  reason: For an irrational rotation number the claim is true.

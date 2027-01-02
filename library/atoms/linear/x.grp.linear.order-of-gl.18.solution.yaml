@@ -29,9 +29,29 @@ techniques:
 references:
 - grp.linear.order-of-gl
 - tech.tabulate-and-guess
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The product formula starts from $|GL_n(\mathbb{F}_q)|=\prod_{i=0}^{n-1}(q^n-q^i)$ and turns it into $P_n(q)=\prod_{j=1}^n(1-q^{-j})$.
+- atom: ana.line.monotone
+  capability: apply
+  reason: Because $P_{n+1}(q)=P_n(q)(1-q^{-n-1})<P_n(q)$ and all terms stay above $0$, the sequence decreases and is bounded below, so it has a limit.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The fraction is obtained by dividing the number of invertible matrices by the total number $q^{n^2}$ of $n\times n$ matrices.
+- atom: ana.line.supremum
+  capability: apply
+  reason: The inequalities $P_\infty(2)\le P_3(2)$ and $P_\infty(q)\ge 1-1/q-1/q^2+1/q^5$ use that the limit of a decreasing sequence is at most its terms and at least any lower bound.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'
   related_uses:
-  - The fraction $|SL_n|/|GL_n| = 1/(q - 1)$ is the corresponding fraction for $SL_n$ inside $GL_n$; the
-    probability that two random elements of a group commute is the subject of Exercise 15.
+  - The fraction $|SL_n|/|GL_n| = 1/(q - 1)$ is the corresponding fraction for $SL_n$ inside $GL_n$; the probability
+    that two random elements of a group commute is the subject of Exercise 15.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B29.lean
+  declaration: Arche.Lessons.Sol.L4.B29.order18
+  scope: 'Proved: the fraction is the product over any finite field, the values for n=1..5 and 7 at q=2, strict
+    decrease with shrinking steps, a positive limit with the stated lower and upper bounds for every real q at least
+    2, and for q=2 the bounds 9/32 and 21/64 and the value 0.2888. Left out: the heuristic about the last column
+    as the main way to fail and the pentagonal number remark.'

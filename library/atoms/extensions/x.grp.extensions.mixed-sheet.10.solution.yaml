@@ -30,6 +30,22 @@ references:
 - tech.abelianise
 - tech.squeeze-by-coprime-divisibility
 - x.grp.extensions.burnside-normal-complement.12
+requires:
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: It gives $G' \le K_p$ from the fact that $G/K_p$ is abelian.
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: It supplies Step (1), including the assertion that $P$ is abelian under the hypothesis.
+- atom: grp.extensions.normal-p-complement
+  capability: apply
+  reason: Item 1 gives Step (2), and the definition gives that $p$ does not divide $|K_p|$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes $|G'|$ divide $|K_p|$ from $G' \le K_p$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The object $G'$ whose order is shown to have no prime divisor of $|G|$ is the derived subgroup.
 annotations:
   technique_note:
   - '[[tech.abelianise]]: an abelian quotient bounds $G''$ from above. [[tech.squeeze-by-coprime-divisibility]]

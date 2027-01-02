@@ -16,3 +16,22 @@ references:
 - grp.zoo.false-order-statistics-determine-the-group
 - grp.zoo.heisenberg-p-data-sheet
 - grp.zoo.heisenberg-p-exponent
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: It defines the Heisenberg group $H_3$ whose element orders and conjugacy classes are being compared.
+- atom: grp.zoo.heisenberg-p-exponent
+  capability: apply
+  reason: Its power formula yields one element of order $1$ and $26$ of order $3$ in $H_3$.
+- atom: grp.zoo.heisenberg-p-data-sheet
+  capability: apply
+  reason: It gives the non-commutativity of $H_3$ and its number of classes $3^2 + 3 - 1 = 11$.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: It identifies $C_3^3$, written $C_3 \times C_3 \times C_3$, as an elementary abelian group.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The example counts conjugacy classes, so conjugate elements and their classes are needed.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: Because $C_3^3$ is abelian, every element is central and so its class is a singleton, giving $27$ classes.

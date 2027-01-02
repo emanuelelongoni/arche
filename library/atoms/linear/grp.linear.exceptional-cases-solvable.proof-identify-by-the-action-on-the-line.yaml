@@ -89,8 +89,7 @@ annotations:
 requires:
 - atom: grp.linear.projective-line-coordinate-action
   capability: apply
-  reason: Embed each exceptional projective general linear group into the permutation group on its projective
-    line.
+  reason: Embed each exceptional projective general linear group into the permutation group on its projective line.
 - atom: grp.linear.pgl2-sharply-three-transitive
   capability: apply
   reason: Compare its order with the full symmetric group in the two small fields.
@@ -108,8 +107,8 @@ requires:
   reason: Use closure under subgroup, quotient and extension to prove and disprove solvability.
 - atom: grp.linear.sl-perfect
   capability: apply
-  reason: Use perfectness to exclude solvability outside the two exceptions and find the first derived term
-    in the order-forty-eight group.
+  reason: Use perfectness to exclude solvability outside the two exceptions and find the first derived term in the
+    order-forty-eight group.
 - atom: grp.zoo.sl2-f3-quaternion-subgroup
   capability: apply
   reason: Identify the order-eight derived term in the order-twenty-four subgroup.
@@ -119,3 +118,9 @@ requires:
 - atom: grp.linear.two-by-two-trace-determinant-identity
   capability: apply
   reason: Verify the trace-zero description of the six nonscalar elements of the quaternion subgroup.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearPslSimple1/Exceptional.lean
+  declaration: Arche.Lessons.Astra.LinearPslSimple1.Exceptional.exceptional
+  scope: Both exceptional identifications by the line action, solvability iff exceptional for all four groups and
+    every field, both derived series and the quaternion subgroup with its trace description. The quaternion derived
+    subgroup is checked by commutators in an explicit quaternion model.

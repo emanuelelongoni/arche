@@ -1,0 +1,24 @@
+id: x.ring.near.rank-modulo-thirty
+kind: problem
+cluster: ring-near
+status: draft
+title: Rank zero, one and two in one matrix
+gist: Read the ranks of an idempotent matrix modulo 30 from one determinant, describe its image, and decide what
+  a rank zero at all points means.
+body: |-
+  (a) Show that $E=\begin{pmatrix}16&10\\0&6\end{pmatrix}$ over $\mathbb Z/30$ is equal to its square. Calculate $\det(1+(T-1)E)$ and read from it the rank of $E$ modulo $2$, $3$ and $5$.
+
+  (b) How many elements has the image of $E$ in $(\mathbb Z/30)^2$?
+
+  (c) Let $E$ be a square matrix over a commutative ring $R$ with $E^2=E$ whose rank is $0$ over $k(P)$ for every prime ideal $P$. Show that $E=0$. Give a matrix over some ring that has the rank $0$ at every prime ideal and is not $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.near.rank-idempotents
+  capability: apply
+  reason: The coefficients of one determinant say where the rank has which value.
+cue: named
+difficulty:
+- coordination

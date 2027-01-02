@@ -14,6 +14,22 @@ source:
   last: 229
 references:
 - grp.actions.coset-actions-isomorphic-iff-conjugate
+requires:
+- atom: grp.actions.orbit-representatives
+  capability: read
+  reason: The set $R$ picks one point from each orbit, and the decomposition is indexed by it.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Each summand is $G/G_x$, where $G_x$ is the stabiliser of the representative $x$.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The sets $G/G_x$ and $G/L$ are regarded as sets on which $G$ acts by left multiplication of cosets.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The symbol $\cong$ means an isomorphism of actions, which is a bijection that commutes with the action of $G$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The type of an orbit is the conjugacy class $[L]$ of its point stabilisers.
 relations:
 - relation: uses
   target: grp.actions.decomposition-into-transitive-actions

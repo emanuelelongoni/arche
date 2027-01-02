@@ -17,3 +17,22 @@ references:
 - grp.actions.commuting-pairs
 - grp.actions.commuting-pairs.proof-add-centraliser-orders-class-by-class
 - grp.actions.orbit-counting.proof-count-pairs-two-ways
+requires:
+- atom: grp.actions.commuting-pairs.proof-add-centraliser-orders-class-by-class
+  capability: recognise
+  reason: The class-by-class proof adds centraliser orders and is the by-points half of the double count done by hand.
+- atom: grp.actions.orbit-counting.proof-count-pairs-two-ways
+  capability: recognise
+  reason: The double count for fixing pairs has two halves which under conjugation become the same sum.
+- atom: grp.actions.commuting-pairs
+  capability: state
+  reason: The comparison is between proofs of the count of commuting pairs stated by that theorem.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: For conjugation the fixed-point set $\mathrm{Fix}(x)$ consists of the elements commuting with $x$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The point stabiliser $G_x$ under conjugation is the same set as the fixed-point set of $x$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The equality of the two sets is expressed as $C_G(x)$, the centraliser of $x$.

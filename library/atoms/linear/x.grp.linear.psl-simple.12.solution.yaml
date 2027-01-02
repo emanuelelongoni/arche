@@ -29,8 +29,8 @@ source:
 solves: x.grp.linear.psl-simple.12
 techniques:
 - atom: tech.assemble-from-normal-subgroup-and-quotient
-  citation: '[[tech.assemble-from-normal-subgroup-and-quotient]]: the solution refines one chain of normal
-    subgroups and reads off its factors.'
+  citation: '[[tech.assemble-from-normal-subgroup-and-quotient]]: the solution refines one chain of normal subgroups
+    and reads off its factors.'
 references:
 - grp.linear.eg-composition-factors-of-gl2-f7
 - grp.series.composition-factors-of-symmetric-groups
@@ -38,10 +38,51 @@ references:
 - grp.series.composition-series-through-a-normal-subgroup
 - grp.series.jordan-holder
 - tech.assemble-from-normal-subgroup-and-quotient
+requires:
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: It writes $Z_S=Z(S)$ as $\lbrace aI:a^n=1\rbrace$; with the cyclic multiplicative group this makes $Z_S\cong C_d$.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: It gives that $S$ is normal in $G$ and that $G/S\cong\mathbb{F}_q^\ast\cong C_{q-1}$.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: It makes $\mathbb{F}_q^\ast$ cyclic, so $G/S\cong\mathbb{F}_q^\ast$ is $C_{q-1}$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: It identifies $S/Z_S$ with $PSL_n(\mathbb{F}_q)$ in the displayed chain of normal subgroups.
+- atom: grp.linear.psl-simple
+  capability: apply
+  reason: For $(n,q)$ not exceptional it makes the middle quotient $S/Z_S=PSL_n(\mathbb{F}_q)$ simple.
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: apply
+  reason: It gives the composition factors $C_p$ of the cyclic groups $C_d$ and $C_{q-1}$, with prime multiplicities.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Correspondence between subgroups between $S$ and $G$ and subgroups of $G/S$ allows a series of $G/S$ to be lifted across $S$.
+- atom: grp.series.jordan-holder
+  capability: apply
+  reason: Jordan–Hölder makes the factors obtained from any refined chain the composition factors of $G$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It supplies the orders used in the numerical checks such as $2\cdot2\cdot2\cdot60=480$ and $16\cdot360=5760$.
+- atom: grp.linear.exceptional-cases-solvable
+  capability: apply
+  reason: For this exceptional pair it identifies $PSL_2(\mathbb{F}_3)$ with $A_4$ and states that $GL_2(\mathbb{F}_3)$ is solvable, matching the abelian factors.
+- atom: x.grp.linear.psl-simple.11.solution
+  capability: apply
+  reason: It supplies the composition factors $C_2,C_2,C_2,C_2,C_3$ of $GL_2(\mathbb{F}_3)$, and its series through $Z$ shows that the middle quotient contributes $C_2,C_2,C_3$.
 annotations:
   technique_note:
-  - '[[tech.assemble-from-normal-subgroup-and-quotient]]: the solution refines one chain of normal subgroups
-    and reads off its factors.'
+  - '[[tech.assemble-from-normal-subgroup-and-quotient]]: the solution refines one chain of normal subgroups and
+    reads off its factors.'
   related_uses:
-  - '[[grp.linear.eg-composition-factors-of-gl2-f7]]; [[grp.series.composition-factors-of-symmetric-groups]]
-    does the same for $S_n$, with one factor $A_n$ and one $C_2$; [[grp.series.composition-series-through-a-normal-subgroup]].'
+  - '[[grp.linear.eg-composition-factors-of-gl2-f7]]; [[grp.series.composition-factors-of-symmetric-groups]] does
+    the same for $S_n$, with one factor $A_n$ and one $C_2$; [[grp.series.composition-series-through-a-normal-subgroup]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B37.lean
+  declaration: Arche.Lessons.Sol.L4.B37.psl12
+  scope: 'For finite fields F in Type with (n,F) not exceptional: centre, determinant and quotient data of the chain,
+    existence of a composition series of GL_n(F), and the factors (with multiplicities) of every composition series.
+    The four listed groups for every field of order 5, 9, 4, 2, with the orders, and GL_2(F_3) with four factors
+    of order 2 and one of order 3, solvable, PSL_2(F_3) not simple.'

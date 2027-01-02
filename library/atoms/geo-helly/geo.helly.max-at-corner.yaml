@@ -1,0 +1,22 @@
+id: geo.helly.max-at-corner
+kind: statement
+cluster: geo-helly
+status: draft
+title: A convex function is largest at a corner
+gist: To find the greatest value of a continuous convex function on a compact convex set it is enough to test the
+  extreme points.
+body: Let $C\subseteq\mathbb R^n$ be compact, convex and not empty, and let $f\colon C\to\mathbb R$ be continuous
+  and convex, that is, $f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for $0\le t\le1$. Then $f$ takes its greatest value on
+  $C$ at an extreme point of $C$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.extreme
+  capability: read
+  reason: The words extreme point are explained there.
+relations:
+- relation: illuminates
+  target: geo.helly.smallest-ball
+  reason: A ball contains a compact convex set as soon as it contains the corners.

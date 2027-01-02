@@ -16,9 +16,27 @@ references:
 - grp.linear.pgl2-sharply-three-transitive
 - grp.linear.projective-frames
 - grp.linear.regular-action-on-bases
+requires:
+- atom: lin.coords.basis
+  capability: apply
+  reason: The order puts C after A and before D because $w=\alpha v_1+\beta v_2$ is the coordinate expression in the basis from A.
+- atom: grp.linear.linear-span
+  capability: apply
+  reason: Line E needs $\alpha,\beta\ne0$ from D so that the replacements still span $L_1$ and $L_2$, and line I fails because the rescaling is what makes $v_1+v_2$ land on $L_3$.
+- atom: grp.linear.ordered-bases-are-a-torsor
+  capability: apply
+  reason: Line G needs both basis pairs $v_1,v_2$ and $u_1,u_2$ to produce the invertible matrix $A$.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Line H is rejected because a square root of $\det A$ need not exist in $F$.
 annotations:
   technique_note:
   - None from the registry. The order is read off from which line uses what an earlier line introduced.
   related_uses:
-  - This is the existence half of Proof B of [[grp.linear.pgl2-sharply-three-transitive]], and in dimension
-    $n$ the proof of [[grp.linear.projective-frames]]; the unique matrix in G is [[grp.linear.regular-action-on-bases]].
+  - This is the existence half of the basis-rescaling proof of [[grp.linear.pgl2-sharply-three-transitive]], and
+    in dimension $n$ the proof of [[grp.linear.projective-frames]]; the unique matrix in G is [[grp.linear.regular-action-on-bases]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B32.lean
+  declaration: Arche.Lessons.Sol.L4.B32.ex14
+  scope: The mathematical content of lines B, A, C, D, E, then F and G, for every field, with line H shown not always
+    possible and line I false over F_3. That no other ordering of the lines is valid is not formalised.

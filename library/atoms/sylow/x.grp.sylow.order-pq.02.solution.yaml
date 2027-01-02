@@ -22,6 +22,13 @@ references:
 - grp.sylow.order-pq-presentation
 - grp.sylow.roots-of-one-mod-q
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.sylow.roots-of-one-mod-q
+  capability: apply
+  reason: It tells us that, when $p\mid q-1$, there are exactly $p$ such residues and they are the powers of any one of them other than $1$, so it is enough to find one.
+- atom: grp.sylow.order-pq-presentation
+  capability: apply
+  reason: For any chosen $t\ne1$ from the lists, the presented group $G_t$ has order $pq$, is non-abelian, and replacing $t$ by another choice gives an isomorphic group.
 annotations:
   technique_note:
   - None from the registry. Part (a) is arithmetic modulo $q$ guided by the lemma, and part (b) applies

@@ -1,0 +1,29 @@
+id: nt.remainders.power-classes
+kind: statement
+cluster: nt-remainders
+status: draft
+title: Which classes modulo a prime are n-th powers
+gist: Modulo a prime a nonzero class is an n-th power exactly if one other power of it is one, and every n-th power
+  is reached equally often.
+body: |-
+  Let $p$ be a prime, let $n\ge1$, and put $d=\gcd(n,p-1)$. Let $c$ be a nonzero class modulo $p$.
+
+  (a) There is a class $x$ with $x^n=c$ if and only if $c^{(p-1)/d}=1$.
+
+  (b) Exactly $\frac{p-1}d$ nonzero classes are $n$-th powers.
+
+  (c) If $c$ is an $n$-th power, then $x^n=c$ holds for exactly $d$ classes $x$.
+
+  So few classes are $n$-th powers if $p-1$ is a small multiple of $n$. Modulo $11$ the fifth powers are $0$, $1$ and $-1$. If $n$ and $p-1$ are coprime, every class is an $n$-th power.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.congruence
+  capability: read
+  reason: The classes modulo a prime and their products are used.
+relations:
+- relation: generalises
+  target: nt.reciprocity.euler-criterion
+  reason: For an odd prime and squares the criterion there is the case n equal to two.

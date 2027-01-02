@@ -1,0 +1,52 @@
+id: x.comb.pairs.lie.solution
+kind: solution
+cluster: comb-pairs
+status: draft
+title: Refuse somebody whom one would like
+gist: If x refuses the applicant 1 although it wants 1 more than 2, then 1 goes to y, and y sends 3 to x.
+body: |-
+  *The answer*
+
+  (a) The places $x,y,z$ get $1,3,2$. The stable bijections are $1x,2z,3y$ and $1y,2z,3x$. (b) Yes, for example with the order $3,2,1$.
+
+  *The argument*
+
+  *Step 1.* With the true preferences the result is $1x,2z,3y$. First $1$ and $2$ ask $x$, and $3$ asks $y$. The place $x$ keeps $1$ and refuses $2$. Then $2$ asks $y$, which prefers $3$ and refuses. Then $2$ asks $z$.
+
+  *Step 2.* The only other stable bijection is $1y,2z,3x$. By part (b) of [[comb.order.stable]] some stable bijection is the best one for all applicants, and its proof shows that the procedure ends with it. So by the first step the place $z$ is the best one that $2$ has in a stable bijection, and it is the last choice of $2$. So $2$ has $z$ in every stable bijection. The two bijections that remain are $1x,3y$ and $1y,3x$, each with $2z$. In the second one $1$ prefers only $x$, but $x$ has its first choice $3$. The applicant $2$ prefers $x$ and $y$, but these have their first choices. The applicant $3$ prefers only $y$, which has its first choice $1$. So it is stable.
+
+  *Step 3.* With the order $3,2,1$ the place $x$ gets $3$. First $1$ and $2$ ask $x$, and $3$ asks $y$. Now $x$ keeps $2$ and refuses $1$. Then $1$ asks $y$, which prefers $1$ to $3$ and refuses $3$. Then $3$ asks $x$, which keeps $3$ and refuses $2$. Then $2$ asks $y$, which keeps $1$. Then $2$ asks $z$. The result is $1y,2z,3x$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.pairs.lie
+requires:
+- atom: comb.order.stable
+  capability: apply
+  reason: The result of the procedure is the best stable bijection for all applicants.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With the true preferences the result is $1x,2z,3y$.
+  title: The true preferences
+- id: s2
+  output: The only other stable bijection is $1y,2z,3x$.
+  title: All stable bijections
+  after:
+  - s1
+- id: s3
+  output: With the order $3,2,1$ the place $x$ gets $3$.
+  title: The lie
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Offers.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Offers.theLie
+  scope: The procedure is formalised in rounds, with the set of refusals as its state, and both runs of the prose
+    are given request by request. The stable bijections are exactly the two named. That the second applicant has
+    z in each of them follows from the two refusals of the first run, by the lemma on refusals in the certified
+    proof of comb.order.stable, and not from the statement (b) there. The false order 3,2,1 gives the place x its
+    first choice.

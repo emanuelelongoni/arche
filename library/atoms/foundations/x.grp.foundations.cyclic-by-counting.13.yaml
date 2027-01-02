@@ -20,3 +20,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The coefficients $a,b,c$ lie in $\mathbb{Z}/2$, so the residue classes and their addition modulo $2$ must be understood.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Part (b) asks to deduce that every nonzero element has an inverse.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) asks for the order of every element of $F_4^\times$ and $F_8^\times$.
+- atom: grp.foundations.powers-in-a-monoid
+  capability: read
+  reason: Part (a) computes repeated powers of $\omega$ and $t$ until $1$ is reached.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Parts (b) and (c) ask which elements generate the group of nonzero elements.

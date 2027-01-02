@@ -14,3 +14,16 @@ source:
   last: 426
 references:
 - grp.homs.correspondence
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The order isomorphism from the interval $[Z,D_4]$ onto $Sub(D_4/Z)$ is exactly the correspondence supplied by that theorem.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: read
+  reason: The five subgroups of $D_4$ containing $Z$, and the elements $r,s$ used to name them, are supplied by this description of the ten subgroups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $D_4/Z$ and the orders of its four cosets use the quotient-group construction.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The quotient is recognised as a four-group, and its five subgroups are listed by that theorem.

@@ -23,6 +23,25 @@ references:
 - grp.nilpotent.eg-image-of-the-upper-series
 - grp.pgroups.false-central-quotient-centreless
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proof works throughout with the centre $Z(G)$, its image in $G/N$, the centre $Z(G/N)$ and $Z(D_4)$.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: It gives the computation $Z(S_3)=1$ used to make the image of the centre in $S_3/A_3$ trivial.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Part (a) uses $A_3$ as the even-permutation subgroup of $S_3$ and the quotient $S_3/A_3$ has order $2$.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: Part (b) takes the subgroup $\langle r^2 \rangle = Z(D_4)$ of $D_4$.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The search for the first non-abelian group and the assertion that all groups of order at most $7$ fail rest on this classification.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives the quotient orders used here, namely that $S_3/A_3$ has order $2$ and $D_4/N$ has order $4$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

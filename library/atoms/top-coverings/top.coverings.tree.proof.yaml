@@ -18,6 +18,31 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: top.coverings.graph
+  capability: read
+  reason: The graph space is glued from an interval $[0,1]_e$ for each edge, and its edge paths and loops are used throughout.
+- atom: comb.graphs.tree
+  capability: read
+  reason: Part (c) gives, for the finite tree $T$ with more than one vertex, a leaf, hence a vertex with only one edge whose edge can be contracted.
+- atom: top.family.compact
+  capability: apply
+  reason: Compactness turns the open covering of $C$ by the complements of $M\setminus\{m\}$ into a finite subcovering.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Closedness is used when finite inverse images in $[0,1]_e$ are called closed, so that every subset of $M$ is closed.
+- atom: top.trace.box
+  capability: apply
+  reason: The compactness of $[0,1]$ is needed for the image of a loop to be a compact subset of the graph.
+- atom: top.trace.extrema
+  capability: apply
+  reason: The continuous image of the compact interval $[0,1]$ is compact, so part (a) makes the loop meet only finitely many edges.
+- atom: top.loops.group
+  capability: read
+  reason: Loops, paths and homotopies are the notions in which every loop in $T$ is contracted to a constant loop.
+- atom: top.loops.base-point
+  capability: apply
+  reason: Changing the base point along a path is what allows the base point to be brought back after the contraction.
 proves: top.coverings.tree
 parts:
 - id: idea
@@ -36,6 +61,13 @@ steps:
 hypotheses:
 - hypothesis: The graph is a tree.
   used_in:
+  - s2
+techniques:
+- atom: tech.reduce-to-finitely-many
+  citation: A loop in an infinite tree is compact, so it meets finitely many edges. They lie in a finite tree, and
+    this can be contracted edge by edge.
+  distance: 1
+  span:
   - s2
 lean:
   path: lean/Arche/Lessons/Coverings/Tree.lean

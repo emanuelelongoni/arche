@@ -27,6 +27,18 @@ source:
   original: true
 references: []
 proves: ana.contract.peano
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: With a delay $\frac1k$ the equation can be solved. The delayed solutions have bounded speed, so some
+    of them converge uniformly, and in the limit the delay is gone.
+  distance: 2
+  span: whole
+- atom: tech.solve-for-one-piece-at-a-time
+  citation: In the delayed equation the position at time $t$ depends only on positions up to $t-\frac1k$. So the
+    solution is found on one interval of length $\frac1k$ after the other.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: ana.contract.arzela-ascoli
   capability: apply

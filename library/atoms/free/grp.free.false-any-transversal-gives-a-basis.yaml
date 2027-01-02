@@ -11,3 +11,10 @@ source:
   first: 611
   last: 623
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The claim asks when elements are a free basis of a subgroup of $F(X)$, so the definition of a free group and its free bases is required.
+- atom: grp.free.schreier-lemma
+  capability: read
+  reason: The right transversal $T$ containing $e$ and the Schreier generators $t x \overline{tx}^{-1}$ other than $e$ are the ones defined in Schreier's lemma.

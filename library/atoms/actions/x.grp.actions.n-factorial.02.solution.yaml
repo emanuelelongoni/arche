@@ -16,6 +16,10 @@ references:
 - grp.actions.n-factorial.proof-stabiliser-acts-on-the-other-cosets
 - grp.cosets.index-multiplicative
 - grp.sylow.counting
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The missing expression is justified by the tower law $[G:N]=[G:H]\,[H:N]$ for the chain $N\le H\le G$.
 annotations:
   technique_note:
   - None from the registry. The step is the multiplicativity of the index, followed by cancelling $n$.

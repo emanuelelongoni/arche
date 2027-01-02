@@ -1,0 +1,32 @@
+id: x.ring.climb.two-of-infinitely-many
+kind: problem
+cluster: ring-climb
+status: draft
+title: How many of the equations are needed?
+gist: Replace infinite systems of polynomial equations, and an ideal that is described by divisibility, by short
+  lists.
+body: |-
+  (a) Let $x,y,z,w$ be rational numbers with $x+y=z+w$ and $x^2+y^2=z^2+w^2$. Show that $x^n+y^n=z^n+w^n$ for all $n\ge1$. Is one of the two equations enough?
+
+  (b) Find all pairs of complex numbers with $x^n+y^n=2$ for all $n\ge1$. How many of the equations are needed?
+
+  (c) Let $J\subset\mathbb Z[X]$ be the set of the polynomials $c_0+c_1X+c_2X^2+\cdots$ in which $4$ divides $c_0$ and $2$ divides $c_1$. Show that $J$ is an ideal, and find a finite list of generators. Can one take a list of two?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.climb.equations
+  capability: recognise
+  reason: It promises finite lists without naming them.
+- atom: ring.chains.hilbert
+  capability: apply
+  reason: Leading coefficients in each degree lead to a list.
+exercises:
+- atom: ring.climb.equations
+  capability: explain
+- atom: ring.chains.hilbert
+  capability: apply
+cue: hinted
+difficulty:
+- idea

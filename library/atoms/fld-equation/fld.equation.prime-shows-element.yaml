@@ -1,0 +1,27 @@
+id: fld.equation.prime-shows-element
+kind: statement
+cluster: fld-equation
+status: draft
+title: A prime number shows an element of the group
+gist: If an integer polynomial has no multiple root modulo p, the degrees of its factors modulo p are the lengths
+  of the cycles of a symmetry of its complex roots.
+body: |-
+  Let $f$, $R$, $G$, $p$ and $\Omega$ be as in [[fld.equation.places-modulo-p]], and let $\varphi:R\to\Omega$ be a ring homomorphism.
+
+  There is exactly one $\sigma\in G$ with
+  $$\varphi(\sigma(a))=\varphi(a)^p\qquad\text{for all }a\in R .$$
+  If $f$ modulo $p$ is the product of irreducible polynomials of the degrees $n_1,\ldots,n_r$, then $\sigma$ permutes the complex roots of $f$ in cycles of the lengths $n_1,\ldots,n_r$. (Dedekind)
+
+  If $\varphi$ is replaced by $\varphi\circ\tau$ with $\tau\in G$, then $\sigma$ is replaced by $\tau^{-1}\sigma\tau$. So $f$ and $p$ determine $\sigma$ up to conjugation in $G$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.equation.places-modulo-p
+  capability: read
+  reason: Maps of the roots to characteristic p.
+relations:
+- relation: illuminates
+  target: nt.frobenius.cycle-type
+  reason: There the same element is attached to a prime ideal, and here one needs no ideals of number fields.

@@ -22,3 +22,25 @@ source:
   last: 258
 references:
 - grp.nilpotent.dihedral-nilpotent
+requires:
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: It defines the groups $D_{2^{n-1}}$, $Q_{2^n}$ and $SD_{2^n}$ with the pair $(x,y)$ that the table uses.
+- atom: grp.pgroups.modular-group
+  capability: read
+  reason: The fourth column of the table is the modular group $M_{2^n}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: One row of the table gives the order of each element $x^c y$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The table counts the involutions of each family.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The table gives the centre $Z(G)$ of each family.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The table gives the derived subgroup $G'$ of each family.
+- atom: grp.nilpotent.maximal-class
+  capability: read
+  reason: The theorem calls the first three families $2$-groups of maximal class.

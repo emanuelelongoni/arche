@@ -1,0 +1,67 @@
+id: fld.power.orbit-polynomial.proof
+kind: proof
+cluster: fld-power
+status: draft
+title: Coefficients that do not move
+gist: The product over an orbit is not changed by the q-th power, so its coefficients lie in F, and every polynomial
+  over F with one root of the orbit has all of them.
+body: |-
+  *The argument*
+
+  Let $\varphi(x)=x^q$. It is an automorphism of $K$ that fixes the elements of $F$, and $\varphi^n=\mathrm{id}$ [[fld.frobenius.finite]].
+
+  *Step 1.* Part (a) holds. Divide $n$ by $d$ with remainder, $n=kd+r$ with $0\le r<d$. From $\varphi^n(x)=x$ and $\varphi^d(x)=x$ we get $\varphi^r(x)=x$, so $r=0$ by the choice of $d$. If $\varphi^i(x)=\varphi^j(x)$ with $0\le i<j<d$, then $\varphi^{j-i}(x)=x$, because $\varphi$ is injective. This contradicts the choice of $d$.
+
+  *Step 2.* The coefficients of $P_x$ lie in $F$. Apply $\varphi$ to all coefficients. The factors change places in a cycle, since $\varphi^d(x)=x$, so the product stays the same. So each coefficient $c$ satisfies $c^q=c$. This equation has at most $q$ solutions in $K$ [[ring.poly.root-bound]], and the $q$ elements of $F$ are solutions.
+
+  *Step 3.* Part (b) holds. Let $A\in F[X]$ be a polynomial with $A(x)=0$. Apply $\varphi$ to this equation. Since $\varphi$ fixes the coefficients of $A$, we get $A(x^q)=0$, and so on. So all $d$ elements of the orbit are roots of $A$, and $P_x$ divides $A$. By the second step $P_x$ itself has coefficients in $F$. So it is the minimal polynomial of $x$, and it is irreducible.
+
+  *Step 4.* Part (c) holds. By (a) and (b) every orbit is the set of roots of a monic irreducible polynomial whose degree divides $n$. Conversely let $P\in F[X]$ be such a polynomial, of degree $d$. The field $F[X]/(P)$ has $q^d$ elements, and the class $t$ of $X$ is a root of $P$ [[ring.splitting.quotient]]. By [[fld.finite.quoted-power-identity]] $t^{q^d}=t$. Since $d$ divides $n$, also $t^{q^n}=t$. So $P$ divides $X^{q^n}-X$. This polynomial has all $q^n$ elements of $K$ as roots, so it is a product of different factors $X-a$ with $a\in K$, and the same is true for $P$. Let $x\in K$ be a root of $P$. By (b) $P_x$ divides $P$, so $P=P_x$, and the roots of $P$ form the orbit of $x$. An orbit determines the product $P_x$, so different polynomials have different orbits. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.power.orbit-polynomial
+requires:
+- atom: fld.frobenius.finite
+  capability: apply
+  reason: The qth power is an automorphism of order n.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: An equation of degree q has at most q solutions.
+- atom: ring.splitting.quotient
+  capability: apply
+  reason: An irreducible polynomial has a root in the field of remainders.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: The equation for all elements of a finite field.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The orbit
+- id: s2
+  output: The coefficients of $P_x$ lie in $F$.
+  title: The coefficients
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The minimal polynomial
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: All irreducible polynomials
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/OrbitPolynomial.lean
+  declaration: Arche.Lessons.Next.N3Finite.OrbitPolynomial.orbit_polynomial
+  scope: 'All three parts for every field K with q^n elements over a field F with q elements, F embedded in K; also
+    that the least number d exists. The four steps of the prose: remainder of n by d, the q-th power applied to
+    the coefficients of P_x, P_x divides every A over F with the root x, and the field F[X]/(P) for the converse.
+    The minimal polynomial and P_x are compared in K[X]. In (c), different polynomials have different sets of roots,
+    and the number of roots is the degree.'

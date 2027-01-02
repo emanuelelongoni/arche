@@ -3,7 +3,7 @@ kind: problem
 cluster: linear
 status: draft
 body: |-
-  $G = PSL_2(\mathbb{F}_9)$ is simple of order $360$ and has a subgroup $H$ of order $60$. The lines below, in the right order and with two of them removed, prove that $G$ is isomorphic to $A_6$. Give the order, and say which two lines do not belong and why.
+  $G = PSL_2(\mathbb{F}_9)$ is simple of order $360$ and has a subgroup $H$ of order $60$. The lines below, in the right order and with two of them removed, prove that $G$ is isomorphic to $A_6$. Give such an order, and say which two lines do not belong and why.
 
   - (A) Since $G$ is simple, the kernel of $\lambda$ is trivial, and $G$ is isomorphic to $\lambda(G) \le S_6$.
   - (B) $H$ is a normal subgroup of $G$, so $G/H$ is a group of order $6$.
@@ -22,3 +22,43 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The group $G=PSL_2(\mathbb{F}_9)$ in the statement is defined there.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The hypothesis says $G=PSL_2(\mathbb{F}_9)$ is simple, and lines (A), (B) and (C) use simplicity or normality.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Lines (A), (D) and (F) discuss the homomorphism $\lambda$ and its kernel.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: Line (D) is the action of $G$ by left multiplication on the six left cosets of $H$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Lines (A), (D) and (E) place $\lambda(G)$ in $S_6$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Lines (C) and (E) use $A_6$ and its order $360$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The six left cosets of the subgroup $H$ of order $60$ in the group of order $360$ use the notion of index.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line (B) asserts that $H$ is normal, which is one of the lines to examine.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Line (B) speaks of the group $G/H$ of order $6$ if $H$ were normal.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: read
+  reason: Line (A) deduces from a trivial kernel that $G$ is isomorphic to $\lambda(G)$.
+- atom: grp.cosets.index-two-normal
+  capability: read
+  reason: Line (C) uses that a subgroup of index $2$ is normal.
+- atom: grp.permutations.subgroup-half-even
+  capability: read
+  reason: Line (H) says the even permutations in $\lambda(G)$ form a subgroup of index $1$ or $2$.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Line (G) tests whether the order of a putative subgroup of $S_6$ divides $|S_6|$, which is the statement that a subgroup order divides the group order.

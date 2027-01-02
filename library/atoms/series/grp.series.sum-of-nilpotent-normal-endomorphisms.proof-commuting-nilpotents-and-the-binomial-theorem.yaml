@@ -3,11 +3,11 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof A of the theorem on sums of nilpotents: commuting nilpotents and the expansion of a power.**
+  **Proof of the theorem on sums of nilpotents: commuting nilpotents and the expansion of a power.**
 
   *Idea.* If $f + g$ were an automorphism $h$, dividing by $h$ would give two normal endomorphisms $a$ and $b$ with $a + b = \mathrm{id}$. They are nilpotent by the dichotomy, and they commute. Expanding $\mathrm{id} = (a + b)^m$ as in the binomial theorem, every term contains a high power of $a$ or of $b$ and vanishes; so the identity would be $0$.
 
-  *Set-up, shared with Proof B.* By part 2 of [[grp.series.sum-of-endomorphisms]], $h = f + g$ is a normal endomorphism of $G$. By [[grp.series.indecomposable-normal-endomorphisms]] it is nilpotent or an automorphism. Suppose, for a contradiction, that $h$ is an automorphism. Then $h^{-1}$ is a normal automorphism (part 1 of [[grp.series.normal-endomorphism-properties]]). Put
+  *Set-up, shared with the fixed-kernel proof.* By part 2 of [[grp.series.sum-of-endomorphisms]], $h = f + g$ is a normal endomorphism of $G$. By [[grp.series.indecomposable-normal-endomorphisms]] it is nilpotent or an automorphism. Suppose, for a contradiction, that $h$ is an automorphism. Then $h^{-1}$ is a normal automorphism (part 1 of [[grp.series.normal-endomorphism-properties]]). Put
 
   $$a = f \circ h^{-1}, \qquad b = g \circ h^{-1} .$$
 
@@ -15,7 +15,7 @@ body: |-
 
   $$x = a(x)\, b(x) \qquad \text{for all } x \in G. \qquad (1)$$
 
-  *$a$ and $b$ are nilpotent.* This does not follow from $f^r = 0$ by taking powers, because $(f \circ h^{-1})^r$ is not $f^r \circ h^{-r}$ unless $f$ and $h$ commute. It follows from the dichotomy. Since $f$ is nilpotent and $G \ne 1$, $f$ is not injective (remark 4 of [[grp.series.normal-endomorphism]]): there is $x \ne e$ with $f(x) = e$. Then $h(x) \ne e$ and $a(h(x)) = f(x) = e$, so $a$ is not injective. A normal endomorphism of $G$ that is not injective is nilpotent. The same argument applies to $b$. Choose $r, t \ge 1$ with $a^r = 0$ and $b^t = 0$.
+  *$a$ and $b$ are nilpotent.* This does not follow from $f^r = 0$ by taking powers, because $(f \circ h^{-1})^r$ need not equal $f^r \circ h^{-r}$ when $f$ and $h$ do not commute. It follows from the dichotomy. Since $f$ is nilpotent and $G \ne 1$, $f$ is not injective (remark 4 of [[grp.series.normal-endomorphism]]): there is $x \ne e$ with $f(x) = e$. Then $h(x) \ne e$ and $a(h(x)) = f(x) = e$, so $a$ is not injective. A normal endomorphism of $G$ that is not injective is nilpotent. The same argument applies to $b$. Choose $r, t \ge 1$ with $a^r = 0$ and $b^t = 0$.
 
   *$a$ and $b$ commute.* By part 3 of the theorem on sums, applied with $h$ replaced by $a$,
 
@@ -38,14 +38,14 @@ source:
   last: 416
 cited_uses:
 - atom: grp.series.indecomposable-normal-endomorphisms
-  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]];
-    [[grp.series.normal-endomorphism-properties]], part 1.'
+  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]]; [[grp.series.normal-endomorphism-properties]],
+    part 1.'
 - atom: grp.series.normal-endomorphism-properties
-  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]];
-    [[grp.series.normal-endomorphism-properties]], part 1.'
+  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]]; [[grp.series.normal-endomorphism-properties]],
+    part 1.'
 - atom: grp.series.sum-of-endomorphisms
-  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]];
-    [[grp.series.normal-endomorphism-properties]], part 1.'
+  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]]; [[grp.series.normal-endomorphism-properties]],
+    part 1.'
 proves: grp.series.sum-of-nilpotent-normal-endomorphisms
 scope_review: reconciled
 references:
@@ -59,10 +59,10 @@ annotations:
   - '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]]; [[grp.series.normal-endomorphism-properties]],
     part 1.'
   packaging:
-  - 'Contradiction. The expansion is the binomial theorem without its coefficients: the number of sequences
-    in $W_m$ with $i$ entries $a$ is $\binom{m}{i}$, so the claim says "$\mathrm{id} = \sum_i \binom{m}{i}
-    a^i b^{m-i}$", but the proof needs only that every term vanishes, and so never has to ask whether
-    a repeated term such as $a \circ b + a \circ b$ is a defined sum. The move is the proposed [[tech.expand-a-power-of-a-sum-of-commuting-nilpotents]].'
+  - 'Contradiction. The expansion is the binomial theorem without its coefficients: the number of sequences in $W_m$
+    with $i$ entries $a$ is $\binom{m}{i}$, so the claim says "$\mathrm{id} = \sum_i \binom{m}{i} a^i b^{m-i}$",
+    but the proof needs only that every term vanishes, and so never has to ask whether a repeated term such as $a
+    \circ b + a \circ b$ is a defined sum. The move is the proposed [[tech.expand-a-power-of-a-sum-of-commuting-nilpotents]].'
 requires:
 - atom: grp.series.sum-of-endomorphisms
   capability: apply
@@ -77,3 +77,8 @@ requires:
 - atom: grp.series.normal-endomorphism
   capability: interpret
   reason: Use vanishing of a sufficiently high power of a nilpotent summand in every term of the expansion.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesFittingLemma1/Binomial.lean
+  declaration: Arche.Lessons.Astra.SeriesFittingLemma1.Binomial.certificate
+  scope: Both formulations by the dichotomy and ordered expansion. The binary tree keeps every word, collecting
+    the two commuting maps at each prefix. Every leaf vanishes at depth r+t−1.

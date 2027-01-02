@@ -19,3 +19,22 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: It explains the commuting hypothesis $ab=ba$ used in the quoted argument.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It supplies the orders $m$ and $n$ and the identity $e$ featuring in the statement and argument.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It is the criterion behind step (4), turning an exponent that gives $e$ into a multiple of the order.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: It justifies the equality $(ab)^{kn}=a^{kn}b^{kn}$ in step (2).
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It justifies raising $(ab)^k$ to the power $n$ in step (1).
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: It is Euclid's lemma behind the last step from a coprime divisor of $kn$ to a divisor of $k$.

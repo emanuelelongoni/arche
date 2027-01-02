@@ -58,6 +58,18 @@ theorem seen_iff {Q₀ w : L} (hw : w ≠ 0) (hQ : ∀ x : K, Q₀ + x • w ≠
     refine ⟨(α + γ * s)⁻¹, ?_⟩
     match_scalars <;> field_simp
 
+/-- `p` is the multiple `m (Q₀ + x w)` of the picture point at `x` exactly if `m` is the coefficient
+of `Q₀` in `p` and `m x` is that of `w`. -/
+theorem multiple_iff {Q₀ w : L} (hw : w ≠ 0) (hQ : ∀ x : K, Q₀ + x • w ≠ 0) {a b m x : K} :
+    a • Q₀ + b • w = m • (Q₀ + x • w) ↔ a = m ∧ b = m * x := by
+  constructor
+  · intro h
+    obtain ⟨h1, h2⟩ := indep hw hQ (a := a - m) (b := b - m * x)
+      (by linear_combination (norm := module) h)
+    exact ⟨sub_eq_zero.1 h1, sub_eq_zero.1 h2⟩
+  · rintro ⟨rfl, rfl⟩
+    module
+
 end
 
 /-- The two values `15` and `24` determine the three numbers up to a common factor. -/
@@ -103,7 +115,19 @@ theorem certificate :
           (∀ s : ℝ, s ≠ -3 → ∀ x : ℝ,
             Q₀ + x • w ∈ Submodule.span ℝ {P₀ + s • v} ↔ x = 60 * s / (3 + s)) ∧
           -- and the point that is seen at 40 is the post 6
-          ∀ s : ℝ, Q₀ + (40 : ℝ) • w ∈ Submodule.span ℝ {P₀ + s • v} ↔ s = 6)) ∧
+          (∀ s : ℝ, Q₀ + (40 : ℝ) • w ∈ Submodule.span ℝ {P₀ + s • v} ↔ s = 6) ∧
+          -- the picture is drawn in front of the lens. If the first post is in front of the camera,
+          -- that is, a positive multiple of its picture `Q₀`, then
+          (0 < α →
+            -- exactly the posts with `3 + s > 0` are in front: positive multiples of a picture point
+            (∀ s : ℝ, (∃ m x : ℝ, 0 < m ∧ P₀ + s • v = m • (Q₀ + x • w)) ↔ 0 < 3 + s) ∧
+            -- exactly those with `3 + s < 0` are behind: negative multiples of a picture point
+            (∀ s : ℝ, (∃ m x : ℝ, m < 0 ∧ P₀ + s • v = m • (Q₀ + x • w)) ↔ 3 + s < 0)) ∧
+          -- the post `s = -3` has no picture, and it is a multiple of `w`, neither in front of the lens
+          -- nor behind it
+          (∀ x : ℝ, Q₀ + x • w ∉ Submodule.span ℝ {P₀ + (-3 : ℝ) • v}) ∧
+          (∃ c : ℝ, P₀ + (-3 : ℝ) • v = c • w) ∧
+          ¬ ∃ m x : ℝ, P₀ + (-3 : ℝ) • v = m • (Q₀ + x • w))) ∧
     -- `x = 40` exactly for `s = 6`, which is 300 metres from the first post
     (∀ s : ℝ, s ≠ -3 → (60 * s / (3 + s) = 40 ↔ s = 6)) ∧ (6 * 50 : ℝ) = 300 ∧
     -- `x` tends to 60 if `s` grows
@@ -147,7 +171,14 @@ theorem certificate :
         refine and_congr_left fun _ => ?_
         rw [mul_ne_zero_iff, and_iff_right hm, not_iff_not]
         constructor <;> intro h <;> linarith
-      refine ⟨by simpa using hm, by ring, by ring, fun s hs x => ?_, fun s => ?_⟩
+      -- the post `s` in the basis `Q₀`, `w`
+      have post : ∀ s m' x : ℝ, (m * 3) • Q₀ + s • ((m * 1) • Q₀ + (m * 60) • w) =
+          m' • (Q₀ + x • w) ↔ m * (3 + s) = m' ∧ m * 60 * s = m' * x := by
+        intro s m' x
+        rw [← multiple_iff hw hQ, show (m * 3) • Q₀ + s • ((m * 1) • Q₀ + (m * 60) • w) =
+          (m * (3 + s)) • Q₀ + (m * 60 * s) • w by module]
+      refine ⟨by simpa using hm, by ring, by ring, fun s hs x => ?_, fun s => ?_, fun h0 => ?_,
+        fun x h => ((key _ x).1 h).1 rfl, ⟨m * -180, by module⟩, ?_⟩
       · rw [key]
         exact and_iff_right hs
       · rw [key]
@@ -156,6 +187,26 @@ theorem certificate :
           exact (forty s hs).1 h.symm
         · rintro rfl
           norm_num
+      · have hm0 : 0 < m := by linarith
+        constructor <;> intro s <;> constructor
+        · rintro ⟨m', x, h1, h2⟩
+          rw [← ((post s m' x).1 h2).1] at h1
+          exact pos_of_mul_pos_right h1 hm0.le
+        · intro hs
+          refine ⟨m * (3 + s), 60 * s / (3 + s), mul_pos hm0 hs, (post _ _ _).2 ⟨rfl, ?_⟩⟩
+          field_simp
+        · rintro ⟨m', x, h1, h2⟩
+          rw [← ((post s m' x).1 h2).1] at h1
+          exact (pos_iff_neg_of_mul_neg h1).1 hm0
+        · intro hs
+          have := hs.ne
+          refine ⟨m * (3 + s), 60 * s / (3 + s), mul_neg_of_pos_of_neg hm0 hs,
+            (post _ _ _).2 ⟨rfl, ?_⟩⟩
+          field_simp
+      · rintro ⟨m', x, h⟩
+        obtain ⟨h1, h2⟩ := (post _ _ _).1 h
+        obtain rfl : m' = 0 := by linarith
+        exact hm (by linarith)
   · -- `60 s / (3 + s) = 60 / (1 + 3 / s)`
     have h1 : Filter.Tendsto (fun s : ℝ => 60 / (1 + 3 / s)) Filter.atTop (nhds (60 / (1 + 0))) :=
       tendsto_const_nhds.div (tendsto_const_nhds.add (tendsto_const_nhds.div_atTop Filter.tendsto_id))

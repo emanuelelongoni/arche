@@ -5,7 +5,7 @@ status: draft
 body: |-
   The subgroups of $C_2 = \lbrace e, a \rbrace$, as subsets: $\lbrace e \rbrace$ and $\lbrace e, a \rbrace$. A chain of them is one of $\lbrace \lbrace e \rbrace \rbrace$, $\lbrace \lbrace e, a \rbrace \rbrace$ and $\lbrace \lbrace e \rbrace, \lbrace e, a \rbrace \rbrace$, with unions $\lbrace e \rbrace$, $\lbrace e, a \rbrace$, $\lbrace e, a \rbrace$, all subgroups. But $\lbrace e, a \rbrace$ belongs and its finite subset $\lbrace a \rbrace$ does not, so the family is not closed under subsets.
 
-  *Where it fails.* Finite character forces closure under subsets; closure under unions of chains says nothing about subsets. Zorn's lemma for set families ([[grp.order.zorn-for-set-families]]) needs only closure under unions of chains, so the subgroups containing a given subgroup and avoiding a given element are a family to which it applies even though they are not of finite character.
+  *Where it fails.* Finite character forces closure under subsets; closure under unions of chains says nothing about subsets. Zorn's lemma for set families ([[grp.order.zorn-for-set-families]]) needs only closure under unions of chains, so the subgroups containing a given subgroup and avoiding a given element outside it are a family to which it applies even though they are not of finite character.
 source:
   path: lessons/groups/order/08-zorn-equivalents.md
   first: 559
@@ -13,3 +13,16 @@ source:
 refutes: grp.order.false-chain-unions-give-finite-character
 references:
 - grp.order.zorn-for-set-families
+requires:
+- atom: grp.order.finite-character
+  capability: read
+  reason: The failure is exactly the failure of the closed-under-subsets direction needed for finite character.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The witness lists all chains of the two subgroups and their unions.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The group $C_2$ and its two elements $e$ and $a$ come from this construction of cyclic groups.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The witness uses that the subgroups of $C_2$ as subsets are only the trivial one and the whole group.

@@ -18,6 +18,25 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.distributions.distribution
+  capability: read
+  reason: The space $\mathcal D(B(0,r))$ of test functions from which $f$ is chosen is supplied by the definition of distributions.
+- atom: ana.lebesgue.change-of-variables
+  capability: apply
+  reason: The substitution $y=j(x-a)$ changes volume in the integrals defining the norms, so the change-of-variables result is applied.
+- atom: ana.linearise.chain
+  capability: apply
+  reason: The statement that the gradient has one more factor $j$ comes from the chain rule for the composite $f(j(x-a))$.
+- atom: ana.sobolev.weak
+  capability: read
+  reason: The membership $f_j\in\mathcal D(U)$ and the norm in $W^{1,p}_0(U)$ are read with the definition of weak derivatives and Sobolev spaces.
+- atom: ana.measure.lp
+  capability: apply
+  reason: Its statement that convergence in $L^{p^*}$ gives an almost-everywhere convergent subsequence, together with the constant nonzero $L^{p^*}$ norms, rules out convergence in $L^{p^*}(U)$.
+- atom: ana.measure.space
+  capability: read
+  reason: The statement that the limit is $0$ almost everywhere uses the notion of sets of measure zero from measures and integrals.
 solves: x.ana.sobolev.bubbles
 parts:
 - id: answer

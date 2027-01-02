@@ -14,3 +14,13 @@ task:
   form: prove
 references:
 - grp.nilpotent.fitting-subgroup
+requires:
+- atom: grp.nilpotent.fitting-subgroup
+  capability: read
+  reason: The question defines $F(X)$ through the Fitting subgroup theorem, which identifies the largest nilpotent normal subgroup.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The phrase nilpotent normal subgroup must be understood because the claim compares $F(N)$ and $F(G)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis says that $N$ is a normal subgroup of $G$, so normality is part of the statement.

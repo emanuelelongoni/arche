@@ -13,3 +13,25 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: It supplies the group $F(a,b)$ whose epimorphisms and quotient normal subgroups are to be counted.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The data sheet fixes the group $D_4$ in the first count.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The data sheet fixes the group $Q_8$ in the second count.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The data sheet fixes the group $A_4$ in the third count.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: It fixes the meaning of epimorphism as a surjective homomorphism in the question.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It supplies the notion of a normal subgroup $N$ appearing in $F(a,b)/N\cong G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: It defines the quotient group $F(a,b)/N$, the object that the question requires to be isomorphic to $G$.

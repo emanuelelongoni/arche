@@ -1,0 +1,26 @@
+id: lin.numeric.elimination
+kind: statement
+cluster: lin-numeric
+status: draft
+title: What elimination with rounding really factorises
+gist: The calculated factors belong exactly to a matrix that differs from the given one by little compared with
+  the factors.
+body: |-
+  Let $A=(a_{ij})$ be a real $n$ by $n$ matrix with $n\ge1$ and $nu<1$. Elimination without exchange of rows calculates, for the pairs $(i,j)$ in an order in which $(i,k)$ and $(k,j)$ come before $(i,j)$ for each $k<\min(i,j)$, and $(j,j)$ comes before $(i,j)$ for $i>j$,
+  $$s:=a_{ij},\qquad s:=s-l_{ik}u_{kj}\ \text{ for }k=1,\ldots,\min(i,j)-1,\qquad\begin{cases}u_{ij}:=s&(i\le j)\\l_{ij}:=s/u_{jj}&(i>j)\end{cases}$$
+  with the accuracy $u$. Let $l_{ii}=1$ and let the other entries of $L=(l_{ij})$ and $U=(u_{ij})$ be $0$. If no $u_{jj}$ with $j<n$ is $0$, then
+  $$LU=A+E\qquad\text{with}\qquad|e_{ij}|\le\gamma_n\sum_k|l_{ik}|\,|u_{kj}|,\qquad\gamma_n=\frac{nu}{1-nu}.$$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.numeric.floating
+  capability: read
+  reason: Every operation is made with the accuracy u.
+- atom: lin.numeric.many-roundings
+  capability: read
+  reason: The bound is one of the numbers introduced there.
+- atom: lin.further.triangular-permutation
+  capability: read
+  reason: The exact factorisation into two triangular matrices.

@@ -1,0 +1,31 @@
+id: ana.exp.logarithm
+kind: statement
+cluster: ana-exp
+status: draft
+title: The logarithm
+gist: Logarithms turn products into sums, and the natural logarithm has the slope $\frac1x$.
+body: |-
+  Let $a>0$, $a\ne1$. For $x>0$ the *logarithm* $\log_ax$ is the number $y$ with $a^y=x$. The logarithm for $a=e$ is the *natural logarithm* and is written $\log x$, by many authors $\ln x$.
+
+  (a) For $x,y>0$ and real $c$ we have $\log_a(xy)=\log_ax+\log_ay$ and $\log_a(x^c)=c\log_ax$. Moreover $\log_ax=\frac{\log x}{\log a}$ and $a^c=e^{c\log a}$.
+
+  (b) $1-\frac1x\le\log x\le x-1$ for $x>0$, and equality holds in each of the two places only for $x=1$.
+
+  (c) The derivative of $\log x$ is $\frac1x$, and the derivative of $a^x$ is $a^x\log a$. So
+  $$\log x=\int_1^x\frac{dt}t\qquad(x>0).$$
+
+  (d) The monotone functions $L$ from the positive numbers to $\mathbb R$ with $L(xy)=L(x)+L(y)$ for all $x,y>0$ are exactly the functions $L(x)=c\log x$ with real $c$.
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+requires:
+- atom: ana.exp.powers
+  capability: read
+  reason: Every positive number is a value of $a^x$ exactly once.
+- atom: ana.exp.series
+  capability: read
+  reason: The number $e$ and its powers.
+- atom: ana.integral.riemann
+  capability: read
+  reason: Part (c) gives the logarithm as an integral.

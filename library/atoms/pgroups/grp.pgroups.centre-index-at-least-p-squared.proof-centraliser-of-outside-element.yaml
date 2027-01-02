@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof B of the index theorem: a centraliser strictly between.**
+  **Proof of the index theorem: a centraliser strictly between.**
 
   *Idea.* Any element outside the centre has a centraliser strictly between $Z(G)$ and $G$, so the index of the centre is a product of two indices, each greater than $1$.
 
@@ -11,7 +11,7 @@ body: |-
 
   $$[G : Z(G)] = [G : C_G(x)] \cdot [C_G(x) : Z(G)],$$
 
-  a product of two powers of $p$, each greater than $1$. So $[G : Z(G)] \ge p \cdot p = p^2$. The consequence follows as in Proof A. $\blacksquare$
+  a product of two powers of $p$, each greater than $1$. So $[G : Z(G)] \ge p \cdot p = p^2$. The consequence follows as in the cyclic-quotient proof. $\blacksquare$
 source:
   path: lessons/groups/pgroups/01-centre.md
   first: 242
@@ -34,8 +34,14 @@ annotations:
 requires:
 - atom: grp.cosets.centraliser
   capability: apply
-  reason: An element outside the centre belongs to its centraliser, which contains the centre and misses
-    an element failing to commute with it.
+  reason: An element outside the centre belongs to its centraliser, which contains the centre and misses an element
+    failing to commute with it.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The index factors through the centraliser into two nontrivial powers of p.
+lean:
+  path: lean/Arche/Lessons/PGroups/CentralisersAndClassNumber.lean
+  declaration: Arche.Lessons.PGroups.CentralisersAndClassNumber.centraliserOfOutsideElement
+  scope: The bound p^2, the consequence for groups of order p^n, and the remark that the index is never a prime,
+    by splitting the index at the centraliser of a non-central element. The remark on prime index, which the prose
+    of this proof does not treat, is proved for every group by the same splitting.

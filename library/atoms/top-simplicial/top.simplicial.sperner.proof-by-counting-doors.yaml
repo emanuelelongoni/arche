@@ -18,6 +18,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: top.simplicial.complex
+  capability: read
+  reason: The proof counts simplices and faces of prescribed dimensions in the subdivided simplex.
+- atom: comb.tally.double-count
+  capability: apply
+  reason: Counting the pairs consisting of a room and one of its doors by rooms and by doors gives the parity conclusion.
 proves: top.simplicial.sperner
 parts:
 - id: idea
@@ -34,6 +41,13 @@ steps:
   title: Rooms and doors
   after:
   - s1
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The pairs of a room and one of its doors are counted twice. By rooms their parity is that of the rooms
+    with all labels, and by doors it is that of the doors on the boundary.
+  distance: 2
+  span:
+  - s2
 lean:
   path: lean/Arche/Lessons/Simplicial/SpernerDoors.lean
   declaration: Arche.Lessons.Simplicial.SpernerDoors.sperner

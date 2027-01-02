@@ -14,3 +14,22 @@ refutes: grp.free.false-every-free-product-contains-a-free-group-of-rank-2
 references:
 - grp.free.basis-criterion
 - grp.free.infinite-dihedral-as-free-product
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The witness writes $P = C_2 \ast C_2 = \langle s \rangle \ast \langle t \rangle$ as a free product.
+- atom: grp.free.infinite-dihedral-as-free-product
+  capability: apply
+  reason: Statement 2 of this theorem gives $N = \langle st \rangle$ as a cyclic normal subgroup of index $2$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $P/N$ has order $2$, so every $z \in P$ satisfies $z^2 \in N$, using the quotient group defined there.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Because $N$ is cyclic, the elements $u^2$ and $v^2$ commute, which is this theorem applied in $N$.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: The non-empty reduced word $x^2 y^2 x^{-2} y^{-2}$ cannot have value $e$ at a free basis, by this criterion.
+- atom: grp.free.free-group
+  capability: read
+  reason: The supposition that $u, v$ are a free basis of $\langle u, v \rangle$ uses the definition of a free basis.

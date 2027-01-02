@@ -9,7 +9,7 @@ body: |-
 
   (b) if $p < q$, then either $n_q = 1$, or $n_q = p^2$ and $n_p = 1$.
 
-  So $G$ has a normal Sylow subgroup, which is neither $\lbrace e \rbrace$ nor $G$, and no group of order $p^2 q$ is simple. Proof B below shows also that the second alternative in (b) can occur only when $p = 2$ and $q = 3$, that is in order $12$, where $A_4$ realises it.
+  So $G$ has a normal Sylow subgroup, which is neither $\lbrace e \rbrace$ nor $G$, and no group of order $p^2 q$ is simple. The arithmetic proof below shows also that the second alternative in (b) can occur only when $p = 2$ and $q = 3$, that is in order $12$, where $A_4$ realises it.
 
   Which Sylow subgroup is normal depends on the group. In $A_4$, of order $2^2 \cdot 3$, the Sylow $3$-subgroups are not normal ([[grp.sylow.false-larger-prime-to-a-power]]); in $D_{10}$, of order $2^2 \cdot 5$, the Sylow $2$-subgroups are not normal (Exercise 2).
 source:
@@ -18,9 +18,22 @@ source:
   last: 188
 references:
 - grp.sylow.false-larger-prime-to-a-power
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The theorem says that a group of order $p^2q$ has a normal Sylow subgroup.
+- atom: grp.sylow.sylow-theorems
+  capability: read
+  reason: The cases are stated with the numbers $n_p$ and $n_q$ of Sylow subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: A value $n_p = 1$ is read as saying that the Sylow subgroup is normal.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The theorem concludes that no group of order $p^2q$ is simple.
 relations:
 - relation: same-idea-as
   target: grp.sylow.mersenne-order
-  reason: In both, the largest value the counting theorem allows for the number of subgroups of prime
-    order q produces exactly |G| - p^a elements of order q, which leaves room for exactly one Sylow subgroup
-    for the other prime.
+  reason: In both, |G| = p^a q. If the number of subgroups of prime order q is p^a, the largest divisor
+    that it could be, then exactly |G| - p^a elements have order q, which leaves room for exactly one Sylow
+    subgroup for the other prime.

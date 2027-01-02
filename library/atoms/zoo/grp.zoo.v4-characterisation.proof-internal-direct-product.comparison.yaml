@@ -2,9 +2,9 @@ id: grp.zoo.v4-characterisation.proof-internal-direct-product.comparison
 kind: comparison
 cluster: zoo
 status: draft
-body: '**Comparing the two proofs.** Proof A uses nothing but cancellation and Lagrange''s theorem, and
+body: '**Comparing the two proofs.** The table proof uses nothing but cancellation and Lagrange''s theorem, and
   it shows more than an isomorphism: the whole table of a group of order $4$ and exponent $2$ is determined.
-  It does not generalise well; filling tables by hand stops being practical at order $8$. Proof B uses
+  It does not generalise well; filling tables by hand stops being practical at order $8$. The product proof uses
   heavier results (exponent two implies abelian, the recognition of internal direct products), but its
   shape carries over: a finite group in which every non-identity element has order $2$ is a product of
   copies of $C_2$, by splitting off one subgroup of order $2$ at a time or by choosing a basis over $\mathbb{F}_2$
@@ -17,3 +17,19 @@ source_proof_group:
 - grp.zoo.v4-characterisation.proof-fill-the-table
 - grp.zoo.v4-characterisation.proof-internal-direct-product
 references: []
+requires:
+- atom: grp.zoo.v4-characterisation.proof-fill-the-table
+  capability: read
+  reason: The table proof is the one that uses cancellation and Lagrange to force the whole table of a group of order $4$ and exponent $2$.
+- atom: grp.zoo.v4-characterisation.proof-internal-direct-product
+  capability: read
+  reason: The product proof is the one that splits the group and uses heavier results about abelianness and internal direct products.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The comparison says the table proof uses Lagrange's theorem, whose constraint on subgroup orders the table argument relies on.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: The product proof uses the result that exponent two implies abelian before it can split the group into subgroups of order $2$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The product proof recognises the split group as an internal direct product of two subgroups.

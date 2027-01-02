@@ -17,18 +17,31 @@ source:
 solves: x.grp.foundations.cyclic-groups.09
 techniques:
 - atom: tech.check-well-definedness
-  citation: '[[tech.check-well-definedness]]: the map is defined through a choice of exponent, so two
-    exponents of the same element must give the same value.'
+  citation: '[[tech.check-well-definedness]]: the map is defined through a choice of exponent, so two exponents
+    of the same element must give the same value.'
 references:
 - grp.cosets.quotient-group
 - grp.foundations.cyclic-classification.proof-exponent-map
 - grp.foundations.distinct-powers
 - grp.foundations.eg-residues-under-addition
 - tech.check-well-definedness
+requires:
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Part 1 gives both equivalences $g^j=g^k \iff n\mid j-k$ and $h^j=h^k \iff n\mid j-k$ for elements of order $n$.
+- atom: tech.check-well-definedness
+  capability: apply
+  reason: The supplied step is the check that naming an element by an exponent gives a value independent of the exponent and that the resulting map is injective.
 annotations:
   technique_note:
-  - '[[tech.check-well-definedness]]: the map is defined through a choice of exponent, so two exponents
-    of the same element must give the same value.'
+  - '[[tech.check-well-definedness]]: the map is defined through a choice of exponent, so two exponents of the same
+    element must give the same value.'
   related_uses:
-  - '[[grp.foundations.cyclic-classification.proof-exponent-map]], part 2; the addition of residues in
-    [[grp.foundations.eg-residues-under-addition]]; [[grp.cosets.quotient-group]].'
+  - '[[grp.foundations.cyclic-classification.proof-exponent-map]], part 2; the addition of residues in [[grp.foundations.eg-residues-under-addition]];
+    [[grp.cosets.quotient-group]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B15.lean
+  declaration: Arche.Lessons.Sol.L1.B15.solution09
+  scope: For all groups with cyclic generators of the same finite order n, equal powers of g and of h are both equivalent
+    to n dividing the difference, and there is an isomorphism sending g^k to h^k. Also that g^k to h^k is well defined
+    exactly when the order of h divides that of g, and not injective when it is a proper divisor.

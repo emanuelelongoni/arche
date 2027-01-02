@@ -12,3 +12,13 @@ source:
   last: 407
 references:
 - grp.solvable.closure-properties
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis says $N \trianglelefteq G$, so the definition of a normal subgroup is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The hypothesis that $G/N$ is nilpotent uses the quotient group construction.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The claim concerns whether $N$, $G/N$ and $G$ are nilpotent, so the definition of nilpotent is needed.

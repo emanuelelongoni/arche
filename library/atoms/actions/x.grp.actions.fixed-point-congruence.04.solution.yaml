@@ -29,6 +29,13 @@ references:
 - grp.pgroups.centre-nontrivial.proof-class-equation
 - tech.count-fixed-points-mod-p
 - tech.orbit-sizes-divide-the-order
+requires:
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: It gives the size of the orbit of $x$ as $[G:G_x]$, which the answer equates with $p^n/|G_x|$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Together with the index formula it makes the orbit size $p^n/|G_x|$ a divisor of $p^n$.
 annotations:
   technique_note:
   - '[[tech.orbit-sizes-divide-the-order]]: the missing step writes $|X|$ as a sum of divisors of $p^n$

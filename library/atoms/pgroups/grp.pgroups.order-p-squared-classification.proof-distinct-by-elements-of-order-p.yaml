@@ -15,7 +15,7 @@ body: |-
 
   *If $\lvert \Omega \rvert = p$.* The $p^2 - p$ elements outside $\Omega$ do not satisfy $x^p = e$, so their order is neither $1$ nor $p$, and is $p^2$. Any one of them generates $G$, and $G \cong C_{p^2}$ by [[grp.foundations.cyclic-classification]].
 
-  *If $\lvert \Omega \rvert = p^2$.* Every element satisfies $x^p = e$. Write $G$ additively. For an integer $k$ the element $kx$ depends only on $k$ modulo $p$, because $px = 0$, so this defines a product of an element of the field $\mathbb{F}_p$ (the integers modulo $p$) with an element of $G$. The laws of a vector space, $(k + l)x = kx + lx$, $k(x + y) = kx + ky$, $(kl)x = k(lx)$ and $1x = x$, are the laws of exponents in an abelian group. A vector space of dimension $d$ over $\mathbb{F}_p$ has $p^d$ elements, so $G$ has dimension $2$. If $u, v$ is a basis, the map $(a, b) \mapsto au + bv$ from $C_p \times C_p$ to $G$ is a bijection, and it is additive, so it is an isomorphism. (This is the case $n = 2$ of [[grp.pgroups.elementary-abelian]].)
+  *If $\lvert \Omega \rvert = p^2$.* Every element satisfies $x^p = e$. Write $G$ additively. For an integer $k$ the element $kx$ depends only on $k$ modulo $p$, because $px = 0$, so this defines a product of an element of the field $\mathbb{F}_p$ (the integers modulo $p$) with an element of $G$. The laws of a vector space, $(k + l)x = kx + lx$, $k(x + y) = kx + ky$, $(kl)x = k(lx)$ and $1x = x$, are the laws of exponents in an abelian group. As $G$ is finite, it has a finite basis. A vector space of finite dimension $d$ over $\mathbb{F}_p$ has $p^d$ elements, so $G$ has dimension $2$. If $u, v$ is a basis, the map $(a, b) \mapsto au + bv$ from $C_p \times C_p$ to $G$ is a bijection, and it is additive, so it is an isomorphism. (That such a group is a vector space over $\mathbb{F}_p$ holds for every order, [[grp.pgroups.elementary-abelian]].)
 
   *Distinctness, and the count.* The elements of order $p$ are the elements of $\Omega$ other than $e$. In $C_{p^2}$, written additively, $px \equiv 0$ modulo $p^2$ exactly when $p$ divides $x$, so $\Omega = \lbrace 0, p, 2p, \dots, (p-1)p \rbrace$ and there are $p - 1$ elements of order $p$. In $C_p \times C_p$ every element is in $\Omega$, so there are $p^2 - 1$. Since $p^2 - 1 > p - 1$ and an isomorphism carries elements of order $p$ to elements of order $p$, the two groups are not isomorphic. $\blacksquare$
 source:
@@ -24,17 +24,13 @@ source:
   last: 257
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]],
-    [[grp.foundations.cyclic-classification]].'
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.cyclic-classification]].'
 - atom: grp.foundations.cyclic-classification
-  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]],
-    [[grp.foundations.cyclic-classification]].'
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.cyclic-classification]].'
 - atom: grp.foundations.order-of-power
-  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]],
-    [[grp.foundations.cyclic-classification]].'
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.cyclic-classification]].'
 - atom: grp.pgroups.order-p-squared
-  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]],
-    [[grp.foundations.cyclic-classification]].'
+  citation: '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.cyclic-classification]].'
 proves: grp.pgroups.order-p-squared-classification
 scope_review: reconciled
 references:
@@ -48,14 +44,24 @@ annotations:
   - '[[grp.pgroups.order-p-squared]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-power]], [[grp.foundations.cyclic-classification]].'
   packaging:
   - A case split on $\lvert \Omega \rvert$; distinctness by counting.
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: If every element of the abelian group $G$ of order $p^2$ satisfies $x^p = e$, then $G$ is a vector space
+    over $\mathbb{F}_p$. It has dimension 2, and a basis shows that $G \cong C_p \times C_p$.
+  distance: 2
+  span: whole
+- atom: tech.distinguish-by-an-invariant
+  citation: The two groups are told apart by the number of elements of order $p$. There are $p-1$ of them in $C_{p^2}$
+    and $p^2-1$ in $C_p \times C_p$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.pgroups.order-p-squared
   capability: apply
   reason: Commutativity makes the elements killed by p a subgroup.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: The subgroup of elements killed by p has order p or p squared and all element orders divide
-    p squared.
+  reason: The subgroup of elements killed by p has order p or p squared and all element orders divide p squared.
 - atom: grp.foundations.order-of-power
   capability: apply
   reason: A nontrivial element of order p squared has a p-th power of order p.
@@ -64,5 +70,10 @@ requires:
   reason: An element of full group order identifies the group with the cyclic group of that order.
 - atom: grp.pgroups.elementary-abelian
   capability: apply
-  reason: An abelian group of order p squared killed by p is a two-dimensional vector space over the field
-    of p elements.
+  reason: An abelian group of order p squared killed by p is a two-dimensional vector space over the field of p
+    elements.
+lean:
+  path: lean/Arche/Lessons/Astra/PgroupsOrderPSquared1/Models.lean
+  declaration: Arche.Lessons.Astra.PgroupsOrderPSquared1.Models.roots
+  scope: Splits by the size of the subgroup killed by p, then uses a generator or prime-field basis. Distinguishes
+    both models by order p counts and proves the full classification.

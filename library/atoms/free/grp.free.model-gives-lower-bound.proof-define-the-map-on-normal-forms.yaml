@@ -58,8 +58,8 @@ requires:
   reason: Exhaust the group using values of the specified normal forms.
 - atom: grp.free.normal-form-set
   capability: apply
-  reason: Use the allowed moves to show that word evaluations agree with their normal forms in each group
-    satisfying the relations.
+  reason: Use the allowed moves to show that word evaluations agree with their normal forms in each group satisfying
+    the relations.
 - atom: grp.homs.determined-on-generators
   capability: apply
   reason: Obtain uniqueness of the homomorphism extending the given assignment.
@@ -69,3 +69,8 @@ requires:
 - atom: tech.compare-sizes-to-force-equality
   capability: apply
   reason: Make the surjective comparison of two finite models of the template bijective.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeWordsAndRelations1/Words.lean
+  declaration: Arche.Lessons.Astra.FreeWordsAndRelations1.Words.lower
+  scope: Unique representatives, cardinal equivalence, the unique homomorphism to any model with its generated image,
+    and the finite template isomorphism.

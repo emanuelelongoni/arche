@@ -16,3 +16,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: Both $H_1$ and $H_2$ are assumed finitely generated.
+- atom: grp.free.rank
+  capability: read
+  reason: Their ranks $m$ and $n$ and the rank of their intersection are the quantities asked about.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The question asks for the rank of $H_1 \cap H_2$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The question asks for examples with subgroups of finite and infinite index.

@@ -95,7 +95,8 @@ piles:
     marks: {purpose: laws-of-distance, capability: recognise, about: [top.base.metric], needs: [], world: road network,
       load: 2, belief: 'If a law fails, it must be the triangle inequality.'}
     form: choice
-    question: In a town with one-way streets every crossing can be reached from every other. Let $d(x, y)$ be the shortest
+    question: In a town with one-way streets every crossing can be reached from every other. Each street takes a fixed time,
+      more than $0$, and at a crossing one may go on at once into every street that leads away from it. Let $d(x, y)$ be the shortest
       time in which one can drive from the crossing $x$ to the crossing $y$. Between different crossings it is not $0$.
       Which law of a distance can fail?
     options:
@@ -158,9 +159,10 @@ piles:
   title: Settling and arriving
   show: 2
   place: after "spend half of"
-  note: '*Two questions, in this order.* Do they settle? Is there a place where they settle? For the halving distance, looking
-    at neighbouring terms answers the first. On the real line it is not: the steps of $1, 1 + \tfrac12, 1 + \tfrac12 + \tfrac13,
-    \dots$ tend to $0$, and the sums pass every bound.'
+  note: '*Two questions, in this order.* Do they settle? Is there a place where they settle? For the halving distance it is enough to look
+    at neighbouring terms to answer the first, for the distance over many steps is at most the largest of the steps. On the real line it is not
+    enough: the steps of $1, 1 + \tfrac12, 1 + \tfrac12 + \tfrac13, \dots$ tend to $0$, but the steps from $\tfrac1{n+1}$ to $\tfrac1{2n}$ add at least
+    $\tfrac12$, for every $n$, and so the sums pass every bound.'
   items:
   - id: dev.ana.near.limits.distances-alone/which-converge
     marks: {purpose: converge-for-another-distance, capability: recognise, about: [ana.near.limits, ana.near.eg-powers-of-two],
@@ -259,9 +261,10 @@ piles:
       in hours. Read off the number $t$ with $0 \le t < 12$, and measure numbers in the usual way. Is this map from positions
       to numbers continuous?
     answer: false
-    explanation: At the top it is not. One minute before twelve the number is almost $12$, at twelve it is $0$, and the
-      two positions are one minute apart. The way back, from the number to the position, is continuous. It is even a Lipschitz
-      map with the constant $1$.
+    explanation: At the top it is not. Let $0 < h < 1$. The position $h$ hours before the top has the number $12 - h$, and
+      the top has the number $0$. So the positions are $h$ apart and the numbers more than $11$, however small $h$ is. The
+      way back, from the number to the position, is continuous. It is even a Lipschitz map with the constant $1$, for the
+      shorter way round from $s$ to $t$ is at most $|s - t|$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/DistancesAlone.lean
@@ -305,14 +308,15 @@ piles:
   title: Witnesses
   show: 3
   place: after "or one pair of sequences"
-  note: '*Call the right witness.* Two points that are close, with images that are not: that is all a pair has to show,
-    again and again. In the last question, ask of each line what its letters may depend on.'
+  note: '*Call the right witness.* Two sequences refute uniform continuity if the distances of their points tend to $0$ and those of the images do
+    not. In the last question, ask of each line what its letters may depend on.'
   items:
   - id: dev.ana.near.limits.distances-alone/which-pair
     marks: {purpose: refute-by-witnesses, capability: apply, about: [ana.near.sequences], needs: [], world: real line, load: 2,
       belief: Any two sequences that go to infinity show it.}
     form: choice
-    question: The function $f(x) = x^2$ on the real line is not uniformly continuous. Which pair of sequences shows it?
+    question: The function $f(x) = x^2$ on the real line is not uniformly continuous. For which pair of sequences does $|x_n - y_n|$ tend
+      to $0$, while $|f(x_n) - f(y_n)|$ does not?
     options:
     - $x_n = n$ and $y_n = n + 1$
     - $x_n = n$ and $y_n = n + \tfrac1n$
@@ -326,7 +330,7 @@ piles:
     answer: 1
     explanation: 'With $y_n = n + \tfrac1n$ the distance $\tfrac1n$ tends to $0$, but $y_n^2 - x_n^2 = 2 + \tfrac1{n^2}$
       stays above $2$. For the last pair $y_n^2 - x_n^2 = \tfrac2n + \tfrac1{n^4}$ tends to $0$: these points come together
-      too fast to show anything.'
+      too fast to refute uniform continuity in this way.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/DistancesAlone.lean
@@ -432,10 +436,11 @@ piles:
     question: Two distances on a set have the same convergent sequences, with the same limits. Must they have the same Cauchy
       sequences?
     answer: false
-    explanation: Take the numbers $1, 2, 3, \dots$ with $|m - n|$ and with $\left|\tfrac1m - \tfrac1n\right|$. In both a
-      small ball around $n$ contains only $n$, so they have the same limits. But $1, 2, 3, \dots$ is a Cauchy sequence for
-      the second, because $\tfrac1m$ and $\tfrac1n$ are both small when $m$ and $n$ are large. It converges to none of these
-      numbers.
+    explanation: Take the numbers $1, 2, 3, \dots$ with $|m - n|$ and with $\left|\tfrac1m - \tfrac1n\right|$. In both the
+      ball around $n$ with radius $\tfrac1{n(n+1)}$ contains only $n$, for the nearest other number to $\tfrac1n$ among
+      $1, \tfrac12, \tfrac13, \dots$ is $\tfrac1{n+1}$. So a sequence converges only if it is constant from some place on,
+      and they have the same limits. But $1, 2, 3, \dots$ is a Cauchy sequence for the second, because its distances from the
+      $N$th term on are below $\tfrac1N$. For the first it is not, because neighbouring terms always have the distance $1$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/DistancesAlone.lean

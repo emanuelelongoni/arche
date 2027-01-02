@@ -1,4 +1,5 @@
 # What the reader works on alone at the end of the inquiry. The format is in README.md.
+# The certificates for what the questions and notes assert are in lean/Arche/Drills/Claims/WithoutDistance.lean.
 - id: remainders
   title: What remainders can see
   question: |-
@@ -30,7 +31,7 @@
     - "Each property is tried on a drawing where it could fail."
     - "The figures of the third part are as small as possible, and the reason is given."
   note: |-
-    A point that lies on every walk between two others is one such property. If two figures have the same number of points without it, take away one point, or two, and count the pieces that are left.
+    Call a point a gate if every walk between some two other points passes through it. The number of points that are not gates is one such property. If it does not tell two figures apart, take away one point, or two, and count the pieces that are left. Two points lie in the same piece if a walk leads from one to the other. For thick letters you may quote without proof that figures with different numbers of holes are not homeomorphic.
   why: |-
     *From a feeling to a proof.* Everyone sees that O and T are different. To say why, in words that survive every bending, is the beginning of a subject.
 - id: roads
@@ -38,10 +39,10 @@
   question: |-
     Take a network that you know: streets with some of them one way, web pages and their links, or people and whom they would ask for advice. Let an arrow from $x$ to $y$ say that one can go from $x$ to $y$ in one step.
 
-    1. There are at least two honest ways to say which sets lie *around* a place $x$: all places that can be reached in one step belong to them, or all that can be reached in any number of steps. Which of the rules for neighbourhoods holds in each case? What are the open sets?
+    1. There are at least two honest ways to say which sets lie *around* a place $x$. Either they are the sets that contain $x$ and all places that can be reached from $x$ in one step. Or they are the sets that contain $x$ and all places that can be reached from $x$ in any number of steps. Which of the rules for neighbourhoods holds in each case? What are the open sets?
     2. Two networks can give the same open sets. When does this happen? What has been forgotten, and what is kept?
     3. Which maps between two networks are continuous? Compare them with the maps that carry each arrow to an arrow.
-    4. Suppose that each arrow also takes some time. Is there a distance behind it? Which rule for distances is in danger, and what can one still do without it?
+    4. Suppose that each arrow also takes some time, greater than $0$. Is there a distance behind it? Which rules for distances are in danger, and what can one still do without them?
   good:
     - "A small network with a drawing shows each failure of a rule."
     - "The answer to the second part is an if and only if, with a proof."

@@ -18,6 +18,25 @@ source:
 references:
 - grp.linear.point-stabiliser-structure
 - grp.linear.sl-perfect
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The group whose simplicity is claimed is $PSL_n(F) = S/Z$.
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: Part 1 concerns the action of $SL_n(F)$ on the points of $P^{n-1}(F)$.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: Part 1 says that this action on points is primitive, which means that it has no non-trivial blocks.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part 1 says that the conjugates $gQg^{-1}$ generate the whole of $SL_n(F)$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part 2 says that a normal subgroup of $S$ either lies in $Z$ or contains the derived subgroup $S'$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Parts 3 and 4 decide for which $n$ and $F$ the group $PSL_n(F)$ is simple.
 relations:
 - relation: uses
   target: grp.linear.projective-groups
@@ -39,7 +58,7 @@ relations:
     space, with A the group of transvections with a fixed direction.
 - relation: uses
   target: grp.linear.iwasawa
-  reason: Proof A checks the hypotheses of the criterion for SL_n(F) on the points of projective space
+  reason: The Iwasawa proof checks the hypotheses of the criterion for SL_n(F) on the points of projective space
     and reads off the conclusion.
 - relation: uses
   target: grp.linear.sl-perfect
@@ -51,7 +70,7 @@ relations:
     and the transvections generate SL_n(F).
 - relation: generalises
   target: grp.zoo.psl2-f7-classes-and-simplicity
-  reason: That unit proves the case n = 2, F = F_7 from the class sizes; Proof C here repeats its last
+  reason: That unit proves the case n = 2, F = F_7 from the class sizes; the class-size proof here repeats its last
     step.
 - relation: illuminates
   target: grp.series.composition-factors

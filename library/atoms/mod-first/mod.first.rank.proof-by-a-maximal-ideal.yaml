@@ -3,12 +3,12 @@ kind: proof
 cluster: mod-first
 status: draft
 title: Pass to a field
-gist: Modulo a maximal ideal the ring becomes a field and the free modules become vector spaces, whose dimensions
+gist: Modulo a maximal ideal a commutative ring with 1 ≠ 0 becomes a field and the free modules become vector spaces, whose dimensions
   can be compared.
 body: |-
   *The idea*
 
-  For vector spaces the theorem is known. There is a field near every commutative ring with $1\ne0$: divide by a maximal ideal. A surjective map stays surjective when both sides are divided.
+  For vector spaces the theorem is known. There is a field near every commutative ring with $1\ne0$: divide by a maximal ideal. A surjective linear map $M\to N$ sends $PM$ into $PN$, so it gives a map $M/PM\to N/PN$, which is again surjective. That a module with finitely many generators has only finite bases is shown separately, without a field.
 
   *The argument*
 
@@ -24,6 +24,13 @@ source:
   original: true
 references: []
 proves: mod.first.rank
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: For the comparison of $m$ and $n$ everything is taken modulo a maximal ideal $P$. The ring becomes the field $R/P$, the surjective linear map $R^m\to R^n$ becomes a surjective linear map of vector spaces, and there the dimensions give $m\ge n$.
+  distance: 1
+  span:
+  - s1
+  - s2
 requires:
 - atom: ring.maximal.existence
   capability: apply

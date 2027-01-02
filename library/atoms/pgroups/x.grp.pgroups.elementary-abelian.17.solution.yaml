@@ -29,6 +29,22 @@ references:
 - grp.zoo.binary-words-hamming-weight
 - tech.compare-sizes-to-force-equality
 - tech.fibres-are-cosets
+requires:
+- atom: grp.zoo.binary-words-hamming-weight
+  capability: apply
+  reason: The disjointness step uses the triangle inequality for Hamming distance, and the covering step counts words at distance $1$ by their weight.
+- atom: grp.pgroups.hamming-code
+  capability: apply
+  reason: The proof uses $d(H_r)=3$, the number $2^{n-r}$ of codewords, and the syndrome map from the theorem on Hamming codes.
+- atom: grp.pgroups.linear-code
+  capability: read
+  reason: The objects $H_r$ and the words $c+\varepsilon_i$ are those of the Hamming code defined in the entry on linear codes.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: The second view says that the fibres of the syndrome map are the cosets of $H_r$, using the description of homomorphism fibres.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Multiplying $2^{n-r}$ disjoint balls of size $2^r$ uses the multiplication rule for counting finite sets.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]]: disjointness is proved, and the count gives the covering;

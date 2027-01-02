@@ -1,0 +1,69 @@
+id: fld.power.longest-sequence.proof
+kind: proof
+cluster: fld-power
+status: draft
+title: A field has no small ideals
+gist: If a sequence repeats too early, the linear function vanishes on all multiples of one nonzero element, and
+  in a field these are all elements.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. The rule takes each window $(u_k,\ldots,u_{k+n-1})$ to the next one, and this defines a map $T$ from $F^n$ to itself. Since $c_0\ne0$, one can calculate $u_k$ from the next window. So $T$ is bijective. It takes the zero window to itself, so it permutes the $q^n-1$ others. If the first window $w$ is not zero, then two of the $q^n$ windows $w,Tw,\ldots,T^{q^n-1}w$ are equal, and because $T$ is injective, $T^rw=w$ for some $r$ with $1\le r\le q^n-1$. Then the sequence repeats after $r$ steps. The zero sequence repeats after $1$ step.
+
+  *Step 2.* Part (b) holds. Let $\lambda:K\to F$ be linear and $u_k=\lambda(a^k)$. By [[ring.splitting.quotient]] $f(a)=0$, so $a^n=c_{n-1}a^{n-1}+\cdots+c_0$. Multiply by $a^k$ and apply $\lambda$ to see that $u$ satisfies the rule. Conversely let $u$ satisfy the rule. The elements $1,a,\ldots,a^{n-1}$ form a basis of $K$ over $F$. So there is exactly one linear $\lambda$ with $\lambda(a^k)=u_k$ for $0\le k<n$. The sequences $u_k$ and $\lambda(a^k)$ satisfy the same rule and have the same first $n$ terms, so they are equal [[comb.genfun.solutions]].
+
+  *Step 3.* Part (c) holds. Since $c_0\ne0$, we have $a\ne0$. Let $r\ge1$. If $a^r=1$, then $u_{k+r}=\lambda(a^ka^r)=u_k$ for all $k$. Conversely suppose $u_{k+r}=u_k$ for all $k\ge0$. Then $\lambda((a^r-1)a^k)=0$ for all $k$. The elements $a^k$ span $K$, so $\lambda$ vanishes on $(a^r-1)K$. If $a^r\ne1$, then $(a^r-1)K=K$, because $K$ is a field. Then $\lambda=0$, and $u$ is zero everywhere.
+
+  *Step 4.* Part (d) holds. By (c) the least period is $q^n-1$. A window determines all later terms. Suppose the windows at $k$ and $l$ are equal, with $0\le k<l<q^n-1$. Then $T^kw=T^lw$ for the first window $w$, so $w=T^{l-k}w$, and the sequence would repeat after $l-k<q^n-1$ steps. So the $q^n-1$ windows are different. None is zero, since $T$ is bijective and $w$ is not zero. There are $q^n-1$ nonzero $n$-tuples, so each occurs once.
+
+  *Step 5.* Rules as in (d) exist. By [[fld.power.one-field]] there is a field $K'$ with $q^n$ elements that contains $F$. Let $a'$ generate $K'^\times$ [[grp.abelian.finite-subgroup-of-field-cyclic]]. Then $F(a')=K'$, so the minimal polynomial $f$ of $a'$ over $F$ has degree $n$. It is irreducible, and its constant term is not $0$ because $a'\ne0$. The map $X\mapsto a'$ gives an isomorphism $F[X]/(f)\to K'$ that takes $a$ to $a'$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.power.longest-sequence
+requires:
+- atom: ring.splitting.quotient
+  capability: apply
+  reason: The remainders form a field in which the class of X is a root.
+- atom: comb.genfun.solutions
+  capability: apply
+  reason: The first n terms determine a solution and may be chosen freely.
+- atom: fld.power.one-field
+  capability: apply
+  reason: There is a field with q to the n elements over F.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Its nonzero elements are the powers of one of them.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Windows return
+- id: s2
+  output: Part (b) holds.
+  title: Powers seen through a linear map
+- id: s3
+  output: Part (c) holds.
+  title: The period
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Every window once
+  after:
+  - s3
+- id: s5
+  output: Rules as in (d) exist.
+  title: Such rules exist
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/LongestSequence.lean
+  declaration: Arche.Lessons.Next.N3Finite.LongestSequence.longest_sequence
+  scope: 'Parts (a) to (d) and the last paragraph, for every finite field F with q elements and every n ≥ 1. The
+    steps are those of the prose: the injective map on windows and the pigeonhole principle, the basis of powers
+    and the linear function, the vanishing on all multiples of a^r − 1, the count of the windows, and the isomorphism
+    that takes the class of X to the generator. That a field with q^n elements over F exists, and that the group
+    of a finite field is cyclic, are cited in the prose and taken from Mathlib. That the first n terms determine
+    a sequence is proved in the file.'

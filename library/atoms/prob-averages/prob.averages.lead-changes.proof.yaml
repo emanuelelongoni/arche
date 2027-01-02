@@ -1,0 +1,67 @@
+id: prob.averages.lead-changes.proof
+kind: proof
+cluster: prob-averages
+status: draft
+title: Two events of the far future with equal chances
+gist: The lead is unbounded, by symmetry no side can be preferred, and an event of the far future has the chance
+  zero or one.
+body: |-
+  *The argument*
+
+  *Step 1.* Almost surely the numbers $|D_n|$ are unbounded. Let $K\ge1$ be an integer. By [[x.prob.chance.every-word]] the word of $2K+1$ heads almost surely occurs somewhere. If $|D_n|\le K$ just before it, then $D$ is at least $-K+2K+1=K+1$ just after it. So almost surely $|D_n|>K$ for some $n$, and this holds for all $K$ at once.
+
+  *Step 2.* Let $A$ be the event that the numbers $D_n$ have no upper bound, and $B$ the event that they have no lower bound. By the first step $P(A\cup B)=1$. Let $\sigma$ exchange heads and tails at all places. The probability $Q(E)=P(\sigma^{-1}(E))$ is unchanged if a single toss is turned over, since $\sigma$ commutes with this. So $Q=P$ by [[prob.chance.endless]]. As $\sigma$ exchanges $A$ and $B$, we get $P(A)=P(B)$, and hence $P(A)\ge\frac12$.
+
+  *Step 3.* $P(A)=P(B)=1$. For each $n$ whether $A$ happens is determined by the tosses after the first $n$, because the first $n$ tosses change all later values of $D$ by the same number. So $A$ is a tail event. The tosses are independent, so by [[prob.limits.zero-one]] it has the chance $0$ or $1$. It is at least $\frac12$, so it is $1$. The same holds for $B$.
+
+  *Step 4.* Let $A$ and $B$ both happen, which has the chance $1$, and let $z$ be an integer. After any time there is a later one with $D_n>z$, since the finitely many earlier values are bounded, and after this one a later one with $D_n<z$. The sequence changes by $1$ or $-1$ in each step. So it takes the value $z$ in between. This happens again and again. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.averages.lead-changes
+requires:
+- atom: x.prob.chance.every-word
+  capability: apply
+  reason: Every finite word almost surely occurs.
+- atom: prob.limits.zero-one
+  capability: apply
+  reason: Events of the far future have the chance zero or one.
+- atom: prob.chance.endless
+  capability: apply
+  reason: There is only one probability with the symmetries of the tosses.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Almost surely the numbers $|D_n|$ are unbounded.
+  title: The lead is unbounded
+- id: s2
+  output: Let $A$ be the event that the numbers $D_n$ have no upper bound, and $B$ the event that they have no lower
+    bound.
+  title: Both sides have the same chance
+  after:
+  - s1
+- id: s3
+  output: $P(A)=P(B)=1$.
+  title: The chance is one
+  after:
+  - s2
+- id: s4
+  output: Let $A$ and $B$ both happen, which has the chance $1$, and let $z$ be an integer.
+  title: Every integer
+  after:
+  - s3
+hypotheses:
+- hypothesis: The coin is fair
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Averages/LeadChanges.lean
+  declaration: Arche.Lessons.Next.N12Averages.LeadChanges.lead_changes
+  scope: The full statement, for the probability of endless tosses, given as the one that no turning over of a toss
+    changes, by the four steps of the prose. The certificates of x.prob.chance.every-word (a word of 2K+1 heads),
+    prob.chance.endless (only one such probability, so the exchange of heads and tails keeps it) and prob.limits.zero-one
+    are used; the independence of the tosses comes from the certificate of prob.averages.many-from-one. The tosses
+    are numbered from 0, and D_n is the lead after n tosses, with n at least 1.

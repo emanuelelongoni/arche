@@ -1,0 +1,32 @@
+id: geo.shapes.sphere
+kind: statement
+cluster: geo-shapes
+status: draft
+title: The shapes of triangles form a sphere
+gist: Triangles with named corners, up to position, turning and size, correspond to the points of a sphere, on which
+  the height measures the area and the poles are equilateral.
+body: |-
+  Let $\omega=e^{2\pi i/3}$. For three complex numbers $a,b,c$ that are not all equal let $P$ and $Q$ be as in [[geo.shapes.parts]], and put
+  $$\zeta=\frac{2Q\bar P}{|Q|^2+|P|^2}\in\mathbb C,\qquad h=\frac{|Q|^2-|P|^2}{|Q|^2+|P|^2}\in\mathbb R .$$
+  Let $x=|b-c|^2$, $y=|c-a|^2$, $z=|a-b|^2$ be the squares of the sides, and let $F$ be the area with its sign.
+
+  (a) The point $(\zeta,h)$ lies on the unit sphere $|\zeta|^2+h^2=1$. Two triples $(a,b,c)$ and $(a',b',c')$ have the same point if and only if there are $\lambda\ne0$ and $\mu$ in $\mathbb C$ with $a'=\lambda a+\mu$, $b'=\lambda b+\mu$, $c'=\lambda c+\mu$. Every point of the sphere occurs.
+
+  (b) $h=\dfrac{4\sqrt3\,F}{x+y+z}$. So the equator $h=0$ consists of the triples on one line, and the poles $h=1$ and $h=-1$ are the equilateral triangles in counterclockwise and in clockwise order.
+
+  (c) $\dfrac{x}{x+y+z}=\dfrac{1-\operatorname{Re}\zeta}3$, $\ \dfrac{y}{x+y+z}=\dfrac{1-\operatorname{Re}(\omega^2\zeta)}3$, $\ \dfrac{z}{x+y+z}=\dfrac{1-\operatorname{Re}(\omega\zeta)}3$.
+
+  (d) A mirror image changes $(\zeta,h)$ to $(\zeta,-h)$. Replacing $(a,b,c)$ by $(b,c,a)$ turns the sphere by $240^\circ$ about its vertical axis, and exchanging $b$ and $c$ changes $(\zeta,h)$ to $(\bar\zeta,-h)$, a half turn about a horizontal axis.
+
+  (e) We have $x\ge y+z$ if and only if $\operatorname{Re}\zeta\le-\frac12$. For a triangle this says that the angle at $a$ is right or obtuse. It is a cap that contains a quarter of the area of the sphere. The caps for $a$, $b$ and $c$ touch in three points of the equator and have no others in common.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.shapes.parts
+  capability: apply
+  reason: A shape is the ratio of the two equilateral parts of a triangle.
+- atom: geo.quaternions.hopf
+  capability: compare
+  reason: The map from the two parts to the sphere is the Hopf map in other letters.

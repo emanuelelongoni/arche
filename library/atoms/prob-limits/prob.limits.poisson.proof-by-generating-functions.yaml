@@ -20,6 +20,22 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: prob.chance.discrete
+  capability: read
+  reason: The quantities $G_Y(z)=E(z^Y)$ and $\sum_kP(S_n=k)z^k$ are expectations and probability sums for variables with values $0,1,2,\ldots$.
+- atom: prob.independence.blocks
+  capability: apply
+  reason: Independence gives the product formula $G_{S_n}(z)=\prod_i\bigl(1+p_{n,i}(z-1)\bigr)$.
+- atom: ana.exchange.termwise-limit
+  capability: apply
+  reason: The bound $\sum_kP(S_n=k)z^k\le\sum_kz^k$ allows the limit to be taken in each member of the series.
+- atom: ana.complex.power-series
+  capability: apply
+  reason: The identity $\sum c_kz^k=e^{\lambda(z-1)}$ determines its coefficients, giving $c_k=e^{-\lambda}\frac{\lambda^k}{k!}$.
+- atom: ana.line.bolzano-weierstrass
+  capability: apply
+  reason: Each bounded sequence of probabilities along a subsequence has a convergent further subsequence, and the diagonal step does this for every $k$.
 proves: prob.limits.poisson
 parts:
 - id: idea
@@ -35,6 +51,12 @@ steps:
   title: Convergence of the probabilities
   after:
   - s1
+techniques:
+- atom: tech.keep-a-sequence-in-one-function
+  citation: The probabilities $P(S_n=k)$ are the coefficients of one function, which is a product over the independent
+    summands. It tends to $e^{\lambda(z-1)}$, and each coefficient tends to that of the limit.
+  distance: 2
+  span: whole
 lean:
   path: lean/Arche/Lessons/LimitTheorems/PoissonGenerating.lean
   declaration: Arche.Lessons.LimitTheorems.PoissonGenerating.trials

@@ -15,3 +15,18 @@ references:
 - grp.foundations.eg-bijections-of-a-set
 - grp.foundations.join-is-products-from-the-union
 - grp.zoo.infinite-dihedral
+requires:
+- atom: grp.foundations.eg-bijections-of-a-set
+  capability: read
+  reason: The witness works in the group of all bijections of $\mathbb{R}$ under composition and takes the bijections $\sigma$ and $\tau$ there.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The witness uses that the powers of each of $\sigma$ and $\tau$ form the subgroups $\langle \sigma \rangle$ and $\langle \tau \rangle$.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The witness forms the join $\langle \sigma \rangle \vee \langle \tau \rangle$ and shows that it is infinite.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B47.lean
+  declaration: Arche.Lessons.Sol.L1.B47.joinNotFinite
+  scope: The two reflections of the real line generate subgroups of order 2 with infinite join, so the claim is
+    false; the remarks naming the infinite dihedral group and explaining where the argument fails are left out.

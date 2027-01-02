@@ -7,3 +7,19 @@ body: A finite group $G$ is nilpotent if and only if $G'\le\Phi(G)$, equivalentl
 source:
   path: migration/source/blueprint/grp.nilpotent.yaml
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The equivalence characterizes when the finite group $G$ is nilpotent.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: One side of the equivalence is the inclusion $G'\le\Phi(G)$ involving the derived subgroup.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The subgroup $\Phi(G)$ in both equivalent conditions is the Frattini subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The second equivalent condition refers to the quotient $G/\Phi(G)$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The second equivalent condition asks when the quotient $G/\Phi(G)$ is abelian.

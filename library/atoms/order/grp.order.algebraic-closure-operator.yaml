@@ -28,3 +28,13 @@ references:
 - grp.order.eg-topological-closure
 - grp.order.false-every-closure-is-finitary
 - grp.order.union-of-chain-of-subgroups
+requires:
+- atom: grp.order.closure-operator
+  capability: read
+  reason: Algebraic is a property of a closure operator $c$ on $X$, and the conditions are about its closed sets.
+- atom: grp.order.generated-from-below
+  capability: read
+  reason: Condition (c) asks for a set of finitary rules whose closed sets are those of $c$.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Condition (d) is about the union of a chain of closed sets.

@@ -34,6 +34,25 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.keep-the-multiplicities
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The proof is stated for an order isomorphism $\varphi \colon D(m) \to D(n)$, and its reverse implication uses preservation of order-theoretic properties.
+- atom: grp.order.multiset
+  capability: read
+  reason: The definition of $E(n)$ as a multiset makes equality blind to the order of exponents but sensitive to repetitions.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The description of the divisors of $n$ as products of prime powers, and the recovery of the exponent $b$ from $n$, rest on unique factorisation.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The opening step rewrites $\operatorname{Sub}(C_n)$ as $D(n)$, and the sets $T_q$ are read in that divisor order.
+- atom: grp.order.eg-divisors-as-exponent-vectors
+  capability: apply
+  reason: In the 'if' direction, divisibility of the divisors of $m$ and $n$ is compared exponent by exponent as described in this example.
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: Statement 5 transfers principal down-sets between $D(m)$ and $D(n)$, so it makes the sets $T_q$ be carried across by $\varphi$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]], [[tech.distinguish-by-an-invariant]], [[tech.keep-the-multiplicities]].'

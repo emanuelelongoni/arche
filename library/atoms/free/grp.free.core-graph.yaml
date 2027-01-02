@@ -18,3 +18,22 @@ source:
   last: 270
 references:
 - grp.free.folded-graph-embeds
+requires:
+- atom: grp.free.coset-graph
+  capability: state
+  reason: The core of $H$ is defined as a subgraph of the coset graph $\Gamma_H$, with the coset $H$ as base vertex.
+- atom: grp.free.labelled-graph
+  capability: read
+  reason: The statements are about walks in $X$-graphs, folded and complete graphs and the subgroup $L(\Delta,v_0)$ read at a base vertex.
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: Statement 2 concerns cyclically reduced closed walks, at any vertex of the graph.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: Statement 3 characterises the finitely generated subgroups $H$ as those with a finite core.
+- atom: grp.cosets.index
+  capability: read
+  reason: Statement 4 relates a finite index $[F:H]$ to the core and counts that index by its vertices.
+- atom: grp.free.folded-graph-embeds
+  capability: state
+  reason: Statement 5 asserts that the morphism $\eta\colon\Delta\to\Gamma_H$ given by that theorem is an isomorphism onto the core.

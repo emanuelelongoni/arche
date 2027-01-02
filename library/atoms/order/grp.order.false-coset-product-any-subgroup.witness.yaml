@@ -13,3 +13,13 @@ source:
 refutes: grp.order.false-coset-product-any-subgroup
 references:
 - grp.order.well-defined-operation
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The counterexample takes $G=S_3$ and $H=\lbrace e, (1\,2)\rbrace$, and the products of the permutations are those of the data sheet for $S_3$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The sets $(1\,3)H$, $(1\,2\,3)H$ and $(2\,3)H$ are left cosets, so their meaning comes from the definition of cosets.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The assertions $(1\,3)H=(1\,2\,3)H$ and that $(1\,3)(1\,3)H=H$ but $(1\,2\,3)(1\,3)H=(2\,3)H\ne H$ are checked with the criterion for equality of two cosets.

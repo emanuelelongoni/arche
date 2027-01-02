@@ -1,0 +1,392 @@
+/* Things and the votes of their pairs. */
+.ballot__pair {
+  cursor: pointer;
+  outline: none;
+}
+.ballot__hit {
+  stroke: transparent;
+  stroke-width: 30;
+}
+.ballot__arrow {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 2.4;
+}
+.ballot__head {
+  fill: var(--ink-3);
+}
+.ballot__pair:is(:hover, :focus-visible) .ballot__arrow {
+  stroke: var(--other);
+  stroke-width: 3.4;
+}
+.ballot__pair:is(:hover, :focus-visible) .ballot__head {
+  fill: var(--other);
+}
+.ballot__thing {
+  pointer-events: none;
+}
+.ballot__thing circle {
+  fill: var(--air-2);
+  stroke: var(--rule-strong);
+  stroke-width: 1.5;
+}
+.ballot__thing text {
+  text-anchor: middle;
+  font-size: 20px;
+  font-feature-settings: "lnum", "tnum";
+}
+.ballot__thing .ballot__name {
+  font-size: 17px;
+  font-style: italic;
+  fill: var(--ink-3);
+}
+.ballot__thing[data-mark="taken"] circle {
+  fill: var(--canopy);
+  stroke: none;
+}
+.ballot__thing[data-mark="taken"] text:not(.ballot__name) {
+  fill: var(--air);
+  font-weight: 600;
+}
+
+/* Lists that are chosen at once. */
+.lists {
+  display: grid;
+  gap: 8px;
+}
+.lists > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.lists span {
+  width: 1.4em;
+  color: var(--ink-3);
+  font-feature-settings: "lnum";
+}
+.lists button {
+  width: 52px;
+  height: 48px;
+  padding: 0;
+  font: inherit;
+  font-size: 1.25em;
+  font-style: italic;
+  color: var(--ink);
+  background: var(--air-2);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.page .plate .lists__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 11px;
+  font-size: 1.3em;
+  font-style: italic;
+}
+.lists__row b {
+  font-weight: 600;
+}
+.lists__row s {
+  color: var(--ink-3);
+  opacity: 0.75;
+}
+
+/* A number beside each subset. */
+.names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  font-feature-settings: "lnum", "tnum";
+}
+.names > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 12px;
+  border-radius: 8px;
+  background: var(--air-2);
+}
+.names button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  font: inherit;
+  font-size: 1.2em;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.names [data-seen] {
+  background: var(--moss-soft);
+}
+.names [data-found] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.names [data-found] button {
+  color: var(--air);
+  font-weight: 600;
+}
+
+/* What a climb has collected, one endless row under the other. */
+.past {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  align-self: start;
+  min-height: 232px;
+  font-feature-settings: "lnum", "tnum";
+}
+.past > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-height: 40px;
+  color: var(--ink-3);
+}
+/* After many rows the numbers of the third rule are long. */
+.duo:has(.past) .big,
+.past b {
+  overflow-wrap: anywhere;
+}
+.past b {
+  min-width: 42px;
+  padding: 0 8px;
+  font-weight: 400;
+  line-height: 40px;
+  text-align: center;
+  color: var(--ink);
+  background: var(--moss-soft);
+  border-radius: 8px;
+}
+.past [data-kind="next"] {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--other);
+}
+.past [data-kind="found"] {
+  font-weight: 600;
+  color: var(--air);
+  background: var(--canopy);
+}
+
+/* A partial order that is put into one line. */
+.inline__arrow {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 2;
+}
+.inline__thing {
+  fill: var(--air-2);
+}
+.inline__thing[data-done] {
+  fill: var(--canopy);
+}
+.page .plate .inline__name {
+  text-anchor: middle;
+  font-size: 19px;
+}
+.page .plate .inline__name[data-done] {
+  fill: var(--air);
+}
+.inline__pairs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 102px;
+  align-content: flex-start;
+}
+.inline__pairs > div {
+  display: flex;
+  background: var(--air-2);
+  border-radius: 24px;
+}
+.inline__pairs button {
+  min-height: 46px;
+  padding: 0 16px;
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 24px;
+  cursor: pointer;
+}
+.inline__pairs button:hover {
+  background: var(--moss-soft);
+}
+
+/* Towns, stations and the capital. */
+.rails__line {
+  cursor: pointer;
+  outline: none;
+}
+.rails__hit {
+  stroke: transparent;
+  stroke-width: 24;
+}
+.rails__rail {
+  stroke: var(--rule-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 7;
+}
+.rails__line[data-on] .rails__rail {
+  stroke: var(--ink-3);
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+.rails__line[data-both] .rails__rail {
+  stroke: var(--canopy);
+  stroke-width: 5;
+}
+.rails__line:is(:hover, :focus-visible) .rails__rail {
+  stroke: var(--other);
+  stroke-width: 4;
+}
+.rails__station {
+  fill: var(--ink-3);
+  pointer-events: none;
+}
+.rails__station[data-both] {
+  fill: var(--canopy);
+  r: 12px;
+}
+.rails__town {
+  pointer-events: none;
+}
+.rails__town :is(circle, rect) {
+  fill: var(--ink);
+}
+.page .plate .rails__town text {
+  text-anchor: middle;
+  font-size: 19px;
+  fill: var(--air);
+}
+
+/* Two sets that are mirror images, and who comes first. */
+.socks path {
+  fill: none;
+  stroke-width: 2;
+}
+.socks .socks__own {
+  stroke: var(--canopy);
+  stroke-width: 3;
+}
+.socks .socks__mirror {
+  stroke: var(--other);
+  stroke-width: 3;
+}
+.page .plate .socks text {
+  text-anchor: middle;
+  font-size: 18px;
+  font-feature-settings: "lnum";
+}
+.socks__own-cell {
+  fill: var(--canopy);
+}
+.socks__mirror-cell {
+  fill: var(--other);
+}
+.socks [data-later] {
+  fill: var(--air-2);
+}
+.socks [data-now] {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.socks__name-own {
+  color: var(--canopy);
+}
+.socks__name-mirror {
+  color: var(--other);
+}
+
+/* A lamp, what is believed about it, and the errors. */
+.lamps {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px 14px;
+  align-items: center;
+  margin: 4px 0 14px;
+}
+.lamps > span {
+  color: var(--ink-3);
+  font-size: 0.9em;
+}
+.lamps > div {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 3px;
+}
+.lamps :is(button, i) {
+  height: 40px;
+  padding: 0;
+  background: var(--air-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+}
+.lamps button {
+  cursor: pointer;
+}
+.lamps [data-on] {
+  background: radial-gradient(circle closest-side, var(--other) 72%, transparent 78%) center / 100% 24px no-repeat var(--air-2);
+}
+.lamps [data-later] {
+  opacity: 0.38;
+}
+.lamps [data-now] {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 1px;
+}
+.lamps b {
+  height: 22px;
+  text-align: center;
+  line-height: 22px;
+}
+.lamps__refuted {
+  min-height: 7.4em;
+  margin-bottom: 14px;
+}
+.lamps__refuted > span {
+  color: var(--ink-3);
+  font-size: 0.9em;
+}
+.lamps__refuted > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.lamps__told {
+  display: inline-flex;
+  padding: 6px 8px;
+  background: var(--air-2);
+  border-radius: 6px;
+}
+.lamps__told > span {
+  display: inline-flex;
+  border-bottom: 2px solid var(--ink-3);
+}
+.lamps__told i {
+  width: 8px;
+  height: 8px;
+  margin: 1px 1px 4px;
+  border: 1px solid var(--ink-3);
+  border-radius: 50%;
+}
+.lamps__told [data-on] {
+  background: var(--other);
+  border-color: var(--other);
+}
+@media (max-width: 700px) {
+  .lamps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  .lamps > div {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 5px;
+  }
+}

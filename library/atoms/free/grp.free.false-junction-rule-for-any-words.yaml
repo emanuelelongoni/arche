@@ -12,3 +12,16 @@ source:
   last: 508
 references:
 - grp.free.reduced-product-length
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The claim compares words $u$ and $v$, so the reader needs the definition of a word over an alphabet.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The claim is stated in terms of reduced words and the reduction of a word, which are defined by elementary reduction.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: The phrase the reduced form of $uv$ presupposes that every word has a unique reduced form.
+- atom: grp.free.reduced-product-length
+  capability: read
+  reason: The longest block $c$ at the junction is the block defined in the cancellation theorem for reduced words.

@@ -28,3 +28,25 @@ source:
   first: 102
   last: 123
 references: []
+requires:
+- atom: grp.zoo.s3-classes-and-centre
+  capability: read
+  reason: Case 1 uses that $Z(S_3)$ is trivial and that the commutators of $S_3$ are $e$, $(1\,2\,3)$ and $(1\,3\,2)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Both cases determine $Z(G)$ and count its cosets, so the centre of a group must be understood.
+- atom: grp.cosets.index
+  capability: read
+  reason: The text compares the number of commutators with the index of the centre, which is $6$ in Case 1 and $4$ in Case 2.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The computations use the commutator bracket $[g,h]$ in $G=\mathbb{Z}\times S_3$ and in the Heisenberg group.
+- atom: grp.extensions.commutators-depend-on-cosets
+  capability: apply
+  reason: The shared conclusion is that $[g,h]$ depends only on the cosets $g Z(G)$ and $h Z(G)$, which is that proposition.
+- atom: grp.nilpotent.generalised-heisenberg
+  capability: read
+  reason: Case 2 is the Heisenberg group with central coordinate modulo $2$, built from the bilinear commutator $ab'-a'b$.
+- atom: grp.extensions.schur-centre-finite-index
+  capability: state
+  reason: Schur's theorem supplies that a finite index $n$ of the centre makes the commutators generate a finite group whose elements have order dividing $n$.

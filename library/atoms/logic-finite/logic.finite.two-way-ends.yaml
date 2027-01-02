@@ -1,0 +1,21 @@
+id: logic.finite.two-way-ends
+kind: statement
+cluster: logic-finite
+status: draft
+title: Walking to and fro between two walls
+gist: An automaton that may go back and can see both ends of the word still recognises only regular languages.
+body: Let $\Sigma$ be a finite alphabet, and let $\vdash$ and $\dashv$ be two further letters. For every two-way
+  automaton over the alphabet $\Sigma\cup\{\vdash,\dashv\}$ the set of all words $w\in\Sigma^*$ for which it accepts
+  $\vdash w\dashv$ is regular.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.automata.two-way
+  capability: read
+  reason: Know what a two-way automaton does and when it accepts.
+relations:
+- relation: generalises
+  target: logic.automata.two-way
+  reason: The ends of the word can now be seen, and the empty word is included.

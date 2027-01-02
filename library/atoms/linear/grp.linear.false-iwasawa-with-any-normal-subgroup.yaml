@@ -5,9 +5,28 @@ status: draft
 body: |-
   **False statement ($A$ may be any normal subgroup of the stabiliser).** "Let $G$ be perfect and act faithfully and primitively on $X$, and let a point stabiliser have a normal subgroup $A$ whose conjugates generate $G$. Then $G$ is simple."
 
-  *Why it is tempting.* Steps 1 to 4 of Proof A never use that $A$ is abelian, and they are the steps that involve the action. One is left with $G = NA$ and may feel that the work is done.
+  *Why it is tempting.* Steps 1 to 4 of the normal-product proof never use that $A$ is abelian, and they are the steps that involve the action. One is left with $G = NA$ and may feel that the work is done.
 source:
   path: lessons/groups/linear/09-iwasawa.md
   first: 511
   last: 519
 references: []
+requires:
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The hypothesis of the false statement is that $G$ is perfect.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The action in the statement is assumed to be primitive.
+- atom: grp.actions.kernel-of-transitive-action
+  capability: read
+  reason: Faithfulness of the action is expressed by the triviality of its kernel.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup $A$ is required to be normal in a point stabiliser.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both the subgroup $A$ and the possible normal subgroups of $G$ are considered in the statement.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The claimed conclusion is that $G$ is simple.

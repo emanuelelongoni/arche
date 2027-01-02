@@ -3,29 +3,42 @@ kind: proof
 cluster: ring-free
 status: draft
 title: Subtract the value and divide each power
-gist: X^i − a^i is a multiple of X − a, and this passes to p − p(a). Then the roots are removed one after the other.
+gist: Over a commutative ring X^i − a^i is a multiple of X − a, and this passes to p − p(a). If p is not 0 and the ring is a domain, one factor X − a is then split off for one root after the other.
 body: |-
   *The argument*
 
   *Step 1.* For each $p\in R[X]$ and $a\in R$ there is $q\in R[X]$ with $p=(X-a)q+p(a)$, so $a$ is a root exactly if $p$ is a multiple of $X-a$. For $i\ge1$
-  $$X^i-a^i=(X-a)(X^{i-1}+aX^{i-2}+\cdots+a^{i-1}).$$
-  For $i=0$ the difference is $0$. Multiply by $c_i$ and add over all $i$. The left sides add up to $p-p(a)$. If $p(a)=0$, then $p=(X-a)q$. Conversely if $p=(X-a)q$, then $p(a)=(a-a)q(a)=0$, because taking the value is a homomorphism by [[ring.free.universal]].
+  $$X^i-a^i=(X-a)\sum_{j=0}^{i-1}a^jX^{i-1-j}.$$
+  For $i=0$ the difference is $0$. Multiply by $c_i$ and add over the finitely many $i$ with $c_i\ne0$. The left sides add up to $p-p(a)$. If $p(a)=0$, then $p=(X-a)q$. Conversely if $p=(X-a)q$, then $p(a)=(a-a)q(a)=0$, because taking the value is a homomorphism by [[ring.free.universal]].
 
-  *Step 2.* Over a domain, a polynomial $p\ne0$ of degree $n$ has at most $n$ different roots. For $n=0$ the polynomial is a constant different from $0$ and has no root. Let $n\ge1$. If $p$ has no root, there is nothing to show. Otherwise let $a$ be a root. By Step 1 $p=(X-a)q$. The leading coefficient of $q$ is also that of $(X-a)q$, so $\deg q=n-1$. If $b\ne a$ is another root, then $0=(b-a)q(b)$, and $q(b)=0$ since $R$ is a domain. By induction $q$ has at most $n-1$ roots, so $p$ has at most $n$.
+  *Step 2.* Over a domain, a polynomial $p\ne0$ of degree $n$ has at most $n$ different roots. For $n=0$ the polynomial is a constant different from $0$ and has no root. Let $n\ge1$. If $p$ has no root, there is nothing to show. Otherwise let $a$ be a root. By Step 1 $p=(X-a)q$. If $q$ has the leading term $cX^d$, then $(X-a)q$ has the leading term $cX^{d+1}$, so $\deg q=n-1$. If $b\ne a$ is another root, then $0=(b-a)q(b)$, and $q(b)=0$ since $R$ is a domain. By induction $q$ has at most $n-1$ roots, so $p$ has at most $n$.
 
-  *Step 3.* Two polynomials $f,g$ of degree less than $n$ with the same values at $n$ different elements are equal. Otherwise $f-g$ is not $0$, has degree less than $n$ and has $n$ roots, against Step 2. If $R$ is infinite and $f$ and $g$ define the same function, take $n$ larger than both degrees. $\blacksquare$
+  *Step 3.* Over a domain, two polynomials $f,g$ of degree less than $n$ with the same values at $n$ different elements are equal. Otherwise $f-g$ is not $0$, has degree less than $n$ and has at least $n$ roots, against Step 2. If $R$ is an infinite domain and $f$ and $g$ define the same function, take $n$ larger than both degrees. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
 proves: ring.free.roots
+techniques:
+- atom: tech.split-off-one-piece
+  citation: Over a domain let p be a polynomial that is not 0. A root a gives p = (X − a)q. The quotient q has degree one less, and every other root of p is a root of q, so the count goes on with q.
+  distance: 1
+  span:
+  - s1
+  - s2
+- atom: tech.look-at-the-difference
+  citation: Over a domain, two polynomials f and g of degree less than n agree at n places. Their difference has at least n roots and degree
+    less than n, so it is 0.
+  distance: 1
+  span:
+  - s3
 requires:
 - atom: ring.free.universal
   capability: apply
   reason: The value at a respects sums and products.
 - atom: ring.poly.degree
   capability: apply
-  reason: Compare leading coefficients.
+  reason: Compare leading terms.
 parts:
 - id: argument
   title: The argument
@@ -40,7 +53,7 @@ steps:
   after:
   - s1
 - id: s3
-  output: Two polynomials $f,g$ of degree less than $n$ with the same values at $n$ different elements are equal.
+  output: Over a domain, two polynomials $f,g$ of degree less than $n$ with the same values at $n$ different elements are equal.
   title: Equal values
   after:
   - s2

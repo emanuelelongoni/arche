@@ -1,0 +1,49 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: a-centre-of-your-own
+  title: A centre of your own
+  question: |-
+    Invent a rule that gives a point for each triangle. For example: put squares on the sides and join their centres to the opposite corners. Or cut the perimeter into two halves from each corner.
+
+    1. Say exactly for which triangles your rule works. Does it give a point at all, and only one? If it needs three lines through one point, prove that they meet, or find a triangle for which they do not.
+    2. Is your point a centre, that is, does the rule give exactly one point for every triangle, go along with all similarities and need no names? Prove it, or say which demand fails.
+    3. Take the triangle with the sides $13, 14, 15$, and one with two equal sides that is not equilateral. Compute your point where your rule gives one, and otherwise say what goes wrong. Is the point on the line through circumcentre and centroid? Is it one of the known centres?
+    4. Find one property of your point that was not in its definition, and prove it.
+  good:
+    - "The rule is one sentence that somebody else could follow without asking, and the exceptions are named."
+    - "That three lines meet is proved and not read from a drawing. If they do not meet, there is one triangle with numbers."
+    - "In 3. the coordinates are exact, and an agreement with a known centre in one triangle is not taken for a proof that both are the same."
+    - "The property in 4. holds for all triangles of a stated kind, and the proof says where the definition of the point is used."
+  note: "To compare your point with known centres, compute one number for the triangle with the sides $6, 9, 13$, if your rule gives a point there: the distance of the point from the line of the shortest side, positive if the point is on the side of the third corner and negative if it is on the other side. There is a public encyclopedia of triangle centres that is sorted by such a number. Look up there how it counts the sign. Equal numbers are a hint, not a proof. For part 4 your rule must give exactly one point for at least some kind of triangles. If it never does, change the rule first."
+  why: The encyclopedia lists more than seventy thousand points, and each of them began as a rule of somebody. Some of them do not exist for every triangle, so they do not all pass the test in part 2. Here you make one, and you have to ask it all the questions that were asked of the old ones.
+- id: thrown-triangles
+  title: Three darts and a law
+  question: |-
+    How probable is an obtuse angle in a random triangle? The question has no answer before one says how the triangle is chosen.
+
+    1. Choose three different laws, for example three independent and even points in a square, three independent and even points on a circle, one even point on the sphere of shapes. For each one say in one sentence what is thrown and how.
+    2. Find the probability for each law with at least ten thousand throws by a program. Give the error that you must expect, and say how you know it.
+    3. For at least one law find the exact probability with a proof.
+    4. Somebody breaks a stick at two places, chosen independently and evenly on the whole stick, and asks whether the three pieces are the sides of a triangle. Where on the sphere of shapes, or in which other picture, does this question live? Answer it.
+  good:
+    - "Each law is said so exactly that somebody else could write the program. If two laws give the same number, it is not taken for a proof that they are the same law."
+    - "The error in 2. is computed from the number of throws and not only guessed. A difference between two laws is called real only if it is much larger than the error."
+    - "In 3. the shapes with an obtuse angle form a region, and its part of the whole is computed."
+    - "It is clear which statements are proved and which are only measured."
+  note: "For three points on a circle turn the circle until one of them is at the top. Two angles remain, and the obtuse triangles form a simple region in a square."
+  why: The space of all shapes makes a question about chance into a question about areas. Here you find out how much of the answer lies in the choice of the space.
+- id: a-theorem-with-turns
+  title: From three corners to four
+  question: |-
+    Much in these pages rests on one trick: a triangle is a sum of its mean and two equilateral triangles, and turns multiply the parts by numbers. For four corners there are three parts besides the mean.
+
+    1. Walk round a quadrilateral, put a square on each side, always on the right, and take the four centres. Prove that the two arrows between opposite centres are equally long, and perpendicular to each other if they are not $0$. When are they $0$? What changes if all squares stand on the left?
+    2. What do the three parts of a quadrilateral look like when they are drawn? Which quadrilaterals lack the first, the second, the third?
+    3. Look for a theorem of your own: some figures on the sides, their centres or tips, perhaps in two rounds. Test it on three crooked quadrilaterals before you prove it.
+    4. Which theorem on triangles from these pages has no counterpart for four corners? Say what goes wrong.
+  good:
+    - "In 1. the proof holds for all quadrilaterals, also for crossed ones, or it says for which it does not hold."
+    - "In 2. the missing parts are described in words about the figure, for example with the middles of the diagonals."
+    - "The theorem in 3. is a statement on all quadrilaterals of a stated kind, and the proof is a calculation with factors that can be checked line by line."
+    - "In 4. there is an example with numbers."
+  note: "Write the corners as complex numbers $z_0, z_1, z_2, z_3$. The centre of the square on the side from $z_0$ to $z_1$ is $\\frac{z_0 + z_1}2$ plus or minus $\\frac i2(z_1 - z_0)$."
+  why: One learns what a method can do when one takes it to a place where nobody has told what comes out.

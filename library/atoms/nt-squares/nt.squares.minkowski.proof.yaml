@@ -24,6 +24,25 @@ source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
 references: []
+requires:
+- atom: lin.pivot.invertible
+  capability: read
+  reason: Since $M$ is invertible, every point of $\mathbb R^n$ is $Ms$ for exactly one $s$, so the translates of $F$ can be read off from integer parts.
+- atom: ana.lebesgue.existence
+  capability: apply
+  reason: The unit cube has volume $1$, the translates $F+v$ and their pieces in $B$ have Lebesgue measure, and Lebesgue measure is unchanged by translations.
+- atom: ana.lebesgue.linear
+  capability: apply
+  reason: The linear map $M$ makes the volume of $F$ equal to $|\det M|=\Delta$, and $B=\frac12C$ has volume $2^{-n}\operatorname{vol}(C)$.
+- atom: ana.measure.space
+  capability: apply
+  reason: The decomposition of $B$ into the pieces $B\cap(F+v)$ is summed by countable additivity of measure.
+- atom: geo.between.convex
+  capability: read
+  reason: Convexity of $C$ puts the midpoint $\tfrac12(2b)+\tfrac12(-2b')=b-b'$ in $C$.
+- atom: set.size.countable-union
+  capability: apply
+  reason: The lattice $L$ is countable, so its translates in the decomposition form a countable family over which measure can be summed.
 proves: nt.squares.minkowski
 parts:
 - id: idea
@@ -63,6 +82,12 @@ hypotheses:
 techniques:
 - atom: tech.count-by-fibres
   citation: The volume of a set is the sum of the volumes of its pieces in the cells.
+  span:
+  - s2
+- atom: tech.more-things-than-places
+  citation: Half of the body is cut along the cells of the lattice, and all pieces are moved into one cell. Their
+    volume is too large for it, so two pieces overlap. This gives two points that differ by a lattice vector.
+  distance: 2
   span:
   - s2
 lean:

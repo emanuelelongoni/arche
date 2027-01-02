@@ -1,0 +1,59 @@
+id: ana.recurrence.near-start.proof
+kind: proof
+cluster: ana-recurrence
+status: draft
+title: Countably many balls are enough
+gist: Poincaré's theorem is applied to countably many balls, so all the exceptions together still have measure zero.
+body: |-
+  *The idea*
+
+  For each start one would like to use a small ball around it. These are too many balls, since sets of measure $0$ may be collected only countably often. So one takes a list of balls from which every start finds small ones that contain it.
+
+  *The argument*
+
+  Let $c_1,c_2,\ldots$ be a dense sequence in $X$.
+
+  *Step 1.* There is a set $Z$ with $\mu(Z)=0$ such that each $x\notin Z$ returns infinitely often to every ball $B(c_i,q)$ with rational $q>0$ that contains $x$. By [[ana.measure.recurrence]] the points of one such ball that do not return to it infinitely often form a set of measure $0$. There are countably many of these balls. Let $Z$ be the union of the exceptional sets.
+
+  *Step 2.* For $x\notin Z$ there are times as claimed. Let $k\ge1$. Choose $c_i$ with a distance less than $\frac1{2k}$ from $x$, and a rational number $q$ between this distance and $\frac1{2k}$. Then $x\in B(c_i,q)$. So there are infinitely many $n$ with $T^n(x)\in B(c_i,q)$, and for these the distance of $T^n(x)$ and $x$ is less than $2q<\frac1k$. Choose one of them, larger than the times chosen before, and call it $n_k$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.recurrence.near-start
+requires:
+- atom: ana.measure.recurrence
+  capability: apply
+  reason: Almost every point of a fixed ball returns to it infinitely often.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a set $Z$ with $\mu(Z)=0$ such that each $x\notin Z$ returns infinitely often to every ball $B(c_i,q)$
+    with rational $q>0$ that contains $x$.
+  title: One set of exceptions for all balls
+- id: s2
+  output: For $x\notin Z$ there are times as claimed.
+  title: Every other point comes back near itself
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ has a countable dense set
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\mu(X)<\infty$
+  used_in:
+  - s1
+- hypothesis: $T$ preserves $\mu$
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/NearStart.lean
+  declaration: Arche.Lessons.Next.N14Return.NearStart.near_start
+  scope: The whole statement for a separable metric space with a finite Borel measure, by the balls with centres
+    in a dense sequence and rational radii. Poincaré's theorem is taken from Archē's certificate of ana.measure.recurrence,
+    and the k-th time is chosen nearer than 1/(k+1), counted from k = 0.

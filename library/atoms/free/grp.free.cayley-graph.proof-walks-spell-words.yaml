@@ -38,3 +38,11 @@ requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Identify the vertices reachable from the identity as the values of all words in S.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreePresentations1/CayleyGraph.lean
+  declaration: Arche.Lessons.GroupProofs.FreePresentations1.CayleyGraph.walks_spell_words
+  scope: 'For any group G and any subset S: the Cayley graph is connected exactly when S generates G, and in that
+    case the least lengths exist and the distance from g to h is the word length of g⁻¹h. The proof follows the
+    text: every walk reads a word of its length, its end is its start times the value of the word, and every word
+    is read by a walk from any vertex. For connectedness g and h are joined directly by a word with value g⁻¹h,
+    not by way of the identity.'

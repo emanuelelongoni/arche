@@ -1,0 +1,23 @@
+id: comb.approx.cover-and-independent
+kind: statement
+cluster: comb-approximation
+status: draft
+title: The same best answer, but not the same nearness
+gist: What a vertex cover leaves out is a set without edges. The best answers correspond, but twice the smallest
+  cover may leave nothing.
+body: |-
+  Let $G$ be a graph with the finite vertex set $V$. A set of vertices is *independent* if no two of its elements are joined. Let $\alpha(G)$ be the largest number of elements of an independent set.
+
+  (a) A set $C\subseteq V$ is a vertex cover exactly if $V\setminus C$ is independent. So $\alpha(G)+\tau(G)=|V|$.
+
+  (b) Let $r\ge1$, and let $G$ consist of $2r$ vertices and $r$ edges without common ends. Then $\alpha(G)=\tau(G)=r$. The method of [[comb.approx.vertex-cover]] with a matching gives the cover $V$ with $2r$ elements, and the independent set $V\setminus V$ is empty.
+
+  So a $2$-approximation for the smallest vertex cover gives in this way no $\beta$-approximation for the largest independent set, for any $\beta>0$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: comb.approx.vertex-cover
+  capability: read
+  reason: Vertex covers, the number $\tau(G)$, and the method with a matching.

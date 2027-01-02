@@ -5,6 +5,8 @@ status: draft
 commission: the reading "universes" of the inquiry "proof-objects" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.objects.universes.bound-into-itself/checks/
 mathematics: dev.logic.objects.universes.bound-into-itself/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -86,6 +88,8 @@ Prove it. Which tree do you look at?
 At $R = \operatorname{node}(t, i)$, the book of all books. Every tree $x$ is a branch of $R$: take $e = j \, x$, then $i(e) = x$. But $R$ is a tree too. So $R$ is a branch of $R$. And no tree is a branch of itself. This gives an element of $\mathbf{0}$.
 :::
 
+::live log-objects/bookbinder
+
 And now the type of all types? Suppose that $\mathsf{U}$ had a name in $\mathsf{U}$. The type $T$ is formed from $\mathsf{U}$ and the types $\operatorname{El}(a)$, which would all have names, and $\mathsf{U}$ is closed under forming types of trees. So $T$ would have a name in $\mathsf{U}$, too. This is impossible. *There is no type of all types. Every universe leaves out at least itself.*
 
 ### Who does not belong to himself
@@ -98,7 +102,7 @@ Which trees would be collected in Russell's book, the one in which exactly those
 All of them! We have shown that no tree is a branch of itself. So the same books are bound into Russell's book and into the book of all books.
 :::
 
-So it is the same thought in two parts. Russell asks: *does the collection of all that do not belong to themselves belong to itself?* If it does, it is not one of those that it collects. If it does not, it is one of them. The proof with trees first shows that nothing belongs to itself, and then that the whole would have to. (In this form the thought is due to Dmitry Mirimanoff.) In the first form one sees more quickly *that* something is wrong. In the second one sees *what*: the whole is not finished as long as it is to be one of its own parts.
+So it is the same thought in two parts. Russell asks: *does the collection of all that do not belong to themselves belong to itself?* If it does, it is not one of those that it collects. If it does not, it is one of them. The proof with trees first shows that nothing belongs to itself, and then that the whole would have to. (The thought goes back to [Dmitry Mirimanoff](https://doi.org/10.5169/seals-17315), 1917, who collected all sets from which one cannot go down for ever from element to element.) In the first form one sees more quickly *that* something is wrong. In the second one sees *what*: the whole is not finished as long as it is to be one of its own parts.
 
 ## A staircase
 
@@ -116,7 +120,7 @@ It is formed from $\mathsf{U}_0$, which lies in $\mathsf{U}_1$, and from the typ
 
 In other parts of mathematics one meets the same staircase with two steps, "small" and "large". The collection of all groups is not a group, and not a set either. Like the collection of all sets, it is too large for that.
 
-(Must it be trees? Jean-Yves Girard has shown that a type of types that contains itself is impossible already if one can form only the types of functions $\prod$ in it. The proof, a term of the type $\mathbf{0}$, is much longer. We only quote this.)
+(Must it be trees? From [a theorem of Jean-Yves Girard of 1972](https://www.cs.cmu.edu/~kw/scans/hurkens95tlca.pdf) it follows that a type of types that contains itself and $\mathbf{0}$ is impossible already if one can form only the types of functions $\prod$ in it. The proof gives an element of every type in it, so also one of $\mathbf{0}$, and it is much longer. We only quote this.)
 
 ::drills steps
 

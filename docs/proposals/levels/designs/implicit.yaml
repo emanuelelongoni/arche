@@ -1,0 +1,116 @@
+title: Solving for some of the variables
+question: When can an equation be solved for some of its variables?
+answer: >-
+  Near a known solution, when the derivative in the variables one is looking for can be inverted. Then one corrects a guess with the inverse of the derivative at one point, again and again, and the corrections come to rest. The solution is unique nearby, it depends differentiably on everything else, and its derivative is found without having a formula for it. The theorem speaks about a neighbourhood and nothing larger.
+  Where the derivative cannot be inverted, solutions may meet, branch or end, and a small change of the data can cause a much larger one of the solution. Best points under a condition are found by asking for just this failure. If one could prescribe the value and the condition at the same time, the point would not be the best one.
+belongs: >-
+  A reading belongs if it starts from one solution of an equation between finitely many real numbers and asks what happens nearby. How one repeats a step until it comes to rest is asked in *When does repeating a step lead to a solution?*, and what a derivative is in *What is a derivative, if not a slope?* Spaces that are put together from such solutions are the subject of the manifolds in topology.
+readings:
+  - id: what-invertible-derivative-give
+    question: What does an invertible derivative give?
+    role: spine
+    answer: >-
+      An inverse of the map near the point, and it is differentiable as well. To solve $f(x)=y$ for $y$ near $f(a)$ begin with a guess $x$, look at the error $y-f(x)$, and correct the guess by $Df(a)^{-1}$ of the error. The derivative at the one point $a$ is good enough for all corrections nearby, since the derivative changes little there. So the correction is a contraction, and it has exactly one fixed point. The inverse has the inverse derivative.
+      All this holds near the point only. A map of the plane can have an invertible derivative everywhere and still take the same value again and again.
+    opening: >-
+      Stretch out your arm, and bend it at the elbow. Two angles, at the shoulder and at the elbow, decide where the hand is. Now the hand is to follow a line that somebody draws on the table. Can the two angles always follow? Nobody solves equations for this. One sees how far the hand is off, and corrects. But hold the arm stretched, and try to pull the hand back by a millimetre, straight towards the shoulder.
+    able:
+      - find out from a derivative at one point whether an equation $f(x)=y$ can be solved near a known solution
+      - solve it numerically by corrections with one fixed matrix, and say why they come to rest
+      - give the derivative of the inverse without a formula for the inverse
+      - explain with an example why the solution need not be unique far away, and what may happen where the derivative cannot be inverted
+    needs:
+      best-linear/slope-becomes-map: The derivative as a linear map, and the chain rule.
+      best-linear/what-same-derivative-means: A bound for the derivative bounds the change of the map.
+      contraction/why-has-contraction-fixed-point: A contraction of a complete space has exactly one fixed point.
+      operators/maps-as-points: Maps near an invertible one are invertible, and the inverse depends continuously on the map.
+    helps:
+      contraction/how-newton-s-method-find: There the derivative is taken afresh at each step, which is faster. Here one matrix serves for all steps.
+      continuity/when-undone: The question in one variable, where a sign everywhere gives an inverse everywhere.
+    atoms: [ana.contract.inverse-function, ana.contract.perturbation]
+    shows:
+      terms: [ana.contract.total-derivative]
+      proofs: [ana.contract.inverse-function.proof]
+      refutes: [ana.contract.false-global-inverse]
+    leads:
+      implicit/when-equation-solvable: Solve only for some of the unknowns, and keep the others as parameters.
+      determinant/what-map-do-to-volume: The derivative of the arm can be inverted unless its determinant, the sine of the angle at the elbow, is zero. The determinant says how much freedom of the hand a small freedom of the angles gives.
+      manifolds/what-charts-for: Maps that can be undone smoothly are what one uses to change from one chart to another.
+      fixed/when-map-same-as-linear: Near the point new coordinates turn the map into its linear part. Can one do this also for a step that is repeated, with the same coordinates before and after?
+    note: >-
+      One arm holds the page. Both parts have the length 1, the angle at the shoulder is $\alpha$ and the one at the elbow is $\beta$, so the hand is at $f(\alpha,\beta)=(\cos\alpha+\cos(\alpha+\beta),\,\sin\alpha+\sin(\alpha+\beta))$. The determinant of the derivative is $\sin\beta$; let the reader find it. At $\alpha=0$, $\beta=\frac\pi2$ the hand is at $(1,1)$, the derivative is $\begin{pmatrix}-1&-1\\1&0\end{pmatrix}$ and its inverse $\begin{pmatrix}0&1\\-1&-1\end{pmatrix}$.
+      Move the hand to $(1.1,1)$ and correct three times with this one matrix, before anything is proved. The question then is why it works, and the bound $|\varphi(x)-\varphi(x')|\le\frac12|x-x'|$ answers it. In the proof keep the order: the correction does not lead out of the ball, there is exactly one solution in the ball, and the inverse is differentiable. The wrong turn: *the derivative can be inverted at $a$, so there is an inverse*, without saying where. The hand reaches almost every point with two positions of the elbow, and a full turn of the shoulder changes nothing. Then the stretched arm, $\beta=0$. The hand is at the distance
+      $2\cos\frac\beta2$ from the shoulder, and to pull it back by $\varepsilon$ the elbow must turn by about $2\sqrt\varepsilon$: for a millimetre, with a forearm of 25 centimetres and so $\varepsilon=\frac1{250}$, this is about 7 degrees. And outwards nothing can be done at all. A derivative that cannot be inverted does not show that there is no inverse: $x^3$ has one, which is not differentiable at $0$. If the derivative is invertible at $a$ but not continuous, the claim fails: $x+2x^2\sin\frac1x$ with the value $0$ at $0$ has the slope 1 there and goes up on no interval around it; use it as a problem. Pictures: the arm in its two positions for the same hand;
+      the corrections as points that come together on the target; the small square of angles and its image, once for a bent arm and once for a nearly stretched one.
+
+  - id: when-equation-solvable
+    question: When does an equation make one unknown a function of the others?
+    role: spine
+    answer: >-
+      Near a solution, if the derivative in that unknown is not zero, and for several unknowns if the derivative in them can be inverted. In the plane one sees it: just above the solution the function is positive, just below it is negative, and this remains so a little to the side. In general one adds the parameters to the values and inverts the larger map. The solution is a differentiable function of the parameters, and one finds its derivative by differentiating the equation. So the simple roots of a polynomial move smoothly
+      with its coefficients, and the contour lines of a landscape are smooth curves except at the heights of peaks, pits, passes and other points where the ground is level.
+    opening: >-
+      On a hiking map each contour line joins the points of one height. Most of them are smooth curves. Follow the line of 1,200 metres, and at one place it crosses itself. What is there on the ground? And why does this not happen at the other places?
+    able:
+      - decide where the solutions of $F(x,y)=0$ form the graph of a function, and in which variable
+      - calculate the slope of a curve that is given by an equation, without solving it
+      - derive the general theorem from the inverse of a map that remembers the parameters
+      - say how fast a simple root moves when a coefficient changes, and what a double root does
+    needs:
+      implicit/what-invertible-derivative-give: The inverse of a map near a point.
+      continuity/why-no-value-skipped: A continuous function that changes its sign has a zero.
+      best-linear/enough-to-check-axes: Continuous partial derivatives give a derivative.
+      derivative-first/what-sign-say: A positive slope on an interval makes a function go up.
+    helps:
+      contraction/when-law-change-fix-future: There, too, a solution depends on the data, and the solution is a whole function.
+    atoms: [ana.contract.implicit-function, ana.contract.implicit-plane]
+    shows:
+      proofs: [ana.contract.implicit-function.proof, ana.contract.implicit-plane.proof]
+    leads:
+      implicit/what-best-point-on-surface: Walk along a contour line of one function and look at another.
+      fixed/which-points-come-in: The points that come to rest at a saddle form a smooth curve. There the unknown of the equation is a whole sequence.
+      second-order/what-second-derivative-decide: What does a landscape look like at a point where the ground is level?
+      manifolds/what-true-almost-every-value: For almost every height the contour lines have no crossing at all.
+    note: >-
+      The landscape carries the page. Begin with a round hill, $x^2+y^2=1$. At $(0,1)$ the curve is a graph over $x$, at $(1,0)$ it is not, but it is one over $y$. So the question is always *solved for what*. Then the elementary proof in the plane, with a picture of a small rectangle: positive along the upper side, negative along the lower side, strictly increasing upwards. It uses the theorem on values that are not skipped and gives existence and uniqueness in one stroke. For several unknowns there is no above and below, and this is why the general proof is a different one: $\Phi(x,y)=(x,F(x,y))$ and the inverse function theorem. Say this change of method aloud.
+      The crossing: $F(x,y)=x^3+y^3-3xy$. Its zeros cross at $(0,0)$, where both partial derivatives vanish; elsewhere on the curve at least one of them does not. The wrong turn: *if $F_y=0$ there is no such function*. For $y^3-x=0$ there is one without a slope at $0$, and for $y^3-x^3=0$ even a smooth one. The theorem gives a sufficient condition. Second half: roots. Let $P(t)=t^n+c_{n-1}t^{n-1}+\cdots+c_0$ have a simple real root $r$. It moves with the coefficient $c_k$ at the speed $-\frac{r^k}{P'(r)}$. The double root of $t^2$ splits for $t^2-\varepsilon$ into $\pm\sqrt\varepsilon$, and for $t^2+\varepsilon$ there is no real root. This is the
+      stretched arm of the last page again, in another dress; let the reader find that out. Do not call the solution *the* function without the two neighbourhoods. Pictures: contour lines with a crossing; the small rectangle with its signs; the roots of $t^2-c$ as a curve over $c$.
+
+  - id: what-best-point-on-surface
+    question: What is a best point on a surface?
+    role: spine
+    answer: >-
+      A point at which the derivative of what one wants to make large is a multiple of the derivative of the condition. Otherwise one could prescribe the two values near the point independently, keep the condition, and do better. The factor is Lagrange's multiplier, and it is a price: it says how much more one would gain if the condition were relaxed a little. This test finds candidates only. That there is a best point must come from elsewhere, and points where the derivative of the condition vanishes must be looked at separately.
+      If the conditions are inequalities, each price is at least zero, and it is zero for a condition that is not used up. For convex functions the test then also suffices.
+    opening: >-
+      A path leads across a mountain, and it does not touch the summit. Where on the path is one highest? Look at the map. As long as the path crosses contour lines, one is still going up or down. At the highest point the path only touches a contour line.
+    able:
+      - prove Lagrange's condition from the inverse function theorem
+      - find best points under a condition, and justify that there is one and that no candidate is missing
+      - read the multiplier as a price
+      - state the conditions for inequalities, and prove that for convex functions they are enough
+    needs:
+      implicit/what-invertible-derivative-give: A map to the plane with an invertible derivative takes all values nearby.
+      best-linear/slope-becomes-map: The derivative as a linear map to the numbers.
+    helps:
+      implicit/when-equation-solvable: The points that satisfy the condition form a smooth curve or surface where the derivative of the condition is not zero.
+      continuity/what-closed-interval-give: Why a largest value exists; for more variables the same is true on closed bounded sets.
+      positive-weights/when-does-wall-fit: A wall between two convex sets gives the prices when the conditions are inequalities.
+    atoms: [ana.contract.lagrange, ana.optimisation.kkt]
+    missing:
+      - kind: statement
+        what: Let $f$ and $g_1,\ldots,g_m$ be continuously differentiable on an open set of $n$-space, and let $f(a)$ be the largest or the least value of $f$ on the set where all $g_i$ vanish. If the derivatives $Dg_1(a),\ldots,Dg_m(a)$ are linearly independent, then $Df(a)$ is a linear combination of them
+        why: The library has one condition only. With several, one sees what the linear dependence means, and the proof is the same with a map to a space of dimension $m+1$.
+    shows:
+      terms: [ana.contract.total-derivative]
+      proofs: [ana.contract.lagrange.proof, ana.optimisation.kkt.proof]
+      examples: [ana.contract.eg-lagrange]
+    leads:
+      spectral/why-has-symmetric-matrix-orthonormal: On the sphere the condition for the largest value of $\langle Ax,x\rangle$ is $Ax=\lambda x$. The multiplier is an eigenvalue.
+      best-function/what-equation-must-best-function: The same question when the unknown is a whole curve.
+      inequalities-ana/what-convexity-give-for-nothing: Many inequalities say where a function under a condition is largest.
+      optimise/what-slope-promise: How one finds a lowest point when no equation can be solved.
+    note: >-
+      The path and the contour lines carry the page. First the picture, then the proof that needs no picture: if $Df(a)$ and $Dg(a)$ are linearly independent, the map $(f,g)$ takes every pair of values near $(f(a),0)$, so it takes $(f(a)+\varepsilon,0)$. This proof is short because the last page but one did the work. Calculated example: the largest $x+2y$ on the circle $x^2+y^2=5$, and then $\langle Ax,x\rangle$ on the sphere for a symmetric matrix, as a joy that costs one line. Three wrong turns. *Every solution of the equations is a best point*: on the circle one of the two is the worst. *There is a best point, since the equations have a solution*:
+      on $xy=1$ the function $x+y$ has the candidates $(1,1)$ and $(-1,-1)$ and neither a largest nor a least value. And the cusp $y^2=x^3$, where the least $x$ is at a point that no $\lambda$ finds, because the derivative of the condition is zero there. The price: suppose that for each $c$ near $0$ there is a best point $a(c)$ for the condition $g=c$, and that $a(c)$ is differentiable. Then the slope of $f(a(c))$ is $Df(a(c))\,a'(c)=\lambda(c)\,Dg(a(c))\,a'(c)=\lambda(c)$, because $g(a(c))=c$. On the circle $x^2+y^2=c$ the best value is $\sqrt{5c}$, its slope at $c=5$ is $\frac12$, and $\lambda=\frac12$. For inequalities take convex functions only. Show in full that the conditions suffice, which takes three
+      lines, and tell the other direction as a map, with a wall between two convex sets and the point $x_0$ that satisfies all conditions with something to spare. Pictures: the path touching a contour line; the cusp; a permitted region with one fence that is used and one that is not.

@@ -39,8 +39,15 @@ annotations:
 requires:
 - atom: grp.foundations.subgroup
   capability: apply
-  reason: The union contains the identity and is closed under the operation xy inverse since x and y lie
-    in a common subgroup.
+  reason: The union contains the identity and is closed under the operation xy inverse since x and y lie in a common
+    subgroup.
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Under normality of each member, each conjugate of a union element stays in its member.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/SublatticesAndDirectedUnions.lean
+  declaration: Arche.Lessons.GroupProofs.Order.SublatticesAndDirectedUnions.union_of_directed_family
+  scope: The four statements for a nonempty directed family of subgroups of an arbitrary group, the remark that
+    a chain is directed, and the example in the Klein four-group. Two elements of the union are placed in one member
+    and the subgroup test is applied there, as in the prose. The discussion after the end of the proof, on finitely
+    generated unions and on properties that do not pass to the union, is left out.

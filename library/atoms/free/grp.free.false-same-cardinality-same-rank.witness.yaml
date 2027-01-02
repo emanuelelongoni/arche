@@ -5,7 +5,7 @@ status: draft
 body: |-
   $F_1 \cong \mathbb{Z}$ and $F_2$ are both countably infinite, by the same theorem. They are not isomorphic: $F_1$ is abelian and $F_2$ is not, since $ab \ne ba$ ([[grp.free.free-group-small-rank]]).
 
-  *Where it fails.* Every free group of finite non-zero rank is countably infinite, so cardinality cannot see finite rank. Proof A of [[grp.free.rank]] uses cardinality only for infinite ranks, and counts homomorphisms to $C_2$ for finite ones.
+  *Where it fails.* Every free group of finite non-zero rank is countably infinite, so cardinality cannot see finite rank. The homomorphism-counting proof of [[grp.free.rank]] uses cardinality only for infinite ranks, and counts homomorphisms to $C_2$ for finite ones.
 source:
   path: lessons/groups/free/06-rank.md
   first: 378
@@ -14,3 +14,16 @@ refutes: grp.free.false-same-cardinality-same-rank
 references:
 - grp.free.free-group-small-rank
 - grp.free.rank
+requires:
+- atom: grp.free.cardinality-of-free-group
+  capability: apply
+  reason: The assertion that $F_1$ and $F_2$ are both countably infinite is exactly the size theorem for free groups.
+- atom: grp.free.free-group-small-rank
+  capability: apply
+  reason: The witness distinguishes $F_1$ from $F_2$ through $F_1$ being infinite cyclic and $F_2$ being non-abelian with $ab\ne ba$, which is the theorem on free groups on few symbols.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: To conclude that the two groups are not isomorphic, the witness uses that one is abelian and the other is not, so the definition of abelian is needed.
+- atom: grp.free.free-group
+  capability: read
+  reason: The symbols $F_1$ and $F_2$ denote the free groups on one and on two symbols, as defined there.

@@ -31,6 +31,37 @@ references:
 - grp.sylow.affine-group-of-order-pq
 - tech.act-by-conjugation-on-subgroups
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.products.affine-group
+  capability: apply
+  reason: The solution builds $F$ as the affine maps $x\mapsto ax+b$ of the field with eight elements and uses that this is a group of order $7\cdot8=56$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $F\times C_3$ and its Sylow $7$-subgroups are analysed coordinatewise in the direct product.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The assertion that an element of order $7$ in $F\times C_3$ has trivial second component uses the order of elements in a direct product.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The translations form the kernel of the homomorphism sending $x\mapsto ax+b$ to $a$, so kernel normality makes them a normal subgroup of order $8$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The counts $n_7(F)=8$, $n_7(\Gamma)=8$ and $n_3(\Gamma)=168/6=28$ use the Sylow congruence and the index of the normaliser.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: The exhibited normal subgroups of order $8$ show that $F\times C_3$ and $\Gamma$ are not simple.
+- atom: fld.frobenius.finite
+  capability: apply
+  reason: The map $\sigma(x)=x^2$ on the field with eight elements is the Frobenius automorphism of order $3$.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: The bound of two on $N_\Gamma(\langle\sigma\rangle)/C_\Gamma(\langle\sigma\rangle)$ comes from the N/C theorem applied to the subgroup $\langle\sigma\rangle$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: An automorphism of $\langle\sigma\rangle$ sends $\sigma$ only to $\sigma$ or $\sigma^2$, which makes the quotient have at most two elements.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The deduction from $a=a^4$ to $a=1$ uses that the order of $a$ divides the order $7$ of the non-zero elements of the field.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]], [[tech.act-by-conjugation-on-subgroups]].'

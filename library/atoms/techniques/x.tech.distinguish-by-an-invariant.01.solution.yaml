@@ -29,6 +29,25 @@ references:
 - grp.products.product-commutative-associative
 - tech.distinguish-by-an-invariant
 - x.grp.products.crt.03
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The count uses the solutions of $2x=0$ in $\mathbb{Z}/m$, namely $0$ and $m/2$ when $m$ is even.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: In a product the equation $2(x_1, \dots, x_r) = 0$ is checked coordinate by coordinate.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The count subtracts the identity from the solutions of $2x=0$ to obtain the numbers of involutions.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: The number of involutions is invoked as an isomorphism invariant, separating $\mathbb{Z}/24$ and $\mathbb{Z}/2 \times \mathbb{Z}/2 \times \mathbb{Z}/6$.
+- atom: grp.products.crt
+  capability: apply
+  reason: The splittings $\mathbb{Z}/12 \cong \mathbb{Z}/4 \times \mathbb{Z}/3$ and $\mathbb{Z}/6 \cong \mathbb{Z}/2 \times \mathbb{Z}/3$ use coprime moduli.
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: The displayed chain rearranges and regroups the factors to identify $\mathbb{Z}/2 \times \mathbb{Z}/12$ with $\mathbb{Z}/4 \times \mathbb{Z}/6$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] for the two groups set apart. The isomorphism is [[grp.products.crt]]

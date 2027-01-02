@@ -35,3 +35,11 @@ requires:
 - atom: grp.permutations.sign
   capability: apply
   reason: Use the parity of that factorisation and assign sign one to the identity.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/SignOfCycle.lean
+  declaration: Arche.Lessons.CertFour.PermSign.SignOfCycle.byTranspositions
+  scope: 'Statement: for every non-empty list l of distinct points of Fin n, the cycle l.formPerm (Mathlib''s (a_1
+    ... a_k)) has sgn = (-1)^(k-1), where sgn is defined by factorisations; it is even for k odd and odd for k even;
+    transpositions are odd and 3-cycles even. Proof: (a a_2 ... a_k) = (a a_k)...(a a_3)(a a_2), proved here by
+    induction on the list, is a word of k-1 transpositions, and sgn is (-1)^m on a word of m transpositions. Mathlib''s
+    sign of a cycle is not used; its sign homomorphism serves only as the known parity theorem.'

@@ -77,8 +77,8 @@ annotations:
 requires:
 - atom: grp.linear.bruhat-cell-size
   capability: apply
-  reason: Identify the intersection of the triangular subgroup with its conjugate as the subgroup missing the
-    entry at the adjacent positions.
+  reason: Identify the intersection of the triangular subgroup with its conjugate as the subgroup missing the entry
+    at the adjacent positions.
 - atom: grp.linear.permutation-matrices-and-inversions
   capability: apply
   reason: Determine when conjugation by a permutation moves the chosen entry above the diagonal and track inversion
@@ -93,3 +93,8 @@ requires:
 - atom: grp.linear.monomial-group
   capability: apply
   reason: Identify the intersection of the two generating groups and the quotient by its diagonal subgroup.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearBorelAndBruhat1/BN.lean
+  declaration: Arche.Lessons.Astra.LinearBorelAndBruhat1.BN.certificate
+  scope: Both length tests, middle products and exact cell products with witnesses, subgroup and BN axioms including
+    quotient generators. Non-normalization is witnessed by an explicit shear.

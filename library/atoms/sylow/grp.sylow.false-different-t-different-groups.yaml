@@ -11,3 +11,10 @@ source:
   first: 525
   last: 533
 references: []
+requires:
+- atom: grp.sylow.order-pq-presentation
+  capability: state
+  reason: The claim names $G_2$ and $G_4$ and compares how $b$ conjugates $a$, so the exact presentations of these groups are needed.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The assertion is that the two groups are not isomorphic, which uses the definition of an isomorphism of groups.

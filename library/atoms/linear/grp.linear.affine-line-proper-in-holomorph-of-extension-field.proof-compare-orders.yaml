@@ -35,7 +35,8 @@ requires:
   reason: Computes the subgroup index as the holomorph order divided by the affine group order.
 - atom: grp.products.holomorph-as-normaliser
   capability: apply
-  reason: Gives the holomorph as the maps x -> b + phi(x), with distinct pairs giving distinct maps, so its order is q times the number of additive automorphisms.
+  reason: Gives the holomorph as the maps x -> b + phi(x), with distinct pairs giving distinct maps, so its order
+    is q times the number of additive automorphisms.
 - atom: grp.pgroups.elementary-abelian-classification
   capability: apply
   reason: Identifies the additive group of the field, in which a prime kills every element, with C_p^n.
@@ -45,3 +46,10 @@ requires:
 - atom: grp.products.affine-group
   capability: apply
   reason: The affine maps of the line form a group of order q(q - 1).
+lean:
+  path: lean/Arche/Lessons/Astra/LinearGrpLinear1/Compare.lean
+  declaration: Arche.Lessons.Astra.LinearGrpLinear1.Compare.certificate
+  scope: For every field of order p^n with p prime and n positive, proves containment in the permutation group,
+    both subgroup orders and the relative index by counting. Includes equality for n = 1 and index at least two,
+    strict containment and a non-scalar additive automorphism for n ≥ 2. Compare.proper_iff gives both directions
+    of the equivalence. The illustrative squaring map at order four is a separate witness.

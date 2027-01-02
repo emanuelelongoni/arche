@@ -12,6 +12,19 @@ source:
   first: 182
   last: 187
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The normal subgroup $N$ is assumed to be abelian.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that $|N|$ is coprime to the index $[G:N]$.
+- atom: grp.products.complement
+  capability: read
+  reason: Both claims are about complements of $N$ in $G$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The second claim says that any two complements are conjugate by an element of $N$.
 relations:
 - relation: same-idea-as
   target: grp.extensions.maschke
@@ -20,7 +33,7 @@ relations:
     the module; here the module is N and the number is m = [G:N].
 - relation: illuminates
   target: grp.extensions.factor-set
-  reason: Proof A shows that the factor set of a transversal, with values in an abelian group of order
+  reason: The averaging proof shows that the factor set of a transversal, with values in an abelian group of order
     prime to m, becomes trivial after the transversal is corrected by the m-th roots u(x); in the language
     of factor sets every such extension splits, and the second half shows that any two splittings differ
     by conjugation.

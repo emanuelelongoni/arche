@@ -30,8 +30,8 @@ scope_review: reconciled
 references: []
 annotations:
   uses_note:
-  - The subgroup test, that a quotient of an abelian group by a subgroup is a group, and that a homomorphism
-    vanishing on a subgroup induces a homomorphism on the quotient.
+  - The subgroup test, that a quotient of an abelian group by a subgroup is a group, and that a homomorphism vanishing
+    on a subgroup induces a homomorphism on the quotient.
   packaging:
   - 'Direct: verification.'
 requires:
@@ -48,3 +48,7 @@ requires:
 - atom: grp.homs.injective-iff-trivial-kernel
   capability: apply
   reason: Use normalised representatives and the kernel calculation to prove bijectivity of the induced map.
+lean:
+  path: lean/Arche/Lessons/Astra/ExtensionsFactorSets1/Cocycles.lean
+  declaration: Arche.Lessons.Astra.ExtensionsFactorSets1.Cocycles.certificate
+  scope: Both cochain differentials, normalized image and inclusion-induced additive equivalence on second cohomology.

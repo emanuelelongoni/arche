@@ -14,6 +14,10 @@ references:
 - grp.nilpotent.frattini-of-normal-subgroup
 - grp.pgroups.false-frattini-of-subgroup-in-general
 - grp.pgroups.frattini-of-subgroups-and-quotients
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The claim compares $\Phi(H)$ with $\Phi(G)$ in the assertion $\Phi(H) \le \Phi(G)$, so the reader needs the definition of the Frattini subgroup.
 relations:
 - relation: same-idea-as
   target: grp.pgroups.false-frattini-of-subgroup-in-general

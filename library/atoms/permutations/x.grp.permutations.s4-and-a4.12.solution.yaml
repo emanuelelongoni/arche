@@ -48,6 +48,37 @@ references:
 - grp.zoo.s4-sylow-subgroups
 - tech.act-by-conjugation-on-subgroups
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.eg-subgroups-of-s4-by-order
+  capability: apply
+  reason: The representatives, their orders and their total number in the $S_4$ table come from the list of thirty subgroups.
+- atom: grp.permutations.subgroups-of-a4
+  capability: apply
+  reason: The final count of the groups of order $2$ and order $3$ inside $A_4$ comes from the list of its ten subgroups.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugate subgroups contain elements of the same cycle types, and the normaliser calculation replaces $(1\,2)$ by $(g(1)\,g(2))$ by this relabelling.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Cyclic subgroups whose chosen generators have the same cycle type are conjugate because those generators are conjugate.
+- atom: grp.cosets.conjugates-of-subgroup-count
+  capability: apply
+  reason: 'The class of $H$ has $[S_4 : N_{S_4}(H)]$ members, and the order of a normaliser is read from this class size.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Converting a class size into the order of a normaliser divides $24$ by that class size.
+- atom: grp.permutations.pair-pairings-and-double-transpositions
+  capability: read
+  reason: The table and normaliser calculations use the three pairings $\pi_1,\pi_2,\pi_3$ and the elements $d_1,d_2,d_3$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The sorting distinguishes rows by the cycle types of their elements.
+- atom: grp.permutations.classes-of-small-an
+  capability: apply
+  reason: The class list for $A_4$ puts its three elements of type $2,2$, namely $d_1,d_2,d_3$, in one conjugacy class.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The final $A_4$ paragraph uses $V$, the elements $d_1, d_2, d_3$, and the fact that $V$ moves any one of the four points to any other.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]], [[tech.conjugate-by-relabelling]].'

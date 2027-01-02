@@ -2,10 +2,10 @@ id: grp.order.well-ordering-theorem.proof-choose-the-next-element.comparison
 kind: comparison
 cluster: order
 status: draft
-body: '**Comparing the two proofs.** Proof A is complete and uses the axiom of choice only through Zorn''s
-  lemma; the ordinals never appear, and the price is the bookkeeping of initial segments. Proof B shows
+body: '**Comparing the two proofs.** The Zorn proof is complete and uses the axiom of choice only through Zorn''s
+  lemma; the ordinals never appear, and the price is the bookkeeping of initial segments. The chosen-element proof shows
   what a well-ordering of $X$ is, a listing of $X$ indexed by an ordinal, and shows that choosing "the
-  next element" is all the work; but it quotes the theory of ordinals. Proof A is the pattern for every
+  next element" is all the work; but it quotes the theory of ordinals. The Zorn proof is the pattern for every
   Zorn argument with *partial objects ordered by extension*: partial well-orderings here, partial choice
   functions in Exercise 11, partial injections in Exercise 15.'
 source:
@@ -16,3 +16,22 @@ source_proof_group:
 - grp.order.well-ordering-theorem.proof-zorn-on-well-ordered-subsets
 - grp.order.well-ordering-theorem.proof-choose-the-next-element
 references: []
+requires:
+- atom: grp.order.well-ordering-theorem.proof-zorn-on-well-ordered-subsets
+  capability: reconstruct
+  reason: This is the Zorn proof that works with well-ordered subsets and avoids ordinals.
+- atom: grp.order.well-ordering-theorem.proof-choose-the-next-element
+  capability: reconstruct
+  reason: This is the chosen-element proof that repeatedly takes the chosen element of what is left.
+- atom: grp.order.well-ordering-theorem
+  capability: read
+  reason: The comparison describes a well-ordering of a set and the two proofs of its existence.
+- atom: grp.order.zorn
+  capability: read
+  reason: The Zorn proof uses Zorn's lemma as the only route from the axiom of choice.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The comparison says the Zorn proof uses the axiom of choice only through Zorn's lemma.
+- atom: logic.sets.ordinals
+  capability: read
+  reason: The chosen-element proof is described as listing the set indexed by an ordinal and quoting the theory of ordinals.

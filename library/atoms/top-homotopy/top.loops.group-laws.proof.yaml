@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: top.loops.group
+  capability: read
+  reason: The definitions of $\alpha\cdot\beta$, constant paths, reverse paths and homotopic paths are the objects manipulated in every step.
+- atom: top.built.patching
+  capability: apply
+  reason: Patching continuous maps on the two halves of a square produces the concatenated homotopies and the displayed homotopy $H$.
+- atom: top.family.line
+  capability: read
+  reason: The affine reparametrizations of $[0,1]$ and their continuity use the ordinary topology of the real line.
 proves: top.loops.group-laws
 parts:
 - id: idea

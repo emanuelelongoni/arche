@@ -43,5 +43,12 @@ requires:
   reason: The semidirect product model has the same exponent action and normal form.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: The order-p element is outside the cyclic subgroup of order p squared and the resulting normal
-    words exhaust the group.
+  reason: The order-p element is outside the cyclic subgroup of order p squared and the resulting normal words exhaust
+    the group.
+lean:
+  path: lean/Arche/Lessons/PGroups/PSquaredByPRecognition.lean
+  declaration: Arche.Lessons.PGroups.PSquaredByPRecognition.recognition
+  scope: 'The whole theorem for every prime p, 2 included: y is not a power of x, the normal form exists and is
+    unique, and there is an isomorphism onto the semidirect product with x sent to (1, 0) and y to (0, 1). The model
+    is built from multiplication by 1 + p modulo p^2; the normal form and the product rule are proved once from
+    the hypotheses and applied to G and to the model, as in the prose.'

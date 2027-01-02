@@ -1,0 +1,21 @@
+id: phys.observers.false-any-formula
+kind: refuted-claim
+cluster: phys-observers
+status: draft
+title: Does one fitting formula settle the law?
+gist: A formula with the right units was found; it is tempting to stop looking.
+body: Let the positive quantity $q$ be determined by the positive quantities $p_1,\dots,p_m$ through a law $f$ independent
+  of units, and suppose that some product $p_1^{c_1}\cdots p_m^{c_m}$ has the same dimension as $q$. Then there is a
+  constant $C$ with $f(p_1,\dots,p_m)=C\,p_1^{c_1}\cdots p_m^{c_m}$ for all $p_1,\dots,p_m$.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: phys.observers.units
+  capability: read
+  reason: Know what a law independent of units is.
+relations:
+- relation: contrasts-with
+  target: phys.observers.one-constant
+  reason: There the dimensions of the given quantities are linearly independent.

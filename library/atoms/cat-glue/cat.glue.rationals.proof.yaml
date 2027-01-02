@@ -1,0 +1,57 @@
+id: cat.glue.rationals.proof
+kind: proof
+cluster: cat-glue
+status: draft
+title: Bring two names of a fraction to one stage
+gist: Every fraction has a name at some stage, and two names of one fraction become equal at a later stage.
+body: |-
+  *The argument*
+
+  *Step 1.* The legs fit together, since $\lambda_{n+1}((n+1)x)=\frac{(n+1)x}{(n+1)!}=\frac x{n!}=\lambda_n(x)$.
+
+  *Step 2.* At most one map $u$ from $\mathbb Q$ has given composites $u\circ\lambda_n$. Every fraction $\frac pq$ with $q\ge1$ is $\frac{p\,(q-1)!}{q!}$, so it is a value of $\lambda_q$.
+
+  *Step 3.* Let maps $a_n:D_n\to T$ satisfy $a_{n+1}((n+1)x)=a_n(x)$ for all $n$ and $x$. Then $u(\frac x{n!})=a_n(x)$ defines a map $u$ on $\mathbb Q$. Let $\frac x{n!}=\frac y{m!}$ with $n\le m$. Then $y=(n+1)(n+2)\cdots m\cdot x$. This is the image of $x$ in $D_m$, so $a_m(y)=a_n(x)$. This proves the claim for sets.
+
+  *Step 4.* If $T$ is a group and all $a_n$ are homomorphisms, then $u$ is a homomorphism. Two fractions are values of one leg $\lambda_n$, since the values of $\lambda_n$ are also values of $\lambda_m$ for $m\ge n$. For $\frac x{n!}$ and $\frac y{n!}$ we get $u(\frac{x+y}{n!})=a_n(x+y)=a_n(x)a_n(y)$. This holds for every group $T$, abelian or not. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.glue.rationals
+requires:
+- atom: cat.limits.colimit
+  capability: apply
+  reason: Existence and uniqueness of the mediating map are checked.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The legs fit together, since $\lambda_{n+1}((n+1)x)=\frac{(n+1)x}{(n+1)!}=\frac x{n!}=\lambda_n(x)$.
+  title: The legs fit
+- id: s2
+  output: At most one map $u$ from $\mathbb Q$ has given composites $u\circ\lambda_n$.
+  title: At most one map
+- id: s3
+  output: Let maps $a_n:D_n\to T$ satisfy $a_{n+1}((n+1)x)=a_n(x)$ for all $n$ and $x$.
+  title: One map of sets
+  after:
+  - s1
+- id: s4
+  output: If $T$ is a group and all $a_n$ are homomorphisms, then $u$ is a homomorphism.
+  title: It is a homomorphism
+  after:
+  - s3
+hypotheses:
+- hypothesis: The factors $n+1$ are not zero.
+  used_in:
+  - s3
+  note: With a factor $0$ again and again only one element would be left.
+lean:
+  path: lean/Arche/Lessons/Next/N6Glue/Rationals.lean
+  declaration: Arche.Lessons.Next.N6Glue.Rationals.rationals
+  scope: The rational numbers with the legs x ↦ x/n! are a colimit, stated by its universal property, among abelian
+    groups, among all groups (written additively, not necessarily commutative) and among sets. The steps are those
+    of the prose. Steps 2 to 4 are proved for any legs with the three properties that steps 1 to 3 find for x/n!,
+    so that the solution on other factors can use them again.

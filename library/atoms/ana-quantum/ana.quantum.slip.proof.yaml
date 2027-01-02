@@ -1,0 +1,58 @@
+id: ana.quantum.slip.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: Add only within one note
+gist: The parts of the state with different notes are orthogonal, so their squares are added and not their amplitudes.
+body: |-
+  *The idea*
+
+  Order the sum by the note $c$. The outcome $y$ with the note $c$ and the outcome $y$ with the note $c'$ are different basis vectors.
+
+  *The argument*
+
+  *Step 1.* The coefficient of $e_y\otimes e_c$ in the state is $\frac1{\sqrt N}\sum_{g(x)=c}(-1)^{x\cdot y}a_x$. For $W$ takes $e_x$ to $\frac1{\sqrt N}\sum_y(-1)^{x\cdot y}e_y$ and does not touch the second part.
+
+  *Step 2.* The formula for the probability holds. The probability of the outcome $y$ on the first part is the sum over $c$ of the squared absolute values of the coefficients of $e_y\otimes e_c$.
+
+  *Step 3.* The two special cases hold. If $g$ is constant, only one $c$ gives a term, and the term is the squared absolute value of the coefficient of $e_y$ in $W\sum_xa_xe_x$. If $g$ is injective, each inner sum has at most one term, and the probability is $\frac1N\sum_x|a_x|^2=\frac1N$. $\blacksquare$
+
+  *Remarks*
+
+  It does not matter whether somebody reads the note. The formula depends only on the state.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.quantum.slip
+requires:
+- atom: ana.quantum.state
+  capability: apply
+  reason: The outcome $y$ on the first part has the operator $e_ye_y^*\otimes1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The coefficient of $e_y\otimes e_c$ in the state is $\frac1{\sqrt N}\sum_{g(x)=c}(-1)^{x\cdot y}a_x$.
+  title: The amplitudes
+- id: s2
+  output: The formula for the probability holds.
+  title: The probability
+  after:
+  - s1
+- id: s3
+  output: The two special cases hold.
+  title: The two extreme cases
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumB/Pattern.lean
+  declaration: Arche.Lessons.Next.N13QuantumB.Pattern.slip
+  scope: 'The full statement: the formula for the probability of y, measured by the operators e_y e_y* ⊗ 1, and
+    the two cases of a constant and an injective g; also that the vector is a state and the operators are a measurement.
+    The steps are those of the prose.'

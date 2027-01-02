@@ -11,3 +11,10 @@ source:
   first: 507
   last: 515
 references: []
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The claim restricts to finite supersolvable groups, so the definition of supersolvable group is needed.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The assertion is about the Sylow subgroup for the smallest prime dividing the order, so the definition of a Sylow subgroup is needed.

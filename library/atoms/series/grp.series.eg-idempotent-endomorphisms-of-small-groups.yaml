@@ -16,3 +16,22 @@ source:
   last: 579
 references:
 - grp.series.direct-factors-and-idempotents
+requires:
+- atom: grp.series.direct-factors-and-idempotents
+  capability: apply
+  reason: The counts of idempotent endomorphisms are matched with ordered pairs $(H, K)$ satisfying $V_4 = H \times K$, and the final count for $S_3$ uses part 3 of this theorem.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The example decides which idempotent endomorphisms of $V_4$ and $S_3$ are normal, so it uses the definition of a normal endomorphism.
+- atom: tech.do-linear-algebra-over-fp
+  capability: recognise
+  reason: For $V_4$ the example treats the group, written additively, as a vector space of dimension $2$ over the field with two elements and counts its $16$ linear endomorphisms.
+- atom: lin.maps.direct
+  capability: read
+  reason: An idempotent map on $V_4$ is classified by its image $W$ and kernel $U$, which the example calls complementary subspaces, so the complementary-sum notion is used.
+- atom: grp.homs.homs-between-cyclic
+  capability: apply
+  reason: For $C_6 = \langle g \rangle$ the endomorphisms are exactly the maps $x \mapsto x^k$ determined by the image $g^k$ of the generator.
+- atom: grp.homs.aut-of-s3
+  capability: apply
+  reason: The count of the endomorphisms of $S_3$ uses that there are six automorphisms of $S_3$ and that all of them are inner.

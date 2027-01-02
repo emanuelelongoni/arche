@@ -24,6 +24,20 @@ source:
   original: true
 references: []
 proves: comb.genfun.bell-recursion
+techniques:
+- atom: tech.split-off-one-piece
+  citation: The block that contains $n+1$ is taken away from a partition of $\{1,\ldots,n+1\}$. What remains is
+    a partition of a smaller set of $k$ elements, and there are $\binom nk$ such sets.
+  distance: 1
+  span:
+  - s1
+- atom: tech.keep-a-sequence-in-one-function
+  citation: The Bell numbers become the coefficients of one series $B=\sum B_nX^n/n!$. Their recursion becomes the
+    equation $B'=\exp(X)B$, and $\exp(\exp(X)-1)$ solves it with the same start.
+  distance: 1
+  span:
+  - s2
+  - s4
 requires:
 - atom: comb.tally.rules
   capability: apply

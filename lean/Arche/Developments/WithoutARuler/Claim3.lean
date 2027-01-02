@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 /-!
 Certificate for the claim `m3` of `dev.geo.affine.thales.without-a-ruler`, stated in the section
-"Three parallels" and in the pause after it. The theorem of Thales is that of
+"Sunlight forgets one direction" and in the pause after it. The theorem of Thales is that of
 `geo.affine.thales.proof`.
 -/
 

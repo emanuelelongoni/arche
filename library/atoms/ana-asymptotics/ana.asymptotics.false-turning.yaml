@@ -1,0 +1,18 @@
+id: ana.asymptotics.false-turning
+kind: refuted-claim
+cluster: ana-asymptotics
+status: draft
+title: Whoever turns fast enough stays near
+gist: One may think that waves cancel wherever the phase changes at some least speed, even if this speed goes up and
+  down.
+body: |-
+  There is a constant $C$ with the following property. If $\varphi:[a,b]\to\mathbb R$ is infinitely often differentiable and $\varphi'\ge1$ on $[a,b]$, then
+  $$\Bigl|\int_a^be^{i\varphi(t)}\,dt\Bigr|\le C.$$
+source:
+  path: docs/proposals/levels/designs/large-parameter.yaml
+  original: true
+references: []
+requires:
+- atom: ana.asymptotics.van-der-corput
+  capability: state
+  reason: Know the bound that holds if the derivative is monotone.

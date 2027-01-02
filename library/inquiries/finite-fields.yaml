@@ -1,0 +1,51 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: own-field
+  title: A field of your own
+  question: |-
+    Build the field with $16$ elements so that somebody else can use it without understanding it.
+
+    1. Choose an irreducible polynomial of degree $4$ modulo $2$ and write the $15$ powers of its root as sums. Is the root a generator? If not, find one.
+    2. Make a table or a tool from which one can read products and sums quickly. Which of the two is hard in your notation?
+    3. A friend has chosen another irreducible polynomial of degree $4$ modulo $2$. Give a list that pairs their elements with yours, each with exactly one, so that all sums and products are kept. How many such lists are there?
+    4. Mark the subfields in your table, and mark which elements are roots of the same irreducible polynomial modulo $2$.
+  good:
+    - "The table has been tested: some products are calculated once with the table and once by hand."
+    - "The translation respects one sum and one product that were not used to find it."
+    - "The number of lists has a reason."
+  note: |-
+    For the third part: an isomorphism is known by the image of one generator, and there are $4$ possible images.
+  why: |-
+    *One field, many handwritings.* Whoever has translated once will not confuse the field with the way it is written.
+- id: how-many-really
+  title: Predict, then count
+  question: |-
+    Write a small program, or work with paper and patience.
+
+    Count only polynomials with leading coefficient $1$.
+
+    1. Find all irreducible polynomials of degree at most $6$ modulo $2$ by crossing out products, as one finds primes. Compare their numbers with the formula.
+    2. For each one of degree $4$ and $6$ find the smallest period of a sequence with the rule that belongs to it. Begin with $0, \dots, 0, 1$. Predict first which periods can occur, and how many polynomials belong to each.
+    3. Do the same for degree $2$ and $3$ modulo $3$.
+    4. State what you have seen as a sentence about $q$ and $n$, and prove it.
+  good:
+    - "The prediction was written down before the count."
+    - "The sentence fixes a field with $q$ elements. It says how many irreducible polynomials of degree $n$ over it, with leading coefficient $1$, have a root of a given order."
+    - "It is tested in one case that was not used to find it."
+  note: |-
+    Fix a field $\mathbb{F}_q$ with $q$ elements, and count the irreducible polynomials over it with leading coefficient $1$. Let $r \ge 1$ divide $q^n-1$ for some $n \ge 1$, and let $n$ be the least such number. The field with $q^n$ elements has $\varphi(r)$ elements of order $r$. Such an element $x$ returns after $e$ steps $x \mapsto x^q$ exactly if $r$ divides $q^e-1$, so it has the degree $n$ over $\mathbb{F}_q$. So $\frac{\varphi(r)}n$ polynomials belong to $r$, all of degree $n$. For all other $r$ there are none. The polynomial $X$ has the root $0$, which has no order. For $q=2$ and $n=6$ the orders are $63$, $21$ and $9$, with $6$, $2$ and $1$ polynomials.
+  why: |-
+    *Three counts meet here:* polynomials, elements and periods. If one of them is wrong, the others will tell you.
+- id: teach
+  title: Teach it with cards
+  question: |-
+    Make a pack of $15$ or $31$ cards for the trick with four or five people, and perform it for somebody. Then explain it on one page.
+
+    Decide what this person should take home: that there is a rule, why the rule cannot do better, or why it does so well. You cannot explain all three on one page.
+
+    Then write three lines to yourself: at what point did the person ask a question, was it the one that you expected, and what would you change?
+  good:
+    - "The trick was performed, and the page says what went wrong."
+    - "What is explained is explained completely, and what is only told is named."
+    - "The page can be understood without the word field, or it says in one sentence what a field is."
+  why: |-
+    *A trick is a proof that somebody wants to hear.* The question comes from the audience, and not from you.

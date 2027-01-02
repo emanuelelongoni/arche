@@ -1,0 +1,55 @@
+id: x.top.connected.cubics.solution
+kind: solution
+cluster: top-connected
+status: draft
+title: Move the roots, watch the discriminant
+gist: Roots can be moved freely as long as they stay apart, and the product of the squared differences has different
+  signs in the two cases.
+body: |-
+  *The answer*
+
+  $X$ has two components, the polynomials with three real roots and those with one.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The coefficients are polynomials in the roots, $a=-(r_1+r_2+r_3)$, $b=r_1r_2+r_1r_3+r_2r_3$ and $c=-r_1r_2r_3$, so they are continuous functions of them. A polynomial in $X$ with three real roots belongs to exactly one triple with $r_1<r_2<r_3$. These triples form a convex set $T$. For two polynomials of this kind the segment between their triples lies in $T$, and it gives a path between the polynomials. A real polynomial with exactly one real root $r$ and three different roots has the roots $r$, $u+iv$ and $u-iv$ with $v>0$. The triples $(r,u,v)\in\mathbb R^3$ with $v>0$ form a convex set too, and the coefficients $-(r+2u)$, $2ru+u^2+v^2$ and $-r(u^2+v^2)$ are continuous functions of them.
+
+  *Step 2.* Part (b) holds. The roots of a cubic polynomial are different exactly if $\Delta\ne0$. As $\Delta$ is a continuous function of $(a,b,c)$, the set $X$ is open. A real polynomial of degree $3$ has a real root, and with a root that is not real it has the conjugate one. So a polynomial in $X$ has three real roots or one. In the first case $\Delta$ is the square of a real number different from $0$, so $\Delta>0$. In the second case the difference of the two conjugate roots is $2iv$, with the square $-4v^2$. The other two differences are conjugate to each other, so their product is $|r-u-iv|^2$, and its square is positive. So $\Delta<0$. The two sets of polynomials are therefore the sets where $\Delta>0$ and where $\Delta<0$. They are open, disjoint and not empty, since $x^3-x$ is in the first and $x^3+x$ in the second. By (a) each is path connected. A connected subset of $X$ cannot meet both. So they are the components of $X$.
+
+  *Step 3.* Part (c) holds. The way is a path $\gamma$ in $\mathbb R^3$. The continuous function $\Delta(\gamma(t))$ is positive at the beginning and negative at the end. So it is $0$ for some $t$, and there two of the roots are equal. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.connected.cubics
+requires:
+- atom: top.connected.components
+  capability: recognise
+  reason: The components are the largest connected subsets.
+- atom: top.trace.image
+  capability: apply
+  reason: The coefficients depend continuously on the roots.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The roots as coordinates
+- id: s2
+  output: Part (b) holds.
+  title: The sign of the discriminant
+- id: s3
+  output: Part (c) holds.
+  title: No way around
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N4Pieces/Cubics.lean
+  declaration: Arche.Lessons.Next.N4Pieces.Cubics.cubics
+  scope: 'Parts (a), (b) and (c) along the three steps of the prose: both sets are images of convex sets of roots,
+    the sign of the discriminant separates them, X is open and has exactly these two components, and every path
+    from one to the other meets a polynomial (x-r)²(x-s) with complex r and s. The formula for the discriminant
+    as a polynomial in a, b, c, which the problem takes as known, is written out and proved.'

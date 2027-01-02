@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Comparing the proofs.** Two ideas each prove both [[grp.classification.order-8]] and [[grp.classification.nonabelian-order-8]]: the largest order of an element ([[grp.classification.order-8.proof-largest-element-order]], [[grp.classification.nonabelian-order-8.proof-branch-of-the-tree]]) and the centre ([[grp.classification.order-8.proof-abelian-then-centre]], [[grp.classification.nonabelian-order-8.proof-through-the-centre]]).
 
-  The largest-order proof works from the inside with one parameter. It needs only elementary facts: Lagrange's theorem, that a subgroup of index 2 is normal, the arithmetic of a cyclic group of order 4, for the branch $m = 2$ that a group in which every element squares to $e$ is abelian (part 2 of [[grp.classification.largest-order-dichotomy]]), and, for the branch $t = 1$, the squaring homomorphism with the count of its kernel and the recognition of an internal direct product. It builds the group around a normal cyclic subgroup of order 4 and ends every branch with relations that fix the table, so it says *how* each group is made. It shows that the three groups with $m = 4$ are told apart by two data, the twist $t$ and, under $t = 3$, the common square $w$; and that in the abelian group $C_4 \times C_2$ the elements outside $\langle a \rangle$ have both squares, $e$ and $a^2$, which is why the branch $t = 1$ does not fork: its count of the kernel of squaring puts exactly two of the four outside elements in the kernel, so the other two square to $a^2$ by its step 2, and the case tree ([[grp.classification.eg-order-8-case-tree]]) lists them. What it hides is what $D_4$ and $Q_8$ have in common beyond the shared twist.
+  The largest-order proof works from the inside and starts from one number, the largest order $m$ of an element. It needs only elementary facts: Lagrange's theorem, that a subgroup of index 2 is normal, the arithmetic of a cyclic group of order 4, for the branch $m = 2$ that a group in which every element squares to $e$ is abelian (part 2 of [[grp.classification.largest-order-dichotomy]]), and, for the branch $t = 1$, the squaring homomorphism with the count of its kernel and the recognition of an internal direct product. In the branch $m = 4$ it builds the group around a normal cyclic subgroup of order 4. It ends every branch with a description that fixes the table, so it says *how* each group is made. It shows that the three groups with $m = 4$ are told apart by two data, the twist $t$ and, under $t = 3$, the common square $w$; and that in the abelian group $C_4 \times C_2$ the elements outside $\langle a \rangle$ have both squares, $e$ and $a^2$, which is why the branch $t = 1$ does not fork: its count of the kernel of squaring puts exactly two of the four outside elements in the kernel, so the other two square to $a^2$ by its step 2, and the case tree ([[grp.classification.eg-order-8-case-tree]]) lists them. What it hides is what $D_4$ and $Q_8$ have in common beyond the shared twist.
 
   The centre proof works from the centre down. It needs the theorem that a $p$-group has a non-trivial centre and the fact that $G/Z(G)$ is never cyclic and non-trivial, and for the abelian groups it borrows the whole structure theorem. It shows what the largest-order proof hides: $D_4$ and $Q_8$ have centres of order 2, quotients $G/Z(G)$ of order 4 with every square trivial, and the same commutators ($e$ or $z$); they differ only in which cosets of the centre square to $z$, one or three. The centre proof does not use the largest order of an element or the fork on the twist; it borrows from the largest-order proof only the naming step ([[grp.classification.dihedral-or-quaternion-from-index-two-relations]]), which turns the relations into a table, and the existence of the five groups. The largest-order proof, for its part, never looks at the centre.
 
@@ -29,3 +29,28 @@ references:
 - grp.classification.order-8.proof-largest-element-order
 - grp.pgroups.order-p-cubed
 - grp.zoo.dicn
+requires:
+- atom: grp.classification.order-8.proof-largest-element-order
+  capability: read
+  reason: The comparison says this proof works from the inside with one parameter and builds the group around a normal cyclic subgroup of order $4$.
+- atom: grp.classification.nonabelian-order-8.proof-branch-of-the-tree
+  capability: read
+  reason: The comparison groups this proof with the largest-order approach for the non-abelian groups of order $8$.
+- atom: grp.classification.order-8.proof-abelian-then-centre
+  capability: read
+  reason: The comparison says this proof works from the centre down and borrows the structure theorem for the abelian groups.
+- atom: grp.classification.nonabelian-order-8.proof-through-the-centre
+  capability: read
+  reason: The comparison groups this proof with the centre approach for the non-abelian groups of order $8$.
+- atom: grp.classification.largest-order-dichotomy
+  capability: state
+  reason: The comparison says the largest-order proof needs part 2 of this dichotomy for the branch $m=2$.
+- atom: grp.pgroups.centre-nontrivial
+  capability: state
+  reason: The comparison says the centre proof needs the theorem that a $p$-group has a non-trivial centre.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: state
+  reason: The comparison says the centre proof needs the fact that $G/Z(G)$ is never cyclic and non-trivial.
+- atom: grp.classification.dihedral-or-quaternion-from-index-two-relations
+  capability: state
+  reason: The comparison says the centre proof borrows from the largest-order proof only the naming step of this lemma.

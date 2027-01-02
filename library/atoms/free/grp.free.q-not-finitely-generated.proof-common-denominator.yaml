@@ -34,12 +34,19 @@ annotations:
 requires:
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
-  reason: Make a finitely generated subgroup cyclic and restrict a cyclic group with only two subgroups
-    to prime order.
+  reason: Make a finitely generated subgroup cyclic and restrict a cyclic group with only two subgroups to prime
+    order.
 - atom: grp.homs.correspondence
   capability: apply
   reason: Turn a maximal subgroup into a quotient having only two subgroups.
 - atom: grp.cosets.quotient-group
   capability: apply
-  reason: Translate the identity power in the prime-order quotient into membership of every p-multiple
-    in the subgroup.
+  reason: Translate the identity power in the prime-order quotient into membership of every p-multiple in the subgroup.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeUniversal2/Rationals.lean
+  declaration: Arche.Lessons.GroupProofs.FreeUniversal2.Rationals.rationals
+  scope: 'In the additive group ℚ every finitely generated subgroup is cyclic, ℚ is not finitely generated, and
+    there is no maximal subgroup, with maximal defined as in the text. The proof follows the text: the product of
+    the denominators is a common denominator, and the quotient by a maximal subgroup would have exactly two subgroups
+    and so prime order p, while every rational is p times a rational. That a commutative group with exactly two
+    subgroups has prime order is taken from Mathlib.'

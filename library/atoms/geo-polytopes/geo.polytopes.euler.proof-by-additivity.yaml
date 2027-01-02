@@ -26,6 +26,12 @@ references: []
 proves: geo.polytopes.euler
 compares:
 - geo.polytopes.euler.proof
+techniques:
+- atom: tech.send-it-through-a-map
+  citation: A linear map $\chi$ is applied to the equation that a polytope is the sum of the inner parts of its
+    faces. The polytope gives 1, and the inner part of a face of dimension $k$ gives $(-1)^k$.
+  distance: 2
+  span: whole
 requires:
 - atom: geo.polytopes.faces
   capability: apply

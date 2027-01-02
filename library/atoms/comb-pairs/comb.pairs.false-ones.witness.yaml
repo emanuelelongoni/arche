@@ -1,0 +1,40 @@
+id: comb.pairs.false-ones.witness
+kind: witness
+cluster: comb-pairs
+status: draft
+title: The triangle and the square
+gist: The triangle has determinant 2 and no perfect matching, and the square has determinant 0 and two perfect matchings.
+body: |-
+  *Two examples*
+
+  For the triangle
+  $$\det\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}=2 .$$
+  But three vertices have no perfect matching. So one direction is false.
+
+  Let $G$ be the cycle with the vertices $1,2,3,4$ and the edges $12$, $23$, $34$, $14$. It has the perfect matchings $\{12,34\}$ and $\{14,23\}$. The vertices $1$ and $3$ have the same neighbours, so the first and the third row of $A$ are equal, and $\det A=0$. So the other direction is false too.
+
+  *Where the argument breaks*
+
+  Two different things go wrong. In the triangle the two terms of the determinant that differ from $0$ run round an odd cycle and have nothing to do with pairs. In the square there are pairs, but the terms of the two ways round the cycle cancel theirs. In [[comb.matchings.tutte-matrix]] the terms of odd cycles cancel, because the matrix changes its sign when rows and columns are exchanged. And the terms of different matchings cannot cancel completely, because each edge has its own variable.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.pairs.false-ones
+requires:
+- atom: comb.matchings.tutte-matrix
+  capability: compare
+  reason: Its signs cancel the odd cycles, and its variables keep the matchings apart.
+parts:
+- id: two-examples
+  title: Two examples
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Ones.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Ones.falseOnes
+  scope: 'Both examples as in the prose, with the real matrix of ones: the determinant 2 and no perfect matching
+    for the triangle, and for the square the two matchings, the equal rows and the determinant 0; so both directions
+    of the claim are refuted. It is also shown which terms of the determinants differ from 0 (the two 3-cycles;
+    two products of pairs with sign 1 and two 4-cycles with sign -1). The comparison with the Tutte matrix is not
+    formalised.'

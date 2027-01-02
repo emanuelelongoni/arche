@@ -34,11 +34,30 @@ references:
 - grp.zoo.dn
 - tech.eigenspaces-of-commuting-maps-are-invariant
 - tech.restrict-the-action-to-a-subgroup
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: The proof uses that $V$ is an irreducible finite-dimensional representation and that $U$ is invariant, in the sense defined there.
+- atom: grp.extensions.irreducibles-of-abelian-groups
+  capability: apply
+  reason: The remark after this theorem gives finite-dimensionality of the irreducible complex representation $V$ of the finite group $G$.
+- atom: grp.extensions.commuting-maps-common-eigenvector
+  capability: apply
+  reason: Since the maps $\rho(a)$ for $a \in A$ commute, it gives $v \ne 0$ and scalars $\lambda(a)$ with $\rho(a)v = \lambda(a)v$.
+- atom: grp.cosets.transversal
+  capability: apply
+  reason: It gives the left transversal $g_1,\dots,g_m$ of $A$ in $G$ used to list one vector from each coset.
+- atom: grp.cosets.index
+  capability: apply
+  reason: It identifies $m=[G:A]$ as the number of left cosets, so the transversal has $m$ elements.
+- atom: lin.channels.closed
+  capability: recognise
+  reason: The common-eigenvector lemma is applied over $\mathbb{C}$, and that entry states that $\mathbb{C}$ is algebraically closed.
 annotations:
   technique_note:
   - '[[tech.restrict-the-action-to-a-subgroup]] (only $A$ is allowed to act when the eigenvector is chosen),
     [[tech.eigenspaces-of-commuting-maps-are-invariant]].'
   related_uses:
-  - Proof B of [[grp.extensions.irreducibles-of-abelian-groups]]; Exercise 16, where the same two vectors
+  - The eigenvector proof of [[grp.extensions.irreducibles-of-abelian-groups]]; Exercise 16, where the same two vectors
     $v$ and $\rho(t)v$ span the space. Moving a vector by a transversal and collecting the coset representatives
     is also how the transfer is computed ([[grp.extensions.transfer]]).

@@ -28,6 +28,22 @@ references:
 - grp.nilpotent.maximal-class-series
 - grp.nilpotent.unitriangular-nilpotent.proof-powers-of-the-strictly-upper-ideal
 - tech.filter-by-superdiagonals
+requires:
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: apply
+  reason: The proof uses $U^{(k)}=1+\mathfrak{n}_k$, the class $c=n-1$ and $\gamma_j=U^{(j)}$ from the unitriangular theorem.
+- atom: grp.nilpotent.central-series
+  capability: apply
+  reason: The inclusion $U^{(n-k)}\le Z_k$ follows from $\gamma_{c+1-k}\le Z_k$ in the cited theorem.
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: The inductive step uses the defining condition of $Z_{k+1}$ that $[x,g]\in Z_k$ for every $g$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The proof rewrites $[x,g]$ in terms of matrices, so it uses the commutator notation for group elements.
+- atom: grp.nilpotent.unitriangular-nilpotent.proof-powers-of-the-strictly-upper-ideal
+  capability: apply
+  reason: The product $(ab)_{i,i+m+1}=a_{i,i+m}$ and the placement of $d(ab-ba)$ use the filtration of powers of the strictly upper triangular ideal.
 annotations:
   technique_note:
   - '[[tech.filter-by-superdiagonals]].'

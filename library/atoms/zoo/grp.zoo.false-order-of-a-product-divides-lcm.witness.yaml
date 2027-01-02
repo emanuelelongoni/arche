@@ -13,3 +13,15 @@ source:
 refutes: grp.zoo.false-order-of-a-product-divides-lcm
 references:
 - grp.zoo.dn
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The definition of a cycle supplies the displayed permutation notation for the transposition and the $3$-cycle.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Since the cycle lengths are $2$ and $3$, it gives the two permutations orders $2$ and $3$.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B5.lean
+  declaration: Arche.Lessons.Sol.L8.B5.productOrderWitness
+  scope: The transpositions of S3 have order 2 and product a 3-cycle of order 3, so the claim is false; for every
+    n >= 1 two involutions generate D_n with product of order n.

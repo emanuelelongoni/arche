@@ -16,11 +16,11 @@ source:
 solves: x.grp.cosets.dedekind-law.09
 techniques:
 - atom: tech.apply-dedekind-modular-law
-  citation: '[[tech.apply-dedekind-modular-law]] in (a); [[tech.squeeze-by-coprime-divisibility]] for
-    $C \cap D$ in (b).'
+  citation: '[[tech.apply-dedekind-modular-law]] in (a); [[tech.squeeze-by-coprime-divisibility]] for $C \cap D$
+    in (b).'
 - atom: tech.squeeze-by-coprime-divisibility
-  citation: '[[tech.apply-dedekind-modular-law]] in (a); [[tech.squeeze-by-coprime-divisibility]] for
-    $C \cap D$ in (b).'
+  citation: '[[tech.apply-dedekind-modular-law]] in (a); [[tech.squeeze-by-coprime-divisibility]] for $C \cap D$
+    in (b).'
 references:
 - grp.cosets.dedekind-intermediate
 - grp.cosets.eg-restrict-a-factorisation-of-s4
@@ -30,8 +30,7 @@ references:
 - tech.squeeze-by-coprime-divisibility
 annotations:
   technique_note:
-  - '[[tech.apply-dedekind-modular-law]] in (a); [[tech.squeeze-by-coprime-divisibility]] for $C \cap
-    D$ in (b).'
+  - '[[tech.apply-dedekind-modular-law]] in (a); [[tech.squeeze-by-coprime-divisibility]] for $C \cap D$ in (b).'
   related_uses:
   - '[[grp.products.complement]], where (a) says that a complement of $H$ in $G$ meets each subgroup containing
     $H$ in a complement of $H$ there; [[grp.solvable.schur-zassenhaus]]; [[grp.cosets.eg-restrict-a-factorisation-of-s4]].'
@@ -45,3 +44,8 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: '|CD| = 3 * 8 = 24.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B38.lean
+  declaration: Arche.Lessons.Sol.L1.B38.dedekind_law_09
+  scope: Part (a) for all groups, and part (b) with D of order 8, S4 = CD, trivial intersection, and both intersections
+    and factorisations of A4 and the stabiliser of a point with their orders.

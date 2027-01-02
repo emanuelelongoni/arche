@@ -1,0 +1,58 @@
+id: x.prob.chance.die-from-coin.solution
+kind: solution
+cluster: prob-chance
+status: draft
+title: Seven or eight is a toss
+gist: A failed attempt still contains one fair toss, which saves one toss in the next attempt.
+body: |-
+  *The answer*
+
+  (c) Count the result $7$ as heads and $8$ as tails, and use it as the first of the three tosses of the next attempt, so that each later attempt needs only two new tosses.
+
+  *The argument*
+
+  *Step 1.* No procedure with at most $n$ tosses gives the number $1$ with the chance $\frac16$. Let the answer be yes if the number is $1$. By [[prob.chance.one-coin]] the chance would be $\frac a{2^n}$ with an integer $a$. But $6a=2^n$ is impossible, because $3$ does not divide a power of $2$.
+
+  *Step 2.* The procedure in (b) gives each number with the chance $\frac16$ and needs $4$ tosses on average. The attempt $m\ge1$ takes place with the chance $\frac1{4^{m-1}}$ and ends with a given number $i\le6$ with the chance $\frac1{4^{m-1}}\cdot\frac18$. The sum over all $m$ is $\frac18\cdot\frac43=\frac16$. By [[prob.chance.tail-sum]] the mean number of attempts is $\sum_{m\ge1}\frac1{4^{m-1}}=\frac43$. Each has three tosses.
+
+  *Step 3.* If the results $7$ and $8$ are kept as a toss, each number still has the chance $\frac16$, and the mean is $\frac{11}3$. If an attempt gives $7$ or $8$, these two are equally likely. So together with two new tosses the eight results of the next attempt are again equally likely, and the chances are those of the second step. The first attempt costs three tosses, and the attempt $m\ge2$ takes place with the chance $\frac1{4^{m-1}}$ and costs two. So the mean is
+  $$3+2\Bigl(\frac14+\frac1{16}+\cdots\Bigr)=3+\frac23=\frac{11}3.$$
+
+  $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.chance.die-from-coin
+requires:
+- atom: prob.chance.one-coin
+  capability: apply
+  reason: After a bounded number of tosses each chance is a fraction with a power of two below.
+- atom: prob.chance.tail-sum
+  capability: apply
+  reason: It gives the mean number of attempts.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: No procedure with at most $n$ tosses gives the number $1$ with the chance $\frac16$.
+  title: No bound
+- id: s2
+  output: The procedure in (b) gives each number with the chance $\frac16$ and needs $4$ tosses on average.
+  title: Begin again
+- id: s3
+  output: If the results $7$ and $8$ are kept as a toss, each number still has the chance $\frac16$, and the mean
+    is $\frac{11}3$.
+  title: Keep the toss
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Chance/DieFromCoin.lean
+  declaration: Arche.Lessons.Next.N12Chance.DieFromCoin.die_from_coin
+  scope: '(a) for decision trees of depth at most n, by the result on one coin. (b) and (c) on the space of all
+    words of tosses after which the procedure stops, with weights 2^-length: each number has the chance 1/6, and
+    the mean lengths are 4 and 11/3. That the eight results of each attempt in (c) are equally likely is proved
+    by showing that for each attempt and result there is exactly one word of tosses.'

@@ -6,7 +6,7 @@ namespace Arche.Developments.OneAndAll.Claim4
 
 /-!
 Certificate for the claim `m4` of `dev.lin.spaces.solutions.one-and-all`, stated in
-"No solution is the first".
+"Every solution can be the first".
 -/
 
 /-- The claim `m4`. -/

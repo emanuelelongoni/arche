@@ -14,3 +14,10 @@ refutes: grp.solvable.false-three-primes-always-solvable
 references:
 - grp.solvable.sn-not-solvable
 - grp.zoo.a5-classes
+requires:
+- atom: grp.solvable.sn-not-solvable
+  capability: apply
+  reason: The theorem on alternating groups states that $A_5$ is not solvable.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The alternating group $A_5$ has order $|A_5| = 5!/2 = 60 = 2^2 \cdot 3 \cdot 5$, so its order has exactly three distinct prime divisors.

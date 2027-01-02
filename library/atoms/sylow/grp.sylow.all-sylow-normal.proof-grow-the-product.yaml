@@ -17,32 +17,27 @@ body: |-
 
 
 
-  Only one proof is given. The surjectivity could also be taken from [[grp.sylow.generated-by-sylow]]: since the $P_i$ commute elementwise, the subgroup they generate is the set of products $x_1 \cdots x_k$. That replaces the induction by Proof A of that theorem, and the count is still needed for injectivity.
+  Only one proof is given. The surjectivity could also be taken from [[grp.sylow.generated-by-sylow]]: since the $P_i$ commute elementwise, the subgroup they generate is the set of products $x_1 \cdots x_k$. That replaces the induction by the order proof of that theorem, and the count is still needed for injectivity.
 source:
   path: lessons/groups/sylow/04-normalisers-and-inheritance.md
   first: 482
   last: 500
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
-    [[grp.products.internal-product-of-many]], [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis
-    $n_{p_i}(G) = 1$).'
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.products.internal-product-of-many]],
+    [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis $n_{p_i}(G) = 1$).'
 - atom: grp.cosets.permutable-subgroups
-  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
-    [[grp.products.internal-product-of-many]], [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis
-    $n_{p_i}(G) = 1$).'
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.products.internal-product-of-many]],
+    [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis $n_{p_i}(G) = 1$).'
 - atom: grp.cosets.product-formula
-  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
-    [[grp.products.internal-product-of-many]], [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis
-    $n_{p_i}(G) = 1$).'
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.products.internal-product-of-many]],
+    [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis $n_{p_i}(G) = 1$).'
 - atom: grp.products.internal-product-of-many
-  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
-    [[grp.products.internal-product-of-many]], [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis
-    $n_{p_i}(G) = 1$).'
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.products.internal-product-of-many]],
+    [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis $n_{p_i}(G) = 1$).'
 - atom: grp.sylow.normal-iff-unique
-  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]],
-    [[grp.products.internal-product-of-many]], [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis
-    $n_{p_i}(G) = 1$).'
+  citation: '[[grp.cosets.permutable-subgroups]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]], [[grp.products.internal-product-of-many]],
+    [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis $n_{p_i}(G) = 1$).'
 proves: grp.sylow.all-sylow-normal
 scope_review: reconciled
 references:
@@ -58,11 +53,21 @@ annotations:
     [[grp.sylow.normal-iff-unique]] (for the equivalent hypothesis $n_{p_i}(G) = 1$).'
   packaging:
   - Induction on the number of primes taken so far; the commuting is direct.
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: For $x \in P_i$ and $y \in P_j$ the commutator $xyx^{-1}y^{-1}$ lies in both normal subgroups. Their
+    orders are powers of different primes, so they meet only in $e$ and $xy = yx$.
+  distance: 1
+  span: whole
+- atom: tech.compare-sizes-to-force-equality
+  citation: Multiplying the Sylow subgroups together gives a map from $P_1 \times \dots \times P_k$ onto $G$. Both
+    groups have $|G|$ elements, so the map is one-to-one as well.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.products.normal-trivial-intersection-commute
   capability: apply
-  reason: Distinct normal Sylow subgroups have coprime orders and trivial intersection, so they commute
-    elementwise.
+  reason: Distinct normal Sylow subgroups have coprime orders and trivial intersection, so they commute elementwise.
 - atom: grp.cosets.permutable-subgroups
   capability: apply
   reason: The product of two normal subgroups is again a subgroup, allowing induction over factors.
@@ -71,8 +76,16 @@ requires:
   reason: Adding the next coprime factor multiplies the product order, which reaches the whole group order.
 - atom: grp.products.internal-product-of-many
   capability: apply
-  reason: The commuting factors generate the group with trivial intersection at each stage, giving an
-    internal direct product.
+  reason: The commuting factors generate the group with trivial intersection at each stage, giving an internal direct
+    product.
 - atom: grp.sylow.first-facts
   capability: apply
   reason: In the converse, each normal coordinate factor has the full prime-power order and is Sylow.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/ProductOfNormalSylows.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.ProductOfNormalSylows.certificate
+  scope: For an enumeration of the primes dividing the order of a finite group with normal Sylow subgroups, elements
+    of different ones commute and the ordered product map is an isomorphism; normality is shown equivalent to being
+    the only Sylow subgroup, and the converse for direct products of groups of prime power orders is included. The
+    product is grown one factor at a time as in the prose, starting from the trivial subgroup; the induction carries
+    along that every element is an ordered product.

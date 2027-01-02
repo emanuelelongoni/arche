@@ -14,3 +14,13 @@ source:
   first: 181
   last: 188
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Both parts are about when a group $G$ is simple.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The criterion says that every homomorphism out of $G$ is injective or sends all elements to $e$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The first part concludes that a non-trivial homomorphic image of a simple group $G$ is isomorphic to $G$.

@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The first quantity asked for is $Z(H_m)$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The question asks for the set of commutators of $H_m$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The question asks for the derived subgroup $H_m'$.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The final request compares the exponent of $H_m'$ with $n$.
+- atom: grp.nilpotent.generalised-heisenberg
+  capability: recognise
+  reason: Taking $U=V=\mathbb{Z}$ and $W=\mathbb{Z}/m$ with $\beta((a,b),(a',b'))=ab'\bmod m$ gives the triples whose third coordinate is read modulo $m$, that is, $H_m$.

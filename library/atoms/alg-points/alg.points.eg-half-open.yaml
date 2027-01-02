@@ -1,0 +1,43 @@
+id: alg.points.eg-half-open
+kind: example
+cluster: alg-points
+status: draft
+title: Points found again in an algebra of intervals
+gist: In the algebra of the finite unions of half-open intervals with rational ends the ultrafilters are the irrational
+  numbers between 0 and 1, once each, and the rational numbers between 0 and 1, twice each, and the two ends.
+body: |-
+  Let $B$ be the set of all finite unions of intervals $[a,b)$ with rational $0\le a<b\le1$, together with $\varnothing$. It is closed under unions, intersections and complements in $[0,1)$. No element other than $\varnothing$ is smallest, since each interval can be halved.
+
+  *The place of an ultrafilter.* Let $F$ be an ultrafilter in $B$, and let $c$ be the supremum of the rational $a\in[0,1)$ with $[a,1)\in F$. If $a<c$, then $[a,1)\in F$. If $c<b<1$, then $[b,1)\notin F$, so $[0,b)\in F$. So $F$ contains $[a,b)$ for all rational $a,b$ with $a<c<b$, where $a=0$ is also allowed if $c=0$, and $b=1$ if $c=1$.
+
+  *Irrational $c$.* Each element of $B$ contains such an interval $[a,b)$ or is disjoint from one. So $c$ determines $F$, and $F$ consists of the elements of $B$ that contain $c$.
+
+  *Rational $c$ with $0<c<1$.* Either $[c,1)\in F$. Then $F$ consists of the elements that contain some $[c,b)$ with $b>c$. Or $[0,c)\in F$. Then $F$ consists of the elements that contain some $[a,c)$ with $a<c$. Both are ultrafilters, and they are different. One may call them "$c$" and "just before $c$".
+
+  *The ends.* For $c=0$ only the first kind is possible, and for $c=1$ only the second.
+
+  *The space.* By [[logic.models.stone]] the ultrafilters form a compact Hausdorff space in which the sets $S_u$ with $u\in B$ are open and closed, and they are a base. There are countably many sets $S_u$, so the space is metrizable. It is totally disconnected. No point is isolated, for otherwise some $S_u$ would have exactly one point, although $u$ can be divided into two parts that are not empty. By [[top.characterisations.cantor]] it is homeomorphic to the Cantor space.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.models.stone
+  capability: read
+  reason: The space of the ultrafilters.
+- atom: top.characterisations.cantor
+  capability: apply
+  reason: How to recognise the Cantor space.
+relations:
+- relation: illuminates
+  target: logic.models.stone
+  reason: An algebra without smallest pieces.
+lean:
+  path: lean/Arche/Lessons/Next/N9Points/HalfOpen.lean
+  declaration: Arche.Lessons.Next.N9Points.HalfOpen.half_open
+  scope: 'All claims of the example, for subsets of the real interval [0,1): the algebra, the place c of an ultrafilter
+    and the intervals it contains, the cases of irrational c, of rational c and of the ends, and the space, up to
+    the homeomorphism with the Cantor space from the certificate of top.characterisations.cantor. It is added that
+    each ultrafilter named does have the place c. Of the remark on irrational c, the half "or is disjoint from one"
+    is not a separate claim; the members that contain c are shown to be an ultrafilter inside F, hence equal to
+    F.'

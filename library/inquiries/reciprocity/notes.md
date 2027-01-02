@@ -46,9 +46,7 @@ Read beside the atom's statement on `claude/inquiry-uniform-fibres`, not beside 
 
 ## On trust
 
-Still without a proof in the text or in the library:
-
-1. For $x^3-2$ no list of remainders decides, and Gauss's rule with $u^2+27v^2$.
+Nothing. That no list of remainders decides for $x^3-2$ is proved in `nt.dedekind-zeta.no-list`, and Gauss's rule with $u^2+27v^2$ in `nt.finite-equations.two-is-a-cube`. Both have a certificate, and the text links them.
 
 Told as history, with the source in the text, and no argument leans on it: Ankeny, the first nonsquare under a general Riemann hypothesis ([Quadratic residue](https://en.wikipedia.org/wiki/Quadratic_residue)).
 

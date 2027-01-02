@@ -1,0 +1,62 @@
+id: top.mapping.exponential-homeomorphism.proof
+kind: proof
+cluster: top-mapping
+status: draft
+title: Test both spaces with the same families
+gist: Both spaces of maps let exactly the same families pass, because both kinds of families are maps of three variables.
+body: |-
+  *The idea*
+
+  We compare two topologies without looking into either. A topology on a set of maps is known if one knows which families are continuous. On both sides these are the continuous maps of three variables.
+
+  *The argument*
+
+  *Step 1.* The map $\Phi$ is a bijection. Since $X$ is a locally compact Hausdorff space, the compact-open topology on $C(X,Y)$ lets exactly the films pass, by [[top.mapping.wishes]]. So $g\mapsto\Phi(g)$ is a bijection from the continuous maps $X\times Z\to Y$ to the continuous maps $Z\to C(X,Y)$.
+
+  *Step 2.* Let $W$ be any space and $a:W\to C(X\times Z,Y)$ any function. Then $a$ is continuous if and only if $\Phi\circ a$ is. Let $G(x,z,w)=a(w)(x,z)$. The product $X\times Z$ is again a locally compact Hausdorff space. So $a$ is continuous if and only if $G$ is continuous on $X\times Z\times W$. On the other side let $b=\Phi\circ a$. The space $Z$ is locally compact Hausdorff, so $b:W\to C(Z,C(X,Y))$ is continuous if and only if $(z,w)\mapsto b(w)(z)$ is a continuous map from $Z\times W$ to $C(X,Y)$. The value $b(w)(z)$ is the map $x\mapsto G(x,z,w)$. So, as $X$ is locally compact Hausdorff, this holds again if and only if $G$ is continuous.
+
+  *Step 3.* The map $\Phi$ is a homeomorphism. In Step 2 take $W=C(X\times Z,Y)$ and let $a$ be the identity. It is continuous, so $\Phi$ is continuous. Now take $W=C(Z,C(X,Y))$ and $a=\Phi^{-1}$. Then $\Phi\circ a$ is the identity, which is continuous. So $\Phi^{-1}$ is continuous. $\blacksquare$
+
+  *Remarks*
+
+  This is the argument by which a topology that lets exactly the films pass is unique, [[top.mapping.one-topology]].
+source:
+  path: docs/proposals/levels/designs/function-spaces.yaml
+  original: true
+references: []
+proves: top.mapping.exponential-homeomorphism
+requires:
+- atom: top.mapping.wishes
+  capability: apply
+  reason: For each of the three spaces $X$, $Z$ and $X\times Z$, exactly the films pass.
+- atom: top.mapping.one-topology
+  capability: explain
+  reason: A topology on a set of maps is tested with the set itself as space of parameters.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: A bijection
+  output: The map $\Phi$ is a bijection.
+- id: s2
+  title: The same families
+  output: For each space $W$ a function $a:W\to C(X\times Z,Y)$ is continuous if and only if $\Phi\circ a$ is.
+- id: s3
+  title: Two special families
+  output: The map $\Phi$ is a homeomorphism.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: X is a locally compact Hausdorff space
+  used_in:
+  - s1
+  - s2
+- hypothesis: Z is a locally compact Hausdorff space
+  used_in:
+  - s2

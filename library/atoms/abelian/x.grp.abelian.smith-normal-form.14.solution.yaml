@@ -31,10 +31,38 @@ references:
 - grp.products.complement
 - tech.extend-from-a-free-basis
 - tech.split-with-a-section
+requires:
+- atom: grp.abelian.finitely-generated-structure
+  capability: apply
+  reason: It gives that $G / T$ is free abelian of rank $s$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: 'The proof begins with the quotient map $\pi : G \to G / T$.'
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The kernel of $\pi$ is the torsion subgroup $T$.
+- atom: grp.abelian.surjection-onto-free-splits
+  capability: apply
+  reason: It supplies the existence of a section $\sigma_0$ and the statement that the image of every section is a complement.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: It shows that $\pi$ restricted to a complement is injective because $C \cap T = \lbrace 0 \rbrace$.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: 'It makes the inverse $\sigma_C : G / T \to C \subseteq G$ a homomorphism, hence a section.'
+- atom: grp.abelian.free-abelian-universal-property
+  capability: apply
+  reason: It ensures that a homomorphism $G / T \to T$ is determined by the images of $y_1, \dots, y_s$, any elements of $T$.
 annotations:
   technique_note:
   - '[[tech.split-with-a-section]], [[tech.extend-from-a-free-basis]].'
   related_uses:
-  - Counting complements by homomorphisms into the normal subgroup is the abelian case of counting complements
-    of a normal subgroup in a split extension ([[grp.products.complement]]). In lesson 05, complements
-    of a cyclic subgroup of largest order in a finite $p$-group are not unique either ([[grp.abelian.false-complement-unique]]).
+  - Counting complements by homomorphisms into the normal subgroup is the abelian case of counting complements of
+    a normal subgroup in a split extension ([[grp.products.complement]]). In lesson 05, complements of a cyclic
+    subgroup of largest order in a finite $p$-group are not unique either ([[grp.abelian.false-complement-unique]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B5.lean
+  declaration: Arche.Lessons.Sol.L4.B5.exercise14
+  scope: Every finitely generated abelian group has exactly |T|^s complements of its torsion subgroup, and Z x C_2
+    has exactly the two named ones. The count 20 for the group of Exercise 2 is left out, and the count goes through
+    projections onto T rather than sections.

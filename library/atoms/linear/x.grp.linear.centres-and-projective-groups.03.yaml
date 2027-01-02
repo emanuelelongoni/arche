@@ -21,3 +21,22 @@ task:
   form: true-false
 references:
 - grp.linear.psl-inside-pgl
+requires:
+- atom: grp.linear.psl-inside-pgl
+  capability: read
+  reason: The identification of $PSL_n(\mathbb{F}_q)$ with the subgroup $\pi(SL_n(\mathbb{F}_q))$ of $PGL_n(\mathbb{F}_q)$ used throughout is set up here.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The groups $PGL_n$ and $PSL_n$ named in the six statements are defined there.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: Part (c) speaks of $SL_3(\mathbb{F}_5)$ and its quotient map, so its definition is needed.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (d) asks whether $PSL_4(\mathbb{F}_5)$ has index $2$ in $PGL_4(\mathbb{F}_5)$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Parts (e) and (f) ask whether two of the displayed groups are isomorphic.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: Part (c) mentions the quotient map $SL_3(\mathbb{F}_5) \to PSL_3(\mathbb{F}_5)$.

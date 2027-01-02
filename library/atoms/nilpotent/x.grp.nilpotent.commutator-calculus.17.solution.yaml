@@ -11,7 +11,7 @@ body: |-
 
   (b) By Exercise 12(a), $D_{2^c}$ has class $c$. Its derived subgroup $\langle r^2 \rangle$ is cyclic, hence abelian, and it is not trivial because $c \ge 2$. So the derived length is $2$.
 
-  For $c \le 3$ the two answers agree in derived length, as they must: the bound is $2$ and a non-abelian group has derived length at least $2$. They first differ at $c = 4$, where $U_5$ has order $2^{10}$ and derived length $3$ and $D_{16}$ has order $32$ and derived length $2$.
+  For $c = 2$ and $c = 3$ the two answers agree in derived length, as they must: the bound is $2$ and a non-abelian group has derived length at least $2$. They first differ at $c = 4$, where $U_5$ has order $2^{10}$ and derived length $3$ and $D_{16}$ has order $32$ and derived length $2$.
 source:
   path: lessons/groups/nilpotent/04-commutator-calculus.md
   first: 1069
@@ -27,6 +27,25 @@ references:
 - grp.nilpotent.false-series-commutator-equality
 - grp.nilpotent.unitriangular-nilpotent
 - tech.filter-by-superdiagonals
+requires:
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: apply
+  reason: It supplies the upper unitriangular group $U_n$ and shows that its class is $n-1=c$.
+- atom: grp.nilpotent.derived-length-bound
+  capability: apply
+  reason: It bounds the derived length of $U_n$ above by $\lfloor\log_2 c\rfloor+1$.
+- atom: grp.solvable.derived-series
+  capability: apply
+  reason: The induction shows $U_n^{(k)}$ contains $1+e_{i,\,i+2^k}$ and hence that the derived series has not yet reached $1$.
+- atom: grp.nilpotent.dihedral-nilpotence-and-class
+  capability: apply
+  reason: It gives that $D_{2^c}$ has class $c$.
+- atom: grp.zoo.dn-derived-subgroup-and-quotients
+  capability: read
+  reason: It identifies the derived subgroup of the dihedral group as $\langle r^2\rangle$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since $\langle r^2\rangle$ is cyclic, it is abelian, so the derived series of $D_{2^c}$ stops after the second term.
 annotations:
   technique_note:
   - '[[tech.filter-by-superdiagonals]] in (a).'

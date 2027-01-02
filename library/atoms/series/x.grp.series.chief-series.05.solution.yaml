@@ -30,6 +30,31 @@ references:
 - grp.zoo.cn-automorphisms
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.series.chief-factor-centraliser-properties
+  capability: apply
+  reason: Part (a) uses part 1 to identify $G/C$ with a subgroup of $\operatorname{Aut}(H/K)$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Part (a) uses that the chief factor $H/K$ of prime order $p$ is cyclic of order $p$.
+- atom: grp.zoo.cn-automorphisms
+  capability: apply
+  reason: Part (a) identifies $\operatorname{Aut}(C_p)$ with the group of units modulo $p$.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Part (a) uses that this unit group modulo $p$ is cyclic of order $p - 1$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Part (a) uses that a subgroup of a cyclic group of order $p - 1$ is cyclic of order dividing $p - 1$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Part (c) uses Lagrange's theorem to see that $|G/C|$ divides $|G|$.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Part (c) uses that an integer with $|G/C| > 1$ has a prime factor $q$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Part (d) uses the subgroup $A_3$ of $S_3$ and the fact that the transposition $(1\,2)$ inverts it.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.use-the-smallest-prime-divisor]] in (c).'

@@ -23,3 +23,13 @@ references:
 - grp.permutations.sign
 - grp.permutations.sign-of-a-cycle
 - grp.permutations.sign-on-a-finite-set
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: A transposition is a cycle of length $2$, and parity is defined by counting transpositions.
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: It shows that for $n \ge 2$ every permutation is a product of transpositions, so that each one is even or odd.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: It shows that no permutation is both even and odd, without which $\operatorname{sgn}(\sigma)$ would not be well defined.

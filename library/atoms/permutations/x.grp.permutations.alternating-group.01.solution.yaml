@@ -25,6 +25,19 @@ techniques: []
 references:
 - grp.permutations.sign
 - grp.permutations.sign-of-a-cycle
+requires:
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The whole answer classifies permutations as even or odd, so their definition by the sign is needed.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Multiplicativity of the sign combines the signs of the cycles in each product and gives the product $1$ in (b) and $-1$ in (e).
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: For a cycle of length $k$ the sign is $(-1)^{k-1}$, which yields the signs of the cycles of lengths $2$, $3$ and $4$.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: It lets the permutation in (c) be written as a product of disjoint cycles before its sign is read off.
 annotations:
   technique_note:
   - None from the registry. Each sign is read off from the cycle type, using the sign of a cycle ([[grp.permutations.sign-of-a-cycle]])

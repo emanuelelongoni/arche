@@ -23,6 +23,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: comb.matroids.matroid
+  capability: read
+  reason: The proof uses the matroid rank $r$ and the rules for independent subsets when it defines the family of sets with $r(A)=|A|$.
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: The equations $|B\cap X|+|B\cap Y|=|B|+|B\cap X\cap Y|$ and $|A|+|B\setminus A|=|B|$ use inclusion-exclusion for the finite sets involved.
 proves: comb.matroids.rank
 parts:
 - id: idea

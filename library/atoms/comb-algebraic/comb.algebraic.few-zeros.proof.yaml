@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: ring.poly.function
+  capability: read
+  reason: Zeros of $f$ in $S^n$ are points where the polynomial function takes the value zero, and their fibres are counted in the proof.
+- atom: ring.poly.degree
+  capability: read
+  reason: Viewing $f$ as a polynomial in $X_n$ over $F[X_1,\dots,X_{n-1}]$ gives the expansion and the degree in $X_n$ to which the degree definition applies.
+- atom: ring.free.roots
+  capability: apply
+  reason: A nonzero polynomial of degree $d$ has at most $d$ roots, which gives the case $n=1$ and the bound $k$ on each fibre where $g_k$ is nonzero.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The points of $S^{n-1}$ are split according to the zeros of $g_k$, and the fibre sizes $|S|$ and $k$ are multiplied and added to give $(d-k)|S|^{n-1}+k|S|^{n-1}$.
 proves: comb.algebraic.few-zeros
 parts:
 - id: idea

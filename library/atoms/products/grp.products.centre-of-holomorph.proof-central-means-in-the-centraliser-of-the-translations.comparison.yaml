@@ -2,11 +2,11 @@ id: grp.products.centre-of-holomorph.proof-central-means-in-the-centraliser-of-t
 kind: comparison
 cluster: products
 status: draft
-body: '**Comparing the two proofs.** Proof A is an application of the general formula for the centre of
-  a semidirect product and works entirely with pairs. Proof B does not use that formula; it uses the two
+body: '**Comparing the two proofs.** The direct proof is an application of the general formula for the centre of
+  a semidirect product and works entirely with pairs. The centralising proof does not use that formula; it uses the two
   theorems of this lesson about $\mathrm{Sym}(G)$ and the move [[tech.interpret-the-fixed-points]]: commuting
-  with a subgroup is being fixed under conjugation by it. Proof B shows why the centre lies in $\widehat{G}$
-  (it must centralise the translations, and what centralises them is a translation), which in Proof A
+  with a subgroup is being fixed under conjugation by it. The centralising proof shows why the centre lies in $\widehat{G}$
+  (it must centralise the translations, and what centralises them is a translation), which in the direct proof
   comes out of condition (3) without explanation.'
 source:
   path: lessons/groups/products/11-holomorph.md
@@ -17,3 +17,19 @@ source_proof_group:
 - grp.products.centre-of-holomorph.proof-central-means-in-the-centraliser-of-the-translations
 references:
 - tech.interpret-the-fixed-points
+requires:
+- atom: grp.products.centre-of-holomorph.proof-read-off-the-three-conditions
+  capability: reconstruct
+  reason: The comparison calls this the direct proof, working with pairs and the three conditions on a central element.
+- atom: grp.products.centre-of-holomorph.proof-central-means-in-the-centraliser-of-the-translations
+  capability: reconstruct
+  reason: The comparison calls this the centralising proof, which shows that the centre must lie in $\widehat{G}$.
+- atom: grp.products.semidirect-centre
+  capability: read
+  reason: The comparison describes the direct proof as an application of the general formula for the centre of a semidirect product.
+- atom: grp.products.centraliser-of-regular-representation
+  capability: apply
+  reason: The centralising proof relies on the fact that what centralises the translations is itself a translation.
+- atom: tech.interpret-the-fixed-points
+  capability: apply
+  reason: The comparison identifies the move that rewrites commuting with a subgroup as being fixed under conjugation by it.

@@ -16,3 +16,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The problem uses real $2 \times 2$ matrices, columns and the product $Mv$, so matrix multiplication must be available.
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The definition of $O_2$ by $M^{\mathsf T} M = I$ is the group whose orbits and stabiliser are asked for.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part (a) asks for the orbits of the action on $\mathbb{R}^2$.
+- atom: grp.actions.orbit-representatives
+  capability: read
+  reason: Part (a) also asks for a set of orbit representatives.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part (b) asks for the stabiliser of the vector $e_1$.

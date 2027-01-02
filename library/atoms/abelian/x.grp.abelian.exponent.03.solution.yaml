@@ -17,6 +17,10 @@ references:
 - grp.abelian.exponent.proof-larger-element
 - grp.foundations.order-of-power
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The missing expression $m / (m/m')$ is obtained by substituting $\gcd(m,m/m')=m/m'$ into the quoted formula for the order of a power.
 annotations:
   technique_note:
   - None from the registry. The step evaluates the formula of [[grp.foundations.order-of-power]] at a

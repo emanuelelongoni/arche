@@ -1,0 +1,81 @@
+# The mathematics that the reading states in its own prose and that no atom holds (R16).
+- id: m1
+  place: The note on the calculator
+  claim: >-
+    In IEEE binary64 arithmetic, rounded to nearest after each operation, with x_1 = 1 and x_(n+1) =
+    1/(2*floor(x_n)+1-x_n) evaluated from left to right, the seventh computed number is 2.9999999999999987 and the
+    eighth 0.49999999999999967 (shortest decimal forms), while the exact numbers are 3 and 1/4.
+  lean:
+    scope: To be written.
+    status: open
+- id: m2
+  place: '"A place for everybody"'
+  claim: >-
+    For each s >= 2 there are only finitely many pairs (p,q) of positive integers with p+q = s. So a walk through
+    the pairs in the order of p+q reaches every pair after finitely many steps. In the order in which all positive
+    integers come first and then the halves, infinitely many elements stand before 1/2.
+  lean:
+    scope: To be written.
+    status: open
+- id: m3
+  place: '"Walking back", the pause'
+  claim: >-
+    Subtracting the smaller of two positive integers from the larger one until they are equal ends with two numbers
+    equal to the greatest common divisor of the first two. No step changes the common divisors.
+  lean:
+    scope: To be written.
+    status: open
+- id: m4
+  place: '"The way is a name"'
+  claim: >-
+    The row number k of the Calkin-Wilf tree has 2^(k-1) entries, with the numbers 2^(k-1) to 2^k - 1. The number
+    of a fraction is 1 followed by its word (0 for left, 1 for right, read from the top), in base two. 22/7 has
+    the word 000000111 and the number 519.
+  lean:
+    scope: To be written.
+    status: open
+- id: m5
+  place: The problem "One step back"
+  claim: >-
+    Let y be a positive rational number different from 1. The only positive rational x with 1/(2*floor(x)+1-x) =
+    y is x = 2*ceil(1/y) - 1 - 1/y. If 1/y is not an integer, x is the reciprocal of the number that follows 1/y.
+    The left child of a/b is the reciprocal of the right child of b/a. In each row of the Calkin-Wilf tree the entry j places from the left end is the reciprocal of the entry j places
+    from the right end.
+  lean:
+    scope: To be written.
+    status: open
+- id: m6
+  place: '"The way is a name", the list of examples'
+  claim: >-
+    The set of all polynomials in one variable with integer coefficients, the set of all finite sequences of natural
+    numbers and the set of all finite subsets of the natural numbers are countable.
+  lean:
+    scope: To be written.
+    status: open
+- id: m7
+  place: '"The way is a name", after the tool, and the opening'
+  claim: >-
+    The fraction 1/21 has the number 2^20 = 1048576 in the walk, so it is not among the first million. Among all
+    positive fractions with numerator and denominator at most 40 the number 40 has the largest place, 2^40 - 1,
+    which is more than the number of seconds in thirty thousand years. The way back from a fraction in lowest terms
+    with both numbers at most N has at most N - 1 steps, because each step makes the larger number smaller.
+  lean:
+    scope: To be written.
+    status: open
+- id: m8
+  place: '"The thread", the pause on denominators and the paragraph after it'
+  claim: >-
+    Let a and b be coprime positive integers and m = floor(a/b). Then the walk leads from a/b to b/((2m+1)b - a), and this is in lowest
+    terms. So each denominator of the walk is the next numerator. For every ordered pair (a,b) of coprime positive
+    integers there is exactly one place at which a and b are neighbours, in this order, in the sequence of the numerators.
+  lean:
+    scope: To be written.
+    status: open
+- id: m9
+  place: The problem "What the row counts"
+  claim: >-
+    Let b(n) be the number of ways to write n as a sum of powers of 2, each used at most twice. Then b(0) = 1, b(2n+1)
+    = b(n) for n >= 0, b(2n) = b(n) + b(n-1) for n >= 1, and the number at place n >= 1 of the walk is b(n-1)/b(n).
+  lean:
+    scope: To be written.
+    status: open

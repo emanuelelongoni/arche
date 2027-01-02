@@ -18,6 +18,12 @@ body: |-
   This is left multiplication by the matrix of the row combinations [[lin.pivot.product]]. Now $T_p=a^{-1}S_p$, and $T_{ij}=S_{ij}-(S_{ij}/a)a=0$ for $i\ne p$. The inverse is $S_i=T_i-ac_iT_p$, again a left multiplier. Keep $a$ and all $c_i$ fixed. The first rule scales row $p$ by $a^{-1}$ and the second scales it by $a$. Hence in either order their added multiples cancel on every row of any matrix with $m$ rows. Applying the two orders to $I_m$ gives both inverse identities [[lin.pivot.invertible]].
 
   *Step 3.* The process terminates with all chosen pivots intact. The row $S_p$ is zero to the left of $j$, so adding multiples of it changes no earlier column. The rows below $p$ now vanish through $j$. This restores the starting conditions with $k+1$ rows. There are only $m$ rows, so the procedure ends in reduced form. If either dimension is zero there was nothing to clear. The successive invertible changes compose by [[ring.sets.row-equivalence]]. Thus for the final reduced matrix $B$ we have $A\sim B$. $\blacksquare$
+techniques:
+- atom: tech.split-off-one-piece
+  citation: One pivot is made and its column is cleared. The rows below it are then a smaller problem of the same
+    kind, and the pivots already made are not disturbed.
+  distance: 2
+  span: whole
 requires:
 - atom: lin.pivot.reduced
   capability: read

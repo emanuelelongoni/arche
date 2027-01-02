@@ -20,6 +20,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: The proof gives each game an independent fair coin and uses that a given outside player beats all of $K$ with probability $2^{-k}$ and that these events are independent.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The union bound sums over the $\binom nk$ sets $K$, which gives the factor $\binom nk(1-2^{-k})^{n-k}$.
 proves: prob.finite.tournament
 parts:
 - id: idea
@@ -39,6 +46,12 @@ hypotheses:
 - hypothesis: $\binom nk(1-2^{-k})^{n-k}<1$.
   used_in:
   - s2
+techniques:
+- atom: tech.average-forces-a-good-one
+  citation: In a random tournament the groups of $k$ players that nobody has beaten are fewer than one on average.
+    So some tournament has no such group.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/FiniteChance/Tournament.lean
   declaration: Arche.Lessons.FiniteChance.Tournament.result

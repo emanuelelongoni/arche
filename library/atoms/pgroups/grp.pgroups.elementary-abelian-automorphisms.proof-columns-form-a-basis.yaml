@@ -24,17 +24,13 @@ source:
   last: 298
 cited_uses:
 - atom: grp.homs.automorphism-group
-  citation: '[[grp.pgroups.elementary-abelian]], [[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]],
-    [[grp.linear.regular-action-on-bases]].'
+  citation: '[[grp.pgroups.elementary-abelian]], [[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]], [[grp.linear.regular-action-on-bases]].'
 - atom: grp.linear.order-of-gl
-  citation: '[[grp.pgroups.elementary-abelian]], [[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]],
-    [[grp.linear.regular-action-on-bases]].'
+  citation: '[[grp.pgroups.elementary-abelian]], [[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]], [[grp.linear.regular-action-on-bases]].'
 - atom: grp.linear.regular-action-on-bases
-  citation: '[[grp.pgroups.elementary-abelian]], [[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]],
-    [[grp.linear.regular-action-on-bases]].'
+  citation: '[[grp.pgroups.elementary-abelian]], [[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]], [[grp.linear.regular-action-on-bases]].'
 - atom: grp.pgroups.elementary-abelian
-  citation: '[[grp.pgroups.elementary-abelian]], [[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]],
-    [[grp.linear.regular-action-on-bases]].'
+  citation: '[[grp.pgroups.elementary-abelian]], [[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]], [[grp.linear.regular-action-on-bases]].'
 proves: grp.pgroups.elementary-abelian-automorphisms
 scope_review: reconciled
 references:
@@ -44,8 +40,7 @@ references:
 - grp.pgroups.elementary-abelian
 annotations:
   uses_note:
-  - '[[grp.pgroups.elementary-abelian]], [[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]],
-    [[grp.linear.regular-action-on-bases]].'
+  - '[[grp.pgroups.elementary-abelian]], [[grp.homs.automorphism-group]], [[grp.linear.order-of-gl]], [[grp.linear.regular-action-on-bases]].'
   packaging:
   - Direct; the count is by successive choices.
 requires:
@@ -58,3 +53,12 @@ requires:
 - atom: grp.linear.regular-action-on-bases
   capability: apply
   reason: A linear map carrying one ordered basis to another is uniquely determined and invertible.
+lean:
+  path: lean/Arche/Lessons/PGroups/ElementaryAbelianAutomorphisms.lean
+  declaration: Arche.Lessons.PGroups.ElementaryAbelianAutomorphisms.columns_form_a_basis
+  scope: 'The whole theorem, also for n = 0: the isomorphism from Aut(C_p^n) to GL_n over the field with p elements
+    that takes an automorphism to the matrix whose columns are the images of the unit vectors, the order of the
+    group, the unique automorphism between two ordered bases, and transitivity on the elements other than the identity
+    and on the subgroups of order p^k. The steps are those of the prose, with independent tuples extended to bases
+    one vector at a time. The count of the invertible matrices is Mathlib''s theorem, which counts independent columns
+    in the same way. The closing remark on automorphisms of the factors is not included.'

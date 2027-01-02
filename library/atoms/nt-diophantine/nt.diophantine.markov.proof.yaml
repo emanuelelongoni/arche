@@ -24,6 +24,19 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: set.numbers.least
+  capability: apply
+  reason: The strictly decreasing largest number in the descent cannot go on forever, so the path must stop at $(1,1,1)$ or $(1,1,2)$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: In the case $x=y$, the divisibility $x^2\mid z^2$ forces $x\mid z$, so $z=kx$ and the equation becomes $2+k^2=3kx$.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: If two of the numbers have a common divisor greater than $1$, it has a prime divisor, which the final step then follows through the neighbours.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: For that prime divisor, knowing it divides $z^2$ forces it to divide $z$, and then it divides all neighbours.
 proves: nt.diophantine.markov
 parts:
 - id: idea
@@ -53,6 +66,14 @@ steps:
   output: The numbers are coprime in pairs.
   title: Common divisors
   after:
+  - s3
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: In a solution other than $(1,1,1)$ the largest number is replaced by the other root of its equation.
+    The largest number falls each time. So one must arrive at $(1,1,1)$.
+  distance: 1
+  span:
+  - s2
   - s3
 lean:
   path: lean/Arche/Lessons/Diophantine/Markov.lean

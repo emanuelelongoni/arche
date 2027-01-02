@@ -1,0 +1,55 @@
+id: mod.scalars.false-faithful.witness
+kind: witness
+cluster: mod-scalars
+status: draft
+title: Halving the rational numbers
+gist: Every additive map of the rational numbers commutes with halving, and halving is not multiplication by an
+  integer.
+body: |-
+  *The example*
+
+  Take $R=\mathbb Z$ and $M=\mathbb Q$, and let $t(x)=\frac x2$. If an integer $r$ satisfies $r\mathbb Q=0$, then $r=r\cdot1=0$.
+
+  *The argument*
+
+  *Step 1.* Every additive map $f:\mathbb Q\to\mathbb Q$ commutes with $t$. We have $2f(\frac x2)=f(x)$, so $f(\frac x2)=\frac{f(x)}2$.
+
+  *Step 2.* There is no integer $r$ with $t(x)=rx$ for all $x\in\mathbb Q$. For $x=1$ it would be $\frac12$.
+
+  *Step 3.* Every additive map $u:\mathbb Q\to\mathbb Z$ is $0$. For $x\in\mathbb Q$ and every $n\ge1$ the integer $u(x)=n\,u(\frac xn)$ is divisible by $n$. Only $0$ is divisible by all $n$. So no sum of values of such maps is $1$, and [[mod.scalars.one-module]] does not apply. $\blacksquare$
+
+  *What is true*
+
+  The group $\mathbb Z\oplus\mathbb Q$ has the projection to $\mathbb Z$, with the value $1$ at $(1,0)$. So an additive map of this group that commutes with all its additive maps is multiplication by an integer.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: mod.scalars.false-faithful
+requires:
+- atom: mod.scalars.one-module
+  capability: compare
+  reason: Its condition fails for the rational numbers, since every additive map from them to the integers is zero.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: what-is-true
+  title: What is true
+steps:
+- id: s1
+  output: Every additive map $f:\mathbb Q\to\mathbb Q$ commutes with $t$.
+  title: Halving commutes with every additive map
+- id: s2
+  output: There is no integer $r$ with $t(x)=rx$ for all $x\in\mathbb Q$.
+  title: No integer halves
+- id: s3
+  output: Every additive map $u:\mathbb Q\to\mathbb Z$ is $0$.
+  title: Where the proof stops
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/OneModule.lean
+  declaration: Arche.Lessons.Next.N9Scalars.OneModule.false_faithful
+  scope: The refuted claim is written out for rings and modules in the lowest universe and disproved by halving
+    on the rational numbers. The three steps are separate parts, with the consequence that no sum of values of additive
+    maps from Q to Z is 1. The remark on the direct sum of Z and Q is proved from the one-module theorem.

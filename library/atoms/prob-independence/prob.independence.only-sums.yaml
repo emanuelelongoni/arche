@@ -1,0 +1,26 @@
+id: prob.independence.only-sums
+kind: statement
+cluster: prob-independence
+status: draft
+title: Which averages ignore how two variables hang together
+gist: The average of a function of two variables can be calculated from the two separate laws only if the function
+  is a sum of a function of each.
+body: |-
+  Let $S$ and $T$ be finite nonempty sets and $g:S\times T\to\mathbb R$ a function. The following are equivalent.
+
+  (a) $E(g(X,Y))$ depends only on the laws of $X$ and $Y$: if $X,X'$ have the same law on $S$, and $Y,Y'$ have the same law on $T$, where $X,Y$ are defined on one finite probability space and $X',Y'$ on one finite probability space, then $E(g(X,Y))=E(g(X',Y'))$.
+
+  (b) $g(s,t)+g(s',t')=g(s,t')+g(s',t)$ for all $s,s'\in S$ and $t,t'\in T$.
+
+  (c) There are functions $a:S\to\mathbb R$ and $b:T\to\mathbb R$ with $g(s,t)=a(s)+b(t)$ for all $s\in S$, $t\in T$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.law
+  capability: read
+  reason: Two variables are compared by their laws.
+- atom: prob.finite.expectation
+  capability: recognise
+  reason: That sums have the property is the addition of expectations.

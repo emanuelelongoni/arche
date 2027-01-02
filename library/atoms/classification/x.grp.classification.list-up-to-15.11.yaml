@@ -23,3 +23,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.classification.order-12
+  capability: read
+  reason: Step (1) uses the classification of the five groups of order $12$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The steps count elements of order $2$, so the definition of the order of an element is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Step (5) writes the elements of $C_6 \times C_2$ as pairs, so the direct product construction must be understood.
+- atom: grp.zoo.dic3-data-sheet
+  capability: read
+  reason: Step (3) quotes the orders of the elements $a^i b$ and $a^3$ in $Dic_3$, which are recorded there.
+- atom: grp.zoo.dn-involutions
+  capability: read
+  reason: Step (4) quotes that $D_6$ has seven elements of order $2$, which follows from the involution list here.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: read
+  reason: Step (6) quotes that $A_4$ has three elements of order $2$, the double transpositions, as recorded there.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: read
+  reason: Step (2) uses that a cyclic group of even order has exactly one element of order $2$, which is the special case for these cyclic groups.

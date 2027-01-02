@@ -24,10 +24,29 @@ references:
 - grp.extensions.irreducibles-of-abelian-groups
 - grp.extensions.schur-lemma
 - tech.commute-with-an-irreducible-action
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: The proof uses that $\rho(z)$ is invertible and that $\rho$ is faithful, as defined for a representation here.
+- atom: grp.extensions.irreducibles-of-abelian-groups
+  capability: apply
+  reason: The remark after this theorem gives that the irreducible complex representation $V$ of the finite group $G$ is finite-dimensional.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: It is used to take $z \in Z(G)$ and to know that $\rho(z)\rho(g)=\rho(g)\rho(z)$ for every $g\in G$.
+- atom: grp.extensions.schur-lemma
+  capability: apply
+  reason: Part 2 gives the scalar form $\rho(z)=\lambda(z)\,\mathrm{id}$ for the homomorphism $\rho(z)$ of the irreducible representation $V$.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: It makes the finite subgroup $\lambda(Z(G))$ of $\mathbb{C}^\times$ cyclic, and hence $Z(G)$ cyclic.
+- atom: lin.channels.closed
+  capability: recognise
+  reason: Part 2 of Schur's lemma is used over $\mathbb{C}$, and that entry states that $\mathbb{C}$ is algebraically closed.
 annotations:
   technique_note:
   - '[[tech.commute-with-an-irreducible-action]].'
   related_uses:
-  - Proof A of [[grp.extensions.irreducibles-of-abelian-groups]], which is the case $Z(G) = G$; Exercise
+  - The scalar proof of [[grp.extensions.irreducibles-of-abelian-groups]], which is the case $Z(G) = G$; Exercise
     15. The same use of [[grp.abelian.finite-subgroup-of-field-cyclic]], to make a group cyclic by embedding
     it in the non-zero elements of a field, shows that $\mathrm{Aut}(C_p)$ is cyclic.

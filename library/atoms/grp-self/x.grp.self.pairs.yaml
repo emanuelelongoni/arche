@@ -1,0 +1,23 @@
+id: x.grp.self.pairs
+kind: problem
+cluster: grp-self
+status: draft
+title: When even pairs are alike
+gist: Find the finite groups in which every pair of different elements other than the identity can be carried to
+  every other such pair.
+body: Let $G$ be a finite group with the following property. If $x\ne y$ and $x'\ne y'$ are elements of $G$, all
+  four different from $e$, then some automorphism of $G$ sends $x$ to $x'$ and $y$ to $y'$. Which groups are possible?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.self.all-alike
+  capability: apply
+  reason: It is the same question for single elements.
+exercises:
+- atom: grp.self.all-alike
+  capability: apply
+cue: named
+difficulty:
+- idea

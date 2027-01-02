@@ -32,3 +32,10 @@ relations:
   target: grp.series.maximal-normal-subgroup
   reason: 'The blueprint of grp.series plans the same statement: a normal subgroup is maximal among proper
     normal subgroups exactly when its quotient is simple, and a non-trivial finite group has one.'
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The theorem describes the quotient by the subgroup.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The subgroup is maximal exactly if the quotient is simple.

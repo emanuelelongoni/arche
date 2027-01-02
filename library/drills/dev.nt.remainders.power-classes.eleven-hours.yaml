@@ -1,0 +1,265 @@
+owner: dev.nt.remainders.power-classes.eleven-hours
+piles:
+- name: count
+  title: How many powers are there?
+  show: 2
+  place: after "one takes the power"
+  note: '*First the greatest common divisor.* The number of powers does not depend on $n$ alone and not on $p$ alone. Compute
+    $d$ before anything else, and remember that $0$ is always a power too.'
+  items:
+  - id: dev.nt.remainders.power-classes.eleven-hours/how-many-cubes
+    marks:
+      purpose: count-powers
+      capability: apply
+      about:
+      - nt.remainders.power-classes
+      needs: []
+      world: Z/n
+      load: 1
+      belief: A third of all classes are cubes.
+    form: numbers
+    question: How many of the classes $1, 2, \dots, p - 1$ are cubes modulo $p$?
+    rows:
+    - $p = 7$
+    - $p = 13$
+    - $p = 11$
+    - $p = 31$
+    answer:
+    - 2
+    - 4
+    - 10
+    - 10
+    explanation: There are $\frac{p-1}d$ with $d = \gcd(3, p - 1)$. For $7$, $13$ and $31$ we have $d = 3$, which gives $2$,
+      $4$ and $10$. For $11$ we have $d = 1$, and every class is a cube.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.power-classes.eleven-hours/fourth-power-or-not
+    marks:
+      purpose: test-a-power
+      capability: apply
+      about:
+      - nt.remainders.power-classes
+      needs: []
+      world: Z/n
+      load: 2
+      belief: A class is a fourth power if it is a square.
+    form: choice
+    many: true
+    question: Which of these congruences have a solution? Test it with one power of the right side.
+    options:
+    - $x^4 \equiv 3 \pmod{13}$
+    - $x^4 \equiv 4 \pmod{13}$
+    - $x^4 \equiv 9 \pmod{13}$
+    - $x^4 \equiv 12 \pmod{13}$
+    notes:
+    - ''
+    - It is a square. Is that enough?
+    - ''
+    - $12 \equiv -1$. What is its third power?
+    answer:
+    - 0
+    - 2
+    explanation: Here $d = \gcd(4, 12) = 4$, so the test is $c^3 = 1$. We have $3^3 = 27 \equiv 1$ and $9^3 = (3^3)^2 \equiv
+      1$. But $4^3 = 64 \equiv -1$ and $(-1)^3 = -1$. The classes $4 = 2^2$ and $-1 = 5^2$ are squares, and still no fourth
+      powers.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.power-classes.eleven-hours/squares-modulo-fifteen
+    marks:
+      purpose: count-powers
+      capability: recognise
+      about:
+      - nt.remainders.power-classes
+      - nt.remainders.one-prime-power
+      needs: []
+      world: Z/n
+      load: 2
+      belief: The count of powers modulo a prime holds for every modulus.
+    form: fault
+    question: Somebody counts the squares modulo $15$ that are not $0$. Which is the first line that does not follow?
+    lines:
+    - Modulo a prime $p$ exactly $\frac{p-1}d$ classes other than $0$ are $n$-th powers, where $d = \gcd(n, p - 1)$.
+    - For squares we have $n = 2$.
+    - For the modulus $15$ this gives $d = \gcd(2, 14) = 2$, so $\frac{14}2 = 7$ classes other than $0$ are squares.
+    - So with $0$ there are $8$ squares modulo $15$.
+    answer: 2
+    explanation: 'Modulo $15$ the fourteen classes other than $0$ are not the powers of one class: some of them, such as $3$
+      and $5$, have no inverse. So one must not put $p = 15$ into the count for primes. But one may use it for $3$ and for $5$. With $0$ there are two squares modulo $3$ and three modulo $5$, and by the Chinese remainder theorem each pair comes from one square modulo $15$. That makes six, and without $0$ five, namely $1, 4, 6, 9, 10$.'
+    lean:
+      scope: To be written.
+      status: open
+- name: choose
+  title: Which modulus would you try?
+  show: 2
+  place: after "Look back at your guess"
+  note: '*Few values, or a coefficient that disappears.* Try moduli for which a power in the equation takes few values, or which divide a coefficient. Then ask whether the two sides have a value in common. (Here they share no unknown.)'
+  items:
+  - id: dev.nt.remainders.power-classes.eleven-hours/first-prime
+    marks:
+      purpose: choose-a-modulus
+      capability: select
+      about:
+      - nt.remainders.power-classes
+      needs: []
+      world: Z/n
+      load: 2
+      belief: The best modulus for $n$-th powers is the first prime larger than $n$.
+    form: numbers
+    question: For each $n$ find the smallest prime $p$ modulo which not every class is an $n$-th power.
+    rows:
+    - $n = 3$
+    - $n = 5$
+    - $n = 7$
+    - $n = 9$
+    answer:
+    - 7
+    - 11
+    - 29
+    - 7
+    explanation: Not every class is an $n$-th power exactly if $\gcd(n, p - 1) > 1$. For $3$ and $5$ this gives $7$ and $11$.
+      For $7$ the numbers $8$, $15$ and $22$ are not prime, so it is $29$. For $9$ it is enough that $3$ divides $p - 1$,
+      so it is $7$ again.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.power-classes.eleven-hours/who-forbids
+    marks:
+      purpose: choose-a-modulus
+      capability: apply
+      about:
+      - nt.remainders.power-classes
+      - nt.remainders.one-prime-power
+      needs: []
+      world: Z/n
+      load: 2
+      belief: If a modulus forbids an equation, a multiple of it knows less or something else.
+    form: choice
+    many: true
+    question: The equation is $x^2 = 7y^3 + 3$. Modulo which of these numbers has it no solution?
+    options:
+    - $2$
+    - $5$
+    - $7$
+    - $9$
+    - $21$
+    notes:
+    - Try $x = 1$ and $y = 0$.
+    - Try $y = 1$.
+    - ''
+    - Try $y = 1$.
+    - ''
+    answer:
+    - 2
+    - 4
+    explanation: Modulo $7$ it says $x^2 \equiv 3$, and the squares are $0, 1, 2, 4$. So $7$ forbids it, and so does every
+      multiple of $7$. Modulo $2$ take $x = 1$ and $y = 0$, since $3 \equiv 1$. Modulo $5$ take $x = 0$ and $y = 1$, since $7 + 3 = 10$. Modulo $9$ take
+      $x = 1$ and $y = 1$, since $10 \equiv 1$.
+    lean:
+      scope: To be written.
+      status: open
+- name: pieces
+  title: Put together, taken apart
+  show: 2
+  place: before "A modulus that forbids nothing"
+  note: '*Two directions.* From a modulus to its divisors a solution is simply kept. From coprime moduli to their product
+    it has to be pasted, one unknown after the other.'
+  items:
+  - id: dev.nt.remainders.power-classes.eleven-hours/square-is-one
+    marks:
+      purpose: count-by-prime-powers
+      capability: apply
+      about:
+      - nt.remainders.one-prime-power
+      needs: []
+      world: Z/n
+      load: 2
+      belief: $x^2 = 1$ has the two solutions $1$ and $-1$ for every modulus.
+    form: numbers
+    question: How many classes modulo $m$ satisfy $x^2 = 1$?
+    rows:
+    - $m = 3$
+    - $m = 8$
+    - $m = 5$
+    - $m = 120$
+    answer:
+    - 2
+    - 4
+    - 2
+    - 16
+    explanation: 'Modulo $3$ and $5$ only $1$ and $-1$ do, modulo $8$ all four odd classes. As $120 = 3 \cdot 8 \cdot 5$,
+      the numbers multiply: $2 \cdot 4 \cdot 2 = 16$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.power-classes.eleven-hours/which-part-is-guilty
+    marks:
+      purpose: reduce-to-prime-powers
+      capability: explain
+      about:
+      - nt.remainders.one-prime-power
+      needs: []
+      world: Z/n
+      load: 2
+      belief: If a modulus forbids an equation, each of its prime powers does.
+    form: choice
+    many: true
+    question: A polynomial equation has no solution modulo $60$. What follows?
+    options:
+    - It has no solution modulo $4$, and none modulo $3$, and none modulo $5$.
+    - It has no solution modulo at least one of $4$, $3$ and $5$.
+    - It has no solution modulo $120$.
+    - It has no solution modulo $30$.
+    notes:
+    - Must all three be guilty?
+    - ''
+    - ''
+    - Try $4x = 2$.
+    answer:
+    - 1
+    - 2
+    explanation: One of $4, 3, 5$ allows no solution, for otherwise the solutions could be pasted together. The others may
+      allow some. A solution modulo $120$ would be one modulo $60$. But $4x = 2$ has no solution modulo $60$, and modulo $30$
+      it has the solution $8$.
+    lean:
+      scope: To be written.
+      status: open
+- name: signs
+  title: What every right triangle knows
+  show: 1
+  place: after "are $2, 11, 41, 71$"
+  note: '*Suppose none of them is divisible.* Then each power takes only a few values, and one looks whether they can add
+    up. The smallest triangle already refutes what is not true.'
+  items:
+  - id: dev.nt.remainders.power-classes.eleven-hours/sides-of-a-triangle
+    marks:
+      purpose: learn-from-a-modulus
+      capability: apply
+      about:
+      - nt.remainders.one-is-divisible
+      needs: []
+      world: integers
+      load: 2
+      belief: What holds for $5$ holds for the next prime too.
+    form: choice
+    many: true
+    question: Let $x, y, z$ be positive integers with $x^2 + y^2 = z^2$. Which statements hold for all such numbers?
+    options:
+    - At least one of the numbers is divisible by $3$.
+    - At least one of the numbers is divisible by $5$.
+    - At least one of the numbers is divisible by $7$.
+    - At least one of the numbers is divisible by $8$.
+    notes:
+    - ''
+    - ''
+    - Look at $3, 4, 5$.
+    - Look at $3, 4, 5$.
+    answer:
+    - 0
+    - 1
+    explanation: Modulo $3$ a square is $0$ or $1$. If $3$ divides neither $x$ nor $y$, then $z^2 \equiv 2$, which is impossible.
+      The statement about $5$ is the one with $n = 2$ and $q = 2n + 1$. For $7$ and $8$ the triangle $3, 4, 5$ is a counterexample.
+    lean:
+      scope: To be written.
+      status: open

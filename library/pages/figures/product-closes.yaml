@@ -1,0 +1,44 @@
+# How the two proofs that HK is a subgroup exactly when HK = KH hang together. The format is that of web/lib/proofmap.ts.
+alt: >-
+  Two proofs that HK is a subgroup exactly when HK = KH. Ground: H and K contain the products and the inverses of their elements. Left stem, with
+  elements: HK is a subgroup exactly when KH lies in HK. Right stem, with sets: a subgroup is its own set of inverses, and if HK = KH, then
+  (HK)(HK) = HK. Between them stands the equation (HK)⁻¹ = KH. The proof with sets uses it, and so does the last step of the proof with
+  elements: it turns the inclusion of KH in HK into the opposite one.
+caption: 'On the left one inclusion is enough. That it brings the other one with it is seen by inverting both sides, and so both ways to the top use the room in the middle.'
+height: {wide: 640, narrow: 800}
+ground: {wide: 488, narrow: 650}
+rooms:
+  goal:
+    text: '$HK$ is a subgroup<br>exactly when $HK = KH$'
+    wide: [50, 54, 40, 86]
+    narrow: [50, 50, 74, 80]
+    tone: goal
+  elements:
+    text: '$HK$ is a subgroup exactly when $KH \subseteq HK$'
+    wide: [17, 230, 31, 104]
+    narrow: [21, 230, 40, 142]
+  sets:
+    text: 'A subgroup is its own set of inverses. And if ${HK = KH}$, then ${(HK)(HK) = HK}$'
+    wide: [81, 230, 36, 128]
+    narrow: [77, 230, 44, 190]
+  invert:
+    text: '$(HK)^{-1} = KH$'
+    wide: [50, 356, 28, 78]
+    narrow: [50, 470, 37, 74]
+    tone: shared
+  closed:
+    text: '$H$ and $K$ contain the products<br>and the inverses of their elements'
+    wide: [50, 544, 54, 94]
+    narrow: [50, 708, 92, 100]
+    tone: ground
+struts:
+  - [elements, goal, 14, -24]
+  - [sets, goal, 14, 24]
+  - [invert, goal, 12]
+  - [invert, sets, 13, 10]
+  - [closed, elements, 14, [-60, -150]]
+  - [closed, invert, 13]
+  - [closed, sets, 14, [60, 150]]
+routes:
+  - {text: with elements, wide: [15, 142], narrow: [14, 122]}
+  - {text: with sets, wide: [85, 130], narrow: [87, 104]}

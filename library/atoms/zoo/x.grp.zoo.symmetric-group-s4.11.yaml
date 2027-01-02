@@ -20,3 +20,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claimed conclusion is that $S_4$ has a normal subgroup of order $8$, so the definition of a normal subgroup is needed.
+- atom: grp.sylow.sylow-theorems
+  capability: read
+  reason: Step (2) uses the existence of a subgroup of order $8$ and the conditions $n_2 \equiv 1 \pmod 2$ and $n_2$ divides $3$.
+- atom: grp.cosets.unique-subgroup-of-its-order-normal
+  capability: read
+  reason: Step (5) uses that a subgroup which is the only one of its order is normal.

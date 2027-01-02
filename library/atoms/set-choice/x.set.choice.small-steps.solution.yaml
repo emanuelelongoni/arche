@@ -1,0 +1,50 @@
+id: x.set.choice.small-steps.solution
+kind: solution
+cluster: set-choice
+status: draft
+title: A bound would be passed
+gist: If all of the climb had an upper bound, the next element would be new.
+body: |-
+  *The answer*
+
+  (a) $W$ consists of the numbers $1-2^{-n}$ for $n=0,1,2,\ldots$ and of $1$, in the usual order. (b) A bound would let the climb go on. (c) Take the part of $W$ in which each element, with all before it, has an upper bound.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The first values are $0,\frac12,\frac34,\ldots$, that is, the numbers $1-2^{-n}$. The least upper bound of all of them is $1$, and so the next value is $1$. For $W=\{1-2^{-n}:n\ge0\}\cup\{1\}$ the value is $1$ again, and it lies in $W$. So the sets $\{1-2^{-n}:n\ge0\}$ and $W$ have the same value.
+
+  *Step 2.* Part (b) holds. If $W$ had an upper bound, then $f(W)$ would be larger than all elements of $W$. But $f(W)\in W$.
+
+  *Step 3.* Part (c) holds. Let $U$ be the set of all $x\in W$ for which $W_{<x}\cup\{x\}$ has an upper bound. This is an initial part of $W$. For $x\in U$ the number $x=f(W_{<x})$ is larger than all elements of $W_{<x}$. So on $U$ the order of the climb is the usual order, and by [[set.choice.well-ordered-reals]] $U$ is countable. Suppose that $U$ has an upper bound. By Step 2 $U\ne W$, so $U=W_{<x}$ for some $x\in W$. Then $W_{<x}\cup\{x\}$ has an upper bound, and $x\in U$, although $x\notin W_{<x}$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.set.choice.small-steps
+requires:
+- atom: set.choice.well-ordered-reals
+  capability: apply
+  reason: A set of real numbers that is well-ordered by the usual order is countable.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One limit
+- id: s2
+  output: Part (b) holds.
+  title: No bound for the whole climb
+- id: s3
+  output: Part (c) holds.
+  title: Countably many steps
+lean:
+  path: lean/Arche/Lessons/Next/N8Choice/SmallSteps.lean
+  declaration: Arche.Lessons.Next.N8Choice.SmallSteps.small_steps
+  scope: '(a) for the rule on the subsets of [0,1]: the climb ends in the set of all 1 − 2⁻ⁿ and 1 with the usual
+    order, it is the only climb that ends, and the set of all 1 − 2⁻ⁿ has the same value 1. (b) and (c) for every
+    rule that passes each bounded set: the climb has no upper bound, and the set U of the prose is an initial part
+    on which the order is the usual one, countable by the certificate of set.choice.well-ordered-reals, and without
+    an upper bound.'

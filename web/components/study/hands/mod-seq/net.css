@@ -1,0 +1,33 @@
+/* The window with nine junctions: wires that can be pressed, and the arrow of a current on each. */
+.net .net__wire {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.net .net__wire[data-is="away"] {
+  stroke-width: 1.6;
+  stroke-dasharray: 3 7;
+  opacity: 0.6;
+}
+.net .net__wire[data-is="chosen"] {
+  stroke: var(--other);
+  stroke-width: 4;
+}
+.net .net__arrow {
+  fill: var(--ink);
+}
+.net .net__press {
+  cursor: pointer;
+}
+.net .net__press .hit {
+  stroke: transparent;
+  stroke-width: 34;
+  fill: none;
+}
+.net .net__press:is(:hover, :focus-visible) .net__wire {
+  stroke-width: 6;
+  opacity: 1;
+}
+.net .net__press:focus {
+  outline: none;
+}

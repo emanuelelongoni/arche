@@ -27,6 +27,28 @@ references:
 - grp.homs.aut-of-cyclic
 - tech.check-well-definedness
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.actions.two-forms-agree
+  capability: apply
+  reason: The solution passes from actions to homomorphisms into $Sym(X)$ using the equivalence of the two forms of an action.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Faithfulness is read from the permutation representation as triviality of its kernel.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The solution uses the product rule for homomorphisms and takes the kernel of the homomorphism into $Sym(X)$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The computations use that a homomorphism preserves the identity and inverses when evaluating negative exponents.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The rule assigning to an integer its corresponding power is checked to be multiplicative by the laws of exponents.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Equality of powers of the generator is decided by divisibility by its order, and the order of the image permutation is compared with $n$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The kernel is found by the criterion that a power of the permutation is the identity exactly when its order divides the exponent.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]], [[tech.check-well-definedness]].'

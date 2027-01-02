@@ -82,14 +82,13 @@ annotations:
     [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.cauchy]], [[grp.pgroups.order-p-squared-classification]],
     [[grp.cosets.index-two-normal]].'
   packaging:
-  - 'Direct, by the normal form ([[tech.rewrite-to-a-normal-form]]). Only one idea is offered for this
-    theorem: the facts are read off from the two relations, and a second proof would be the same computation
-    in a model, for instance in the quaternions ([[grp.pgroups.eg-finite-2-subgroups-of-the-quaternions]]).'
+  - 'Direct, by the normal form ([[tech.rewrite-to-a-normal-form]]). Only one idea is offered for this theorem:
+    the facts are read off from the two relations, and a second proof would be the same computation in a model,
+    for instance in the quaternions ([[grp.pgroups.eg-finite-2-subgroups-of-the-quaternions]]).'
 requires:
 - atom: grp.pgroups.cyclic-index-p-normal-form
   capability: apply
-  reason: Normal forms give the cosets and classify smaller quaternion and dihedral quotients from their
-    data.
+  reason: Normal forms give the cosets and classify smaller quaternion and dihedral quotients from their data.
 - atom: grp.pgroups.dihedral-quaternion-semidihedral
   capability: apply
   reason: The quaternion and dihedral model data identify the subgroup and quotient types.
@@ -104,5 +103,14 @@ requires:
   reason: A quotient of order four with two different involutions is elementary abelian.
 - atom: grp.actions.cauchy
   capability: apply
-  reason: Any nontrivial subgroup of the quaternion group has an involution, which must be the unique
-    one.
+  reason: Any nontrivial subgroup of the quaternion group has an involution, which must be the unique one.
+lean:
+  path: lean/Arche/Lessons/PGroups/GeneralisedQuaternionSubgroups.lean
+  declaration: Arche.Lessons.PGroups.GeneralisedQuaternionSubgroups.intersect_with_the_cyclic_subgroup
+  scope: 'All five parts for every n at least 3 and every group of order 2^n with a pair (x, y) with the data of
+    the generalised quaternion group; Mathlib''s group is shown to be such a group, and every such group to be isomorphic
+    to it. The route is that of the prose: a subgroup outside the cyclic subgroup is its intersection with it and
+    one coset, and an outside element with a generator of the intersection is again a quaternion pair. Two details
+    differ: the total number of subgroups is counted by the intersection with the cyclic subgroup instead of by
+    the order, and the quotient of order 4 is recognised by the same isomorphism with a dihedral group as the larger
+    ones. The closing remark that names i, j and -1 in the case n = 3 is not formalised.'

@@ -1,0 +1,48 @@
+id: nt.spread.stripes.proof
+kind: proof
+cluster: nt-spread
+status: draft
+title: Only one term of Legendre's formula is left
+gist: For a prime above the square root the higher powers do not matter, and the difference of the two remaining
+  quotients is the parity of the larger one.
+body: |-
+  *The argument*
+
+  *Step 1.* The exponent $e$ of $p$ in $\binom{2n}n$ is $\bigl\lfloor\frac{2n}p\bigr\rfloor-2\bigl\lfloor\frac np\bigr\rfloor$. Since $(2n)!=\binom{2n}n(n!)^2$, part (a) of [[nt.primes.legendre]] gives $e=\sum_{i\ge1}\bigl(\lfloor\frac{2n}{p^i}\rfloor-2\lfloor\frac n{p^i}\rfloor\bigr)$. For $i\ge2$ we have $p^i\ge p^2>2n$, and the term is $0$.
+
+  *Step 2.* We have $e=1$ if $\bigl\lfloor\frac{2n}p\bigr\rfloor$ is odd, and $e=0$ if it is even. Put $m=\lfloor\frac np\rfloor$. From $m\le\frac np<m+1$ we get $2m\le\frac{2n}p<2m+2$. So $\lfloor\frac{2n}p\rfloor$ is $2m$ or $2m+1$. By the first step $e$ is $0$ in the first case and $1$ in the second.
+
+  *Step 3.* The prime $p$ divides $\binom{2n}n$ exactly if $\frac nk<p\le\frac{2n}{2k-1}$ for some integer $k\ge1$. By the second step $p$ divides it exactly if $\lfloor\frac{2n}p\rfloor=2k-1$ for some $k\ge1$. This means $2k-1\le\frac{2n}p<2k$, and solving for $p$ gives the two bounds. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.spread.stripes
+requires:
+- atom: nt.primes.legendre
+  capability: apply
+  reason: It gives the exponent of a prime in a factorial as a sum of quotients rounded down.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The exponent $e$ of $p$ in $\binom{2n}n$ is $\bigl\lfloor\frac{2n}p\bigr\rfloor-2\bigl\lfloor\frac np\bigr\rfloor$.
+  title: The exponent is the difference of two quotients
+- id: s2
+  output: We have $e=1$ if $\bigl\lfloor\frac{2n}p\bigr\rfloor$ is odd, and $e=0$ if it is even.
+  title: The parity decides
+  after:
+  - s1
+- id: s3
+  output: The prime $p$ divides $\binom{2n}n$ exactly if $\frac nk<p\le\frac{2n}{2k-1}$ for some integer $k\ge1$.
+  title: The intervals
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5Primes/Stripes.lean
+  declaration: Arche.Lessons.Next.N5Primes.Stripes.stripes
+  scope: For n ≥ 1 and a prime p with p² > 2n the exponent of p in C(2n, n) is 1 or 0 as the quotient ⌊2n/p⌋ is
+    odd or even, and p divides C(2n, n) exactly if n/k < p ≤ 2n/(2k-1) for some integer k ≥ 1, with the bounds as
+    rational numbers. The proof has the three steps of the prose, from Legendre's formula for (2n)! and n!, in which
+    the terms with i ≥ 2 vanish.

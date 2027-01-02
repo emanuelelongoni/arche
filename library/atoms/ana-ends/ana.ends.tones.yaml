@@ -1,0 +1,24 @@
+id: ana.ends.tones
+kind: statement
+cluster: ana-ends
+status: draft
+title: The tones and their still points
+gist: The tones form one increasing sequence, and the number of a tone can be read from its shape.
+body: |-
+  (Sturm) Let $L$, $w$ and a condition at each end be as in [[ana.ends.problem]].
+
+  (a) All eigenvalues are real. They form a sequence $\lambda_1<\lambda_2<\lambda_3<\cdots$ with $\lambda_n\to\infty$.
+
+  (b) The eigenfunctions for $\lambda_n$ are the multiples, by complex numbers different from $0$, of one real function $u_n$. It has exactly $n-1$ zeros in the open interval $(a,b)$.
+
+  (c) For $n\ne m$ we have $\displaystyle\int_a^bw\,u_nu_m\,dx=0$.
+
+  (d) Between two neighbouring zeros of $u_n$ in $[a,b]$ there is a zero of $u_{n+1}$.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ends.problem
+  capability: read
+  reason: Know eigenvalues.

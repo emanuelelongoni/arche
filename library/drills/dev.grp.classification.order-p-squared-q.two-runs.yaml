@@ -4,7 +4,7 @@ piles:
   title: What the counts allow
   show: 2
   place: after the primes for which it happens
-  note: '*Two conditions on one number.* The number of Sylow subgroups divides the part of the order that is prime to $p$,
+  note: '*Two conditions on one number.* For one prime $p$, the number of Sylow $p$-subgroups divides the part of the order that is prime to $p$,
     and it leaves the remainder $1$ on division by $p$. Often only the number $1$ is left.'
   items:
   - id: dev.grp.classification.order-p-squared-q.two-runs/largest-number-allowed
@@ -26,7 +26,7 @@ piles:
     explanation: For $20$ the number of subgroups of order $5$ divides $4$ and is $1$ modulo $5$, so it is $1$. The number
       of those of order $4$ divides $5$ and is odd, so it is $1$ or $5$. For $18$ the number of subgroups of order $9$ divides
       $2$ and is $1$ modulo $3$, so it is $1$. The number of those of order $2$ divides $9$ and is odd. So it is $1$, $3$
-      or $9$. All these numbers occur in some group.
+      or $9$. All these numbers occur in some group. The cyclic groups give $1$ each time. The symmetries of a regular polygon with ten corners give $5$. For let $z$ be the half turn. It commutes with every reflection $s$, and $zs$ is a reflection too. So $e, z, s, zs$ form a subgroup of order $4$. Each of the ten reflections lies in one of these, two in each, so there are five, and more than $5$ are not allowed. With nine corners the nine reflections are the only elements of order $2$, so there are $9$ subgroups of order $2$. In $S_3 \times C_3$ the elements of order $2$ are the pairs of a transposition and $e$, so there are $3$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/TwoRunsPSquaredQ.lean
@@ -56,13 +56,9 @@ piles:
     answer:
     - 0
     - 3
-    explanation: If both Sylow subgroups are normal, each element of one commutes with each element of the other. Each of
-      the two is abelian, since its order is a prime or the square of a prime. And every element of the group is a product
-      of one from each. So the group is abelian. For $45$ the numbers of Sylow subgroups divide $9$ and $5$, and for $153$
+    explanation: Suppose that there is one Sylow subgroup for each prime. Then both are normal. For $x$ in one and $y$ in the other $xyx^{-1}y^{-1}$ lies in both, so it is $e$, and $x$ and $y$ commute. Each of the two is abelian, since its order is a prime or the square of a prime. And every element of the group is a product of one from each, since there are as many products as elements. So the group is abelian. For $45$ the numbers of Sylow subgroups divide $9$ and $5$, and for $153$
       they divide $9$ and $17$. Each time only $1$ leaves the right remainder. For $20$ there are the symmetries of a regular
-      decagon. For $63$ take the maps $x \mapsto cx + d$ modulo $7$ with $c^3 = 1$, and multiply by a cyclic group with
-      three elements. For $75$ let an element of order $3$ act on the pairs of residues modulo $5$ by $(x, y) \mapsto (-y,
-      x - y)$.
+      decagon. For $63$ take the group of the $21$ maps $x \mapsto cx + d$ modulo $7$ with $c^3 = 1$, and multiply by a cyclic group with three elements. For $75$ take the semidirect product of the pairs of residues modulo $5$ and a cyclic group with three elements, in which a generator acts by $(x, y) \mapsto (-y, x - y)$. Three times this rule is the identity, and the rule itself is not.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/TwoRunsPSquaredQ.lean
@@ -73,8 +69,7 @@ piles:
   title: Two groups side by side
   show: 1
   place: after the two groups with $p^2$ elements
-  note: '*Order of an element, number of subgroups.* In a group in which every element other than $e$ has order $p$, each
-    of them lies in just one subgroup with $p$ elements. Count the elements first.'
+  note: '*Order of an element, number of subgroups.* If $p$ is a prime, each element of order $p$ lies in just one subgroup with $p$ elements, the one that it generates. Count the elements first.'
   items:
   - id: dev.grp.classification.order-p-squared-q.two-runs/subgroups-of-prime-order
     marks: {purpose: subgroups-of-prime-order, capability: apply, about: [grp.pgroups.order-p-squared-classification], needs: [],
@@ -91,8 +86,7 @@ piles:
     - 6
     - 4
     - 1
-    explanation: 'In $C_5 \times C_5$ every element other than $e$ has order $5$, so there are $24$. Each subgroup with
-      five elements contains four of them, and two such subgroups have only $e$ in common. So there are $24 : 4 = 6$. In
+    explanation: 'In $C_5 \times C_5$ every element other than $e$ has order $5$, so there are $24$. Each of them generates a subgroup with five elements. Such a subgroup contains four of them, and any two such subgroups have only $e$ in common. So there are $24 : 4 = 6$. In
       $C_{25}$ the elements of order $5$ are the multiples of $5$ other than $0$, if one takes the residues modulo $25$.
       They all lie in one subgroup.'
     lean:
@@ -129,9 +123,7 @@ piles:
     explanation: An element of $H$ has order $1$, $3$ or $9$, so its image has order $1$ or $3$. The cyclic group with six
       elements has three such elements. A generator of $C_9$ can go to each of them, which gives $3$ homomorphisms. The
       two that are not trivial differ by the automorphism $h \mapsto h^{-1}$ of $C_9$, so they give one group. With the
-      trivial one this makes $2$. For $C_3 \times C_3$ both generators are free, which gives $3 \cdot 3 = 9$. If the homomorphism
-      is not trivial, one can choose generators $u$ and $v$ of $H$ such that $u$ goes to a given element of order $3$ and
-      $v$ to the identity. So again there are $2$ groups. A group of the first kind is not isomorphic to one of the second,
+      trivial one this makes $2$. For $C_3 \times C_3$ each of the two generators can go to any of these three, since they commute. This gives $3 \cdot 3 = 9$. If the homomorphism is not trivial, three elements of $H$ go to the identity. Take one of them other than $e$ as $v$, and take as $u$ an element that goes to a given element of order $3$. Then $u$ and $v$ generate $H$. So again there are $2$ groups. A group of the first kind is not isomorphic to one of the second,
       since all subgroups with $9$ elements in one group are conjugate. So there are $4$ in all.
     lean:
       status: certified
@@ -139,8 +131,7 @@ piles:
       declaration: Arche.Drills.Items.TwoRunsPSquaredQ.sixty_three
       scope: 'For every group N with 7 elements there are 3 homomorphisms from a cyclic group with 9 elements to the automorphisms
         of N, and 9 from C_3 x C_3. Among all groups with 63 elements there are, up to isomorphism, exactly 4, and exactly
-        2 of them have a cyclic subgroup with 9 elements. The steps of the explanation are proved too: the semidirect product,
-        the six automorphisms, the inversion of C_9, and that the two generators of C_3 x C_3 can be chosen as in the explanation.'
+        2 of them have a cyclic subgroup with 9 elements. Of the explanation are proved too: the semidirect product, the six automorphisms, the inversion of C_9, and that the two generators of C_3 x C_3 can be chosen as described. That the two kinds of groups are not isomorphic is proved in another way, with an element of order 9 in the one and x^21 = e for all x in the other.'
   - id: dev.grp.classification.order-p-squared-q.two-runs/two-lists
     marks: {purpose: two-lists-overlap, capability: apply, about: [grp.classification.order-p-squared-q-scheme], needs: [],
       world: order p^2 q, load: 2, belief: Two lists made in different ways have nothing in common.}
@@ -161,8 +152,7 @@ piles:
     answer: 2
     explanation: Every group with $p^2q$ elements has at least one of the two normal subgroups, so it is in a list. If it
       has both, their elements commute with each other, and both are abelian. So the group is abelian. There are two abelian
-      groups of this order, a cyclic one and one in which no element has order $p^2$. They are in both lists, and nothing
-      else is.
+      groups of this order, a cyclic one and one in which no element has order $p^2$. In an abelian group every subgroup is normal, so these two are in both lists, and nothing else is.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/TwoRunsPSquaredQ.lean
@@ -176,8 +166,7 @@ piles:
   title: Another second factor
   show: 1
   place: after the group that is a product in two ways
-  note: '*The normal part stays, the other part moves.* A subgroup $H$ that completes $N$ to the whole group can often be
-    replaced by another one. Then the action on $N$ may be another one too.'
+  note: '*The normal part stays, the other part moves.* A subgroup $H$ that meets $N$ only in $e$ and gives the whole group together with $N$ can often be replaced by another one. Then the action on $N$ may be another one too.'
   items:
   - id: dev.grp.classification.order-p-squared-q.two-runs/complements-in-a-product
     marks: {purpose: complements-that-act-differently, capability: apply, about: [grp.classification.false-inequivalent-actions-differ],
@@ -192,10 +181,9 @@ piles:
     answer:
     - 4
     - 1
-    explanation: Such an $H$ consists of the identity and an element $(x, h)$ with $x^2 = e$. For $x$ there are four choices,
+    explanation: Such an $H$ consists of the identity and an element of order $2$ that is not in $N$. This is an element $(x, h)$ with $x^2 = e$. For $x$ there are four choices,
       $e$ and the three exchanges of two things. The element $(x, h)$ commutes with all of $N$ exactly when $x$ commutes
-      with all of $S_3$, and this is so only for $x = e$. So $G$ is a semidirect product of $N$ and $H$ in four ways. In
-      one of them $H$ does nothing to $N$, and in the three others it does something.
+      with all of $S_3$, and this is so only for $x = e$, since two different exchanges do not commute. Each time $N$ is normal and $NH$ has $6 \cdot 2 = 12$ elements, so $G$ is a semidirect product of $N$ and each of the four $H$. One of them does nothing to $N$, and the three others do something.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/TwoRunsPSquaredQ.lean

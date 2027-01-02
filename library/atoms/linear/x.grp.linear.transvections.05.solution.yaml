@@ -18,6 +18,16 @@ references:
 - grp.linear.false-transvections-generate-gl
 - grp.linear.transvections-generate.proof-row-reduce-without-swaps-or-scalings
 - grp.permutations.sign
+requires:
+- atom: grp.linear.eg-quarter-turn-as-three-transvections
+  capability: apply
+  reason: It identifies $E_{12}(1)E_{21}(-1)E_{12}(1)$ as the quarter turn $\Omega$ with rows $(0,1)$ and $(-1,0)$, not the swap $s$.
+- atom: grp.linear.eg-row-swap-not-a-product-of-transvections
+  capability: apply
+  reason: It shows that the swap $s$ has determinant $-1$ in characteristic other than $2$ and is not a product of transvections.
+- atom: grp.linear.eg-diagonal-matrix-as-transvections
+  capability: apply
+  reason: Step 6, which remains valid after the repair, is the assertion that $\mathrm{diag}(a,a^{-1})$ is a product of four elementary transvections.
 annotations:
   technique_note:
   - None from the registry. The solution checks a determinant and multiplies out one product.

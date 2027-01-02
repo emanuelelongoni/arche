@@ -49,10 +49,49 @@ references:
 - tech.expand-one-plus-nilpotent-binomially
 - tech.look-at-the-smallest-case
 - tech.tabulate-and-guess
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: For $u=I+N\in U_n(\mathbb{F}_p)$, the flag description gives that $N=u-I$ carries $V_j$ into $V_{j-1}$, hence $N^n=0$.
+- atom: grp.linear.transvection
+  capability: apply
+  reason: The entry defines the elementary transvections $E_{ij}(c)$ for $c\ne0$, which is the notation used for the non-identity matrices $E_{12}(x)$ and for $E_{kj}(1)$ in the proof.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: In $\mathbb{F}_p$ the condition $kx=0$ is controlled by reduction modulo the prime $p$, and $p$-fold multiples vanish.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Relations such as $E_{12}(x)^k=E_{12}(kx)$ and $u^{p^k}=I$ are read as statements about the order of an element.
+- atom: comb.count.binomial
+  capability: read
+  reason: The coefficients $\binom{k}{2}$ and $\binom{p}{i}$ appearing in the expansions are binomial coefficients.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: It gives $(I+N)^k=I+kN+\binom{k}{2}N^2$ and $(I+N)^p=\sum_i\binom{p}{i}N^i$ because $I$ and $N$ commute.
+- atom: ring.characteristic
+  capability: read
+  reason: The characteristic $p$ of $\mathbb{F}_p$ is what makes $p$ copies of a coefficient vanish in the binomial expansion.
+- atom: ring.characteristic.middle
+  capability: apply
+  reason: For $0<i<p$ the coefficient $\binom{p}{i}$ is divisible by $p$, so the corresponding term vanishes in characteristic $p$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $u^{p^k}=I$ it follows that the order of $u$ divides $p^k$, and the non-vanishing of $u_0^{p^{k-1}}$ excludes a smaller power.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Matrix multiplication gives $N^2=\begin{pmatrix}0&0&ab\\0&0&0\\0&0&0\end{pmatrix}$ and, in characteristic $2$, $u^2=I+N^2$.
 annotations:
   technique_note:
   - '[[tech.look-at-the-smallest-case]], [[tech.tabulate-and-guess]], [[tech.expand-one-plus-nilpotent-binomially]].'
   related_uses:
   - The binomial expansion of $(I + N)^p$ gives the exponent of the Heisenberg group in `grp.linear.heisenberg-structure`
-    and the order of a transvection in `grp.linear.transvection`. That $U_n(\mathbb{F}_p)$ is a Sylow
-    $p$-subgroup of $GL_n(\mathbb{F}_p)$ is [[grp.sylow.sylow-of-gl]].
+    and the order of a transvection in `grp.linear.transvection`. That $U_n(\mathbb{F}_p)$ is a Sylow $p$-subgroup
+    of $GL_n(\mathbb{F}_p)$ is [[grp.sylow.sylow-of-gl]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B24.lean
+  declaration: Arche.Lessons.Sol.L4.B24.glsl15
+  scope: Orders in U_2 and U_3 for every prime (p=2 separately, with the counts five and two and the isomorphism
+    with D_4), and for every n the largest order in U_n(F_p) is the least p^k at least n, all orders dividing it;
+    also U_n(F_p) is a p-group and unitriangular matrices of finite order over characteristic 0 fields are trivial.
+    The table of computed values is covered only through the general theorem; the remark on Sylow subgroups is not
+    included.

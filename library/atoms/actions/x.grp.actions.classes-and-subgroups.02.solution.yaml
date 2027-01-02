@@ -20,6 +20,25 @@ references:
 - grp.actions.commuting-pairs
 - grp.actions.commuting-probability-bound
 - grp.actions.eg-commuting-probability-examples
+requires:
+- atom: grp.actions.commuting-pairs
+  capability: apply
+  reason: It turns the probability into $k(G)/|G|$, which is the starting point of both parts.
+- atom: grp.actions.commuting-probability-bound
+  capability: apply
+  reason: The bound $5/8$ rules out $3/4$ for a non-abelian group, and its equality case gives $k(G) = \frac{5}{8} \cdot 16 = 10$ in part (b).
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: For an abelian group all pairs commute, which is why the probability is $1$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The calculation of $Z(G)$ from the condition $(a,b)(a',b') = (a',b')(a,b)$ for all pairs uses the definition of the centre.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $G = D_4 \times C_2$ is handled through its pairs $(a, b)$ and componentwise multiplication.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: The equality $Z(G) = \lbrace e, r^2 \rbrace \times C_2$ uses the centre $\lbrace e, r^2 \rbrace$ of $D_4$.
 annotations:
   technique_note:
   - None from the registry. The bound and its equality case are applied directly.

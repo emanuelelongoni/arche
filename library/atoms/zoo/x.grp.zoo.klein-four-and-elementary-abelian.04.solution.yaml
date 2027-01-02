@@ -23,10 +23,43 @@ references:
 - grp.solvable.minimal-normal-elementary-abelian
 - grp.zoo.v4-characterisation
 - grp.zoo.v4-subgroup-lattice
+requires:
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: The theorem reduces a group of order $4$ to the alternatives $C_4$ or $V_4$ in part (a).
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Cyclic groups are abelian, which is the step from $C_4$ being cyclic to being abelian in part (a).
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The Klein four-group $V_4$ is abelian, supplying the second alternative in part (a).
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Coordinate arithmetic in $C_2^3$ and $C_2 \times C_4$ gives $x + x = 0$ and makes $(0, 1)$ an element of order $4$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The definition of order turns $x + x = 0$ into the absence of an element of order $4$ and confirms that $(0, 1)$ has order $4$ rather than $2$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism preserves element orders, so a subgroup isomorphic to $C_4$ would contain an element of order $4$.
+- atom: grp.zoo.elementary-abelian
+  capability: apply
+  reason: The definition shows that $(0, 1)$ of order $4$ prevents $C_2 \times C_4$ from being elementary abelian and is preserved by taking a quotient of an elementary abelian $p$-group.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The subgroup list of $V_4$ gives the three kinds of quotient used in part (d).
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient group construction explains the quotients of $V_4$ by $\lbrace e \rbrace$, by a subgroup of order $2$ and by $V_4$.
 annotations:
   technique_note:
-  - None from the registry. Each part is settled from the classification of groups of order $4$ or by
-    reading off element orders.
+  - None from the registry. Each part is settled from the classification of groups of order $4$ or by reading off
+    element orders.
   related_uses:
   - That quotients and subgroups of elementary abelian groups are elementary abelian is used in [[grp.pgroups.burnside-basis]]
     and [[grp.solvable.minimal-normal-elementary-abelian]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B21.lean
+  declaration: Arche.Lessons.Sol.L8.B21.true_or_false
+  scope: All four verdicts for all groups of order 4 and the named groups, the quotients of V_4 by each kind of
+    subgroup, and the general statement that a quotient of an elementary abelian p-group has exponent p and is abelian.

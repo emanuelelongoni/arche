@@ -2,15 +2,13 @@ id: grp.classification.order-4p.proof-centraliser-of-p.comparison
 kind: comparison
 cluster: classification
 status: draft
-body: '**Comparing the two proofs.** Proof A sorts the groups by the isomorphism type of a Sylow $2$-subgroup
+body: '**Comparing the two proofs.** The Sylow-splitting proof sorts the groups by the isomorphism type of a Sylow $2$-subgroup
   and then by the class of the action: it is the scheme of [[grp.classification.order-p-squared-q-scheme]]
-  run by hand, and it generalises to every order $p^2 q$ and beyond. It needs to know $\mathrm{Aut}(V_4)$
-  and to compare homomorphisms up to equivalence. Proof B sorts them by the size of the kernel of the
-  action, $1$, $2$ or $4$ in index, and then finds a cyclic subgroup of index $2$ and an outside element,
-  as the classification of order $8$ did. It never mentions $\mathrm{Aut}(V_4)$, and it shows something
-  Proof A hides: the dihedral and the dicyclic group are the two groups in which exactly half of $G$ centralises
+  run by hand, and it generalises to every order $p^2 q$ with different primes $p$ and $q$. There the scheme allows either Sylow subgroup to be the normal one. At order $12$ both runs give non-abelian groups, while for $4p$ with $p \ge 5$ the run with the subgroup of order $p$ as the normal one is enough. It needs to know $\mathrm{Aut}(V_4)$
+  and to compare homomorphisms up to equivalence. The centraliser proof sorts them by the index of the kernel of the action, which is $1$, $2$ or $4$. For index $1$ the group is a direct product, and for index $4$ a cyclic Sylow $2$-subgroup acts faithfully. For index $2$ the proof finds a cyclic subgroup of index $2$ and an outside element, as the classification of order $8$ did. It never mentions $\mathrm{Aut}(V_4)$, and it shows something
+  the Sylow-splitting proof hides: the dihedral and the dicyclic group are the two groups in which exactly half of $G$ centralises
   $P$, and they differ only in whether an outside element squares to $e$ or to the central involution.
-  The ideas are different: Proof A counts actions, Proof B reads the structure off one homomorphism and
+  The ideas are different: the Sylow-splitting proof counts actions, the centraliser proof reads the structure off one homomorphism and
   its kernel.'
 source:
   path: lessons/groups/classification/08-orders-4p-and-p-squared-q.md
@@ -21,3 +19,16 @@ source_proof_group:
 - grp.classification.order-4p.proof-centraliser-of-p
 references:
 - grp.classification.order-p-squared-q-scheme
+requires:
+- atom: grp.classification.order-4p.proof-semidirect-cases
+  capability: read
+  reason: The comparison calls this the Sylow-splitting proof and says it sorts groups by a Sylow $2$-subgroup and the class of the action.
+- atom: grp.classification.order-4p.proof-centraliser-of-p
+  capability: read
+  reason: The comparison says the centraliser proof sorts by the size of the kernel of the action and never mentions the automorphism group of $V_4$.
+- atom: grp.classification.order-p-squared-q-scheme
+  capability: read
+  reason: The comparison identifies the Sylow-splitting proof as this scheme for order $p^2 q$ run by hand.
+- atom: grp.homs.aut-of-v4
+  capability: state
+  reason: The comparison says the Sylow-splitting proof needs to know the automorphisms of $V_4$, while the centraliser proof does not mention them.

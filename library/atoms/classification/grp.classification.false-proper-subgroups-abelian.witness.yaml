@@ -12,3 +12,16 @@ source:
   last: 362
 refutes: grp.classification.false-proper-subgroups-abelian
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The data sheet gives the group $S_3$ and records that it is not abelian.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The subgroup list shows that the proper subgroups of $S_3$ have orders $1$, $2$ and $3$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Groups of prime order are cyclic, covering the proper subgroups of orders $2$ and $3$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Cyclic groups are abelian, so those proper subgroups are abelian and $S_3$ is a counterexample.

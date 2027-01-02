@@ -22,3 +22,17 @@ references:
 - grp.foundations.false-cube-law-abelian
 - grp.zoo.heisenberg-p
 - x.grp.foundations.exponents.17
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The witness is the Heisenberg group over the field of three elements, given by the matrices in that definition.
+- atom: grp.zoo.heisenberg-p-exponent
+  capability: apply
+  reason: The power formula for the Heisenberg group shows that at $p=3$ every element cubes to the identity.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B04.lean
+  declaration: Arche.Lessons.Sol.L1.B04.exponent_three_witness
+  scope: The unitriangular 3 by 3 matrices over the field with three elements form a group of order 27 with all
+    cubes trivial and the other 26 elements of order 3, the two named matrices do not commute, and the square of
+    ab is b squared times a squared. Every group with fewer than 27 elements and this law is abelian (proved directly
+    by p-group theory), so the false claim is refuted.

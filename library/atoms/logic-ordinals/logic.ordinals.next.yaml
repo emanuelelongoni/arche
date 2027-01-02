@@ -1,0 +1,30 @@
+id: logic.ordinals.next
+kind: statement
+cluster: logic-ordinals
+status: draft
+title: The next size
+gist: The first ordinal that does not fit into a set is exactly one size larger than the set.
+body: |-
+  Let $X$ be a set. By [[set.size.hartogs]] there are ordinals without an injective map to $X$. Let $\eta$ be the least one.
+
+  (a) There is an injective map from $X$ to $\eta$, and none from $\eta$ to $X$. So $X$ is smaller than $\eta$.
+
+  (b) If a set $Y$ is larger than $X$, then there is an injective map from $\eta$ to $Y$. So no size lies between those of $X$ and of $\eta$.
+
+  For $X=\mathbb N$ this ordinal is $\omega_1$, the set of all finite or countable ordinals. The axiom of choice is used.
+
+  *What it leaves open.* The set $\mathbb R$ is larger than $\mathbb N$. So $\omega_1$ fits into $\mathbb R$ as a set. Whether $\mathbb R$ has the size of $\omega_1$ is not decided by the usual axioms of set theory, if these are consistent.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.size.hartogs
+  capability: read
+  reason: For every set there is a well-ordered set that does not fit into it.
+- atom: logic.sets.ordinals
+  capability: read
+  reason: Ordinals.
+- atom: set.size.same-size
+  capability: read
+  reason: Comparing the sizes of sets.

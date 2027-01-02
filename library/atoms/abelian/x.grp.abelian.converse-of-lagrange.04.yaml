@@ -17,3 +17,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.abelian.clt-groups
+  capability: read
+  reason: The question asks which finite groups are CLT groups, so the definition is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (a) asks whether $A\times B$ is CLT when $A$ and $B$ are.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (b) quantifies over all proper subgroups and the CLT definition refers to subgroups.

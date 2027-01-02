@@ -19,3 +19,22 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup $G_4$ is the stabiliser of the point $4$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The notation $S_4/V$ and the map $\sigma\mapsto\sigma V$ use the quotient group by the normal subgroup $V$.
+- atom: grp.cosets.product-formula
+  capability: read
+  reason: Step (c) computes $|G_4V|=6\cdot4/|G_4\cap V|$ with the subgroup-product formula.
+- atom: grp.homs.restriction-of-projection
+  capability: read
+  reason: Step (d) restricts the quotient projection to $G_4$ and identifies its kernel as $G_4\cap V$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: read
+  reason: Steps (d) and (e) pass from kernel $G_4\cap V=1$ to injectivity of the map.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion speaks of an isomorphism between $G_4$, $S_4/V$ and $S_3$.

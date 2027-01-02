@@ -21,6 +21,19 @@ references:
 - grp.extensions.factor-set
 - grp.extensions.false-transfer-without-abelianising
 - tech.check-well-definedness
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: The proposed order uses the transfer's factor rule and the indexing of the transversal, so the theorem defining the transfer is used throughout.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: Line B introduces a second left transversal and line F the element $k_i$, so the notion of a transversal is used.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The explanation that line C is false distinguishes normality from leaving a conjugated element unchanged, so the definition of a normal subgroup is needed.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Line E cancels the outer products only because the quotient receiving the transfer is abelian, and line A rearranges factors there.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

@@ -14,6 +14,28 @@ source:
   first: 179
   last: 186
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The hypothesis that $G$ has class $n-1$ uses the definition of nilpotency class.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The orders $|Z_i|=p^i$ and the equality $\gamma_i=Z_{n-i}$ concern the upper central terms.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The orders $|\gamma_i|=p^{n-i}$ and the description of normal subgroups as terms $\gamma_i$ concern the lower central series.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion $|Z(G)|=p$ when $n\ge 3$ is a statement about the centre.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The index $[G:G']=p^2$ uses the derived subgroup $G'$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The expressions $[G:G']$ and $[G:N]$ in parts 2 and 4 are subgroup indices.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 4 quantifies over the normal subgroups $N$ of $G$ of index at least $p^2$.
 relations:
 - relation: contrasts-with
   target: grp.nilpotent.false-upper-equals-lower

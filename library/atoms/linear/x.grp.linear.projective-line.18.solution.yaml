@@ -24,10 +24,41 @@ references:
 - grp.linear.s6-outer-automorphism-from-pgl2-f5
 - grp.permutations.false-index-n-subgroup-fixes-a-point
 - tech.identify-by-a-faithful-action-and-order
+requires:
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: The action supplies the homomorphism $PGL_2(\\mathbb{F}_5)\\to S_6$, and its faithfulness makes $H$ a copy of $PGL_2(\\mathbb{F}_5)$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Because $H$ is the image of a homomorphism, this fact makes $H$ a subgroup of $S_6$.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: The theorem gives the order $5\\cdot 24=120$ and the transitivity on the six points that rules out a point fixed by all of $H$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange converts $|S_6|=720$ and $|H|=120$ into the index $720/120=6$, and supports halving $120$ for the kernel of sign.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: A conjugate $\\sigma S_i\\sigma^{-1}$ of the stabiliser of $i$ is the stabiliser of $\\sigma(i)$, so it fixes $\\sigma(i)$.
+- atom: grp.linear.eg-cycle-types-on-p1-f5
+  capability: apply
+  reason: The example shows that $z\\mapsto2z$ fixes $0$ and $\\infty$ and moves the other four points in the single $4$-cycle $1\\mapsto2\\mapsto4\\mapsto3\\mapsto1$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The single $4$-cycle makes an odd permutation, and the sign restricted to $H$ is the homomorphism onto a group of order $2$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: '$A_6$ consists of the even permutations, so the odd element excludes $H$ from $A_6$ and $H\\cap A_6$ is the kernel of sign.'
 annotations:
   technique_note:
   - '[[tech.identify-by-a-faithful-action-and-order]].'
   related_uses:
   - $H$ is a subgroup of index $n = 6$ in $S_6$ fixing no point, the witness of [[grp.permutations.false-index-n-subgroup-fixes-a-point]];
-    that it is isomorphic to $S_5$ is part 1 of [[grp.linear.s6-outer-automorphism-from-pgl2-f5]], and the action of $S_6$ on its six
-    cosets gives the outer automorphism of $S_6$ ([[grp.linear.s6-outer-automorphism-from-pgl2-f5]]).
+    that it is isomorphic to $S_5$ is part 1 of [[grp.linear.s6-outer-automorphism-from-pgl2-f5]], and the action
+    of $S_6$ on its six cosets gives the outer automorphism of $S_6$ ([[grp.linear.s6-outer-automorphism-from-pgl2-f5]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B33.lean
+  declaration: Arche.Lessons.Sol.L4.B33.line18
+  scope: H, the image of PGL_2(F_5) in the permutations of the six points, has order 120 and index 6, is transitive
+    and fixes no point, is not conjugate to a point stabiliser, is not inside the alternating group, and meets it
+    in the image of the determinant one matrices, of order 60. The particular 4-cycle used in part (c) is not stated.

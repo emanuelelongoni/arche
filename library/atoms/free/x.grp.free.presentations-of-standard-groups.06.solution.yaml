@@ -25,6 +25,22 @@ references:
 - grp.free.quaternion-presentation
 - tech.conjugate-to-a-power-and-collapse
 - x.grp.free.presentations-of-standard-groups.13
+requires:
+- atom: grp.free.dicyclic-presentation
+  capability: apply
+  reason: The group $E_n$ is compared with the dicyclic presentation, whose order $4n$ and relators are used.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The equality $b a^n b^{-1}=(b a b^{-1})^n$ is used to get $a^n=a^{-n}$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The calculations $a^n=a^{-n}$ and $a^{2n}=e$ use the laws for multiplying powers.
+- atom: grp.free.consequence-of-relations
+  capability: apply
+  reason: A relator already following from the other two may be added without changing the presented group, so $E_n$ is the dicyclic group.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The proof shows $ba\ne ab$, hence the group is not abelian and therefore not cyclic.
 annotations:
   technique_note:
   - '[[tech.conjugate-to-a-power-and-collapse]].'

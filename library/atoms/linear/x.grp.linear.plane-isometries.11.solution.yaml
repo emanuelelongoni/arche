@@ -19,12 +19,27 @@ references:
 - grp.linear.translations-normal-in-euclidean-group
 - grp.zoo.dn
 - grp.zoo.infinite-dihedral
+requires:
+- atom: grp.linear.eg-reflection-in-a-line-off-the-origin
+  capability: apply
+  reason: It supplies the form $t_c\,\mathrm{Ref}(\pi/2)\,t_{-c}$ and the resulting expression for the reflection in $x_1=1/2$.
+- atom: grp.linear.translations-normal-in-euclidean-group
+  capability: apply
+  reason: It gives the converted form $t_{c-\mathrm{Ref}(\pi/2)c}\,\mathrm{Ref}(\pi/2)$ and says that the linear-part map is a homomorphism.
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: The multiplication rules give $\mathrm{Ref}(\pi/2)\mathrm{Ref}(\pi/2)$ as the identity and give $\mathrm{Ref}(p)\mathrm{Ref}(q)=\mathrm{Rot}(2(p-q))$.
 annotations:
   technique_note:
-  - None from the registry. Part (b) applies the linear-part homomorphism to the composite and compares
-    with the linear part of a translation.
+  - None from the registry. Part (b) applies the linear-part homomorphism to the composite and compares with the
+    linear part of a translation.
   related_uses:
-  - Two reflections in parallel lines generate the infinite dihedral group ([[grp.zoo.infinite-dihedral]];
-    Exercise 13 is the same picture on the line). Two reflections in lines through a point generate a
-    dihedral group, finite or infinite according as the angle between them is a rational multiple of $\pi$
-    or not ([[grp.zoo.dn]]).
+  - Two reflections in parallel lines generate the infinite dihedral group ([[grp.zoo.infinite-dihedral]]; Exercise
+    13 is the same picture on the line). Two reflections in lines through a point generate a dihedral group, finite
+    or infinite according as the angle between them is a rational multiple of $\pi$ or not ([[grp.zoo.dn]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B30.lean
+  declaration: Arche.Lessons.Sol.L4.B30.iso11
+  scope: 'Proved: an example for (a) with both orders, and (b) with the translation vector as twice the perpendicular
+    step from m to l. Parallel lines are stated as direction angles differing by a multiple of pi. Left out: the
+    marking rule.'

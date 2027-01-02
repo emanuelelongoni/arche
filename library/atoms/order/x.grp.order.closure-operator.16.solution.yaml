@@ -11,7 +11,7 @@ body: |-
 
   (c) On $X = \lbrace 1, 2, 3, 4 \rbrace$ let $c_1$ have closed sets $\varnothing$, $\lbrace 1, 2 \rbrace$, $X$ and $c_2$ have closed sets $\varnothing$, $\lbrace 2, 3 \rbrace$, $X$; both families are intersection-closed. With $d(A) = c_1(A) \cup c_2(A)$: $d(\lbrace 2 \rbrace) = \lbrace 1, 2 \rbrace \cup \lbrace 2, 3 \rbrace = \lbrace 1, 2, 3 \rbrace$, and $d(\lbrace 1, 2, 3 \rbrace) = X \cup X = X$. So $d$ is not idempotent.
 
-  (d) On $X = \lbrace 1 \rbrace$ the constant map $d(A) = \varnothing$ preserves inclusion and is idempotent, but $d(X) \not\supseteq X$. More interesting witnesses are interior operators, such as the core ([[grp.order.eg-core-as-interior]]).
+  (d) On $X = \lbrace 1 \rbrace$ the constant map $d(A) = \varnothing$ preserves inclusion and is idempotent, but $d(X) \not\supseteq X$. More interesting witnesses are interior operators, such as the interior in a topological space with a set that is not open. On the subgroups of a group, in place of the subsets of a set, the core is an operator of the same kind ([[grp.order.eg-core-as-interior]]).
 source:
   path: lessons/groups/order/10-closure-operator.md
   first: 938
@@ -26,6 +26,10 @@ references:
 - grp.order.false-composite-of-closures
 - grp.order.false-fixed-point-without-hypotheses
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.order.closure-operator
+  capability: apply
+  reason: Parts (b), (c) and (d) check the three defining properties of a closure operator and use how an intersection-closed family determines one.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]] in (d): (C1) is the axiom dropped, and an interior operator keeps the

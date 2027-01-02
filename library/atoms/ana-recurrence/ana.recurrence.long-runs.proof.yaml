@@ -1,0 +1,40 @@
+id: ana.recurrence.long-runs.proof
+kind: proof
+cluster: ana-recurrence
+status: draft
+title: A run longer than the gap
+gist: The good times of a region have bounded gaps, so a run that is long enough contains one of them.
+body: |-
+  *The argument*
+
+  *Step 1.* The claim holds. Let $T$ preserve $\mu$ with $\mu(X)=1$, and let $\mu(A)=a>0$. By part (b) of [[ana.recurrence.overlap]] with $\varepsilon=\frac{a^2}2$ there is $g$ such that among any $g$ successive positive integers there is an $n$ with $\mu(A\cap T^{-n}(A))\ge\frac{a^2}2>0$. The set $R$ contains $g$ successive integers, and so such an $n$. $\blacksquare$
+
+  *Remarks*
+
+  The runs may be as rare as one likes. The numbers $10^j+i$ with $1\le i\le j$ form an example.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.recurrence.long-runs
+requires:
+- atom: ana.recurrence.overlap
+  capability: apply
+  reason: The times at which a region meets itself in at least nearly the square of its size come with bounded gaps.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The claim holds.
+  title: One good time in the run
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/LongRuns.lean
+  declaration: Arche.Lessons.Next.N14Return.LongRuns.long_runs
+  scope: 'The whole statement, by the step of the prose: Khinchin''s theorem with ε = a²/2 (Archē''s certificate
+    of ana.recurrence.overlap, part (b)) gives a length g, and a run of g successive members of R contains a good
+    time. That the example 10^j + i with 1 ≤ i ≤ j is unavoidable is the theorem powers_of_ten of the same file,
+    and that it has no member between the run of j and the run of j+1 is the theorem rare; the general remark that
+    runs may be as rare as one likes is not formalised.'

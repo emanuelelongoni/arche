@@ -25,6 +25,25 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.tally.double-count
+  capability: apply
+  reason: Step 2 bounds $|W|$ by counting the non-edges between $A$ and vertices outside $A$ that do not lie in $W$ in two ways.
+- atom: comb.count.binomial
+  capability: read
+  reason: The possible choices $T_1,\ldots,T_r$ number at most $\binom ut^r$, so binomial coefficients are used in the pigeonhole step.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Once $W$ is larger than the finite number of possible choices, the pigeonhole principle gives $t$ elements of $W$ with the same $T_1,\ldots,T_r$.
+- atom: comb.graphs.turan
+  capability: read
+  reason: The lower bound uses Turán's graph with $r$ almost equal parts, whose edge number is $\bigl(1-\frac1r\bigr)\frac{n^2}2$ up to a multiple of $n$.
+- atom: comb.graphs.colouring
+  capability: read
+  reason: The proof compares $\chi(H)$ with the $r$ colours of Turán's graph, so that an $r$-colourable graph cannot contain $H$.
+- atom: ana.line.supremum
+  capability: read
+  reason: The bounds obtained for every $\varepsilon>0$ and large $n$ are read through the definition of the limit $\lim_{n\to\infty}\frac{\operatorname{ex}(n,H)}{n^2/2}$.
 proves: comb.extremal.erdos-stone
 parts:
 - id: idea

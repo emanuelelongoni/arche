@@ -14,11 +14,23 @@ solves: x.grp.zoo.rationals-and-pruefer-groups.03
 techniques: []
 references:
 - grp.zoo.pair-dyadic-rationals-and-two-power-roots
+requires:
+- atom: grp.zoo.q-subgroup-denominators
+  capability: apply
+  reason: The argument reduces denominators and shows that the reduced denominator of a sum divides $\operatorname{lcm}(b,d)$, which is squarefree.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The check that $0=0/1$ belongs and that the set is closed under negation and addition is exactly the subgroup test.
 annotations:
   technique_note:
   - None from the registry. Part (a) is the subgroup test; part (b) is a witness.
   related_uses:
-  - 'The set in (b) is the union of the subgroups $\mathbb{Z}[1/p]$ over all primes $p$, no one of which
-    contains another, and (b) shows that this union is not a subgroup. A union of a chain of subgroups,
-    by contrast, is always a subgroup, as in [[grp.zoo.pair-dyadic-rationals-and-two-power-roots]]: any
-    two of its elements lie in one member of the chain.'
+  - 'The set in (b) is the union of the subgroups $\mathbb{Z}[1/p]$ over all primes $p$, no one of which contains
+    another, and (b) shows that this union is not a subgroup. A union of a chain of subgroups, by contrast, is always
+    a subgroup, as in [[grp.zoo.pair-dyadic-rationals-and-two-power-roots]]: any two of its elements lie in one
+    member of the chain.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B27.lean
+  declaration: Arche.Lessons.Sol.L8.B27.squarefree_and_prime_power_denominators
+  scope: (a) the rationals with squarefree denominator form a subgroup, equal to S_{1,M} with all m_p = 1, with
+    the two sample sums; (b) the prime power denominator set is not a subgroup.

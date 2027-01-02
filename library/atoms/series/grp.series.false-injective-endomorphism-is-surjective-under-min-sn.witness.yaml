@@ -16,3 +16,22 @@ source:
   last: 530
 refutes: grp.series.false-injective-endomorphism-is-surjective-under-min-sn
 references: []
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The witness has to satisfy Min-sn, and the argument is about the descending sequence of images, so the chain-condition notion is needed.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: To see that simplicity gives Min-sn, the reader needs what subnormal subgroups are.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The claim that $S$ has no subnormal subgroup other than $1$ and $S$ starts from $S$ being simple.
+- atom: grp.permutations.finitary-alternating-group
+  capability: read
+  reason: The group $S = \mathrm{FAlt}(\mathbb{N})$ and its even finitary permutations need the definition of that group.
+- atom: grp.permutations.finitary-alternating-group-simple
+  capability: apply
+  reason: That $S$ is simple is what supplies Min-sn.
+- atom: grp.permutations.finitary-sign
+  capability: apply
+  reason: The step that $f$ sends even permutations to even permutations uses the finitary sign.

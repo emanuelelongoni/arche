@@ -18,3 +18,25 @@ references:
 - grp.products.semidirect-abelian-iff
 - grp.products.semidirect-isomorphism-converse
 - lesson.grp.products.semidirect-product
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: It gives the groups $S_3 \rtimes_\varphi C_2$ and $S_3 \rtimes_\psi C_2$ whose isomorphism is exhibited.
+- atom: grp.products.equivalent-actions
+  capability: read
+  reason: The conclusion $\varphi \not\sim \psi$ uses this equivalence, under which the trivial action is equivalent only to itself.
+- atom: grp.products.inner-action-gives-direct-product
+  capability: apply
+  reason: This theorem supplies the isomorphism $(n, h) \mapsto (n\, t(h), h)$ from $S_3 \rtimes_\varphi C_2$ to $S_3 \times C_2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The codomain $S_3 \times C_2$ is the direct product whose pairs multiply componentwise.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The action $\varphi_c$ sends $c$ to conjugation by $\tau = (1\,2)$, which is an automorphism by this theorem.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Because $\tau$ is not central, conjugation by $\tau$ is not the identity, so $\varphi_c \ne \mathrm{id}$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The symmetric group $S_3$ supplies the transposition $\tau = (1\,2)$ with $\tau^2 = e$.

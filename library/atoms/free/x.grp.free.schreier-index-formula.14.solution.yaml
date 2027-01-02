@@ -34,6 +34,28 @@ references:
 - grp.free.residually-finite
 - tech.build-a-set-to-act-on
 - tech.extend-a-partial-permutation
+requires:
+- atom: grp.free.core-graph
+  capability: apply
+  reason: The construction starts from the core of $H$ and decides $g \notin H$ by asking whether $g$ is read along a closed walk at the base vertex.
+- atom: grp.free.folding
+  capability: apply
+  reason: The listed edges of the core of $H$ are obtained by the folding procedure.
+- atom: grp.free.finite-index-completion.proof-extend-partial-permutations
+  capability: apply
+  reason: The text follows the proof to add the walk reading $g$ and complete the finite folded graph.
+- atom: grp.free.labelled-graph
+  capability: apply
+  reason: It supplies the subgroup of a based graph by which $w \in K$ is equivalent to reading $w$ along a closed walk at the base vertex.
+- atom: grp.free.walks-in-folded-graphs
+  capability: apply
+  reason: Reading words in the completed folded graph lets the text identify fixed points of $\varphi(w)$ with closed walks at the base vertex.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: The map is defined on the free basis by $\varphi(x) = \rho_x^{-1}$.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The permutations are written in cycle form as $(1\,2)(3\,4)$ and $(2\,3)$.
 annotations:
   technique_note:
   - '[[tech.extend-a-partial-permutation]] (proposed with this lesson); [[tech.build-a-set-to-act-on]]:

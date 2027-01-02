@@ -18,6 +18,19 @@ references:
 - grp.order.lattice
 - grp.order.lattice.proof-order-to-operations-and-back
 - x.grp.order.lattice.08
+requires:
+- atom: grp.order.lattice
+  capability: apply
+  reason: It supplies the absorption law and statement 2, which makes $x\wedge y = x$ and $x\vee y = y$ coincide in a lattice and explains why they are opposite here.
+- atom: grp.order.poset
+  capability: apply
+  reason: The assertion that the two relations are partial orders uses the axioms of a partial order.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: The verification of the minimum uses the definition of a commutative operation.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The verification that the minimum is associative uses the definition of an associative operation.
 annotations:
   technique_note:
   - None from the registry. The solution tries the smallest set with two elements and the simplest operation

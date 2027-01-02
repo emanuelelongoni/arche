@@ -1,0 +1,33 @@
+id: fld.equation.resolvent
+kind: statement
+cluster: fld-equation
+status: draft
+title: What one expression asks the group
+gist: The values of an expression under all permutations of the roots are the roots of a polynomial over K, and
+  if the values are different, its factors show how the group moves the expression.
+body: |-
+  Let $K$ be a field, and let $f\in K[x]$ have the degree $n$, the leading coefficient $1$ and $n$ different roots $\alpha_1,\ldots,\alpha_n$ in its splitting field $L$. The group $G=\operatorname{Aut}(L/K)$ is regarded as a subgroup of $S_n$ by $\sigma(\alpha_i)=\alpha_{\sigma(i)}$.
+
+  For $P\in K[x_1,\ldots,x_n]$ and $\pi\in S_n$ let $\pi P$ be the polynomial that arises from $P$ if every $x_i$ is replaced by $x_{\pi(i)}$. Let $P_1,\ldots,P_k$ be the different polynomials among the $\pi P$. Then $k$ is the index of the subgroup $H=\{\pi\in S_n:\pi P=P\}$. Let $v_j=P_j(\alpha_1,\ldots,\alpha_n)$ and
+  $$r=(y-v_1)(y-v_2)\cdots(y-v_k) .$$
+
+  (a) The polynomial $r$ has its coefficients in $K$.
+
+  (b) If $\sigma P_j=P_j$ for all $\sigma\in G$, then $v_j\in K$. Conversely, if $v_j\in K$ and no other $v_i$ is equal to $v_j$, then $\sigma P_j=P_j$ for all $\sigma\in G$. In this case $G$ is contained in a conjugate of $H$.
+
+  (c) If $v_1,\ldots,v_k$ are different, the irreducible factors of $r$ over $K$ with the leading coefficient $1$ correspond to the orbits of $G$ on $\{P_1,\ldots,P_k\}$. The degree of the factor is the size of the orbit.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.equation.values
+  capability: read
+  reason: Values of expressions that the exchanges permute.
+- atom: fld.galois.group
+  capability: read
+  reason: The group of a polynomial.
+relations:
+- relation: generalises
+  target: fld.inverse-galois.resolvent
+  reason: The three pairings of four roots are the most famous case.

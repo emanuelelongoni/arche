@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The question starts with an equivalence relation $\sim$ on $X$ and its classes.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: It uses the quotient set $X/{\sim}$ and its projection $\pi$.
+- atom: grp.order.kernel-of-a-map
+  capability: read
+  reason: Both parts speak of a map whose kernel is exactly $\sim$, namely the relation given by $q(x)=q(y)$.

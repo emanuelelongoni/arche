@@ -37,3 +37,10 @@ requires:
 - atom: tech.compare-sizes-to-force-equality
   capability: apply
   reason: Identify the product set with G because it is a subset of the same finite size.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect2/CoprimeCriterion.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect2.CoprimeCriterion.coprime_criterion
+  scope: For a finite group G and normal subgroups H and K of coprime orders with product the order of G, both are
+    normal, HK = G and the intersection of H and K is trivial, which is the definition of an internal direct product.
+    As in the text, the order of the intersection divides two coprime numbers by the theorem of Lagrange, and the
+    product formula, imported from another certified file, shows that HK has as many elements as G.

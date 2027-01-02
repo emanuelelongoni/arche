@@ -1,0 +1,24 @@
+id: geo.table.caustic
+kind: statement
+cluster: geo-table
+status: draft
+title: What a reflected ray never forgets
+gist: The product of the signed distances of the foci from a ray does not change when the ray is reflected by the
+  ellipse.
+body: |-
+  Let $S$ be an ellipse with the foci $F_1,F_2$ and different half axes. Let $L$ be a line through a point $P$ of $S$, and let $L'$ be the mirror image of $L$ in the tangent of $S$ at $P$. Then
+  $$k(L')=k(L).$$
+
+  So if a ball runs inside $S$ and is reflected at each point where it meets $S$, all lines of its path have the same number $k$. If $k>0$, all of them touch one ellipse with the same foci. If $k<0$, all of them cross the segment between the foci. If $k=0$, each passes through a focus.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.table.focal-product
+  capability: read
+  reason: It defines the product and says what it means.
+relations:
+- relation: generalises
+  target: geo.conics.reflection
+  reason: The product zero is the case of a ray through a focus.

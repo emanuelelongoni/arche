@@ -1,0 +1,59 @@
+id: ring.over.point-above.proof
+kind: proof
+cluster: ring-over
+status: draft
+title: If one were missed, one would be in the ideal
+gist: The determinant trick turns a missing point into the equation 1 = a with a in the maximal ideal.
+body: '*The idea*
+
+
+  A point that is missed would mean that the equations of the point have no solution in the larger ring. The determinant
+  trick carries this contradiction down to the small ring.
+
+
+  *The argument*
+
+
+  *Step 1.* $\mathfrak mB\ne B$. Suppose $\mathfrak mB=B$. By part (b) of [[ring.comm.determinant-trick]] with $M=B$
+  there is $a\in\mathfrak m$ with $(1-a)B=0$. As $1\in B$, we get $1=a\in\mathfrak m$, a contradiction.
+
+
+  *Step 2.* Part (a) holds. The ring $B/\mathfrak mB$ is not $0$, and it is a vector space of finite dimension over
+  the field $A/\mathfrak m$. Among its ideals different from the whole ring choose one of the largest dimension.
+  It is maximal. Let $\mathfrak n$ be the ideal of $B$ that belongs to it. Then $\mathfrak n\cap A$ contains $\mathfrak
+  m$ and not $1$, so it is $\mathfrak m$.
+
+
+  *Step 3.* Part (b) holds. Let $\mathfrak n_1,\ldots,\mathfrak n_r$ be different maximal ideals of $B$ above $\mathfrak
+  m$. Two different maximal ideals have the sum $B$. By [[ring.crt.family]] the map $B\to B/\mathfrak n_1\times\cdots\times
+  B/\mathfrak n_r$ is surjective, and it sends $\mathfrak mB$ to $0$. So a space over $A/\mathfrak m$ that is spanned
+  by $n$ elements is mapped onto a space of dimension at least $r$. So $r\le n$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/integral.yaml
+  original: true
+references: []
+proves: ring.over.point-above
+requires:
+- atom: ring.comm.determinant-trick
+  capability: apply
+  reason: Turn B = mB into an equation in A.
+- atom: ring.crt.family
+  capability: apply
+  reason: Solve congruences modulo different maximal ideals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\mathfrak mB\ne B$.
+  title: The ideal stays proper
+- id: s2
+  output: Part (a) holds.
+  title: A maximal ideal above
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Not too many

@@ -28,6 +28,14 @@ source:
   original: true
 references: []
 proves: nt.modular.korselt
+techniques:
+- atom: tech.argue-one-prime-at-a-time
+  citation: If $n$ is a product of different primes, $a^n\equiv a$ modulo $n$ holds as soon as it holds modulo each
+    prime $p$. There it holds because $p-1$ divides $n-1$.
+  distance: 1
+  span:
+  - s3
+  - s4
 requires:
 - atom: grp.foundations.units-mod-prime-cyclic
   capability: apply

@@ -17,15 +17,41 @@ source:
 solves: x.grp.products.homs-and-automorphisms-of-products.16
 techniques:
 - atom: tech.compare-sizes-to-force-equality
-  citation: '[[tech.compare-sizes-to-force-equality]]: the image was shown to be all of $S_4$ by its order
-    alone.'
+  citation: '[[tech.compare-sizes-to-force-equality]]: the image was shown to be all of $S_4$ by its order alone.'
 references:
 - grp.homs.first-isomorphism
 - grp.linear.exceptional-isomorphisms
 - grp.linear.projective-groups
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.zoo.elementary-abelian-line-count
+  capability: apply
+  reason: The number of subgroups of order $3$ in $C_3\times C_3\cong\mathbb{F}_3^2$ is $(9-1)/(3-1)=4$.
+- atom: grp.zoo.elementary-abelian-subgroups-are-subspaces
+  capability: recognise
+  reason: The subgroups of order $3$ are the lines through $0$ in $\mathbb{F}_3^2$, spanned by the listed vectors.
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: Writing $Me_1=\lambda e_1$, $Me_2=\mu e_2$, and $M(e_1+e_2)=\nu(e_1+e_2)$ uses the action of an invertible matrix on $\mathbb{F}_3^2$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The action on the four subgroups defines the homomorphism $\rho:GL_2(\mathbb{F}_3)\to S_4$, whose kernel is computed.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem gives the size of the image as $48/2=24$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The order of the domain $GL_2(\mathbb{F}_3)$ is $48$, as used in the quotient count.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Since $24=|S_4|$, the image has the full order of the symmetric group $S_4$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]]: the image was shown to be all of $S_4$ by its order alone.'
   related_uses:
   - '[[grp.linear.projective-groups]]; [[grp.linear.exceptional-isomorphisms]]; Exercise 1 of this lesson.'
+lean:
+  path: lean/Arche/Lessons/Sol/First/B02.lean
+  declaration: Arche.Lessons.Sol.First.B02.linesOfF3Squared
+  scope: There are four subgroups of order three, the action of GL2(F3) on them has kernel plus and minus the identity
+    and is surjective onto S4, so the quotient by the kernel is S4.

@@ -27,10 +27,35 @@ references:
 - grp.sylow.order-p2q
 - grp.sylow.order-pq
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.solvable.p-groups-supersolvable
+  capability: apply
+  reason: When $p=q$ the group has order $p^2$, and in part (b) a quotient has a factor of order $p^2$; the theorem that $p$-groups are supersolvable covers those cases.
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The normal series with cyclic factors ending part (a), and the last step of part (b), are judged by the definition of a supersolvable group.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The congruence $n_q\equiv1\pmod q$ and the fact that $n_q\mid p$ are exactly what yields $n_q=1$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Once $n_q=1$, uniqueness makes the Sylow $q$-subgroup $Q$ normal.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The Sylow subgroup of order $q$, the quotient of order $p$, and the factor of order $q$ are cyclic because groups of prime order are cyclic.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both $G/Q$ and $G/S$ are quotient groups, so their group structure and orders are those supplied by the quotient construction.
+- atom: grp.solvable.supersolvable-closure
+  capability: apply
+  reason: Since $S$ is cyclic and normal and $G/S$ is supersolvable, part 4 of the closure theorem gives that $G$ is supersolvable.
+- atom: grp.solvable.eg-a4-not-supersolvable
+  capability: apply
+  reason: In part (c), $A_4$ has the normal Sylow $2$-subgroup $V_4$ and is not supersolvable.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]].'
   related_uses:
-  - The count $n_q = 1$ in (a) is the first step of [[grp.sylow.order-pq]], and of Proof A of the tower
+  - The count $n_q = 1$ in (a) is the first step of [[grp.sylow.order-pq]], and of the exchange proof of the tower
     theorem in the form "a subgroup of index the smallest prime is normal". The role of "cyclic" in (b)
     is the role it plays in part 4 of the closure theorem against [[grp.solvable.false-supersolvable-closed-under-extensions]].

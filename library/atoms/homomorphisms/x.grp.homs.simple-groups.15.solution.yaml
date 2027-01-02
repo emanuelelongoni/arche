@@ -40,6 +40,37 @@ references:
 - grp.sylow.p-core
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.define-the-smallest-such-object
+requires:
+- atom: grp.homs.extension-closed-class
+  capability: apply
+  reason: The proof uses (i) for $A/A$ and $f(O)$, (ii) for $A/A$, and (iii) for $K$ with the quotient $K/O$.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: In part (b), an automorphism $f$ sends $O$ to the normal subgroup $f(O)$ and is injective on it.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: The product $N_1N_2$ of two normal subgroups is normal, and the same fact is used inductively for $N_1N_2\cdots N_r$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Parts 1 and 5 write a normal subgroup of $G/O$ as $K/O$ with $K$ normal and containing $O$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: It defines normality by the condition that every conjugate $g h g^{-1}$ lies in the subgroup, which is the condition verified for $f(O)$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotients $A/A$, $G/O$ and $K/O$ are used as groups throughout the three parts.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: '$S_4$ has normal subgroups of orders $1,4,12,24$, so the largest of $2$-power order is $V_4$.'
+- atom: grp.cosets.eg-conjugate-subgroups-s3-d4
+  capability: apply
+  reason: In $S_3$ the three order-two subgroups are conjugate, so no subgroup of order $2$ is normal and only the trivial subgroup has $2$-power order.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: Since $D_4$ has order $8$, the whole group itself is the required normal $2$-subgroup $O$.
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: The only normal subgroups of $A_5$ are the trivial group and $A_5$, so $A_5$ is simple and $O$ is trivial.
 annotations:
   technique_note:
   - '[[tech.define-the-smallest-such-object]], in its "largest inside" form: $O$ is the largest normal

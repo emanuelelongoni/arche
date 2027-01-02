@@ -28,6 +28,28 @@ references:
 - grp.linear.order-of-gl
 - grp.zoo.sl2-f3
 - tech.rule-out-a-complement-by-element-orders
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It supplies the order $(9 - 1)(9 - 3) = 48$ of $GL_2(\mathbb{F}_3)$ used with the determinant kernel to get $|G| = 24$.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: It supplies that the determinant maps $GL_2(\mathbb{F}_3)$ onto $\mathbb{F}_3^\ast$ of order $2$ with kernel $SL_2(\mathbb{F}_3)$.
+- atom: grp.zoo.two-by-two-normal-form
+  capability: apply
+  reason: The analysis of $A^2 = I$ for $A \in G$ with $A \ne \pm I$ uses the description of a non-scalar $2 \times 2$ matrix to force $\det A = -1$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It gives $G/N$ as a subgroup of $S_4$ of order $12$ from the kernel $N$ of the action on the four lines.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: An index-$2$ subgroup of $S_4$ contains every square, hence contains $c = (c^2)^2$ for every $3$-cycle and $(1\,3)(2\,4) = (1\,2\,3\,4)^2$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It states that $A_4$ consists of $e$, the eight $3$-cycles and the three double transpositions, the twelve elements just found.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: It gives that a complement $K$ would be isomorphic to $G/N \cong A_4$.
 annotations:
   technique_note:
   - '[[tech.rule-out-a-complement-by-element-orders]].'

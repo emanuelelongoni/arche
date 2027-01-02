@@ -1,0 +1,28 @@
+id: comb.chains.generating-tuples
+kind: statement
+cluster: comb-chains
+status: draft
+title: How many lists of k elements generate a group?
+gist: The number of k-tuples that generate a finite group is a sum over its subgroups, with the Möbius function
+  of the lattice of subgroups as weight and powers of their orders.
+body: |-
+  Let $G$ be a finite group and $k\ge0$. For a subgroup $H$ of $G$ let $\varphi_k(H)$ be the number of lists $(h_1,\ldots,h_k)$ in $H^k$ whose members generate $H$. Order the subgroups of $G$ by inclusion.
+
+  (a) (P. Hall) $\displaystyle\varphi_k(G)=\sum_{H\le G}\mu(H,G)\,|H|^k$.
+
+  (b) If $H\ne G$ is not an intersection of maximal subgroups of $G$, then $\mu(H,G)=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.mobius
+  capability: read
+  reason: The Möbius function is taken in the lattice of subgroups.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: A list of elements generates a subgroup.
+relations:
+- relation: illuminates
+  target: comb.order.mobius
+  reason: An order with weights other than 1, 0 and -1 that comes from another subject.

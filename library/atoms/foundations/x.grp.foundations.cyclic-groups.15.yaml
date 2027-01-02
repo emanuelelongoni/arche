@@ -13,3 +13,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Parts (a) and (c) ask for a group isomorphic to one of its proper subgroups, so the meaning of an isomorphism is required.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: All three parts speak of proper subgroups, so the definition of a subgroup is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (c) requires the chosen group to be not cyclic.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (b) restricts to finite groups, whose order is the relevant size.

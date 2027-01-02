@@ -19,3 +19,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The opening says that $x$ and $y$ generate the group $\mathrm{Dic}_3$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part (b) asks for the Sylow $2$-subgroups of the group of order $12$.

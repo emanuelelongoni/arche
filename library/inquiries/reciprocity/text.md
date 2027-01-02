@@ -598,7 +598,7 @@ $(x^3)^{2k+1} = x^{6k+3} = x^{2(p-1)} \cdot x$, for $2(p - 1) = 6k + 2$. By Ferm
 Among the primes that leave $1$, those that divide a value begin with $31, 43, 109, 127, 157$. All others up to $157$ fail. Sort them by their remainders on division by $7$, by $9$ or by any small number: allowed and forbidden ones stand in the same columns.
 :::
 
-*On trust:* there is no such list, however large the divisor. Gauss knew the rule that takes its place. A prime $p$ that leaves $1$ on division by $3$ divides some $x^3 - 2$ exactly if $p = u^2 + 27v^2$ with whole numbers $u$ and $v$. Indeed $31 = 4 + 27$, $43 = 16 + 27$, $109 = 1 + 108$ and $127 = 100 + 27$. That is a law too, but one of another kind.
+[There is no such list](A:nt.dedekind-zeta.no-list), however large the divisor. Gauss knew the rule that takes its place. A prime $p$ that leaves $1$ on division by $3$ [divides some $x^3 - 2$](A:nt.finite-equations.two-is-a-cube) exactly if $p = u^2 + 27v^2$ with whole numbers $u$ and $v$. Indeed $31 = 4 + 27$, $43 = 16 + 27$, $109 = 1 + 108$ and $127 = 100 + 27$. That is a law too, but one of another kind.
 
 What is the difference? If the zeros of a polynomial are made of corners of some polygon, a prime moves them as it moves the corners, and for that only its remainder counts. The zeros of $x^3 - 2$ are not made of corners. The symmetries of the corners can be exchanged, for to multiply by $a$ and then by $b$ is the same as first by $b$ and then by $a$. The symmetries of the three zeros of $x^3 - 2$ are all the shuffles of three things, and with these the order matters.
 

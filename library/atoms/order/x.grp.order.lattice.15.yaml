@@ -16,3 +16,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The definition of a complement uses the meet and join operations of a lattice.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The statement of a complement refers to a least element $0$ and a greatest element $1$.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The subgroups of $S_3$ and $V_4$ are viewed in $\operatorname{Sub}(S_3)$ and $\operatorname{Sub}(V_4)$ with inclusion and lattice operations.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The notation $S_3$ and the transposition $(1\,2)$ in $T_{12}$ refer to the symmetric group of degree $3$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The notation $V_4=\lbrace e,a,b,ab\rbrace$ and the subgroup $\langle a\rangle$ use the Klein four-group and its multiplication.

@@ -248,7 +248,7 @@ theorem recognizeCentral (size : Nat.card G = 16) (w x y : G)
     simp
 
 -- Step 2: abelian-subgroup. Specialize the inherited centralizer proof to p = 2.
-/-- grp.pgroups.order-16-without-element-of-order-8.proof-act-on-an-abelian-subgroup-of-index-2. Conjugation on the three nonidentity elements of N. -/
+/-- grp.pgroups.order-16-without-element-of-order-8.proof-act-on-an-abelian-subgroup-of-index-2. Conjugation on the nonidentity elements of N. There are three of them if N has four elements, as in the use below. -/
 def permute (N : Subgroup G) [N.Normal] : G →* Equiv.Perm {x : N // x ≠ 1} where
   toFun g := Equiv.Perm.subtypePerm (MulAut.conjNormal (H := N) g).toEquiv
     (p := fun x => x ≠ 1) (fun x => by

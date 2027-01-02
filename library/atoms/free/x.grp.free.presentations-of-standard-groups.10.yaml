@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group $W$ is defined by the presentation with generators $s_1,s_2,s_3$ and five relators.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The values $\pi(s_i)=(i\,i{+}1)$ in $S_4$ are written in cycle notation.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Parts (a)–(c) ask for a homomorphism, its kernel and elements in that kernel.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) asks for an element of infinite order in the kernel.

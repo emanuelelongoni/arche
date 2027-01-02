@@ -29,6 +29,22 @@ references:
 - grp.zoo.s4
 - tech.identify-a-quotient-by-a-surjection
 - tech.identify-by-a-faithful-action-and-order
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: The opening paragraph verifies the two laws for the rule sending a splitting to its image under a permutation of its four points.
+- atom: grp.actions.two-forms-agree
+  capability: apply
+  reason: The cited proposition turns the verified action into the homomorphism whose kernel and image are being determined.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: The permutations fixing every splitting, and only those, are thereby identified as the kernel of the homomorphism.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The four listed permutations forming $V$ are the normal four-group of $S_4$, and its elements send $1$ to the four different points.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem gives $S_4/V$ of order $24/4=6$ and identifies the image with it.
 annotations:
   technique_note:
   - '[[tech.identify-a-quotient-by-a-surjection]], [[tech.identify-by-a-faithful-action-and-order]].'

@@ -51,8 +51,12 @@ annotations:
 requires:
 - atom: grp.nilpotent.stability-group-properties
   capability: apply
-  reason: Stabilising the two-step chain means fixing the normal term elementwise and each coset of it
-    setwise.
+  reason: Stabilising the two-step chain means fixing the normal term elementwise and each coset of it setwise.
 - atom: grp.homs.characteristic-subgroup
   capability: apply
   reason: The centre of the normal term is invariant under conjugation by the ambient group.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentStabilityGroups1/Two.lean
+  declaration: Arche.Lessons.Astra.NilpotentStabilityGroups1.Two.certificate
+  scope: All parts for arbitrary normal N. Includes the quotient action on the centre, the pointwise crossed homomorphism
+    group, both displacement formulas and the ordinary Hom isomorphism for central N.

@@ -13,3 +13,10 @@ source:
 references:
 - grp.order.disjoint-and-ordinal-sum
 - grp.order.false-bounded-pairs-have-suprema
+requires:
+- atom: grp.order.disjoint-and-ordinal-sum
+  capability: read
+  reason: This definition builds $P$ as the ordinal sum of the natural numbers with a two-element antichain.
+- atom: grp.foundations.meet-and-join
+  capability: read
+  reason: The definitions of meet and join show that the pair $a$, $b$ has neither while every other pair does.

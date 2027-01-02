@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof B of part 1: multiply $H$ by the lower series.**
+  **Proof of part 1: multiply $H$ by the lower series.**
 
   *Idea.* The same computation with the lower series, read from the top: $\gamma_i$ is central modulo $\gamma_{i+1}$.
 
@@ -37,11 +37,16 @@ annotations:
 requires:
 - atom: grp.nilpotent.lower-central-series-properties
   capability: apply
-  reason: Each lower term is normal and central modulo its successor, giving the normality steps after
-    multiplication by H.
+  reason: Each lower term is normal and central modulo its successor, giving the normality steps after multiplication
+    by H.
 - atom: grp.nilpotent.nilpotent-group
   capability: apply
   reason: The lower series starts at G and becomes trivial after the class index.
 - atom: grp.cosets.subgroup-times-normal
   capability: apply
   reason: Multiplying by the normal lower terms gives subgroups even when H is not normal.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentNormaliserCondition1/Chains.lean
+  declaration: Arche.Lessons.Astra.NilpotentNormaliserCondition1.Chains.lower
+  scope: Lower product chain through the class number of steps and subnormality. The lower series starts at zero
+    in Mathlib.

@@ -21,10 +21,35 @@ references:
 - grp.sylow.p-core
 - grp.sylow.product-with-normal-p-subgroup
 - tech.multiply-by-a-normal-subgroup
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: It fixes what it means for $\langle a\rangle$ and $H\langle a\rangle$ to be $p$-subgroups.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The first sentence uses that $\langle a\rangle$ has the order of $a$.
+- atom: grp.sylow.product-with-normal-p-subgroup
+  capability: apply
+  reason: With $N=H$ and $T=\langle a\rangle$, the proposition makes $H\langle a\rangle$ a $p$-subgroup and identifies it as the generated subgroup.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The equivalence between a subgroup containing $\langle a\rangle$ and containing $a$ is the defining property used to identify the generated subgroup.
+- atom: grp.cosets.normality-is-relative
+  capability: apply
+  reason: It allows $H$, normal in $G$, to be treated as normal in the intermediate subgroup $H\langle a\rangle$ before the quotient is formed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof forms the quotient $H\langle a\rangle/H$ and views it inside $G/H$, so the quotient-group construction is required.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: It identifies the order of $H\langle a\rangle/H$ with the order of the coset $aH$ and gives that this order divides the order of $a$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem supplies the final formula for the order of $H\langle a\rangle$ from the order of its subgroup $H$.
 annotations:
   technique_note:
   - '[[tech.multiply-by-a-normal-subgroup]].'
   related_uses:
-  - '[[grp.sylow.p-core]] (a), where the $p$-subgroup multiplied in is a whole Sylow subgroup; Proof B
+  - '[[grp.sylow.p-core]] (a), where the $p$-subgroup multiplied in is a whole Sylow subgroup; the absorbing proof
     of [[grp.sylow.normal-sylow-index]], where the element pulled back from the quotient is absorbed in
     the same way.'

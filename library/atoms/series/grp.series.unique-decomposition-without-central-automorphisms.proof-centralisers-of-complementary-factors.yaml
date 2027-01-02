@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof B of the uniqueness theorem (part 1): each factor is the centraliser of its complement.**
+  **Proof of the uniqueness theorem (part 1): each factor is the centraliser of its complement.**
 
   *Idea.* In a group with trivial centre, a direct factor $K$ is recovered from its complement $M$ as the centraliser $C_G(M)$. The components of an element of $K$ in any other decomposition $A \times B$ still commute with $M$, so they lie in $K$. Hence $K$ splits along $A \times B$, and an indecomposable $K$ falls entirely into $A$ or into $B$.
 
@@ -67,5 +67,10 @@ requires:
   reason: Eliminate a nontrivial direct complement in an indecomposable factor.
 - atom: grp.cosets.dedekind-law
   capability: apply
-  reason: Intersect the product of the given factor and its complement with the Remak factor that contains
-    it.
+  reason: Intersect the product of the given factor and its complement with the Remak factor that contains it.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesKrullRemakSchmidt2/Centreless.lean
+  declaration: Arche.Lessons.Astra.SeriesKrullRemakSchmidt2.Centreless.certificate
+  scope: With trivial centre, recover K as the centraliser of M, split K along A and B, and prove factor membership
+    and equality of Remak sets. Arbitrary index types work since an element in every complement centralises all
+    generators.

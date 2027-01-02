@@ -25,17 +25,47 @@ references:
 - grp.nilpotent.finite-characterisation
 - tech.drop-a-hypothesis
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The decisive point is that the criterion for an internal direct product applies to two normal subgroups, not merely to the sets $G[m]$ and $G[n]$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The witness $G[2]$ is shown not to be a subgroup, and the closure step passing from $bc=b'c'$ to $b'^{-1}b=c'c^{-1}$ uses the subgroup test.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The witness uses $G=S_3$ with its elements of orders $1$, $2$ and $3$, its transpositions and $3$-cycles, and its non-abelian multiplication.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The witness is followed through $g^{-2}\cdot g^{3}$ and $g^6=e$ for every element, which uses the laws of integer powers.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The asserted correctness of the opening choice of coefficients for coprime $m$ and $n$ rests on Bézout's identity furnished by Euclid's algorithm.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The observation that a product of a group of order $2$ and a group of order $3$ would be abelian begins with the cyclicity of groups of prime order.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The cyclicity of the two factors of prime order makes them abelian, so their product is abelian.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The final comparison is with an external product of a group of order $2$ and a group of order $3$.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]], [[tech.search-the-small-groups-first]].'
   related_uses:
-  - The statement becomes true for a finite group in which each set $G_p$ of elements of $p$-power order
-    is a subgroup, by Exercise 15 and one more step. Exercise 15 makes $G$ the internal direct product
-    of the $G_p$, with elements of different $G_p$ commuting. Write $g = \prod_p g_p$ with $g_p \in G_p$;
-    then $g^m = \prod_p g_p^m$ with $g_p^m \in G_p$, so by uniqueness $g^m = e$ exactly when every $g_p^m
-    = e$. For $p$ dividing $m$ this always holds, since the order of $g_p$ is a power of $p$ dividing
-    $mn$ and $p \nmid n$; for $p$ not dividing $m$ it holds only when $g_p = e$. So $G[m]$ is the product
-    of the $G_p$ with $p \mid m$, and likewise $G[n]$ is the product of the $G_p$ with $p \mid n$ (every
-    $G_p$ with $p \nmid mn$ is trivial). These are normal subgroups meeting only in $e$ whose product
-    is $G$, so $G \cong G[m] \times G[n]$. Such groups are the finite nilpotent groups ([[grp.nilpotent.finite-characterisation]]).
-    The same failure of closure is the false statement [[grp.abelian.false-primary-parts-nonabelian]].
+  - The statement becomes true for a finite group in which each set $G_p$ of elements of $p$-power order is a subgroup,
+    by Exercise 15 and one more step. Exercise 15 makes $G$ the internal direct product of the $G_p$, with elements
+    of different $G_p$ commuting. Write $g = \prod_p g_p$ with $g_p \in G_p$; then $g^m = \prod_p g_p^m$ with $g_p^m
+    \in G_p$, so by uniqueness $g^m = e$ exactly when every $g_p^m = e$. For $p$ dividing $m$ this always holds,
+    since the order of $g_p$ is a power of $p$ dividing $mn$ and $p \nmid n$; for $p$ not dividing $m$ it holds
+    only when $g_p = e$. So $G[m]$ is the product of the $G_p$ with $p \mid m$, and likewise $G[n]$ is the product
+    of the $G_p$ with $p \mid n$ (every $G_p$ with $p \nmid mn$ is trivial). These are normal subgroups meeting
+    only in $e$ whose product is $G$, so $G \cong G[m] \times G[n]$. Such groups are the finite nilpotent groups
+    ([[grp.nilpotent.finite-characterisation]]). The same failure of closure is the false statement [[grp.abelian.false-primary-parts-nonabelian]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B2.lean
+  declaration: Arche.Lessons.Sol.L4.B2.primary_06
+  scope: 'Steps 1 to 4 in every group, and the S3 witness: the orders, the sets G[2] and G[3], G[2] not a subgroup,
+    how often each element arises as a product, and S3 not isomorphic to a product of groups of orders 2 and 3.
+    The closing remarks on closure and the abelian theorem are left out.'

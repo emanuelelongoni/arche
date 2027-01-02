@@ -24,15 +24,15 @@ export interface Treatise {
   title: string;
   question: string;
   subject: string;
-  /** The treatise of the plan, and its tree. */
+  /** What the plan calls it, which may differ from the name of its file. */
   plan: string;
   tree: string;
   opening: string;
   sections: Section[];
-  /** What a reader must know, how many places are taken on trust, and how many theorems stand behind the page. */
+  /** What a reader must know. No page shows it: it is for what recommends pages. */
   needs: string;
-  trust: number;
-  theorems: number;
+  /** Links explicitly cited in the author’s statement of prerequisites. */
+  readings: string[];
 }
 
 const DIR = path.join(ROOT, "library/treatises");
@@ -41,7 +41,7 @@ const ARCS = path.join(ROOT, "library/arcs");
 const ATLAS = path.join(ROOT, "library/atlas");
 const NAMESPACE = /^Arche\.(Developments\.Treatises|Lessons\.Astra\.\w+)\./;
 const marked = new Marked({ gfm: true });
-export const SIGN = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10M2.5 6h8.5"/></svg>';
+const SIGN = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10M2.5 6h8.5"/></svg>';
 
 /** Quotation marks and apostrophes, outside the mathematics. */
 const quote = (s: string) =>
@@ -73,8 +73,11 @@ export function arcs(): Map<string, Treatise> {
 export function turns(): Map<string, Treatise> {
   return (g.__archeTurns ??= new Map(turnNames().map((n) => [n, read(ATLAS, n)])));
 }
-/** The written treatise of a treatise of the plan. */
-export const written = (planned: string): Treatise | undefined => [...treatises().values()].find((t) => t.plan === planned);
+/** The written text of a treatise, an arc or a turn of the plan. Its address has the name of its file, which may differ. */
+const by = (all: () => Map<string, Treatise>) => (planned: string): Treatise | undefined => [...all().values()].find((t) => t.plan === planned);
+export const written = by(treatises);
+export const writtenArc = by(arcs);
+export const writtenTurn = by(turns);
 
 function read(dir: string, name: string): Treatise {
   const [, head, text] = /^---\n([^]*?)\n---\n([^]*)$/.exec(readFileSync(path.join(dir, `${name}.md`), "utf8"))!;
@@ -87,7 +90,6 @@ function read(dir: string, name: string): Treatise {
   if (!tree && !arc && !turn) throw new Error(`${name}: the plan has no ${meta.turn ?? meta.arc ?? meta.treatise ?? meta.tree}`);
   const inquiries = tree?.treatises.find((s) => s.id === meta.treatise)?.inquiries ?? [];
   let notes = 0;
-  let trust = 0;
   let signs = 0;
   const boxes: string[] = [];
 
@@ -98,9 +100,8 @@ function read(dir: string, name: string): Treatise {
     if (!c.theorems.length) return "";
     const id = `lean-${++signs}`;
     const says = c.says.replace(/^(Status: proved[^.]*\.|Certified( in part)?[.:,]?( for psi:)?) */, "");
-    const tell = signs === 1 ? '<small class="tell">checked by Lean</small>' : "";
     return (
-      `<button type="button" class="cert" aria-expanded="false" aria-controls="${id}" aria-label="What Lean has checked here">${SIGN}</button>${tell}` +
+      `<button type="button" class="cert" aria-expanded="false" aria-controls="${id}" aria-label="What Lean has checked here">${SIGN}</button>` +
       `<!--note ${boxes.push(`<div class="lean" id="${id}" hidden><p>Checked by Lean: ${escapeHtml(says)}</p><p><code>${c.theorems.map((t) => t.replace(NAMESPACE, "")).join(", ")}</code></p></div>`) - 1}-->`
     );
   };
@@ -114,7 +115,6 @@ function read(dir: string, name: string): Treatise {
         return `](/read/${id})`;
       })
       .replace(/\{T(0?):([^}]*)\}/g, (_, none: string, t: string) => {
-        trust++;
         if (none) return `<span class="trust"><b>On trust.</b> ${t}</span>`;
         const mark = `T${++notes}`;
         const s = sign(mark);
@@ -167,12 +167,11 @@ function read(dir: string, name: string): Treatise {
     title: meta.title,
     question: meta.question,
     subject: meta.subject,
-    plan: meta.treatise ?? "",
+    plan: meta.treatise ?? meta.arc ?? meta.turn ?? "",
     tree: tree?.id ?? "",
     opening: first,
     sections,
     needs: md(meta.needs.trim()),
-    trust,
-    theorems: new Set(certificates.flatMap((c) => c.theorems)).size,
+    readings: [...meta.needs.matchAll(/\]\(R:([^)]+)\)/g)].map((m) => m[1]),
   };
 }

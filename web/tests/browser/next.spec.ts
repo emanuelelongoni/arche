@@ -105,14 +105,14 @@ test("what the reader says about themselves counts, and so does what they want t
   const second = await first.getAttribute("href");
   await page.locator("[data-first]").getByRole("button", { name: "Not this week" }).click();
   await expect(first).not.toHaveAttribute("href", second!);
-  await page.getByRole("link", { name: "a path to it" }).click();
+  await page.getByRole("link", { name: "Choose another goal" }).click();
   await page.getByText("All goals: ideas").click();
   await page.getByRole("button", { name: "Sylow subgroups", exact: true }).click();
   await page.getByRole("link", { name: "What to do now" }).click();
   await expect(page.locator("[data-first] .why")).toContainText("It is on the way to");
   // Each thing said carries its time.
   const said = await page.evaluate(() => JSON.parse(localStorage.getItem("arche-next")!) as { set: Record<string, number> });
-  expect(Object.keys(said.set).sort()).toEqual(["far", "goal", "later", "says", "scope"]);
+  expect(Object.keys(said.set).sort()).toEqual(["far", "goal", "later", "says", "scope", "stretch"]);
 });
 
 for (const width of [1280, 390])
@@ -125,7 +125,7 @@ for (const width of [1280, 390])
     await expect(offers).toHaveCount(4);
     // What one knows from elsewhere changes the offers.
     const before = await offers.allTextContents();
-    await page.getByRole("checkbox", { name: "Philosophy" }).check();
+    await page.getByRole("checkbox", { name: "Programming" }).check();
     await expect.poll(() => offers.allTextContents()).not.toEqual(before);
     await page.getByText("All goals: ideas").click();
     await page.getByRole("button", { name: "Filling the gaps" }).click();
@@ -148,10 +148,64 @@ for (const width of [1280, 390])
     const next = await now.getByRole("link").first().getAttribute("href");
     await page.getByRole("link", { name: "What to do now" }).click();
     await page.getByRole("button", { name: "Propose something without questions" }).click();
-    await expect(page.locator('.path[data-short] [data-state="now"] a')).toHaveAttribute("href", next!);
+    await expect(page.locator('.weeks__steps [data-state="now"] a')).toHaveAttribute("href", next!);
+    await expect(page.locator(".weeks__parts > li").first()).toContainText("First");
     await expect(page.locator("[data-first] .next__title")).toHaveAttribute("href", next!);
     expect(errors).toEqual([]);
   });
+
+for (const width of [1280, 390])
+  test(`from scratch: a goal for the next weeks at once, in parts, and progress in it (${width})`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/next");
+    await page.getByRole("button", { name: "Begin from scratch" }).click();
+    const weeks = page.getByRole("region", { name: "Your goal for the next weeks" });
+    await expect(weeks.locator(".weeks__parts > li")).toHaveCount(4);
+    for (const role of ["Mainly, in", "Further on from there, in", "Close to it, in", "Far from it, in"]) await expect(weeks.getByText(role)).toHaveCount(1);
+    await expect(weeks.getByText(/^0 of \d+ readings done/)).toBeVisible();
+    // No questions first, and what comes now is a reading of the goal.
+    await expect(page.locator('.next__plan [data-kind="assess"]')).toHaveCount(0);
+    const now = weeks.locator('.weeks__steps [data-state="now"] a');
+    expect(await page.locator("[data-first] .next__title").getAttribute("href")).toBe(await now.getAttribute("href"));
+    // The goal stays while one goes on in it.
+    const parts = await weeks.locator(".weeks__parts h3").allTextContents();
+    await page.locator("[data-first]").getByRole("button", { name: "I know this" }).click();
+    await expect(weeks.getByText(/^1 of \d+ readings done/)).toBeVisible();
+    await page.reload();
+    await expect(weeks.getByText(/^1 of \d+ readings done/)).toBeVisible();
+    expect(await weeks.locator(".weeks__parts h3").allTextContents()).toEqual(parts);
+    // A part that one does not want makes room for another.
+    await weeks.locator(".weeks__parts > li").last().locator("summary").click();
+    await weeks.getByRole("button", { name: "Something else in its place" }).click();
+    await expect.poll(() => weeks.locator(".weeks__parts h3").allTextContents()).not.toContain(parts.at(-1));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    expect(errors).toEqual([]);
+  });
+
+test("when the goal of the weeks is reached one is asked what has stayed, and may go on", async ({ page }) => {
+  await page.goto("/next");
+  await page.getByLabel("What to study from scratch").selectOption({ label: "Topology" });
+  await page.getByRole("button", { name: "Begin from scratch" }).click();
+  await expect(page.locator(".weeks")).toContainText("On the way to");
+  // All of it is there, and something of it was read here.
+  await page.evaluate(async () => {
+    const s = JSON.parse(localStorage.getItem("arche-next")!);
+    const at = Date.now();
+    for (const p of s.stretch.parts) for (const id of p.read) s.says[id] = { has: true, at };
+    localStorage.setItem("arche-next", JSON.stringify(s));
+    const { readings } = (await (await fetch("/next/data")).json()) as { readings: { id: string; questions: { id: string }[] }[] };
+    const drill = readings.find((r) => r.id === s.stretch.parts[0].read[0])!.questions[0].id;
+    localStorage.setItem("arche-drills", JSON.stringify({ v: 1, piles: {}, met: {}, log: [{ drill, result: "right", given: 0, at }] }));
+  });
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "You have done what these weeks were for" })).toBeVisible();
+  await expect(page.locator('.next__plan [data-kind="assess"]')).toContainText("What of it has stayed?");
+  await page.getByRole("button", { name: "What comes now?" }).click();
+  await expect(page.getByRole("heading", { name: "Your goal for the next weeks" })).toBeVisible();
+  await expect(page.locator(".weeks").getByText(/^0 of \d+ readings done/)).toBeVisible();
+});
 
 test("a goal can be said in one's own words", async ({ page }) => {
   await page.goto("/next/path");
@@ -326,7 +380,7 @@ test("a visitor sees the proofs as they are listed, each with what one needs to 
   await expect(needs.first()).toContainText("To follow it you need");
   // A tool opens beside the page, and the proof stays as it is.
   await needs.first().getByRole("link").first().click();
-  await expect(page.locator("dialog.sheet .sheet__body")).not.toBeEmpty();
+  await expect(page.locator(".sheet .sheet__body")).not.toBeEmpty();
   await expect(page.locator(".route").first()).not.toHaveAttribute("open", "");
 });
 
@@ -336,4 +390,45 @@ test("somebody signed in of whom little is known sees what a visitor sees", asyn
   await page.goto("/atom/grp.sylow.containment", { waitUntil: "networkidle" });
   expect(await proofs(page)).toEqual([enlarge, fixedCoset]);
   await expect(page.locator(".route__ready")).toHaveCount(0);
+});
+
+test("a reading goes into the reader's own calendar", async ({ page }) => {
+  await before(page, [], { ended: Date.now(), began: Date.now() });
+  const first = page.locator("[data-first]");
+  await first.getByRole("button", { name: "Add to my calendar" }).click();
+  await first.getByLabel("When?").fill("2027-01-04T18:30");
+  const href = await first.locator(".next__title").getAttribute("href");
+  const google = new URL((await first.getByRole("link", { name: "Google Calendar" }).getAttribute("href"))!);
+  expect(google.searchParams.get("details")).toContain(href!);
+  const file = page.waitForEvent("download");
+  await first.getByRole("link", { name: "Calendar file" }).click();
+  const text = readFileSync(await (await file).path(), "utf8");
+  expect(text).toContain("BEGIN:VEVENT");
+  expect(text).toContain(`DTSTART:${google.searchParams.get("dates")!.split("/")[0]}`);
+  await first.getByLabel("When?").fill("");
+  await expect(first.getByRole("link", { name: "Calendar file" })).toHaveCount(0);
+});
+
+test("an entry of the library can be the goal: the readings that lead there first, and then the entries themselves", async ({ page }) => {
+  // Readings stand before it, and none shows it.
+  const { id, end, readings } = await page.goto("/next").then(() =>
+    page.evaluate(async () => {
+      const { items } = (await (await fetch("/views/data/is-a-case-of")).json()) as { items: { id: string }[] };
+      const { readings } = (await (await fetch("/next/data")).json()) as { readings: { id: string; title: string }[] };
+      for (const { id } of items) {
+        const end = (await (await fetch(`/next/to/${id}`)).json()) as { on: number[]; last: { id: string }[] };
+        if (end.on.length && end.last.length) return { id, end, readings };
+      }
+      throw new Error("There is no such entry.");
+    }),
+  );
+  expect((await page.request.get("/next/to/no.such.entry")).status()).toBe(404);
+  const about = { far: {}, focus: ["groups"], began: 1, ended: 2, goal: `atom:${id}` };
+  await before(page, [], about);
+  await expect(page.locator("[data-first] .next__title")).toHaveAttribute("href", /^\/read\//);
+  await before(page, [], { ...about, says: Object.fromEntries(readings.map((r) => [r.id, { has: true, at: Date.now() }])) });
+  const step = page.locator('[data-kind="step"]').first();
+  await expect(step.locator(".next__title")).toHaveAttribute("href", `/atom/${end.last[0].id}`);
+  await step.getByRole("button", { name: "I know this" }).click();
+  await expect(page.locator(`[data-kind="step"] a.next__title[href="/atom/${end.last[0].id}"]`)).toHaveCount(0);
 });

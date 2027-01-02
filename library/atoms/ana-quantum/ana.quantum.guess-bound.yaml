@@ -1,0 +1,24 @@
+id: ana.quantum.guess-bound
+kind: statement
+cluster: ana-quantum
+status: draft
+title: Many amplitudes, few messages
+gist: Who receives a system of dimension d, and shared nothing with the sender before, names one of m equally likely
+  messages with probability at most d/m.
+body: |-
+  Let $H$ have the dimension $d\ge1$. Let $\rho_1,\ldots,\rho_m$ be states on $H$ with $m\ge1$, and let $(E_j)_{j\in J}$ be a measurement with a finite set $J\supseteq\{1,\ldots,m\}$ of outcomes. One of the messages $1,\ldots,m$ is chosen, each with probability $\frac1m$, and the state $\rho_j$ is sent for the message $j$. The outcome is the sent message with the probability
+  $$\frac1m\sum_{j=1}^m\operatorname{tr}(\rho_jE_j)\le\frac dm.$$
+
+  For each $m\ge d$ there are states and a measurement for which this is an equality.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.quantum.state
+  capability: read
+  reason: States and measurements as operators.
+relations:
+- relation: illuminates
+  target: x.ana.quantum.dense
+  reason: There the receiver shall be right with certainty. Here one also sees how often a guess can be right.

@@ -1,0 +1,153 @@
+owner: top.trace.paths
+piles:
+- name: find-paths
+  title: Is there a way?
+  show: 2
+  note: '*First look for a number that cannot change.* If you find a continuous function that is nowhere zero and has both
+    signs, there is no way. If you find none, begin to walk.'
+  items:
+  - id: top.trace.paths/which-path-connected
+    marks:
+      purpose: decide-path-connected
+      capability: recognise
+      about:
+      - top.trace.paths
+      needs: []
+      world: plane and space
+      load: 3
+      belief: A set given by one equation is in one piece.
+    form: choice
+    many: true
+    question: Which of these spaces are path connected?
+    options:
+    - all points $(x, y, z)$ of space with $x^2 + y^2 + z^2 = 1$
+    - all points $(x, y)$ of the plane with $x^2 - y^2 = 1$
+    - all points $(x, y)$ of the plane with $x^2 = y^2$
+    - all real $2 \times 2$ matrices $A$ with $A^2 = 1$, where $1$ is the unit matrix
+    - all points of space that lie on no coordinate axis
+    notes:
+    - ''
+    - Can $x$ be $0$?
+    - ''
+    - The sum of the two diagonal entries is a continuous function. Which values does it take?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: On the sphere one can walk along great circles. The third set consists of two lines through $(0, 0)$. In
+      the last set only three lines are missing from space, and one can walk around them. In the second $x$ is nowhere $0$
+      and takes both signs. A matrix with $A^2 = 1$ has the eigenvalues $1$ and $-1$ only, so the sum of the diagonal entries
+      is $2$, $0$ or $-2$, and all three occur.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.trace.paths/two-ways
+    marks:
+      purpose: build-path-connected
+      capability: apply
+      about:
+      - top.trace.paths
+      needs: []
+      world: plane
+      load: 1
+      belief: A union of path connected sets has to be checked anew.
+    form: yesno
+    question: Let $A$ and $B$ be path connected parts of the plane with a common point. Is their union path connected?
+    answer: true
+    explanation: Every point of $A$ and every point of $B$ can be joined with the common point $p$. So from any point of the
+      union one can go to $p$ and on to any other.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.trace.paths/two-ways-meet
+    marks:
+      purpose: build-path-connected
+      capability: recognise
+      about:
+      - top.trace.paths
+      needs: []
+      world: plane
+      load: 2
+      belief: What two path connected sets share is path connected.
+    form: yesno
+    question: Let $A$ and $B$ be path connected parts of the plane with a common point. Are their common points always a path
+      connected set?
+    answer: false
+    explanation: Take the upper and the lower half of a circle, both with their ends. They have exactly two common points,
+      and no path leads from one to the other inside the set of these two points.
+    lean:
+      status: open
+      scope: To be written.
+- name: use-paths
+  title: Carry it along
+  show: 1
+  note: '*What changes, and what cannot?* Follow one quantity along the path. If its values lie in separate places, it stays
+    where it is.'
+  items:
+  - id: top.trace.paths/sign-along
+    marks:
+      purpose: carry-along
+      capability: apply
+      about:
+      - top.trace.paths
+      needs:
+      - determinants
+      world: matrices
+      load: 2
+      belief: The straight way is the only way.
+    form: numbers
+    question: A continuous path of real $2 \times 2$ matrices leads from $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ to
+      the matrix that is named. What is the smallest possible number of times at which the matrix has no inverse?
+    rows:
+    - $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$
+    - $\begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$
+    answer:
+    - '1'
+    - '0'
+    - '1'
+    explanation: 'From determinant $1$ to $-1$ one has to pass $0$, and once is enough: let the last entry go from $1$ to
+      $-1$. To the second matrix one can turn. The last matrix itself has no inverse, and on the straight way it is the only
+      one.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.trace.paths/whole-numbers
+    marks:
+      purpose: carry-along
+      capability: apply
+      about:
+      - top.trace.paths
+      needs: []
+      world: any space
+      load: 1
+      belief: A function with infinitely many possible values may jump.
+    form: yesno
+    question: Let $X$ be path connected and $f$ a continuous function on $X$ whose values are whole numbers. Is $f$ constant?
+    answer: true
+    explanation: Along a path from $x$ to $y$ the function $f(\gamma(t))$ is continuous and takes with two values all values
+      between them. Between two different whole numbers there are others that are not whole. So $f(x) = f(y)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.trace.paths/converse
+    marks:
+      purpose: carry-along
+      capability: explain
+      about:
+      - top.trace.paths
+      - top.trace.obstruction
+      needs: []
+      world: any space
+      load: 2
+      belief: Functions can detect that there is no path.
+    form: yesno
+    question: A space $X$ has the property that every continuous function on $X$ whose values are whole numbers is constant.
+      Must $X$ be path connected?
+    answer: false
+    explanation: This property says that $X$ is connected (or empty). The curve $y = \sin \frac1x$ for $x > 0$ together with
+      the point $(0, 0)$ has it, and no path leads from $(0, 0)$ to the curve.
+    lean:
+      status: open
+      scope: To be written.

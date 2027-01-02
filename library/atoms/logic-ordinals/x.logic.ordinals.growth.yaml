@@ -1,0 +1,35 @@
+id: x.logic.ordinals.growth
+kind: problem
+cluster: logic-ordinals
+status: draft
+title: Larger and larger, too often for the real line
+gist: There is an uncountable tower of sequences in which each is larger than every earlier one from some place
+  on, although no such tower of real numbers exists.
+body: |-
+  For functions $g,h:\mathbb N\to\mathbb N$ write $g\prec h$ if $g(n)<h(n)$ for all but finitely many $n$.
+
+  (a) Let $g_0,g_1,g_2,\ldots$ be a sequence of such functions. Find $h$ with $g_i\prec h$ for all $i$.
+
+  (b) Show that there are functions $f_\alpha:\mathbb N\to\mathbb N$ for all $\alpha<\omega_1$ such that $\alpha<\beta$ implies $f_\alpha\prec f_\beta$.
+
+  (c) Conclude that one cannot assign a real number $r(g)$ to each function $g$ such that $g\prec h$ implies $r(g)<r(h)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.omega-one
+  capability: read
+  reason: The ordinal omega one.
+- atom: logic.ordinals.recursion
+  capability: apply
+  reason: A rule that looks at everything before.
+- atom: logic.ordinals.lines
+  capability: compare
+  reason: Only countable ordinals fit into the real line.
+exercises:
+- atom: logic.ordinals.recursion
+  capability: apply
+cue: hinted
+difficulty:
+- idea

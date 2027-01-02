@@ -17,3 +17,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.pgroups.modular-group
+  capability: read
+  reason: Part (a) asks about subgroups of the modular group $M_{p^n}$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) asks whether every subgroup is normal.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: Part (b) uses $Q_{2^n}$ and the notion of a generalised quaternion subgroup, and part (c) uses the four groups of order $2^n$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) asks whether a subgroup is cyclic or generalised quaternion.
+- atom: grp.pgroups.cyclic-maximal-subgroup
+  capability: read
+  reason: Part (c) refers to the four groups of order $2^n$ classified for a cyclic subgroup of index $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) compares the numbers of elements of order $4$.

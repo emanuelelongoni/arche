@@ -13,6 +13,13 @@ source:
   first: 123
   last: 129
 references: []
+requires:
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The monomial of $g$ uses the numbers $c_i(g)$ of cycles of length $i$ of $g$ on $X$.
+- atom: fld.indets.slots
+  capability: read
+  reason: The cycle index is a polynomial in the several variables $a_1, \dots, a_n$.
 relations:
 - relation: illuminates
   target: grp.actions.false-count-depends-only-on-the-group

@@ -14,3 +14,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.sylow.arithmetic-condition
+  capability: read
+  reason: Part (a) asks for $n > 1$ that is forced at no prime, so the definition of an order forced at a prime is needed.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part (b) speaks of a group having no normal Sylow $p$-subgroup, which uses the definition of a Sylow $p$-subgroup.

@@ -24,6 +24,37 @@ references:
 - grp.sylow.order-pqr
 - tech.count-elements-until-no-room
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The possibilities $n_5\in\lbrace1,6\rbrace$ and $n_3\in\lbrace1,10\rbrace$ come from the divisibility and congruence in the counting theorem.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Different subgroups of prime order meet only in $e$, which gives the counts $6\cdot4=24$ and $10\cdot2=20$ of elements.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The Sylow subgroups $P_5$ and $P_3$ have coprime orders, so $P_3\cap P_5=\lbrace e\rbrace$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Since one of $P_5$ and $P_3$ is normal, the product $K=P_3P_5$ is a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The size $15$ of $K=P_3P_5$ comes from the subgroup-product size formula.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Since $K$ has index $2$, the index-two theorem makes it normal.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: The theorem on groups of order $pq$ gives that the group $K$ of order $15$ is cyclic because $3$ does not divide $5-1$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The quotient $G/K$ has order $2$, so it is cyclic by the theorem on groups of prime order, and $K$ is the cyclic factor $C_{15}$.
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The chain $G>K>1$ with cyclic factors $C_2$ and $C_{15}$ is read as a normal series witnessing supersolvability.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The statement that $K$ has index $2$ uses Lagrange's theorem with $|G|=30$ and $|K|=15$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]].'

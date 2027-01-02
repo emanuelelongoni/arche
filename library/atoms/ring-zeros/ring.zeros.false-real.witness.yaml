@@ -1,0 +1,27 @@
+id: ring.zeros.false-real.witness
+kind: witness
+cluster: ring-zeros
+status: draft
+title: A sum of squares plus one
+gist: The equation has a solution elsewhere, and there every combination is zero.
+body: 'Take $K=\mathbb R$, $n=1$ and $f_1=X^2+1$. It has no real zero. But $(X^2+1)g=1$ is impossible, since the
+  left side is $0$ for $X=i$.
+
+
+  *What is true*
+
+
+  If the $f_i$ have no common zero in any field that contains $K$, then $1$ is such a combination with coefficients
+  in $K$. It is enough to look at one algebraically closed field $L\supseteq K$. By [[ring.comm.weak-nullstellensatz]]
+  there are $g_i$ with coefficients in $L$. For polynomials $g_i$ of bounded degree the equation $\sum f_ig_i=1$
+  is a system of linear equations with coefficients in $K$. If it has a solution in $L$, it has one in $K$, because
+  elimination does not leave $K$.'
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+refutes: ring.zeros.false-real
+requires:
+- atom: ring.comm.weak-nullstellensatz
+  capability: apply
+  reason: Find the combination over a larger field.

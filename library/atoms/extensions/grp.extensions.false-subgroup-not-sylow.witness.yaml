@@ -13,3 +13,16 @@ source:
 refutes: grp.extensions.false-subgroup-not-sylow
 references:
 - grp.extensions.transfer-into-central-subgroup
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The text says that $G$ is abelian, so $Q$ is central in $N_G(Q)=G$, which uses the centre of a group.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The expression $N_G(Q)$ denotes the normaliser of $Q$, and the witness uses that it equals $G$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: If a subgroup $K$ with $K\cap Q=\lbrace 0\rbrace$ and $K+Q=G$ existed, the product formula forces its order to be $2$.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The refutation rests on $Q$ being the only subgroup of order $2$ of $C_4$, which follows from the classification of subgroups of a cyclic group.

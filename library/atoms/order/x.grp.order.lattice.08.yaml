@@ -22,3 +22,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.lattice
+  capability: read
+  reason: Step 1 claims that the power set is a lattice, so the definition of lattice is needed.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: Step 5 speaks of a sublattice and of meets and joins in the ambient lattice, so the definition of sublattice is needed.
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: The claim concerns the lattice $Sub(G)$ and its meet and join as opposed to those of the power set.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Steps 3 and 4 make claims about intersections and unions being subgroups, so the meaning of subgroup is needed.

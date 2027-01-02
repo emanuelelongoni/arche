@@ -21,9 +21,24 @@ references:
 - grp.foundations.order-divides-group-order
 - grp.foundations.units-mod-n-form-a-group
 - grp.foundations.wilson-theorem
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Part (a) forms the group of residues coprime to $n$ with $\varphi(n)$ elements.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Part (a) obtains $\bar a^{\varphi(n)} = \bar 1$ because the order of $\bar a$ divides the group order $\varphi(n)$.
+- atom: nt.division.congruence
+  capability: apply
+  reason: The reduction $3^{100} \equiv 3^4 = 81 \equiv 4$ modulo $7$, and the similar reduction of $7^{2026}$ modulo $100$, use that congruence is preserved by multiplication.
 annotations:
   technique_note:
   - None from the registry. The solution applies the theorem to the group of units modulo $n$.
   related_uses:
-  - Wilson's theorem ([[grp.foundations.wilson-theorem]]), in the same group; [[grp.cosets.lagrange]],
-    which gives the theorem for every subgroup.
+  - Wilson's theorem ([[grp.foundations.wilson-theorem]]), in the same group; [[grp.cosets.lagrange]], which gives
+    the theorem for every subgroup.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B50.lean
+  declaration: Arche.Lessons.Sol.L1.B50.orderOfPower11
+  scope: All four parts are proved, with the totient taken as the count in the exercise, and the order of 7 modulo
+    100.

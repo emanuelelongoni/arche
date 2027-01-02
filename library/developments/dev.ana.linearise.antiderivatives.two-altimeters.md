@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-same-derivative-means" of the inquiry "best-linear" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.linearise.antiderivatives.two-altimeters/checks/
 mathematics: dev.ana.linearise.antiderivatives.two-altimeters/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -91,6 +93,8 @@ So two maps with the same derivative differ by a constant [*on each piece*][^pie
 
 [^pieces]: A *piece* of an open $U$ is an open and connected part of $U$, not empty, that is not contained in a larger one of this kind. Each point of $U$ lies in exactly one piece.
 
+::live ana-linearise/two-pieces
+
 ::drills pieces
 
 ## One value is enough
@@ -110,7 +114,7 @@ Let $U$ be an open and connected part of a normed space $V$, not empty, and let 
 
 We have met this form before. [The points of a plane][^torsor] have differences, but none of them is zero by nature. The antiderivatives of $g$ have differences, too, namely vectors of $W$, and none of them is the first. The letter $c$ in $f + c$ is not a carelessness. It says that an origin is still to be chosen.
 
-[^torsor]: Points without an origin: [What is a set of points that knows only differences?](/read/dev.grp.actions.torsor.points-without-origin) The two altimeters are such points. In the mountains their difference is $40$ metres, the same at every place.
+[^torsor]: Points without an origin: [What can one do with points when none of them is zero?](/read/dev.grp.actions.torsor.points-without-origin) The two altimeters are such points. In the mountains their difference is $40$ metres, the same at every place.
 
 And what everybody agrees on, whichever origin they have chosen, are the climbs $f(y) - f(x)$. Let $g$ be continuous on an open interval, with numbers as values. Then for $x \le y$ the climb [is the integral][^number]:
 
@@ -140,6 +144,8 @@ Both cannot be true. There is no such function. Its hills would be like [the sta
 
 [^stairs]: M. C. Escher drew them, after an idea of L. S. and R. Penrose. Second derivatives will give a first test for whether a prescribed rule can be a derivative.
 
+
+::live ana-linearise/roads
 
 So before one looks for an antiderivative in the plane, one should ask whether different routes give the same difference.
 
@@ -190,3 +196,5 @@ For the second part add up the differences $A^{m - j}B^j - A^{m - j - 1}B^{j + 1
 2. $A^m - B^m = \sum_{j = 0}^{m - 1}A^{m - 1 - j}(A - B)B^j$, since neighbours cancel. Each of the $m$ terms has a norm of at most $r^{m - 1}\|A - B\|$.
 3. Already for numbers: let $A = r$ and $B = r - s$ with $0 < s \le r$. Then $\frac{A^m - B^m}{A - B}$ comes as close as we like to the slope $m\,r^{m - 1}$, if $s$ is small. For matrices take $r$ and $r - s$ times the matrix $1$. They have the norms $r$ and $r - s$.
 :::
+
+::proofs powers

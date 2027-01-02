@@ -1,0 +1,21 @@
+id: ana.recurrence.long-runs
+kind: statement
+cluster: ana-recurrence
+status: draft
+title: Longer and longer runs cannot be avoided
+gist: A set of times that contains arbitrarily long runs of successive numbers is unavoidable, however rare the
+  runs are.
+body: Let $R$ be a set of positive integers that contains for every $g\ge1$ some $g$ successive integers. Then $R$
+  is unavoidable.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.recurrence.times
+  capability: read
+  reason: It says what it means that a set of times is unavoidable.
+relations:
+- relation: uses
+  target: ana.recurrence.overlap
+  reason: The bounded gaps between the good times are what a long run cannot jump over.

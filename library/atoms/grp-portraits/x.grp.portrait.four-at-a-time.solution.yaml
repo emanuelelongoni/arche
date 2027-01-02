@@ -1,0 +1,48 @@
+id: x.grp.portrait.four-at-a-time.solution
+kind: solution
+cluster: grp-portraits
+status: draft
+title: The space falls into blocks of four
+gist: A combination of the four matrices with real coefficients can be undone, so each new vector brings four new
+  dimensions with it.
+body: |-
+  *Part (a)*
+
+  Exactly for even $m$. From $I^2=-E$ follows $(\det I)^2=(-1)^m$. The left side is not negative, so $m$ is even. For even $m$ take blocks $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ along the diagonal.
+
+  *Part (b)*
+
+  Exactly if $m$ is divisible by $4$. For $m=4$ there are such matrices by [[grp.portrait.quaternion-four-dimensions]], and for a multiple of $4$ one puts such blocks along the diagonal.
+
+  Now let $I$ and $J$ be given, and let $K=IJ$. For real numbers $a,b,c,d$ let $x=aE+bI+cJ+dK$ and $\bar x=aE-bI-cJ-dK$. Multiplying out, one finds $\bar xx=(a^2+b^2+c^2+d^2)E$, because $K^2=-E$ and any two of $I,J,K$ change the sign of their product when they are exchanged.
+
+  Call a subspace *closed* if $I$ and $J$ map it into itself. Let $W$ be a closed subspace whose dimension is divisible by $4$, for instance $W=\{0\}$. If $W$ is not the whole space, take a vector $v$ outside $W$. Suppose that $xv\in W$ for numbers $a,b,c,d$ that are not all $0$. Then $\bar xxv\in W$, since $W$ is closed, and this is a multiple of $v$ by a number other than $0$. So $v\in W$, which is false. Hence $v,Iv,Jv,Kv$ are independent, and their span meets $W$ only in $0$. The span is closed, because $I$ and $J$ exchange $\pm v,\pm Iv,\pm Jv,\pm Kv$ among themselves. So $W$ and the span together give a closed subspace with four dimensions more. After finitely many steps the whole space is reached, and $4$ divides $m$.
+
+  *Part (c)*
+
+  It is divisible by $4$, and by part (b) every such $m$ occurs. Let $z$ be the map that belongs to $-1$. As $z^2=E$, the vector $u+zu$ is fixed by $z$ for every $u$. So it is $0$, and $z=-E$. Then the maps $I$ and $J$ that belong to $i$ and $j$ satisfy the equations of part (b), since $ji=(-1)ij$ in the group.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.portrait.four-at-a-time
+requires:
+- atom: grp.portrait.quaternion-four-dimensions
+  capability: apply
+  reason: The matrices in four dimensions exist.
+parts:
+- id: part-a
+  title: Part (a)
+- id: part-b
+  title: Part (b)
+- id: part-c
+  title: Part (c)
+lean:
+  path: lean/Arche/Lessons/Next/N11Portraits/FourAtATime.lean
+  declaration: Arche.Lessons.Next.N11Portraits.FourAtATime.fourAtATime
+  scope: 'All three parts, for every natural number m: (a) a real m×m matrix with I² = -E exists exactly for even
+    m, by the determinant and by blocks along the diagonal; (b) matrices with I² = J² = -E and JI = -IJ exist exactly
+    if 4 divides m, by blocks of the two matrices in four dimensions and, conversely, by enlarging a closed subspace
+    by the span of v, Iv, Jv, Kv until it is the whole space; (c) if Q_8 acts linearly on ℝ^m and -1 fixes only
+    0, then 4 divides m, by z = -E and part (b). Q_8 is Mathlib''s QuaternionGroup 2, where -1 is a 2, i is a 1
+    and j is xa 0. That every multiple of 4 occurs in (c) is not stated in the prose and not formalised.'

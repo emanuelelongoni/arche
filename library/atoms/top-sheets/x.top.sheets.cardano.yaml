@@ -1,0 +1,36 @@
+id: x.top.sheets.cardano
+kind: problem
+cluster: top-sheets
+status: draft
+title: One layer of roots is not enough for a cubic
+gist: The roots of z³-3z=w cannot be written with one single root sign, whatever continuous functions of w one allows,
+  because one loop around two points moves all three of them.
+body: |-
+  Let $B=\mathbb C\setminus\{2,-2\}$, and let $\gamma=a\cdot b\cdot\overline a\cdot\overline b$ be the loop at $0$ in $B$ with $a(s)=2-2e^{2\pi is}$ and $b(s)=-2+2e^{2\pi is}$.
+
+  (a) Let $w\in B$. Solve the equation $z^3-3z=w$ with one square root and one cube root.
+
+  (b) Follow the three roots of $z^3-3z=w$ along $\gamma$. Where do they end?
+
+  (c) Let $n\ge1$, let $g:B\to\mathbb C\setminus\{0\}$ and $h:B\times\mathbb C\to\mathbb C$ be continuous. Show that it is impossible that for all $w\in B$ and all $\rho$ with $\rho^n=g(w)$ the number $h(w,\rho)$ is a root of $z^3-3z=w$.
+
+  (d) In (a) there are a square root and a cube root. Which of the two does not come back along $\gamma$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.sheets.cubic
+  capability: read
+  reason: The covering with six sheets.
+- atom: top.turns.two-nails
+  capability: read
+  reason: The loop around two points.
+relations:
+- relation: specialises
+  target: fld.parameter.no-formula
+  reason: The same idea with one layer of root signs and a cubic.
+exercises:
+- atom: top.coverings.fibre-action
+  capability: apply
+cue: hinted

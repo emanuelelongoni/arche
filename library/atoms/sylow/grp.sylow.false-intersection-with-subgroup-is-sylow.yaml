@@ -13,3 +13,10 @@ source:
 references:
 - grp.sylow.sylow-of-normal-subgroup
 - grp.sylow.sylow-of-subgroup
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Both $G$ and $H$ carry Sylow $p$-subgroups, so the definition of a Sylow $p$-subgroup is needed.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: To speak of $P \cap H$ as a Sylow $p$-subgroup of $H$, one needs that the intersection of subgroups is a subgroup.

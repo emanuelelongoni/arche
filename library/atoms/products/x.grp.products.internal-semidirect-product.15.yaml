@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The standing hypothesis $G=N \rtimes H$ and the expressions in part (c) are read through the definition of an internal semidirect product.
+- atom: grp.products.complement
+  capability: read
+  reason: Parts (a) and (b) ask about complements of the normal subgroup $N$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Parts (a) and (d) ask when one group is isomorphic to another.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (b) and (c) use the hypothesis $M \trianglelefteq G$ and the normality needed in the semidirect decomposition.

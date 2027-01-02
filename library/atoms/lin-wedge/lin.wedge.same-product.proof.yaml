@@ -1,0 +1,60 @@
+id: lin.wedge.same-product.proof
+kind: proof
+cluster: lin-wedge
+status: draft
+title: A matrix of determinant one is made of slides
+gist: The product remembers the span, and inside the span only the determinant of the change is left.
+body: '*The argument*
+
+
+  *Step 1.* Part (a) holds. The function that sends the columns of $C$ to $w_1\wedge\cdots\wedge w_k$ is alternating
+  and multilinear. So it is $\det C$ times its value for the identity matrix, by [[lin.exterior.characterised]].
+
+
+  *Step 2.* If the products are equal, the $w_j$ lie in the span of the $v_i$ and $\det C=1$. The product of the
+  $v_i$ is not $0$, so the $w_j$ are independent and span the same subspace, by [[lin.exterior.decomposable]]. Now
+  use (a), and compare the factors of a vector that is not $0$.
+
+
+  *Step 3.* If $\det C=1$, slides lead from one list to the other. By [[grp.linear.transvections-generate]] $C$
+  is a product of matrices that differ from the identity in one entry off the diagonal. Multiplying the row $(v_1,\ldots,v_k)$
+  from the right by such a matrix adds a multiple of one vector to another one.
+
+
+  *Step 4.* A slide does not change the product. Expand $v_1\wedge\cdots\wedge(v_j+cv_i)\wedge\cdots\wedge v_k$
+  in the place $j$. In the second term $v_i$ stands twice, so it is $0$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+proves: lin.wedge.same-product
+requires:
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: Compare with the determinant.
+- atom: lin.exterior.decomposable
+  capability: apply
+  reason: Recover the span from the product.
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: Write a matrix of determinant one as a product of slides.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The factor is a determinant
+- id: s2
+  output: If the products are equal, the $w_j$ lie in the span of the $v_i$ and $\det C=1$.
+  title: Equal products
+  after:
+  - s1
+- id: s3
+  output: If $\det C=1$, slides lead from one list to the other.
+  title: Slides
+  after:
+  - s2
+- id: s4
+  output: A slide does not change the product.
+  title: Slides change nothing

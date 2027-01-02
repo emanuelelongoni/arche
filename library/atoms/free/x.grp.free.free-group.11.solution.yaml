@@ -22,6 +22,16 @@ references:
 - grp.free.free-groups-torsion-free
 - grp.free.free-groups-torsion-free.proof-powers-of-a-cyclically-reduced-word
 - grp.free.reduced-words-form-a-group
+requires:
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: It makes a product of reduced words with no inverse pair at a junction equal to concatenation and makes a non-empty reduced word different from $e$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Since no positive power in the induction is $e$ and negative powers are inverses, the elements have infinite order.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: Part (c) cancels the inverse pair at the junction and checks that the result is reduced.
 annotations:
   technique_note:
   - None from the registry; an induction on the exponent, with the rule for when a product of reduced

@@ -1,0 +1,42 @@
+id: lin.wedge.last-but-one.proof
+kind: proof
+cluster: lin-wedge
+status: draft
+title: Ask which vectors give zero
+gist: Multiplying by one more vector is a linear map to a line, so its kernel is large.
+body: '*The argument*
+
+
+  Let $\omega\in\Lambda^{n-1}V$, $\omega\ne0$. For $\omega=0$ take $v_1=0$.
+
+
+  *Step 1.* There are independent vectors $v_1,\ldots,v_{n-1}$ with $v_i\wedge\omega=0$. The map $x\mapsto x\wedge\omega$
+  goes from $V$ to $\Lambda^nV$, and this space has dimension one. So its kernel has dimension at least $n-1$.
+
+
+  *Step 2.* The element $\omega$ is a multiple of $v_1\wedge\cdots\wedge v_{n-1}$. Extend to a basis with a vector
+  $v_n$. Write $\omega=\sum_ic_i\,\omega_i$, where $\omega_i$ is the product of all $v_j$ with $j\ne i$ in their
+  order. For $i<n$ we have $0=v_i\wedge\omega=c_i\,v_i\wedge\omega_i$, because all other $\omega_j$ contain $v_i$.
+  As $v_i\wedge\omega_i\ne0$, $c_i=0$. So $\omega=c_n\,v_1\wedge\cdots\wedge v_{n-1}$. Take the factor $c_n$ into
+  $v_1$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+proves: lin.wedge.last-but-one
+requires:
+- atom: lin.wedge.algebra
+  capability: apply
+  reason: Multiply by one more vector.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are independent vectors $v_1,\ldots,v_{n-1}$ with $v_i\wedge\omega=0$.
+  title: A large kernel
+- id: s2
+  output: The element $\omega$ is a multiple of $v_1\wedge\cdots\wedge v_{n-1}$.
+  title: Only one term remains
+  after:
+  - s1

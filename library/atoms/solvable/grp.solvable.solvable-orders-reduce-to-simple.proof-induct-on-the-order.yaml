@@ -39,9 +39,9 @@ annotations:
   - '[[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.closure-properties]], [[grp.cosets.lagrange]],
     [[grp.homs.simple-group]].'
   packaging:
-  - The first implication by contraposition; the second by strong induction on the order. The same induction
-    is often written as a minimal counterexample (a non-solvable group of least order in $S$ must be simple);
-    that is the same idea in other packaging.
+  - The first implication by contraposition; the second by strong induction on the order. The same induction is
+    often written as a minimal counterexample (a non-solvable group of least order in $S$ must be simple); that
+    is the same idea in other packaging.
 requires:
 - atom: grp.solvable.solvable-simple-is-prime-order
   capability: apply
@@ -55,3 +55,7 @@ requires:
 - atom: grp.solvable.closure-properties
   capability: apply
   reason: Use the extension property to finish the induction on order.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableOrdersAndSymmetricGroups1/Orders.lean
+  declaration: Arche.Lessons.Astra.SolvableOrdersAndSymmetricGroups1.Orders.reduction
+  scope: Divisor-closed positive orders, equivalence by strong induction on cardinality and normal extensions

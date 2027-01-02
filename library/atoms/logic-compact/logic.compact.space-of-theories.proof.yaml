@@ -1,0 +1,54 @@
+id: logic.compact.space-of-theories.proof
+kind: proof
+cluster: logic-compact
+status: draft
+title: A translation, word for word
+gist: A covering without a finite part is a list of sentences of which any finitely many have a model.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $[\varphi]\cap[\psi]=[\varphi\wedge\psi]$ and $S\setminus[\varphi]=[\neg\varphi]$, and $S=[\neg\bot]$. So intersections of two unions of sets $[\varphi]$ are such unions, and we have a topology.
+
+  *Step 2.* Part (a) holds. If $t\ne t'$, some sentence $\varphi$ is in one of them and not in the other, and $[\varphi]$ and $[\neg\varphi]$ separate them. For compactness it is enough to look at coverings by sets $[\varphi]$, because every open set is a union of such sets. Let $S$ be the union of the $[\varphi]$ with $\varphi\in A$. Then no structure is a model of $\{\neg\varphi:\varphi\in A\}$. By [[logic.models.compactness]] already $\{\neg\varphi:\varphi\in A_0\}$ has no model for some finite $A_0\subseteq A$. So $S$ is the union of the $[\varphi]$ with $\varphi\in A_0$.
+
+  *Step 3.* Part (b) holds. A closed set is the complement of a union of sets $[\varphi]$ with $\varphi\in A$. So it is the intersection of the sets $[\neg\varphi]$, that is $\{t:T\subseteq t\}$ for $T=\{\neg\varphi:\varphi\in A\}$. Conversely $\{t:T\subseteq t\}$ is the intersection of the closed sets $[\varphi]$ with $\varphi\in T$.
+
+  *Step 4.* Part (c) holds. By Step 1 each $[\varphi]$ is open and closed. Let $C$ be open and closed. As a closed set in a compact space it is compact. As an open set it is a union of sets $[\varphi]$, and finitely many of these are enough. Their union is $[\varphi_1\vee\cdots\vee\varphi_k]$, or $[\bot]$ if $C$ is empty.
+
+  *Step 5.* The compactness theorem follows from (a). If $T$ has no model, the sets $[\neg\varphi]$ with $\varphi\in T$ cover $S$. If $S$ is compact, finitely many of them do so, and then the corresponding finite part of $T$ has no model. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: logic.compact.space-of-theories
+requires:
+- atom: logic.models.compactness
+  capability: apply
+  reason: The compactness theorem.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $[\varphi]\cap[\psi]=[\varphi\wedge\psi]$ and $S\setminus[\varphi]=[\neg\varphi]$, and $S=[\neg\bot]$.
+  title: A topology
+- id: s2
+  output: Part (a) holds.
+  title: Compact and Hausdorff
+- id: s3
+  output: Part (b) holds.
+  title: Closed sets
+- id: s4
+  output: Part (c) holds.
+  title: Open and closed sets
+- id: s5
+  output: The compactness theorem follows from (a).
+  title: Back again
+lean:
+  path: lean/Arche/Lessons/Next/N8Compact/SpaceOfTheories.lean
+  declaration: Arche.Lessons.Next.N8Compact.SpaceOfTheories.space_of_theories
+  scope: 'All parts, for every language, by the five steps of the prose: the topology whose open sets are the unions
+    of sets [φ], (a), (b), (c), and the compactness theorem from the compactness of S; this last proof does not
+    use the compactness theorem. The points are the sets Th(M) for nonempty structures M in the universe of the
+    language. It is proved that structures in any other universe give the same points, because Th(M) always has
+    a model in that universe. The reading note about one-sentence is not formalised.'

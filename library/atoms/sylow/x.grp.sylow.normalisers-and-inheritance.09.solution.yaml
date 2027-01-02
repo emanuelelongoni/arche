@@ -22,6 +22,19 @@ references:
 - grp.sylow.false-normal-in-normal-is-normal
 - grp.sylow.normal-sylow-of-normal-subgroup
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: recognise
+  reason: You must see that $P$ is a Sylow subgroup of the chosen $H$ in both examples.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Each example shows that $P$ fails to be normal in $G$ by finding a conjugate that leaves $P$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: In the second example it shows that $P$, of index $2$ in $H$, is normal in $H$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The conjugates such as $(3\,4)(1\,2\,3)(3\,4)^{-1}$ are computed by renaming the entries of the cycle.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

@@ -17,6 +17,14 @@ body: |-
   *Step 2.* If $p\equiv1\pmod4$ then $p$ is not a Gaussian prime. Set $m=((p-1)/2)!$. By [[ring.gauss.half-factorial]], $p\mid m^2+1$. Apply [[ring.gauss.root-product]] to the two conjugates.
 
   *Step 3.* If $p\equiv1\pmod4$, there exist integers $x,y$ with $p=x^2+y^2$. By [[ring.gauss.split]], failure of Gaussian primality for the positive prime $p$ forces the required representation. $\blacksquare$
+techniques:
+- atom: tech.enlarge-the-problem
+  citation: Among the integers p cannot be factored. In the larger ring of Gaussian integers a prime p ≡ 1 mod 4
+    is no longer prime, and this gives p = x² + y².
+  distance: 1
+  span:
+  - s2
+  - s3
 requires:
 - atom: ring.gauss.half-factorial
   capability: apply

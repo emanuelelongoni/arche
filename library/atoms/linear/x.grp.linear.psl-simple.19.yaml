@@ -12,3 +12,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: It supplies the group $SL_2(\mathbb{F}_4)$ whose isomorphism with $A_5$ is to be shown.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: It defines the alternating group $A_5$ appearing as the target of the isomorphism.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The task is to show that $SL_2(\mathbb{F}_4)$ and $A_5$ are isomorphic groups.

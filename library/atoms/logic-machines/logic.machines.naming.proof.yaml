@@ -1,0 +1,50 @@
+id: logic.machines.naming.proof
+kind: proof
+cluster: logic-machines
+status: draft
+title: Translate first, then ask
+gist: Decide the translated name.
+body: |-
+  *The argument*
+
+  *Step 1.* If $A$ is decidable for $\mu$ and $h$ is a total computable function with $\mu\circ h=\nu$, then $A$ is decidable for $\nu$. Let $\chi$ be the function that is $1$ on $\mu^{-1}(A)$ and $0$ elsewhere. It is computable. For each $n$ we have $n\in\nu^{-1}(A)$ exactly if $\mu(h(n))\in A$, that is, if $\chi(h(n))=1$. So $\chi\circ h$ is the function that is $1$ on $\nu^{-1}(A)$ and $0$ elsewhere, and it is computable.
+
+  *Step 2.* With translations in both directions the sets that are decidable for $\nu$ are those that are decidable for $\mu$. This is Step 1, used twice. $\blacksquare$
+
+  *Remarks*
+
+  Nothing here depends on the fact that $\nu$ and $\mu$ name the same things. If $\mu$ names the elements of another set $Y$, and $\nu^{-1}(A)=h^{-1}(\mu^{-1}(B))$ for some $B\subseteq Y$ and a total computable function $h$, one still decides $A$ by asking about $B$. This is called a reduction.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.machines.naming
+requires:
+- atom: logic.diagonal.computable
+  capability: apply
+  reason: Computable functions can be composed.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $A$ is decidable for $\mu$ and $h$ is a total computable function with $\mu\circ h=\nu$, then $A$ is
+    decidable for $\nu$.
+  title: Compose with the translation
+- id: s2
+  output: With translations in both directions the sets that are decidable for $\nu$ are those that are decidable
+    for $\mu$.
+  title: Both directions
+  after:
+  - s1
+hypotheses:
+- hypothesis: The translation is total and computable
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Naming.lean
+  declaration: Arche.Lessons.Next.N13Machines.Naming.naming
+  scope: Parts (a) and (b) for surjective namings of any set X. Decidable means that the function with the values
+    1 and 0 is computable, and Step 1 composes it with the translation. The remark on reductions is not formalised.

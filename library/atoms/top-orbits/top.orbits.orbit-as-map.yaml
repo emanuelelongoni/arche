@@ -1,0 +1,27 @@
+id: top.orbits.orbit-as-map
+kind: statement
+cluster: top-orbits
+status: draft
+title: An orbit is a map from the clock
+gist: A point of a system is the same as a map of systems out of counting, and a point that returns is the same
+  as a map out of a cycle.
+body: |-
+  Let $(X,T)$ be a system. Let $N$ be the system of the natural numbers $0,1,2,\ldots$ with the step $n\mapsto n+1$. For $p\ge1$ let $C_p$ be the system $\mathbb Z/p$ with the step $k\mapsto k+1$.
+
+  (a) For each $x\in X$ there is exactly one map of systems $h:N\to X$ with $h(0)=x$. It is $h(n)=T^n(x)$.
+
+  (b) Let $p\ge1$. For each $x\in X$ with $T^p(x)=x$ there is exactly one map of systems $h:C_p\to X$ with $h(0)=x$. Every map of systems $C_p\to X$ arises in this way from exactly one such point.
+
+  (c) The map $C_p\to X$ in (b) is injective if and only if $p$ is the least period of $x$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.map-of-systems
+  capability: read
+  reason: Know when a map respects the steps.
+relations:
+- relation: illuminates
+  target: cat.recursion.iterator
+  reason: A starting point and a step determine a map from the natural numbers.

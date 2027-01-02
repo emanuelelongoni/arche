@@ -23,3 +23,10 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Lines (c) and (g) conclude $h=(hl)l^{-1}\in L$ and $l=h^{-1}(hl)\in H$ from the fact that a subgroup is closed under products and inverses.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Line (i) uses the word abelian to assert $hl = lh$, which is what an abelian group means for these two elements.

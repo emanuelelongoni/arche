@@ -1,0 +1,124 @@
+owner: geo.constructions.gauss-wantzel
+piles:
+- name: list
+  title: Read the number
+  show: 2
+  place: after the list
+  note: '*Factor first.* The answer stands in the odd part of the number: which primes occur in it, and how often. The size of the number says nothing.'
+  items:
+  - id: geo.constructions.gauss-wantzel/four-hundred
+    marks:
+      purpose: decide-polygon
+      capability: apply
+      about:
+      - geo.constructions.gauss-wantzel
+      needs: []
+      world: regular polygons
+      load: 2
+      belief: Large numbers of corners are harder than small ones.
+    form: choice
+    many: true
+    question: Which of these regular polygons can be drawn with ruler and compass?
+    options:
+    - $40$ corners
+    - $45$ corners
+    - $85$ corners
+    - $100$ corners
+    - $257$ corners
+    notes:
+    - ''
+    - $45=3^2\cdot5$.
+    - ''
+    - $100=2^2\cdot5^2$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: $40=2^3\cdot5$, $85=5\cdot17$ and $257=2^8+1$, which is a prime.
+    lean:
+      status: open
+  - id: geo.constructions.gauss-wantzel/count-odd
+    marks:
+      purpose: count-odd-polygons
+      capability: apply
+      about:
+      - geo.constructions.gauss-wantzel
+      needs: []
+      world: regular polygons
+      load: 2
+      belief: There are infinitely many odd numbers of corners that are known to work.
+    form: numbers
+    question: How many *odd* numbers $n$ with $3\le n\le300$ belong to polygons that can be drawn?
+    rows:
+    - number
+    answer:
+    - 8
+    explanation: 'They are products of different numbers from $3,5,17,257$: $3$, $5$, $15$, $17$, $51$, $85$, $255$ and $257$.'
+    lean:
+      status: open
+- name: angle
+  title: Angles
+  show: 2
+  place: after the pause on products
+  note: '*Write the angle as a part of a full turn, in lowest terms.* Only the denominator matters.'
+  items:
+  - id: geo.constructions.gauss-wantzel/angle-degrees
+    marks:
+      purpose: decide-angle
+      capability: apply
+      about:
+      - geo.constructions.gauss-wantzel
+      needs: []
+      world: angles
+      load: 2
+      belief: An angle can be drawn if its number of degrees divides 360.
+    form: choice
+    many: true
+    question: Which of these angles can be drawn?
+    options:
+    - $24°$
+    - $40°$
+    - $7.5°$
+    - $10°$
+    - $22.5°$
+    notes:
+    - ''
+    - $\frac{40}{360}=\frac19$.
+    - ''
+    - $\frac{10}{360}=\frac1{36}$, and $36$ contains $9$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The parts of the full turn are $\frac1{15}$, $\frac19$, $\frac1{48}$, $\frac1{36}$ and $\frac1{16}$. The denominators $15$, $48=2^4\cdot3$
+      and $16$ are allowed.
+    lean:
+      status: open
+  - id: geo.constructions.gauss-wantzel/why-once
+    marks:
+      purpose: why-square-fails
+      capability: explain
+      about:
+      - geo.constructions.gauss-wantzel
+      needs: []
+      world: regular polygons
+      load: 2
+      belief: From the pentagon one gets 25 corners by dividing the arcs again.
+    form: choice
+    question: Somebody has the pentagon and wants $25$ corners. What stands in the way?
+    options:
+    - $25$ is not a prime.
+    - $2\cos\frac{2\pi}{25}$ has degree $10$.
+    - $25$ is odd.
+    - Nothing. One divides each arc into five equal parts as before.
+    notes:
+    - $15$ is not a prime either.
+    - ''
+    - $5$ and $17$ are odd as well.
+    - The drawing of the pentagon divides a full turn. For the angle of $72°$ there is no such drawing.
+    answer: 1
+    explanation: $\zeta$ has the degree $5\cdot4=20$, so the cosine has degree $10$, and this is no power of $2$.
+    lean:
+      status: open

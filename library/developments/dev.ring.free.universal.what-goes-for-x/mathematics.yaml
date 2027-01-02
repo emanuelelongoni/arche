@@ -2,8 +2,7 @@
 - id: m1
   place: 'The opening'
   claim: >-
-    In Z/11 the powers of 4 are 1, 4, 5, 9, 3, 1, ... In any ring, if s^2 = s + 1, then s^(n + 2) = s^(n + 1) + s^n for all n >= 0, and s^10 = 55 s + 34. The real number (1 + sqrt 5)/2 satisfies the equation, and so does 4 in Z/11. The numbers 2 and 3 do not satisfy 2^(n + 2) = 2^(n + 1) + 2^n
-    or the same with 3, for any n >= 0.
+    In Z/11 the powers of 4 are 1, 4, 5, 9, 3, 1, ... In any ring, if s^2 = s + 1, then s^(n + 2) = s^(n + 1) + s^n for all n >= 0, and s^10 = 55 s + 34. The real number (1 + sqrt 5)/2 satisfies the equation, and so does 4 in Z/11. The integers 2 and 3 do not satisfy 2^(n + 2) = 2^(n + 1) + 2^n or the same with 3, for any n >= 0: the differences of the two sides are 2^n and 5 * 3^n.
   lean:
     path: lean/Arche/Developments/WhatGoesForX/Claim1.lean
     declaration: Arche.Developments.WhatGoesForX.Claim1.certificate
@@ -14,11 +13,11 @@
 - id: m2
   place: '"A letter that stands for nothing"'
   claim: >-
-    There is q in Z[X] with X^10 = q (X^2 - X - 1) + 55 X + 34. Every x in Z/2 satisfies x^2 = x, and X^2 and X are different in Z/2[X].
+    There is q in Z[X] with X^10 = q * (X^2 - X - 1) + 55 X + 34, a product of two polynomials plus a remainder. Every x in Z/2 satisfies x^2 = x, and X^2 and X are different in (Z/2)[X].
   lean:
     path: lean/Arche/Developments/WhatGoesForX/Claim2.lean
     declaration: Arche.Developments.WhatGoesForX.Claim2.certificate
-    scope: "There is an integer polynomial q with X¹⁰ = q(X² - X - 1) + 55X + 34. Every x in ℤ/2 satisfies x² = x, and X² and X are different in (ℤ/2)[X]."
+    scope: "There is an integer polynomial q with X¹⁰ = q · (X² - X - 1) + 55X + 34. Every x in ℤ/2 satisfies x² = x, and X² and X are different in (ℤ/2)[X]."
     status: certified
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
@@ -65,7 +64,7 @@
   lean:
     path: lean/Arche/Developments/WhatGoesForX/Claim6.lean
     declaration: Arche.Developments.WhatGoesForX.Claim6.certificate
-    scope: "In ℤ/11, 8ⁿ - 4ⁿ = 4Fₙ and Fₙ₊₁₀ = Fₙ for all n ≥ 0. In ℤ/19, 5 and 15 satisfy s² = s + 1, 15ⁿ - 5ⁿ = 10Fₙ and Fₙ₊₁₈ = Fₙ for all n ≥ 0. If s satisfies the equation, so does 1 - s, in every ring, commutative or not. In ℤ/7 there is no solution. For every m ≥ 1 there is k ≥ 1 with Fₙ₊ₖ = Fₙ in ℤ/m for all n ≥ 0."
+    scope: "In ℤ/11, 8ⁿ - 4ⁿ = 4Fₙ and Fₙ₊₁₀ = Fₙ for all n ≥ 0. In ℤ/19, 5 and 15 satisfy s² = s + 1, 15ⁿ - 5ⁿ = 10Fₙ and Fₙ₊₁₈ = Fₙ for all n ≥ 0. That no smaller number of steps will do in ℤ/19 is shown in the reading only. If s satisfies the equation, so does 1 - s, in every ring, commutative or not. In ℤ/7 there is no solution. For every m ≥ 1 there is k ≥ 1 with Fₙ₊ₖ = Fₙ in ℤ/m for all n ≥ 0."
     status: certified
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -8,7 +8,7 @@ namespace Arche.Developments.WhoSpeaksWhat.Claim1
 
 /-!
 Certificate for the claim `m1` of `dev.alg.closure.from-relation.who-speaks-what`, stated in the opening
-and in the problem "All the closed groups". Everything is finite, and Lean goes through all cases.
+and in the problem "All the closed sets". Everything is finite, and Lean goes through all cases.
 -/
 
 /-- The five people. -/

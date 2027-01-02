@@ -1,0 +1,27 @@
+id: lin.numeric.qr-solve
+kind: statement
+cluster: lin-numeric
+status: draft
+title: Solving a system by rotations gives the exact answer to a nearby system
+gist: However difficult the system is, the changes of the matrix and of the right side that explain the calculated
+  answer are tiny.
+body: |-
+  Let $A$ be a real $n$ by $n$ matrix, $n\ge1$, and $b\in\mathbb R^n$. Let $5u<1$ and $nu<1$. Do the following with the accuracy $u$.
+
+  (1) For each pair $(p,q)$ with $1\le p<q\le n$, in the order $(1,2),(1,3),\ldots,(1,n),(2,3),\ldots$, let $a$ and $b'$ be the present entries in column $p$ of the rows $p$ and $q$. If they are not both $0$, apply the rotation that takes $(a,b')$ to $(r,0)$ to the rows $p$ and $q$ of the matrix and of the right side. Then set the entry at the place $(q,p)$ to $0$.
+
+  (2) The matrix has become an upper triangular matrix $\hat R$ and the right side a column $\hat b$. If no diagonal entry of $\hat R$ is $0$, solve $\hat Ry=\hat b$ from the last row upwards.
+
+  Let $N=\frac{n(n-1)}2$, $\eta=\sqrt2\,\frac{5u}{1-5u}$, $\gamma_n=\frac{nu}{1-nu}$, and let $\|M\|_F=\sqrt{\sum|m_{ij}|^2}$. Then there are $E$ and $e$ with $(A+E)y=b+e$ and
+  $$\|E\|_F\le\bigl((1+\eta)^N(1+\gamma_n)-1\bigr)\|A\|_F,\qquad\|e\|\le\bigl((1+\eta)^N-1\bigr)\|b\|.$$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.numeric.rotation
+  capability: read
+  reason: The rotations and the number η are those of this statement.
+- atom: lin.numeric.triangular
+  capability: read
+  reason: The triangular system is solved from the last row upwards.

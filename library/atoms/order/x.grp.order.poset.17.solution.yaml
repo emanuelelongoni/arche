@@ -19,6 +19,28 @@ techniques: []
 references:
 - grp.order.preorder-quotient
 - grp.sylow.conjugacy
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The transitivity step rewrites $(kg)H(kg)^{-1}$ as $k(gHg^{-1})k^{-1}$ through composition of conjugations.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: It gives that $gHg^{-1}$ is a subgroup with the same order as $H$ and that conjugacy can be read in both directions.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: The step from $gHg^{-1} \subseteq K$ and equal finite sizes to $gHg^{-1}=K$ uses the finite-set criterion.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: It supplies the six subgroups of $S_3$, including the three of order $2$, $A_3$ and $S_3$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The exclusion of a subgroup of order $2$ inside $A_3$ uses that $2$ does not divide $3$.
+- atom: grp.order.preorder-quotient
+  capability: apply
+  reason: It turns the preorder on subgroups into the partial order of conjugacy classes whose diagram is drawn.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The diagram is read as covering relations between the class of $\lbrace e \rbrace$, the middle classes and $S_3$.
 annotations:
   technique_note:
   - None from the registry. The solution checks the two axioms of a preorder and then compares orders

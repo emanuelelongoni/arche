@@ -1,0 +1,35 @@
+id: comb.chains.false-join-of-atoms.witness
+kind: witness
+cluster: comb-chains
+status: draft
+title: Three atoms and two sets that cancel
+gist: A lattice with seven elements in which the greatest element is the join of two atoms and also of all three,
+  and these two sets have opposite signs.
+body: |-
+  *The example*
+
+  Let $L$ have the elements $0$, $a$, $b$, $c$, $u$, $v$ and $1$, where $a,b,c$ are the atoms, $u$ lies above $a$ and $b$ and not above $c$, $v$ lies above $b$ and $c$ and not above $a$, and $u$ and $v$ are not comparable. This is a lattice: $a\vee b=u$, $b\vee c=v$, $a\vee c=1$, and $u\wedge v=b$. The element $1$ is the join of the atoms $a$ and $c$.
+
+  *The weight*
+
+  The sets of atoms with join $1$ are $\{a,c\}$ and $\{a,b,c\}$. By [[comb.chains.joins]] $\mu(0,1)=1-1=0$. The defining equation says the same: $\mu(0,0)=1$, the atoms have the value $-1$, and $u$ and $v$ have the value $1$, so the values below $1$ add up to $1-3+2=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.chains.false-join-of-atoms
+requires:
+- atom: comb.chains.joins
+  capability: apply
+  reason: The weight is calculated from sets of atoms.
+parts:
+- id: the-example
+  title: The example
+- id: the-weight
+  title: The weight
+lean:
+  path: lean/Arche/Lessons/Next/N7Chains/Joins.lean
+  declaration: Arche.Lessons.Next.N7Chains.Joins.joinOfAtoms
+  scope: The order with seven elements is shown to be a lattice by a finite check, with its atoms, the joins and
+    the meet named in the prose. The two sets of atoms with join 1 are found, and the weight 0 is calculated both
+    from the certified theorem on joins and from the defining equation.

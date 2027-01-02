@@ -1,0 +1,20 @@
+id: top.orbits.fractions
+kind: statement
+cluster: top-orbits
+status: draft
+title: Doubling a fraction
+gist: Under doubling modulo one, the powers of two in the denominator make the tail and the odd part makes the cycle.
+body: |-
+  Let $D:\mathbb R/\mathbb Z\to\mathbb R/\mathbb Z$, $D(x)=2x$, and let $x$ be a real number, taken modulo $1$.
+
+  (a) The point $x$ is eventually periodic under $D$ if and only if $x$ is rational.
+
+  (b) Let $x=\frac km$ in lowest terms, with $m=2^sq$ where $s\ge0$ and $q\ge1$ is odd. Then the tail of $x$ has the length $s$. The length of the cycle is the least $p\ge1$ for which $q$ divides $2^p-1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.tail-and-cycle
+  capability: read
+  reason: Know the lengths of the tail and of the cycle.

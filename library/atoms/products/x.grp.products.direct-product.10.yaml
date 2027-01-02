@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The product $P=G_1\times\cdots\times G_n$ with its projections $p_1,\dots,p_n$ is the direct product of the family of groups used in both parts.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The maps $\alpha_i:K\to G_i$ and $\varphi:K\to P$ in the required identities are homomorphisms, and part (b) asks for homomorphisms between triple products.

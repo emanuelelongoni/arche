@@ -7,7 +7,7 @@ body: |-
 
   Step 2 is the only step that claims $G/P$ is a group; steps 3 and 4 use the group that step 2 provides. Given step 2 they are sound: if the product of step 2 is well defined, then $P$ is normal, because for $g \in G$ and $x \in P$ the cosets $gP$ and $gxP$ are equal, so $(gxP)(g^{-1}P) = gxg^{-1}P$ must equal $(gP)(g^{-1}P) = P$, which says $g x g^{-1} \in P$; and with $P$ normal, Cauchy's theorem and the correspondence theorem apply. So the mark is for step 2 with the reason that the cosets of a subgroup that is not normal need not form a group; an answer that names step 3 or step 4 for treating $G/P$ as a group has found where the false claim is used, not the step that makes it.
 
-  For instance let $G = S_3$ and $P = \langle (1\,2) \rangle$. The coset $(1\,3) P$ is $\lbrace (1\,3), (1\,2\,3) \rbrace$, since $(1\,3)(1\,2) = (1\,2\,3)$. Multiplying representatives, $(1\,3)(1\,3) = e$ lies in $P$, but $(1\,2\,3)(1\,2\,3) = (1\,3\,2)$ does not. So "the coset of $xy$" depends on which representatives $x, y$ are chosen, and there is no product of cosets. Steps 3 to 5 are sound once $G/P$ is a group; with $P$ normal the argument is exactly Proof A of [[grp.sylow.normal-sylow-index]].
+  For instance let $G = S_3$ and $P = \langle (1\,2) \rangle$. The coset $(1\,3) P$ is $\lbrace (1\,3), (1\,2\,3) \rbrace$, since $(1\,3)(1\,2) = (1\,2\,3)$. Multiplying representatives, $(1\,3)(1\,3) = e$ lies in $P$, but $(1\,2\,3)(1\,2\,3) = (1\,3\,2)$ does not. So "the coset of $xy$" depends on which representatives $x, y$ are chosen, and there is no product of cosets. Steps 3 to 5 are sound once $G/P$ is a group; with $P$ normal the argument is exactly the Cauchy proof of [[grp.sylow.normal-sylow-index]].
 
   The statement itself is true, but it is a theorem of the lesson on conjugacy and counting. Its proof there applies the correct argument inside the normaliser $N_G(P)$, where $P$ is normal, and controls the rest of the index by a count of conjugates.
 source:
@@ -20,6 +20,25 @@ references:
 - grp.cosets.quotient-group
 - grp.sylow.normal-sylow-index
 - x.grp.sylow.sylow-subgroups.16
+requires:
+- atom: grp.cosets.coset-multiplication-well-defined
+  capability: apply
+  reason: The whole answer turns on the criterion that coset multiplication is well defined exactly when $P$ is normal.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It justifies the equality of the cosets $gP$ and $gxP$ for $x\in P$ before the product of cosets is used.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Steps 3 and 4 use $G/P$ as a quotient group once $P$ has been shown to be normal.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The verification that the product of the cosets forces $g x g^{-1}\in P$ reads membership in $P$ as the conjugacy condition of normality.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: The solution says Cauchy's theorem applies to $G/P$ once $P$ is normal, which makes step 3 sound under step 2.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The solution says the correspondence theorem applies to $G/P$ once $P$ is normal, which makes step 4 sound under step 2.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by asking where normality is used.

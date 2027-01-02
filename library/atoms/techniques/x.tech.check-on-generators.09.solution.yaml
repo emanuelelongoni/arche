@@ -26,6 +26,22 @@ references:
 - tech.check-on-generators.false-closed-under-products-is-enough
 - x.tech.check-on-generators.07
 - x.tech.check-on-generators.14
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The cancellation $s^{-1}\cdot(s\cdot x)=x$ uses the action law of a group action.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The set $G_A$ of elements with $g\cdot A=A$ is the stabiliser of the point $A$ in the induced action.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: The argument uses that the stabiliser $G_A$ is a subgroup of $G$.
+- atom: grp.foundations.check-on-generators
+  capability: apply
+  reason: Because $S$ generates $G$, the subgroup $G_A$ containing every element of $S$ must contain all of $G$.
+- atom: grp.actions.induced-actions
+  capability: apply
+  reason: 'It supplies the induced action $g\cdot B=\lbrace g\cdot b : b\in B\rbrace$ of $G$ on the subsets of $X$, the action in which $G_A$ is the stabiliser of the point $A$.'
 annotations:
   technique_note:
   - '[[tech.check-on-generators]].'

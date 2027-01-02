@@ -50,6 +50,37 @@ references:
 - tech.do-linear-algebra-over-fp
 - tech.restrict-and-project-a-series
 - x.grp.solvable.derived-series.15
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The final series must have terms normal in $B$ and cyclic factors to show $B$ is supersolvable, and the contrary argument assumes such a series.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: It supplies the multiplication and the definitions of $B_n(F_p)$ and its unitriangular matrices used throughout.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The multiplicative group $\mathbb{F}_p^\times$ is cyclic, giving the cyclic factors in the diagonal part of the series.
+- atom: grp.linear.triangular-group-splits-over-diagonal
+  capability: apply
+  reason: The diagonal map has kernel $U$, the group $U = U_{\text{all}}$, and the quotient by $U$ is $(\mathbb{F}_p^\times)^n$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It turns the coordinate homomorphism into $U_{S_{r+1}}/U_{S_r} \cong \mathbb{F}_p$ and into the embedding of the factors used in the contrary proof.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The quotient $U_{S_{r+1}}/U_{S_r} \cong \mathbb{F}_p$ is cyclic because its order is the prime $p$, giving cyclic factors of the unitriangular part.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The subgroups $T_rU$ and $U$ are normal in $B$ because they contain $U$ and the image in the abelian quotient is normal, using the correspondence theorem.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: In the case $q = p^k$ the subgroup $U$ of order $q$ is elementary abelian, so every non-identity element has order $p$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The factors of the normal series inside $U$ embed in the cyclic quotients $G_i/G_{i+1}$, so subgroups of cyclic groups are cyclic.
+- atom: grp.solvable.supersolvable-closure
+  capability: apply
+  reason: For $n \ge 2$ the subgroup isomorphic to $B_2(\mathbb{F}_q)$ would also be supersolvable by closure under subgroups.
 annotations:
   technique_note:
   - '[[tech.restrict-and-project-a-series]] for intersecting with $U$ and passing to the subgroup $B_2$;

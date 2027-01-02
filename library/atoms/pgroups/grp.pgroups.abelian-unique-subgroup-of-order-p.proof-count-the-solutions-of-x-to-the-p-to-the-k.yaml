@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof B of the theorem on abelian groups: count the solutions of $a^{p^k} = e$.**
+  **Proof of the theorem on abelian groups: count the solutions of $a^{p^k} = e$.**
 
   *Idea.* If $a^p = e$ has only $p$ solutions, then $a^{p^k} = e$ has at most $p^k$ solutions for every $k$. So fewer than $p^n$ elements have order less than $p^n$, and some element has order $p^n$.
 
@@ -11,7 +11,7 @@ body: |-
 
   $$K_k = \lbrace a \in A : a^{p^k} = e \rbrace .$$
 
-  It is the kernel of the homomorphism $a \mapsto a^{p^k}$ of the abelian group $A$, so it is a subgroup, and $K_0 \subseteq K_1 \subseteq K_2 \subseteq \cdots$. Here $K_0 = \lbrace e \rbrace$, and $K_1 = P$ by the argument of the second paragraph of Proof A; so $\lvert K_1 \rvert = p$.
+  It is the kernel of the homomorphism $a \mapsto a^{p^k}$ of the abelian group $A$, so it is a subgroup, and $K_0 \subseteq K_1 \subseteq K_2 \subseteq \cdots$. Here $K_0 = \lbrace e \rbrace$, and $K_1 = P$ by the argument of the second paragraph of the kernel proof; so $\lvert K_1 \rvert = p$.
 
   *Claim: $\lvert K_k \rvert \le p^k$ for every $k \ge 0$.* This holds for $k = 0$. Suppose it holds for $k$. The map $\psi \colon K_{k+1} \to K_1$, $\psi(a) = a^{p^k}$, takes its values in $K_1$, because $(a^{p^k})^p = a^{p^{k+1}} = e$, and it is a homomorphism because $A$ is abelian. Its kernel is the set of $a \in K_{k+1}$ with $a^{p^k} = e$, that is $K_k$. So $\lvert K_{k+1} \rvert = \lvert K_k \rvert \cdot \lvert \psi(K_{k+1}) \rvert \le p^k \cdot p$ ([[grp.homs.first-isomorphism]]).
 
@@ -38,13 +38,21 @@ annotations:
 relations:
 - relation: same-idea-as
   target: grp.abelian.finite-subgroup-of-field-cyclic
-  reason: Both bound the number of solutions of x^d = e by d and conclude that some element has order
-    equal to the order of the group.
+  reason: Both bound the number of solutions of x^d = e by d and conclude that some element has order equal to the
+    order of the group.
 requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Each element not of full group order is killed by the next smaller power of p.
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: The kernel of the power map on each layer has order at most p, so the layer sizes grow by at
-    most a factor of p.
+  reason: The kernel of the power map on each layer has order at most p, so the layer sizes grow by at most a factor
+    of p.
+lean:
+  path: lean/Arche/Lessons/PGroups/AbelianUniqueSubgroupOfOrderP.lean
+  declaration: Arche.Lessons.PGroups.AbelianUniqueSubgroupOfOrderP.count_the_solutions
+  scope: 'For a prime p and an abelian group of order p^n with n at least 1: it has exactly one subgroup of order
+    p if and only if it is cyclic. The implication to cyclic follows the prose: the solutions of a^(p^k) = 1 form
+    subgroups with at most p^k elements, by induction on k, so some element has order p^n. The converse, which the
+    statement mentions and this proof does not prove, is included with a short proof through Mathlib''s count of
+    the kernel of a power map. The remarks on the quaternion group and on infinite groups are not part of it.'

@@ -1,0 +1,61 @@
+id: cat.glue.false-survive.witness
+kind: witness
+cluster: cat-glue
+status: draft
+title: Where one half exists, twice y cannot be zero
+gist: The rational numbers and a ring in which twice y is zero both contain the integers, and together they force
+  y to be zero.
+body: |-
+  *The example*
+
+  Let $C=\mathbb Z$, $A=\mathbb Q$ and $B=\mathbb Z[y]/(2y)$, the polynomials in $y$ with integer coefficients modulo the multiples of $2y$.
+
+  *The argument*
+
+  *Step 1.* Both rings contain the integers, and $y\ne0$ in $B$. The homomorphism $B\to\mathbb Z$ with $y\mapsto0$ is the identity on the integers, so $\mathbb Z\to B$ is injective. All multiples of $2y$ in $\mathbb Z[y]$ have even coefficients, and $y$ has not.
+
+  *Step 2.* In every commutative ring $P$ with homomorphisms $i:A\to P$ and $j:B\to P$ we have $j(y)=0$. Homomorphisms of rings send $1$ to $1$, so $i(2)=j(2)=2$ in $P$. Hence
+  $$j(y)=i(\tfrac12)\,i(2)\,j(y)=i(\tfrac12)\,j(2y)=0.$$
+  So $j$ is not injective, in every pushout and in every other such ring. A pushout exists, since commutative rings have all small colimits by [[cat.cocomplete.standard]]. $\blacksquare$
+
+  *Remarks*
+
+  For sets see [[cat.glue.survives]]. The proof there takes two maps that agree on the seam and puts them side by side. Products of elements from both sides do no harm by themselves, since glued groups have them too. Here one side makes $2$ invertible, and the other has an element $y\ne0$ with $2y=0$. In one ring both cannot be true.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: cat.glue.false-survive
+requires:
+- atom: cat.pushouts.pushout
+  capability: apply
+  reason: The legs agree on the integers.
+- atom: cat.cocomplete.standard
+  capability: apply
+  reason: Commutative rings have pushouts.
+relations:
+- relation: illuminates
+  target: cat.glue.survives
+  reason: For sets one injective map is enough to save the other side.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Both rings contain the integers, and $y\ne0$ in $B$.
+  title: Two rings that contain the integers
+- id: s2
+  output: In every commutative ring $P$ with homomorphisms $i:A\to P$ and $j:B\to P$ we have $j(y)=0$.
+  title: The element y dies
+lean:
+  path: lean/Arche/Lessons/Next/N6Glue/FalseSurvive.lean
+  declaration: Arche.Lessons.Next.N6Glue.FalseSurvive.falseSurvive
+  scope: The rings of the prose, the injectivity of both maps out of the integers, y ≠ 0 by the coefficients, and
+    j(y) = 0 in every commutative ring that receives both rings, by the computation of the prose. That a pushout
+    of the two maps exists, which the prose does not mention, is taken from Mathlib; with it the claim is refuted
+    as stated. The remarks on sets and on multiplication, and the sentence that the claim is true for sets and groups,
+    are not formalised.

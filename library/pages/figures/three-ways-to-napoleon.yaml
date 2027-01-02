@@ -1,0 +1,47 @@
+# Three proofs of Napoleon's theorem (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Three proofs of Napoleon's theorem, drawn as three stems. The left one multiplies three turns, the middle one compares coefficients,
+  the right one computes a side and sees that the result is symmetric.
+caption: 'One proof moves, one compares, one measures.'
+height: {wide: 560, narrow: 820}
+ground: {wide: 410, narrow: 640}
+rooms:
+  goal:
+    text: '**Napoleon''s theorem**<br>the centres form an equilateral triangle'
+    wide: [50, 56, 52, 84]
+    narrow: [50, 54, 86, 84]
+    tone: goal
+  turns:
+    text: '**A corner comes home**<br>three turns<br>cancel'
+    wide: [17, 232, 29, 108]
+    narrow: [17, 260, 31, 170]
+  numbers:
+    text: '**An identity**<br>$r_a + \omega r_b + \omega^2r_c = 0$'
+    wide: [50, 232, 31, 108]
+    narrow: [50, 430, 40, 130]
+  size:
+    text: '**A symmetric side**<br>squares of sides<br>and area'
+    wide: [83, 232, 29, 108]
+    narrow: [83, 260, 31, 170]
+  angles:
+    text: '**Angles add up**<br>when one turns<br>twice'
+    wide: [17, 484, 29, 112]
+    narrow: [17, 730, 31, 160]
+    tone: ground
+  linear:
+    text: '**Everything is linear**<br>in the corners'
+    wide: [50, 484, 31, 112]
+    narrow: [50, 730, 31, 160]
+    tone: ground
+  cosines:
+    text: '**Law of cosines**<br>seen from<br>one corner'
+    wide: [83, 484, 29, 112]
+    narrow: [83, 730, 31, 160]
+    tone: ground
+struts:
+  - [turns, goal, 13, -20]
+  - [numbers, goal, 13, 0]
+  - [size, goal, 13, 20]
+  - [angles, turns, 12, 0]
+  - [linear, numbers, 12, 0]
+  - [cosines, size, 12, 0]

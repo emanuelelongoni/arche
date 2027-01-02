@@ -1,0 +1,116 @@
+id: ana.ends.tones.proof
+kind: proof
+cluster: ana-ends
+status: draft
+title: Follow the angle
+gist: Value and pull are the two coordinates of a point in a plane. Its angle grows with the tone and passes each
+  axis of zeros in one direction only.
+body: |-
+  *The idea*
+
+  For each real $\lambda$ solve $Lu=\lambda wu$ from the left end, with the condition there. In general one misses the condition at the right end. Follow the point $(pu',u)$ in the plane, and its angle $\theta$. If $\lambda$ grows, the point turns faster. So the angle at the right end grows, and it takes each value that fits there exactly once.
+
+  *The argument*
+
+  Let $u(\cdot,\lambda)$ be the real solution of $Lu=\lambda wu$ with $p(a)u'(a)=\cos\theta_a$ and $u(a)=\sin\theta_a$, where $\theta_a\in[0,\pi)$ is the only angle for which the condition at $a$ holds. It exists by [[ana.ends.one-end]]. The condition at $b$ holds for a real solution $u\ne0$ exactly if the angle of $(pu',u)$ at $b$ is $\theta_b+k\pi$ with an integer $k$, for one fixed $\theta_b\in(0,\pi]$.
+
+  *Step 1.* The angle satisfies an equation of its own. Write $pu'=r\cos\theta$ and $u=r\sin\theta$ with $r>0$ and a continuous $\theta(x,\lambda)$, $\theta(a,\lambda)=\theta_a$. This is possible, since $u$ and $pu'$ are never $0$ together. From $\theta'=\frac{u'\,pu'-u\,(pu')'}{r^2}$ we get
+  $$\theta'=\frac{\cos^2\theta}p+(\lambda w-q)\sin^2\theta.$$
+
+  *Step 2.* The angle passes multiples of $\pi$ only upwards. Where $\theta=k\pi$, we have $\theta'=\frac1p>0$. So after such a point $\theta>k\pi$ for ever. In particular $\theta(b,\lambda)>0$. The zeros of $u$ in $(a,b)$ are the points where $\theta$ is $\pi,2\pi,\ldots$, each value is taken at most once, and those with $k\pi<\theta(b,\lambda)$ are taken in $(a,b)$.
+
+  *Step 3.* $\theta(b,\lambda)$ is continuous and strictly increasing in $\lambda$. Let $\lambda<\mu$ and $\delta(x)=\theta(x,\mu)-\theta(x,\lambda)$. By the first step
+  $$\delta'=m\,\delta+(\mu-\lambda)\,w\sin^2\theta(x,\mu)$$
+  with a continuous function $m$, because $\frac{\cos^2\theta}p+(\lambda w-q)\sin^2\theta$ has a continuous derivative in $\theta$. As $\delta(a)=0$,
+  $$\delta(b)=(\mu-\lambda)\int_a^be^{\int_x^bm}\,w(x)\sin^2\theta(x,\mu)\,dx.$$
+  The integral is positive, since the zeros of the sine are isolated by the second step. And $|m|\le\frac1p+|\lambda w-q|$. So for $\lambda,\mu$ in a bounded interval $\delta(b)\le C(\mu-\lambda)$.
+
+  *Step 4.* $\theta(b,\lambda)\to\infty$ for $\lambda\to\infty$. Let $p\le p_+$, and let $\Lambda$ be the least value of $\lambda w-q$. It tends to $\infty$, so let $\Lambda>0$. Then $\theta'\ge\frac{\cos^2\theta}{p_+}+\Lambda\sin^2\theta$. Divide by the right side and integrate. As
+  $$\int_0^\pi\frac{d\theta}{\frac{\cos^2\theta}{p_+}+\Lambda\sin^2\theta}=\pi\sqrt{\frac{p_+}\Lambda},$$
+  the angle gains $\pi$ at least once in each interval of this length.
+
+  *Step 5.* $\theta(b,\lambda)\to0$ for $\lambda\to-\infty$. Let $0<\varepsilon<\pi-\theta_a$ and $\varepsilon<\frac\pi2$. Let $-M$ be the largest value of $\lambda w-q$; then $M\to\infty$. While $\varepsilon\le\theta\le\pi-\varepsilon$, we have $\theta'\le\frac1{\min p}-M\sin^2\varepsilon=-K$ with $K\to\infty$. Let $K(b-a)>\pi$. Then $\theta$ cannot reach $\pi-\varepsilon$, it is at most $\varepsilon$ at some point, and afterwards it cannot rise above $\varepsilon$. So $0<\theta(b,\lambda)\le\varepsilon$.
+
+  *Step 6.* The real eigenvalues are as claimed in (a) and (b). By steps 3 to 5 $\lambda\mapsto\theta(b,\lambda)$ is an increasing bijection from $\mathbb R$ to $(0,\infty)$. So for each $n\ge1$ there is exactly one $\lambda_n$ with $\theta(b,\lambda_n)=\theta_b+(n-1)\pi$. These are all real eigenvalues, and $\lambda_n\to\infty$. By the second step the zeros of $u_n$ in $(a,b)$ belong to the $k\ge1$ with $k\pi<\theta_b+(n-1)\pi$. As $0<\theta_b\le\pi$, these are $1,\ldots,n-1$. By [[ana.ends.one-end]] there is only one eigenfunction up to factors.
+
+  *Step 7.* There are no other eigenvalues, and (c) holds. If $Lu=\lambda wu$ for an admissible $u\ne0$, the conjugate $\bar u$ is admissible and $L\bar u=\bar\lambda w\bar u$. By [[ana.ends.identity]] (b) $(\lambda-\bar\lambda)\int w|u|^2=0$. So $\lambda$ is real. In the same way $(\lambda_n-\lambda_m)\int wu_nu_m=0$.
+
+  *Step 8.* Part (d) holds. Let $c<d$ be neighbouring zeros of $u_n$, and suppose that $u_{n+1}$ has no zero in $(c,d)$. We may assume that both functions are positive there. For $W=p\,(u_nu_{n+1}'-u_n'u_{n+1})$ we have $W'=(\lambda_n-\lambda_{n+1})wu_nu_{n+1}<0$ in $(c,d)$ by [[ana.ends.identity]] (a). But $W(c)=-p\,u_n'u_{n+1}\le0$ at $c$, because $u_n'(c)>0$, and $W(d)\ge0$, because $u_n'(d)<0$. This is a contradiction. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+proves: ana.ends.tones
+requires:
+- atom: ana.ends.tones
+  capability: read
+  reason: Know the claim.
+- atom: ana.ends.one-end
+  capability: apply
+  reason: Solve from the left end for each number.
+- atom: ana.ends.identity
+  capability: apply
+  reason: Compare two eigenfunctions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The angle satisfies an equation of its own.
+  title: An equation for the angle
+- id: s2
+  output: The angle passes multiples of $\pi$ only upwards.
+  title: Only upwards
+  after:
+  - s1
+- id: s3
+  output: $\theta(b,\lambda)$ is continuous and strictly increasing in $\lambda$.
+  title: Faster for a higher number
+  after:
+  - s1
+  - s2
+- id: s4
+  output: $\theta(b,\lambda)\to\infty$ for $\lambda\to\infty$.
+  title: No limit above
+  after:
+  - s1
+- id: s5
+  output: $\theta(b,\lambda)\to0$ for $\lambda\to-\infty$.
+  title: Towards zero below
+  after:
+  - s1
+  - s2
+- id: s6
+  output: The real eigenvalues are as claimed in (a) and (b).
+  title: One tone for each number of still points
+  after:
+  - s2
+  - s3
+  - s4
+  - s5
+- id: s7
+  output: There are no other eigenvalues, and (c) holds.
+  title: Nothing complex
+- id: s8
+  output: Part (d) holds.
+  title: Zeros in between
+  after:
+  - s7
+hypotheses:
+- hypothesis: $w$ is positive
+  used_in:
+  - s3
+  - s4
+  - s5
+  - s7
+  - s8
+- hypothesis: $p$ is positive
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Astra/AnaEndsTwoEnds2/Tones.lean
+  declaration: Arche.Lessons.Astra.AnaEndsTwoEnds2.Tones.certificate
+  scope: Complex eigenvalue classification, real representatives, finite zero counts, orthogonality and interlacing.
+    Indices start at zero. Phase comparison by the integrating factor and growth by an integral tending to zero.

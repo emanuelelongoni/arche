@@ -21,9 +21,38 @@ techniques: []
 references:
 - grp.foundations.eg-orders-of-residues-mod-12
 - grp.foundations.eg-quarter-turn-and-shear
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Part (a) reads $c$ as moving each point one place on and composes $c^k$ to get the displayed cycles.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The reductions $c^{-2} = c^{-2}(c^5) = c^3$ and $c^{23} = (c^5)^4 c^3$ use the exponent laws for powers of one element.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: Negative powers such as $c^{-1}$, $3^{-2}$ and $R^{-2}$ are evaluated using the definition of integer powers.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: In part (b), $3^{-1} = 5$ and the checks modulo $7$ use the group of units modulo $7$.
+- atom: nt.division.congruence
+  capability: apply
+  reason: The reductions $25 \equiv 4$, $16 \equiv 2$ and $36 \equiv 1$ use multiplication and reduction of congruences.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: In part (c), the additive group $\mathbb{Z}/12$ gives the multiple $(-7) \cdot 5$ and the reduction $49 \equiv 1$.
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: Part (d) uses that the composite of rotations about the origin by two angles is rotation by their sum to compute $R^{-2}$ and $R^{20}$.
 annotations:
   technique_note:
-  - None from the registry. The solution reduces each exponent modulo a power that is the identity, by
-    the laws of exponents.
+  - None from the registry. The solution reduces each exponent modulo a power that is the identity, by the laws
+    of exponents.
   related_uses:
   - '[[grp.foundations.eg-orders-of-residues-mod-12]]; [[grp.foundations.eg-quarter-turn-and-shear]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B16.lean
+  declaration: Arche.Lessons.Sol.L1.B16.compute_powers
+  scope: 'All four parts: the cycles for the inverse, the power -2 and the power 23 of the 5-cycle (points numbered
+    from 0), the four powers of 3 modulo 7, the multiple modulo 12, and for the rotation of the complex plane by
+    60 degrees its powers -2 and 20 as rotations by 240 and 120 degrees and 5 as the least exponent equal to the
+    power -7. Intermediate arithmetic steps of the prose are not stated separately.'

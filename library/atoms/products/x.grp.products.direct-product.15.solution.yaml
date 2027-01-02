@@ -27,6 +27,19 @@ references:
 - grp.products.centre-of-product
 - grp.solvable.closure-properties
 - grp.solvable.solvable-group
+requires:
+- atom: grp.solvable.solvable-group
+  capability: apply
+  reason: Both directions use the criterion that a group is solvable exactly when some term of its derived series is trivial.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The recursion $X^{(k+1)}=(X^{(k)})'$ uses the derived subgroup of each term.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: The step $(G^{(k)}\times H^{(k)})'=(G^{(k)})'\times(H^{(k)})'$ is part 4 applied to the two derived series factors.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: In the only-if direction, a product $G^{(k)}\times H^{(k)}$ has one element only when both entries do, which uses the coordinate description of the direct product.
 annotations:
   technique_note:
   - None from the registry. The solution proves a formula for every term of a series by induction, using

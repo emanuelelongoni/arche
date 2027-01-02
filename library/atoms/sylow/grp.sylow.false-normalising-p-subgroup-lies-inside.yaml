@@ -11,3 +11,16 @@ source:
   first: 517
   last: 525
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The claim speaks of a $p$-subgroup normalising another $p$-subgroup, so the definition of $p$-subgroup is needed.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The notation $N_G(R)$ and the phrase normalises are defined through the elements whose conjugation carries $R$ onto itself.
+- atom: grp.cosets.normaliser-universal-property
+  capability: read
+  reason: 'The index $[N_G(R) : R]$ requires knowing that $N_G(R)$ is a subgroup containing $R$.'
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The claim takes the index $[N_G(R) : R]$, so the definition of index is needed.'

@@ -28,6 +28,13 @@ source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
 references: []
+requires:
+- atom: ring.residues.classes
+  capability: read
+  reason: The proof works with sets of residue classes modulo $p$ and forms translates by addition, so the ring of residues and its operations are needed.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: For prime $p$ and nonzero $d$, repeated addition of $d$ reaches all residue classes, because the additive group of $p$ classes has prime order.
 proves: nt.modular.egz-prime
 parts:
 - id: idea

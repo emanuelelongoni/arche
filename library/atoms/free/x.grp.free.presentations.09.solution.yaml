@@ -24,6 +24,19 @@ references:
 - grp.free.eg-table-presentations-of-c3-and-v4
 - grp.free.tietze-transformations
 - tech.change-the-presentation
+requires:
+- atom: grp.free.multiplication-table-presentation
+  capability: apply
+  reason: Part (a) counts the table relators $x_ix_jx_k^{-1}$, with $k=i+j$ modulo $4$, supplied by the presentation.
+- atom: grp.free.presentation
+  capability: read
+  reason: Reading relators as equations in the presented group and using the definition of a consequence as membership in the normal closure requires the presentation definition.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The substitutions $\bar x_2=\bar x_1^2$, $\bar x_3=\bar x_1^3$ and $\bar x_1^4=\bar x_1\bar x_3$ use exponent arithmetic.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: The last comparison uses that the normal closure is the smallest normal subgroup containing the given relators.
 annotations:
   technique_note:
   - '[[tech.change-the-presentation]]: relators that follow from the others are removed without changing

@@ -18,6 +18,7 @@ techniques:
   citation: '[[tech.narrow-the-sylow-count]], then [[tech.recognise-a-product-from-inside]].'
 references:
 - grp.products.semidirect-finite-criterion
+- grp.solvable.schur-zassenhaus
 - grp.sylow.counting
 - grp.sylow.existence
 - grp.sylow.normal-iff-unique
@@ -25,9 +26,27 @@ references:
 - grp.zoo.f20
 - tech.narrow-the-sylow-count
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number $n_5$ of subgroups of order $5$ divides $4$ and is congruent to $1$ modulo $5$ by the Sylow counting statement.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Since $n_5=1$, the unique subgroup $P$ of order $5$ is normal.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: The existence of a subgroup $H$ of order $4$ follows from existence of Sylow subgroups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Because $P\cap H$ is a subgroup of $P$ and $H$, Lagrange's theorem forces $|P\cap H|$ to divide both $5$ and $4$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: With intersection trivial, the product formula gives that $PH$ has as many elements as $|P|\cdot|H|=20$, hence $PH=G$.
+- atom: grp.products.semidirect-finite-criterion
+  capability: apply
+  reason: Normality of $P$, trivial intersection and $PH=G$ satisfy the finite criterion for $G=P\rtimes H$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], then [[tech.recognise-a-product-from-inside]].'
   related_uses:
-  - '[[grp.zoo.f20]], one of the groups of order $20$; [[grp.sylow.order-pq]]; Problem 3 of this lesson,
-    which gives a complement of $P$ when $G/P$ is cyclic, without the existence of a Sylow $2$-subgroup.'
+  - '[[grp.zoo.f20]], one of the groups of order $20$; [[grp.sylow.order-pq]]; [[grp.solvable.schur-zassenhaus]], which gives a complement of $P$ without the existence of a Sylow $2$-subgroup.'

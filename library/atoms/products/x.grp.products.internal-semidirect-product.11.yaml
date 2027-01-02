@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The definitions of isometries, translations and isometries fixing the origin are used here.
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The question uses the identification $O=O(2)$ and the group $SO(2)$.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The requested conclusions $E=\mathrm{Tr}\rtimes O$ and $E^+=\mathrm{Tr}\rtimes SO(2)$ use semidirect decompositions.

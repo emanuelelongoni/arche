@@ -16,6 +16,19 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: The waiting times are independent random variables on a probability space, so probability and independence are needed.
+- atom: ana.measure.space
+  capability: read
+  reason: The statements $E(X_i)=1$ and $\operatorname{Var}(X_i)=1$ and the probabilities of $M_n\ge1+u$ use the integral of measurable functions and densities.
+- atom: prob.deviations.rate
+  capability: read
+  reason: Part (c) calls the limiting quantities rates and compares them with the rate $\frac{u^2}2$ of normal variables, so the rate function of a random variable is needed.
+- atom: ana.line.supremum
+  capability: read
+  reason: Part (a) asks for $\lim\frac1n\ln P(M_n\ge1+u)$ and the corresponding lower limit, so convergence of real sequences is needed.
 exercises:
 - atom: prob.deviations.cramer
   capability: apply

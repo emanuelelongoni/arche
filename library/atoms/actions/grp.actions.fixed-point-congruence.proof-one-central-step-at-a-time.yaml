@@ -27,7 +27,7 @@ body: |-
 
   *Remarks*
 
-  The proof reaches the congruence and says nothing about the sizes of the orbits of $G$. Its target is therefore [[grp.actions.p-group-fixed-point-count-congruence]], the congruence alone, and not the whole of [[grp.actions.fixed-point-congruence]].
+  The proof reaches the congruence and does not establish what the sizes of the orbits of $G$ can be in general. Its target is therefore [[grp.actions.p-group-fixed-point-count-congruence]], the congruence alone, and not the whole of [[grp.actions.fixed-point-congruence]].
 
   Step 2 takes the non-trivial centre from [[grp.pgroups.centre-nontrivial]], and that theorem must then be proved without the congruence. One of its proofs, [[grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation]], applies the congruence to $G$ conjugating itself; if the centre were proved that way and the congruence this way, each would rest on the other for the same group. The circle is avoided by taking the centre from [[grp.pgroups.centre-nontrivial.proof-class-equation]], which adds up the sizes of the conjugacy classes and does not cite the congruence, or by proving the congruence as in [[grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p]], which uses nothing about the structure of $G$.
 
@@ -150,8 +150,7 @@ requires:
   capability: apply
   reason: Compute the quotient order as the next smaller power of p.
 title: One central subgroup of order $p$ at a time
-gist: Induction on $n$ through the quotient by a central subgroup of order $p$, which gives the congruence without
-  finding any orbit of the whole group.
+gist: Induction on $n$ through the quotient by a central subgroup of order $p$, which gives the congruence without the general statement on the sizes of the orbits of $G$.
 parts:
 - id: idea
   title: The idea

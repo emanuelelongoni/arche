@@ -28,6 +28,21 @@ references:
 - grp.order.counting-by-classes
 - grp.order.kernel-of-a-map
 proves: grp.order.uniform-fibres
+techniques:
+- atom: tech.trivialise-uniform-fibres
+  citation: 'Each point $x$ of $X$ is recorded by two data: its value $f(x)$, which names the fibre, and its place
+    in this fibre, an element of the fixed set $F$. This makes $X$ a product.'
+  distance: 1
+  span:
+  - s1
+  - s3
+- atom: tech.count-by-fibres
+  citation: The points of $X$ lie over the values of $f$, with exactly $m$ points over each value that is taken.
+    So $|X| = |f(X)| \cdot m$.
+  distance: 1
+  span:
+  - s4
+  - s5
 requires:
 - atom: grp.order.kernel-of-a-map
   capability: apply

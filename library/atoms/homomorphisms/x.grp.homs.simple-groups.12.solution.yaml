@@ -19,6 +19,16 @@ references:
 - grp.homs.unique-maximal-subgroup
 - grp.order.maximal-normal-subgroup-exists
 - grp.order.maximal-subgroup-exists
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Both directions use that every proper normal subgroup lies in a maximal normal subgroup, and the second direction uses existence from the finite non-trivial hypothesis.
+- atom: grp.homs.two-maximal-normal
+  capability: apply
+  reason: If there were two different maximal normal subgroups, their product would be $G$.
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: The first direction uses that $MN \subseteq U$ when $M$ and $N$ both lie in the subgroup $U$, and the second uses $MN = G$.
 annotations:
   technique_note:
   - None from the registry. The solution combines the existence of maximal normal subgroups above a given

@@ -30,6 +30,25 @@ references:
 - grp.free.schreier-basis
 - grp.free.schreier-index-formula
 - tech.rewrite-along-a-transversal
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The ambient group $F(a,b)$ and the words $a^2$ and $aba^{-1}$ are read in the free group on two letters.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: It supplies the homomorphism $F(a,b)\to C_2$ sending $a$ to $1$ and $b$ to $0$, whose kernel is $K$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since the map onto $C_2$ is surjective, the kernel $K$ has quotient of order $2$ and hence index $2$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: It turns the two cosets of $K$ into index $2$, with the representatives $e$ and $a$ used for the transversal.
+- atom: grp.free.schreier-basis
+  capability: apply
+  reason: With the initial-segment-closed representatives $e$ and $a$, it makes $b$, $a^2$ and $aba^{-1}$ a free basis of $K$ after the trivial word is removed.
+- atom: grp.free.free-group-unique
+  capability: apply
+  reason: Because $K$ is free on the three elements $b,a^2,aba^{-1}$, it is isomorphic to $F(x,y,z)$.
 annotations:
   technique_note:
   - '[[tech.rewrite-along-a-transversal]].'

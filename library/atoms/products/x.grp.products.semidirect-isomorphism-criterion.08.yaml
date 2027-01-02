@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_p$ and $C_q$ and the products $C_q \rtimes C_p$ are cyclic-group constructions.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (a) asks for the number of homomorphisms $C_p \to \operatorname{Aut}(C_q)$.
+- atom: grp.homs.aut-of-cyclic
+  capability: read
+  reason: The phrase multipliers and the group $\operatorname{Aut}(C_q)$ use the description of automorphisms of a cyclic group.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Parts (b) and (c) concern semidirect products $C_q \rtimes C_p$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (b) asks for isomorphic groups and part (c) for an explicit isomorphism.

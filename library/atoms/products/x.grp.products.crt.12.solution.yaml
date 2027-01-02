@@ -26,6 +26,28 @@ references:
 - grp.products.crt-prime-powers
 - tech.argue-one-prime-at-a-time
 - tech.count-two-ways
+requires:
+- atom: grp.products.crt-prime-powers
+  capability: apply
+  reason: The decomposition of $360$ as $8$, $9$ and $5$ gives the isomorphism from the residue group modulo $360$ to the product of the three prime-power residue groups.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Part (b) identifies the generators modulo $360$ with residues coprime to $360$ and uses the number of generators of a finite cyclic group.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: The numerical value of Euler's function at $360$ and at the prime powers $8$, $9$ and $5$ is computed from the prime-power factors.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The claim that an isomorphism carries generators to generators uses preservation of powers by a homomorphism.
+- atom: x.grp.products.crt.07.solution
+  capability: apply
+  reason: The solution invokes Exercise 7 for the criterion that a tuple generates this product of cyclic groups exactly when every entry generates its factor.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The product $4$ times $6$ times $4$ combines the independent choices of a generator in each factor.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The symbols for Euler's function at $360$, $8$, $9$ and $5$ require its meaning as a count of coprime residues.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]] in (a); [[tech.count-two-ways]] in (b).'

@@ -4,7 +4,7 @@ cluster: nilpotent
 status: draft
 body: In the infinite dihedral group $D_\infty=\langle r,s\rangle$, $r$ has infinite order, $s^2=1$ and
   $srs^{-1}=r^{-1}$. Modulo $\langle r^2\rangle$ the generators commute, and $[r,s]=r^{-2}$ with $[x,y]=x^{-1}y^{-1}xy$, so $\gamma_2(D_\infty)=\langle
-  r^2\rangle$. For a rotation $r^m$, commutation with $r$ is trivial and $[r^m,s]=r^{2m}$. Hence $\gamma_i(D_\infty)=\langle
+  r^2\rangle$. For a rotation $r^m$, commutation with $r$ is trivial and $[r^m,s]=r^{-2m}$. Hence $\gamma_i(D_\infty)=\langle
   r^{2^{i-1}}\rangle$ for $i\ge2$. Every term is nontrivial, but their intersection is trivial since the
   only integer divisible by every power of two is zero.
 source:
@@ -14,4 +14,14 @@ source:
 references:
 - grp.zoo.infinite-dihedral
 - grp.nilpotent.lower-central-series
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: The computed terms $\gamma_i(D_\infty)=\langle r^{2^{i-1}}\rangle$ for $i\ge2$ are terms of the lower central series.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The final step needs the definition of a nilpotent group to see that a series never reaching the identity prevents nilpotence.
+- atom: grp.free.infinite-dihedral-presentation
+  capability: apply
+  reason: The computation uses the presentation $D_\infty=\langle r,s\rangle$ with $r$ of infinite order, $s^2=1$ and $srs^{-1}=r^{-1}$.
 refutes: grp.nilpotent.false-residually-nilpotent-is-nilpotent

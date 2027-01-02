@@ -29,6 +29,34 @@ references:
 - grp.sylow.normaliser-self-normalising
 - grp.zoo.s4-subgroups-of-order-6
 - tech.interpret-the-fixed-points
+requires:
+- atom: grp.products.holomorph
+  capability: apply
+  reason: The computation uses the coordinate product $(g,a)(h,b)$ and the identifications $(g,a)=(g,\mathrm{id})(e,a)$ in $\operatorname{Hol}(G)$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The calculation determines exactly when $(g,\mathrm{id})$ normalises $\widehat{A}$, so the definition of normaliser is used directly.
+- atom: grp.products.centre-of-holomorph
+  capability: apply
+  reason: If $g\in F$, it supplies that $(g,\mathrm{id})$ is central in $\operatorname{Hol}(G)$ and identifies the centre with these elements.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The subgroups $\widehat{F}$ and $\widehat{A}$ are normal, commute elementwise because $\widehat{F}$ is central, and meet only in the identity, so their product is an internal direct product.
+- atom: grp.products.holomorph-as-normaliser
+  capability: apply
+  reason: Part 2 gives that the stabiliser of $e$ in the holomorph action is $\widehat{A}$.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: The proof compares the point stabiliser of $e$ with the point stabiliser of $x$ and with that of $y$.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: It gives that the stabiliser of $x$ is $(x,\mathrm{id})\,\widehat{A}\,(x,\mathrm{id})^{-1}$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The condition that $(x,\mathrm{id})^{-1}(y,\mathrm{id})$ normalises $\widehat{A}$ is equivalent to $x^{-1}y\in F$, so the points with the same stabiliser form the coset $xF$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: For finite $G$, counting the distinct cosets $xF$ gives $[G:F]$ different point stabilisers.
 annotations:
   technique_note:
   - '[[tech.interpret-the-fixed-points]]: normalising $\widehat{A}$ is translated into being fixed by

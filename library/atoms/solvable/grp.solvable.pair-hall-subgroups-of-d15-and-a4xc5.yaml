@@ -43,3 +43,28 @@ references:
 - grp.solvable.hall-converse
 - grp.solvable.hall-existence
 - grp.sylow.conjugacy
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The first group is $D_{15}$, whose elements are the rotations $r^k$ and the reflections $r^k s$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The second group is built from $A_4$, and the count uses its $3$-cycles and double transpositions.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The elements of $A_4 \times C_5$ are pairs $(a, c^k)$ multiplied coordinate by coordinate.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In a subgroup of order $12$ or $20$ every element has order dividing that number, which pins the subgroup down.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem gives a subgroup of order $5$ inside any subgroup of order $15$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The size of the image of a subgroup $H$ under a quotient map or projection is found from the size of the kernel inside $H$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The subgroups of one order are compared by asking whether they are conjugate.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The four subgroups of order $3$ in $A_4$ are Sylow subgroups and therefore conjugate.

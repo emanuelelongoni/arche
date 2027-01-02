@@ -1,0 +1,28 @@
+id: x.lin.canonical.real-similar
+kind: problem
+cluster: lin-canonical
+status: draft
+title: From a complex change of basis to a real one
+gist: Two real matrices are connected by a complex matrix, and a real one is wanted.
+body: |-
+  (a) Let $A$ and $B$ be real $n$ by $n$ matrices with $AP=PB$ for an invertible complex matrix $P$. Write $P=X+iY$ with real matrices $X$ and $Y$. Show that $X+rY$ is invertible for some real number $r$, and that $A(X+rY)=(X+rY)B$.
+
+  (b) Let $K$ be the field with two elements, and let $L=\{0,1,\omega,\omega^2\}$ be the field with four elements, where $\omega^2=\omega+1$. The matrix $P$ with $1,\omega,\omega^2$ on the diagonal and zeros elsewhere is invertible, and $IP=PI$. Write $P=X+\omega Y$ with matrices $X$ and $Y$ over $K$. Is $xX+yY$ invertible for some $x,y\in K$?
+
+  (c) Which step of your argument in (a) fails for the field with two elements? Is the theorem false there?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: lin.turn.similarity
+  capability: read
+  reason: Know what it means that two matrices are similar.
+exercises:
+- atom: lin.turn.similarity
+  capability: apply
+- atom: mod.pid.rational-form
+  capability: explain
+cue: unnamed
+difficulty:
+- idea

@@ -12,3 +12,10 @@ source:
   last: 492
 references:
 - grp.abelian.primary-decomposition
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis says every element of the abelian group has order a power of $p$, so the definition of element order is needed.
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: read
+  reason: The conclusion is that the group is an internal direct sum of cyclic subgroups, so the definition of a direct sum of cyclic groups is needed.

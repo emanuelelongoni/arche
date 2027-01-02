@@ -10,17 +10,45 @@ body: |-
   3. $G$ has exactly $p + 1$ maximal subgroups. They are its subgroups of order $p^2$; each is abelian and normal and contains $Z(G)$.
   4. For $x \notin Z(G)$, the centraliser $C_G(x)$ is $\langle x \rangle Z(G)$, of order $p^2$, and the class of $x$ has $p$ elements. So the class equation is $p^3 = p \cdot 1 + (p^2 - 1) \cdot p$, and $G$ has $p^2 + p - 1$ conjugacy classes.
 
-  Proof A proves parts 1 to 3. Proof B proves part 4; Proof C proves the count of classes again, by another idea, from the centraliser orders. Several of these facts are also proved in exercises of earlier lessons, cited after the proofs.
+  The centre-first proof proves parts 1 to 3. The centraliser proof proves part 4; the commuting-pairs proof proves the count of classes again, by another idea, from the centraliser orders. Several of these facts are also proved in exercises of earlier lessons, cited after the proofs.
 source:
   path: lessons/groups/pgroups/09-class-two-and-order-p-cubed.md
   first: 163
   last: 172
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part 2 identifies $G/Z(G)$ with the direct product $C_p \times C_p$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 1 is about the centre $Z(G)$ and its order.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part 1 says that $G'$ equals the centre.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Part 1 says that $\Phi(G)$ equals the centre as well.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 2 identifies the quotient $G/Z(G)$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Part 3 counts and describes the maximal subgroups.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part 4 computes $C_G(x)$ for $x \notin Z(G)$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Part 4 gives the size of the class of $x$ and the number of classes.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: Part 4 writes out the class equation of $G$.
 relations:
 - relation: uses
   target: grp.pgroups.order-p-squared-classification
   reason: G/Z(G) has order p^2 and is not cyclic, so it is C_p x C_p (Exercise 12).
 - relation: uses
   target: grp.pgroups.frattini-of-p-group
-  reason: Proof A gets Phi(G) = Z(G) from Phi(G) = G^p G' and from Phi(G) lying under every normal subgroup
+  reason: The centre-first proof gets Phi(G) = Z(G) from Phi(G) = G^p G' and from Phi(G) lying under every normal subgroup
     with elementary abelian quotient.

@@ -13,17 +13,26 @@ source:
 solves: x.grp.linear.borel-and-bruhat.09
 techniques:
 - atom: tech.count-by-successive-choices
-  citation: '[[tech.count-by-successive-choices]]: the permutation is built by inserting the values one
-    at a time, and the contribution of each insertion to the length is independent of the earlier ones.'
+  citation: '[[tech.count-by-successive-choices]]: the permutation is built by inserting the values one at a time,
+    and the contribution of each insertion to the length is independent of the earlier ones.'
 references:
 - grp.linear.bruhat-cell-size
 - grp.permutations.inversions
 - tech.count-by-successive-choices
+requires:
+- atom: grp.permutations.inversions
+  capability: read
+  reason: The proof separates the inversions of $w$ into the pairs not involving $n$, which are exactly the inversions of $w'$, and the $k$ pairs involving $n$, so that $\ell(w)=\ell(w')+k$.
 annotations:
   technique_note:
-  - '[[tech.count-by-successive-choices]]: the permutation is built by inserting the values one at a time,
-    and the contribution of each insertion to the length is independent of the earlier ones.'
+  - '[[tech.count-by-successive-choices]]: the permutation is built by inserting the values one at a time, and the
+    contribution of each insertion to the length is independent of the earlier ones.'
   related_uses:
-  - '[[grp.linear.bruhat-cell-size]] proves the same identity by counting flags; the definition of inversions
-    is [[grp.permutations.inversions]]; the same insertion argument gives $|S_n| = n!$ on putting $x =
-    1$.'
+  - '[[grp.linear.bruhat-cell-size]] proves the same identity by counting flags; the definition of inversions is
+    [[grp.permutations.inversions]]; the same insertion argument gives $|S_n| = n!$ on putting $x = 1$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B15.lean
+  declaration: Arche.Lessons.Sol.L4.B15.solution09
+  scope: 'For every n at least 1 and w in S_n: deleting the value n gives w'' in S_(n-1), and the length of w is
+    the length of w'' plus the number of entries to the right of n. The polynomial identity for the sum over S_n
+    is also given, by the counting of cells rather than by this induction.'

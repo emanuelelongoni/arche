@@ -20,3 +20,16 @@ relations:
   reason: Both proofs of part 3 use that the two coordinates multiply independently; in a semidirect product
     the second coordinate acts on the first, and S_3, a semidirect product of C_3 by C_2, has trivial
     centre.
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The theorem computes in the direct product.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The first part is about centralisers.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The second part is about conjugacy classes.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The third part is about the centre.

@@ -26,6 +26,16 @@ references:
 - grp.permutations.disjoint-permutations-commute
 - grp.permutations.false-lcm-for-overlapping-cycles
 - grp.permutations.generators-of-sn
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The computations in (a)–(c) evaluate products of cycles and transpositions and use when two transpositions are disjoint, so the cycle definition with its action and supports is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: In part (c) the possibilities $st=e$, $st=(a\,c\,b)$ and $(st)^2=e$ with $st\ne e$ are classified by saying their orders are $1$, $3$ and $2$.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: For the disjoint transpositions $s=(a\,b)$ and $t=(c\,d)$ the solution uses $st=ts$ to obtain $(st)^2=s^2t^2=e$.
 annotations:
   technique_note:
   - None from the registry. (a) and (b) are found by trying cycles that share one point; (c) is a case

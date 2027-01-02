@@ -14,3 +14,13 @@ refutes: grp.nilpotent.false-one-normal-sylow
 references:
 - grp.nilpotent.direct-product-of-sylows
 - grp.nilpotent.p-nilpotent-for-all-p
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $\langle (1\,2\,3) \rangle$ has index $2$ in $S_3$ and is therefore normal.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The centre of $S_3$ is trivial.
+- atom: grp.nilpotent.normal-meets-centre
+  capability: apply
+  reason: A non-trivial nilpotent group has a non-trivial centre, so $S_3$ is not nilpotent.

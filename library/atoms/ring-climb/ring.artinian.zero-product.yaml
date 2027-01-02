@@ -1,0 +1,21 @@
+id: ring.artinian.zero-product
+kind: statement
+cluster: ring-climb
+status: draft
+title: Finitely many maximal ideals multiply to zero
+gist: In a commutative ring whose ideals cannot descend for ever the zero ideal is a product of finitely many maximal
+  ideals.
+body: Let $R$ be a commutative Artinian ring with $1$. There are $n\ge0$ and maximal ideals $M_1,\dots,M_n$, not
+  necessarily different, with $M_1M_2\cdots M_n=0$. For $n=0$ the product is $R$, and then $R=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: The descending chain condition.
+relations:
+- relation: same-idea-as
+  target: ring.climb.primes-below
+  reason: There, for ideals that cannot climb, a product of primes lies in the ideal 0.

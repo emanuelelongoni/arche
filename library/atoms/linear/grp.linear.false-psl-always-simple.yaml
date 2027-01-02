@@ -5,12 +5,19 @@ status: draft
 body: |-
   **False statement ($PSL_n(F)$ is always simple).** "$PSL_n(F)$ is simple for every $n \ge 2$ and every field $F$."
 
-  *Why it is tempting.* Proof A looks uniform in $n$ and $F$: the action, the subgroup $Q$ and the generation by transvections never mention the size of the field. The smallest fields are also the ones a reader is least likely to test, since for them the groups have other names.
+  *Why it is tempting.* The Iwasawa proof looks uniform in $n$ and $F$: the action, the subgroup $Q$ and the generation by transvections never mention the size of the field. The smallest fields are also the ones a reader is least likely to test, since for them the groups have other names.
 source:
   path: lessons/groups/linear/10-psl-simple.md
   first: 569
   last: 577
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The statement concerns $PSL_n(F)$, the projective special linear group defined as the quotient of $SL_n$ by its scalar centre.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Simplicity means that the group is not trivial and its only normal subgroups are the trivial subgroup and the whole group.
 relations:
 - relation: equivalent-to
   target: grp.zoo.false-psl2-always-simple

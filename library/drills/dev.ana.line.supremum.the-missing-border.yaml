@@ -3,7 +3,7 @@ piles:
 - name: border
   title: Where is the border?
   show: 2
-  place: after "And the upper crowd has no first"
+  place: after "And this crowd has no first"
   note: '*A bound, and the least one.* First find any upper bound. Then ask whether a smaller one would do as well. And
     watch from which numbers you may choose it.'
   items:
@@ -11,8 +11,7 @@ piles:
     marks: {purpose: step-towards-border, capability: apply, about: [ana.line.false-rational-supremum], needs: [], world: fractions,
       load: 1, belief: A step towards the border must cross it at some time.}
     form: numbers
-    question: For a positive fraction $r$ let $r' = \dfrac{2r + 2}{r + 2}$. Begin with $r = \tfrac{17}{12}$, and write $r'$
-      in lowest terms as $\tfrac pq$. What are $p$, $q$ and $p^2 - 2q^2$?
+    question: For a positive fraction $r$ let $r' = \dfrac{2r + 2}{r + 2}$. Begin with $r = \tfrac{17}{12}$, and write $r'$ in lowest terms as $\tfrac pq$ with $q > 0$. What are $p$, $q$ and $p^2 - 2q^2$?
     rows:
     - $p$ is
     - $q$ is
@@ -21,14 +20,13 @@ piles:
     - 58
     - 41
     - 2
-    explanation: $r' = \frac{34 + 24}{17 + 24} = \frac{58}{41}$, and $58^2 - 2 \cdot 41^2 = 3364 - 3362 = 2$. Since $17^2
-      - 2 \cdot 12^2 = 1$ is positive too, both fractions have a square above $2$. But $\tfrac{58}{41}$ is smaller than
-      $\tfrac{17}{12}$.
+    explanation: $r' = \frac{34 + 24}{17 + 24} = \frac{58}{41}$. This is in lowest terms, because $17 \cdot 41 - 12 \cdot 58 = 1$, so a common factor of $58$ and $41$ divides $1$. And $58^2 - 2 \cdot 41^2 = 3364 - 3362 = 2$. Since $17^2
+      - 2 \cdot 12^2 = 1$ is positive too, both fractions have a square above $2$. But $\tfrac{58}{41}$ is smaller than $\tfrac{17}{12}$, because $12 \cdot 58 < 17 \cdot 41$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/MissingBorder.lean
       declaration: Arche.Drills.Items.MissingBorder.next_fraction
-      scope: Whatever fraction p/q in lowest terms follows 17/12, p is 58, q is 41 and p² − 2q² is 2. Also 17² − 2·12² =
+      scope: Whatever fraction p/q in lowest terms with q > 0 follows 17/12, p is 58, q is 41 and p² − 2q² is 2. Also 17² − 2·12² =
         1, both fractions have a square above 2, and 58/41 is smaller than 17/12.
   - id: dev.ana.line.supremum.the-missing-border/least-among-fractions
     marks: {purpose: find-least-bound, capability: recognise, about: [ana.line.supremum, ana.line.false-rational-supremum],
@@ -50,25 +48,34 @@ piles:
     - 0
     - 2
     - 3
-    explanation: The least upper bounds are $2$, $1$ and $\tfrac75$. For the last set note that $\left(\tfrac75\right)^2
-      = \tfrac{49}{25} < 2$. So the condition $x < \tfrac75$ alone decides. The second set has fractions as upper bounds,
-      for example $2$. But no fraction has the square $3$. A positive fraction whose square is less than $3$ is no upper
-      bound, because the set contains a larger one. And below each positive fraction whose square is more than $3$ there
-      is another such fraction, which is an upper bound too.
+    explanation: >-
+      The least upper bounds are $2$, $1$ and $\tfrac75$. In the last set the condition $x < \tfrac75$ alone decides
+      among the positive fractions, since then $x^2 < \tfrac{49}{25} < 2$. So the first and the last set contain all
+      fractions between $0$ and $c$, with $c = 2$ and $c = \tfrac75$. If $b < c$, a fraction halfway between $c$ and
+      the larger one of $0$ and $b$ shows that $b$ is not an upper bound. In the third set let $b < 1$. Write
+      $1 - b = \tfrac cd$ with positive whole numbers $c$ and $d$, and take $n = d + 1$. Then
+      $\tfrac1n < \tfrac1d \le 1 - b$, and so $1 - \tfrac1n > b$.
+
+
+      The second set has fractions as upper bounds, for example $2$, and an upper bound is at least $1$. No fraction
+      has the square $3$. For the square of a number with the remainder $1$ or $2$ after division by $3$ has the
+      remainder $1$. So if $3$ divides a square, it divides the number itself. Let $p^2 = 3q^2$ with $\tfrac pq$ in
+      lowest terms. Then $3$ divides $p$, and so $9$ divides $3q^2$. So $3$ divides $q^2$, and $q$ too. For a positive fraction $r$ take $t = \tfrac{3r + 3}{r + 3}$. Then
+      $t - r = \tfrac{3 - r^2}{r + 3}$ and $t^2 - 3 = \tfrac{6(r^2 - 3)}{(r + 3)^2}$. If $r^2 < 3$, then $t$ is in the
+      set and larger than $r$, so $r$ is no upper bound. If $r^2 > 3$, then $t$ is an upper bound too, and smaller.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/MissingBorder.lean
       declaration: Arche.Drills.Items.MissingBorder.least_among_fractions
       scope: 'Among the fractions the first, the third and the fourth set have the least upper bounds 2, 1 and 7/5, and
-        the second set has none. The reasons are proved too: in the last set the condition x < 7/5 alone decides, no fraction
+        the second set has none. The reasons are proved too: in the last set the condition x < 7/5 alone decides among the positive fractions, no fraction
         has the square 3, the upper bounds of the second set are exactly the positive fractions whose square is more than
         3, and below each of these there is another one.'
 - name: demand
   title: The two promises
   show: 2
   place: after "We shall need this move again"
-  note: '*Nothing above it, and no smaller bound.* A least upper bound promises both. Ask of each step of a proof which
-    of the two it uses, and where the bound itself came from.'
+  note: '*Nothing above it, and no smaller upper bound.* A least upper bound promises both. Ask of each step of a proof which of the two it uses.'
   items:
   - id: dev.ana.line.supremum.the-missing-border/first-line-that-fails
     marks: {purpose: where-the-demand-enters, capability: explain, about: [ana.line.square-root, ana.line.false-rational-supremum],
@@ -82,17 +89,13 @@ piles:
     - If $s^2 > 2$, then $\tfrac{2s + 2}{s + 2}$ is an upper bound of $S$ and smaller than $s$, a contradiction.
     - Hence $s^2 = 2$.
     answer: 1
-    explanation: Among the fractions $S$ is not empty and has an upper bound, but it has no *least* one. The third and the
-      fourth line would be right for every positive fraction $s$, and $s \ge 1$ since $1$ is in $S$. They show that no fraction
-      can be the least upper bound. In the real numbers the second line is what is demanded, and all the others hold there
+    explanation: Among the fractions $S$ is not empty and has an upper bound, but it has no *least* one. For every positive fraction $s$ the calculations in the third and the fourth line are right. The third line contradicts the promise that $s$ is an upper bound, and the fourth the promise that no smaller number is one. A least upper bound would be at least $1$, since $1$ is in $S$, and so it would be positive. And no fraction has the square $2$. So the calculations show that no fraction can be the least upper bound. In the real numbers the second line is what is demanded, and all the others hold there
       too.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/MissingBorder.lean
       declaration: Arche.Drills.Items.MissingBorder.first_line_that_fails
-      scope: Among the fractions the first line holds, and the second fails, because S has no least upper bound. The third
-        and the fourth line hold for every positive s in every ordered field, and a number s with s² < 2 or s² > 2 is not
-        the least upper bound; so the last line follows from the lines before it. Among the real numbers the second line
+      scope: Among the fractions the first line holds, and the second fails, because S has no least upper bound. For every positive s in every ordered field the number in the third line is in S and larger than s if s² < 2, and the number in the fourth is an upper bound and smaller than s if s² > 2. So a positive s with s² ≠ 2 is not the least upper bound, and the last line follows from the lines before it. Among the real numbers the second line
         holds as well.
   - id: dev.ana.line.supremum.the-missing-border/crowded-below
     marks: {purpose: find-least-bound, capability: explain, about: [ana.line.supremum], needs: [], world: real line, load: 1,
@@ -113,7 +116,7 @@ piles:
   show: 5
   place: after "And we know that there is none"
   note: '*First: is there one?* A limit, a common point, a fraction in between. For each, ask what promises that it exists.
-    Only then ask where it is.'
+    You may look for a candidate first. But that it is the limit has to be proved.'
   items:
   - id: dev.ana.line.supremum.the-missing-border/squaring-again
     marks: {purpose: limit-exists-first, capability: explain, about: [ana.line.monotone, ana.line.eg-nested-root], needs: [],
@@ -135,9 +138,7 @@ piles:
     answer:
     - 0
     - 3
-    explanation: For $0 < x < 1$ we have $0 < x^2 < x$. So from $\tfrac{99}{100}$ on the sequence falls and is never below
-      $0$. It has a limit, and this is less than $1$, so it is $0$. From $2$ on we get $2, 4, 16, 256, \dots$ These numbers
-      have no upper bound, and there is no limit, although the equation has solutions.
+    explanation: For $0 < x < 1$ we have $0 < x^2 < x$. So from $\tfrac12$ and from $\tfrac{99}{100}$ on the sequence falls and is never below $0$. So it has a limit, its greatest lower bound. This is at most $x_1$ and so less than $1$, and hence it is $0$. From $1$ on all terms are $1$. From $2$ on we get $2, 4, 16, 256, \dots$ For $x \ge 2$ we have $x^2 \ge 2x \ge x + 1$. So these numbers have no upper bound, and there is no limit, although the equation has solutions.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/MissingBorder.lean
@@ -161,7 +162,7 @@ piles:
     - It rises, and it has an upper bound.
     answer: 2
     explanation: The sequence rises and has an upper bound, so it converges to its least upper bound. As $5$ is *an* upper
-      bound, the least one is at most $5$. It can be smaller, as for $1, 1, 1, \dots$, and it can be $5$, as for $5 - \tfrac1n$.
+      bound, the least one is at most $5$. It can be smaller, as for $1, 1, 1, \dots$, and it can be $5$, as for $5 - \tfrac1n$, because $\tfrac1n$ becomes smaller than every positive number.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/MissingBorder.lean
@@ -188,9 +189,7 @@ piles:
     answer:
     - 0
     - 3
-    explanation: In the first and in the last case this number is $0$. In the second a common number would be larger than
-      $1$, and its distance from $1$ would be smaller than every $\tfrac1n$. In the third it would be larger than every
-      natural number. For intervals $[a_n, b_n]$ with their ends, each inside the one before, there is always a common number.
+    explanation: In the first and in the last case $0$ is in all the sets, and nothing else is, since a common number $x$ has $|x| \le \tfrac1n$ for every $n$. In the second a common number would be larger than $1$, and its distance from $1$ would be positive and smaller than every $\tfrac1n$. There is no such distance. In the third it would be at least $n + 1$ for every $n$, and so larger than every natural number. For intervals $[a_n, b_n]$ with $a_n \le b_n$, with their ends, each inside the one before, there is always a common number.
       The last case shows that without the ends there may still be a common number.
     lean:
       status: certified
@@ -203,23 +202,20 @@ piles:
     marks: {purpose: fractions-everywhere, capability: apply, about: [ana.line.dense], needs: [], world: real line, load: 2,
       belief: 'If the ruler is coarser than the gap, no mark falls into it.'}
     form: numbers
-    question: Look for fractions strictly between $0.30$ and $0.31$. A ruler with marks at all multiples of $\tfrac1n$ is
-      certain to have one there if $\tfrac1n < 0.01$. What is the smallest $n$ with $\tfrac1n < 0.01$? And what is the smallest
-      denominator $q$ of any fraction strictly between $0.30$ and $0.31$?
+    question: Look for fractions strictly between $0.30$ and $0.31$. A ruler with marks at all whole multiples of $\tfrac1n$, for a natural number $n \ge 1$, is certain to have one there if $\tfrac1n < 0.01$. What is the smallest $n$ with $\tfrac1n < 0.01$? And what is the smallest positive denominator $q$ of any fraction strictly between $0.30$ and $0.31$?
     rows:
     - smallest $n$ with $\tfrac1n < 0.01$
     - smallest denominator $q$
     answer:
     - 101
     - 13
-    explanation: $\tfrac1n < \tfrac1{100}$ holds from $n = 101$ on. But $\tfrac4{13} = 0.307\dots$ lies between them already.
-      For $q \le 12$ no multiple of $\tfrac1q$ does. So $\tfrac1n < 0.01$ is enough, but not necessary.
+    explanation: $\tfrac1n < \tfrac1{100}$ holds from $n = 101$ on. But $\tfrac4{13} = 0.307\dots$ lies between them already. No smaller denominator will do. For if $\tfrac3{10} < \tfrac pq < \tfrac{31}{100}$, then $10p - 3q > 0$, and $q - 3p > 0$ because $\tfrac{31}{100} < \tfrac13$. These are whole numbers, so both are at least $1$, and $q = 3(10p - 3q) + 10(q - 3p) \ge 13$. So $\tfrac1n < 0.01$ is enough, but not necessary.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/MissingBorder.lean
       declaration: Arche.Drills.Items.MissingBorder.ruler_fine_enough
-      scope: The smallest n with 1/n < 0.01 is 101, and the smallest denominator of a fraction strictly between 0.30 and
-        0.31 is 13. For any two numbers x < y the ruler has a mark strictly between them if 1/n < y − x. The fraction 4/13
+      scope: The smallest natural number n ≥ 1 with 1/n < 0.01 is 101, and the smallest natural number q ≥ 1 that is the denominator of a fraction p/q, p an integer, strictly between 0.30 and
+        0.31 is 13. For any two real numbers x < y and every natural number n ≥ 1 with 1/n < y − x some mark k/n, k an integer, lies strictly between them. The fraction 4/13
         lies between 0.30 and 0.31 although 1/13 is not less than 0.01.
   - id: dev.ana.line.supremum.the-missing-border/known-from-below
     marks: {purpose: fractions-everywhere, capability: explain, about: [ana.line.dense], needs: [], world: real line, load: 1,

@@ -16,3 +16,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The question says that the group is abelian and asks for the simplification that commutativity allows.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Statements (a) and (b) contain $a^m a^n = a^{m+n}$ and $(a^m)^n = a^{mn}$, and the translation uses powers and multiples.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Part (e) asks for residues $a$ in $\mathbb{Z}/12$ satisfying the additive form of relation (d).

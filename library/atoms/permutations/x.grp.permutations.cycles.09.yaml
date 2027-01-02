@@ -23,3 +23,10 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The statement is about cycles, their supports and pairwise disjoint supports, so it uses the cycle and support definition.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The lines use powers such as $\sigma^m(a) = a$ and $\sigma^{-i}$, so integer powers of a permutation must be understood.

@@ -20,6 +20,13 @@ references:
 - grp.homs.correspondence
 - grp.homs.first-isomorphism
 - tech.fibres-are-cosets
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The computation uses $f(h)^{-1}=f(h^{-1})$, $f(h^{-1})f(g)=f(h^{-1}g)$ and the definition of $\ker f$.
+- atom: grp.homs.image-and-preimage
+  capability: apply
+  reason: The equivalence begins by expanding membership in $f^{-1}(f(H))$ through the definitions of preimage and image, and part (c) is the corresponding general set computation for $f(f^{-1}(L))$.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]].'

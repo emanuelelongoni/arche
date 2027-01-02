@@ -22,3 +22,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The first line assumes $G=\langle g\rangle$ is cyclic, so the definition of a cyclic group is needed.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The lines use the subgroups $\langle g\rangle$ and $\langle g^d\rangle$, so the notation for a generated subgroup must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Line H speaks of the order of $g$, so the definition of the order of an element is needed.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Line H also speaks of the order of $H$, so the definition of the order of a group is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line E asserts that $H$ is normal in $G$, so the definition of a normal subgroup is needed to judge the line.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Line E contains the expression $g^r H$, so the reader needs the definition of a coset.

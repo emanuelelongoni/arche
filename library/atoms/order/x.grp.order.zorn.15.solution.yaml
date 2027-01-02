@@ -26,6 +26,16 @@ references:
 - grp.order.zorn-for-set-families
 - tech.finitely-many-elements-lie-in-one-member
 - tech.take-a-maximal-object-by-zorn
+requires:
+- atom: grp.order.eg-partial-functions
+  capability: read
+  reason: The proof works with domains, graphs and extension of partial functions when it compares the two pairs and adds one more pair.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Any two members containing the two pairs are comparable because they lie in a chain, which yields a single member $g$ containing both pairs.
+- atom: grp.order.zorn-for-set-families
+  capability: apply
+  reason: Zorn's lemma for families of sets produces a maximal injective partial function $f$, to which a missing pair can be added unless one side is exhausted.
 annotations:
   technique_note:
   - '[[tech.finitely-many-elements-lie-in-one-member]]: injectivity is a condition on two points, which

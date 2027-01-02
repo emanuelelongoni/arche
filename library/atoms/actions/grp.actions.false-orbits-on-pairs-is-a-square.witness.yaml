@@ -13,3 +13,10 @@ source:
 refutes: grp.actions.false-orbits-on-pairs-is-a-square
 references:
 - grp.actions.orbits-on-pairs
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The two collections of pairs are separated as orbits, so the definition of orbit is needed to see there are $2$.
+- atom: grp.actions.orbits-on-pairs
+  capability: read
+  reason: It supplies the action on pairs, under which $(1, 1), (2, 2)$ form one orbit and $(1, 2), (2, 1)$ the other.

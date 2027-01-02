@@ -18,3 +18,19 @@ references:
 - grp.actions.eg-cube-rotations
 - grp.actions.orbit-stabiliser-finite-count
 - grp.pgroups.aut-of-small-p-groups
+requires:
+- atom: grp.pgroups.aut-of-small-p-groups
+  capability: apply
+  reason: Step 1 of part 5 supplies, for every element $a$ of order $4$, an automorphism with $i\mapsto a$, which gives transitivity on the six elements.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Applied to this transitive action of $\operatorname{Aut}(Q_8)$, it makes the stabiliser of $i$ have size $24/6=4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: It supplies the quaternion group whose six elements $\pm i,\pm j,\pm k$ are permuted here.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The products $ij=k$ and $ji=-k$, and their analogues, verify the effect of a signed permutation and give the condition $\varepsilon_1\varepsilon_2\varepsilon_3=\operatorname{sgn}(\pi)$.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The factor $\operatorname{sgn}(\pi)$ in the condition on the sign choices is the sign of a permutation defined there.

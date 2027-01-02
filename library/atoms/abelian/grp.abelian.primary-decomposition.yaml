@@ -16,14 +16,24 @@ source:
   first: 136
   last: 145
 references: []
+requires:
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The factors of the decomposition are the primary components $A_p$.
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: The theorem says that $A$ is the internal direct product, or sum, of its components, possibly infinitely many.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: Part 3 identifies $A_{p_i}$ with $A[p_i^{e_i}]$ and with $A^{q_i}$.
 relations:
 - relation: illuminates
   target: grp.abelian.converse-of-lagrange
-  reason: Proof B reduces the converse to groups of prime power order through the primary decomposition,
+  reason: The size-first proof reduces the converse to groups of prime power order through the primary decomposition,
     and Exercise 14 counts subgroups of a given order the same way.
 - relation: uses
   target: grp.abelian.coprime-splitting
-  reason: Proof C splits off the part of one prime with the coprime splitting theorem and inducts on the
+  reason: The prime-by-prime proof splits off the part of one prime with the coprime splitting theorem and inducts on the
     number of primes dividing the order.
 - relation: generalises
   target: grp.products.crt

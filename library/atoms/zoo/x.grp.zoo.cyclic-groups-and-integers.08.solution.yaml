@@ -13,9 +13,9 @@ source:
 solves: x.grp.zoo.cyclic-groups-and-integers.08
 techniques:
 - atom: tech.compute-order-as-lcm
-  citation: '[[tech.compute-order-as-lcm]]: $x = (1, 0) + (0, 1)$ is a sum of commuting elements of orders
-    $m$ and $n$ whose cyclic subgroups meet only in $(0, 0)$, so its order is $\operatorname{lcm}(m, n)$,
-    which is $mn$ here.'
+  citation: '[[tech.compute-order-as-lcm]]: $x = (1, 0) + (0, 1)$ is a sum of commuting elements of orders $m$ and
+    $n$ whose cyclic subgroups meet only in $(0, 0)$, so its order is $\operatorname{lcm}(m, n)$, which is $mn$
+    here.'
 references:
 - grp.foundations.commuting-coprime-orders
 - grp.products.crt
@@ -23,11 +23,28 @@ references:
 - grp.zoo.z-subgroups
 - tech.compute-order-as-lcm
 - x.grp.zoo.cyclic-groups-and-integers.04
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The step uses that in $\mathbb{Z}/m$ and $\mathbb{Z}/n$ the condition $kx = (0, 0)$ is exactly that $m$ divides $k$ and $n$ divides $k$.
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: Bézout's identity is used in the form $an + bm = 1$, from which $j = anj + b(mj)$ is a multiple of $n$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The step from $n$ divides $mj$ to $n$ divides $j$, when $n$ is prime to $m$, is Euclid's lemma.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion that the least positive $k$ with $kx = (0, 0)$ is $mn$ is what the order of $x$ means.
 annotations:
   technique_note:
-  - '[[tech.compute-order-as-lcm]]: $x = (1, 0) + (0, 1)$ is a sum of commuting elements of orders $m$
-    and $n$ whose cyclic subgroups meet only in $(0, 0)$, so its order is $\operatorname{lcm}(m, n)$,
-    which is $mn$ here.'
+  - '[[tech.compute-order-as-lcm]]: $x = (1, 0) + (0, 1)$ is a sum of commuting elements of orders $m$ and $n$ whose
+    cyclic subgroups meet only in $(0, 0)$, so its order is $\operatorname{lcm}(m, n)$, which is $mn$ here.'
   related_uses:
   - '[[grp.products.crt]]; [[grp.foundations.commuting-coprime-orders]]; [[grp.zoo.eg-z6]], where $\mathbb{Z}/6$
     is assembled from subgroups of orders $2$ and $3$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B12.lean
+  declaration: Arche.Lessons.Sol.L8.B12.coprime_product_missing_step
+  scope: 'For coprime positive m, n: kx = 0 exactly when m and n divide k, exactly when mn divides k, so (1,1) has
+    order mn and generates the product; for gcd not 1 the lcm is smaller than mn.'

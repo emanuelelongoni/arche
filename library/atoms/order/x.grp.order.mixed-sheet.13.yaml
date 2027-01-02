@@ -22,3 +22,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim concerns subgroups of finite index and the index of their intersection.
+- atom: grp.cosets.finite-intersection-index-bound
+  capability: state
+  reason: The quoted inequality $[G:H\cap K]\le [G:H][G:K]$ is the two-subgroup case of this finite-family index bound.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: For $H,K$ in $\mathcal{F}$ the proof speaks of their intersection as a subgroup.
+- atom: grp.foundations.closed-under-intersections
+  capability: read
+  reason: The wrong step tests whether being closed under intersections of two members implies being closed under the intersection of all members.

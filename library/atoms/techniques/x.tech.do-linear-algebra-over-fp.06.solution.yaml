@@ -20,6 +20,25 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.zoo.s4-subgroups
 - grp.zoo.v4-realisations
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: A subgroup counted is identified with $C_2 \times C_2$, which forces its four elements to have the form $\{e,x,y,xy\}$ with $x,y$ distinct commuting involutions.
+- atom: grp.zoo.v4-data
+  capability: apply
+  reason: The data sheet describes $C_2 \times C_2$ as a four-element group whose nonidentity elements all have order $2$.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: It gives the order-$2$ elements of $S_4$ as the $6$ transpositions and the $3$ products of two disjoint transpositions.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: It shows that two transpositions commute in the disjoint case used in the classification.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugation by a double transposition fixes $(a\,b)$ exactly when $\{a,b\}$ is one of its two swapped pairs, which gives the stated commutation test.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The three double transpositions together with the identity form the abelian subgroup $V_4$ of $S_4$, so two such products commute and the no-transposition case is this one subgroup.
 annotations:
   technique_note:
   - None from the registry. The solution sorts the elements of order $2$ by cycle type and checks which

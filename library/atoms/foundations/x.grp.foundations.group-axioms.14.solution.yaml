@@ -28,11 +28,41 @@ references:
 - grp.foundations.transport-of-structure
 - grp.foundations.units-of-a-monoid
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.foundations.associativity
+  capability: read
+  reason: Expanding $(x \ast y) \ast z$ is how the solution checks associativity of $\ast$.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: Symmetry of the formula in $x$ and $y$ is used to conclude that $\ast$ is commutative.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The calculation $0 \ast x = x = x \ast 0$ verifies that $0$ is neutral.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The solution solves $x \ast y = 0$ to decide which elements $x$ have an inverse.
+- atom: grp.foundations.group
+  capability: read
+  reason: The cases $c = 0$ and the obstruction $z = -1/c$ decide when the operation is a group.
+- atom: grp.foundations.eg-number-systems
+  capability: apply
+  reason: The reals under addition for $c = 0$ and the non-zero reals under multiplication are the known groups used here.
+- atom: grp.foundations.units-of-a-monoid
+  capability: apply
+  reason: The elements other than $-1/c$ that are invertible form a group by the theorem on invertible elements of a monoid.
+- atom: grp.foundations.isomorphic-groups
+  capability: recognise
+  reason: The renaming $t = 1 + cx$ shows that the new operation is the multiplication group of non-zero reals in disguise.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]] in (c) and (d).'
   related_uses:
-  - The same substitution solves [[grp.foundations.eg-circle-operation]] and Exercise 13. Subsets that
-    are groups under the restricted operation with the same identity are the subgroups of [[grp.foundations.subgroup]],
-    and transport carries subgroups to subgroups. A group with a different identity inside a monoid is
-    the theme of Exercise 15.
+  - The same substitution solves [[grp.foundations.eg-circle-operation]] and Exercise 13. Subsets that are groups
+    under the restricted operation with the same identity are the subgroups of [[grp.foundations.subgroup]], and
+    transport carries subgroups to subgroups. A group with a different identity inside a monoid is the theme of
+    Exercise 15.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B49.lean
+  declaration: Arche.Lessons.Sol.L1.B49.groupAxioms14
+  scope: All of (a) to (d) for every real c, with (d) as a correspondence with the subgroups of the non-zero reals
+    and each listed example.

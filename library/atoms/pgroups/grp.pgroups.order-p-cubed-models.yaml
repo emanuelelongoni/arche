@@ -27,3 +27,28 @@ references:
 - grp.zoo.d4
 - grp.zoo.heisenberg-p
 - grp.zoo.q8
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Three of the five groups are built from the cyclic groups $C_p$, $C_{p^2}$ and $C_{p^3}$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The abelian models $C_{p^2} \times C_p$ and $C_p^3$ are direct products.
+- atom: grp.zoo.heisenberg-p
+  capability: apply
+  reason: The second model is the Heisenberg group $H_p$, and its elements $X$, $Y$, $Z$ are computed with its multiplication.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Multiplication by $1+p$ has to be an automorphism of $\mathbb{Z}/p^2$ of order $p$ for the third group to exist.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: Expanding $(1+p)^p$ shows that $r^p \equiv 1 \pmod{p^2}$, which makes the product on pairs well defined.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The group $C_{p^2} \rtimes C_p$ is defined as the external semidirect product for $b \mapsto r^b$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: One of the two non-abelian groups of order $8$ is $D_4$, with chosen elements $r$ and $s$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The other non-abelian group of order $8$ is $Q_8$, with chosen elements $A$ and $B$.

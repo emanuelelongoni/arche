@@ -19,17 +19,38 @@ source:
 solves: x.grp.foundations.binary-operations.06
 techniques:
 - atom: tech.evaluate-a-product-two-ways
-  citation: '[[tech.evaluate-a-product-two-ways]]: the product $buu$ is evaluated as $(bu)u = u$ and as
-    $b(uu) = bu = e$.'
+  citation: '[[tech.evaluate-a-product-two-ways]]: the product $buu$ is evaluated as $(bu)u = u$ and as $b(uu) =
+    bu = e$.'
 references:
 - grp.homs.homomorphism
 - tech.evaluate-a-product-two-ways
+requires:
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The element $e$ is neutral, which lets $u=eu$ and $u=ue$ be simplified in parts (a) and (b).
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The equalities $(bu)u=b(uu)$ and $(uu)c=u(uc)$ use the associative law.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The equations $bu=e$ and $uc=e$ say that $b$ is a left inverse and $c$ is a right inverse of $u$.
+- atom: grp.foundations.eg-integers-as-two-monoids
+  capability: apply
+  reason: In $(\mathbb{Z},\cdot)$ the element $0$ satisfies $0\cdot0=0$ and $0\ne1$, so it is idempotent and different from the neutral element.
+- atom: grp.foundations.eg-maps-of-a-set-under-composition
+  capability: apply
+  reason: In $\mathrm{Map}(X)$ every constant map satisfies $c\circ c=c$, and $[1,1,3]$ gives an idempotent map that is not the identity.
 annotations:
   technique_note:
-  - '[[tech.evaluate-a-product-two-ways]]: the product $buu$ is evaluated as $(bu)u = u$ and as $b(uu)
-    = bu = e$.'
+  - '[[tech.evaluate-a-product-two-ways]]: the product $buu$ is evaluated as $(bu)u = u$ and as $b(uu) = bu = e$.'
   related_uses:
   - The homomorphism property gives $f(e) f(e) = f(e)$, and in a group this forces $f(e) = e$ ([[grp.homs.homomorphism]]).
-    The identity element of a subgroup is the identity of the group for the same reason (Exercise 12;
-    lesson 5). A proof of the one-sided axioms for groups goes through "an idempotent with a left inverse
-    is $e$" (lesson 3, `grp.foundations.one-sided-axioms`).
+    The identity element of a subgroup is the identity of the group for the same reason (Exercise 12; lesson 5).
+    A proof of the one-sided axioms for groups goes through "an idempotent with a left inverse is $e$" (lesson 3,
+    `grp.foundations.one-sided-axioms`).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B10.lean
+  declaration: Arche.Lessons.Sol.L1.B10.ex06_idempotents
+  scope: In every monoid an idempotent with a left or right inverse is the neutral element, and the examples in
+    the integers, in the maps of any set with two points and the map [1,1,3] are idempotent, not neutral and without
+    inverses on either side.

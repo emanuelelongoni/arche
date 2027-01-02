@@ -1,0 +1,23 @@
+id: logic.compact.signs
+kind: statement
+cluster: logic-compact
+status: draft
+title: Which groups can be ordered
+gist: A group can be ordered exactly if for any finitely many elements one can choose signs such that no product
+  of their conjugates is trivial.
+body: |-
+  Let $G$ be a group with the neutral element $1$. For elements $h_1,\ldots,h_k$ of $G$ let $P(h_1,\ldots,h_k)$ be the set of all products of one or more factors of the form $xh_ix^{-1}$ with $x\in G$ and $1\le i\le k$. The same factor may occur more than once.
+
+  There is a total order on $G$ for which $x<y$ always implies $gx<gy$ and $xg<yg$, if and only if the following holds: for any elements $g_1,\ldots,g_k\ne1$ of $G$ one can choose signs $e_1,\ldots,e_k\in\{1,-1\}$ such that $1\notin P(g_1^{e_1},\ldots,g_k^{e_k})$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.models.ordered-groups
+  capability: read
+  reason: What it means that a group can be ordered.
+relations:
+- relation: generalises
+  target: logic.models.ordered-groups
+  reason: Commutative groups without elements of finite order pass the test.

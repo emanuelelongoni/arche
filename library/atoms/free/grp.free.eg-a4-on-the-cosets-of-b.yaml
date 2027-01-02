@@ -17,3 +17,16 @@ references:
 - grp.free.coset-enumeration
 - grp.free.coset-enumeration-correct
 - grp.free.polyhedral-presentations
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The calculation of cosets such as $Ha$ and $Hab$ and the action by right multiplication uses the notion of a coset.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The permutations $a \colon (1\,2)(3\,4)$ and $b \colon (2\,3\,4)$ are identified as a double transposition and a $3$-cycle of $A_4$, so the alternating group is in play.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The explanation that the four cosets are a transitive action of $A_4$ with stabiliser $H$ uses the action on cosets, with the stated passage from right to left cosets.
+- atom: grp.free.polyhedral-presentations.proof-enumerate-cosets-of-a-cyclic-subgroup
+  capability: apply
+  reason: The presentation and relators of $P_3$, and the four cosets $H$, $Ha$, $Hab$, $Haba$ with the right actions of $a$ and $b$, are worked out in this proof of statement 2.

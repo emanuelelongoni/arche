@@ -20,6 +20,16 @@ references:
 - grp.products.centre-of-product
 - grp.series.direct-factors-and-normality
 - grp.series.minimal-normal-subgroup.proof-largest-direct-product-of-conjugates
+requires:
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: It lets $x\in N$ be written as $x=x_1z$ with $x_1\in S_1$ and $z\in S_2\cdots S_k$, and gives the factor independence used here.
+- atom: grp.cosets.disjoint-normals-commute
+  capability: apply
+  reason: It makes $z$ commute with $y\in S_1$ because $S_1$ and each other factor meet only in $1$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Since $K\trianglelefteq S_1$, it gives $x_1yx_1^{-1}\in K$, proving $K\trianglelefteq N$.
 annotations:
   technique_note:
   - None from the registry. The solution computes a conjugate in a direct product coordinate by coordinate,

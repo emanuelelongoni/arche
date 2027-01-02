@@ -1,0 +1,19 @@
+id: cat.middle.false-subspace
+kind: refuted-claim
+cluster: cat-middle
+status: draft
+title: The image of a continuous map is a part of the target
+gist: It is claimed that the set of values with the topology of the target is the least subobject through which
+  a continuous map passes.
+body: |-
+  Let $f:X\to Y$ be a continuous map between topological spaces. Then the set $f(X)$ with the topology that it has as a part of $Y$, together with its inclusion in $Y$, is an image of $f$ in the category of topological spaces.
+
+  *Why it is tempting.* For sets and groups the image is the set of the values, and each part of a space has a topology.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.subobjects.image
+  capability: read
+  reason: The claim is about images in this sense.

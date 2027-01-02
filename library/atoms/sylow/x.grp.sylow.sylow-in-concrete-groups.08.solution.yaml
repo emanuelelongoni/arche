@@ -14,6 +14,34 @@ solves: x.grp.sylow.sylow-in-concrete-groups.08
 techniques: []
 references:
 - grp.sylow.sylow-of-gl
+requires:
+- atom: lin.charpoly.nilpotent
+  capability: apply
+  reason: It characterises nilpotent matrices as those with a vanishing power, so $N^2=0$ confirms that the witness $N$ is nilpotent.
+- atom: lin.charpoly.triangular
+  capability: apply
+  reason: For the nilpotent $N$, whose characteristic polynomial is $t^2$, it gives a conjugate that is upper triangular with zero diagonal, hence strictly upper triangular.
+- atom: lin.turn.similarity
+  capability: read
+  reason: It fixes what it means for a matrix to be conjugate to a strictly upper triangular one.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: It defines upper triangular matrices and the upper unitriangular group $U$, here the matrices with rows $(1,b)$ and $(0,1)$, which the witness $g$ is shown not to lie in.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It fixes what it means for the witness $g$ to have order $3$ from the displayed powers.
+- atom: grp.sylow.sylow-of-gl
+  capability: apply
+  reason: It gives $n_3 = 4$ from the four lines through $0$, so no Sylow $3$-subgroup is normal.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: It turns $n_3 = 4$ into the non-normality of every Sylow $3$-subgroup and supports the last step given the preceding one.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: It supplies the matrix products in the powers of the witness $g$ and in $N^2 = 0$.
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: It gives characteristic $3$, which makes the entries cycle through $c=1,2,0$ and makes the binomial coefficients vanish.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by testing the step on a lower triangular matrix.

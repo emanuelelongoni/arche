@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The claim concerns a finite group $G$ and its finite order.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The set $H$ is assumed to be a subgroup of $G$ with $H\ne G$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The question asks whether $G$ is the union of the conjugate subgroups $gHg^{-1}$.

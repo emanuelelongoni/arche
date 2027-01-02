@@ -1,0 +1,18 @@
+id: logic.truth.completeness
+kind: statement
+cluster: logic-truth
+status: draft
+title: What is true in every model can be derived
+gist: A sentence can be derived from a list of axioms exactly if it is true wherever the axioms are true.
+body: |-
+  Let $T$ be a set of sentences and $\varphi$ a sentence of a countable language. Then $T\vdash\varphi$ if and only if $\varphi$ is true in every model of $T$.
+
+  So a sentence that cannot be derived from $T$ is false in some model of $T$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.truth.consistent
+  capability: read
+  reason: Derivable from a set of sentences.

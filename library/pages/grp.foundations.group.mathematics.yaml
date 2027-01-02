@@ -1,0 +1,99 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: mattress
+  place: the opening
+  claim: The four symmetries of a rectangle that is not a square are e, s, r, t with ss = rr = tt = e and rs = t. The powers
+    of each one of them are at most two moves. If x and y are two different ones among s, r, t, then e, x, yx, xyx are all
+    four, and yxyx = e.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Group.lean
+    declaration: Arche.Drills.Claims.Group.mattress
+    scope: The whole claim, for the rectangle with the corners (±p, ±q), where p and q are positive and different. A symmetry
+      is a permutation of the corners that keeps all distances; s is the half turn, r and t are the two flips, each given
+      in coordinates, and the powers are taken for all integer exponents. That a symmetry is determined by what it does
+      to the corners is left to judgement. So is that the four moves of a mattress are these.
+- id: table
+  place: first table
+  claim: 'Groups are: the integers under addition; the nonzero reals under multiplication; the residues modulo 12 under
+    addition, where the inverse of a ≠ 0 is 12 − a; the permutations of a set under composition; the invertible n × n matrices
+    over a field. The permutations of a set commute with each other exactly when it has at most two elements. For n ≥ 2
+    the invertible n × n matrices over a field do not all commute.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Group.lean
+    declaration: Arche.Drills.Claims.Group.table
+    scope: 'The whole claim: the three laws for each line, with the identity and the inverses that the table of the page
+      names, for permutations of every set and for matrices of every size over every field. “At most two elements” is stated
+      as: there are no three different elements. For every field and every n ≥ 2 there are two invertible matrices that
+      do not commute.'
+- id: solve
+  place: the claim
+  claim: In a group exactly one x has ax = b, namely a⁻¹b, and exactly one y has ya = b, namely ba⁻¹.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Group.lean
+    declaration: Arche.Drills.Claims.Group.solve
+    scope: The whole claim for every group.
+- id: consequences
+  place: after the claim
+  claim: In a group ax = ay implies x = y; xx = x implies x = e; ab = e implies b = a⁻¹ and ba = e; and (ab)⁻¹ = b⁻¹a⁻¹.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Group.lean
+    declaration: Arche.Drills.Claims.Group.consequences
+    scope: The whole claim for every group.
+- id: missing
+  place: second table
+  claim: On {e, a, b} let e be an identity on both sides and aa = ab = ba = bb = e. Then aa = ab = e, (aa)b = b and a(ab)
+    = a. In the integers 2x = 3 has no solution and 0·x = 0·y for all x and y. On a set with two elements let xy = y. This
+    is associative, each element is a left identity, for each left identity u each x has a y with xy = u, and xz = yz for
+    all x, y, z.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Group.lean
+    declaration: Arche.Drills.Claims.Group.missing
+    scope: The whole claim. Also proved is that the set with two elements has different x and y with xz = yz for all z,
+      so one cannot cancel on the right.
+- id: symmetries
+  place: why it is right
+  claim: Let X be a set and S a non-empty set of permutations of X that contains with any two their composite and with each
+    its inverse. Then S contains the identity and is a group under composition. For every group G the map that sends a to
+    x ↦ ax is an injective homomorphism from G to the permutations of G.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Group.lean
+    declaration: Arche.Drills.Claims.Group.symmetries
+    scope: The whole claim, for every set X, every such S and every group G, finite or not.
+- id: square-bed
+  place: first problem
+  claim: In the group of the eight symmetries of a square no element has more than four different powers. Let x be the flip
+    about a line through the midpoints of opposite sides and y the flip about a diagonal. Then yx is a rotation by a quarter
+    turn, and e, x, yx, xyx, yxyx, xyxyx, yxyxyx, xyxyxyx are all eight.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Group.lean
+    declaration: Arche.Drills.Claims.Group.square_bed
+    scope: The whole claim, for the square with the corners (±p, ±p). A symmetry is a permutation of the corners that keeps
+      all distances; x, y and the quarter turn yx are given in coordinates, there are exactly eight symmetries, and powers
+      are taken for all integer exponents. That a symmetry is determined by what it does to the corners is left to judgement.
+- id: divide
+  place: second problem
+  claim: A non-empty set with an associative product in which for all a and b there are x and y with ax = b and ya = b is
+    a group under this product.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Group.lean
+    declaration: Arche.Drills.Claims.Group.divide
+    scope: 'The whole claim for every non-empty set, finite or not: there are an identity and inverses with which the three
+      laws hold.'
+- id: neighbours
+  place: the neighbours
+  claim: The positive integers contain the sum of any two of them and not 0. The four symmetries of a rectangle that is
+    not a square and the residues modulo 4 under addition are groups with four elements that are not isomorphic.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Group.lean
+    declaration: Arche.Drills.Claims.Group.neighbours
+    scope: The whole claim. The rectangle has the corners (±p, ±q) with p and q positive and different, and its symmetries
+      are the permutations of the corners that keep all distances. That a symmetry is determined by what it does to the
+      corners is left to judgement.

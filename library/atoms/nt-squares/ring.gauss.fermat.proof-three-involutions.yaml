@@ -39,6 +39,16 @@ source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
 references: []
+requires:
+- atom: nt.division.congruence
+  capability: apply
+  reason: The congruence $p\equiv1\pmod4$ and the observation that a square is $0$ or $1$ modulo $4$ use preservation of congruences under sums and products.
+- atom: ring.divisibility.positive-factors
+  capability: apply
+  reason: The factorization $p=y(4x+y)$ forces $y=1$ because a positive prime has only the factorization $1\cdot p$.
+- atom: tech.pair-off-with-an-involution
+  capability: apply
+  reason: The involutions pair the elements off, and the parity rule for fixed points shows that $|S|$ is even, that $|U|$ and $|T|$ are odd, and that $h$ has a fixed point.
 proves: ring.gauss.fermat
 parts:
 - id: idea

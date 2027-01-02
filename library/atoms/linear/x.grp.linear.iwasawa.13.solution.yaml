@@ -26,10 +26,56 @@ references:
 - grp.linear.eg-frobenius-group-of-order-20
 - tech.abelianise
 - tech.iwasawa-criterion
+requires:
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: The formula for $c=(x'-y')/(x-y)$ and the description of $\mathbb{F}_7^\ast$ use the division and units of the prime field $\mathbb{F}_7$.
+- atom: grp.products.affine-line-sharp-two-transitivity
+  capability: apply
+  reason: The displayed formula constructs the unique affine map sending a pair of distinct points to another pair, hence the action is $2$-transitive.
+- atom: grp.linear.two-transitive-action-is-primitive
+  capability: apply
+  reason: A $2$-transitive action is primitive, which is used for the action of $G$ on $\mathbb{F}_7$.
+- atom: grp.linear.primitive-iff-maximal-stabiliser
+  capability: apply
+  reason: Primitivity makes the point stabiliser $G_0$ a maximal subgroup.
+- atom: grp.linear.iwasawa
+  capability: apply
+  reason: Iwasawa's criterion says that every normal subgroup other than $\lbrace e\rbrace$ contains $G'$.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: The conjugates of $G_0$ generate a normal subgroup, the normal closure of $G_0$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The conjugate $x\mapsto 3x - 2$ different from $x\mapsto 3x$ shows that $G_0$ is not normal, while the translations form a normal subgroup.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The surjective map $G\to\mathbb{F}_7^\ast$ with kernel $T$ gives $G/T\cong\mathbb{F}_7^\ast$.
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: The multiplicative group $\mathbb{F}_7^\ast$ is cyclic of order $6$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group of order $6$ has one subgroup of each order $1$, $2$, $3$, $6$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem identifies the subgroups containing $T$ with the subgroups of $G/T$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $G/T$ is abelian, all its subgroups are normal in $G/T$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem forces $G'=T$ inside the prime-order group $T$ and gives the preimage orders $7$, $14$, $21$, $42$.
 annotations:
   technique_note:
   - '[[tech.iwasawa-criterion]]; [[tech.abelianise]] for $G'' \le T$.'
   related_uses:
-  - '[[grp.linear.eg-frobenius-group-of-order-20]] is the same computation over $\mathbb{F}_5$; the general
-    statement for the affine group of a line is in [[grp.products.affine-line-sharp-two-transitivity]]; Exercise 10
-    explains why the answer always has this shape when point stabilisers are abelian.'
+  - '[[grp.linear.eg-frobenius-group-of-order-20]] is the same computation over $\mathbb{F}_5$; the general statement
+    for the affine group of a line is in [[grp.products.affine-line-sharp-two-transitivity]]; Exercise 10 explains
+    why the answer always has this shape when point stabilisers are abelian.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B26.lean
+  declaration: Arche.Lessons.Sol.L4.B26.iwasawa13
+  scope: 'The group of the 42 maps has exactly five normal subgroups, of orders 1, 7, 14, 21 and 42, and its derived
+    subgroup is the kernel of the map to the multiplier, of order 7. Left out: the 2-transitivity and primitivity
+    argument with A the stabiliser of 0.'

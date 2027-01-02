@@ -13,6 +13,13 @@ source:
 references:
 - grp.cosets.normal-union-of-classes
 - grp.permutations.false-union-of-classes-of-right-size-is-a-subgroup
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The theorem characterises when a subgroup $H$ is normal in $G$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The condition and the count are stated in terms of the conjugacy classes of $G$.
 relations:
 - relation: uses
   target: grp.cosets.normal-union-of-classes

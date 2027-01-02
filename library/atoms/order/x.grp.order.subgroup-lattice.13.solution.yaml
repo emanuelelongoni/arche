@@ -28,6 +28,25 @@ references:
 - grp.order.normal-subgroup-lattice
 - grp.series.socle
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.order.maps-induced-on-subgroups
+  capability: apply
+  reason: Its statement 4 makes $H\mapsto\alpha(H)$ an automorphism $\alpha_\ast$ of the poset $\operatorname{Sub}(G)$ with inverse $(\alpha^{-1})_\ast$.
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: An order isomorphism carries greatest elements, covers, infima and suprema, which is how $\alpha_\ast$ permutes the maximal and the minimal normal subgroups and fixes their meet and join.
+- atom: grp.order.normal-subgroup-lattice
+  capability: apply
+  reason: The join of normal subgroups is the same in $\operatorname{NSub}(G)$ as in $\operatorname{Sub}(G)$, so $\alpha(\operatorname{Soc}(G))=\operatorname{Soc}(G)$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality is what yields $x\alpha(N)x^{-1}=\alpha(gNg^{-1})=\alpha(N)$ once $x=\alpha(g)$.
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: A maximal subgroup is exactly a subgroup covered by the greatest element $G$, which is why the set $\mathcal{M}$ is mapped onto itself.
+- atom: grp.order.subgroup-lattice
+  capability: apply
+  reason: In $\operatorname{Sub}(G)$ the meet of a family is its intersection, so $\Phi(G)=\bigwedge\mathcal{M}$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]]: "maximal", "minimal normal", "meet" and "join"

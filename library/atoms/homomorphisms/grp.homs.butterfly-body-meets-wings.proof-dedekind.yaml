@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof A of the lemma: Dedekind's law.**
+  **Proof of the lemma: Dedekind's law.**
 
   *Idea.* The intersection $C \cap A_0(A \cap B_0)$ is of the form "a product, intersected with a subgroup that contains one factor", which Dedekind's law computes.
 
@@ -50,3 +50,9 @@ requires:
 - atom: grp.cosets.dedekind-law
   capability: apply
   reason: Move the intersection with C into the product containing the factor already inside C.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/ButterflyConfiguration.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.ButterflyConfiguration.body_meets_wings_by_dedekind
+  scope: The same statement as for the other proof. Part 1 uses that C absorbs the intersection of A and B₀ and
+    that the normal subgroup L₀ of L permutes with C; part 2 is Dedekind's law, which the prose cites and which
+    is taken from Mathlib. The normality theorem it cites is the certificate by conjugation in the same file.

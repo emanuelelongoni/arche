@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The group $\mathbb{Z}/3$ is the additive group of residue classes modulo $3$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The subgroups asked for are subgroups of $\mathbb{Z}/3\times\mathbb{Z}/3$, whose elements are pairs.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The problem asks to list every subgroup and its projections.
+- atom: grp.products.goursat-common-quotient
+  capability: read
+  reason: Its projections $A,B$, axis parts $A_0,B_0$ and map $A/A_0\to B/B_0$ are exactly the objects defined for a subgroup of a product.

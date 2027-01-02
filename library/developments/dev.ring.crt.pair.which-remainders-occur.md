@@ -5,6 +5,8 @@ status: draft
 commission: reading 6 in docs/vision/maps/iteration-1.md
 checks: dev.ring.crt.pair.which-remainders-occur/checks/
 mathematics: dev.ring.crt.pair.which-remainders-occur/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: ring.divisors.ring, capability: state}
   - {atom: ring.split.ideals, capability: apply}
@@ -45,6 +47,8 @@ Count the pairs that occur. Two integers have the same pair of remainders exactl
 :::recall guess
 The condition is that $4$ divides $r - s$, and $24$ pairs satisfy it.
 :::
+
+::live ring-crt/pair
 
 ::drills test
 
@@ -92,10 +96,14 @@ We have seen that the condition is necessary. It is enough, because $r - i$ diff
 
 This finds the numbers as well. For the remainders $3$ and $7$ write $3 - 7 = -4 = 8 - 12$. So $i = 8$, and [$x = 3 - 8 = -5$][^steps]. All solutions are the numbers $-5 + 24k$, and one of them is $19$.
 
+::live ring-crt/pair show=steps
+
 [^steps]: ![steps]
   The light dots are the given remainders, the dark ones are solutions. From $3$ one step of $8$ leads to $-5$, and from $7$ one step of $12$ leads there too. A step of $24$ leads to the next solution, $19$.
 
 ::drills find
+
+::proofs two-proofs
 
 Two ideals have come in, and they do different things. To come from $s$ to $r$ you may take two steps, one in $J$ and one in $I$. This is what $I + J$ is made of. To come from one solution to another you take a single step, and it must not change either remainder. So it lies in $I \cap J$.
 
@@ -131,6 +139,8 @@ has the remainder $r$ modulo $I$ and the remainder $s$ modulo $J$. The rings $R/
 The last sentence holds because $\varphi$ is now onto, and its kernel is $I \cap J$. This is the *Chinese remainder theorem*.
 
 Take the moduli $8$ and $15$. Here $1 = 16 - 15$, so $a = 16$ and $b = -15$, and the formula is $x = -15r + 16s$. For the remainders $3$ and $7$ it gives $-45 + 112 = 67$, and indeed $67 = 8 \cdot 8 + 3 = 4 \cdot 15 + 7$. The equation $1 = 16 - 15$ was found once, and it serves for all $120$ pairs.
+
+::live ring-crt/pair show=formula
 
 ::drills one-line
 
@@ -172,6 +182,8 @@ The map $f \mapsto (f(1), f(-1))$ from $\mathbb{Z}[x]$ to $\mathbb{Z} \times \ma
 Why this kernel? If $f(1) = 0$, then $f = (x - 1)g$ for some $g$, and $f(-1) = -2g(-1)$. If this is $0$ too, then $g$ is a multiple of $x + 1$, and $f$ is a multiple of $(x - 1)(x + 1) = x^2 - 1$.
 
 If $r - s = 2k$, then $f = r + k(x - 1)$ has the two values. For $8$ and $4$ this is $2x + 6$.
+
+::live ring-crt/two-values
 
 Now allow rational coefficients. Then one can divide by $2$, and $1 = \tfrac12 (1 - x) + \tfrac12 (1 + x)$. Every pair of rational numbers occurs, and the formula $rb + sa$ gives
 

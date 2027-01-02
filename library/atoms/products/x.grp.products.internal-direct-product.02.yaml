@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: The question asks for pairs with $\mathbb{Z}/12 = H \oplus K$ internally.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The ambient group is the additive group $\mathbb{Z}/12$ of residue classes.

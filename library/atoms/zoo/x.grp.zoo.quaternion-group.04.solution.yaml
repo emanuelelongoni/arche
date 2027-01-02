@@ -17,18 +17,42 @@ source:
 solves: x.grp.zoo.quaternion-group.04
 techniques:
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]] for (b): the smallest non-abelian groups, $S_3$ and
-    $D_4$, fail the hypothesis, and $Q_8$ is the next one tried.'
+  citation: '[[tech.search-the-small-groups-first]] for (b): the smallest non-abelian groups, $S_3$ and $D_4$, fail
+    the hypothesis, and $Q_8$ is the next one tried.'
 references:
 - grp.classification.order-8
 - grp.cosets.dedekind-group
 - grp.zoo.false-class-equation-determines-the-group
 - grp.zoo.false-unique-subgroup-of-order-p-means-cyclic
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.q8
+  capability: apply
+  reason: The elements compared with $I,-I,i,j,k$ and their products are those of $Q_8$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The anticommutation $gh=-hg$ for different letters, $h^2=-1$ and $ij=k\ne -k=ji$ are taken from the multiplication table of $Q_8$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Showing $g h g^{-1}\in H$ for all $g$ and $h$ is exactly the conjugate criterion for $H$ to be normal.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The witness in part (b) is non-abelian because $ij=k\ne -k=ji$, so the definition of an abelian group is used.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: Part (c) uses the classification theorem that the non-abelian groups of order $8$ are $D_4$ and $Q_8$.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The subgroup $\lbrace e,s\rbrace$ of $D_4$ is shown not normal by $r s r^{-1}=r^2 s\ne s$, using the multiplication rules of $D_4$.
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]] for (b): the smallest non-abelian groups, $S_3$ and $D_4$,
-    fail the hypothesis, and $Q_8$ is the next one tried.'
+  - '[[tech.search-the-small-groups-first]] for (b): the smallest non-abelian groups, $S_3$ and $D_4$, fail the
+    hypothesis, and $Q_8$ is the next one tried.'
   related_uses:
-  - The same search produces the witnesses of [[grp.zoo.false-class-equation-determines-the-group]] and
-    [[grp.zoo.false-unique-subgroup-of-order-p-means-cyclic]]; the property in (a) is the subject of [[grp.cosets.dedekind-group]].
+  - The same search produces the witnesses of [[grp.zoo.false-class-equation-determines-the-group]] and [[grp.zoo.false-unique-subgroup-of-order-p-means-cyclic]];
+    the property in (a) is the subject of [[grp.cosets.dedekind-group]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B25.lean
+  declaration: Arche.Lessons.Sol.L8.B25.q8_normal
+  scope: Every subgroup of Q_8 (as QuaternionGroup 2) is normal; it is false that a group with all subgroups normal
+    is abelian; every non-abelian group of order 8 with all subgroups normal is isomorphic to Q_8.

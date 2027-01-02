@@ -1,0 +1,31 @@
+id: x.fld.reach.fold-nine
+kind: problem
+cluster: fld-reach
+status: draft
+title: Fold a polygon with nine sides
+gist: A fold for the polygon with 9 sides is set up, and all numbers up to 30 are sorted by the tools that they
+  need.
+body: |-
+  (a) Give two points and two lines such that a fold that brings the points onto the lines has the slope $2\cos40°$. How does one recognise this crease among the others?
+
+  (b) Which regular polygons with $3\le n\le30$ sides can be drawn with folds, but not with ruler and compass alone? Which ones cannot even be drawn with folds?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.constructions.origami
+  capability: apply
+  reason: The slopes of the creases are the roots of a cubic.
+- atom: fld.reach.fold-polygons
+  capability: apply
+  reason: Which polygons can be folded.
+- atom: geo.constructions.gauss-wantzel
+  capability: apply
+  reason: Which polygons can be drawn without folds.
+exercises:
+- atom: fld.reach.fold-polygons
+  capability: apply
+cue: named
+difficulty:
+- notation

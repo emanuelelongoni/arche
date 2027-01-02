@@ -18,3 +18,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: The definition tells the reader what kind of group is asked for or ruled out in all four parts.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (b), (c) and (d) count or prescribe elements of order $2$ or order $3$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The notation $2A$ and $3A$ in part (a) is the notation for integer multiples of a subgroup.

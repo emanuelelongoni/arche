@@ -14,3 +14,26 @@ refutes: grp.linear.false-pgl3-three-transitive
 references:
 - grp.linear.collinear-triples
 - grp.linear.eg-collinear-points-stay-collinear
+requires:
+- atom: grp.linear.projective-space-action
+  capability: apply
+  reason: '$P^2(\mathbb{F}_2)$ has $7 \cdot 6 \cdot 5 = 210$ ordered triples of distinct points, all of which $3$-transitivity would have to identify.'
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: The false claim says $PGL_3(\mathbb{F}_2)$ is $3$-transitive on these points.
+- atom: grp.linear.eg-collinear-points-stay-collinear
+  capability: apply
+  reason: The concrete obstruction is that no element carries $(100, 010, 110)$ to $(100, 010, 001)$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The order $168$ of the acting group is the order of the underlying matrix group over $\mathbb{F}_2$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: Because $PGL_3(\mathbb{F}_2)$ is the quotient by the scalar centre, and over $\mathbb{F}_2$ that centre is trivial, the matrix-group order gives its order.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B11.lean
+  declaration: Arche.Lessons.Sol.L4.B11.pgl3_not_three_transitive
+  scope: PGL3(F2) has order 168, the plane has 7 points and 210 ordered triples, and no linear automorphism carries
+    (100,010,110) to (100,010,001); for every field and n at least 3 the action on points is not 3-transitive. The
+    action of PGL_n is expressed through linear automorphisms, and the remark on extending three points to a basis
+    is left out.

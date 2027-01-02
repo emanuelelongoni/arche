@@ -38,6 +38,22 @@ references:
 - tech.induct-on-the-order
 - tech.strengthen-the-statement-to-induct
 - tech.take-a-minimal-normal-subgroup
+requires:
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: 'It shows why line (b) is false: when $p \notin \pi$, the $p$-group $M$ and a Hall $\pi$-subgroup meet only in $e$.'
+- atom: x.grp.solvable.hall-theorems.11.solution
+  capability: apply
+  reason: 'The counterexample there explains why line (g) fails: two complements of $M$ with the same product need not be equal.'
+- atom: grp.solvable.hall-subgroup
+  capability: apply
+  reason: The explanation checks that another Hall $\pi$-subgroup lies in a conjugate of $H$ and has the same order, hence equals it.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The statement $(\star)_G$ and the replacement of $K$ by a conjugate use conjugates such as $gLg^{-1}$ and $g^{-1}Kg$.
+- atom: grp.products.complement
+  capability: read
+  reason: The rejection of line (g) speaks of two complements of $M$ with the same product, so the complement notion is used.
 annotations:
   technique_note:
   - '[[tech.strengthen-the-statement-to-induct]]: existence is strengthened to $(\star)$ so that the hypothesis

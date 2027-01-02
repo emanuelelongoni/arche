@@ -46,3 +46,11 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Condition 1 is used for C and concluded for H.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/NormalByUniqueness.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.NormalByUniqueness.normal_by_unique_order_and_index
+  scope: The same claim as for the other proof, by the other route. Conjugation restricts to an automorphism of
+    C that preserves the order and the index in C of a subgroup; a subgroup of a finite cyclic group is determined
+    by its order, and one of an infinite cyclic group by its index d, counted by division with remainder, or by
+    having order 1. Mathlib supplies that an automorphism preserves the index. The remark on abelian subgroups is
+    left out.

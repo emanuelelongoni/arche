@@ -51,8 +51,8 @@ annotations:
   uses_note:
   - '[[grp.actions.action]], [[grp.free.free-product-normal-form]] (statements 3 and 5), [[grp.homs.injective-iff-trivial-kernel]].'
   packaging:
-  - Direct; cases by the subgroups of the first and last terms, three of them reduced to the first by
-    a conjugation ([[tech.conjugate-to-a-convenient-form]]).
+  - Direct; cases by the subgroups of the first and last terms, three of them reduced to the first by a conjugation
+    ([[tech.conjugate-to-a-convenient-form]]).
 requires:
 - atom: grp.actions.action
   capability: apply
@@ -63,3 +63,8 @@ requires:
 - atom: grp.homs.injective-iff-trivial-kernel
   capability: apply
   reason: Read detection of nonempty reduced sequences as injectivity of the induced homomorphism.
+lean:
+  path: lean/Arche/Lessons/Astra/FreePingPong1/Factors.lean
+  declaration: Arche.Lessons.Astra.FreePingPong1.Factors.certificate
+  scope: All three forms, nonempty alternating products, isomorphism to the generated subgroup, pairwise trivial
+    intersection and the order-two obstruction. One mixed case reduces by inversion.

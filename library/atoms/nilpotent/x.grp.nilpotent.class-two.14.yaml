@@ -15,3 +15,25 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The data sheet gives the group $D_4$ whose endomorphism power maps are to be listed.
+- atom: grp.zoo.q8
+  capability: read
+  reason: It gives the quaternion group $Q_8$ whose endomorphism power maps are to be listed.
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: With the field $\mathbb{F}_3$ it gives the Heisenberg group $H(\mathbb{F}_3)$ occurring in part (a).
+- atom: grp.pgroups.eg-modular-groups-of-order-27-and-81
+  capability: read
+  reason: It describes the modular group $M_{27}$ for which the integers $n$ in part (a) are requested.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The data sheet gives $S_3$, whose power maps are examined in part (c).
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: An endomorphism is there defined as a homomorphism from a group to itself, which is the property asked of $x \mapsto x^n$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Part (b) asks for a rule for all groups of class at most $2$, so the nilpotency class is needed.

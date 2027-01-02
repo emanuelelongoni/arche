@@ -1,0 +1,32 @@
+id: lin.positive.monotone.proof
+kind: proof
+cluster: lin-positive
+status: draft
+title: Try the old direction in the new matrix
+gist: The positive direction of the smaller matrix is a guess for the larger one.
+body: |-
+  *The idea*
+
+  Take the direction $v$ that $A$ keeps, and look at its ratios for $B$.
+
+  *The argument*
+
+  *Step 1.* We have $\rho(A)\le\rho(B)$, with equality only if $A=B$. Every arrow of $A$ is one of $B$, so $B$ is irreducible. Let $Av=\rho(A)v$ with positive $v$. Then $Bv\ge Av=\rho(A)v$ in every coordinate, and [[lin.positive.collatz-wielandt]] gives $\rho(B)\ge\rho(A)$. If these are equal, that theorem gives $Bv=\rho(A)v=Av$. So $(B-A)v=0$. The entries of $B-A$ are not negative and those of $v$ are positive, so $B=A$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+proves: lin.positive.monotone
+requires:
+- atom: lin.positive.collatz-wielandt
+  capability: apply
+  reason: Bound the Perron number of $B$ from below.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\rho(A)\le\rho(B)$, with equality only if $A=B$.
+  title: The bound

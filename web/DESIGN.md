@@ -6,10 +6,12 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 
 | Page | What it is for |
 |---|---|
-| `/` | The page of the day, with what Archē is for a visitor, and with the next step and the way for somebody who studies here; or the reader's own work alone, as they like. |
-| `/about` | What Archē is, the same for everybody: what a visitor finds under the page of the day. |
-| `/day/<date>` | The page of a day that has been. |
-| `/map` | The crown: all of mathematics in the plan as one plant seen from above, from the seven questions down to a single reading. |
+| `/` | Signed out, the page of the day or the reader's own work as they chose. Signed in, Find your way. |
+| `/way` | Choose a goal or continue a saved journey. Open to everyone, including visitors. |
+| `/about` | What Archē is, for whoever asks. The front page does not say it. |
+| `/day`, `/day/<date>` | Today's picture and story, or the page of a particular day. |
+| `/map` | The crown: all of mathematics in the plan as one plant seen from above, from the atlas down to a single reading. |
+| `/views/<view>` | The whole catalogue in one order, five times: what rests on what, what throws light on what, what is a case of what, what is made of what, and what is proved by what. |
 | `/read/<development>` | One development, to be read like a chapter; or, while it is only gathered, its question and the atoms it will be built from. |
 | `/atom/<atom>` | One atom of the catalogue, with what belongs to it. |
 | `/inquiry/<name>` | One inquiry: its question, the answer it teaches, its spine and its side branches, what it takes from other inquiries. |
@@ -18,8 +20,13 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/treatise/<name>` | A treatise that has a text of its own: one argument beside one scene, which the text moves. |
 | `/subject/<tree>` | A subject that has a text of its own: its history beside one scene, then its neighbours, then its parts. |
 | `/library/<subject>` | What the library has of a subject, in the order of chapters; a page for each chapter. Only ring theory has one. |
+| `/techniques` | The techniques that serve in every subject, by what one wants to do. What one sees stands on the left, the name on the right, since a reader comes with the first. |
+| `/techniques/practice` | A theorem without its proof, and four things one may see in it. Afterwards what its proofs do. Nothing is counted, and no choice is called wrong. |
+| `/false` | False claims by the theorem they come from: its converse, or the theorem without one of its assumptions. A few well-known ones, then a page for each subject. |
+| `/false/<name>` | The false claims of a subject, or of a family where a subject has too many for one page: first those paired with a theorem, then the rest. |
 | `/next` | What to do now, for 15, 30 or 60 minutes: what comes back, how to go on, a step deeper or across. Assessments of each subject, and where one is. |
 | `/next/path` | Where one wants to go: four goals proposed, one's own words, or the whole list. Then the path in at most nine stations, and three ways to compare. |
+| `/editorial` | For editors only: what they have said on the pages of the site, and who they are. |
 | `/find` | The whole library: by name, by another name, by a formula or by a question. The crown holds what the plan has thought about; this and the next are the ways to the rest. |
 | `/library` | All subjects, each with its families, which are the clusters of the catalogue. |
 | `/family/<cluster>` | One family: its definitions and statements, each after what it needs, then its examples, false claims and exercises, folded. |
@@ -28,7 +35,31 @@ A treatise is the one page with a style of its own: its subject chooses paper, i
 
 A chapter of an inquiry has white paper and one colour, which is that of its inquiry. The reader does something before a sentence says it. Hints and our answer are folded, and the place for the reader's own answer is open where the question of the whole inquiry is asked. What one wrote the last time stands above it. The pieces are plain scripts (`library/inquiries/<name>/pieces.js`), each in a shadow tree, so that the style of thirty inquiries and that of the site never meet (`inquiry/index.js`).
 
-The front page is for beginning, the map for finding one's place, and the others are for reading. The reading pages have no graph. Every page has the same line at the top: home, where one is, **Go to…** (Command or Control with K, or a slash), the map opened at this place, and the desk.
+The front page is for beginning, the map for finding one's place, and the others are for reading. On a reading page, the tree stays out of the text. The header has the way home, where one is, **Find anything** (Command or Control with K, or a slash; the bar shows the keys, and pages without the bar have them too), the map opened at this place, and the desk. The account icon at the top right goes straight to the account until there is a path. Then it opens a tall panel with the journey tree, each goal and its progress, and links to the full journey and account. The tree opens at the current reading or the next stage. Choose a stage for its inquiry and readings, or **Whole tree** for an overview of a longer path. A bud on that overview opens the same stage. The arrow keys move between stages. Escape backs out one level at a time and returns focus to the icon.
+
+## Four lights
+
+Where other sites have a light and a dark mode, this one has four lights: morning (from 6), day (from 10), evening (from 17) and night (from 21), by the clock of the reader's device. There is no switch, and nothing is stored. `lib/light.ts` writes the light on `<html data-light>` before anything is painted, and changes it at the full hour or when the reader comes back. `design/lights.css` gives the tokens other values for the three lights that are not day. Only what is painted on a canvas has its colours elsewhere: the land in `Terrain.hours` (`app/way/terrain.js`).
+
+So a rule for a surface or a text names a token and never a fixed colour. `--air-2` is a raised surface, not `#fff`, and `--canopy-fg` is what stands on `--canopy-deep`. A canvas that reads colours asks again on `onLight`. Every accent changes with the light too: dew green in the morning, the green of the forest by day, plum in the evening, the aqua of moonlight at night, in pictures as in buttons. Red stays red, and `--other` stays orange.
+
+**A sentence about a picture is true at every hour.** Many captions say "the dark points". So at night the first colour of a figure is still the darker one of the two. What the words say of the colours is found when the page is made (`lib/said.ts`) and stands on the picture as `data-said`: `filled` gives open dots a light filling, `green` keeps both accents green in the evening and at night, `brown` keeps a brown brown, and `shade`, for black, white, pale and the like and for a dark cell, part or line, lays the picture on a moonlit sheet with dark inks. In the pieces of inquiries gold asks for the sheet as well, because it turns brown when light and dark change places. About four figures in a hundred need that sheet. A new hand needs nothing: its own words are read too.
+
+Work with a paper and inks of its own (a treatise, a subject's page, a view, a day, a story, a face of the front page) is a `.light-sheet`: the light of the hour is multiplied over it. At night `lib/sheets.ts` says for each whether its paper is dark already, whether light and dark change places in it, or whether it lies in the moonlight as it is. A chapter of an inquiry is a page like any other, and its pieces turn unless their words forbid it. The bench of a proof is a dark board and has `light-day`: it is the same at every hour. Handwriting on such a sheet has the ink of the day. Text and figures print as by day; a canvas prints as it stands on the screen. `tests/unit/lights.test.ts` holds the contrast of the main pairs of text and ground at 4.5 in all four.
+
+## Find your way
+
+The signed-in front page and `/way` are the same page. Until somebody chooses a goal, it asks what they want to understand and shows the landscape: the whole library as an island of paper mountains, lying in the sea under a low sun. What stands higher rests on more, and white footpaths lead from each chapter to those that need it. It has the light of the reader's hour, like the rest of the site. The land rises once in a visit. Afterwards it is there at once. The search field and the magnifying glass both open **Reference**, where one can type, browse by theme or look through the alphabetical index. **Close** and Escape return to the page and position the reader came from. A result opens the work. **Get here** shows the preparation it needs.
+
+Once a reader chooses a goal, the next question stands on a card before the same land, with the journey drawn on it. However many subjects somebody studies, the footpaths stay quiet: those already walked are gold, the next two stretches ahead stand out, and each chosen subject has the dot of its colour beside its name. Pointing at a subject draws a thread to it from each subject it rests on. The land is drawn once and again only when it moves. Clouds and the pennant are pictures of their own that the browser moves, and the names lie on a layer above them. **The way up** leads to the tree below, which is a poset (`app/way/poset.js`) on the page itself and no landscape: a card for each stage with a leaf for each text, what rests on nothing at the foot, and lines that are as thick at each end as much rests on that end, so that they join to stems. Only a line that runs on between other cards is thin. A line between neighbouring rows is always seen. A line that passes other rows runs through the spaces between their cards, never behind one. In a large poset three dots stand for such a line until the stage is chosen or pointed at. Then everything that the stage rests on stands out, and what rests on it directly (`showWay` in `app/way/tree.js`), here and beside a reading. The texts of a stage also say in words what it rests on. A goal of several hangs at the top in its own colour. Everything has the accents of the hour. The **minimal** version has a leaf for each stage and no names. It stands where one look is enough: on the page of a subject, beside a reading, for each way in the account, and as **Overview** of a journey, where a leaf leads to its card. Gold means what lies behind the reader, marked as completed or known from their answers, on the land, in the tree and in the account. The next stage has a gold ring. At night what lies behind them on the land is lit. **Where this leads** shows a later question that uses this reading and the reason recorded in the plan. Hovering over a node shows its full name, including on the little previews. Keyboard focus on a stage shows the same name. Choosing a stage shows its readings. The list, or strands for several subjects, remains available. The subject choices and **Look around** are on this same page. **Pictures and stories** brings together the map, the five views, the catalogue, the plan, techniques, search and today's picture and story. Earlier links such as `/way#subjects` and `/way#more` lead to those sections.
+
+**Read** opens the text in the same tab. On scrolling up and at the end of the text, a green bar offers the way back to the tree, the neighbouring steps and a reversible mark of completion. It gives way to the pencil while writing. The question at the end draws on the reading's own stated aim. Only a deliberate mark records completion. Opening a text or following a link says nothing about what the reader knows.
+
+The planner and **What next?** use the same order and the same record. A single journey keeps the order of its stages when revisiting pages. For several journeys the planner orders the work ahead, with the completed readings behind in order of completion. Resting goals take no turns. Entries still needed after the readings are steps too. An inquiry, chapter or higher overview has a mark of its own. Reading an overview leaves the marks of its individual readings alone.
+
+**Your account** begins, for whoever is signed in, with **Your country**: the same land with everything behind them in gold, then the reader's own ways as minimal posets, the last answers in their own words, and their pages and whiteboards. Somebody who has not begun sees only the account. For whoever is not signed in, signing in comes first.
+
+[Pictures of the raised land](../docs/screenshots/terrain/) show the start, a journey by day and by night and the account. [Pictures of the tree](../docs/screenshots/poset/) show it in the four lights. [Older screenshots](../docs/screenshots/home/) were taken before that. They show the signed-out page, choosing a goal, Reference, returning to a tree, looking around and reading.
 
 ## The page of the day
 
@@ -45,17 +76,43 @@ One thing to do, large, that opens a reading. A new one comes at midnight where 
 - A new post needs an entry in `POSTS`, a component, its story, its rules in `app/days.css`, its pictures (`node scripts/day-art.mjs`, then `node scripts/day-posters.mjs <site> <id>`) and a line in `PLAN`. `tests/unit/days.test.ts` checks its links, titles and pictures.
 - **Midnight.** The server guesses the date from where a request comes from, and the browser puts it right. An open page turns by itself, unless somebody has touched it: then it offers to.
 
-**Focus.** A reader chooses what Archē opens with, at the foot of the front page: the page of the day, their own work first with the day's in one line below, or only their own work. The choice works without an account; with one it goes to all devices (`lib/study/door.ts`, the record `set:door`). With the first choice, one line under the picture leads back to where they were reading. The day never appears on a reading, nothing counts days seen or missed, and nobody is asked to sign in to see it. What was read last, and how far, is kept in this browser only (`lib/study/trail.ts`).
+**Focus.** At the foot of the signed-out front page a reader can choose the page of the day, their own work first with the day's in one line below, or only their own work. The saved choice (`lib/study/door.ts`, the record `set:door`) applies only here. It cannot hide the picture at `/day` or change the signed-in front page. With the first choice, one line under the picture leads back to where they were reading. The day never appears on a reading, nothing counts days seen or missed, and nobody is asked to sign in to see it. What was read last, and how far, is kept in this browser only (`lib/study/trail.ts`).
 
-## The front page for a visitor, and for somebody who studies here
+## The signed-out front page
 
 The picture of the day is the same for both. Below it the page answers a different question: "what is this?" or "what do I do now?".
 
-- **Who has begun.** Somebody with an account signed in, who has said something at `/next` or answered a question, or who has read three pages in this browser (`begun` in `lib/study/trail.ts`). Signing in alone does not divide the two, since everything works without it. A line in the head of the page decides before anything is drawn (`FIRST_LOOK`), so nothing jumps.
-- **A visitor sees the present**, not a promise (`components/Welcome.tsx`). One sentence on what this is and what the name means; then what can be used today, each shown by the thing itself: a question to answer on the spot, one theorem with its proofs side by side, what finds out where one stands, the desk. Subjects still to come have half a sentence. The numbers are counted at each build (`lib/welcome.ts`) and never written by hand. The page says that the texts are drafts written by AI (the owner, 25 December 2026). No praise from others, no pictures of people, no request to sign up before something has been read.
+- **Who has begun.** Somebody who has said something at `/next` or answered a question, or who has read three pages in this browser (`begun` in `lib/study/trail.ts`). A line in the head of the page decides before anything is drawn (`FIRST_LOOK`), so nothing jumps.
+- **A visitor finds Reference**, the catalogue, right under the page of the day, and no sentence that speaks for Archē (asked for on 31 December 2026): the library shows itself, so that nobody takes the site for a magazine. How it looks changes each day; see below. The one line at the foot says that the texts are drafts written by AI. What Archē is stands at `/about` (`components/Welcome.tsx`), where the numbers are counted at each build (`lib/welcome.ts`). No praise from others, no pictures of people, no request to sign up.
 - **Somebody who has begun** sees no advertisement (`components/days/Yours.tsx`): where they were reading, one next step with its reason and its time, and the way to what they chose, as a line of stations that ends in a golden fruit. The step is the one that `/next` proposes, never another. The picture is lower on a large screen, so that the step is seen without scrolling. Whoever has not said what they want is asked that, once, in this place.
 - **The way** is the path of `/next/path` (`lib/study/path.ts`), drawn from top to bottom, since the name of a station is often a whole question. Of its stations the front page shows the last one behind, where one is with its reason, the next two and the goal (`lib/study/near.ts`). Without a goal three are offered here, and one press chooses.
 - The choice of what Archē opens with (above, "Focus") is offered from the first page read.
+
+## A new face of Reference each day
+
+Under the page of the day stands the whole catalogue, or something very large cut out of it, with another design each day (`lib/faces/faces.ts`, `components/faces/`). `/day/<date>` shows the face of that date, from `FIRST_FACE` on.
+
+- **Shown, not told.** No word stands above it, not even its name: the design begins at the edge of the page (the owner, 31 December 2026). The heading "Reference" is there for whoever hears the page. There is no sentence about the library, no count and no invitation. What one sees is the library's own: titles, formulas, figures, claims, and what rests on what, taken from it at each build (`lib/faces/make/`). A maker leaves out what a library does not have, because a release may hold texts back. Nothing may come from a subject that is withdrawn (`listed` in `lib/subjectKeys.ts`): the makers that read the whole catalogue ask for it, and a unit test holds the chosen entries of the others to it. Nothing is written by hand for a face, so nothing in it needs a review of its own; the choice of entries does need a look.
+- **Each is a design from the ground up**: its own colour, scale, type and movement. Two that follow each other share none of these. `look` in `FACES` says what each one is, so that the next one can be something else. Ask of a new one: would somebody who cares nothing for mathematics stop at it, and would a mathematician stay?
+- **Everything leads somewhere.** Whatever one can press opens its entry or its reading. The first link under it, Reference, opens `/library`.
+- **It works on a phone, from the keyboard and without movement.** Nothing moves by itself. Look at each at 390 and at 1440 pixels.
+- **It is light.** Only the face that is shown is fetched, code, style and data, and only once it is near. The first data stays under 200 kB as sent; more comes when somebody asks for it (the film fetches the sentences of 400 entries at a time).
+- **Chosen in advance**, like the days: `FACE_PLAN` has one for each day from `FIRST_FACE`. New ones go to the end; a day that is over is never changed. After the last one they come round again.
+- **A new face** needs an entry in `FACES`, a component and a style sheet of the same name in `components/faces/`, a maker in `lib/faces/make/` (listed in `all.ts`) and a line in `FACE_PLAN`. `node scripts/faces.mjs <face>` writes its data for `npm run dev`; `tests/unit/faces.test.ts` and `tests/browser/faces.spec.ts` check it.
+
+| Face | What one sees |
+|---|---|
+| `film` | White on ultramarine: the titles in tiny print, and a glass to read it with. |
+| `descent` | Strata from sky to black earth: one theorem and what it rests on, along one proof, down to the ground. |
+| `quilt` | Squares in nine strong colours: figures of the readings without their words. |
+| `formulas` | Black on yellow: nothing but formulas, each row as wide as the sheet. |
+| `struck` | Black and red on white: false sentences, struck out as one reads on. |
+| `numbers` | Lilac on dark green: one numeral as large as the sheet, counted by hand, and the titles that speak of it. |
+| `overprint` | Pink, yellow and blue ink on paper: three figures printed over each other, to be pulled apart. |
+| `line` | White and orange on black: a whole proof in one line of letters as high as the screen, and the same proof small, which shows where one is. |
+| `spiral` | Crimson on pink: every question of the catalogue on one spiral, which winds as the page is scrolled. |
+| `stripes` | Upright stripes in nine soft colours: a row for each subject, a stripe for each family, one open in each row. |
+| `hinge` | Black typewriter letters on vermilion: titles that share one word, which stands on a strip of white. A press on another word turns them all to that one. |
 
 ## The crown
 
@@ -74,17 +131,19 @@ So there is **one plant, seen from above**. It grows from a seed in the middle, 
 
 An outline for which no need is traced gets the median height of its subject: in the middle it would claim to rest on nothing.
 
-**The levels** stand in one line at the foot, from the widest to the nearest: *Questions, Ideas, Subjects, Treatises, Inquiries, Readings*. The last four are distances: pressing one goes there, and zooming moves the mark along. The first two go through all subjects, are set in italic, and open a list.
+**The levels** stand in one line at the foot, from the widest to the nearest: *Atlas, Arcs, Treatises, Subjects, Inquiries, Readings*. The last three are distances: pressing one goes there, and zooming moves the mark along. The first three are set in italic and open a list of pages: first those one can read, then what is to come.
 
-- **An idea** (an arc of the plan) is a thread in `--sun` through the inquiries it visits, with its steps numbered on the crown and told in the panel.
-- **A question** (a turn of the plan) turns the crown: the inquiry at its root comes to the middle, and everything else finds its place by how long the way to it is along the links. Any inquiry can be put in the middle in the same way.
+The plan divides each subject into groups of inquiries and calls these treatises. On the map they are *parts*, because since December 2026 a treatise is a text of its own, one argument beside one moving picture. A part that has such a text leads to it, and its name is larger and darker. Subjects, arcs and pages of the atlas lead to their texts in the same way.
+
+- **An arc** is a thread in `--sun` through the inquiries it visits, with its steps numbered on the crown and told in the panel.
+- **A page of the atlas** (a question, or turn, of the plan) turns the crown: the inquiry at its root comes to the middle, and everything else finds its place by how long the way to it is along the links. Any inquiry can be put in the middle in the same way.
 - `--sun` is used for these two only.
 
-**The panel** says what is chosen and leads on from there: a subject to its treatises and to the subjects it takes most from and gives most to; a treatise to its inquiries; an inquiry to its readings, the ideas that pass through it, what it rests on, what goes on from it and what to compare it with, with the plan's reason where somebody wrote one. This is what the roots were for. Threads are drawn on the crown at the same time, but nobody has to hit one with the pointer. On a phone the panel is a sheet over the lower half.
+**The panel** says what is chosen and leads on from there: a subject to its page, its treatises, its parts and to the subjects it takes most from and gives most to; a part to its treatise and its inquiries; an inquiry to its readings, the arcs that pass through it, what it rests on, what goes on from it and what to compare it with, with the plan's reason where somebody wrote one. This is what the roots were for. Threads are drawn on the crown at the same time, but nobody has to hit one with the pointer. On a phone the panel is a sheet over the lower half.
 
-**Words.** A subject has its name at every distance; treatises, inquiries and readings get theirs when there is room (`TREATISES`, `INQUIRIES`, `READINGS` in `lib/crown/engine.ts` say from how many pixels an inquiry has). Words are never smaller than 13 px and never lie across one another: one without room waits. What is pointed at or chosen always has its name. Leaves grow more slowly than the picture, which makes room for words near by.
+**Words.** A subject has its name at every distance; parts, inquiries and readings get theirs when there is room (`PARTS`, `INQUIRIES`, `READINGS` in `lib/crown/engine.ts` say from how many pixels an inquiry has). Words are never smaller than 13 px and never lie across one another: one without room waits. What is pointed at or chosen always has its name. Leaves grow more slowly than the picture, which makes room for words near by.
 
-**Moving about.** Wheel or pinch zooms to the pointer, dragging pans. A click on a name or a shoot chooses it; near by, a click on a leaf opens its reading. Arrow keys go from inquiry to inquiry, Enter to the panel, plus and minus zoom, Escape closes, turns back and goes out, in this order. The address holds what is chosen and the view (`?in=<subject, treatise or inquiry>`, `?idea=`, `?ask=`, `?at=<reading>`, `?middle=`, `?view=`), so Back returns to the same place.
+**Moving about.** Wheel or pinch zooms to the pointer, dragging pans. A click on a name or a shoot chooses it; near by, a click on a leaf opens its reading. Arrow keys go from inquiry to inquiry, Enter to the panel, plus and minus zoom, Escape closes, turns back and goes out, in this order. The address holds what is chosen and the view (`?in=<subject, part or inquiry>`, `?idea=`, `?ask=`, `?at=<reading>`, `?middle=`, `?view=`), so Back returns to the same place.
 
 **Growth.** On a first visit the crown grows from the seed in 1.7 seconds. After that nothing moves by itself, and nothing is drawn while nothing moves. Under `prefers-reduced-motion` there is no growth, no inertia and no flight.
 
@@ -93,6 +152,30 @@ An outline for which no need is traced gets the median height of its subject: in
 **Growing further.** A new subject is a new file in the plan and needs nothing here. Other disciplines can grow in the same crown or in one beside it; that is not decided.
 
 **The list.** The designed inquiries and their readings as nested lists of links, one press away ("As a list"), and always present for a screen reader.
+
+## The views
+
+The crown answers one question, where something stands. Whoever comes with another one had only the list by name. So since December 2026 there are five more pictures of the same catalogue. Each shows one relation that the library records, and nothing else. One bar joins them with the map and the list by name, on all seven pages (`components/views/ViewBar.tsx`).
+
+| View | The relation | The picture |
+|---|---|---|
+| `rests-on` | `needs` of the plan, between written readings, also through readings that are not written yet. A need that others already give is left out. | A mountain of paper. A sheet is a step: a reading stands one higher than the highest that it needs. The subjects lie round it. |
+| `throws-light-on` | `illuminates` between atoms, with the reason. | A town at night. A family stands together, and what helps to see others hangs above it as a lamp, brighter the more it helps. |
+| `is-a-case-of` | `generalises` and `specialises` between atoms. | Mobiles. A statement hangs from the least general one that covers it; a dashed wire leads to the others. Thirty-four hang at a time: the largest, those of one subject, or any that is looked for. |
+| `is-made-of` | What an atlas page, an arc, a subject, a treatise and an inquiry go through or link to. | Six storeys of glass. |
+| `is-proved-by` | `techniques` on proofs, for ideas that prove at least four statements. | A cloth: a thread for an idea, a column for a subject, a knot for the theorems. It is a table, and stays one for a screen reader. |
+
+`helps` and `leads` of the plan have no view, because together they run in large circles and give no order. History has none either, until dates with their sources are in the library.
+
+**A colour world for each.** As for a treatise, the matter chooses paper and ink: green paper, night, the colours of Calder on white, ochre, madder red. They are set in `app/views/views.css` under the names of the tokens, so that the line at the top follows.
+
+**The panel says the same in words.** Everything one can find in a picture is in the panel too, as lists of buttons: a search among the titles, what is chosen, and what is directly below and above it. Beside it stands the reason where somebody wrote one. The canvas needs no pointer: arrow keys turn it, plus and minus zoom, Escape lets go.
+
+**A way on the mountain.** One marks where one wants to get and what one knows; the panel lists what lies between, from the bottom up, and the mountain shows it. This says only what rests on what. How sure the site is that somebody knows something, and what to do today, is for `/next/path`.
+
+**The address** holds what is chosen (`?at=`), the goals (`?to=`), what is known (`?know=`) and the subject (`?in=`), so Back returns to the same place and a way can be sent to somebody.
+
+**How it is made.** The server writes one file for each view when the site is built (`lib/views/data.ts`), and only its own page fetches it. `lib/views/space.ts` is the camera, the hand and the words; `lib/views/scenes/` has one file for each picture. There is no library for three dimensions: the pictures are points, lines and sheets, drawn from the back to the front on a flat canvas, and only when something changes. A picture comes in with one short turn, and not under `prefers-reduced-motion`.
 
 ## The mark
 
@@ -156,6 +239,8 @@ A question of yes or no has a bubble with *Yes*, *No* and *Not sure* instead (`A
 
 The description is a YAML file of rooms and struts; the body is computed when the site is built, so the next one costs a dozen lines.
 
+**What the reader takes in hand** (`app/hands.css`, `study/hands/<area>/`, no list of them: `study/Live.tsx` finds a tool by its name, `Bench.tsx`, `Worlds.tsx`, `ComeBack.tsx`; the forms are in [library/developments](../library/developments/README.md)). A plate is as wide as the text and its margin, on a pale green ground, without a border; the bench alone is dark, because there a proof is worked on. At most one thing at a time asks to be touched: a number that can be pulled has a green ground and a line below it, a point that can be pulled is larger than the others. The first walker is canopy and solid, the second is amber and hollow, so that they differ without colour. Everything works with the arrow keys and says its result in words. A plate keeps its height while its words change. The pencil does not write on it. Class names are looked up in the other style sheets before they are taken: `.board` was a whiteboard already.
+
 ## What next
 
 - **A session, as a list or one thing at a time** (`study/Next.tsx`, `Session`). It stays as it was laid out while one works through it. The two forms are there to be compared; one of them will go.
@@ -171,6 +256,14 @@ The name of a statement in a reading opens a page with everything there is about
 
 Before each proof stands what one needs to follow it, beyond what the statement itself needs. Everybody sees that. Where a theorem has several proofs, somebody who is signed in and of whom enough is known gets them in the order in which they can follow them (`components/study/Routes.tsx`, `arrange` in `lib/study/next.ts`). Enough is an assessment at `/next`, or eight answers about four of its readings from working in Archē (`knows`). First come the proofs of which the reader probably has everything, and these say so ("You seem to have what it needs"); then the fewer things are probably lacking, the earlier. Visitors, readers of whom little is known, and whoever follows a link to one proof see the proofs as they are listed. Nobody is asked anything on the page.
 
+**False claims.** Which claim is the converse of which theorem, or a theorem with an assumption changed, stands in [library/false-claims.yaml](../library/false-claims.yaml), and every page takes it from there (`lib/false.ts`). A theorem's page shows them under *What is not true*, each below the word for what was changed, unless its teaching page has explained them already (*Easily confused with it*); the claim's page names the theorem. A false claim is never shown without a word or a heading that says it is false.
+
+**A Lean certificate** (`components/Certificate.tsx`) stays folded. Opened, it says in words what was checked, shows the formal statement or definition, where it is found, below the lines on universes and variables in force where it stands, with a sentence on which variables and assumptions count, links to the file in the public repository, and says that comparing the two is the reader's task. The statement is fetched when the fold is opened (`/api/lean`), and is cut out of the files when the site is built (`lib/lean-pack.ts`). In inquiries nothing of this is shown.
+
+**An exercise** offers the techniques by what is wanted (*No idea how to begin?*), and never says there which one its solution uses. Those stand behind the solution, beside what the exercise practises. A second fold (*Still no idea? See what helps*) names the theorems on which the solution leans most, one or two, only for whoever asks again. How they are chosen: `lib/practises.ts`.
+
+**The first question of an assessment** of one subject, or of all, comes from a subject in which the reader says they have come somewhere, first one they want to study, and is about something they probably have. Where they have begun nothing, and in other assessments, the question that tells most comes first.
+
 An atom that much rests on has a page that teaches, written in [library/pages](../library/pages/README.md) (`lib/pages.ts`). It is set as a reading, with drills, notes and pictures in the margin, and its neighbours are listed by kind, each with a word on how far the likeness goes. What the library lists stands below it, without what the page has named already.
 
 Elsewhere the neighbours are drawn as a compass: stronger statements above, weaker ones below, the same idea elsewhere to the left, what it is easily confused with to the right. A side with nothing on it is left out. The way back goes to the place in the reading one came from.
@@ -179,8 +272,9 @@ Elsewhere the neighbours are drawn as a compass: stronger statements above, weak
 
 One may write anywhere: on a reading, a statement, an inquiry and the crown.
 
-- **A pencil just writes.** No mode has to be entered. A finger still scrolls, and a tap of the pencil is a click. With a mouse, or for the other tools, one opens the pencil case at the bottom right: pen, highlighter, eraser, three inks, a note, a whiteboard, a link, a live object, undo and redo.
+- **A pencil just writes.** No mode has to be entered. A finger still scrolls, and a tap of the pencil is a click. With a mouse, or for the other tools, one opens the pencil case at the bottom right: pen, highlighter, eraser, three inks, a comment, a note, a whiteboard, a link, a live object, undo and redo.
 - **A mark belongs to the words it was made beside**, not to a place on the screen. It is kept with the nearest passage, so it stays there when the window narrows. If the passage is rewritten, the mark is still kept, but has lost its place.
+- **Highlights and comments are tied to words** (`components/study/Marks.tsx`, `lib/anchor.ts`). The highlighter over words marks the words and not the place: whole words and whole formulas, on as many lines as they take at any width. For a moment a small sign offers to let go of them again; then what was drawn is ink, as it was drawn. Beside words the highlighter draws as before. The comment tool takes words in the same way, or, pressed without moving, puts a comment where it was pressed. A comment is shut until it is opened, which a note is not. If the words are changed, the mark goes to what now stands between the same neighbours; if they are gone, it is still on the desk with the words it was about. A few words that stand elsewhere, beside other words, are not taken for the same ones. The eraser takes highlights in passing, but a comment only when it is put down on it. It is kept with the page's record like all other writing, as a thing of type `mark`. Only the reader sees it: no other reader, no editor, no assistant, and the box says so. What editors say about a text is something else, with a store and a look of its own.
 - **Whiteboards have no edge.** One is put beside a passage, or on another whiteboard, and opens from there. Two fingers zoom, one finger moves.
 - **The desk** (`/desk`) holds all whiteboards, the pages kept, the pages written on, and solutions.
 - **Mathematics is entered in one field** (`components/study/MathField.tsx`), typed or by hand. Typed text may mix words, LaTeX and Unicode. Every formula is set where it stands, and opens as text while the caret is in it. The keyboard has first the signs that the question uses, and the rest under "More". By hand, the strokes are kept as strokes, and the field opens as paper where a pencil has been used before. It is the only field for an answer: a problem has it under it, a note on a whiteboard is one, and whatever else asks for words uses `components/study/Answer.tsx`. An answer is kept as `answer:<id>`, with the typed text, the strokes, the page and the size asked for; the id is the atom's or reading's, and `/` with a short name where one of them asks several things. The three exercises marked by computing with a typed expression (`components/Check.tsx`) still have their own line.
@@ -205,7 +299,7 @@ The ring theory atoms that no development uses are most of them, and a plant wit
 
 ## Tokens
 
-Surfaces `--air`, `--air-2`, `--air-3`, `--vellum`; text `--ink`, `--ink-3`, `--ink-4`; the greens for the plant only; `--rule` and `--rule-strong` for hairlines; `--glass-*` for the header; `--ok` and `--miss` for verdicts; `--ease-rail` and the durations for interface motion. `design/tokens.css` and `design/base.css` are imported, not copied. `--font-display`, `--font-body` and `--font-mono` are pointed at the families `next/font` loads. The ē of Archē has a small file of its own, so that no page fetches the whole extended alphabet for it.
+Surfaces `--air`, `--air-2`, `--air-3`, `--vellum`; text `--ink`, `--ink-3`, `--ink-4`; the greens for the plant only; `--rule` and `--rule-strong` for hairlines; `--glass-*` for the header; `--ok` and `--miss` for verdicts; `--ease-rail` and the durations for interface motion. `design/tokens.css` and `design/base.css` are imported, not copied. `--font-display`, `--font-body` and `--font-mono` are pointed at the cuts of Newsreader in `public/fonts/` (README.md, "How fast it is") and at the code letters that `next/font` loads. The ē of Archē has a small file of its own, so that no page fetches the whole extended alphabet for it.
 
 New tokens, in `app/globals.css`, because the system has none for them: `--measure` (34 rem), `--fs-read` (19 px) and `--lh-read` (1.62) for long reading; `--sun` and `--sun-soft` for ideas and questions; `--leaf-warm` and `--leaf-cool`, the ends of the green of the crown.
 

@@ -28,6 +28,28 @@ references:
 - grp.free.universal-property
 - tech.abelianise
 - x.grp.free.free-group.17
+requires:
+- atom: grp.free.roots-in-free-groups
+  capability: apply
+  reason: In parts (a) and (c) statement 3 supplies the unique solution of the power equation from the root and exponent, and part (b) uses it to rule out a solution because $2 \nmid 1$.
+- atom: x.grp.free.cyclic-reduction.04.solution
+  capability: apply
+  reason: Part (b) explicitly uses Exercise 4(b) to know that the element is its own root with exponent $1$.
+- atom: grp.free.cyclically-reduced-word
+  capability: apply
+  reason: Parts (a) and (c) read roots from a cyclically reduced word and from the conjugating part $b$ and cyclic reduction $a^8$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: Part (c) turns the cyclic reduction $a^8$ under conjugation by $b$ into the root $b a b^{-1}$ with exponent $8$ by the rule for powers of conjugates.
+- atom: grp.free.centralisers-cyclic
+  capability: apply
+  reason: In part (d) the equations become $x \in C_F(b^2) = \langle b \rangle$ and $x \in C_F(ab) = \langle ab \rangle$ by this theorem.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Part (d) applies the homomorphism $F(a, b) \to \mathbb{Z}$ that counts the exponent sum of $a$ to $b^i = (ab)^j$ in order to get $0 = j$.
+- atom: grp.free.free-groups-torsion-free
+  capability: apply
+  reason: Part (d) concludes $i = 0$ from $b^i = e$, which needs the fact that no non-identity element of a free group has a non-zero power equal to $e$.
 annotations:
   technique_note:
   - '[[tech.abelianise]] in (d), where an equation between powers is pushed into $\mathbb{Z}$.'

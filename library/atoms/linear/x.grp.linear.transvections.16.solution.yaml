@@ -18,6 +18,22 @@ references:
 - grp.linear.eg-integer-matrices
 - grp.linear.false-order-formula-over-z-mod-m
 - grp.linear.sl2-over-the-integers
+requires:
+- atom: grp.linear.sl2-over-the-integers
+  capability: read
+  reason: The answer is checked to lie in $SL_2(\mathbb Z)$ by having determinant $1$.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: It ensures the determinant of an integer matrix is an integer, so both factors in $\det A\cdot\det A^{-1}=1$ are integers.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: It gives $\det A\cdot\det A^{-1}=1$ when $A$ and $A^{-1}$ have integer entries.
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: read
+  reason: It identifies $GL_2(\mathbb Z/5)$ as the matrices with unit determinant, so $\mathrm{diag}(2,1)$ is invertible and its determinant $2$ matters.
+- atom: grp.linear.transvection
+  capability: read
+  reason: It defines the elementary transvections $E_{ij}(c)$ whose product is computed in (a).
 annotations:
   technique_note:
   - None from the registry. Part (a) lifts a known factorisation, which is the proof of [[grp.linear.sl2-over-the-integers]]

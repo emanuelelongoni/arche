@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Both parts are about when a group is nilpotent and what its class can be.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The statements use the terms $Z_i(G)$ of the upper central series.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts (a) and (b) pass to the quotients $G/Z_i(G)$ and $G/N$.

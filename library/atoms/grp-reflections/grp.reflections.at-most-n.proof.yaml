@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: grp.linear.reflection-in-a-hyperplane
+  capability: read
+  reason: Step 1 builds the reflection $s$ that sends $Ax$ to $x$ and fixes the vectors perpendicular to $u=Ax-x$, so the reflection definition is used.
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The step uses $|Ax|=|x|$ and $(u,Ax+x)=0$ from orthogonality to place the mirror halfway, so the notion of an orthogonal map is used.
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: Step 3 says the fixed space of $k$ reflections contains an intersection of $k$ hyperplanes of dimension at least $n-k$, which uses the dimension formula for intersections.
 proves: grp.reflections.at-most-n
 parts:
 - id: idea

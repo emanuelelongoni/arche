@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The problem asks for the number of homomorphisms from $C_p^m$ to $C_p^n$, so the definition of a group homomorphism is needed.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The groups $C_p^m$ and $C_p^n$ are elementary abelian $p$-groups, so their notation and defining property are needed.

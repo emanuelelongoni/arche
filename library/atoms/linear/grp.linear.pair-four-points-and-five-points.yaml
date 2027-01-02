@@ -34,3 +34,19 @@ source:
 references:
 - grp.linear.kernel-on-lines
 - grp.linear.pgl2-sharply-three-transitive
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The two cases concern the projective groups $PGL_2(\mathbb{F}_3)$ and $PGL_2(\mathbb{F}_4)$.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The cases use the points of the projective line and the action sending $z$ to $(az+b)/(cz+d)$.
+- atom: grp.linear.kernel-on-lines
+  capability: apply
+  reason: Faithfulness of the action is justified by the theorem that only scalar matrices fix every line.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: The closing count of ordered triples uses the sharp $3$-transitivity of $PGL_2$ on the projective line.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The quoted products for the two orders $24$ and $60$ are the general linear order divided by the scalars.

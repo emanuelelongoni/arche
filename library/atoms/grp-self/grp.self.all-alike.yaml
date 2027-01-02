@@ -1,0 +1,30 @@
+id: grp.self.all-alike
+kind: statement
+cluster: grp-self
+status: draft
+title: Finite groups whose elements are all alike
+gist: If automorphisms carry any element other than the identity to any other, a finite group is a product of cyclic
+  groups of one prime order.
+body: |-
+  Let $G$ be a finite group. The following are equivalent.
+
+  (a) For any two elements $x,y\ne e$ of $G$ there is an automorphism of $G$ that sends $x$ to $y$.
+
+  (b) $G$ is trivial, or $G\cong C_p^n$ with a prime number $p$ and $n\ge1$.
+
+  The groups are finite. In the additive group of the rational numbers, too, any two elements $x,y\ne0$ are carried to each other by an automorphism, $z\mapsto(y/x)\,z$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Two elements are alike if an automorphism carries one to the other.
+relations:
+- relation: uses
+  target: grp.homs.centre-characteristic
+  reason: No automorphism leads out of the centre.
+- relation: illuminates
+  target: grp.pgroups.elementary-abelian-automorphisms
+  reason: Its third part gives the converse, and here one sees that no other finite groups have the property.

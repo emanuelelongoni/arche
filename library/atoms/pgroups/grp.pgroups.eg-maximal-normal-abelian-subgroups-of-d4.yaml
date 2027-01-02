@@ -17,3 +17,16 @@ source:
   first: 337
   last: 347
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The generators $r$ and $s$ and the listed subgroups of $D_4$ are read from this definition and data sheet.
+- atom: grp.pgroups.maximal-normal-abelian-self-centralising
+  capability: apply
+  reason: The assertion that each maximal normal abelian subgroup is its own centraliser, used to embed $D_4/A$ in $\operatorname{Aut}(A)$, is this theorem.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The conclusion that $\mathrm{Aut}(C_4)$ has order $2$ uses the automorphism theorem for cyclic groups.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: The order $6$ of $\mathrm{Aut}(V_4)$ and its action by permuting the three non-identity elements come from this theorem.

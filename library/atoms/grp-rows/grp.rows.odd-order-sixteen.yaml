@@ -1,0 +1,23 @@
+id: grp.rows.odd-order-sixteen
+kind: statement
+cluster: grp-rows
+status: draft
+title: Odd order and the number sixteen
+gist: In a group of odd order the number of conjugacy classes and the order leave the same remainder on division
+  by sixteen.
+body: |-
+  Let $G$ be a finite group of odd order with $k$ classes of conjugate elements. Then $16$ divides $|G|-k$. (Burnside)
+
+  For example, a non-commutative group with $21$ elements has fewer than $21$ classes, so it has exactly $5$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.degree-divides
+  capability: read
+  reason: All degrees are odd if the order is odd.
+relations:
+- relation: uses
+  target: grp.rows.real-classes
+  reason: The count of real rows gives a second proof that only the trivial character is real.

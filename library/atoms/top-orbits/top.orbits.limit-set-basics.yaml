@@ -1,0 +1,29 @@
+id: top.orbits.limit-set-basics
+kind: statement
+cluster: top-orbits
+status: draft
+title: In a compact space the limit set replaces the cycle
+gist: On a compact space an orbit approaches a nonempty closed set, and the map sends this set onto itself.
+body: |-
+  Let $X$ be a metric space, $T:X\to X$ continuous, and $x\in X$.
+
+  (a) $\omega(x)$ is closed, $T(\omega(x))\subseteq\omega(x)$, and $\omega(T(x))=\omega(x)$.
+
+  (b) If the orbit of $x$ converges to a point $p$, then $p$ is a fixed point.
+
+  (c) Let $X$ be compact. Then $\omega(x)$ is not empty, and $T(\omega(x))=\omega(x)$. For every $\varepsilon>0$ there is $N$ such that for every $n\ge N$ some point of $\omega(x)$ has a distance less than $\varepsilon$ from $T^n(x)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.limit-set
+  capability: read
+  reason: Know what the limit set is.
+- atom: top.compact.sequential
+  capability: read
+  reason: Know compact metric spaces.
+relations:
+- relation: contrasts-with
+  target: ana.plane-flows.limit-sets
+  reason: There time is continuous, and the limit set is also connected.

@@ -1,0 +1,35 @@
+# The two proofs that there are infinitely many primes. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal: there are infinitely many primes. The ground: every integer except 1 and -1 has a prime divisor, and the progression around 1 with
+  the step 2 times 3 times 5 lies in the progressions around 1 with the steps 2, 3 and 5. Left stem, with open sets: if 2, 3 and 5 were all the primes, the set of 1 and -1 would
+  be open, but it is finite and not empty. Right stem, with one number: 2 times 3 times 5 plus 1 is greater than 1 and is not a multiple of 2, 3 or 5.
+caption: 'The numbers $2$, $3$ and $5$ stand for any finite list of primes. On the left the progression around $1$ is used as a whole, since a finite set has no room for it. On the right one number of it is enough.'
+height: {wide: 566, narrow: 640}
+ground: {wide: 418, narrow: 478}
+rooms:
+  goal:
+    text: 'There are infinitely<br>many primes'
+    wide: [50, 50, 42, 82]
+    narrow: [50, 50, 74, 82]
+    tone: goal
+  open:
+    text: 'If $2$, $3$, $5$ were all,<br>$\lbrace 1, -1 \rbrace$ would be open.<br>But it is finite.'
+    wide: [24, 240, 40, 112]
+    narrow: [25, 250, 47, 138]
+  number:
+    text: '$2 \cdot 3 \cdot 5 + 1$ is a multiple<br>of none of the three'
+    wide: [76, 240, 40, 104]
+    narrow: [76, 250, 46, 128]
+  ground:
+    text: 'All integers but $1$ and $-1$ have a prime divisor.<br>$P(1, 2 \cdot 3 \cdot 5)$ lies in<br>$P(1, 2)$, $P(1, 3)$ and $P(1, 5)$.'
+    wide: [50, 486, 64, 118]
+    narrow: [50, 556, 92, 134]
+    tone: ground
+struts:
+  - [open, goal, 14, -20]
+  - [number, goal, 14, 20]
+  - [ground, open, 14, -20]
+  - [ground, number, 14, 20]
+routes:
+  - {text: with open sets, wide: [18, 136], narrow: [16, 142]}
+  - {text: with one number, wide: [82, 136], narrow: [84, 142]}

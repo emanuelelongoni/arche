@@ -1,0 +1,29 @@
+id: x.nt.spread.row
+kind: problem
+cluster: nt-spread
+status: draft
+title: Rows of Pascal's triangle without a multiple of p
+gist: Count the entries of a row that a prime does not divide, and find the rows with the most and with the fewest
+  of them.
+body: |-
+  Let $p$ be a prime and let $n\ge1$. The $n$-th row of Pascal's triangle consists of the $n+1$ numbers $\binom n0,\binom n1,\ldots,\binom nn$.
+
+  (a) How many of them are not divisible by $p$? Give the answer in terms of the digits of $n$ in base $p$.
+
+  (b) For which $n$ is none of them divisible by $p$?
+
+  (c) For which $n$ are all of them except the first and the last divisible by $p$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.kummer
+  capability: apply
+  reason: Carries decide whether the prime divides an entry.
+exercises:
+- atom: nt.primes.kummer
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

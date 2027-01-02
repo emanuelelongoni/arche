@@ -16,3 +16,19 @@ source:
   last: 342
 references:
 - grp.zoo.s3
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The example lists all invertible $2 \times 2$ matrices over $\mathbb{F}_2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The table gives the order of each of the six matrices.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: Every matrix has determinant $1$, so the example concludes $SL_2(\mathbb{F}_2) = GL_2(\mathbb{F}_2)$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The example determines $T_2(\mathbb{F}_2)$, $B_2(\mathbb{F}_2)$ and $U_2(\mathbb{F}_2)$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The products $ul$, $lu$ and $ulu$ show that $u$ and $l$ generate the group.

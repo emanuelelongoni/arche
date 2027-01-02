@@ -1,0 +1,21 @@
+id: geo.helly.compact-hull
+kind: statement
+cluster: geo-helly
+status: draft
+title: The hull of a compact set
+gist: The convex hull of a compact set in a space of finite dimension is compact, and its corners belong to the
+  set.
+body: Let $S\subseteq\mathbb R^n$ be compact. Then $\operatorname{conv}S$ is compact, and every extreme point of
+  $\operatorname{conv}S$ lies in $S$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.extreme
+  capability: read
+  reason: It defines extreme points.
+relations:
+- relation: contrasts-with
+  target: geo.between.false-closed-hull
+  reason: For closed sets that are not bounded the hull need not be closed.

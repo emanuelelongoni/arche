@@ -12,3 +12,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group $GL_2(\mathbb{F}_5)$ is the general linear group of invertible matrices over $\mathbb{F}_5$.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The prime modulus $5$ makes the residue classes into the field $\mathbb{F}_5$ used as the matrix coefficient field.
+- atom: grp.cosets.index
+  capability: read
+  reason: The question asks for subgroups of index $2$ in $GL_2(\mathbb{F}_5)$.

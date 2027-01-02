@@ -1,0 +1,37 @@
+id: alg.corners.distributive-congruences.proof
+kind: proof
+cluster: alg-corners
+status: draft
+title: Pull the chain into the class
+gist: A chain from a to b is replaced by the votes with a and b, and these all stay in the class of a.
+body: |-
+  *The argument*
+
+  *Step 1.* The right side is contained in the left side, since $\alpha\cap\beta$ and $\alpha\cap\gamma$ are contained in $\alpha$ and in $\beta\vee\gamma$.
+
+  *Step 2.* Let $a\mathrel\alpha b$, and let $(a,b)\in\beta\vee\gamma$. By [[alg.closure.congruences]] there is a chain $a=c_0,c_1,\dots,c_k=b$ in which each two neighbours are related by $\beta$ or by $\gamma$. Let $d_j=m(a,c_j,b)$. Then $d_0=m(a,a,b)=a$ and $d_k=m(a,b,b)=b$. If $c_j$ and $c_{j+1}$ are related by $\beta$, so are $d_j$ and $d_{j+1}$, and the same holds for $\gamma$. Moreover $d_j$ is related to $m(a,c_j,a)=a$ by $\alpha$, since $b\mathrel\alpha a$. So all $d_j$ are related to each other by $\alpha$. So neighbours in the new chain are related by $\alpha\cap\beta$ or by $\alpha\cap\gamma$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: alg.corners.distributive-congruences
+requires:
+- atom: alg.closure.congruences
+  capability: apply
+  reason: The supremum by chains.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The right side is contained in the left side, since $\alpha\cap\beta$ and $\alpha\cap\gamma$ are contained
+    in $\alpha$ and in $\beta\vee\gamma$.
+  title: One inclusion
+- id: s2
+  output: Let $a\mathrel\alpha b$, and let $(a,b)\in\beta\vee\gamma$.
+  title: The other inclusion
+lean:
+  path: lean/Arche/Lessons/Next/N9Corners/Votes.lean
+  declaration: Arche.Lessons.Next.N9Corners.Votes.distributive_congruences
+  scope: The full statement; the join is the relation given by chains, taken from the certificate of alg.closure.congruences,
+    and the chain is pulled into the class with d_j = m(a,c_j,b) as in the prose.

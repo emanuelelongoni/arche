@@ -24,14 +24,14 @@ source:
   last: 272
 cited_uses:
 - atom: grp.foundations.generated-subgroup
-  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.well-ordering-theorem]] (for groups that
-    are not countable), [[grp.order.zorn]].'
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.well-ordering-theorem]] (for groups that are not
+    countable), [[grp.order.zorn]].'
 - atom: grp.order.well-ordering-theorem
-  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.well-ordering-theorem]] (for groups that
-    are not countable), [[grp.order.zorn]].'
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.well-ordering-theorem]] (for groups that are not
+    countable), [[grp.order.zorn]].'
 - atom: grp.order.zorn
-  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.well-ordering-theorem]] (for groups that
-    are not countable), [[grp.order.zorn]].'
+  citation: '[[grp.foundations.generated-subgroup]], [[grp.order.well-ordering-theorem]] (for groups that are not
+    countable), [[grp.order.zorn]].'
 proves: grp.free.fg-chain-criterion
 scope_review: reconciled
 references:
@@ -40,22 +40,28 @@ references:
 - grp.order.zorn
 annotations:
   uses_note:
-  - '[[grp.foundations.generated-subgroup]], [[grp.order.well-ordering-theorem]] (for groups that are
-    not countable), [[grp.order.zorn]].'
+  - '[[grp.foundations.generated-subgroup]], [[grp.order.well-ordering-theorem]] (for groups that are not countable),
+    [[grp.order.zorn]].'
   packaging:
-  - 1 implies 2 by contradiction; 2 implies 1 by the contrapositive, with a construction; maximal subgroups
-    by Zorn's lemma.
+  - 1 implies 2 by contradiction; 2 implies 1 by the contrapositive, with a construction; maximal subgroups by Zorn's
+    lemma.
 requires:
 - atom: grp.foundations.subgroup-tests
   capability: apply
   reason: Use closure under quotients to make the nonempty union of a chain a subgroup.
 - atom: grp.foundations.generated-subgroup
   capability: apply
-  reason: Put a finite generating set in one member of a chain and exhaust any infinitely generated group
-    by its initial subsets.
+  reason: Put a finite generating set in one member of a chain and exhaust any infinitely generated group by its
+    initial subsets.
 - atom: grp.order.well-ordering-theorem
   capability: apply
   reason: Choose a generating set of least cardinality and well-order it with smaller initial segments.
 - atom: grp.order.zorn
   capability: apply
   reason: Find a maximal proper subgroup above the given subgroup using the chain upper bounds.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeFinitelyGeneratedGroups1/Chain.lean
+  declaration: Arche.Lessons.Astra.FreeFinitelyGeneratedGroups1.Chain.certificate
+  scope: The chain union is the supremum, and proper unions characterize finite generation for all groups. Uses
+    inclusive initial segments of a least-cardinality generating set, covering countable groups too. Zorn gives
+    a maximal subgroup over each proper subgroup and the nontrivial case.

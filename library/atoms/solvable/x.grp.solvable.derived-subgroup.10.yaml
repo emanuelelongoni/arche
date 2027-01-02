@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The question concerns $A_n$ for $n \ge 5$ and also $A_3'$ and $A_4'$.
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The assertion to prove is that $A_n$ is perfect, so that definition is needed.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The numbers $A_3'$ and $A_4'$ are derived subgroups, so their meaning is required.

@@ -5,12 +5,19 @@ status: draft
 body: |-
   **Theorem (Cauchy's theorem for abelian groups).** Let $G$ be a finite abelian group and $p$ a prime that divides $|G|$. Then $G$ has an element of order $p$.
 
-  This is a special case of the theorem. It is stated on its own because it has short proofs that do not work for non-abelian groups, and because Proof B of the theorem reduces to it.
+  This is a special case of the theorem. It is stated on its own because it has short proofs that do not work for non-abelian groups, and because the class-equation proof of the theorem reduces to it.
 source:
   path: lessons/groups/actions/09-cauchy.md
   first: 159
   last: 163
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The hypothesis refers to a prime dividing $|G|$, the order of the finite group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion asks for an element of order $p$, so the order of an element must be understood.
 relations:
 - relation: specialises
   target: grp.abelian.converse-of-lagrange

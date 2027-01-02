@@ -13,3 +13,10 @@ source:
 references:
 - grp.order.eg-finite-character-families
 - grp.order.tukey-finite-character
+requires:
+- atom: grp.order.finite-character
+  capability: read
+  reason: The claim asserts finite character for a set of subsets.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: It speaks of the union of each of the family's chains.

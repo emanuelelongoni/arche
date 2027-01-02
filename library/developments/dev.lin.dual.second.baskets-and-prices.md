@@ -5,6 +5,8 @@ status: draft
 commission: the reading "why-only-second-dual-come" of the inquiry "dual" in docs/proposals/levels (issue 1297)
 checks: dev.lin.dual.second.baskets-and-prices/checks/
 mathematics: dev.lin.dual.second.baskets-and-prices/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -65,6 +67,8 @@ Let $V$ be a vector space of finite dimension over a field. Then the evaluation 
 For the last line compare both sides at $b_i$. Each gives the functional on $V^*$ with the value $1$ at $b_i^*$ and $0$ at the other $b_j^*$.
 
 This line is a small wonder. Copy a basket into a price list, with some units. Copy this price list again, with the units that belong to it. Each step depends on the units, and the result does not. The million of the first step is undone by a millionth in the second.
+
+::live lin-dual/copy
 
 ::drills evaluate
 
@@ -210,7 +214,7 @@ Let $X$ be a finite set, not empty, and let $A$ be the space of all functions fr
 
 (a) Show that $e_x$ respects products and sends the constant function $1$ to $1$.
 
-(b) If $X$ has at least two points, not every functional on $A$ is an $e_x$. Show that the functionals that respect products and send the constant function $1$ to $1$ are exactly the $e_x$.
+(b) Not every functional on $A$ is an $e_x$: the functional $0$ is none, since $e_x$ has the value $1$ at the constant function $1$. Show that the functionals that respect products and send the constant function $1$ to $1$ are exactly the $e_x$.
 
 (c) What does this tell you: can the set $X$ be found again from $A$, with the sums, multiples and products of functions?
 +++ hint

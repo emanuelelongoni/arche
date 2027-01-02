@@ -24,9 +24,31 @@ references:
 - grp.homs.quotient-universal-property
 - tech.factor-through-the-quotient
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: The equality $|(G^n)^\perp|=|\widehat{G/G^n}|$ comes from identifying characters trivial on $G^n$ with characters of the quotient via this universal property.
+- atom: grp.abelian.character-extension
+  capability: apply
+  reason: '$|\widehat{G/G^n}|=|G/G^n|$ uses the statement that a finite abelian group has as many characters as elements.'
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The map $q:G\to G/G^n$ and the quotient $G/G^n$ used in the factorisation require the construction of quotient groups.
+- atom: grp.abelian.character
+  capability: read
+  reason: Characters of $G$ and of $G/G^n$ are the objects composed with $q$ in the argument.
+- atom: grp.abelian.double-annihilator
+  capability: read
+  reason: The right side $(G^n)^\perp$ in the missing step denotes the characters trivial on $G^n$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The subgroup $G^n$ by which the quotient is formed is the $n$-th power subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: The final equality $|G/G^n|=[G:G^n]$ uses the definition of the index as the number of cosets.
 annotations:
   technique_note:
   - '[[tech.factor-through-the-quotient]], [[tech.study-the-nth-power-map]].'
   related_uses:
-  - This is Proof B of [[grp.abelian.dual-group]]. The equality $|G| = |G[n]| \cdot |G^n|$ is [[grp.abelian.power-and-torsion-subgroups]],
+  - This is the character-counting proof of [[grp.abelian.dual-group]]. The equality $|G| = |G[n]| \cdot |G^n|$ is [[grp.abelian.power-and-torsion-subgroups]],
     and the same pair of subgroups gives the counts in [[grp.abelian.size-of-killed-subgroup]].

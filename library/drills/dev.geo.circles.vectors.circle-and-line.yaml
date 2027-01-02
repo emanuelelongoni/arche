@@ -1,0 +1,175 @@
+owner: dev.geo.circles.vectors.circle-and-line
+piles:
+- name: vectors
+  title: From a figure to a vector
+  show: 2
+  note: '*Make $|w|^2 - km$ equal to $1$.* Then the first entry is one over the radius, up to its sign, and $0$ for a line.'
+  items:
+  - id: dev.geo.circles.vectors.circle-and-line/vectors-circle
+    marks: {purpose: write-as-a-vector, capability: apply, about: [geo.inversion.touching], needs: [], world: a circle on the real line, load: 1}
+    form: numbers
+    question: A circle has the centre $3$ and the radius $2$. Write it as a vector $(k, w, m)$ with $k > 0$ and $|w|^2 - km = 1$.
+    rows:
+    - $k$
+    - $w$
+    - $m$
+    answer:
+    - 0.5
+    - 1.5
+    - 2.5
+    explanation: '$k = \frac12$, $w = \frac32$ and $m = \frac{9 - 4}2 = \frac52$. Check: $\frac94 - \frac54 = 1$. One often forgets to divide the last entry
+      by the radius and writes $5$. Then $|w|^2 - km = \frac94 - \frac52$ is negative, and no point satisfies the equation.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.vectors.circle-and-line/vectors-line
+    marks: {purpose: read-a-vector, capability: recognise, about: [geo.inversion.touching], needs: [], world: a vector with first entry 0, load: 1}
+    form: choice
+    question: Which figure has the vector $(0, 1, 4)$?
+    options:
+    - The line $\operatorname{Re}z = 2$
+    - The line $\operatorname{Re}z = 4$
+    - A circle of radius $1$
+    - The line $\operatorname{Im}z = 2$
+    notes:
+    - ''
+    - The equation is $-2\operatorname{Re}z + 4 = 0$.
+    - A circle has $k \ne 0$.
+    - For this $w$ would be $i$.
+    answer: 0
+    explanation: Put the entries into $k|z|^2 - 2\operatorname{Re}(\bar wz) + m = 0$. This gives $-2\operatorname{Re}z + 4 = 0$. The first entry is the
+      curvature, and $0$ means straight. For a line the absolute value of the last entry is *twice* the distance from $0$, because of the $2$ before the real part.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.vectors.circle-and-line/vectors-scale
+    marks: {purpose: choose-the-factor, capability: apply, about: [geo.inversion.touching], needs: [], world: an equation, load: 2}
+    form: numbers
+    question: The equation $2|z|^2 - 8\operatorname{Re}z + 6 = 0$ describes a circle. What are its centre and its radius?
+    rows:
+    - the centre
+    - the radius
+    answer:
+    - 2
+    - 1
+    explanation: 'Here $k = 2$, $w = 4$, $m = 6$, and $|w|^2 - km = 16 - 12 = 4$. So divide the vector by $2$ and get $(1, 2, 3)$ with $|w|^2 - km = 1$. The
+      curvature is $1$ and the centre $\frac21$. Before the division one may not read off one over the radius: $2$ is not the curvature.'
+    lean:
+      status: open
+      scope: To be written.
+- name: mirror
+  title: Products and mirrors
+  show: 2
+  note: '*Exchange $k$ and $m$, and nothing happens to the product.*'
+  items:
+  - id: dev.geo.circles.vectors.circle-and-line/mirror-line
+    marks: {purpose: compute-a-product, capability: apply, about: [geo.inversion.touching], needs: [], world: a circle and two lines, load: 1}
+    form: numbers
+    question: A circle has the radius $4$. How large is $|\langle v, v'\rangle|$ for a line at the distance $1$ from its centre, and for a line through
+      its centre?
+    rows:
+    - distance $1$
+    - through the centre
+    answer:
+    - 0.25
+    - 0
+    explanation: 'For a circle and a line the number is $\frac hs$, the distance divided by the radius. So it is $\frac14$ and $0$. A line through the centre
+      crosses the circle at right angles, and this fits: $0$ is the cosine of a right angle. The formula for two circles has no meaning here, since a line
+      has no radius.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.vectors.circle-and-line/mirror-perp
+    marks: {purpose: see-a-reflection, capability: explain, about: [geo.inversion.touching], needs: [], world: a circle and a mirror, load: 2}
+    form: choice
+    question: The inversion in the circle with the vector $n$ is $v \mapsto v - 2\langle v, n\rangle n$. A circle has the vector $v$ with $\langle v, n\rangle
+      = 0$. What does the inversion do with this circle?
+    options:
+    - It carries the circle to itself.
+    - It leaves every point of the circle in its place.
+    - It carries the circle to a line.
+    - It turns the circle inside out.
+    notes:
+    - ''
+    - Only the points on the mirror circle stay.
+    - The vector does not change, and so the figure does not.
+    - This happens to the mirror circle itself, with $n \mapsto -n$.
+    answer: 0
+    explanation: 'If the product is $0$, nothing is subtracted, and $v$ stays. So the circle as a whole stays. But the points move on it: those inside the
+      mirror circle are exchanged with those outside. It is the same with a mirror in the plane and a line that is perpendicular to it.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.vectors.circle-and-line/mirror-exchange
+    marks: {purpose: apply-an-inversion, capability: apply, about: [geo.inversion.touching], needs: [], world: a vector, load: 1}
+    form: choice
+    question: A circle has the vector $(3, 2, 1)$. Which vector has its image under the inversion in the unit circle?
+    options:
+    - $(1, 2, 3)$
+    - $(-3, -2, -1)$
+    - $(3, 2, 1)$
+    - $\bigl(\frac13, \frac12, 1\bigr)$
+    notes:
+    - ''
+    - This is the same circle, seen from the other side.
+    - Then the first and the last entry would have to be equal.
+    - The entries are exchanged and not inverted.
+    answer: 0
+    explanation: 'The inversion exchanges the first and the last entry. The number $|w|^2 - km = 4 - 3 = 1$ stays. The circle had the radius $\frac13$ and the centre
+      $\frac23$, and the image has the radius $1$ and the centre $2$. One check: the ends $\frac13$ and $1$ of the diameter go to $3$ and $1$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: pairs
+  title: One number decides
+  show: 2
+  note: '*Bring each pair into its simplest form.* Then compare.'
+  items:
+  - id: dev.geo.circles.vectors.circle-and-line/pairs-parallel
+    marks: {purpose: compare-pairs, capability: recognise, about: [geo.circles.pairs], needs: [], world: two pairs of parallel lines, load: 1}
+    form: yesno
+    question: Two parallel lines are $1$ apart, and two others are $5$ apart. Is there a product of inversions that carries the first pair to the second?
+    answer: true
+    explanation: A stretching by $5$, a turn and a shift do it, and all of these are products of inversions. Both pairs have the number $1$. That the distance
+      does not count is surprising only if one thinks of lengths. For circles and lines alone two parallel lines are simply two figures that touch at $\infty$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.vectors.circle-and-line/pairs-quotient
+    marks: {purpose: find-the-simple-form, capability: apply, about: [geo.circles.pairs], needs: [], world: a circle and a line apart, load: 2}
+    form: numbers
+    question: A circle has the radius $5$, and a line is at the distance $13$ from its centre. How large is the number of this pair? An inversion makes
+      two circles with one centre out of them. What is the quotient $\rho > 1$ of their radii?
+    rows:
+    - the number
+    - $\rho$
+    answer:
+    - 2.6
+    - 5
+    explanation: The number is $\frac{13}5 = 2.6$, and $\frac12\bigl(\rho + \frac1\rho\bigr) = 2.6$ has the solution $\rho = 5$, since $5 + \frac15 = 5.2$.
+      The other solution $\frac15$ is the same pair in the other order. No inversion had to be found for this. The kept number was enough.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.vectors.circle-and-line/pairs-touch
+    marks: {purpose: compare-pairs, capability: explain, about: [geo.circles.pairs], needs: [], world: circles that touch, load: 2, belief: 'The sign of
+        the number must agree, too'}
+    form: choice
+    question: One pair of circles touches from inside, and another pair touches from outside. Can a product of inversions carry the first pair to the second?
+    options:
+    - Yes, both have the number $1$ up to the sign.
+    - No, one has $1$ and the other $-1$.
+    - No, because inside stays inside.
+    - Only if the radii have the same quotient.
+    notes:
+    - ''
+    - The sign depends on the sides, and an inversion can turn a circle inside out.
+    - This is wrong if the centre of the inversion lies inside.
+    - For circles that touch the radii do not matter.
+    answer: 0
+    explanation: Send the point of contact to infinity. Then both pairs become two parallel lines, and "inside" and "outside" have disappeared. For
+      both pairs the absolute value of the product is $1$. If one chooses the other side for one of the two figures, the product changes its sign, and if one does it for both, it does not. No sides are given here, and so the theorem speaks of
+      the absolute value.
+    lean:
+      status: open
+      scope: To be written.

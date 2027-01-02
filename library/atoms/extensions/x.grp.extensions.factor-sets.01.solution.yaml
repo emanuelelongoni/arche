@@ -26,6 +26,19 @@ references:
 - grp.extensions.h2-of-cyclic
 - grp.extensions.transfer
 - tech.choose-a-section-and-measure-its-failure
+requires:
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: The formula $f(x,y)=s(x)+s(y)-s(x+y)$ and all factor-set calculations come from the factor-set theorem.
+- atom: grp.extensions.section
+  capability: read
+  reason: The calculations are made for the two specified sections $s$ and $s'$, so the notion of a section must be known.
+- atom: grp.extensions.h2-of-cyclic
+  capability: apply
+  reason: Part (d) and the closing identification of the extension class use the description of $H^2$ for a finite cyclic quotient.
+- atom: grp.extensions.two-cocycle
+  capability: apply
+  reason: Part (c) computes the coboundary $dc$ of $c=s'-s$ by the formula defined there and checks that adding it to $f_s$ gives $f_{s'}$.
 annotations:
   technique_note:
   - '[[tech.choose-a-section-and-measure-its-failure]]: two sections are chosen and their failures compared.'

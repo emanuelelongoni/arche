@@ -20,6 +20,20 @@ source:
   original: true
 references: []
 proves: ring.circle.degree
+techniques:
+- atom: tech.send-it-through-a-map
+  citation: The degree turns a product of trigonometric polynomials into a sum of whole numbers. So $fg=1$ makes
+    both degrees $0$, and a product of degree $1$ has a factor of degree $0$.
+  distance: 2
+  span:
+  - s2
+  - s4
+- atom: tech.polynomial-root-bound
+  citation: If $\sum c_ku^k$ is zero everywhere, the polynomial with the coefficients $c_k$ has every $e^{it}$ as
+    a root. These are infinitely many roots, so all coefficients are $0$.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: ring.poly.root-bound
   capability: apply

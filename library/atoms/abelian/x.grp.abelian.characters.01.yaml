@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.abelian.character
+  capability: read
+  reason: The question asks for the characters of $C_6$ and their orders in $\widehat{C_6}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Asking which characters have order $6$ or order $3$ uses the order of an element in $\widehat{C_6}$.
+- atom: grp.zoo.eg-roots-of-unity
+  capability: read
+  reason: The notation $\omega=\zeta_6$ and the powers of $\omega$ in the table refer to sixth roots of unity.

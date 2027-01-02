@@ -4,8 +4,7 @@ piles:
   title: The other half
   show: 2
   place: after the theorem on twice a prime
-  note: '*Half of the group is known.* The powers of one element fill it. Everything else depends on what the elements outside
-    do, and it is enough to understand a single one of them.'
+  note: '*Half of the group is known.* The powers of one element $a$ fill it. This half is a normal subgroup, and it is enough to understand a single element outside: what it makes of $a$ by conjugation, and which power of $a$ its square is.'
   items:
   - id: dev.grp.classification.up-to-fifteen.twenty-eight-groups/twenty-six
     marks: {purpose: count-orders-in-a-known-group, capability: apply, about: [grp.classification.order-2p], needs: [],
@@ -24,8 +23,7 @@ piles:
     - 13
     explanation: A group with $2p$ elements, for an odd prime $p$, is cyclic or consists of the symmetries of a regular
       polygon with $p$ corners. Here it is the second, with $p = 13$. The $13$ reflections have order $2$. The $12$ turns
-      other than $e$ have order $13$. An element of order $26$ would make the group cyclic. And each reflection forms a
-      subgroup of order $2$ together with $e$.
+      other than $e$ have order $13$. An element of order $26$ would make the group cyclic. A subgroup of order $2$ consists of $e$ and an element of order $2$, so there are as many of them as reflections.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/TwentyEightGroups.lean
@@ -55,8 +53,7 @@ piles:
     - 0
     - 2
     explanation: 'Let $b$ lie outside $\langle a \rangle$. Then $ab$ lies outside too, so $abab = e$ and $bab^{-1} = bab
-      = a^{-1}$. So if $a$ and $b$ commute, then $a = a^{-1}$, and $n$ is $1$ or $2$. The group of four elements in which
-      every square is $e$ is an example with $n = 2$. It refutes the second statement. The symmetries of a square refute
+      = a^{-1}$. So if $a$ and $b$ commute, then $a = a^{-1}$, and $n$ is $1$ or $2$. The group of four elements in which every square is $e$ is an example with $n = 2$, where $a$ is any element other than $e$. It refutes the second statement. The symmetries of a square refute
       the last one, with $n = 4$: there the quarter turn has order $4$, and the four reflections have order $2$.'
     lean:
       status: certified
@@ -124,9 +121,7 @@ piles:
     - 3
     explanation: The five groups with eight elements have $1, 3, 7, 5, 1$ elements of order $2$, for $C_8$, $C_4 \times
       C_2$, $C_2 \times C_2 \times C_2$, the symmetries of a square, and $Q_8$. Only $C_8$ and $Q_8$ have one, and $C_8$
-      is commutative. The numbers of elements of order $4$ are $2, 4, 0, 2, 6$. In a commutative group all subgroups are
-      normal, but among the symmetries of a square a single reflection generates a subgroup that is not. For the last line
-      take $a = (1, 0)$ and $b = (1, 1)$ in $C_4 \times C_2$, written with residues. Both have the square $(2, 0)$.
+      is commutative. The numbers of elements of order $4$ are $2, 4, 0, 2, 6$. In a commutative group all subgroups are normal. In $Q_8$ they are normal too, since those of order $4$ have index $2$, and the only one of order $2$ is $\lbrace 1, -1 \rbrace$, whose elements commute with everything. But among the symmetries of a square a reflection $s$ generates a subgroup that is not normal, since $rsr^{-1} = r^2s$ for the quarter turn $r$. For the last line take $a = (1, 0)$ and $b = (1, 1)$ in $C_4 \times C_2$, written with residues. Both have the square $(2, 0)$, and the powers of $a$ have second residue $0$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/TwentyEightGroups.lean
@@ -166,8 +161,7 @@ piles:
     explanation: 'It is not commutative, since $S_3$ is not. An element of order $3$ in $S_3$ and the element of order $2$
       in $C_2$ give together an element of order $6$. So it is not $A_4$. It has seven elements of order $2$, namely $(x,
       e)$ and $(x, h)$ for the three exchanges $x$, and $(e, h)$, where $h$ is the element of order $2$ in $C_2$. And $\mathrm{Dic}_3$
-      has only one. In the hexagon the two factors can be seen: the symmetries of one of the two inscribed triangles, and
-      the half turn, which commutes with everything.'
+      has only one. In the hexagon the two factors can be seen. The six symmetries that carry an equilateral triangle on every second corner to itself form a group like $S_3$. The half turn exchanges the two triangles of this kind, so it is not among the six, and together with $e$ it forms a group with two elements. It commutes with everything.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/TwentyEightGroups.lean
@@ -175,11 +169,10 @@ piles:
       scope: 'S_3 x C_2 has 12 elements, is isomorphic to D_6 and is not isomorphic to C_6 x C_2, A_4 or Dic_3. The reasons
         are proved: it is not commutative, it has an element of order 6 while A_4 has none, and it has the seven elements
         of order 2 of the explanation while Dic_3 has one. Every group generated by a and b with the rules in the question
-        is Dic_3. Every group with 12 elements is one of the five. In D_6 the symmetries of an inscribed triangle form a
-        subgroup isomorphic to S_3, and the half turn lies outside it, has order 2 and commutes with everything.'
+        is Dic_3. Every group with 12 elements is one of the five. In D_6 the symmetries that preserve the equilateral triangle on every second corner form a subgroup isomorphic to S_3, and the half turn lies outside it, has order 2 and commutes with everything.'
   - id: dev.grp.classification.up-to-fifteen.twenty-eight-groups/subgroups-kept-in-place
     marks: {purpose: what-conjugation-keeps, capability: apply, about: [grp.classification.order-12-normal-sylow], needs: [],
-      world: A4, load: 2, belief: An element that does not lie in a subgroup may still keep it.}
+      world: A4, load: 2, belief: An element outside one of the subgroups of order three may still keep it.}
     form: numbers
     question: The group $A_4$ of the even permutations of four things has four subgroups of order $3$. Count for each $g$
       in $A_4$ how many of these four subgroups $H$ satisfy $gHg^{-1} = H$. For how many of the twelve elements $g$ is this
@@ -194,23 +187,21 @@ piles:
     - 0
     - 8
     - 3
-    explanation: Each of the four subgroups belongs to one of the four things, the one that its elements leave in place.
+    explanation: Each of the four subgroups belongs to one of the four things, the one that its elements leave in place. It consists of $e$ and the two three-cycles of the other three things.
       And $g$ carries the subgroup of $k$ to the subgroup of $g(k)$. So $g$ keeps as many subgroups as it leaves things
-      in place. For $e$ these are four, for each of the eight three-cycles one, and for each of the three products of two
-      exchanges none.
+      in place. For $e$ these are four, for each of the eight three-cycles one, and for each of the three products of two disjoint exchanges none.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/TwentyEightGroups.lean
       declaration: Arche.Drills.Items.TwentyEightGroups.subgroups_kept_in_place
       scope: The four numbers 1, 0, 8 and 3 are proved, and that A_4 has exactly four subgroups of order 3. Each of them
         consists of the elements that leave one of the four things in place, g carries the subgroup of k to that of g(k),
-        and g keeps as many subgroups as it leaves things in place. The numbers belong to e, to the three-cycles and to
-        the products of two exchanges.
+        and g keeps as many subgroups as it leaves things in place. The numbers belong to e, to the three-cycles and to the products of two disjoint exchanges.
 - name: index-two
   title: Look at the squares
   show: 2
   place: after the gap
-  note: '*Squares cannot escape.* A subgroup with half of the elements contains the square of every element. So first find
+  note: '*Squares cannot escape.* In a finite group a subgroup with half of the elements contains the square of every element. So first find
     all squares, and then ask what a subgroup must contain that contains them.'
   items:
   - id: dev.grp.classification.up-to-fifteen.twenty-eight-groups/how-many-of-index-two
@@ -228,11 +219,8 @@ piles:
     - 7
     - 1
     - 1
-    explanation: Each such subgroup contains all squares. In $Q_8$ these are $1$ and $-1$, and one can add $\pm i$, $\pm
-      j$ or $\pm k$. In $C_2 \times C_2 \times C_2$, the triples of residues modulo $2$, each of the seven sums of some
-      of the three coordinates is $0$ for exactly half of the triples, and this gives all such subgroups. In the symmetries
-      of a pentagon every turn is the square of a turn, so only the five turns are possible. In $\mathrm{Dic}_3$ the squares
-      are $e$, $a^2$, $a^4$ and $a^3 = b^2$. They generate $\langle a \rangle$, which already has six elements.
+    explanation: Each such subgroup contains all squares. In $Q_8$ these are $1$ and $-1$. With an element $x$ the subgroup contains $-x$ too, so the other two are $\pm i$, $\pm j$ or $\pm k$. In $C_2 \times C_2 \times C_2$, the triples of residues modulo $2$, such a subgroup is the kernel of a homomorphism onto $C_2$. This sends each of the three basis triples to $0$ or $1$, and not all to $0$, so it is one of the seven sums of some of the coordinates. Conversely each of these sums is $0$ for exactly half of the triples, and different sums differ on a basis triple. In the symmetries of a pentagon every turn is the square of a turn, $r^i = (r^{3i})^2$, so only the five turns are possible. In $\mathrm{Dic}_3$ the squares
+      are $e$, $a^2$, $a^4$ and $a^3 = b^2$. They generate $\langle a \rangle$, since $a = a^3 \cdot (a^2)^{-1}$, and this already has six elements.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/TwentyEightGroups.lean
@@ -250,8 +238,7 @@ piles:
     answer: true
     explanation: The possible numbers are $1, 3, 5, 7, 9, 11, 13$ and $15$. A group with one element is commutative. A group
       whose order is a prime is cyclic. A group whose order is the square of a prime is commutative, and this settles $9$.
-      And there is only one group with $15$ elements, the cyclic one. The next odd number for which this could fail is $21$,
-      and there it does fail.
+      And there is only one group with $15$ elements, the cyclic one. The next odd numbers $17$ and $19$ are primes. For $21$ it does fail. Take the maps $x \mapsto ux + v$ of the residues modulo $7$ with $u$ one of $1$, $2$, $4$. They form a group with $21$ elements, and $x \mapsto 2x$ and $x \mapsto x + 1$ do not commute.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/TwentyEightGroups.lean

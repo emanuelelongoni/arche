@@ -39,6 +39,22 @@ references:
 - grp.homs.homs-between-cyclic
 - tech.count-elements-by-order
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.homs.homs-between-cyclic
+  capability: apply
+  reason: The cited theorem gives the six homomorphisms sending $a$ to $c^{3j}$ for $0\le j\le 5$.
+- atom: grp.homs.order-of-image-element
+  capability: apply
+  reason: An injective map would need an element of order $12$ in $C_{18}$, whereas the image of $a$ under an injective homomorphism would have order $12$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Every element order in the finite group $C_{18}$ divides $18$, while $12$ does not divide $18$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The table uses $|c^{3j}|=18/\gcd(18,3j)$ to find the order of the image $\langle c^{3j}\rangle$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It says that $C_{18}$ has exactly one subgroup of each order dividing $18$, so the table yields the stated counts for every subgroup.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]; [[tech.count-elements-by-order]] (an image of order

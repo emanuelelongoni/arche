@@ -21,3 +21,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The number $d$ is $d(G)$, the least generator count of the group.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The set $\mathcal{T}$ consists of ordered $d$-tuples that generate $G$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The proof concerns an action of $\operatorname{Aut}(G)$ and the divisibility of $\lvert\operatorname{Aut}(G)\rvert$.
+- atom: grp.actions.action
+  capability: read
+  reason: Line (D) asserts that $\alpha\cdot t$ gives an action on $\mathcal{T}$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Lines (B), (C) and (E) speak of orbits of the action on $\mathcal{T}$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Line (A) speaks of the stabiliser of every tuple in $\mathcal{T}$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Line (F) mentions $\Phi(G)$ and an element lying outside it.

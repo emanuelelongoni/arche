@@ -18,3 +18,13 @@ source:
   last: 139
 references:
 - grp.nilpotent.nilpotent-group
+requires:
+- atom: grp.nilpotent.central-series-definition
+  capability: read
+  reason: The theorem compares an arbitrary central series $(G_i)$, and its length, with two particular ones.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The terms $Z_i$ are the upper bounds $G_i \le Z_i$, and $Z_c = G$ is one of the equivalent conditions.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The terms $\gamma_i$ are the lower bounds $\gamma_{i+1} \le G_{n-i}$, and $\gamma_{c+1} = 1$ is one of the equivalent conditions.

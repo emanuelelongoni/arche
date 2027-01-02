@@ -17,3 +17,22 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The question asks which groups can occur as the group of inner automorphisms of another group.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Part (a) asks for the possible class of the group $G$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) asks whether the inner automorphism group can be cyclic.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (a) uses the dihedral group $D_4$ as the prescribed inner automorphism group.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (c) uses the quaternion group $Q_8$ as the prescribed inner automorphism group.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The question asks for pairwise non-isomorphic groups and isomorphisms to $D_4$ and $Q_8$.

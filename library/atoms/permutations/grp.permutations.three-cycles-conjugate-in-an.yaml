@@ -12,6 +12,16 @@ source:
   last: 190
 references:
 - grp.permutations.false-3-cycles-conjugate-in-every-an
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The theorem concerns any two $3$-cycles $x$ and $y$.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The permutation $g$ that is claimed to exist must be even.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The equation $g x g^{-1} = y$ says that $g$ conjugates $x$ to $y$.
 relations:
 - relation: specialises
   target: grp.permutations.splitting-by-centraliser

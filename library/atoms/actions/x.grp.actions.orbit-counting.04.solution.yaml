@@ -21,6 +21,19 @@ references:
 - grp.actions.orbit-counting.proof-count-pairs-two-ways
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.stabilisers-conjugate
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: Every $y$ in $O$ has the form $g\cdot x$, and $O=G\cdot x$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The proof works with the stabilisers $G_x$ and $G_y$ and their orders.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: It gives $G_{g\cdot x}=gG_xg^{-1}$, and conjugation is a bijection so all stabilisers on the orbit have order $|G_x|$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It supplies $|G\cdot x|\cdot |G_x|=|G|$, which turns $|O|\cdot |G_x|$ into $|G|$.
 annotations:
   technique_note:
   - None from the registry. The step applies [[grp.actions.stabilisers-conjugate]] and [[grp.actions.orbit-stabiliser-finite-count]]

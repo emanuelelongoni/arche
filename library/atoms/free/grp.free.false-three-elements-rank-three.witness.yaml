@@ -12,3 +12,13 @@ source:
   last: 463
 refutes: grp.free.false-three-elements-rank-three
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The values $a$, $b$ and $ab$ are elements of the group in which reduced words are evaluated.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: The reduced word $s\, t\, p^{-1}$ in the symbols $s$, $t$ and $p$ has value $e$, so the basis criterion shows that they are not a free basis of the subgroup they generate.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The witness first observes that $s\, t\, p^{-1}$ is reduced and non-empty, which uses the definition of a reduced word.

@@ -20,3 +20,28 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Step 1 uses that normality of $N$ makes every $gng^{-1}$ lie in $N$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Steps 2 and 4 work with $Z(G)$ and with the elements of $N\cap Z(G)$ that commute with all of $G$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Step 2 identifies the points of $N$ fixed by all of $G$ with $N\cap Z(G)$.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Step 3 concludes that $|N\cap Z(G)|$ is $0$ modulo $p$ from the action of the $p$-group $G$ on $N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Steps 5 and 6 form the quotient $N/(N\cap Z(G))$ and discuss its order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Step 5 uses Lagrange's theorem to restrict the order of $N/(N\cap Z(G))$ to $1$ or $p$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Step 5 infers from the order $p$ that the quotient is cyclic.
+- atom: grp.cosets.cyclic-over-central
+  capability: apply
+  reason: Step 6 quotes the theorem that a cyclic quotient by a central subgroup makes the group abelian.

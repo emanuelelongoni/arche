@@ -16,3 +16,22 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.pgroups.counting-subgroups
+  capability: read
+  reason: The expression $s_k(G)$ in part (a) is the subgroup count defined in the theorem on subgroups of a $p$-group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The listed groups $C_9$ and $C_3$ and the condition that the group of order $27$ is not cyclic use the notion of a cyclic group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Several groups listed are direct products, such as $C_9 \times C_3$ and $\mathrm{He}_3 \times C_3$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The groups $C_9 \rtimes C_3$ and $C_3 \wr C_3$ are semidirect products.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The symbols $\mathrm{He}_3$ denote the Heisenberg group of order $27$.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The wreath product is described as $\mathbb{F}_3^3 \rtimes C_3$, so the field $\mathbb{F}_3$ must be understood.

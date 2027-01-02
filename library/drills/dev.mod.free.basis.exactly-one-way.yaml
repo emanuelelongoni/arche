@@ -28,8 +28,7 @@ piles:
     - 0
     - 2
     explanation: From $(2, 1)$ and $(1, 1)$ one gets $(1, 0)$ as the difference, and then $(0, 1)$. From $(2, 3)$ and $(3,
-      5)$ one gets $(1, 0) = 5 \cdot (2, 3) - 3 \cdot (3, 5)$ and $(0, 1) = 2 \cdot (3, 5) - 3 \cdot (2, 3)$. In both families
-      neither pair is a rational multiple of the other, so only the zero coefficients give $(0, 0)$. The second family reaches
+      5)$ one gets $(1, 0) = 5 \cdot (2, 3) - 3 \cdot (3, 5)$ and $(0, 1) = 2 \cdot (3, 5) - 3 \cdot (2, 3)$. In both families only the zero coefficients give $(0, 0)$. For if $pu + qv = (0, 0)$ with $p \ne 0$, then $u = -\tfrac qp v$ is a rational multiple of $v$, and in the same way for $q \ne 0$. But neither pair is a rational multiple of the other, since the determinants $2 \cdot 1 - 1 \cdot 1$ and $2 \cdot 5 - 3 \cdot 3$ are both $1$. The second family reaches
       only pairs with an even second entry. In the last, $(1, 0) + (0, 1) - (1, 1) = (0, 0)$, so there are several ways.
     lean:
       status: certified
@@ -68,7 +67,7 @@ piles:
   title: Where does the proof stop?
   show: 1
   place: after "So the family is independent"
-  note: '*The country with the coin $2$.* The proof below is a good proof for vector spaces. Here it speaks of integers.
+  note: '*The country with the coin $2$.* The proof below follows a good proof about one vector $b \ne 0$ of a vector space. Here it speaks of integers.
     Go through it line by line, and do not judge a line by the conclusion.'
   items:
   - id: dev.mod.free.basis.exactly-one-way/largest-independent
@@ -86,16 +85,14 @@ piles:
     answer: 2
     explanation: 'The first two lines are correct: for $x \ne 2$ one can take $a = x$ and $b = -2$. The third line divides
       by $b$. The quotient $-a/b$ is a fraction, and it need not be an integer. For $x = 3$ one has $3 \cdot 2 - 2 \cdot
-      3 = 0$, and $3$ is not an integer multiple of $2$. In a vector space the coefficient $-a/b$ is allowed. There the
-      proof is complete, and an independent family that cannot be enlarged is a basis.'
+      3 = 0$, and $3$ is not an integer multiple of $2$. In a vector space start with a vector $b_1 \ne 0$ for which every family $b_1, x$ with $x \ne b_1$ is dependent, and take scalars of the field in place of integers. Then the first line holds by assumption, the third is allowed, and the proof is complete. It works for every independent family that cannot be enlarged without losing independence. Let $x$ be new. Then there is a relation between $x$ and members of the family in which not all coefficients are $0$. The coefficient $c$ at $x$ is not $0$, since otherwise the family itself would be dependent. After dividing by $c$ one sees that $x$ is a combination. So the family is a basis.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/ExactlyOneWay.lean
       declaration: Arche.Drills.Items.ExactlyOneWay.largest_independent
       scope: 'The first two lines are true for all integers. The third does not follow: x = 3, a = 3, b = -2 satisfy what
         was said before, and 3 is not an integer multiple of 2. The fourth line follows from the third. The element 2 is
-        independent and does not generate ℤ. The corresponding claim for a vector b ≠ 0 is proved for every vector space
-        over every field.'
+        independent and does not generate ℤ. For every vector space over every field it is proved that a vector b ≠ 0 generates everything if every family b, x with x ≠ b is dependent.'
 - name: free-to-choose
   title: Two values decide
   show: 2
@@ -119,7 +116,7 @@ piles:
     - 1
     - -1
     - 0
-    explanation: $(1, 0) = (2, 1) - (1, 1)$, so $f(1, 0) = 2$. Then $f(0, 1) = f(1, 1) - f(1, 0) = 1$. So $f(x, y) = 2x
+    explanation: Cancel in $f(0, 0) = f(0, 0) + f(0, 0)$ to get $f(0, 0) = 0$. Then $f(p) + f(-p) = 0$. Adding $p$ several times gives $f(kp) = kf(p)$ for $k > 0$, and so for every integer $k$. Now $(1, 0) = (2, 1) - (1, 1)$, so $f(1, 0) = 2$. Then $f(0, 1) = f(1, 1) - f(1, 0) = 1$. So $f(x, y) = 2x
       + y$. This gives $f(-1, 1) = -1$ and $f(3, -6) = 0$.
     lean:
       status: certified
@@ -138,7 +135,7 @@ piles:
     - It is a basis of $M$
     - It is independent, but it does not generate $M$
     - It generates $M$, but it is not independent
-    - Neither
+    - It is not independent, and it does not generate $M$
     notes:
     - How would you write $1, 1, 1, \dots$?
     - ''
@@ -161,8 +158,7 @@ piles:
   title: What do the relations leave?
   show: 2
   place: after "the generators that we were given are no basis"
-  note: '*Use the relations as long as they give something new.* Try to express one generator by the other. Then find numbers
-    or remainders that satisfy the relations, to see that nothing more has become equal.'
+  note: '*Use the relations as long as they give something new.* Try to express one generator by the other. Then find numbers or remainders that satisfy the relations and are different for all the elements that are left, to see that nothing more has become equal.'
   items:
   - id: dev.mod.free.basis.exactly-one-way/count-from-relations
     marks: {purpose: module-from-relations, capability: apply, about: [mod.first.presented], needs: [], world: small, load: 2,
@@ -182,16 +178,14 @@ piles:
     - 3
     explanation: In the first, each element is $ax + by$ with $a = 0, 1$ and $b = 0, 1, 2$, and these six are different,
       as one sees in pairs of remainders. In the second $y = -x$, and what is left is $3x = 0$. In the third $y = 2x$, and
-      then $2y = 4x = 0$. In the last $x = 2y = 4x$, so $3x = 0$, and $y = 2x$. In the last three cases $x$ generates the
-      group. That $x$ is not killed by a smaller number is seen with remainders on division by $3$ or $4$, where $x = 1$
-      and $y = -1$, or $y = 2$, satisfy the relations.
+      then $2y = 4x = 0$. In the last $x = 2y = 4x$, so $3x = 0$, and $y = 2x$. In the last three cases $x$ generates the group, and it is killed by $3$, by $4$ and by $3$. So there are at most $3$, $4$ and $3$ elements. There are not fewer, because the relations hold for remainders, and so there is a map from the group to these remainders. It reaches all of them, since the image of $x$ generates them. Take $x = 1$ and $y = -1$ modulo $3$, then $x = 1$ and $y = 2$ modulo $4$, and $x = 1$ and $y = 2$ modulo $3$. In the first case take $x = (1, 0)$ and $y = (0, 1)$ in $\mathbb{Z}/2 \times \mathbb{Z}/3$, which generate this group with $6$ elements.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/ExactlyOneWay.lean
       declaration: Arche.Drills.Items.ExactlyOneWay.count_from_relations
       scope: 'The group with the given generators and relations is ℤ² divided by the subgroup that the two relations generate.
         It has 6, 3, 4 and 3 elements. In the first group each element is ax + by for exactly one a in 0, 1 and b in 0,
-        1, 2. In the others x generates, y is -x, 2x and 2x, and kx = 0 exactly when 3, 4 and 3 divides k. Also proved:
+        1, 2. In the others x generates, and y is -x, 2x and 2x. There kx = 0 holds exactly for the k divisible by 3 in the second group, by 4 in the third and by 3 in the fourth. Also proved:
         wherever the relations hold in an abelian group there is exactly one additive map to it with the given images of
         x and y.'
   - id: dev.mod.free.basis.exactly-one-way/test-the-relation
@@ -199,7 +193,7 @@ piles:
       belief: 'If the relations hold, there is a map, whether the elements generate or not.'}
     form: choice
     many: true
-    question: Let $\mathbb{Z}/n$ be the integers with remainders on division by $n$. For which of these choices is there
+    question: Let $\mathbb{Z}/5$ be the group of the integers modulo $5$. For which of these choices is there
       a map $f$ from the integers to the given group with $f(a + b) = f(a) + f(b)$ for all $a, b$, and with the given values
       at $4$ and at $6$?
     options:
@@ -215,27 +209,24 @@ piles:
     answer:
     - 0
     - 3
-    explanation: Such an $f$ is $f(a) = a f(1)$. The values must satisfy $3f(4) = 2f(6)$, because $3 \cdot 4 = 2 \cdot 6$.
+    explanation: Such an $f$ satisfies $f(0) = 0$, by cancelling in $f(0) = f(0) + f(0)$, and so $f(-a) = -f(a)$. For $a > 0$ write $a$ as a sum of ones. This gives $f(a) = a f(1)$, and then it holds for every integer $a$. The values must satisfy $3f(4) = 2f(6)$, because $3 \cdot 4 = 2 \cdot 6$.
       That refutes the second. In the third, $3 \cdot 2 = 2 \cdot 3$ holds, but $f(4) = 4f(1)$ would have to be $2$ in the
-      integers. The numbers $4$ and $6$ do not generate $1$, and so the test of the relation is not enough. The first is
-      $f(a) = 5a$. The last is $f(a) = a$, since $6$ leaves $1$ on division by $5$.
+      integers. The numbers $4$ and $6$ generate only the even integers. Let $u = f(4)$ and $v = f(6)$ with $3u = 2v$, and put $w = v - u$. Then $2w = 2v - 2u = u$ and $3w = 3v - 3u = v$, so $2k \mapsto kw$ is a map on the even integers with the given values. To extend it to all integers one needs an element $f(1)$ whose double is $w$. In the third case the value is $1$, and no integer has the double $1$. The first is $f(a) = 5a$. In the last $f(1) = 6f(1) = f(6) = 1$ in $\mathbb{Z}/5$. So $f$ sends $a$ to the class of $a$ modulo $5$, and this map has the given values.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/ExactlyOneWay.lean
       declaration: Arche.Drills.Items.ExactlyOneWay.test_the_relation
-      scope: Additive maps with the given values exist in the first and the last case, and they are f(a) = 5a and f(a) =
-        a. In the second and the third case there is none. For every additive map from ℤ to an abelian group f(a) = a f(1)
+      scope: Additive maps with the given values exist in the first and the last case, and they are f(a) = 5a and f(a) = the class of a modulo 5. In the second and the third case there is none. For every additive map from ℤ to an abelian group f(a) = a f(1)
         and 3f(4) = 2f(6). The combinations of 4 and 6 are exactly the even integers.
 - name: has-it-a-basis
   title: Is there a basis?
   show: 2
   place: after "A subspace of a vector space always has one"
-  note: '*To say yes, show a basis. To say no, give a reason.* Look first for a scalar other than $0$ that kills the whole
-    module. If there is none, ask how many elements a basis could have.'
+  note: '*To say yes, show a basis. To say no, give a reason.* If the module is not $\lbrace 0 \rbrace$, look first for a scalar other than $0$ that kills all of it. If there is none, ask how many elements a basis could have.'
   items:
   - id: dev.mod.free.basis.exactly-one-way/groups-with-a-basis
     marks: {purpose: has-it-a-basis, capability: recognise, about: [mod.first.all-free], needs: [], world: abelian groups,
-      load: 2, belief: 'If no element is killed, there is a basis.'}
+      load: 2, belief: 'If no element other than 0 is killed by an integer other than 0, there is a basis.'}
     form: choice
     many: true
     question: Which of these abelian groups have a basis, with integer coefficients? The empty family counts as a basis
@@ -243,7 +234,7 @@ piles:
     options:
     - the even integers
     - the integers modulo $6$
-    - all fractions, under addition
+    - the rational numbers, under addition
     - the pairs $(x, y)$ of integers with $x + y$ even
     notes:
     - ''
@@ -255,9 +246,7 @@ piles:
     - 3
     explanation: 'The even integers have the basis $2$. For the pairs with $x + y$ even take $(1, 1)$ and $(1, -1)$: then
       $(x, y) = \tfrac{x + y}2 (1, 1) + \tfrac{x - y}2 (1, -1)$, and the two coefficients are integers. No others are possible,
-      for their sum must be $x$ and their difference $y$. In $\mathbb{Z}/6$ everything is killed by $6$. Among the fractions
-      any two are dependent, since they have a common multiple other than $0$, or one of them is $0$. So a basis would have
-      at most one element. The empty family does not generate the fractions. A single $b \ne 0$ does not either, because
+      for their sum must be $x$ and their difference $y$. In $\mathbb{Z}/6$ everything is killed by $6$. Any two rational numbers are dependent, with integer coefficients. If one of them is $0$, take the coefficient $1$ for it and $0$ for the other. Otherwise $\tfrac ab$ and $\tfrac cd$ have the common multiple $bc \cdot \tfrac ab = ad \cdot \tfrac cd = ac \ne 0$. So a basis would have at most one element. The empty family does not generate the rational numbers. A single $b \ne 0$ does not either, because
       $\tfrac b2$ is not an integer multiple of it.'
     lean:
       status: certified
@@ -290,9 +279,7 @@ piles:
     - 0
     - 2
     - 4
-    explanation: 'With a basis of $n$ elements each element of the module belongs to one list of $n$ coefficients from $R$.
-      So there are $6^n$ elements: $1$ for the empty basis, then $6$, $36$ and so on. A module with $2$ or $12$ elements
-      does exist, such as $\lbrace 0, 3 \rbrace$ inside $R$ for $2$, but it has no basis.'
+    explanation: 'The members of a basis are different elements. For if they were equal at two places, the coefficients $1$ and $-1$ there would give the combination $0$, and $1 \ne 0$ in $\mathbb{Z}/6$. So a basis of a finite module is finite. Let it have $n$ members. Then each element of the module belongs to exactly one list of $n$ coefficients from $R$, and each list gives an element. So there are $6^n$ elements. All these numbers occur, for $R^n$ with $n \ge 0$: $1$ for the empty basis, then $6$, $36$ and so on. Modules with $2$ and with $12$ elements do exist: the multiples of $3$ form $T = \lbrace 0, 3 \rbrace$ inside $R$, and $R \times T$ has $6 \cdot 2 = 12$ elements. But these numbers are no powers of $6$, so it has no basis.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/ExactlyOneWay.lean

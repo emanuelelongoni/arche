@@ -28,6 +28,25 @@ references:
 - grp.cosets.quotient-group
 - grp.pgroups.order-p-squared
 - x.grp.actions.n-factorial.13
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It makes every subgroup of index $2$ normal.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient by the index-$2$ subgroup is a group of order $2$, making both cosets outside the subgroup equal.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The counterexample of order $42$ is built as a direct product with the cyclic group of order $2$.
+- atom: grp.classification.eg-order-21
+  capability: apply
+  reason: It supplies the non-abelian group $C_7 \rtimes C_3$ of order $21$ used inside that product.
+- atom: grp.classification.twice-odd-index-two
+  capability: apply
+  reason: It identifies the subgroup of order $21$ as the unique index-$2$ subgroup and as the odd-order elements.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: For each element of $L$, its order divides $|L|$, which is odd, so every element of $L$ has odd order.
 annotations:
   technique_note:
   - None from the registry. Part (a) computes in the quotient of order $2$, part (d) applies the theorem

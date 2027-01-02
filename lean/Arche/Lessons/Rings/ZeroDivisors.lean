@@ -33,7 +33,8 @@ theorem leftTest (a : R) : ¬ aluffiLeft a ↔ Function.Injective (fun x => a * 
 
 def romanLeft (a : R) : Prop := a ≠ 0 ∧ aluffiLeft a
 
-/-- At zero the Roman premise is true. In a nonzero ring 1 collides with 0. -/
+/-- Zero is not a left zero divisor in Roman's sense, so the premise of the cancellation test holds for it.
+Still, in a nonzero ring multiplication by zero sends 1 and 0 to the same element. -/
 theorem nonzeroCase (h : (1 : R) ≠ 0) :
     aluffiLeft (0 : R) ∧ ¬ romanLeft (0 : R) ∧ ¬ Function.Injective (fun x : R => 0 * x) :=
   ⟨⟨1, h, zero_mul 1⟩, fun d => d.1 rfl, collideLeft 0 1 h (zero_mul 1)⟩

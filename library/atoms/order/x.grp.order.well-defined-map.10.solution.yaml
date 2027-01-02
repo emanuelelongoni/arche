@@ -24,9 +24,25 @@ references:
 - grp.order.congruence-on-group
 - tech.check-well-definedness
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.cosets.coset
+  capability: apply
+  reason: The solution rewrites $xN=x'N$ as $x'=xn$ using the definition of the left coset $xN$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The final ordered line uses that two left cosets sharing an element, here $x'y' \in xyN$, are equal.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality gives $y^{-1}ny \in N$ and $yN=Ny$ as sets, but it does not give $ny=yn$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The counterexample computes in $S_3$ that $ny=(1\,3)$ and $yn=(2\,3)$ for $n=(1\,2\,3)$ and $y=(1\,2)$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The counterexample needs $A_3$ as the normal subgroup $N$ of $S_3$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
   related_uses:
   - The same computation, with the step "insert $yy^{-1}$", proves [[grp.cosets.coset-multiplication-well-defined]];
-    Proof B of [[grp.order.congruence-on-group]] reaches the same product with no representatives at all.
+    the set-product proof of [[grp.order.congruence-on-group]] reaches the same product with no representatives at all.

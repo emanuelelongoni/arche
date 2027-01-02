@@ -18,3 +18,13 @@ task:
   form: compute
 references:
 - grp.series.butterfly-grid
+requires:
+- atom: grp.series.pair-s4-and-c2-times-a4
+  capability: read
+  reason: The notation $Z$, $V$ and $A$ inside $G = C_2 \times A_4$ is taken from this pair.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The two displayed chains are described as chief series of $G$.
+- atom: grp.series.butterfly-grid
+  capability: read
+  reason: The subgroups $H_{i,j} = H_{i+1}(H_i \cap K_j)$ and $K_{j,i}$ and the matching of factors come from the refinement grid.

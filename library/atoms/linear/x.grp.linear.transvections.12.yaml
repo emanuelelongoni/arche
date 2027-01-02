@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The maps under consideration have domain $GL_n(F)$, with special case $GL_2(\mathbb F_2)$.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: The composite $\psi\circ\det$ requires the determinant map from $GL_n(F)$ to $F^\ast$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim speaks of homomorphisms into the abelian group $A$ and asserts that they factor through $\det$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The requirement that $A$ be abelian is a hypothesis of the assertion and of its exceptional case $GL_2(\mathbb F_2)$.

@@ -26,10 +26,23 @@ references:
 - grp.classification.twice-odd-with-cyclic-half
 - grp.homs.aut-of-cyclic
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: It combines the choices of sign modulo the coprime prime powers to produce each solution modulo $45$ and $63$.
+- atom: grp.classification.twice-odd-with-cyclic-half
+  capability: apply
+  reason: Its rule collecting the primes where the twist is $1$ into the cyclic factor and those where it is $-1$ into the dihedral factor names every group in the list.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: It gives the structure of the counterexample $C_3 \times C_{30}$ and its coordinatewise powers.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $x^{30} = e$ for every element of $C_3 \times C_{30}$, no element can have order $45$.
 annotations:
   technique_note:
   - None from the registry. The solution solves the congruence one prime power at a time and recombines
     the residues by the Chinese remainder theorem.
   related_uses:
-  - The same splitting of $t^2 \equiv 1$ appears in the opening pair and in Proof A of [[grp.classification.order-30]];
+  - The same splitting of $t^2 \equiv 1$ appears in the opening pair and in the counting proof of [[grp.classification.order-30]];
     the units modulo $n$ are described in [[grp.homs.aut-of-cyclic]] and [[grp.zoo.units-mod-n]].

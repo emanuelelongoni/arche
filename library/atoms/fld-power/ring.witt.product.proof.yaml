@@ -1,0 +1,46 @@
+id: ring.witt.product.proof
+kind: proof
+cluster: fld-power
+status: draft
+title: Sort the roots by their order
+gist: Every root of X to the m minus 1 has an order that divides m, and every number with such an order is a root.
+body: |-
+  *The argument*
+
+  *Step 1.* The polynomial $X^m-1$ is the product of the factors $X-\zeta$ over the complex numbers $\zeta$ with $\zeta^m=1$. It splits over $\mathbb C$ and is monic. Its derivative $mX^{m-1}$ vanishes at most at $0$, which is not a root. So no root is repeated [[ring.multiple.test]].
+
+  *Step 2.* The product of the $\Phi_e$ with $e$ dividing $m$ is $X^m-1$. By [[grp.foundations.exponent-divisibility-criterion]] a complex number $\zeta$ satisfies $\zeta^m=1$ exactly if it has a finite order $e$ in the group $\mathbb C^\times$ and $e$ divides $m$. So each factor $X-\zeta$ of the first step stands in exactly one of the products $\Phi_e$ [[ring.witt.cyclotomic]] with $e$ dividing $m$, and these products have no other factors. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.witt.product
+requires:
+- atom: ring.witt.cyclotomic
+  capability: read
+  reason: The product over the numbers of one order.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: A power is 1 exactly if the order divides the exponent.
+- atom: ring.multiple.test
+  capability: apply
+  reason: A root is simple if the derivative does not vanish there.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomial $X^m-1$ is the product of the factors $X-\zeta$ over the complex numbers $\zeta$ with $\zeta^m=1$.
+  title: The roots
+- id: s2
+  output: The product of the $\Phi_e$ with $e$ dividing $m$ is $X^m-1$.
+  title: Sorting
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/Cyclotomic.lean
+  declaration: Arche.Lessons.Next.N3Finite.Cyclotomic.product
+  scope: 'The full statement for every positive m, where Φ_e is defined as the product of X - ζ over the complex
+    numbers ζ of multiplicative order e, not by Mathlib''s cyclotomic polynomial. The steps are those of the prose:
+    X^m - 1 is the product over its roots, which are simple by the derivative, and the roots are sorted by their
+    order.'

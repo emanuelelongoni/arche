@@ -5,10 +5,29 @@ status: draft
 body: |-
   In $D_4 \times C_2$, with $C_2 = \lbrace e, t \rbrace$, let $H = \langle (s, e) \rangle$, of order $2$. An element $(g, c)$ normalises $H$ exactly when $g s g^{-1} = s$, so $N(H) = \langle s, r^2 \rangle \times C_2$, of order $8$, and $[N(H) : H] = 4$. And $H$ is not normal, since $(r, e)$ conjugates $(s, e)$ to $(r^2 s, e)$.
 
-  *Where the argument fails.* The theorem bounds the growth from below, by $p$, and Proof B gives a congruence modulo $p$, not an equality. Proof A of the theorem on chains chooses one factor $p$ inside $N_G(H)$; the normaliser itself can be larger.
+  *Where the argument fails.* The theorem bounds the growth from below, by $p$, and the fixed-coset proof gives a congruence modulo $p$, not an equality. The climbing proof of the theorem on chains chooses one factor $p$ inside $N_G(H)$; the normaliser itself can be larger.
 source:
   path: lessons/groups/pgroups/05-normalisers-grow.md
   first: 436
   last: 444
 refutes: grp.pgroups.false-normaliser-grows-by-p
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The example uses $D_4$ with the elements $r$ and $s$, so you need its presentation to compute conjugates of $s$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The ambient group is the product of $D_4$ and $C_2$, so you need coordinatewise conjugacy for $(s, e)$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The normaliser is determined by the condition $g s g^{-1} = s$, which is the defining condition for $N(H)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The index $[N(H) : H] = 4$ is the value that contradicts the required prime value, so you need the index definition.'
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conjugate $(r^2 s, e)$ lies outside $H$, so non-normality is seen through the definition of a normal subgroup.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The ambient group is a $2$-group, so you need the definition of a $p$-group to see that the witness lies in the right class.

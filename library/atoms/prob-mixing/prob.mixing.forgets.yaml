@@ -1,0 +1,24 @@
+id: prob.mixing.forgets
+kind: statement
+cluster: prob-mixing
+status: draft
+title: When a walk forgets where it began
+gist: A chain on finitely many states forgets its start exactly if two walkers from any two starts can be in one
+  state at the same time, and then it forgets exponentially fast.
+body: |-
+  Let $P$ be a stochastic matrix on a finite nonempty set $S$. The following statements are equivalent.
+
+  (a) $(P^t)_{xz}-(P^t)_{yz}\to0$ for $t\to\infty$, for all $x,y,z\in S$.
+
+  (b) For all $x,y\in S$ there are $t\ge0$ and $z\in S$ with $(P^t)_{xz}>0$ and $(P^t)_{yz}>0$.
+
+  If they hold, then $P$ has exactly one stationary distribution $\pi$, and there are $c>0$ and $0\le\theta<1$ with
+  $$|P_x(X_t\in B)-\pi(B)|\le c\,\theta^t\qquad\text{for all }x\in S,\ B\subseteq S,\ t\ge0.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chains.steps
+  capability: read
+  reason: Powers of the matrix give the chances at later times.

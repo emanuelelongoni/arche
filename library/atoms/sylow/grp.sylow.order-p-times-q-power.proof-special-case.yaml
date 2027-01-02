@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof A for order $p q^k$: the index $p$ is smaller than $q$.**
+  **Proof for order $p q^k$: the index $p$ is smaller than $q$.**
 
   *Idea.* Read the order with the larger prime in front: $p q^k = q^k \cdot p$ with $p < q$.
 
@@ -31,3 +31,10 @@ requires:
 - atom: grp.sylow.counting
   capability: apply
   reason: The expanded arithmetic uses divisibility by p and the congruence modulo q.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/PrimeTimesPrimePower.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.PrimeTimesPrimePower.by_counting
+  scope: 'The full statement: for primes p < q, k at least 1 and a group of order p q^k, the number of Sylow q-subgroups
+    is 1 and each is normal. The proof is the arithmetic written out in the prose (the count divides p and is 1
+    modulo q); the two counting conditions come from Mathlib, and the general theorem on an index below the prime
+    is not stated separately.'

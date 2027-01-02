@@ -18,3 +18,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group is written $G=\langle g\rangle$, so the question concerns the subgroups seen through a generator.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The condition $|g|=36$ is the order of $g$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: Every listed subgroup is written $\langle g^c\rangle$.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: Part (a) asks for the shape of the Hasse diagram.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Part (b) asks which subgroups are maximal and which are minimal.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: Part (c) asks for $\langle g^{8}\rangle\vee\langle g^{30}\rangle$.

@@ -1,0 +1,22 @@
+id: ana.quantum.search-classical
+kind: statement
+cluster: ana-quantum
+status: draft
+title: Ordinary search looks at one place after the other
+gist: With T questions the N chances of an ordinary method to find the one marked place add up to at most T+1.
+body: |-
+  Let $N\ge1$ and $T\ge0$. Take an ordinary method, also with coins, that asks for at most $T$ places of a table with $N$ places and then names a place. For $1\le x\le N$ let $p_x$ be the probability that it names $x$ if the table has a $1$ only at the place $x$. Then
+  $$\sum_{x=1}^Np_x\le T+1.$$
+  For $T<N$ there is a method for which this is an equality.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.quantum.questions
+  capability: read
+  reason: Ordinary methods with coins.
+relations:
+- relation: contrasts-with
+  target: ana.quantum.search-bound
+  reason: For quantum methods the sum can be about the square of $2T$, for ordinary ones it grows only like $T$.

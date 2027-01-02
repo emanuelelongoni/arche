@@ -13,6 +13,28 @@ source:
   first: 223
   last: 229
 references: []
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: It introduces the group $A_4$ whose automorphisms are determined.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The theorem identifies $\mathrm{Aut}(A_4)$ with $S_4$.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Part 2 picks out the inner automorphisms $\mathrm{Inn}(A_4)$ among the maps $\gamma_g$.
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: Part 2 computes the quotient $\mathrm{Out}(A_4)$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The main claim is that $g \mapsto \gamma_g$ is an isomorphism from $S_4$ onto $\mathrm{Aut}(A_4)$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: read
+  reason: It names the two classes $K$ and $K'$ of $3$-cycles that an odd $g$ exchanges.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The example is written in cycle notation, with $\gamma_{(1\,2)}$ sending $(1\,2\,3)$ to $(1\,3\,2)$.
 relations:
 - relation: uses
   target: grp.homs.inner-automorphisms

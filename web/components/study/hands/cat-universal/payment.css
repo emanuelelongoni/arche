@@ -1,0 +1,45 @@
+.art.payment path {
+  stroke: var(--ink-5);
+  stroke-width: 1.6;
+}
+.art.payment path[data-way] {
+  stroke: var(--canopy);
+  stroke-width: 3;
+}
+.art.payment g {
+  cursor: pointer;
+}
+.art.payment g:focus {
+  outline: none;
+}
+.art.payment .coin {
+  fill: var(--air-2);
+  stroke: var(--ink-4);
+  stroke-width: 1.5;
+}
+.art.payment [data-allowed] .coin {
+  fill: var(--canopy);
+  stroke: var(--canopy);
+}
+.art.payment [data-low] .coin {
+  fill: var(--other);
+  stroke: var(--other);
+}
+.art.payment .ring {
+  fill: transparent;
+}
+.art.payment [data-p] .ring {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.art.payment g:focus-visible .ring {
+  stroke: var(--canopy);
+  stroke-width: 2;
+}
+.art.payment text {
+  font-size: 19px;
+  fill: var(--ink);
+}
+.art.payment :is([data-allowed], [data-low]) text {
+  fill: var(--air);
+}

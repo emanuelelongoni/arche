@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-lines-map-keep" of the inquiry "invariant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.invariant.lines.ten-times/checks/
 mathematics: dev.lin.invariant.lines.ten-times/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -32,10 +34,12 @@ $$T(1, 0) = \tfrac{10}{3}(1, 1) + \tfrac23(1, -2) = (4, 2) .$$
 Each further time the parts are multiplied by $5$ and by $2$ again. So $T^{10}(1, 0) = \frac23\,5^{10}\,(1, 1) + \frac13\,2^{10}\,(1, -2)$. Here $5^{10} = 9\,765\,625$ and $2^{10} = 1024$, and the result is $(6\,510\,758,\; 6\,509\,734)$.
 :::
 
-This points almost exactly along $(1, 1)$. The part along $(1, 1)$ has grown much faster than [the other one][^parts]. Every vector with a part along $(1, 1)$ comes as near to this line as one likes, on one side of $0$ or the other, if $T$ is applied often enough. Of the two special lines, the one with the larger factor wins in the end. Only the multiples of $(1, -2)$ do not come nearer to it.
+This points almost exactly along $(1, 1)$. The part along $(1, 1)$ has grown much faster than [the other one][^parts]. For every vector with a part along $(1, 1)$ the *direction* comes as near to that of this line as one likes, on one side of $0$ or the other, if $T$ is applied often enough. (The distance from the line need not become small. Here it doubles each time, but the length grows much faster.) Of the two special lines, the one with the larger factor wins in the end. Only the multiples of $(1, -2)$ have no part along $(1, 1)$, and they stay on their own line.
 
 [^parts]: ![parts]
   The vector $(1, 0)$ and its image $(4, 2)$. The dots show the parts: each vector is the sum of a part along $(1, 1)$ and a part along $(1, -2)$. The map multiplies the first part by $5$ and the second by $2$.
+
+::live lin-invariant/own-walk
 
 In the basis $(1, 0), (0, 1)$ the map has the matrix $\begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$. If somebody had given us only this matrix, we should hardly have seen all that. In the basis of the two special vectors it is $\begin{pmatrix} 5 & 0 \\ 0 & 2 \end{pmatrix}$. So it is worth while to look for such vectors.
 
@@ -111,6 +115,8 @@ Let $T$ be an operator on a vector space $V$ over a field $K$, of any dimension,
 :::
 
 This is false. On the polynomials $K[t]$ let $T$ multiply by $t$. The polynomial $1$ is not reached, so $T - 0$ is not bijective. But $tf = 0$ only for $f = 0$, so $0$ is not an eigenvalue. In fact this map has no eigenvector at all, since $tf = \lambda f$ is impossible for $f \ne 0$: the degrees are different.
+
+::live lin-invariant/own-numbers
 
 ::drills numbers
 

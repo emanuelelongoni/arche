@@ -37,11 +37,16 @@ references:
 - grp.zoo.d4-recognition
 annotations:
   uses_note:
-  - '[[grp.zoo.d4-recognition]], [[grp.zoo.d4-fixes-the-centre-of-the-square]], [[grp.sylow.conjugacy]],
-    [[grp.products.semidirect-product]].'
+  - '[[grp.zoo.d4-recognition]], [[grp.zoo.d4-fixes-the-centre-of-the-square]], [[grp.sylow.conjugacy]], [[grp.products.semidirect-product]].'
   packaging:
   - Direct, four times.
 requires:
 - atom: grp.zoo.d4-recognition
   capability: apply
   reason: Tests the generator relations in each proposed realisation.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooDihedralGroupOfOrder1/Realisations.lean
+  declaration: Arche.Lessons.Astra.ZooDihedralGroupOfOrder1.Realisations.certificate
+  scope: All four isomorphisms with generator images and the corner action and Sylow conclusions. Matrix groups
+    encoded by sign and swap bits or three field entries with injective multiplicative matrix maps. Corner labels
+    start at zero.

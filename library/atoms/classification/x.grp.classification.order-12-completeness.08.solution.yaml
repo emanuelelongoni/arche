@@ -7,7 +7,7 @@ body: |-
 
   Steps 1 to 3 are correct, and step 5 is a correct deduction from what step 4 claims. So the claim is false, with $\mathrm{Dic}_3$ as a witness, and the argument loses exactly the group $\mathrm{Dic}_3$: a classification that used it would find only four groups of order $12$.
 
-  What steps 1 to 3 do prove is worth keeping: in a group of order $12$ with a normal subgroup $\langle a \rangle$ of order $3$, the square of every element of order $4$ commutes with $a$. So $a b^2$ has order $6$, which is Step 1 of Proof B in the case of a cyclic Sylow $2$-subgroup.
+  What steps 1 to 3 do prove is worth keeping: in a group of order $12$ with a normal subgroup $\langle a \rangle$ of order $3$, the square of every element of order $4$ commutes with $a$. So $a b^2$ has order $6$, which is Step 1 of the order-6 proof in the case of a cyclic Sylow $2$-subgroup.
 source:
   path: lessons/groups/classification/06-order-12-completeness.md
   first: 787
@@ -17,6 +17,28 @@ techniques: []
 references:
 - grp.zoo.d4
 - grp.zoo.q8
+requires:
+- atom: grp.classification.dic3-two-presentations
+  capability: apply
+  reason: The presentation of $\mathrm{Dic}_3$ gives $y x = x^2 y$ and shows that $y^2$ commutes with $x$, which refutes Step 4.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Step 1 uses that $\langle a \rangle$ is normal, so $b a b^{-1}$ remains in it.
+- atom: grp.foundations.conjugation-preserves-order
+  capability: apply
+  reason: Conjugation preserves order, so $b a b^{-1}$ is an element of order $3$ of $\langle a \rangle$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The equality $b^2 a b^{-2} = (b a b^{-1})^2$ in Step 2 is the rule for powers of a conjugate.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The subgroups $\langle a \rangle$ and $\langle b \rangle$, of orders $3$ and $4$, meet only in $e$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula gives $12$ elements for the product of $\langle a \rangle$ and $\langle b \rangle$.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: If $a$ and $b$ commuted, the commuting-generators theorem would make their product group abelian, as Step 5 asserts.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by testing each step against the group $\mathrm{Dic}_3$,

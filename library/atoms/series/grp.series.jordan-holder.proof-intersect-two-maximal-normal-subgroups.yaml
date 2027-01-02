@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof B of the Jordan–Hölder theorem: induction on length through two maximal normal subgroups.**
+  **Proof of the Jordan–Hölder theorem: induction on length through two maximal normal subgroups.**
 
   *Idea.* The second terms $M$ and $N$ of the two series are maximal normal subgroups. If they are equal, induct inside $M$. If not, pass both series through $D = M \cap N$: by the diamond lemma the two new series differ only by swapping their top two factors, and induction inside $M$ and inside $N$ joins each old series to its new one.
 
@@ -69,16 +69,14 @@ annotations:
     (only that a normal subgroup of a group with a composition series has one), [[grp.series.composition-series]],
     [[grp.series.refinement]] (the definition of equivalence, used with its transitivity).'
   packaging:
-  - 'Strong induction on the length of one composition series, with the statement quantified over all
-    groups. The point to watch is the third bullet: nothing is known in advance about the length of $T$,
-    so the induction hypothesis is applied to $N$ through the series $N > D > \cdots$, whose length $n
-    - 1$ was found in the first bullet.'
+  - 'Strong induction on the length of one composition series, with the statement quantified over all groups. The
+    point to watch is the third bullet: nothing is known in advance about the length of $T$, so the induction hypothesis
+    is applied to $N$ through the series $N > D > \cdots$, whose length $n - 1$ was found in the first bullet.'
 relations:
 - relation: same-idea-as
   target: grp.series.chief-jordan-holder.proof-two-minimal-normal-subgroups
-  reason: Both compare two series that differ at their first step (two maximal normal subgroups at the
-    top, two minimal normal subgroups at the bottom) by passing through the intersection or the product
-    of the two.
+  reason: Both compare two series that differ at their first step (two maximal normal subgroups at the top, two
+    minimal normal subgroups at the bottom) by passing through the intersection or the product of the two.
 requires:
 - atom: grp.homs.maximal-normal-subgroup
   capability: apply
@@ -88,8 +86,19 @@ requires:
   reason: Compare the two pairs of top factors after inserting the intersection.
 - atom: x.grp.series.composition-series.13.solution
   capability: apply
-  reason: Obtain a composition series on the common intersection from the given series in the first maximal
-    normal subgroup.
+  reason: Obtain a composition series on the common intersection from the given series in the first maximal normal
+    subgroup.
 - atom: grp.series.refinement
   capability: apply
   reason: Match equivalent tails and compose the resulting bijections of factors.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/JordanHolder.lean
+  declaration: Arche.Lessons.GroupSeries.JordanHolder.by_diamonds
+  scope: 'The full claim for an arbitrary group, finite or not: any two composition series have the same length
+    and a bijection of the indices matches isomorphic factors; no factor is trivial, and each group occurs equally
+    often among the factors of both. The converse remark, that equal multiplicities of the simple groups give a
+    bijection, is the separate theorem equivalent_of_multiplicity in the same file. It follows the prose: strong
+    induction on the length of the first series, for all groups at once, the case of equal second terms, and otherwise
+    the two auxiliary series through the intersection, whose composition series comes from the first series, with
+    the exchange of the two top factors. The parts of the diamond lemma that are used, and the exercise on the series
+    induced on a normal subgroup, are proved in the file.'

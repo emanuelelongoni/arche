@@ -27,6 +27,19 @@ references:
 - grp.products.normal-trivial-intersection-commute
 - grp.products.semidirect-direct-iff-trivial-action
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: The proof works with the decomposition $G=N\rtimes H$ and the conjugation action $\varphi_h(n)=hnh^{-1}$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The step (i)$\Rightarrow$(ii) uses the normality of $N$ and $H$ to put $hnh^{-1}n^{-1}$ in both subgroups.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The computation of $(nh)x(nh)^{-1}$ uses the inverse of a product and rearranges the factors to get $n(hxh^{-1})n^{-1}$.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The equivalence of (i) with (iv) uses that an internal direct product requires both factors normal, product $G$ and trivial intersection.
 annotations:
   technique_note:
   - '[[tech.trap-a-commutator-in-two-normal-subgroups]], in (i) implies (ii).'

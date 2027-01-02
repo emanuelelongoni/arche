@@ -1,0 +1,83 @@
+id: mod.pid.rational-form.proof-by-ranks
+kind: proof
+cluster: lin-canonical
+status: draft
+title: Splitting off pieces, and counting them by ranks
+gist: A linear function splits off the largest cyclic piece, and ranks of polynomials show that the list, the field
+  and the transpose make no difference.
+body: |-
+  *The argument*
+
+  *Step 1.* There is a list $f_1,\ldots,f_k$ as in (a), and then $f_k$ is the minimal polynomial and $f_1\cdots f_k$ the characteristic polynomial of $T$. By [[lin.canonical.split-cyclic]] $V$ is a direct sum of cyclic subspaces of vectors $u_i$ with polynomials $f_1\mid\cdots\mid f_k=\mu_T$, none of them $1$. In the basis $u_i,Tu_i,\ldots,T^{d_i-1}u_i$, with $d_i=\deg f_i$, the piece has the matrix $C(f_i)$. Its characteristic polynomial is $f_i$ [[lin.charpoly.companion]], and that of a block diagonal matrix is the product. In any list as in (a) the last member is divisible by all others and vanishes at $T$, and $C(f_k)$ satisfies no equation of smaller degree. So it is the minimal polynomial.
+
+  *Step 2.* No other list belongs to $T$. For every irreducible $p$ and $e\ge1$ the number of members that $p^e$ divides is determined by ranks [[lin.canonical.rank-count]]. As each member divides the next, these are the last members. So the exponent of $p$ in the last member, in the one before it, and so on, is determined. The members are not constant, so the length of the list is determined too.
+
+  *Step 3.* Two $n\times n$ matrices are similar if and only if they have the same list. If they have the same list, both are similar to the same block diagonal matrix. If they are similar, they describe one operator in two bases, and by the second step this operator has only one list.
+
+  *Step 4.* If $A$ and $B$ have entries in $K$ and are similar over a larger field $L$, they are similar over $K$. For every $h\in K[x]$ the matrices $h(A)$ and $h(B)$ have the same rank over $L$. Their entries lie in $K$, and the rank of such a matrix is the same over $K$ and over $L$ [[lin.rank.extension-field]]. So $A$ and $B$ are similar over $K$ by [[lin.canonical.same-ranks]].
+
+  *Step 5.* Every matrix $A$ over $K$ is similar to its transpose. For every polynomial $h$ we have $h(A^{\mathsf T})=h(A)^{\mathsf T}$, and a matrix and its transpose have the same rank. Use [[lin.canonical.same-ranks]] again. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.pid.rational-form
+requires:
+- atom: lin.canonical.split-cyclic
+  capability: apply
+  reason: Obtain the pieces without modules.
+- atom: lin.canonical.rank-count
+  capability: apply
+  reason: See that the list can be read from ranks.
+- atom: lin.canonical.same-ranks
+  capability: apply
+  reason: Turn questions about similarity into questions about ranks.
+- atom: lin.charpoly.companion
+  capability: apply
+  reason: Know the matrix, the minimal and the characteristic polynomial of a cyclic piece.
+- atom: lin.rank.extension-field
+  capability: apply
+  reason: Compare the ranks over two fields.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a list $f_1,\ldots,f_k$ as in (a), and then $f_k$ is the minimal polynomial and $f_1\cdots f_k$
+    the characteristic polynomial of $T$.
+  title: There is a list
+- id: s2
+  output: No other list belongs to $T$.
+  title: There is only one list
+- id: s3
+  output: Two $n\times n$ matrices are similar if and only if they have the same list.
+  title: The list decides about similarity
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $A$ and $B$ have entries in $K$ and are similar over a larger field $L$, they are similar over $K$.
+  title: A larger field changes nothing
+- id: s5
+  output: Every matrix $A$ over $K$ is similar to its transpose.
+  title: The transpose
+hypotheses:
+- hypothesis: $V$ has finite dimension
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: $n\ge1$
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/LinCanonical/RationalForm.lean
+  declaration: Arche.Lessons.Next.LinCanonical.RationalForm.rationalForm
+  scope: 'All four parts over any field: (a) for operators on a space of finite dimension at least 1, with the minimal
+    and the characteristic polynomial; (b) for square matrices of size at least 1; (c) for every field embedding
+    and (d) for square matrices of any size. The proof follows the text: splitting off cyclic pieces gives the list,
+    counting by ranks shows that there is only one, and (c) and (d) follow from the comparison of ranks. The definitions
+    and the two polynomials of a block diagonal matrix come from the file of the other proof, but the structure
+    theorem for modules is not used.'

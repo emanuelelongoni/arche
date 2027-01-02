@@ -30,6 +30,22 @@ references:
 - grp.order.poset
 - grp.solvable.minimal-normal-elementary-abelian
 - tech.dualise-the-statement
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Part (e) rests on the three axioms of a partial order, and the dual arguments use the same axioms.
+- atom: grp.order.eg-power-set
+  capability: apply
+  reason: Its example of subsets ordered by inclusion supplies the poset with a greatest element and two incomparable singletons used to refute (b).
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The statements concern maximal, minimal and greatest elements, and the arguments use their definitions.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The proof for (b) exhibits $\lbrace 1 \rbrace$ and $\lbrace 2 \rbrace$ as incomparable, so the notion of a chain is needed.
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: Its first consequence applied to the dual poset gives a minimal element, and its second consequence applied to the dual poset gives the least element in part (f).
 annotations:
   technique_note:
   - '[[tech.dualise-the-statement]].'

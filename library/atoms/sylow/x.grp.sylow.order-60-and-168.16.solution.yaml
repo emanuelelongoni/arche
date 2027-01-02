@@ -66,11 +66,75 @@ references:
 - tech.conjugate-by-relabelling
 - tech.identify-by-a-faithful-action-and-order
 - tech.orbit-sizes-divide-the-order
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: A conjugate of the point stabiliser $H$ fixes $g(6)$, and the computation of the image of a cycle under $(1\,2)$ uses the relabelling formula.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The set $gHg^{-1}$ is treated as a conjugate subgroup of $A_6$, whose fixed points then determine the elements it contains.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The six Sylow $5$-subgroups of $A_5$ are conjugate, so $K$ moves every one of the six points.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: The simplicity of $A_5$ forces the action defining $K$ to have trivial kernel, so $K$ is isomorphic to $A_5$.
+- atom: grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups
+  capability: apply
+  reason: Steps 2 and 3 of its proof use only that the subgroup of $A_6$ has index $6$, and therefore apply to $J$ to give $J\cong A_5$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem restricts the order of $N_{A_6}(J)$ to $60$, $120$, $180$ or $360$, and also makes each orbit size divide $60$.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: Since $A_6$ is simple and $J$ is not all of $A_6$, $J$ cannot be normal in $A_6$.
+- atom: grp.permutations.small-index-in-an
+  capability: apply
+  reason: '$A_6$ has no subgroup of index $2$ or $3$, excluding normalisers of orders $180$ and $120$.'
+- atom: grp.cosets.conjugates-of-subgroup-count
+  capability: apply
+  reason: The number of conjugates of $J$ is the index of its normaliser, hence $[A_6:J]=6$ once $J$ is self-normalising.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Point stabilisers along an orbit are conjugate, so the six stabilisers $H_i$ form one conjugacy class and $kK_1k^{-1}=K_m$ with $m=k(1)$.
+- atom: grp.sylow.order-60-sylow-numbers
+  capability: apply
+  reason: A simple group of order $60$ has no subgroup of index $2,3,4$, and its Sylow $5$-normaliser has order $10$.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The size of each orbit of $J$ on six points is the index of a point stabiliser in $J$.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The orbits partition the six points, so their sizes add up to $6$ and must be $5+1$ or $6$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Applied to a subgroup $L$ of order $10$ in $X\cong A_5$, it makes $n_5(L)$ divide $2$ and leaves $1$ modulo $5$ as the only possibility.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The unique subgroup $Q$ of order $5$ in $L$ is normal in $L$.
+- atom: grp.actions.transitive-is-coset-action
+  capability: apply
+  reason: The verification that $\sigma j=\theta(j)\sigma$ for all $j\in J$ is the coset-action argument for an isomorphism from a transitive action.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It identifies $A_5$ with the even permutations in $S_5$, so the odd permutations can be adjusted by $\tau$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: '$S_5$ is being allowed to act by conjugation on the six Sylow $5$-subgroups of $A_5$.'
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: The conjugation action gives the homomorphism $\Phi:S_5\to S_6$ whose restriction to $A_5$ has image $K$.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: It gives the sign of a cycle, so a $5$-cycle is even and the single interchange $(1\,2)$ is odd.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The parity theorem makes the three-pair exchange $\tau$ odd and makes $\tau\sigma$ even when $\sigma$ is odd.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]], [[tech.identify-by-a-faithful-action-and-order]], [[tech.act-by-conjugation-on-subgroups]],
     [[tech.orbit-sizes-divide-the-order]], [[tech.conjugate-by-relabelling]].'
   related_uses:
-  - The count of conjugates as an index is [[grp.sylow.counting]]; part (b) is Proof B of [[grp.sylow.simple-of-order-60]]
+  - The count of conjugates as an index is [[grp.sylow.counting]]; part (b) is the six-subgroups proof of [[grp.sylow.simple-of-order-60]]
     read in the other direction; transitive subgroups of index $n$ that fix no point are the subject of
     [[grp.permutations.false-index-n-subgroup-fixes-a-point]].

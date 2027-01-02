@@ -23,6 +23,31 @@ references:
 - grp.abelian.false-greedy-largest-orders
 - grp.homs.first-isomorphism
 - tech.identify-a-quotient-by-a-surjection
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The examples $C_4 \times C_2$ and the decomposition $A = \langle u \rangle \times X$ use direct products.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: In $C_4 \times C_2$, $\langle y \rangle$ is a direct factor with complement $\langle x \rangle$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The cyclic subgroups $\langle u \rangle$, $\langle x \rangle$ and $\langle y \rangle$ are used.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The comparisons $|y| = 2 < 4$ and $|xy| = 4 = |x|$ use element orders.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The projection $\pi(zg) = g$ is checked to be a homomorphism with kernel $\langle u \rangle$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem gives $X \cong A / \langle u \rangle$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient group $A / \langle u \rangle$ is the common isomorphism type of all complements.
+- atom: grp.homs.isomorphism-equivalence
+  capability: apply
+  reason: Since every complement is isomorphic to $A / \langle u \rangle$, the fact that being isomorphic is an equivalence relation gives any two complements isomorphic.
 annotations:
   technique_note:
   - '[[tech.identify-a-quotient-by-a-surjection]], in (b).'

@@ -36,6 +36,46 @@ references:
 - grp.series.jordan-holder
 - tech.take-a-maximal-normal-subgroup
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.series.composition-factors-of-products
+  capability: apply
+  reason: The product theorem combines the factors of the two direct factors into the factors $C_2$, $A_n$ and $C_2$ of $G$.
+- atom: grp.series.composition-factors-of-symmetric-groups
+  capability: apply
+  reason: The theorem gives the composition factors of the symmetric and alternating factors used throughout the count.
+- atom: grp.series.jordan-holder
+  capability: apply
+  reason: Jordan-Hölder forces a simple quotient $G/M$ to be one of the known composition factors, hence $C_2$ or $A_n$.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Because $M$ is maximal normal, the quotient $G/M$ is simple before Jordan-Hölder places it among the composition factors.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The subgroup $A$ is built from the alternating group $A_n$, and the index of $A_n$ in $S_n$ is used to infer $|M| = 4$.
+- atom: grp.cosets.disjoint-normals-commute
+  capability: apply
+  reason: The commutator of an element of $M$ and an element of $A$ lies in both normal subgroups, so triviality of their intersection forces it to be the identity.
+- atom: grp.cosets.centraliser-normal-in-normaliser
+  capability: apply
+  reason: Since $A_n$ is normal in $S_n$, its centraliser in $S_n$ is normal in $S_n$ by this theorem.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: The only normal subgroups of $S_n$ are $1$, $A_n$ and $S_n$, which leaves the centraliser of $A_n$ trivial.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: A subgroup $M$ of index $2$ contains every square, which starts the proof that $A$ lies in $M$.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: apply
+  reason: Every $3$-cycle is a square, and the $3$-cycles generate $A_n$, so an index-$2$ subgroup containing all squares contains $A_n$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: A group of order $4$ in which every square is the identity is $C_2 \times C_2$, which identifies the quotient $G/A$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem pulls the three subgroups of order $2$ of $G/A$ back to the three subgroups of index $2$ containing $A$.
+- atom: grp.series.counting-composition-series
+  capability: apply
+  reason: Part 1 sums the contributions over the maximal normal subgroups and yields $c(G) = 2 + 1 + 1 = 4$.
 annotations:
   technique_note:
   - '[[tech.trap-a-commutator-in-two-normal-subgroups]]; [[tech.take-a-maximal-normal-subgroup]].'

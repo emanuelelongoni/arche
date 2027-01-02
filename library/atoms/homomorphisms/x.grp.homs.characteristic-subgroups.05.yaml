@@ -20,3 +20,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The question counts subgroups of index $n$, so the definition of index is needed.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The assertion to be proved is that the intersection $M$ is characteristic, so that notion must be understood.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The proof starts with $f\in Aut(G)$ and later uses $f^{-1}$, so the automorphism group must be understood.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: read
+  reason: Step 1 uses that the image $f(L)$ of a subgroup under a homomorphism is a subgroup.

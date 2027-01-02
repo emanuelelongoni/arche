@@ -17,6 +17,22 @@ references:
 - grp.products.internal-semidirect-product
 - grp.products.normal-trivial-intersection-commute
 - grp.products.unique-representation-iff-trivial-intersection
+requires:
+- atom: grp.products.unique-representation-iff-trivial-intersection
+  capability: apply
+  reason: Step (4), that every element of $S_3$ is a product from $H$ and $K$ in exactly one way, is this proposition and needs no normality.
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: Step (5) would follow from this proposition if both subgroups were normal.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The subgroups of $S_3$ include $K$ as a subgroup that is not normal.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The values $(1\,2)(1\,2\,3) = (2\,3)$ and $(1\,2\,3)(1\,2) = (1\,3)$ are computed in cycle notation.
+- atom: grp.permutations.sn-nonabelian
+  capability: apply
+  reason: The conclusion is false because $S_3$ is not abelian.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the hypotheses that the cited result needs.

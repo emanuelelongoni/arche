@@ -18,6 +18,22 @@ source:
   first: 252
   last: 261
 references: []
+requires:
+- atom: grp.order.galois-connection
+  capability: read
+  reason: Every statement is about a pair of maps $(f, g)$ that satisfies the defining equivalence of a Galois connection, in either of its two forms.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The maps $f$ and $g$ are said to reverse order.
+- atom: grp.order.closure-operator
+  capability: read
+  reason: The composite $g \circ f$ is claimed to be a closure operator, and the correspondence is between its closed elements and those of $f \circ g$.
+- atom: grp.order.supremum
+  capability: read
+  reason: Statement 5 turns a supremum $\bigvee S$ into an infimum of the images.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: In the order-preserving form, $f$ and $g$ restrict to mutually inverse order isomorphisms.
 relations:
 - relation: illuminates
   target: grp.homs.correspondence

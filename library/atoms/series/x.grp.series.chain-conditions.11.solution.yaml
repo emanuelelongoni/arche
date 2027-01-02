@@ -24,6 +24,31 @@ references:
 - grp.series.composition-series-iff-chain-conditions
 - grp.series.order-from-factors
 - grp.series.refine-to-composition-series
+requires:
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: 'Part (a) uses part 2: a group with a subnormal series to $1$ is finite exactly when all its factors are finite.'
+- atom: grp.series.chief-series-exists
+  capability: apply
+  reason: Part (b) uses that every finite group has a chief series.
+- atom: grp.series.composition-series-iff-chain-conditions
+  capability: apply
+  reason: Parts (b) and (c) use its conclusions relating chief or composition series with Max-n, Min-n, Max-sn and Min-sn.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Parts (b) and (c) use that every normal subgroup is subnormal in the series sense.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Part (b) uses that in an abelian group every subgroup is normal.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: Part (b) uses that a simple abelian group has prime order.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Parts (b) and (c) compare Max-n with Max-sn and use that the normal conditions are weaker.
+- atom: grp.series.chain-conditions-closure
+  capability: apply
+  reason: Part (c) uses part 3 to pass Max-sn and Min-sn to $N$, and part 4 for their failure to pass to normal subgroups.
 annotations:
   technique_note:
   - None from the registry. Each part applies statements of this lesson and of the lesson on series directly.

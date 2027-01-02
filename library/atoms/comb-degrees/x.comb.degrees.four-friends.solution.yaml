@@ -1,0 +1,69 @@
+id: x.comb.degrees.four-friends.solution
+kind: solution
+cluster: comb-degrees
+status: draft
+title: One stranger for each vertex
+gist: With 18 vertices each vertex has exactly one stranger, and on the nine differences of strangers the matrix
+  would satisfy an equation without rational solutions.
+body: |-
+  *The idea*
+
+  Let $A$ be the matrix with the entry $1$ for neighbours and $0$ otherwise. The entry of $A^2$ at the place $(x,y)$ is the number of common neighbours of $x$ and $y$.
+
+  *The argument*
+
+  Let $n$ be the number of vertices, let $I$ be the unit matrix, and let $J$ be the matrix with all entries $1$.
+
+  *Step 1.* We have $n\ge17$, and for every vertex $x$ exactly $n-17$ vertices different from $x$ are neither neighbours of $x$ nor have a common neighbour with $x$. The vertex $x$ has $4$ neighbours, and each of them has $3$ further neighbours. These $12$ vertices are different from each other and from $x$ and its neighbours, because otherwise there would be a cycle of length $3$ or $4$.
+
+  *Step 2.* The case $n=17$ is impossible. Two different vertices that are not neighbours have exactly one common neighbour, and two neighbours have none. So $A^2+A-3I=J$. Let $W$ be the space of all rational vectors whose entries have the sum $0$. It has the dimension $16$. Since all degrees are $4$, $A$ maps $W$ to itself, and it maps the vector with all entries $1$ to $4$ times itself. On $W$ we have $A^2+A-3I=0$. The polynomial $\lambda^2+\lambda-3$ has the discriminant $13$ and no rational zeros. So the characteristic polynomial of $A$ on $W$ is its eighth power, and the trace of $A$ on $W$ is $-8$. The trace of $A$ is then $4-8=-4$. But all entries on the diagonal are $0$.
+
+  *Step 3.* The case $n=18$ is impossible. By the first step every vertex $x$ has exactly one *stranger* $x'$, a vertex different from $x$ that is no neighbour and has no common neighbour with $x$. The stranger of $x'$ is $x$. So the $18$ vertices fall into $9$ pairs of strangers. Let $P$ be the matrix that exchanges $x$ and $x'$ for each $x$. Then $A^2+A-3I=J-P$. Since $A$ commutes with $J$, it also commutes with $P$. So $A$ maps the space $U$ of the rational vectors $u$ with $Pu=-u$ to itself. This space consists of the vectors whose entries at $x$ and $x'$ are opposite, so it has the dimension $9$, and $Ju=0$ for $u\in U$. On $U$ we get $A^2+A-3I=I$, that is, $A^2+A-4I=0$. The polynomial $\lambda^2+\lambda-4$ has the discriminant $17$ and no rational zeros. So the characteristic polynomial of $A$ on $U$ is a power of it and has an even degree. But the degree is $9$. $\blacksquare$
+
+  *Remarks*
+
+  There is a graph with $19$ vertices of this kind, found by Robertson. It is not described here.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.degrees.four-friends
+requires:
+- atom: comb.graphs.moore
+  capability: apply
+  reason: It gives the bound 17.
+- atom: comb.graphs.graph
+  capability: apply
+  reason: Common neighbours are counted.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $n\ge17$, and for every vertex $x$ exactly $n-17$ vertices different from $x$ are neither neighbours
+    of $x$ nor have a common neighbour with $x$.
+  title: At least 17 vertices
+- id: s2
+  output: The case $n=17$ is impossible.
+  title: Not 17 vertices
+  after:
+  - s1
+- id: s3
+  output: The case $n=18$ is impossible.
+  title: Not 18 vertices
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/FourFriends.lean
+  declaration: Arche.Lessons.Next.N7Degrees.FourFriends.fourFriends
+  scope: 'The full statement for finite simple graphs with at least one vertex, by the three steps of the prose:
+    the count of exactly n-17 strangers, the trace for n=17, and the odd dimension 9 for n=18. The spaces W and
+    U are not formed as subspaces: A acts on them by its matrices in the bases e_y-e_o (y different from a fixed
+    vertex o) and e_y-e_{y''} (one y from each pair of strangers), and these matrices are shown to satisfy the two
+    quadratic equations. That the characteristic polynomial is a power of the irreducible quadratic polynomial is
+    proved for all such matrices, with the certified theorem on the minimal and the characteristic polynomial. The
+    remark on Robertson''s graph with 19 vertices is not formalised.'

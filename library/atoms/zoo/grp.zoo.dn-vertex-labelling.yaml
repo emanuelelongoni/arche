@@ -21,3 +21,13 @@ source:
   first: 179
   last: 193
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: It defines the symmetries and the numbering of the vertices.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Each symmetry is described by a permutation of the labels.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The rule from symmetries to permutations is a homomorphism.

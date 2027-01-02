@@ -237,3 +237,23 @@ def test_a_passing_refusal_is_tried_again_and_nothing_is_posted_twice(monkeypatc
     assert tries("error connecting to api.github.com", new) == 2
     assert tries("gh: Bad gateway (HTTP 502)", new) == 1  # it may have been posted
     assert tries("gh: Bad gateway (HTTP 502)", new, "PATCH") == 2
+
+
+def test_an_answer_that_is_still_the_same_costs_no_request(monkeypatch, tmp_path):
+    monkeypatch.setenv("ARCHE_GITHUB_CACHE", str(tmp_path / "kept"))
+    monkeypatch.delenv("ARCHE_GITHUB_STALE", raising=False)
+    monkeypatch.setattr(astra, "PAUSES", ())
+    calls, answers = [], [(0, 'HTTP/2.0 200 OK\r\nEtag: W/"1"\r\n\r\n[1]', ""), (1, "HTTP/2.0 304 Not Modified\r\n\r\n", "gh: HTTP 304"),
+                          (1, "", "gh: API rate limit exceeded (HTTP 403)"), (1, "", "gh: API rate limit exceeded (HTTP 403)")]
+
+    def run(args, **_):
+        calls.append(args)
+        return subprocess.CompletedProcess(args, *answers.pop(0))
+    monkeypatch.setattr(astra.subprocess, "run", run)
+    assert astra.gh("pulls?page=1") == [1]
+    assert astra.gh("pulls?page=1") == [1]
+    assert calls[1][-1] == 'If-None-Match: W/"1"'
+    with pytest.raises(RuntimeError):  # an old answer is not good enough to claim work with
+        astra.gh("pulls?page=1")
+    monkeypatch.setenv("ARCHE_GITHUB_STALE", "1")
+    assert astra.gh("pulls?page=1") == [1]

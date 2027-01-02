@@ -1,0 +1,30 @@
+id: fld.between.closed-steps
+kind: statement
+cluster: fld-between
+status: draft
+title: Finitely many steps above something closed
+gist: For any group of automorphisms of any field, what lies finitely many steps above a closed field or a closed
+  group is closed too, and the number of steps is the same on both sides.
+body: |-
+  Let $L$ be a field and let $G$ be any group of automorphisms of $L$, finite or not. For a subgroup $H$ of $G$ let $H^*=L^H$. For a subfield $M$ of $L$ let $M^*$ be the group of all $\sigma\in G$ that fix each element of $M$. Call $M$ *closed* if $M^{**}=M$, and $H$ closed if $H^{**}=H$.
+
+  (a) If $M\subseteq M'$ are subfields and $[M':M]=n$ is finite, then $[M^*:M'^*]\le n$. If moreover $M$ is closed, then $M'$ is closed and $[M^*:M'^*]=n$.
+
+  (b) If $H\subseteq H'$ are subgroups and $[H':H]=n$ is finite, then $[H^*:H'^*]\le n$. If moreover $H$ is closed, then $H'$ is closed and $[H^*:H'^*]=n$.
+
+  (c) Every finite subgroup $H$ of $G$ is closed, and $[L:L^H]=|H|$. Every field $M$ with $L^G\subseteq M\subseteq L$ and finite degree over $L^G$ is closed.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.galois-closure
+  capability: read
+  reason: Going over twice and back changes nothing, whatever the group and the field.
+relations:
+- relation: generalises
+  target: fld.galois.artin
+  reason: The trivial group is closed, so every finite group is, and the degree is its order.
+- relation: generalises
+  target: fld.galois.correspondence
+  reason: For a finite Galois extension all fields in between and all subgroups are closed.

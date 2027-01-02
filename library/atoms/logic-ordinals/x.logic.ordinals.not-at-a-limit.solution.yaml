@@ -1,0 +1,51 @@
+id: x.logic.ordinals.not-at-a-limit.solution
+kind: solution
+cluster: logic-ordinals
+status: draft
+title: Nested sets keep a point if they cannot run away
+gist: Shrinking non-empty closed bounded sets have a common point, and an infinite closed bounded set has a point
+  that is not isolated.
+body: |-
+  *The argument*
+
+  *Step 1.* The least $\alpha$ with $F_\alpha=\varnothing$ is not a limit ordinal. Suppose that it is. Let $F\subseteq[a,b]$. By [[logic.ordinals.erasing-ends]] (a) the complements of the sets $F_\beta$ with $\beta<\alpha$ are open. No number lies in all $F_\beta$, so these complements cover $[a,b]$. By [[ana.line.heine-borel]] finitely many of them are enough. The sets $F_\beta$ shrink, so one of these complements contains the others. So $[a,b]$ is contained in the complement of some $F_\beta\subseteq[a,b]$ with $\beta<\alpha$, and $F_\beta$ is empty, against the choice of $\alpha$. As $F\ne\varnothing$, also $\alpha\ne0$. So $\alpha=\beta+1$.
+
+  *Step 2.* The set $F_\beta$ is finite. All its points are isolated. So for each point there is an open interval that contains no other point of $F_\beta$. These intervals and the complement of $F_\beta$, which is open, cover $[a,b]$, and finitely many of these sets are enough. The complement contains no point of $F_\beta$, and each interval contains one.
+
+  *Step 3.* For (b) let $S_k$ be the set of all sums of at most $k$ unit fractions, and let $F$ consist of the numbers $2k+\frac sk$ with $k\ge1$ and $s\in S_k$. The part for $k$ is a copy of $S_k$ between $2k$ and $2k+1$. By [[logic.ordinals.eg-rounds]] $S_k$ is closed. Different parts have at least the distance $1$. So $F$ is closed, and the parts do not influence each other. By the same example the part for $k$ is empty after $k+1$ rounds and not after $k$. So after $n$ rounds something is left of the parts with $k\ge n$, and after all finite rounds nothing. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.ordinals.not-at-a-limit
+requires:
+- atom: logic.ordinals.erasing-ends
+  capability: apply
+  reason: All these sets are closed.
+- atom: ana.line.heine-borel
+  capability: apply
+  reason: Coverings of closed bounded intervals by open sets.
+- atom: logic.ordinals.eg-rounds
+  capability: apply
+  reason: A set that needs k plus one rounds.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The least $\alpha$ with $F_\alpha=\varnothing$ is not a limit ordinal.
+  title: Not at a limit
+- id: s2
+  output: The set $F_\beta$ is finite.
+  title: Finitely many points
+- id: s3
+  output: For (b) let $S_k$ be the set of all sums of at most $k$ unit fractions, and let $F$ consist of the numbers
+    $2k+\frac sk$ with $k\ge1$ and $s\in S_k$.
+  title: Far apart
+lean:
+  path: lean/Arche/Lessons/Next/N8Ordinals/NotAtALimit.lean
+  declaration: Arche.Lessons.Next.N8Ordinals.NotAtALimit.not_at_a_limit
+  scope: Both parts, by the three steps of the prose. In (a) finitely many of the open sets cover an interval [a,
+    b] that contains F, as in the theorem of Heine and Borel (Mathlib's version is used for the cited theorem);
+    in Step 2 the complement of F_β is one of these sets. In (b) F is the set of the numbers 2k + s/k with k ≥ 1
+    and s in S_k; that S_k is closed and how the rounds act on it is taken from the certificate of logic.ordinals.eg-rounds.

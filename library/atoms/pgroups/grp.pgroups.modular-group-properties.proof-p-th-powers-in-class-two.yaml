@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof A of the properties of the modular group: commutators are central.**
+  **Proof of the properties of the modular group: commutators are central.**
 
   *Idea.* The commutator $[y, x] = w$ is central of order $p$, so the formula for $(uv)^p$ in a group with central commutators applies, and its correction term $w^{ab \cdot p(p-1)/2}$ disappears when $p$ is odd.
 
@@ -24,17 +24,17 @@ source:
   last: 405
 cited_uses:
 - atom: grp.foundations.order-of-power
-  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (part 6), [[grp.pgroups.class-two-identities]],
-    [[grp.products.internal-direct-product]], [[grp.foundations.order-of-power]].'
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (part 6), [[grp.pgroups.class-two-identities]], [[grp.products.internal-direct-product]],
+    [[grp.foundations.order-of-power]].'
 - atom: grp.pgroups.class-two-identities
-  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (part 6), [[grp.pgroups.class-two-identities]],
-    [[grp.products.internal-direct-product]], [[grp.foundations.order-of-power]].'
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (part 6), [[grp.pgroups.class-two-identities]], [[grp.products.internal-direct-product]],
+    [[grp.foundations.order-of-power]].'
 - atom: grp.pgroups.cyclic-index-p-normal-form
-  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (part 6), [[grp.pgroups.class-two-identities]],
-    [[grp.products.internal-direct-product]], [[grp.foundations.order-of-power]].'
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (part 6), [[grp.pgroups.class-two-identities]], [[grp.products.internal-direct-product]],
+    [[grp.foundations.order-of-power]].'
 - atom: grp.products.internal-direct-product
-  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (part 6), [[grp.pgroups.class-two-identities]],
-    [[grp.products.internal-direct-product]], [[grp.foundations.order-of-power]].'
+  citation: '[[grp.pgroups.cyclic-index-p-normal-form]] (part 6), [[grp.pgroups.class-two-identities]], [[grp.products.internal-direct-product]],
+    [[grp.foundations.order-of-power]].'
 proves: grp.pgroups.modular-group-properties
 scope_review: reconciled
 references:
@@ -60,5 +60,13 @@ requires:
   reason: The order of the p-th power determines the order of the element when that power is nontrivial.
 - atom: grp.products.internal-direct-product
   capability: apply
-  reason: The elements killed by p form the product of two commuting cyclic groups of order p with trivial
-    intersection.
+  reason: The elements killed by p form the product of two commuting cyclic groups of order p with trivial intersection.
+lean:
+  path: lean/Arche/Lessons/PGroups/ModularGroupProperties.lean
+  declaration: Arche.Lessons.PGroups.ModularGroupProperties.p_th_powers_in_class_two
+  scope: 'All four parts, with n at least 3 and at least 4 for p = 2, for every group of order p^n with a pair (x,
+    y) such that x has order p^(n-1), y is not a power of x, yxy^-1 = x^(1+p^(n-2)) and y^p = 1; a companion theorem
+    shows that such a group exists. The route is that of the prose: the centre and the derived subgroup from the
+    normal-form theorem, the p-th powers from the identities for central commutators, then the solutions of g^p
+    = e, the bijection that preserves orders, and the count in C_(p^(n-1)) x C_p. The closing remark on why n =
+    3 is excluded for p = 2 is not formalised.'

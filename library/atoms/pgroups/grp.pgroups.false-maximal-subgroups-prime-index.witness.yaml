@@ -5,7 +5,7 @@ status: draft
 body: |-
   A subgroup $C = \langle (1\,2\,3) \rangle$ of order $3$ in $A_4$ is maximal of index $4$: a subgroup strictly containing it has order $6$ or $12$, and $A_4$ has no subgroup of order $6$ ([[grp.pgroups.false-converse-of-lagrange]]). No group of order less than $12$ is a witness: the script checks all nineteen groups of those orders. The example $S_3$ in $S_4$ above is a second witness.
 
-  *Where the argument fails.* In Proof A of [[grp.pgroups.maximal-subgroups]], $M$ is normal, so the subgroups between $M$ and $G$ are those of $G/M$, and a non-trivial $p$-group with only two subgroups has order $p$. In $A_4$ the subgroup $C$ is not normal, there is no quotient $A_4/C$, and the index is not controlled.
+  *Where the argument fails.* In the normaliser proof of [[grp.pgroups.maximal-subgroups]], $M$ is normal, so the subgroups between $M$ and $G$ are those of $G/M$, and a non-trivial $p$-group with only two subgroups has order $p$. In $A_4$ the subgroup $C$ is not normal, there is no quotient $A_4/C$, and the index is not controlled.
 source:
   path: lessons/groups/pgroups/05-normalisers-grow.md
   first: 409
@@ -14,3 +14,19 @@ refutes: grp.pgroups.false-maximal-subgroups-prime-index
 references:
 - grp.pgroups.false-converse-of-lagrange
 - grp.pgroups.maximal-subgroups
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The subgroup $C$ sits inside $A_4$ and has order $3$, so you need the definition and order of $A_4$ to get index $4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem turns containment of $C$ into the possibilities $6$ or $12$ for the order of a strictly larger subgroup of $A_4$.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: The fact that $A_4$ has no subgroup of order $6$ rules out the only proper order that could occur between $C$ and $A_4$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Once the subgroup of order $6$ is excluded, $C$ is maximal by the definition that no subgroup lies strictly between it and $A_4$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The counterexample is made by reading the index of $C$ in $A_4$ as $4$, which is not prime.

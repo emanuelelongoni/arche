@@ -19,3 +19,22 @@ source:
 references:
 - grp.sylow.normal-iff-unique
 - grp.sylow.normaliser-self-normalising
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: It says what it means for $P$ to be a Sylow $p$-subgroup of $G$, and hence also of its subgroup $M$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The groups $N_G(P)$ and $N_G(M)$ are normalisers of subgroups, and the equality $N_G(M)=M$ is what has to be shown.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: With $P$ normal in $N_G(M)$, the criterion gives $N_G(M)\le N_G(P)=M$; it also shows that $M$ is normal in $N_G(M)$, and every subgroup is contained in its normaliser.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Since $P$ is normal in $M$, this says that $P$ is the only Sylow $p$-subgroup of $M$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Being the only subgroup of $M$ of its order, $P$ is characteristic in $M$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: In the ambient group $N_G(M)$, where $M$ is normal, this carries characteristicity of $P$ in $M$ to normality of $P$.

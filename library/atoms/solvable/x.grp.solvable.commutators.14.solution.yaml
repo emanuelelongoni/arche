@@ -30,11 +30,36 @@ references:
 - grp.solvable.commutator-trivial-iff-commute
 - tech.compute-with-central-commutators
 - tech.translate-into-commutator-language
+requires:
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The second product rule gives $[x,yw]=[x,y](y[x,w]y^{-1})$, and $[y,x]=[x,y]^{-1}$ is also used.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Because $[x,w]$ is central, $y[x,w]y^{-1}=[x,w]$, which makes $\varphi_x$ multiplicative.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The kernel found in part (a) is identified with the centraliser $C_G(x)$.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: It identifies the condition $[x,y]=e$ with the elements $y$ that commute with $x$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The equalities $\varphi_x(yw)=\varphi_x(y)\varphi_x(w)$ verify that $\varphi_x$ is a homomorphism.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: It is used to know that the image $I$ is a subgroup, so it is closed under inverses and Lagrange applies to it.
+- atom: grp.cosets.conjugate
+  capability: apply
+  reason: Part (b) computes the conjugate $yxy^{-1}$ and identifies the resulting set as the conjugacy class of $x$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It forces $|I|$ to divide $|Z(G)|$ once $I$ is known to be a subgroup of the centre.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]], [[tech.translate-into-commutator-language]].'
   related_uses:
-  - The homomorphism $\varphi_x$ is Proof B of [[grp.solvable.central-commutator-powers]] with every commutator
+  - The homomorphism $\varphi_x$ is the homomorphism proof of [[grp.solvable.central-commutator-powers]] with every commutator
     central, so that it is defined on the whole group. The class equation [[grp.actions.class-equation]]
     uses the same class sizes, and groups whose commutators are central are the groups of class at most
     $2$ of [[grp.nilpotent.nilpotent-group]].

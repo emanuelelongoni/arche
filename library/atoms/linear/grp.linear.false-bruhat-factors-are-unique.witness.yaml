@@ -13,3 +13,17 @@ source:
 refutes: grp.linear.false-bruhat-factors-are-unique
 references:
 - grp.linear.bruhat-normal-form
+requires:
+- atom: grp.linear.bruhat-gl2
+  capability: read
+  reason: In $GL_2(\mathbb{F}_3)$ this gives $w = P_{s_1}$ as the swap permutation matrix, which the displayed equality uses.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: This identifies the diagonal matrices $\mathrm{diag}(1, 2)$ and $\mathrm{diag}(2, 1)$ as elements of $B$.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B6.lean
+  declaration: Arche.Lessons.Sol.L4.B6.bruhat_factors_not_unique
+  scope: 'The two factorisations of the swap matrix in GL2(F3), the factorisations b I (b^-1 g) for w = e, and for
+    every n, field and w: the change of factors by c in B meeting wBw^-1, the diagonal matrices lie in that intersection,
+    and the number of pairs (b,b'') giving g equals the size of that intersection. The determination of w, uniqueness
+    with the left factor in U_w and the formula (q-1)^n q^(N0-l(w)) are left out.'

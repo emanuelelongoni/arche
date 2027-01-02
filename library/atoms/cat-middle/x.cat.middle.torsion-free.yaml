@@ -1,0 +1,28 @@
+id: x.cat.middle.torsion-free
+kind: problem
+cluster: cat-middle
+status: draft
+title: Groups in which only zero has finite order
+gist: Compute kernels, cokernels and middle arrows in a category that is almost abelian.
+body: |-
+  Let $\mathcal T$ be the category of the abelian groups in which only $0$ has finite order.
+
+  (a) Let $f:\mathbb Z^2\to\mathbb Z^2$ be $f(a,b)=(2a,0)$. Find the kernel, the cokernel, $q$, $m$ and the middle arrow of $f$ in $\mathcal T$.
+
+  (b) For a homomorphism $f:A\to B$ in $\mathcal T$ show that the middle arrow is an isomorphism if and only if in $B/f(A)$ only $0$ has finite order.
+
+  (c) Show that every middle arrow in $\mathcal T$ has the kernel $0$ and the cokernel $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.middle.abelian
+  capability: apply
+  reason: The notation is that of the theorem.
+- atom: cat.abelian.false-additive
+  capability: read
+  reason: Its witness describes the kernels and cokernels of this category.
+cue: named
+difficulty:
+- coordination

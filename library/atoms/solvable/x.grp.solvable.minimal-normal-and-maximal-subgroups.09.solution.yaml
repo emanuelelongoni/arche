@@ -36,6 +36,34 @@ references:
 - tech.apply-dedekind-modular-law
 - tech.supplement-a-maximal-subgroup
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Since $G$ is finite and non-trivial, it supplies a non-trivial minimal normal subgroup $N$.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: Every minimal normal subgroup of the finite solvable group is elementary abelian, which gives the abelianness of $N$ used later.
+- atom: grp.solvable.maximal-subgroup-complements-minimal-normal
+  capability: apply
+  reason: Because the maximal subgroup $M$ contains no non-trivial normal subgroup, this theorem gives $G=MN$ and $M \cap N=1$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The notation $C_G(N)$ and the statement that $N$ lies in it because $N$ is abelian depend on the definition of a centraliser.
+- atom: grp.cosets.centraliser-of-conjugate
+  capability: apply
+  reason: This identifies the conjugate of $C_G(N)$ with the centraliser of the conjugate of $N$, showing that $C_G(N)$ is normal.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: Dedekind's law turns the intersection of $C$ with the product $NM$ into the product with $C \cap M$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The commutator of an element of $N$ and an element of the second minimal normal subgroup is what is shown to lie in their intersection.
+- atom: grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+  capability: apply
+  reason: It gives $C_{S_4}(V_4)=V_4$ and states that $V_4$ is the only minimal normal subgroup of $S_4$.
+- atom: grp.solvable.pair-v4-in-s4-and-c7-in-affine-group
+  capability: apply
+  reason: For the point stabiliser in $S_4$, it supplies $S_3 \cap V_4=1$ and $S_3V_4=S_4$.
 annotations:
   technique_note:
   - '[[tech.supplement-a-maximal-subgroup]], [[tech.apply-dedekind-modular-law]], [[tech.trap-a-commutator-in-two-normal-subgroups]].'

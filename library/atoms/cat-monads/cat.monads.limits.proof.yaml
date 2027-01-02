@@ -19,6 +19,16 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: cat.adjunction.monad
+  capability: apply
+  reason: The structure maps $a_j$ and the laws $\ell\eta_L=1$, $\ell\mu_L=\ell T(\ell)$ and $a_jT(f_j)=f_jb$ come from the monad and its algebras.
+- atom: cat.limits.limit
+  capability: apply
+  reason: The universal property of the limit $(L,\lambda_j)$ gives the unique $\ell$ and the unique $f:B\to L$ with the required compositions.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Naturality of $\eta$ gives $T(\lambda_j)\eta_L=\eta_{A_j}\lambda_j$, which is used when the unit law is checked after composing with $\lambda_j$.
 proves: cat.monads.limits
 parts:
 - id: idea

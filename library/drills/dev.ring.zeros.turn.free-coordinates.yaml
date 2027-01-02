@@ -1,0 +1,339 @@
+owner: dev.ring.zeros.turn.free-coordinates
+piles:
+- name: turning
+  title: Make it monic
+  show: 2
+  place: before "One equation after the other"
+  note: '*Only the top terms count.*'
+  items:
+  - id: dev.ring.zeros.turn.free-coordinates/coefficient-after-turn
+    marks:
+      purpose: top-form-value
+      capability: apply
+      about:
+      - ring.comm.normalisation-linear
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: All terms bring the highest power.
+    form: numbers
+    question: Put $x=u+z$, $y=v+z$. What is the coefficient of the highest power of $z$?
+    rows:
+    - $xyz+x=1$
+    - $x^2+y^2-3z^2+z=0$
+    - $xy-2yz+x=5$
+    answer:
+    - 1
+    - -1
+    - -1
+    explanation: 'Insert $(1,1,1)$ into the terms of highest degree: $1$, then $1+1-3$, then $1-2$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.turn.free-coordinates/bad-turn
+    marks:
+      purpose: recognise-bad-direction
+      capability: apply
+      about:
+      - ring.comm.normalisation-linear
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: The direction $(1,1,1)$ is always good.
+    form: choice
+    many: true
+    question: For which equations is the direction $(1,1,1)$ bad?
+    options:
+    - $x^2-yz=1$
+    - $xy+z^2=1$
+    - $(x-y)(y-z)=x$
+    - $xyz=0$
+    notes:
+    - ''
+    - The value is $2$.
+    - ''
+    - The value is $1$.
+    answer:
+    - 0
+    - 2
+    explanation: Bad means that the top terms are $0$ at $(1,1,1)$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.turn.free-coordinates/why-infinite
+    marks:
+      purpose: where-infinite-is-used
+      capability: explain
+      about:
+      - ring.comm.false-linear
+      needs: []
+      world: any field
+      load: 2
+      belief: A polynomial that is not $0$ has a value other than $0$ at some point, over every field.
+    form: choice
+    question: Where does the proof that there is a good direction use that $K$ is infinite?
+    options:
+    - A polynomial other than $0$ could be $0$ at all points of $K^{n-1}$, if $K$ is finite.
+    - Over a finite field there are no polynomials of high degree.
+    - A finite field is not algebraically closed.
+    notes:
+    - ''
+    - There are.
+    - The proof does not need roots.
+    answer: 0
+    explanation: For example $X^2+X$ is $0$ at both elements of $\mathbb F_2$.
+    lean:
+      scope: To be written.
+      status: open
+- name: rounds
+  title: How many are free?
+  show: 2
+  place: before "Too few directions"
+  note: '*Find free elements, perhaps none, and check that everything is integral over them.*'
+  items:
+  - id: dev.ring.zeros.turn.free-coordinates/count-free
+    marks:
+      purpose: dimension-by-normalisation
+      capability: apply
+      about:
+      - ring.comm.normalisation
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: The number of free coordinates is the number of unknowns.
+    form: numbers
+    question: How many free elements $d$ does one get for this system?
+    rows:
+    - $x^2+y^2+z^2=1$
+    - $x^2=y$, $x^3=z$
+    - $x^2=1$, $y^2=x$
+    - $xy=0$ in three unknowns $x,y,z$
+    answer:
+    - 2
+    - 1
+    - 0
+    - 2
+    explanation: In the first system $x,y$ are free. In the second one $x$ is free and gives the others. In the third there
+      are four solutions. In the last one $x-y$ and $z$ are free.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.turn.free-coordinates/good-free-element
+    marks:
+      purpose: choose-free-element
+      capability: apply
+      about:
+      - ring.comm.normalisation
+      needs: []
+      world: any field
+      load: 3
+      belief: Every element that takes all values will do.
+    form: choice
+    many: true
+    question: For which $y_1$ is the ring $K[x,y]$ with $xy=0$ integral over $K[y_1]$?
+    options:
+    - $x+y$
+    - $x$
+    - $x-y$
+    - $x^2+y^2$
+    notes:
+    - ''
+    - For $x=0$ a monic equation for $y$ over $K[x]$ would give one for the variable $y$ in $K[y]$ with coefficients in $K$. There is none.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: $X(X-(x+y))$ has the roots $x$ and $y$, because of $xy=0$. For the last one $x^3=x(x^2+y^2)$, and the same
+      for $y$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.turn.free-coordinates/integral-in-steps
+    marks:
+      purpose: integral-over-integral
+      capability: explain
+      about:
+      - ring.comm.integral-closure
+      needs: []
+      world: any field
+      load: 2
+      belief: Integral is not passed on.
+    form: fault
+    question: In a commutative ring that contains the field $K$, let the first two lines be given. Which is the first of the other lines that
+      does not follow?
+    lines:
+    - $x$ is integral over $K[u]$.
+    - $y$ is integral over $K[u,x]$.
+    - So $y$ is integral over $K[u]$.
+    - So $u$ is integral over $K$.
+    answer: 3
+    explanation: The third line is right, integral over integral is integral. About $u$ nothing is said, and it can be free. For example
+      take $x=y=0$ in the ring of polynomials $K[u]$.
+    lean:
+      scope: To be written.
+      status: open
+- name: digits
+  title: Digits
+  show: 2
+  place: before "No complex curve fits into a box"
+  note: '*With $x=u+y^e$ the highest power of $y$ from $x^iy^j$ has the exponent $ei+j$.*'
+  items:
+  - id: dev.ring.zeros.turn.free-coordinates/weights-of-terms
+    marks:
+      purpose: weights
+      capability: apply
+      about:
+      - ring.comm.normalisation
+      needs: []
+      world: any field
+      load: 1
+      belief: The weight is the degree.
+    form: numbers
+    question: Put $x=u+y^5$. What is the highest power of $y$ that this term brings?
+    rows:
+    - $x^2y^3$
+    - $x^3$
+    - $xy^4$
+    - $y^2$
+    answer:
+    - 13
+    - 15
+    - 9
+    - 2
+    explanation: $5i+j$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.turn.free-coordinates/exponent-large-enough
+    marks:
+      purpose: large-enough
+      capability: apply
+      about:
+      - ring.comm.normalisation
+      needs: []
+      world: any field
+      load: 3
+      belief: One needs $e$ larger than the degree.
+    form: choice
+    many: true
+    question: Put $x=u+y^e$ in each of the three terms of $x^2y+xy^4+y^5$, and take the highest exponent of $y$ in each, before adding. For which
+      $e$ is the largest of these three exponents reached by only one term?
+    options:
+    - $e=1$
+    - $e=2$
+    - $e=3$
+    - $e=4$
+    notes:
+    - $3,5,5$.
+    - ''
+    - $7,7,5$.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: The exponents are $2e+1$, $e+4$ and $5$. For $e=2$ they are $5,6,5$. For $e=4$ they are $9,8,5$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.turn.free-coordinates/two-elements
+    marks:
+      purpose: finite-field-direction
+      capability: apply
+      about:
+      - ring.comm.false-linear
+      needs: []
+      world: finite fields
+      load: 2
+      belief: Over a finite field there is always a good direction.
+    form: yesno
+    question: Is there a direction over $\mathbb F_3$, the field with three elements, in which $x^3y-xy^3$ is not $0$?
+    answer: false
+    explanation: $a^3=a$ for every $a$ in this field. So $a^3b-ab^3=ab-ab=0$.
+    lean:
+      scope: To be written.
+      status: open
+- name: box
+  title: In a box?
+  show: 2
+  place: before "What to take with you"
+  note: '*The set of all complex solutions is finite or unbounded.*'
+  items:
+  - id: dev.ring.zeros.turn.free-coordinates/which-bounded
+    marks:
+      purpose: bounded-complex-sets
+      capability: apply
+      about:
+      - ring.zeros.unbounded
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: A set of complex solutions can be bounded and infinite.
+    form: choice
+    many: true
+    question: Which complex solution sets are bounded?
+    options:
+    - $x^2+y^2=1$
+    - $x^2=2$, $y^3=x$
+    - $x^2+y^2=0$, $x+y=2$
+    - $xy=1$
+    notes:
+    - It is infinite.
+    - ''
+    - ''
+    - $x$ can be as large as one likes.
+    answer:
+    - 1
+    - 2
+    explanation: 'The third system: $y=2-x$ gives $2x^2-4x+4=0$, so there are two points.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/EasyPieces/BoundedZeroSets.lean
+      declaration: Arche.Lessons.EasyPieces.BoundedZeroSets.main
+      scope: "The four sets of complex solutions: the first and the last are unbounded, the second is bounded, and the third consists of the two points (1+i,1-i) and (1-i,1+i)."
+  - id: dev.ring.zeros.turn.free-coordinates/real-argument
+    marks:
+      purpose: where-complex-is-used
+      capability: explain
+      about:
+      - ring.zeros.unbounded
+      needs: []
+      world: real numbers
+      load: 3
+      belief: The proof works over the real numbers too.
+    form: fault
+    question: Somebody wants to show that the real circle is unbounded. Which is the first line that is wrong?
+    lines:
+    - $y$ is integral over $\mathbb R[x]$, for $y^2+x^2-1=0$.
+    - $x$ satisfies no polynomial equation on the circle.
+    - So over every real $x$ lies a real point of the circle.
+    - So the circle is unbounded.
+    answer: 2
+    explanation: Over $x=2$ lie the points $(2,\pm i\sqrt3)$. They are not real.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.turn.free-coordinates/large-point
+    marks:
+      purpose: find-far-point
+      capability: apply
+      about:
+      - ring.zeros.unbounded
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: On the complex circle $|x|$ is at most $1$.
+    form: numbers
+    question: On $x^2+y^2=1$ take $x=\frac12\left(t+\frac1t\right)$ and $y=\frac1{2i}\left(t-\frac1t\right)$ with $t=2$. What
+      are $4x$ and $16y^2$?
+    rows:
+    - $4x$
+    - $16y^2$
+    answer:
+    - 5
+    - -9
+    explanation: $x=\frac54$ and $y^2=1-\frac{25}{16}=-\frac9{16}$.
+    lean:
+      scope: To be written.
+      status: open

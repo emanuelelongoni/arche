@@ -1,0 +1,29 @@
+id: ana.ends.green
+kind: statement
+cluster: ana-ends
+status: draft
+title: One push, seen everywhere
+gist: If nothing can stand by itself, every load is answered by one kernel, and the kernel is symmetric.
+body: |-
+  (Green) Let $L$ and a condition at each end be as in [[ana.ends.problem]]. Suppose that $0$ is the only admissible function with $Lu=0$.
+
+  Let $u_1\ne0$ be a real solution of $Lu=0$ that satisfies the condition at $a$, and $u_2\ne0$ one that satisfies the condition at $b$. Then $c=p\,(u_1'u_2-u_1u_2')$ is a constant and not $0$. Let
+  $$G(x,s)=\begin{cases}\frac1c\,u_1(x)\,u_2(s)&\text{for }x\le s,\\[2pt]\frac1c\,u_1(s)\,u_2(x)&\text{for }s\le x.\end{cases}$$
+
+  (a) For every continuous $f$ on $[a,b]$ there is exactly one admissible $u$ with $Lu=f$, namely
+  $$u(x)=\int_a^bG(x,s)f(s)\,ds.$$
+
+  (b) $G$ is continuous on $[a,b]\times[a,b]$, and $G(x,s)=G(s,x)$. It does not depend on the choice of $u_1$ and $u_2$.
+
+  The function $G$ is called *Green's function* of the problem. For $-u''=f$ on $[0,1]$ with held ends one may take $u_1=x$ and $u_2=1-x$. Then $c=1$, and $G$ is the kernel in [[ana.ode.boundary]].
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ends.problem
+  capability: read
+  reason: Know admissible functions.
+- atom: ana.ode.boundary
+  capability: read
+  reason: Have seen the kernel of an even string.

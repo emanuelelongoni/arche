@@ -3,7 +3,9 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof B that $[\gamma_i, \gamma_j] \le \gamma_{i+j}$: a homomorphism that is constant on conjugacy classes.**
+  **Proof that $[\gamma_i, \gamma_j] \le \gamma_{i+j}$: a homomorphism that is constant on conjugacy classes.**
+
+  *Conventions.* Here $[a,b]=a^{-1}b^{-1}ab$ and $a^g=g^{-1}ag$. The rules used are (C2) $[ab,c]=[a,c]^b\,[b,c]$; (C3) $[a,bc]=[a,c]\,[a,b]^c$; (C4) $a^b=a\,[a,b]$; (C5) $[a,b]^g=[a^g,b^g]$.
 
   *Idea.* Fix $b \in \gamma_j$. Modulo $\gamma_{i+j+1}$ the map $a \mapsto [a, b]$ on $\gamma_i$ is a homomorphism into an abelian group, and it takes the same value on $a$ and on every conjugate $a^g$. Such a map sends $a^{-1} a^g = [a, g]$ to the identity, and the elements $[a, g]$ generate $\gamma_{i+1}$.
 
@@ -49,8 +51,8 @@ annotations:
   uses_note:
   - '[[grp.solvable.commutator]], [[grp.nilpotent.lower-central-series]], [[grp.foundations.generated-subgroup]].'
   packaging:
-  - 'Induction on $i$, with the statement quantified over all $j$ so that the step may use the index $j
-    + 1$. Technique: [[tech.commutator-map-is-a-homomorphism]], [[tech.check-on-generators]].'
+  - 'Induction on $i$, with the statement quantified over all $j$ so that the step may use the index $j + 1$. Technique:
+    [[tech.commutator-map-is-a-homomorphism]], [[tech.check-on-generators]].'
 requires:
 - atom: grp.nilpotent.lower-central-series-properties
   capability: apply
@@ -61,3 +63,10 @@ requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: A homomorphism killing all the displayed generators kills the next lower term.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/CommutatorsOfSeriesTerms.lean
+  declaration: Arche.Lessons.Nilpotent.CommutatorsOfSeriesTerms.commutatorMapConstantOnClasses
+  scope: 'The inclusion for every group and all i, j at least 1, by induction on i for all j at once: the map sending
+    a to the coset of [a,b] is built as a homomorphism, shown constant on conjugacy classes and so trivial on the
+    generators [a,g] of the next term. Its target is written as the whole quotient G modulo the term of index i+j+1
+    instead of the abelian subgroup Q. That equality can fail is not included.'

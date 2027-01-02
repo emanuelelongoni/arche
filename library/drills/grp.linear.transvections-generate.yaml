@@ -1,0 +1,144 @@
+owner: grp.linear.transvections-generate
+piles:
+- name: reach
+  title: A product of shears, or not?
+  show: 2
+  note: '*Only the determinant counts.* It does not matter how complicated the matrix looks.'
+  items:
+  - id: grp.linear.transvections-generate/which-maps
+    marks: {purpose: slides-keep-the-determinant, capability: recognise, about: [grp.linear.transvections-generate], needs: [], world: the real plane, load: 1,
+      belief: A map that keeps lengths cannot be made of shears.}
+    form: choice
+    many: true
+    question: Which maps of the real plane are products of shears along the two axes?
+    options:
+    - the turn by $90$ degrees
+    - the reflection in the line $x = y$
+    - $(x, y) \mapsto (3x,\ \frac{y}{3})$
+    - $(x, y) \mapsto (2x,\ 2y)$
+    - $(x, y) \mapsto (-x,\ -y)$
+    notes:
+    - ''
+    - Which way round does it turn a triangle?
+    - ''
+    - What happens to areas?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The determinants are $1, -1, 1, 4, 1$. Those with determinant $1$ are products of shears.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.linear.transvections-generate/number-of-columns
+    marks: {purpose: slides-keep-the-determinant, capability: apply, about: [grp.linear.transvections-generate], needs: [], world: the field with three
+        elements, load: 2}
+    form: choice
+    question: You begin with the identity matrix of size two modulo $3$ and add multiples of one column to the other, as often as you like. How many different
+      matrices can you get?
+    options:
+    - $24$
+    - $48$
+    - $9$
+    - $12$
+    notes:
+    - ''
+    - The moves do not change the determinant. Which values does it have in all invertible matrices?
+    - These are the products $E(a)E'(b)$.
+    - Which determinants are possible modulo $3$?
+    answer: 0
+    explanation: One gets exactly the matrices of determinant $1$. There are $48$ invertible matrices, and half of them have the determinant $1$, the other
+      half $2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.linear.transvections-generate/rounded-once
+    marks: {purpose: check-each-step, capability: explain, about: [grp.linear.transvections-generate], needs: [], world: points with whole coordinates,
+      load: 2, belief: 'Rounding destroys information, so a rounded map cannot be undone.'}
+    form: choice
+    question: Every point $(x, y)$ with whole coordinates is moved to $(x + r,\ y)$, where $r$ is $\frac{y}{3}$ rounded to the nearest whole number. Why
+      does no point get two others on top of it?
+    options:
+    - All points of one row are shifted by the same whole number.
+    - The shear has determinant $1$.
+    - Rounding changes each number by at most $\frac12$.
+    - 'It is not true: some places are hit twice.'
+    notes:
+    - ''
+    - The turn by $30$ degrees has it, too. Yet if one rounds each point there, holes appear.
+    - This is also so if one rounds after a turn.
+    - Look at one row.
+    answer: 0
+    explanation: The amount $r$ depends only on the row. So each row is shifted as a whole, and different points stay different. The determinant alone is
+      not enough for this.
+    lean:
+      status: open
+      scope: To be written.
+- name: walk
+  title: Along the two proofs
+  show: 2
+  note: '*What does the step need?* In both proofs the decisive moment is the one where a second dimension helps.'
+  items:
+  - id: grp.linear.transvections-generate/corner-one
+    marks: {purpose: make-a-one, capability: apply, about: [grp.linear.transvections-generate], needs: [], world: rational numbers, load: 1, belief: 'To
+        make an entry one, one has to divide its row by it.'}
+    form: choice
+    question: In $\begin{pmatrix} 5 & 7 \\ 2 & 3 \end{pmatrix}$ the corner is to become $1$, by adding a multiple of one row to the other. Which move does
+      it in one step?
+    options:
+    - add $-2$ times the second row to the first
+    - divide the first row by $5$
+    - add $-\frac25$ times the first row to the second
+    - add $2$ times the second row to the first
+    notes:
+    - ''
+    - This is not a move of this kind. It changes the determinant.
+    - This clears the entry below the corner. The corner stays $5$.
+    - Then $9$ stands in the corner.
+    answer: 0
+    explanation: $5 - 2 \cdot 2 = 1$. The general formula $\frac{1 - a}{b}$ gives $\frac{1 - 5}{2} = -2$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/EasyPieces/CornerOne.lean
+      declaration: Arche.Lessons.EasyPieces.CornerOne.main
+      scope: "Over the rationals: the key makes the corner 1 and agrees with the general formula; dividing the row is no move of this kind and changes the determinant; the other two moves leave 5 and 9 in the corner."
+  - id: grp.linear.transvections-generate/form-for-a-step
+    marks: {purpose: bring-a-vector-back, capability: apply, about: [grp.linear.transvections-generate.proof-move-a-vector-and-induct-on-dimension], needs: [],
+      world: the real plane, load: 2}
+    form: choice
+    question: A transvection $x \mapsto x + f(x)u$ of the real plane sends $v = (1, 0)$ to $w = (0, 1)$, where $f(v) = 1$. What is $f(x_1, x_2)$?
+    options:
+    - $x_1 + x_2$
+    - $x_1$
+    - $x_1 - x_2$
+    - there is no such transvection
+    notes:
+    - ''
+    - The vector $u = w - v$ must satisfy $f(u) = 0$.
+    - What is $f(-1, 1)$ then?
+    - The two vectors are independent.
+    answer: 0
+    explanation: Since $w = v + f(v)u$ and $f(v) = 1$, we have $u = w - v = (-1, 1)$. With $f(1, 0) = 1$ and $f(-1, 1) = 0$ we get $f(0, 1) = 1$. So $f(x_1,
+      x_2) = x_1 + x_2$. It leaves the points of the line $x_1 + x_2 = 0$ where they are.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.linear.transvections-generate/how-many-shears
+    marks: {purpose: count-the-moves, capability: apply, about: [grp.linear.transvections-generate], needs: [], world: the real plane, load: 2}
+    form: numbers
+    question: What is the smallest number of shears along the two axes that give this map of the real plane?
+    rows:
+    - the turn by $90$ degrees
+    - the turn by $180$ degrees
+    - the matrix $\begin{pmatrix} 7 & 3 \\ 2 & 1 \end{pmatrix}$
+    answer:
+    - 3
+    - 4
+    - 2
+    explanation: Two shears give a matrix with a $1$ on the diagonal, since $E(x)E'(y)$ has $1$ below on the right and $E'(y)E(x)$ has $1$ in the corner.
+      The quarter turn has zeros there, and it is a product of three. The half turn is diagonal and not the identity, so it takes four. The last matrix
+      is not a shear itself, and it is $E(3)E'(2)$.
+    lean:
+      status: open
+      scope: To be written.

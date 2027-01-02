@@ -1,0 +1,54 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: $K$ is normal in $G$
+- id: B
+  says: $H$ is characteristic in $K$
+- id: C
+  says: $g$ is an element of $G$, and $f(x) = gxg^{-1}$
+lines:
+- says: $f$ respects products and is injective.
+  uses:
+  - C
+- says: $f$ carries $K$ into $K$.
+  uses:
+  - A
+  - C
+- says: $x \mapsto g^{-1}xg$ also carries $K$ into $K$. So $f$ reaches every element of $K$.
+  uses:
+  - A
+  - C
+- says: So the restriction of $f$ to $K$ is a symmetry of the group $K$.
+  uses:
+  - 1
+  - 2
+  - 3
+- says: So $f(H) \subseteq H$, that is $gHg^{-1} \subseteq H$.
+  uses:
+  - 4
+  - B
+without:
+  A:
+    instead: $K$ is any subgroup of $G$
+    stands:
+    - 1
+    why: Line 2 falls. Conjugation by $g$ can carry $K$ to another subgroup, and then it is no symmetry of $K$.
+    still: $f$ still respects products.
+    example: $H = K = \lbrace e, (1\,2) \rbrace$ in $S_3$. $H$ is characteristic in $K$, and it is not normal in $S_3$.
+  B:
+    instead: $H$ is normal in $K$
+    stands:
+    - 1
+    - 2
+    - 3
+    - 4
+    why: Only the last line falls. The symmetry $f$ of $K$ need not be a conjugation by an element of $K$.
+    still: The restriction of $f$ is still a symmetry of $K$.
+    example: In $A_4$ let $K = V$ and $H = \lbrace e, (1\,2)(3\,4) \rbrace$, and let $g = (1\,2\,3)$. Then $gHg^{-1} = \lbrace e, (2\,3)(1\,4) \rbrace$.
+  C:
+    instead: $f$ is any symmetry of $G$
+    stands:
+    - 1
+    why: Line 2 falls. That $K$ is normal says something only about conjugations.
+    still: $f$ is injective and respects products.
+    example: In $V_4$ let $H = K = \lbrace e, a \rbrace$, and let $f$ exchange $a$ and $b$. If $K$ is characteristic in $G$, the same proof works for every symmetry $f$ of $G$, with $f^{-1}$ in line 3.

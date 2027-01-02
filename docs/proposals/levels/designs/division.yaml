@@ -33,8 +33,8 @@ readings:
       ring.euclid.algorithm: The same algorithm in other rings, which belongs with the rings.
       comb.algorithms.euclid: How many divisions are needed. A good continuation, but another question.
     leads:
-      cyclic/integers: The numbers reached form a subgroup, and the same division shows that there are no other subgroups of the integers.
-      affine/averages-need-no-origin: Solutions form a torsor there too. In both places a group of shifts carries any solution to any other, and the same theorem on torsors applies.
+      cyclic/integers: 'The numbers $ax+by$ with integers $x$ and $y$ are the multiples of one number, the greatest common divisor of $a$ and $b$. Division with remainder shows the same for every subgroup of the integers: it consists of the multiples of one number.'
+      affine/averages-need-no-origin: From any integer solution of $ax+by=c$ to any other there is exactly one shift by a solution of $ax+by=0$, as there is one vector between two points of a plane. But the midpoint of two integer solutions need not be an integer solution.
       approximations/what-euclid-writes-down: The quotients, which are thrown away here, are the subject there.
     note: >-
       The torsor is met here for the first time by a reader who begins with numbers. Do not send the reader to the general definition, which speaks of actions. Say in one paragraph what the group is (the solutions with right side 0), what it does (it shifts solutions) and what
@@ -95,7 +95,7 @@ readings:
     needs:
       division/reached-from-two: Linear equations in integers, and Euclid's lemma.
     helps:
-      fibres/equal-cosets: Multiplication by $c$ sends equally many classes to every class that it reaches. That is the reason for the number of solutions.
+      fibres/equal-cosets: The classes $x$ modulo $m$ with $cx=0$ form a subgroup. The solutions of $cx=b$, if there are any, form a coset of it. All cosets have the same size, so every $b$ that is reached has equally many solutions.
     atoms: [ring.residues.classes, nt.division.cancel, nt.division.linear-congruence, grp.products.crt-congruences]
     shows:
       terms: [nt.division.congruence]
@@ -108,8 +108,8 @@ readings:
       ring.residues.prime-field: That every class but zero has an inverse exactly for prime moduli. A line in the text, from the count of solutions.
     leads:
       division/what-powers-do: The right modulus for exponents.
-      split-ring/which-remainders-occur: The same theorem for ideals of any ring, which contains this one.
-      quotient-group/blocks-that-multiply: Classes can be multiplied here because of one line of algebra. For groups one asks which classes allow it.
+      split-ring/which-remainders-occur: Two remainders modulo coprime numbers always belong to a common integer. In any ring, with ideals $I$ and $J$ in place of the moduli, remainders $r$ and $s$ belong to a common element exactly if $r-s$ lies in $I+J$.
+      quotient-group/blocks-that-multiply: The remainder of a sum depends only on the remainders of the terms. If a group is cut into blocks, one can ask the same of products. It holds exactly if the blocks are the cosets of a subgroup whose left and right cosets agree.
       remainders/what-powers-modulo-n: Equations of higher degree, looked at modulo $n$.
     note: >-
       The quotient is met here for a beginner in numbers: say that a class is a new object, and that a rule given by representatives must be checked once. The picture is the clock with $m$ points and the map $x \mapsto cx$ drawn as

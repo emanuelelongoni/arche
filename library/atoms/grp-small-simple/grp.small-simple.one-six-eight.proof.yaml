@@ -25,6 +25,20 @@ source:
   original: true
 references: []
 proves: grp.small-simple.one-six-eight
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: The eight Sylow 7-subgroups are numbered by $\mathbb F_7 \cup \{\infty\}$ so that an element of order
+    7 becomes $z \mapsto z+1$. Its normaliser then consists of maps $z \mapsto az+b$.
+  distance: 1
+  span:
+  - s1
+- atom: tech.let-the-conditions-force-it
+  citation: An involution $t$ exchanges 0 and $\infty$ and satisfies $t(2z) = 2^{-1}t(z)$. With $t^2 = 1$ and evenness
+    this leaves only the maps $z \mapsto a/z$ with $a \in \{3,5,6\}$.
+  distance: 2
+  span:
+  - s3
+  - s4
 requires:
 - atom: grp.sylow.simple-168-first-facts
   capability: apply

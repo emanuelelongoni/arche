@@ -1,0 +1,67 @@
+id: ring.spec.map.proof
+kind: proof
+cluster: ring-shape
+status: draft
+title: Pull back, then compare basic open sets
+gist: A one-to-one map between spaces of primes is a homeomorphism onto its image if it matches the basic open sets.
+body: |-
+  *The argument*
+
+  *Step 1.* By [[x.ring.spec.preimage]] the ideal $\varphi^{-1}(Q)$ is prime. We have $a\notin\varphi^{-1}(Q)$ exactly if $\varphi(a)\notin Q$. So the inverse image of $D(a)$ is $D(\varphi(a))$. As the sets $D(a)$ form a base, $\varphi^*$ is continuous. Finally $(\psi\varphi)^{-1}(Q)=\varphi^{-1}(\psi^{-1}(Q))$. This proves (a).
+
+  *Step 2.* Let $\varphi$ be onto with the kernel $I$. By [[ring.quotient.ideals]] the map $J\mapsto\varphi^{-1}(J)$ is a bijection from the ideals of $S$ to the ideals of $R$ that contain $I$, with the inverse $A\mapsto\varphi(A)$. If $P\supseteq I$ is prime, then so is $\varphi(P)$. Indeed $1\notin\varphi(P)$, and if $\varphi(a)\varphi(b)\in\varphi(P)$, then $ab\in P+I=P$, so $a$ or $b$ is in $P$. Hence $\varphi^*$ is a bijection from $\operatorname{Spec}S$ onto $V(I)$. Every element of $S$ is $\varphi(a)$ for some $a$, and the image of $D(\varphi(a))$ is $D(a)\cap V(I)$. So open sets go to open subsets of $V(I)$, and the inverse map is continuous. This proves (b).
+
+  *Step 3.* By [[ring.points.primes]] $\varphi^*$ is a bijection from $\operatorname{Spec}M^{-1}R$ onto the set $Y$ of the prime ideals that miss $M$. An element $\frac as$ differs from $\frac a1$ by a unit, so $D(\frac as)=D(\frac a1)$, and the image of this set is $D(a)\cap Y$. This proves (c).
+
+  *Step 4.* Let $A$ be the image of $\varphi^*$. An element $a\in R$ lies in all prime ideals of $A$ exactly if $\varphi(a)$ lies in all prime ideals of $S$. By [[ring.spec.radical]] this means that $\varphi(a)^n=0$ for some $n\ge1$, so $a^n\in\ker\varphi$. A prime ideal $P$ contains all such $a$ exactly if it contains $\ker\varphi$. By [[ring.spec.touching]] the closure of $A$ is $V(\ker\varphi)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.spec.map
+requires:
+- atom: x.ring.spec.preimage
+  capability: apply
+  reason: The inverse image of a prime ideal is prime.
+- atom: ring.quotient.ideals
+  capability: apply
+  reason: Ideals of a quotient are the ideals that contain the kernel.
+- atom: ring.points.primes
+  capability: apply
+  reason: Prime ideals of a ring of fractions are those that miss the denominators.
+- atom: ring.spec.radical
+  capability: apply
+  reason: The intersection of all prime ideals consists of the nilpotent elements.
+- atom: ring.spec.touching
+  capability: apply
+  reason: The closure of a set of primes is found from the elements that are zero on it.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: By [[x.ring.spec.preimage]] the ideal $\varphi^{-1}(Q)$ is prime.
+  title: The map
+- id: s2
+  output: Let $\varphi$ be onto with the kernel $I$.
+  title: Quotients
+  after:
+  - s1
+- id: s3
+  output: By [[ring.points.primes]] $\varphi^*$ is a bijection from $\operatorname{Spec}M^{-1}R$ onto the set $Y$
+    of the prime ideals that miss $M$.
+  title: Fractions
+  after:
+  - s1
+- id: s4
+  output: Let $A$ be the image of $\varphi^*$.
+  title: The closure of the image
+lean:
+  path: lean/Arche/Lessons/Next/N1Shape/Map.lean
+  declaration: Arche.Lessons.Next.N1Shape.Map.spec_map
+  scope: 'Parts (a) to (d) and the examples Z to Z/12, Z[1/12] and Q. The homeomorphisms in (b) and (c) are given
+    by the inverse image of ideals. The route is that of the prose: inverse images and images of basic open sets,
+    primality of the image of P, D(a/s) = D(a/1), and for (d) the nilradical theorem with the description of the
+    closure. Mathlib''s results on continuity, embeddings and the closure of the image are not used; the correspondence
+    of ideals and the primes of a ring of fractions are cited from Mathlib. That the set of all D(a) is a base is
+    also Mathlib''s.'

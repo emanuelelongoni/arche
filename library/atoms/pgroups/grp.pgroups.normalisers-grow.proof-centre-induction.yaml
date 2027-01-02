@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof A: through the centre.**
+  **Proof: through the centre.**
 
   *Idea.* Central elements normalise every subgroup. If the centre is not inside $H$, multiplying $H$ by it gives a larger subgroup that normalises $H$. If the centre is inside $H$, divide by it, find a larger normaliser in the smaller group, and pull it back.
 
@@ -60,6 +60,12 @@ annotations:
     [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
   packaging:
   - Strong induction on $|G|$, with two cases.
+techniques:
+- atom: tech.induct-through-the-centre
+  citation: If the centre $Z$ lies in $H$, one divides by it, finds by induction an element outside $H/Z$ that normalises
+    it, and lifts it to $G$. If not, $Z$ itself has an element outside $H$ that normalises $H$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.centre
   capability: apply

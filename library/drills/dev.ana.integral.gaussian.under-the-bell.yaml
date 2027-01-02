@@ -54,9 +54,8 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/UnderTheBell.lean
       declaration: Arche.Drills.Items.UnderTheBell.new_ends
-      scope: For every function f that is continuous on the numbers from 0 to 4 the integral becomes that of f from 0 to
-        4, and the values of x² for x from 0 to 2 are exactly the numbers from 0 to 4. The three other options are wrong
-        already for the constant function 1.
+      scope: For every function f that is continuous on the numbers from 0 to 4 the integral becomes that of f from 0 to 4, and the values of x² for x from 0
+        to 2 are exactly the numbers from 0 to 4. The three other options are wrong already for the constant function 1, and the certificate names this function.
   - id: dev.ana.integral.gaussian.under-the-bell/inverse-area
     marks: {purpose: see-parts-as-boxes, capability: apply, about: [ana.integral.parts], needs: [], world: numbers, load: 3,
       belief: To integrate the inverse one needs a formula for it.}
@@ -73,9 +72,9 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/UnderTheBell.lean
       declaration: Arche.Drills.Items.UnderTheBell.inverse_area
-      scope: For every continuous f that rises from f(1) = 2 to f(3) = 7 with the area 9, and every g with g(f(x)) = x,
-        the integral of g from 2 to 7 is 3 · 7 - 1 · 2 - 9 = 10. No slope of f is assumed. The rule with the two boxes is
-        proved for all numbers a ≤ b, and a function with the numbers of the drill exists.
+      scope: 'For every continuous f that rises from f(1) = 2 to f(3) = 7 with the area 9, and every g with g(f(x)) = x, the integral of g from 2 to 7 is 3 ·
+        7 - 1 · 2 - 9 = 10. No slope of f is assumed. The rule with the two boxes is part of the certificate: for all real numbers a ≤ b and every continuous
+        f that rises from a to b, with g(f(x)) = x, the two areas together are b · f(b) - a · f(a). A function with the numbers of the drill exists.'
 - name: bell
   title: Slices and rings
   show: 3

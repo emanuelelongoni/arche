@@ -12,6 +12,16 @@ source:
   last: 159
 references:
 - grp.solvable.false-hall-frattini-without-solvability
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The subgroup $H$ is a Hall $\pi$-subgroup of $N$, so the conditions on its order and on its index in $N$ must be understood.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The factor $N_G(H)$ in $G = N\, N_G(H)$ is the normaliser of $H$ in $G$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The hypothesis that $N$ is solvable is what the theorem rests on.
 relations:
 - relation: generalises
   target: grp.sylow.frattini-argument

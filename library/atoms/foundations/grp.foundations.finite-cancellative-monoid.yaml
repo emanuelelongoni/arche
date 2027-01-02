@@ -15,8 +15,15 @@ source:
 references:
 - grp.foundations.false-cancellative-monoid-is-a-group
 - grp.foundations.false-one-sided-cancellation-suffices
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The object of the theorem is a finite monoid with identity $e$, and the cancellation laws are conditions on its product.
+- atom: grp.foundations.group
+  capability: read
+  reason: The conclusion is that the monoid $M$ is a group, so the reader needs the definition of a group.
 relations:
 - relation: same-idea-as
   target: grp.foundations.translations-are-bijections
-  reason: 'Proof A of the theorem on finite cancellative monoids is Proof B of the theorem on translations
+  reason: 'The translation proof of the theorem on finite cancellative monoids is the counting proof of the theorem on translations
     run inside a monoid: a translation is injective by cancellation, hence onto because the set is finite.'

@@ -7,11 +7,14 @@ purpose: >-
   For a reader who knows conjugacy classes and centralisers: why the chance that two elements of a finite group commute
   is the number of classes divided by the order, why it is never strictly between five eighths and one, and why only
   finitely many finite groups have a given number of classes.
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.actions.orbit-counting, capability: apply}
   - {atom: grp.cosets.class-size-is-index, capability: apply}
   - {atom: grp.cosets.central-quotient-not-prime, capability: state}
   - {atom: grp.cosets.index-multiplicative, capability: apply}
+mathematics: dev.grp.actions.orbit-counting.commuting/mathematics.yaml
 ---
 
 Choose two symmetries of a square at random, each of the eight with the same chance, and the second without regard to the first. How likely is it that they commute?
@@ -48,6 +51,8 @@ $$\frac{k}{|G|} .$$
 :::atom grp.actions.commuting-pairs.proof-orbit-counting-for-conjugation | The average, seen again
 Let $G$ act on itself by conjugation. The orbits are the $k$ classes. An element $x$ fixes $y$ if $xyx^{-1} = y$, that is, if $x$ and $y$ commute. So the number of commuting pairs is the sum over all $x$ of the number of points that $x$ fixes. The number of orbits is the average number of fixed points. So this sum is $k|G|$.
 :::
+
+::proofs two-proofs
 
 The symmetries of the square have five classes: $\lbrace e \rbrace$, the half turn, the two quarter turns, the two reflections in the diagonals, and the other two reflections. And $\frac{5 \cdot 8}{64} = \frac58$.
 
@@ -97,7 +102,9 @@ The proof can be read from [a square][^bound]: at most a quarter of the rows are
 [^bound]: ![bound]
   The largest part of the table that can have marks if the group is not abelian. The picture shows only how many marks there can be. In a real table the half rows are filled in different places.
 
-So a finite group that is not abelian cannot be nearly abelian in this sense. Between $\frac58$ and $1$ there is nothing.
+So a finite group that is not abelian cannot be nearly abelian in this sense. Between $\frac58$ and $1$ [there is nothing][^elsewhere].
+
+[^elsewhere]: If the centre has index $4$, the four classes modulo the centre form a group in which every square is the identity. Name them by the four pairs of bits, each by another pair, and the centre by $(0, 0)$. Two elements in the classes $(x_1, x_2)$ and $(y_1, y_2)$ commute exactly if $x_1y_2 - x_2y_1$ is even, that is, if one class is the centre or both are the same. This is [a perpendicularity in which every vector is perpendicular to itself](/read/dev.lin.nearest.form.perpendicular-to-itself).
 
 :::recall guess
 Did you expect a gap? There are two reasons for it. By Lagrange's theorem a centraliser that is not the whole group has at most half of the elements. And $G/Z(G)$ is not cyclic, so the centre has at most a quarter.
@@ -148,7 +155,7 @@ Let $G$ be a finite group.
 4. If $|G| \ge 3$, then $G$ has at least three classes.
 :::
 
-For one class the equation is $1 = \frac{1}{c_1}$, so $|G| = 1$. For two classes the equation is $1 = \frac1a + \frac1b$, and only $\frac12 + \frac12$ is possible, so $|G| = 2$. And a group with two elements is abelian and has two classes. A group with three elements is cyclic, and as it is abelian, it has three classes. For three classes and six elements the group is not abelian. It is known that $S_3$ is the only such group with six elements, up to isomorphism. The last statement follows from the first two.
+For one class the equation is $1 = \frac{1}{c_1}$, so $|G| = 1$. For two classes the equation is $1 = \frac1a + \frac1b$, and only $\frac12 + \frac12$ is possible, so $|G| = 2$. And a group with two elements is abelian and has two classes. A group with three elements is cyclic, and as it is abelian, it has three classes. Now let $G$ have three classes and six elements. As we saw, the classes have $1$, $2$ and $3$ elements. Let $G$ act by conjugation on the class with three. The centraliser of each $x$ in it has $6/3 = 2$ elements, so it is $\lbrace e, x \rbrace$. Only $e$ lies in all three centralisers. So different elements of $G$ permute the three points differently, and as there are six permutations, $G$ is isomorphic to $S_3$. And $S_3$ has three classes. The last statement follows from the first two.
 
 The same argument works for every number of classes. For three fractions we found a bound for the first denominator, then one for the second. We can always go on like this.
 
@@ -185,15 +192,17 @@ How good is the bound? One can find all solutions for small $k$ in the same way 
 | $5$ | $147$ | $1806$ |
 :::
 
-For $k = 3$ the bound is reached, by $S_3$. For $k = 4$ it is far away. It is known that the largest finite group with four classes is $A_4$, the group of the even permutations of four points, with only twelve elements. The equation knows only the sizes. The group has to do more than to satisfy the equation.
+For $k = 3$ the bound is reached, by $S_3$. For $k = 4$ it is far away. The largest finite group with four classes [is known to be](/atom/x.grp.actions.classes-and-subgroups.16) $A_4$, the group of the even permutations of four points, with only twelve elements. The equation knows only the sizes. The group has to do more than to satisfy the equation.
 
 :::pause
 We have always said "finite". Where did we use it in this last part?
 +++
-We divided by $|G|$. For infinite groups the equation has no meaning. We used it again when we said that there are only finitely many ways to fill a multiplication table. And for infinite groups the number of classes tells nothing about the order: it is known that there are infinite groups in which all elements except $e$ are conjugate, so that there are only two classes.
+We divided by $|G|$. For infinite groups the equation has no meaning. We used it again when we said that there are only finitely many ways to fill a multiplication table. And without the word "finite" the number of classes gives no bound for the order: [there are infinite groups](/atom/x.grp.trees.two-classes) in which all elements except $e$ are conjugate, so that there are only two classes.
 :::
 
 ::drills read-the-equation
+
+::live grp-actions/ones
 
 ## What to take with you
 

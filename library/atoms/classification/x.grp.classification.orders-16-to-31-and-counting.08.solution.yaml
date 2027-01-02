@@ -32,6 +32,31 @@ references:
 - lesson.grp.classification.list-up-to-15
 - tech.eliminate-from-a-complete-list
 - tech.expand-one-plus-nilpotent-binomially
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The computation $|GL_3(\mathbb{F}_3)| = 26 \cdot 24 \cdot 18 = 11232 = 2^5 \cdot 3^3 \cdot 13$ is obtained from the order formula for the general linear group.
+- atom: grp.sylow.sylow-of-gl
+  capability: apply
+  reason: The group $U$ of unitriangular matrices is identified as a Sylow $3$-subgroup by the theorem on Sylow subgroups of the general linear group.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Conjugacy of Sylow subgroups is what tells the reader that every Sylow $3$-subgroup is conjugate to $U$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation being an automorphism makes every conjugate of $U$ isomorphic to $U$, so the answer does not depend on the chosen Sylow subgroup.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The answer uses the exponent $3$ of $U$, so the definition of the exponent of a group is needed to state the property that identifies $H_3$.
+- atom: grp.classification.order-27
+  capability: apply
+  reason: The classification of order $27$ says that $H_3$ is the only non-abelian group of order $27$ and exponent $3$, which gives the final identification.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The expansion $(I+N)^3 = I + 3N + 3N^2 + N^3$ uses the binomial theorem for the commuting matrices $I$ and $N$.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The matrix products $E_{12} E_{23} = E_{13}$ and $E_{23} E_{12} = 0$ are computed by the row rule for a product of matrices.
 annotations:
   technique_note:
   - '[[tech.expand-one-plus-nilpotent-binomially]], [[tech.eliminate-from-a-complete-list]].'

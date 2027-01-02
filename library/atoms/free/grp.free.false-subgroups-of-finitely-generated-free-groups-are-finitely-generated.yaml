@@ -12,3 +12,10 @@ source:
   last: 610
 references:
 - grp.free.schreier-lemma
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: '$F(a, b)$ is the free group whose subgroups the claim concerns.'
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The predicate being finitely generated is applied to every subgroup of $F(a, b)$.

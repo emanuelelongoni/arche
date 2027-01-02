@@ -15,9 +15,30 @@ techniques: []
 references:
 - grp.abelian.exponent
 - grp.zoo.s3
+requires:
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The solution starts from the list of the elements of $A_4$ and the counts of one element of order $1$, three of order $2$ and eight of order $3$.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The computation that a double transposition squares to $e$ uses that its two disjoint transpositions commute.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: That an element different from $e$ whose square is $e$ has order $2$, and that the orders present are $1$, $2$ and $3$, uses the definition of order.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The assertion that a $3$-cycle returns each of its three points after three steps and not before uses the definition of a cycle.
+- atom: grp.foundations.exponent-and-element-orders
+  capability: apply
+  reason: The exponent is taken as the least common multiple $\mathrm{lcm}(1, 2, 3) = 6$ of the element orders.
 annotations:
   technique_note:
   - None from the registry. The solution reads orders off cycle types.
   related_uses:
-  - The same gap between the exponent and the element orders appears in $S_3$ ([[grp.zoo.s3]]); for finite
-    abelian groups it cannot occur ([[grp.abelian.exponent]]).
+  - The same gap between the exponent and the element orders appears in $S_3$ ([[grp.zoo.s3]]); for finite abelian
+    groups it cannot occur ([[grp.abelian.exponent]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B9.lean
+  declaration: Arche.Lessons.Sol.L8.B9.a4_orders
+  scope: A4 has 1, 3 and 8 elements of orders 1, 2 and 3, those of order 2 being the double transpositions and those
+    of order 3 the 3-cycles. The exponent is 6 and no element has order 6.

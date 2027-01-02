@@ -31,6 +31,22 @@ references:
 - grp.free.free-groups-torsion-free
 - grp.free.torsion-in-free-products
 - tech.cyclically-reduce-first
+requires:
+- atom: grp.free.torsion-in-free-products
+  capability: apply
+  reason: The cited classification is applied to say that a cyclically reduced sequence of length at least $2$ has infinite order and one of length $1$ has the order of its term in its factor.
+- atom: grp.free.cyclically-reduced-sequence
+  capability: recognise
+  reason: The solution checks that sequences such as $[a, b^2, a, b^2]$ and $[c, x]$ are cyclically reduced of lengths $4$ and $2$.
+- atom: grp.foundations.conjugation-preserves-order
+  capability: apply
+  reason: Conjugating by the first term is used repeatedly, for instance $a^{-1} \cdot [a, b, a] \cdot a = [b]$, without changing the order.
+- atom: grp.free.free-product
+  capability: apply
+  reason: The reductions such as $[a, b, a, b^2 b] = [a, b, a]$ and $[c, x^{-1} x^2] = [c, x]$ use the multiplication of reduced sequences in a free product.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Powers in a factor are combined using $b^2 b = e$ and $b \cdot b = b^2$ when the end letters cancel or merge.
 annotations:
   technique_note:
   - '[[tech.cyclically-reduce-first]].'

@@ -15,6 +15,19 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: The comparison uses finite degree and the notation $[K(c):K]\le[M:K]\le mn$ for the bound.
+- atom: fld.extensions.minimal-polynomial
+  capability: read
+  reason: The text compares what the two proofs do and do not say about the minimal polynomial of the element.
+- atom: nt.whole.minimal
+  capability: read
+  reason: The remark on algebraic integers concerns monic polynomials with integer coefficients and their roots.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The proof by matrices is described as constructing the equation for the element as a determinant.
 compares:
 - fld.extensions.algebraic-elements.proof-by-degrees
 - fld.extensions.algebraic-elements.proof-by-matrices

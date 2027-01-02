@@ -16,10 +16,29 @@ references:
 - grp.pgroups.maximal-normal-abelian-self-centralising.proof-enlarge-by-a-central-element-of-the-quotient
 - grp.pgroups.normal-meets-centre
 - grp.pgroups.normal-of-order-p-squared
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The proof computes in the quotient $G/A$ and uses the product of the cosets $gA$, $xA$ and $(gA)^{-1}$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The centrality of the coset $xA$ in $G/A$ gives $(gA)(xA)(gA)^{-1}=xA$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: From $(gxg^{-1})A=xA$ the proof concludes $gxg^{-1}\in xA$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $A$ gives $gAg^{-1}=A$, and the same condition must be checked for $B$.
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: Every element of $B=A\langle x\rangle$ is written $ax^k$, and products of such elements are checked in $B$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The equality $gax^kg^{-1}=(gag^{-1})(gxg^{-1})^k$ uses that conjugation preserves products and powers.
 annotations:
   technique_note:
   - None from the registry. The step reads the statement "$xA$ is central in $G/A$" as "every conjugate
     of $x$ lies in $xA$".
   related_uses:
-  - The same reading of a central element of a quotient appears in Proof B of [[grp.pgroups.normal-meets-centre]]
-    and in Proof B of [[grp.pgroups.normal-of-order-p-squared]]. The whole proof is [[grp.pgroups.maximal-normal-abelian-self-centralising.proof-enlarge-by-a-central-element-of-the-quotient]].
+  - The same reading of a central element of a quotient appears in the central-quotient proof of [[grp.pgroups.normal-meets-centre]]
+    and in the class proof of [[grp.pgroups.normal-of-order-p-squared]]. The whole proof is [[grp.pgroups.maximal-normal-abelian-self-centralising.proof-enlarge-by-a-central-element-of-the-quotient]].

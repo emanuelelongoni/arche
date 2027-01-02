@@ -23,6 +23,22 @@ references:
 - grp.extensions.eg-groups-over-their-centres
 - grp.extensions.split-iff-complement
 - grp.products.centre-of-product
+requires:
+- atom: grp.extensions.central-extension
+  capability: apply
+  reason: Item 3 of the central extension entry turns the inclusion of $Z = Z(G)$ and the quotient map into a central extension of $Z$ by $G/Z$.
+- atom: grp.extensions.central-coprime-is-direct
+  capability: apply
+  reason: Since the two orders are coprime, this theorem supplies the normal complement $K$ and the direct product decomposition used here.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: It turns the restriction of the quotient map to $K$ into an isomorphism $K \cong G/Z$ in the decomposition.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: The formula $Z(G) = Z(Z) \times Z(K)$ inside $Z \times K$ comes from this theorem on the centre of a direct product.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The example $S_3 \times C_5$ needs the fact that $S_3$ has trivial centre, so that the centre here has order $5$ and index $6$.
 annotations:
   technique_note:
   - None from the registry. The solution applies [[grp.extensions.central-coprime-is-direct]] and computes

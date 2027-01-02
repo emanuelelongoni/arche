@@ -1,0 +1,35 @@
+id: alg.corners.eg-latin
+kind: example
+cluster: alg-corners
+status: draft
+title: Latin squares do it too
+gist: A Latin square with names for its two divisions computes the fourth corner, although it has no neutral element
+  and no associative law.
+body: |-
+  A *Latin square* on a set $A$ is a multiplication such that $ux=b$ and $yu=b$ have for all $u,b\in A$ exactly one solution $x$ and exactly one solution $y$. For a finite set this says that in the table each element stands once in each row and once in each column. Write $u\backslash b$ for $x$ and $b/u$ for $y$. These algebras are described by the identities
+  $$x(x\backslash y)\approx y,\quad x\backslash(xy)\approx y,\quad(y/x)x\approx y,\quad(yx)/x\approx y.$$
+
+  Let
+  $$p(x,y,z)=\bigl(x/(y\backslash y)\bigr)\cdot(y\backslash z).$$
+  Then $p(x,y,y)=\bigl(x/(y\backslash y)\bigr)(y\backslash y)=x$ by the third identity. For $p(x,x,z)$ note that $x(x\backslash x)=x$, so $x/(x\backslash x)=x$ by the fourth. So $p(x,x,z)=x(x\backslash z)=z$.
+
+  In a group $y\backslash z=y^{-1}z$ and $y\backslash y=e$. So there $p(x,y,z)=xy^{-1}z$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.corners.rectangles
+  capability: apply
+  reason: The term p.
+relations:
+- relation: illuminates
+  target: alg.corners.rectangles
+  reason: A term that uses neither a neutral element nor inverses.
+lean:
+  path: lean/Arche/Lessons/Next/N9Corners/Latin.lean
+  declaration: Arche.Lessons.Next.N9Corners.Latin.latin
+  scope: 'Latin squares with the two divisions are exactly the algebras in which the four identities hold; the term
+    p has the two identities in all of them; groups are such algebras, with y^-1 y = e and p(x,y,z) = x y^-1 z.
+    The remark on tables is given as: all left and all right multiplications are bijective, for any set, not only
+    a finite one.'

@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Part (a) asks about the set product $H(K \cap L)$ and its equality with $HK \cap L$ as sets.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (b) and (c) use the hypotheses $B \trianglelefteq A$ and $X \trianglelefteq A$ and the quotient by normal subgroups.
+- atom: grp.series.perspective-factors
+  capability: read
+  reason: Part (c) asks when two quotients are perspective, so the definition of perspective quotients is needed.

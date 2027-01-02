@@ -25,3 +25,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.classification.eg-five-groups-of-order-12
+  capability: read
+  reason: The five candidate groups named in the question are presented here with their models.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Each part asks which of the five groups the given group is isomorphic to.
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: Parts (a) and (b) concern the groups of invertible residue classes modulo $13$ and modulo $28$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Part (e) places the matrices $A$ and $B$ inside $GL_2(\mathbb{F}_7)$.

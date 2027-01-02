@@ -11,3 +11,10 @@ source:
   first: 252
   last: 260
 references: []
+requires:
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The claim uses the exponent of a group and the comparison with an element whose order reaches it, which are the two notions in this definition.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The assertion concerns an element whose order equals the exponent, so the order of an element must be understood.

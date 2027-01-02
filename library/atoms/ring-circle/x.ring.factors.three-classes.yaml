@@ -12,6 +12,22 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ring.comm.dedekind
+  capability: read
+  reason: The ring in the problem is a Dedekind domain, whose ideal-factorisation property is described there.
+- atom: nt.ideals.classes
+  capability: read
+  reason: The hypothesis that there are exactly three classes of ideals uses the ideal-class relation defined there.
+- atom: ring.factors.prime-irreducible
+  capability: read
+  reason: The two factorisations are into irreducible elements, whose definition is contrasted here with prime elements.
+- atom: ring.ideals.principal
+  capability: read
+  reason: The hint distinguishes principal from nonprincipal prime ideals, so the principal-ideal construction is needed.
+- atom: ring.spec.prime
+  capability: read
+  reason: The hint counts prime ideals belonging to an irreducible element, and prime ideals are defined there.
 exercises:
 - atom: ring.factors.carlitz
   capability: reconstruct

@@ -48,7 +48,7 @@
   lean:
     path: lean/Arche/Developments/Stages/Claim3.lean
     declaration: Arche.Developments.Stages.Claim3.certificate
-    scope: The whole claim. The points x_U are chosen with the axiom of choice, as in the text.
+    scope: The whole claim. The points x_U are chosen with the axiom of choice, as in the text. That no list of open sets around 0 has a member in each open set around 0 is not part of it. It is Arche.Lessons.First.W4Topology.CountableComplements.no_countable_local_base.
     status: certified
     axioms:
     - propext
@@ -113,3 +113,14 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: '"Stages", the polygon of the reader''s own'
+  claim: Let F be a finite non-empty set of points of the unit circle and l(F) the length of the closed polygon through them
+    in their order. If G contains F, then l(F) <= l(G) < 2 pi. If all points of G that are not in F lie on the closed upper
+    half of the circle, then l(G) is less than the sum, over the parts into which the points of F, together with the two ends
+    of the upper half, divide the circle, of the length of the arc for the parts above and of the chord for the parts below.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopNetRecoverStages1/Polygon.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopNetRecoverStages1.Polygon.certificate
+    scope: "For finite nonempty nested sets on the unit circle proves monotonicity, the strict 2π bound and the strict bound by the sum of upper arc lengths and lower chord lengths when new angles lie in [0,π]. Uses the existing polygon length, sorted by angles in [0,2π)."

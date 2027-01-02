@@ -20,6 +20,22 @@ references:
 - grp.cosets.normaliser
 - grp.actions.union-of-conjugates
 - tech.act-by-conjugation-on-subgroups
+requires:
+- atom: grp.cosets.conjugates-of-subgroup-count
+  capability: apply
+  reason: It gives exactly $[G:N_G(H)]$ conjugates of $H$, corresponding to the cosets of the normaliser.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: The normaliser $N_G(H)$ is a subgroup containing $H$, which gives $[G:N_G(H)]\le [G:H]=n$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Every conjugate $gHg^{-1}$ has the same number $|H|$ of elements as $H$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The notation $[G:N_G(H)]$ and $n=[G:H]$ is used as the number of cosets of the respective subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The formula $|G|=n|H|$ for $n=[G:H]$ converts the count into $1+n(|H|-1)=|G|-n+1$ and then into at most $|G|-1$.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]].'

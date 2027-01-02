@@ -15,3 +15,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The question concerns an implication between subsets of a poset $P$, so the partial order is part of its formulation.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The proposed sufficient condition $P$ a chain requires the definition of a chain.
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The alternative condition $P$ a lattice requires the definition of a lattice.

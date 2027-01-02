@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof A for cyclic groups: chains of divisors.**
+  **Proof for cyclic groups: chains of divisors.**
 
   *Idea.* A subgroup of $C_n$ is fixed by its order, so a series is a chain of divisors of $n$; a factor is simple exactly when the step from one divisor to the next is a prime.
 
@@ -46,8 +46,7 @@ references:
 - grp.homs.simple-abelian
 annotations:
   uses_note:
-  - '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.quotient-of-cyclic]], [[grp.cosets.lagrange]],
-    [[grp.homs.simple-abelian]].'
+  - '[[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.quotient-of-cyclic]], [[grp.cosets.lagrange]], [[grp.homs.simple-abelian]].'
   packaging:
   - An explicit bijection, then a count.
 requires:
@@ -63,3 +62,14 @@ requires:
 - atom: grp.homs.simple-abelian-iff-cyclic-prime-order
   capability: apply
   reason: Recognise that each such cyclic factor is simple exactly when the quotient order is prime.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/CyclicCompositionSeries.lean
+  declaration: Arche.Lessons.GroupSeries.CyclicCompositionSeries.composition_series_of_cyclic
+  scope: 'All three parts, for any finite cyclic group G of order n: there is exactly one subgroup of each order
+    d dividing n; a sequence of primes with product n gives a composition series with the stated terms and with
+    factors cyclic of the stated prime orders, in order; each composition series arises from exactly one such sequence;
+    and their number is the multinomial coefficient (an equation of rational numbers), all of length the sum of
+    the exponents. It follows the prose: divisors, orders of the factors, the bijection with sequences of primes,
+    and the count of words by choosing the places of one prime after another. The product of binomial coefficients
+    is taken from the library''s certified count of words (Multinomial.formula_by_places), which starts with the
+    last prime instead of the first.'

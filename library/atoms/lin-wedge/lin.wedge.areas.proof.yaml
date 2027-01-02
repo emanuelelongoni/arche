@@ -1,0 +1,48 @@
+id: lin.wedge.areas.proof
+kind: proof
+cluster: lin-wedge
+status: draft
+title: A matrix and its transpose
+gist: The table of the inner products is a product of two rectangular matrices.
+body: '*The argument*
+
+
+  *Step 1.* The formula holds. Let $A$ and $B$ be the matrices with the columns $v_1,\ldots,v_k$ and $w_1,\ldots,w_k$.
+  Then $A^{\mathsf T}B$ has the entries $v_i\cdot w_j$. By [[lin.exterior.cauchy-binet]] its determinant is the
+  sum of $p_S(v)p_S(w)$ over all $S$.
+
+
+  *Step 2.* The number $\det(v_i\cdot v_j)$ is the square of the volume. If a multiple of one vector is added to
+  another one, neither the volume nor the sum of the $p_S(v)^2$ changes, since the product stays the same. By such
+  slides one gets to vectors that are perpendicular to each other, as in the procedure of Gram and Schmidt. For
+  them the volume is the product of the lengths, and the matrix is diagonal with the squares of the lengths.
+
+
+  *Step 3.* The sum does not depend on the orthonormal basis. The left side is written without coordinates. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+proves: lin.wedge.areas
+requires:
+- atom: lin.exterior.cauchy-binet
+  capability: apply
+  reason: Expand the determinant.
+- atom: lin.wedge.same-product
+  capability: apply
+  reason: Know that slides do not change a product.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds.
+  title: A product of two matrices
+- id: s2
+  output: The number $\det(v_i\cdot v_j)$ is the square of the volume.
+  title: Volume
+- id: s3
+  output: The sum does not depend on the orthonormal basis.
+  title: Any orthonormal basis
+  after:
+  - s1

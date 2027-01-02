@@ -31,8 +31,8 @@ annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]].'
   related_uses:
-  - '[[grp.cosets.eg-orders-6-10-15]]; [[x.grp.cosets.centre-and-centralisers.22]], where the same elimination
-    fixes the centre of a non-abelian group of order $p^3$.'
+  - '[[grp.cosets.eg-orders-6-10-15]]; [[x.grp.cosets.centre-and-centralisers.22]], where the same elimination fixes
+    the centre of a non-abelian group of order $p^3$.'
 requires:
 - atom: grp.cosets.lagrange
   capability: apply
@@ -40,3 +40,9 @@ requires:
 - atom: grp.cosets.central-quotient-not-prime
   capability: apply
   reason: The index of the centre is not a prime.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B54.lean
+  declaration: Arche.Lessons.Sol.L1.B54.centreOrders
+  scope: For each of the four orders, exactly which divisors survive the elimination, and for every non-abelian
+    group of that order that the order of its centre is among them, order 16 giving 2 or 4, plus a non-abelian group
+    of order 21 and no centre of order 3 in order 12.

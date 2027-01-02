@@ -1,0 +1,62 @@
+id: top.sheets.cubic.proof
+kind: proof
+cluster: top-sheets
+status: draft
+title: Count the solutions
+gist: Over each value of g lie exactly six points, and six maps lead from one of them to all.
+body: |-
+  *The idea*
+
+  Cardano's trick puts $z=u+\frac1u$. Then the mixed terms cancel, and the equation $z^3-3z=w$ becomes $u^3+\frac1{u^3}=w$. This can be solved for $u^3$ and then for $u$, and all its solutions are found from one of them.
+
+  *The argument*
+
+  *Step 1.* We have $f\circ r=g$, and (b) holds. Indeed $(u+\frac1u)^3=u^3+3u+\frac3u+\frac1{u^3}$. So $f(r(u))=g(u)$. As $(\omega^ku)^3=u^3$, the numbers $r(\omega^ku)$ are roots of $z^3-3z=g(u)$. For $u,v\ne0$ we have $r(u)-r(v)=(u-v)\bigl(1-\frac1{uv}\bigr)$. So $r(u)=r(v)$ exactly if $v=u$ or $v=\frac1u$. If $r(\omega^ku)=r(\omega^ju)$ with $j\ne k$, then $\omega^{j+k}u^2=1$, and so $u^6=1$. So for $u\in \widehat E$ the three roots are different.
+
+  *Step 2.* Part (a) holds. For $w\in B$ the equation $t+\frac1t=w$ has two different solutions $t$, because $w^2\ne4$. Neither of them is $0$, $1$ or $-1$. Each of them has three different cube roots $u$, and $u^6=t^2\ne1$. So over each $w\in B$ there are exactly six points $u\in \widehat E$ with $g(u)=w$. Conversely, if $u\ne0$ and $u^6=1$, then $u^3=\pm1$ and $g(u)=\pm2$. So $g$ maps $\widehat E$ onto $B$. From $f\circ r=g$ and $f^{-1}(B)=E$ we get $r(\widehat E)\subseteq E$. For $z\in E$ the equation $u+\frac1u=z$ has two different solutions, because $z\ne\pm2$. They lie in $\widehat E$, since $g(u)=f(z)\in B$. The derivatives of $g$ and $r$ are $\frac{3(u^6-1)}{u^4}$ and $\frac{u^2-1}{u^2}$, and they are not zero on $\widehat E$. By [[ana.contract.inverse-function]] both maps send a small open neighbourhood of each point homeomorphically onto an open set. So by [[top.sheets.finite-fibres]] (a) they are coverings with six and two sheets. The set $\widehat E$ is the plane without seven points, so it is path connected.
+
+  *Step 3.* Part (c) holds. Let $G$ be the set of the six maps in (c). They send $\widehat E$ to itself, they form a group, and $g\circ\psi=g$ for $\psi\in G$. So they are deck transformations. If $g(v)=g(u)$, then $u^3$ and $v^3$ are roots of the same equation $t+\frac1t=w$. So $v^3=u^3$ or $v^3=\frac1{u^3}$, and $v=\psi(u)$ for some $\psi\in G$. So $G$ is transitive on each fibre. Let $\varphi$ be any deck transformation of $g$ and $u\in \widehat E$. Some $\psi\in G$ has $\psi(u)=\varphi(u)$, and by [[top.coverings.unique-lift]] $\varphi=\psi$. Each $\psi\in G$ sends the function $r(\omega^ku)$ to $r(\omega^k\psi(u))$, which is again one of the three. This gives a homomorphism from $G$ to the group of permutations of the three functions, up to the order of composition. If $\psi$ fixes all three, then $r(\psi(u))=r(u)$ gives $\psi(u)=u$ or $\frac1u$. In the second case $r(\omega\psi(u))=r(\frac\omega u)=r(\omega^2u)\ne r(\omega u)$. So $\psi=1$. Both groups have six elements, so all six permutations occur. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.sheets.cubic
+requires:
+- atom: top.sheets.finite-fibres
+  capability: apply
+  reason: A local homeomorphism whose fibres all have the same finite number of points is a covering.
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Where the derivative is not zero, the map is a local homeomorphism.
+- atom: top.coverings.unique-lift
+  capability: apply
+  reason: Two lifts that agree at one point are equal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $f\circ r=g$, and (b) holds.
+  title: Formulas
+- id: s2
+  output: Part (a) holds.
+  title: Two coverings
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The symmetries
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N4Sheets/Cubic.lean
+  declaration: Arche.Lessons.Next.N4Sheets.Cubic.cubic
+  scope: 'Parts (a), (b) and (c): the coverings with two and six sheets, the three different roots, the list of
+    the deck transformations, their transitivity, the normal subgroup, and an isomorphism with the permutations
+    of three things that tells how each map permutes the three functions. The formulas, the inverse function theorem
+    with top.sheets.finite-fibres, unique lifting and the argument for the trivial kernel are those of the prose.
+    The six maps are written as the dihedral group of order 6, and the six points of a fibre are counted as its
+    orbit instead of as two times three roots.'

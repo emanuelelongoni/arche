@@ -1,0 +1,73 @@
+id: cat.looks.spaces.proof
+kind: proof
+cluster: cat-looks
+status: draft
+title: A point at which everything small looks open
+gist: In a set larger than all the test spaces one point gets only very large neighbourhoods, so no image of a test
+  space comes close to it.
+body: |-
+  *The argument*
+
+  *Step 1.* There is an infinite set $M$ that is larger than every space in $\mathcal P$, and $Y=M\cup\{\infty\}$ has a topology in which a set $U$ is open exactly if $\infty\notin U$ or $Y\setminus U$ is smaller than $M$. For $M$ take the set of all subsets of the disjoint union of $\mathbb N$ and of all spaces in $\mathcal P$, which is larger than this union by Cantor's theorem. The union of open sets is open: if it contains $\infty$, then one of the sets does, and the complement of the union lies in the complement of this set. The intersection of two open sets $U,V$ that contain $\infty$ is open, because the union of two sets smaller than the infinite set $M$ is smaller than $M$. Indeed, one of the two is at least as large as the other, and if it is infinite, the union has its size by [[set.size.square]], (b). If both are finite, so is the union. Let $X$ be the set $Y$ with the discrete topology and let $f$ be the identity map. It is continuous and bijective. It is not a homeomorphism, since $\{\infty\}$ is open in $X$ and not in $Y$.
+
+  *Step 2.* If $P$ is in $\mathcal P$ and $g:P\to Y$ is continuous, then $g$ is also continuous as a map to $X$. The set $A=g(P)\setminus\{\infty\}$ is not larger than $P$, so it is smaller than $M$. Hence $V=Y\setminus A$ is open in $Y$, and $g^{-1}(V)=g^{-1}(\infty)$ is open in $P$. For each $B\subseteq M$ the set $B$ is open in $Y$, so $g^{-1}(B)$ is open too. Every subset of $Y$ is such a $B$ or $B\cup\{\infty\}$, so its inverse image is open. Because $f$ is the identity on the points, $h=g$ is the only map with $f\circ h=g$. This proves (a).
+
+  *Step 3.* If the condition in (b) holds for $T=I$, then $f$ is bijective. Every map to $I$ is continuous, and such a map is given by the set of points that go to $1$. So the condition says that $B\mapsto f^{-1}(B)$ is a bijection from the subsets of $Y$ to the subsets of $X$. The sets $Y$ and $f(X)$ have the same inverse image $X$, so $f(X)=Y$. For $x\in X$ there is a $B$ with $f^{-1}(B)=\{x\}$, so no other point of $X$ has the image $f(x)$.
+
+  *Step 4.* If the condition holds for $T=S$ too, then $f$ is a homeomorphism. A map to $S$ is continuous exactly if the points that go to $1$ form an open set. So for each open $U\subseteq X$ there is an open $V\subseteq Y$ with $f^{-1}(V)=U$. By step 3 $f$ is bijective, so $f(U)=V$. Thus the inverse map is continuous. Conversely, if $f$ is a homeomorphism, then $h=k\circ f^{-1}$ is the only map with $h\circ f=k$, for every space $T$ and every continuous $k:X\to T$. This proves (b). $\blacksquare$
+
+  *Remarks*
+
+  If all spaces in $\mathcal P$ are countable, the argument works with any uncountable set $M$. The neighbourhoods of $\infty$ may then be taken to be the sets that contain $\infty$ and miss at most countably many points.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.looks.spaces
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: Continuity is checked with inverse images of open sets.
+- atom: cat.transpose.cantor
+  capability: apply
+  reason: The set of all subsets is larger than the set.
+- atom: set.size.square
+  capability: apply
+  reason: Two sets that are smaller than an infinite set have together a size smaller than it.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is an infinite set $M$ that is larger than every space in $\mathcal P$, and $Y=M\cup\{\infty\}$
+    has a topology in which a set $U$ is open exactly if $\infty\notin U$ or $Y\setminus U$ is smaller than $M$.
+  title: The two spaces
+- id: s2
+  output: If $P$ is in $\mathcal P$ and $g:P\to Y$ is continuous, then $g$ is also continuous as a map to $X$.
+  title: Every look from the set is continuous into the discrete space
+  after:
+  - s1
+- id: s3
+  output: If the condition in (b) holds for $T=I$, then $f$ is bijective.
+  title: Maps to the indiscrete space are subsets
+- id: s4
+  output: If the condition holds for $T=S$ too, then $f$ is a homeomorphism.
+  title: Maps to the other space are open sets
+  after:
+  - s3
+hypotheses:
+- hypothesis: $\mathcal P$ is a set.
+  used_in:
+  - s1
+- hypothesis: The maps into $S$ and into $I$ are both used.
+  used_in:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N6Looks/Spaces.lean
+  declaration: Arche.Lessons.Next.N6Looks.Spaces.spaces
+  scope: 'Parts (a) and (b), with the same construction: M is the set of subsets of the disjoint union of the natural
+    numbers and of all test spaces, and Y is M with the point at infinity. The set of test spaces is a family indexed
+    by a set of the same universe. The remark on countable test spaces is not formalised.'

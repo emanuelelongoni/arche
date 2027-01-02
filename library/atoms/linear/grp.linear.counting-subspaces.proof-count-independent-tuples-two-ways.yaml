@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof A of the count of subspaces: count independent tuples in two ways.**
+  **Proof of the count of subspaces: count independent tuples in two ways.**
 
   *Idea.* An independent $k$-tuple is the same as a $k$-dimensional subspace together with an ordered basis of it. Every subspace has the same number of ordered bases.
 
@@ -35,6 +35,12 @@ annotations:
   - '[[grp.linear.count-independent-tuples]].'
   packaging:
   - Direct; a double count.
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The pairs of a $k$-dimensional subspace and an ordered basis of it are counted twice. By bases they
+    are the independent $k$-tuples, and by subspaces each subspace contributes equally many.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.linear.count-independent-tuples
   capability: apply
@@ -42,3 +48,13 @@ requires:
 - atom: grp.linear.order-of-gl
   capability: apply
   reason: Convert the resulting quotient of products to the equivalent quotient of general linear group orders.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/CountSubspaces.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.CountSubspaces.byTuples
+  scope: 'For a finite field F with q = Nat.card F and 0 <= k <= n, as an equality of rational numbers: the number
+    of k-dimensional subspaces of F^n is the product over i < k of (q^(n-i)-1)/(q^(i+1)-1), is N_q(n,k)/N_q(k,k)
+    with N_q the product of count-independent-tuples, is the order of GL_n divided by the orders of GL_k and GL_{n-k}
+    and q^(k(n-k)), and for k = 1 is (q^n-1)/(q-1). All denominators are non-zero since q >= 2, and GL_0 has one
+    element. As in the atom: pairs of a subspace and an ordered basis of it are counted by their tuples and by subspaces,
+    each with N_q(k,k) bases; then q^i is cancelled and the denominators are read in the other order, and the order
+    of GL_n is split after k factors. The counts of tuples and of GL_n are imported from their certificates.'

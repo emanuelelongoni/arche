@@ -39,20 +39,42 @@ source:
 solves: x.grp.foundations.binary-operations.17
 techniques:
 - atom: tech.transport-structure-along-an-isomorphism
-  citation: '[[tech.transport-structure-along-an-isomorphism]] in (c): the operation is recognised, by
-    the factorisation, as multiplication carried across $\varphi$, and the neutral and invertible elements
-    are carried back instead of being found again.'
+  citation: '[[tech.transport-structure-along-an-isomorphism]] in (c): the operation is recognised, by the factorisation,
+    as multiplication carried across $\varphi$, and the neutral and invertible elements are carried back instead
+    of being found again.'
 references:
 - grp.actions.stabilisers-conjugate
 - grp.zoo.f20
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: ring.poly.grid
+  capability: apply
+  reason: It justifies concluding that the polynomial difference in part (a), which vanishes at every real point, has all coefficients zero.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: It supplies the associative identity whose two expanded sides are equated in part (a).
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: It supplies the two-sided neutral-element condition used to identify the neutral elements in parts (b) and (d).
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: It supplies the meaning of invertible used for the operation and for ordinary multiplication in part (c).
+- atom: grp.foundations.closed-subset
+  capability: read
+  reason: It gives the meaning of saying that the real numbers other than $-q/s$ are closed under the operation.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]] in (c): the operation is recognised, by the factorisation,
-    as multiplication carried across $\varphi$, and the neutral and invertible elements are carried back
-    instead of being found again.'
+    as multiplication carried across $\varphi$, and the neutral and invertible elements are carried back instead
+    of being found again.'
   related_uses:
   - Building a group by carrying an operation across a bijection is lesson 2's `grp.foundations.transport-of-structure`;
-    conjugate stabilisers are found the same way in [[grp.actions.stabilisers-conjugate]]. The matrices
-    $\bigl(\begin{smallmatrix} s & q \\ 0 & 1 \end{smallmatrix}\bigr)$ that represent $\varphi$ belong
-    to the affine group of the line, [[grp.zoo.f20]] being a finite relative.
+    conjugate stabilisers are found the same way in [[grp.actions.stabilisers-conjugate]]. The matrices $\bigl(\begin{smallmatrix}
+    s & q \\ 0 & 1 \end{smallmatrix}\bigr)$ that represent $\varphi$ belong to the affine group of the line, [[grp.zoo.f20]]
+    being a finite relative.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B11.lean
+  declaration: Arche.Lessons.Sol.L1.B11.affine_operations
+  scope: 'Over the reals: the associativity conditions and the full list of associative operations, the neutral
+    elements in each case, the map sx+q carrying the operation to multiplication, invertible elements and inverses,
+    the absorbing element, and that a two-sided neutral element forces associativity.'

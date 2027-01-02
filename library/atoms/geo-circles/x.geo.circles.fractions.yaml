@@ -1,0 +1,26 @@
+id: x.geo.circles.fractions
+kind: problem
+cluster: geo-circles
+status: draft
+title: A circle over every fraction
+gist: Over every fraction stands a circle whose size is given by the denominator, and one asks which of them touch.
+body: |-
+  For a fraction $\frac pq$ in lowest terms with $q\ge1$ let $C\!\left(\frac pq\right)$ be the circle in the upper half-plane with the radius $\frac1{2q^2}$ that touches the real line at $\frac pq$. An integer $p$ is the fraction $\frac p1$.
+
+  (a) Show that the open discs of two different circles of this kind have no common point, and that the circles of $\frac pq$ and $\frac rs$ touch exactly if $ps-qr=\pm1$.
+
+  (b) The circles of $\frac pq$ and $\frac rs$ touch. Which circle of this kind touches both of them and the real line between $\frac pq$ and $\frac rs$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice.farey
+  capability: compare
+  reason: Neighbours in a Farey sequence have the determinant one.
+exercises:
+- atom: geo.lattice.farey
+  capability: apply
+cue: named
+difficulty:
+- idea

@@ -3,7 +3,7 @@ kind: problem
 cluster: actions
 status: draft
 body: Let $G$ be a finite non-abelian group and $p$ a prime dividing $|G|$. Show that there is an element
-  $a \notin Z(G)$ such that $p$ divides $|C_G(a)|$. What does this say about the two cases of Proof B
+  $a \notin Z(G)$ such that $p$ divides $|C_G(a)|$. What does this say about the two cases of the class-equation proof
   of Cauchy's theorem?
 source:
   path: lessons/groups/actions/09-cauchy.md
@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: It makes sense of the divisibility conditions $p$ divides $|G|$ and $p$ divides $|C_G(a)|$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: It supplies $Z(G)$ and the condition $a \notin Z(G)$ in the question.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: It supplies the centralisers $C_G(a)$ whose orders are asserted to be divisible by $p$.
+- atom: grp.actions.cauchy.proof-induction-with-the-class-equation
+  capability: read
+  reason: It describes the two cases of the class-equation proof whose relevance is asked about.

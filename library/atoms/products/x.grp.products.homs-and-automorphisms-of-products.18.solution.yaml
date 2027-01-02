@@ -7,7 +7,7 @@ body: |-
 
   Line C is the $n$-factor form of the universal property of the product ([[x.grp.products.direct-product.10]], part (a)).
 
-  The order is forced: B uses the $L$ of A; C rewrites the equation that B produces; D starts from the equation of C; E needs D for every $L$. This is part 2 of Proof A of [[grp.products.cancellation]].
+  The order is forced: B uses the $L$ of A; C rewrites the equation that B produces; D starts from the equation of C; E needs D for every $L$. This is part 2 of the homomorphism-counting proof of [[grp.products.cancellation]].
 
   X is false. For $A = B = C_2$ and $n = 2$, take $\theta$ to be the swap of the two coordinates: the composite sends $a$ to the first coordinate of $\theta(a, e) = (e, a)$, which is $e$, so it is the trivial map, not an isomorphism. Y is false: $\hom(C_2, D_4) = 6$ (Exercise 17), which does not divide $|D_4| = 8$. Neither is needed.
 source:
@@ -26,6 +26,25 @@ references:
 - grp.products.crt
 - tech.map-into-a-product-by-components
 - x.grp.products.direct-product.10
+requires:
+- atom: grp.products.product-universal-property-family
+  capability: apply
+  reason: Line C is justified by the universal property of the product for $n$ factors, which turns a homomorphism into a product into its component homomorphisms.
+- atom: grp.products.hom-counts-determine-group
+  capability: apply
+  reason: Line E uses the theorem that two finite groups with equal homomorphism counts from every finite group are isomorphic.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The counterexample to X takes $A=B=C_2$ and uses the cyclic group of order $2$.
+- atom: x.grp.products.homs-and-automorphisms-of-products.17.solution
+  capability: apply
+  reason: The refutation of Y uses the count $\hom(C_2, D_4) = 6$ obtained in Exercise 17.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The number $|D_4| = 8$, compared with $6$ to show the claimed divisibility fails, comes from the group $D_4$.
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: The counterexample takes $\theta$ to be the coordinate swap, which the commutativity theorem shows to be an isomorphism $C_2 \times C_2 \to C_2 \times C_2$.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]]: line C counts homomorphisms into $A^n$ as $n$-tuples of

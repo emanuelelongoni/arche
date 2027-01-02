@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: lin.coords.basis
+  capability: read
+  reason: The question uses a basis of $n$ elements and the definition of $\dim$ as the number of elements in a basis.
+- atom: lin.spaces.subspace-test
+  capability: read
+  reason: It supplies the notion of a subspace $U$ and the test used when constructing complements.
+- atom: lin.spaces.quotient
+  capability: read
+  reason: Part (a) asks for the dimension of $V/U$ and for a basis of this quotient space.
+- atom: lin.spaces.sum
+  capability: read
+  reason: Part (b) defines a complement by $U \cap C = 0$ and $U + C = V$.

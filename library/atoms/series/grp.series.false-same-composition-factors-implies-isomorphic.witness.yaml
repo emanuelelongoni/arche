@@ -14,3 +14,16 @@ refutes: grp.series.false-same-composition-factors-implies-isomorphic
 references:
 - grp.classification.order-up-to-7
 - grp.series.order-from-factors
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The witness compares the composition factors of $C_4$ and $V_4$, both read as $C_2,C_2$ with multiplicity.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The group $C_4$ has a generator of order $4$, so it has an element of order $4$.
+- atom: grp.zoo.v4-data
+  capability: read
+  reason: Every non-identity element of $V_4$ has order $2$, so $V_4$ has no element of order $4$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism would preserve the order of an element, so the order $4$ element of $C_4$ and its absence in $V_4$ show that the two groups are not isomorphic.

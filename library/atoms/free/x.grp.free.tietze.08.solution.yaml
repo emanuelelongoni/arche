@@ -28,6 +28,19 @@ references:
 - grp.free.generator-elimination
 - tech.change-the-presentation
 - x.grp.free.tietze.01
+requires:
+- atom: grp.free.generator-elimination
+  capability: apply
+  reason: Statement 3 eliminates first $x_3$, then $x_4$, and finally $x_2$ from the successive relator sets.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: The relator $x_2(x_1x_2x_1)x_2^{-1}$ may be replaced by $x_1x_2x_1$ because they have the same normal closure.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The substitutions give $x_2 = x_1^{-1}x_1^{-1}$ and reduce the remaining relator to $x_1^{-5}$.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: The resulting presentation $\langle x_1 \mid x_1^{-5}\rangle = \langle x_1 \mid x_1^5\rangle$ is identified as $C_5$.
 annotations:
   technique_note:
   - '[[tech.change-the-presentation]].'

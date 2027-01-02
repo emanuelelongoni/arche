@@ -18,6 +18,13 @@ source:
   last: 181
 references:
 - grp.order.false-supremum-independent-of-ambient
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Upper and lower bounds compare elements in a partially ordered set.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The supremum is the least element of the set of upper bounds.
 relations:
 - relation: illuminates
   target: grp.foundations.generated-subgroup

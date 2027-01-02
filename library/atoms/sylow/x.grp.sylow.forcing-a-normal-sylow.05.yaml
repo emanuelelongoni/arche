@@ -12,3 +12,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The assertion concerns a Sylow $5$-subgroup of a group of order $80$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion asks whether such a Sylow subgroup must be normal.

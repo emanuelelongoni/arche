@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-holds-together" of the inquiry "graph-means" in docs/proposals/levels
 checks: dev.comb.graphs.trees.hold-together/checks/
 mathematics: dev.comb.graphs.trees.hold-together/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -57,6 +59,8 @@ At the end there are $m$ edges and, say, $c$ pieces. The number of pieces has go
 $$\text{closing edges} = m - (n - c) = m - n + c .$$
 
 Look at this once more. *Which* edges close a cycle can depend on the order in which one draws. *How many* there are does not, for the right side knows nothing about an order. We call this number the number of *holes* of the graph.
+
+::live comb-graphs/own show=tree
 
 :::atom comb.graphs.tree | What makes a graph a tree?
 Let $G$ be a graph with $n \ge 1$ vertices and $m$ edges.
@@ -114,6 +118,10 @@ This was your guess about the bottle. What do you say now?
 :::
 
 In the bottle there are $18$ atoms. The bonds have $4 \cdot 6 + 12 = 36$ ends, so there are $18$ bonds. A tree would have $17$. So $m - n + 1 = 1$, and exactly one edge closes a cycle. Without this edge $uv$ there is a tree, and in a tree exactly one path leads from $u$ to $v$. So there is exactly one ring. We do not know how long it is. But without having seen the molecule we know that *it has a hole, and only one*.
+
+Build it. The hydrogen atoms take every bond that the carbon atoms leave free.
+
+::live comb-graphs/own show=bottle
 
 :::write whole-proof proof | One less than the points
 Write the count of the pieces out in full. Prove: a connected graph with $n \ge 1$ vertices has at least $n - 1$ edges, and it has exactly $n - 1$ if and only if it has no cycle.
@@ -176,7 +184,7 @@ Add up the notes along a closed walk.
 
 *How many choices?* Let $p$ and $q$ be two solutions. Then $p - q$ has the same value at neighbours, and the graph is connected. So $p - q$ [is constant](/read/dev.comb.graphs.connected.every-point). Conversely one may add a constant to a solution. The notes determine the differences of heights, but not where the height $0$ is. There is one solution for each height that one gives to the hut $o$. The solutions form [a line without an origin](/read/dev.grp.actions.torsor.points-without-origin).
 
-*In a tree* every choice of notes fits. For there is exactly one path from $o$ to $x$, and one may take the sum along it as $p(x)$. If $x$ and $y$ are neighbours, then the path from $o$ to one of them goes through the other. For if the path to $x$ does not visit $y$, then with the edge $xy$ it becomes the path to $y$. So the equation for $xy$ holds.
+*In a tree* every choice of notes fits. For there is exactly one path from $o$ to $x$, and one may take the sum along it as $p(x)$. If $x$ and $y$ are neighbours, then the path from $o$ to one of them goes through the other. For if the path to $x$ does not visit $y$, then with the edge $xy$ it becomes the path to $y$. If it does visit $y$, then its part up to $y$ is the path to $y$ and does not visit $x$, so with the edge $yx$ it becomes the path to $x$. In both cases the equation for $xy$ holds.
 
 In general take a spanning tree. Its $n - 1$ notes may be chosen freely, and they determine all differences. Each of the $m - n + 1$ other edges then gives one condition. So the number of holes is the number of [tests that the notes have to pass](/read/dev.lin.systems.obstruction.no-solution). Can they also tell [which note is wrong](/read/dev.comb.heights.loops.which-sign-is-wrong)?
 :::

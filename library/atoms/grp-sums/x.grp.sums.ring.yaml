@@ -1,0 +1,29 @@
+id: x.grp.sums.ring
+kind: problem
+cluster: grp-sums
+status: draft
+title: Friends in a ring
+gist: For n friends in a ring who pass coins to both neighbours decide which positions can be reached from one another,
+  and find the group of classes.
+body: |-
+  Let $n\ge3$ friends sit in a ring, numbered $1,\dots,n$. In a move a friend gives one coin to each of the two neighbours, or takes one from each of them. Debts are allowed.
+
+  (a) Show that the group $K$ of [[grp.sums.coins]] is cyclic with $n$ elements.
+
+  (b) One friend has $c$ coins and all others have none. Let $1\le s<n$. Exactly when can moves bring all $c$ coins to the friend $s$ seats further on?
+
+  *Hint.* Multiply the number of coins of the friend $i$ by $i$ and add.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.sums.coins
+  capability: apply
+  reason: It gives the number of classes.
+exercises:
+- atom: grp.sums.coins
+  capability: apply
+cue: hinted
+difficulty:
+- idea

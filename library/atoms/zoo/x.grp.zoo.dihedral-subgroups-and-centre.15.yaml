@@ -13,3 +13,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The claim concerns quotients of $D_n$ by its normal subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The quotient in the claim is taken by a normal subgroup, so that notion is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The claim describes every quotient of $D_n$, so the quotient group construction is required.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claim mentions a quotient cyclic of order $2$, so the notion of a cyclic group is required.

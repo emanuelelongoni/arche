@@ -25,6 +25,19 @@ references:
 - grp.free.presentation
 - grp.order.well-defined-map
 - tech.check-well-definedness
+requires:
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: The flaw is that the rule $g'(m+kx)=g(m)$ must give the same value for every way of writing one element.
+- atom: grp.abelian.extend-by-one-element
+  capability: apply
+  reason: Once $g(nx)=0$, the lemma shows that the proposed rule actually extends the homomorphism with $d=0$.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: 'The set $\lbrace k : kx \in M \rbrace$ is a subgroup of $\mathbb{Z}$, so it can be written as $n\mathbb{Z}$.'
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: In comparing the two expressions, the second value is $g(0)=0$, which is the rule that a homomorphism sends the identity to the identity.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

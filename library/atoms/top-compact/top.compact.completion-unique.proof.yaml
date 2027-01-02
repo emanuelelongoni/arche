@@ -7,7 +7,7 @@ gist: The identification of the dense parts extends, and the two extensions undo
 body: |-
   *The idea*
 
-  On the dense part the map is prescribed. Everything else follows by continuity.
+  On the dense part the map is prescribed, and it preserves distances there. So it extends to a map that preserves distances, and continuity leaves only one choice.
 
   *The argument*
 
@@ -19,10 +19,16 @@ source:
   original: true
 references: []
 proves: top.compact.completion-unique
+techniques:
+- atom: tech.universal-property-uniqueness
+  citation: Between two completions there are continuous maps $\varphi$ and $\psi$ that respect $X$. Their composite
+    and the identity both extend the same map from the dense image of $X$, so they are equal.
+  distance: 1
+  span: whole
 requires:
 - atom: top.compact.extension
   capability: apply
-  reason: Extend a map from a dense set.
+  reason: Extend a map that preserves distances from a dense set into a complete space.
 parts:
 - id: idea
   title: The idea

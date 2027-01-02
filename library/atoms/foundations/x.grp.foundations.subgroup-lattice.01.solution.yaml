@@ -23,11 +23,31 @@ references:
 - grp.foundations.order-of-power
 - grp.foundations.subgroup-lattice-of-cyclic
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Part (a) uses that $\mathbb{Z}/12$ has exactly one subgroup of each order dividing $12$, namely $\langle12/d\rangle$ for order $d$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Part (b) computes $|8|=12/\gcd(12,8)=3$ in order to identify $\langle8\rangle$ with $\langle4\rangle$.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The subgroup diagram is read and drawn using covering relations in the subgroup lattice.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Part (c) names maximal and minimal subgroups from the diagram, which uses their definitions.
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: The symbols $\wedge$ and $\vee$ in part (b) denote the meet and join of subgroups in the subgroup lattice.
 annotations:
   technique_note:
-  - None from the registry. The subgroups are read off from the description of the subgroups of a cyclic
-    group, and meets and joins are read off the diagram.
+  - None from the registry. The subgroups are read off from the description of the subgroups of a cyclic group,
+    and meets and joins are read off the diagram.
   related_uses:
   - The same diagram, for any $n$, is [[grp.foundations.subgroup-lattice-of-cyclic]]; its shape for $\mathbb{Z}$
-    itself is [[grp.foundations.lattice-of-z]]. The longest chains in this diagram are counted in Exercise
-    19.
+    itself is [[grp.foundations.lattice-of-z]]. The longest chains in this diagram are counted in Exercise 19.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B26.lean
+  declaration: Arche.Lessons.Sol.L1.B26.lat01
+  scope: The complete list of subgroups of Z/12 with orders and all inclusions, the four meets and joins, and the
+    maximal and minimal subgroups. The drawing is represented by the inclusion criterion.

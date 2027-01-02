@@ -7,7 +7,7 @@ body: |-
 
   An inner product preserved by $H$: add up the dot product moved by the six elements, $\langle u, v \rangle = \sum_{g \in H} (gu) \cdot (gv) = u^{\mathsf{T}}\big(\sum_{g \in H} g^{\mathsf{T}}g\big)v$. The six matrices $g^{\mathsf{T}}g$ are $I$, $\begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}$, $\begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}$ for $g = I, M, M^2$, and the same three again for $g = T, MT, M^2T$ in the order $I$, $\begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}$, $\begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}$. Their sum is $\begin{pmatrix} 8 & -4 \\ -4 & 8 \end{pmatrix}$. Dividing by $4$, which changes nothing essential,
 
-  $$\langle u, v \rangle = 2u_1v_1 - u_1v_2 - u_2v_1 + 2u_2v_2 , \qquad \langle v, v \rangle = v_1^2 + v_2^2 + (v_1 - v_2)^2 > 0 \ \text{ for } v \ne 0 .$$
+  $$\begin{aligned}\langle u, v \rangle &= 2u_1v_1 - u_1v_2 - u_2v_1 + 2u_2v_2 ,\\ \langle v, v \rangle &= v_1^2 + v_2^2 + (v_1 - v_2)^2 > 0 \ \text{ for } v \ne 0 .\end{aligned}$$
 
   It is preserved by $T$, because exchanging the two coordinates of both vectors does not change the formula, and by $M$, because $M^{\mathsf{T}}\begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}M = \begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$; so it is preserved by the group they generate.
 
@@ -42,10 +42,32 @@ references:
 - grp.zoo.eg-d1-and-d2
 - tech.average-over-the-group
 - x.grp.linear.plane-isometries.16
+requires:
+- atom: grp.zoo.dn-presentation-rotation-reflection
+  capability: apply
+  reason: The conclusion $H\cong D_3$ uses the characterisation of $D_3$ by an element of order $3$ and an element of order $2$ inverting it.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The fact that $T\notin\langle M\rangle$ uses that a group of order $3$ has no element of order $2$.
+- atom: grp.extensions.maschke.proof-average-an-inner-product
+  capability: apply
+  reason: Part (b) applies the averaging construction to obtain $\langle u, v \rangle = \sum_{g \in G} (gu) \cdot (gv)$ as an invariant inner product.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: Part (d) uses that every element of $O_2$ is a rotation about the origin or a reflection in a line through the origin.
+- atom: grp.linear.finite-subgroups-of-o2
+  capability: apply
+  reason: The classification of finite subgroups of $O_2$ yields the cyclic groups and the dihedral groups of order $2n$ in part (d).
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The verification that $BgB^{-1}\in O_2$ and that $H$ is not contained in $O_2$ uses the defining property of $O_2$.
+- atom: grp.linear.positive-definite-inner-product
+  capability: read
+  reason: The displayed formula $\langle v, v \rangle = v_1^2 + v_2^2 + (v_1 - v_2)^2 > 0$ verifies that the constructed form is an inner product.
 annotations:
   technique_note:
   - '[[tech.average-over-the-group]], without the division.'
   related_uses:
-  - Proof B of [[grp.extensions.maschke]]; [[grp.extensions.eg-invariant-inner-product-for-an-element-of-order-three]],
+  - The inner-product proof of [[grp.extensions.maschke]]; [[grp.extensions.eg-invariant-inner-product-for-an-element-of-order-three]],
     the subgroup $\langle M \rangle$ of $H$. A finite group of isometries of the plane fixes a point for
     the same reason, the average of an orbit being a fixed point ([[x.grp.linear.plane-isometries.16]]).

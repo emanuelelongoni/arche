@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Logged } from "../../lib/study/drilled.ts";
 import { DAY } from "../../lib/study/known.ts";
+import { ask } from "../../lib/study/known.ts";
 import { again, beliefOf, choose, doubtful, due, evidence, rests, scopeOf, today, type NextData, type Pooled, type Said } from "../../lib/study/next.ts";
 
 /** Two subjects: a chain of six readings, and one of four whose first needs the second reading of the other. */
@@ -69,6 +70,14 @@ test("an old answer says less, and work on what stands on it keeps a reading ali
   assert.ok(used.due > alone.due);
 });
 
+test("answers count as learned here from the first one on the reading's own page", () => {
+  const l = [log("a0/0", 9, "wrong", "next"), log("a0/0", 8), log("a0/1", 2, "right", "next"), log("a1/0", 2, "right", "next")];
+  const e = evidence(d, l, said(), now);
+  assert.deepEqual(e.map((x) => [x.of, x.answer, x.after ?? false]), [[0, "wrong", false], [0, "right", true], [0, "right", true], [1, "right", false]]);
+  // The miss from before reading does not weigh on what is there now.
+  assert.ok(beliefOf(d, l, said({ far: { a: 0, b: 0 } }), now).held[0] > 0.85);
+});
+
 test("an hour holds more than a quarter of one, and begins with what is about to be lost", () => {
   const l = [0, 1, 2, 3].flatMap((i) => [log(`a${i}/0`, 40, "right", "next"), log(`a${i}/1`, 40, "right", "next")]);
   const s = said({ far: { a: 0.6 } });
@@ -89,16 +98,20 @@ test("before a subject that builds on another there are a few questions, and non
   assert.deepEqual(first(s), { kind: "assess", scope: "before:b", why: "begin" });
 });
 
-test("a check follows the work: after six readings, or after two weeks with any, and never without", () => {
-  const s = said({ ended: now - 20 * DAY });
-  const at = (l: Logged[], x = s) => doubtful(d, beliefOf(d, l, x, now), l, x, now);
+test("a check follows the work: after twelve readings, or after four weeks, and never before anything was answered", () => {
+  const s = said({ ended: now - 40 * DAY });
+  const readings = chain("a", 0, 12, 0, []);
+  const long: NextData = { ...d, readings, owner: Object.fromEntries(readings.flatMap((r, i) => r.questions.map((q) => [q.id, i]))) };
+  const at = (l: Logged[], x = s) => doubtful(long, beliefOf(long, l, x, now), l, x, now);
   const read = (n: number, days: number) => Array.from({ length: n }, (_, i) => log(`a${i}/0`, days));
-  assert.equal(at(read(6, 1), said({ ended: now - 3 * DAY })), 0);
-  assert.equal(at(read(5, 1), said({ ended: now - 3 * DAY })), null);
+  assert.equal(at(read(12, 1), said({ ended: now - 3 * DAY })), 0);
+  assert.equal(at(read(11, 1), said({ ended: now - 3 * DAY })), null);
   assert.equal(at(read(1, 1)), 0);
   assert.equal(at([]), null);
   // What was read before the last assessment does not count again.
-  assert.equal(at(read(6, 30)), null);
+  assert.equal(at(read(12, 60), said({ ended: now - 3 * DAY })), null);
+  // But after a pause of weeks one is asked what has stayed.
+  assert.equal(at(read(12, 60)), 0);
 });
 
 test("coming back asks something new: the same purpose after a mistake, another after a success", () => {
@@ -111,4 +124,21 @@ test("coming back asks something new: the same purpose after a mistake, another 
   const all = ["p1", "p2", "r1", "r2"].map((id, i) => log(id, 40 - 10 * i));
   assert.notEqual(again(pool, all, ["matrices"], now)!.id, "r2");
   assert.equal(again([q("x", "s", 1, ["matrices"])], [], ["matrices"], now), null);
+});
+
+test("an assessment begins in the subject the reader named, with something they probably have", () => {
+  const first = (s: Said, name = "all") => {
+    const scope = scopeOf(d, name, s, []);
+    const at = ask(beliefOf(d, [], s, now), scope.among, d.readings.map(() => 0.25), 0, scope);
+    return at === null ? null : d.subjects[d.readings[at].tree].id;
+  };
+  for (const id of ["a", "b"]) {
+    const far = { a: 0, b: 0, [id]: 0.7 };
+    assert.equal(first(said({ far })), id);
+    assert.equal(first(said({ far }), `tree:${id}`), id);
+  }
+  // Of two they have begun, the one they want to study now.
+  assert.equal(first(said({ far: { a: 0.3, b: 1 }, focus: ["a"] })), "a");
+  // Nothing begun there: what it needs comes first, as before.
+  assert.equal(scopeOf(d, "tree:b", said({ far: { a: 0.5, b: 0 } }), []).first, undefined);
 });

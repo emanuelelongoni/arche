@@ -20,8 +20,15 @@ references:
 - grp.permutations.disjoint-permutations-commute
 - grp.permutations.false-infinite-decomposition
 - grp.permutations.false-product-of-cycles-is-its-decomposition
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The theorem writes $\sigma$ as a product of pairwise disjoint cycles, so you need cycles, their supports and disjointness.
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: read
+  reason: Statement 3 says that the supports of the cycles are the orbits of $\sigma$ with at least two points.
 relations:
 - relation: uses
   target: grp.permutations.orbits-of-a-permutation
-  reason: Proof A builds one cycle on each orbit of σ that has at least two points, and the uniqueness
+  reason: The orbit proof builds one cycle on each orbit of σ that has at least two points, and the uniqueness
     part shows that the support of any cycle in a disjoint factorisation is such an orbit.

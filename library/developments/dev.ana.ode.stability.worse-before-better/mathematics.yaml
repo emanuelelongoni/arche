@@ -1,0 +1,83 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: The solution of x' = -x + 10y, y' = -y with x(0) = 0, y(0) = 1 is (10t e^(-t), e^(-t)), and the largest value of the first component is 10/e, at
+    t = 1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter1/Opening.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter1.Opening.certificate
+    scope: "Existence and uniqueness on the real line by integrating factors, and the sharp upper bound attained at one."
+- id: m2
+  place: '"Another ruler"'
+  claim: Let all eigenvalues of the real matrix A have negative real parts and V(x) = the integral of |e^(sA)x|^2 over s >= 0. Along every solution x(t)
+    of x' = Ax the slope of V(x(t)) is -|x(t)|^2. For the matrix of the opening V = (x^2 + 10xy + 51y^2)/2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter1/Ruler.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter1.Ruler.certificate
+    scope: "Integrability and tail derivative along every real solution via the flow identity, and explicit evaluation using the Lyapunov equation."
+- id: m3
+  place: '"Another ruler", the note'
+  claim: If the powers of a real matrix A tend to 0, then W(x) = the sum over k >= 0 of |A^k x|^2 is finite, a quadratic form, positive for x != 0, and
+    W(Ax) = W(x) - |x|^2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter1/Discrete.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter1.Discrete.certificate
+    scope: "Convergence as a positive definite quadratic form and the exact shift identity via a contracting power."
+- id: m4
+  place: The problem "Each alone is harmless"
+  claim: 'For A = (0 2; 0 0), B = (0 0; 2 0): A^2 = B^2 = 0 and (AB)^k has the entry 4^k. If finitely many real matrices all satisfy |A_i x| <= r|x| for
+    one Euclidean norm and one r < 1, every sequence of products of k of them tends to 0. With |x|^2 = x_1^2 + 16 x_2^2 one has |Ax|^2 <= |x|^2/4.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter1/Products.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter1.Products.certificate
+    scope: "Nilpotence, exact growing entry, weighted inequality and convergence for arbitrary words in any family contracting in one transported norm."
+- id: m5
+  place: The problem "On the border"
+  claim: Let no eigenvalue of the complex matrix A have a positive real part. All solutions of x' = Ax are bounded for t >= 0 if and only if ker(A - l)
+    = ker (A - l)^2 for every eigenvalue l with real part 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter1/Border.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter1.Border.certificate
+    scope: "Both directions for complex systems on forward time using generalized eigenspaces and an explicit growing solution if the kernel test fails."
+- id: m6
+  place: What the tool "ruler" says of its machine
+  claim: For real c and g > 0 let V(x, y) = x^2/2 + 2qxy + ry^2 with q = c/(2(1 + g)) and r = (1 + 2cq)/(2g). Along every solution of x' = -x + cy, y' =
+    -gy the slope of V is -(x^2 + y^2), V is positive for (x, y) not 0, and V is the integral of x^2 + y^2 along the solution over all later times. For
+    g < 0 no quadratic form that is positive for every vector other than 0 falls along every solution other than 0. For g = 0 the integral is infinite for
+    every solution with y(0) not 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter3/Ruler.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter3.Ruler.certificate
+    scope: "For all real c and g, solutions on the real line satisfy the claimed positivity, derivative and integrable tail formula when g is positive. For negative g a single growing solution defeats every positive definite quadratic form. For zero g and nonzero initial y the integral diverges from any starting time."
+- id: m7
+  place: What the tool "ruler" says of the machine that is nearly linear
+  claim: Let c >= 0 and g > 0. For the law x' = -x + cy + x^2, y' = -gy there is a function p on the real numbers whose values are real numbers or
+    minus infinity, with p(0) = 1, such that the following holds. If p(y) is a real number, a solution with the start (x, y) tends to (0, 0) if
+    x < p(y), tends to (1, 0) if x = p(y), and has an x that passes every bound in a finite time if x > p(y). If p(y) is minus infinity, every
+    solution with the start (x, y) has an x that passes every bound in a finite time. This occurs, for example for c = 2, g = 1/16 and y = 1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeStabilityWorseBeforeBetter3/System.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeStabilityWorseBeforeBetter3.System.certificate
+    scope: "Full threshold classification in WithBot ℝ, including p(0)=1 and p(1)=−∞ in the example. Constructs unique forward solutions up to their maximal time and proves divergence to positive infinity at every finite endpoint."
+- id: m10
+  place: '"Steps": small entries'
+  claim: Let A be a complex n by n matrix with n >= 1, and let c be a number with |a_ij| <= c for all i, j and n c < 1. Then all entries of A^k tend to 0
+    as k grows. The n by n matrix with all entries 1/n maps the vector (1, ..., 1) to itself, so its powers do not tend to 0. The square of the matrix
+    with the rows (0, 1000) and (0, 0) is 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Next/OdeStability/SmallEntries.lean
+    declaration: Arche.Lessons.Next.OdeStability.SmallEntries.certificate
+    scope: "The whole claim, for every n >= 1 and every complex matrix. That powers tend to 0 is said entry by entry, and that they do not tend to 0 means that not all entries tend to 0."
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent of another session, read against the claim by the writer

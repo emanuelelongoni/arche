@@ -17,3 +17,22 @@ source:
   first: 216
   last: 230
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim speaks of the image of an element under every homomorphism from $G$ to an abelian group.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: The universal property shows that $x$ and $y$ have the same image under every homomorphism to an abelian group exactly when $xG'=yG'$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The conclusion of the claim is that $x$ and $y$ are conjugate in $G$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim concludes that $x$ and $y$ have the same order.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: Conjugate elements have the same order, which is what the claim asserts in particular.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: It defines the derived subgroup $G'$ that occurs in the equivalent condition $xG'=yG'$.

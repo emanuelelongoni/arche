@@ -1,0 +1,91 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: 'If r is rational and a = 36r, b = 100r, c = 225r are integers, then r = b + c - 9a, so r is an integer. No two of the three conditions are enough:
+    1/4, 1/9 and 1/25 each satisfy two of them and are not integers. The numbers 6, 10, 15 are enough, with r = 6r + 10r - 15r, and 6, 10, 14 are not, as
+    r = 1/2 shows.'
+  lean:
+    path: lean/Arche/Developments/GlueThreeWays/Claim1.lean
+    declaration: Arche.Developments.GlueThreeWays.Claim1.certificate
+    scope: All parts of the claim are proved, the formula and the combination with 6, 10, 15 for every rational number r.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: The first pause
+  claim: There is no integer n that is even and congruent to 1 modulo every odd prime number.
+  lean:
+    path: lean/Arche/Developments/GlueThreeWays/Claim2.lean
+    declaration: Arche.Developments.GlueThreeWays.Claim2.certificate
+    scope: 'The claim is proved, and also its reason: an integer that is congruent to 1 modulo every odd prime is 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"When the pieces are not known to be one thing"'
+  claim: Let R = Z/6. In the ring of fractions with the powers of 6 = 0 as denominators all elements are equal, so 1/2 and 0/3 agree there. -1 is not equal
+    to 0/3 in the ring of fractions with the powers of 3 as denominators. 2 is equal to 1/2 in the ring of fractions with the powers of 2 as denominators
+    and to 0/3 in the one with the powers of 3, and it is the only such element of Z/6.
+  lean:
+    path: lean/Arche/Developments/GlueThreeWays/Claim3.lean
+    declaration: Arche.Developments.GlueThreeWays.Claim3.certificate
+    scope: All parts of the claim are proved in the rings of fractions themselves. That 1/2 and 0/3 agree is stated for their images in the ring with the
+      powers of 2 * 3 as denominators.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Infinitely many pieces"'
+  claim: Let R be a commutative ring, f_i, i in I, a family of elements (I may be infinite) that lie in no common prime ideal, and s_i in R_(f_i) such that
+    s_i and s_j have the same image in R_(f_i f_j) for all i, j. Then there is exactly one s in R whose image in R_(f_i) is s_i for all i.
+  lean:
+    path: lean/Arche/Developments/GlueThreeWays/Claim4.lean
+    declaration: Arche.Developments.GlueThreeWays.Claim4.certificate
+    scope: The claim is proved for every commutative ring and every family, finite or infinite. It is deduced from the theorem for finitely many fractions,
+      the certificate of ring.spec.glue. For an index that was not used, the proof applies that theorem again to the family with this index added, where
+      the reading uses the uniqueness in the ring R_(f_j).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The proof from memory
+  claim: Let R be a commutative ring and g_1, g_2, g_3, b_1, b_2, b_3 in R with b_i g_j = b_j g_i for all i, j, such that no prime ideal contains all g_i.
+    There is exactly one s in R with g_i s = b_i for i = 1, 2, 3.
+  lean:
+    path: lean/Arche/Developments/GlueThreeWays/Claim5.lean
+    declaration: Arche.Developments.GlueThreeWays.Claim5.certificate
+    scope: The claim is proved for every commutative ring, with the proof that the reading gives.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "From near each point"
+  claim: Let x be a rational number and for every prime p let d_p >= 1 be an integer not divisible by p with d_p x an integer. Then x is an integer. The
+    numbers d_2 and d_p for the prime divisors p of d_2 have no common prime divisor, so x is an integral combination of the integers d_q x for these finitely
+    many q.
+  lean:
+    path: lean/Arche/Developments/GlueThreeWays/Claim6.lean
+    declaration: Arche.Developments.GlueThreeWays.Claim6.certificate
+    scope: All parts of the claim are proved. The finite set consists of 2 and the prime divisors of d_2, and that x is an integer is deduced from the combination
+      over this set.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -12,6 +12,19 @@ source:
   last: 441
 references:
 - grp.free.schreier-lemma
+requires:
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: The first claim asks whether the normal closure of a finite set is finitely generated, so the definition of normal closure is needed.
+- atom: grp.free.free-group
+  capability: read
+  reason: The normal closure is taken inside a free group, so the reader needs the definition of a free group.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: Both the hypothesis and the first conclusion use finite generation, for the free group and for the normal closure.
+- atom: grp.free.presentation
+  capability: read
+  reason: The parenthetical consequence speaks of finitely presented groups and their subgroups, so the notion of a finite presentation is needed.
 relations:
 - relation: uses
   target: grp.free.fg-subgroup-not-fg

@@ -19,11 +19,30 @@ references:
 - grp.homs.inverse-of-isomorphism
 - grp.homs.isomorphism-invariants
 - grp.permutations.cayley
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The first way uses $f(a)^k=f(a^k)$ for every integer $k$ and $f(e)=e$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The first way compares the sets of exponents satisfying $a^k=e$ and $f(a)^k=e$, and the counterexample uses the infinite order of $1$ and the order $2$ of its image.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: The second way uses part 2 to treat $f$ as an isomorphism from $G$ onto the subgroup $f(G)$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The second way invokes the invariance of element orders under an isomorphism to equate those of $a$ and $f(a)$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The counterexample uses a quotient projection to see that reduction modulo $2$ from $(\mathbb{Z},+)$ onto $\mathbb{Z}/2$ is a surjective homomorphism.
+- atom: grp.foundations.eg-standard-cyclic-groups
+  capability: apply
+  reason: The counterexample uses that $1\in\mathbb{Z}$ has infinite order and that its image in $\mathbb{Z}/2$ has order $2$.
 annotations:
   technique_note:
   - None from the registry. The first way rewrites the defining equation of the order through $f$; the
     second reduces to the case of an isomorphism.
   related_uses:
-  - The divisibility that survives for every homomorphism is Proof B of [[grp.homs.isomorphism-invariants]].
+  - The divisibility that survives for every homomorphism is the order-division proof of [[grp.homs.isomorphism-invariants]].
     The same use of an embedding is made in [[grp.permutations.cayley]], where orders of elements are
     read off from permutations.

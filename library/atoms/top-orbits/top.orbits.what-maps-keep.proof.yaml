@@ -1,0 +1,57 @@
+id: top.orbits.what-maps-keep.proof
+kind: proof
+cluster: top-orbits
+status: draft
+title: Send the equation across
+gist: An equation between two moments of an orbit is sent to the same equation for the image.
+body: |-
+  *The argument*
+
+  *Step 1.* For all $n\ge0$ we have $h(T^n(x))=S^n(h(x))$. This holds for $n=0$, and $h(T(T^n(x)))=S(h(T^n(x)))$ gives the step from $n$ to $n+1$. This is (a).
+
+  *Step 2.* If $x$ has the lengths $t$ and $p$, then $h(x)$ is eventually periodic with lengths $t'\le t$ and $p'\mid p$. From $T^t(x)=T^{t+p}(x)$ and Step 1 we get $S^t(h(x))=S^{t+p}(h(x))$. So $h(x)$ is in case (b) of [[top.orbits.tail-and-cycle]], and for the times $t$ and $t+p$ this theorem says $t\ge t'$ and $p'\mid p$.
+
+  *Step 3.* If $h$ is injective, then $S^i(h(x))=S^j(h(x))$ if and only if $T^i(x)=T^j(x)$. This follows from Step 1. So the same pairs of times show the same point, and by [[top.orbits.tail-and-cycle]] these pairs determine both lengths. If $h$ is a conjugacy, then $T^n(x)=x$ exactly if $S^n(h(x))=h(x)$, and $h$ restricts to the bijection in (c). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.orbits.what-maps-keep
+requires:
+- atom: top.orbits.tail-and-cycle
+  capability: apply
+  reason: The two lengths can be read off from the pairs of times that show the same point.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For all $n\ge0$ we have $h(T^n(x))=S^n(h(x))$.
+  title: Moments go to moments
+- id: s2
+  output: If $x$ has the lengths $t$ and $p$, then $h(x)$ is eventually periodic with lengths $t'\le t$ and $p'\mid
+    p$.
+  title: Repetitions go to repetitions
+  after:
+  - s1
+- id: s3
+  output: If $h$ is injective, then $S^i(h(x))=S^j(h(x))$ if and only if $T^i(x)=T^j(x)$.
+  title: Injective maps
+  after:
+  - s1
+hypotheses:
+- hypothesis: $h$ is a map of systems
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $h$ is injective
+  used_in:
+  - s3
+  note: Used only for (c).
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/WhatMapsKeep.lean
+  declaration: Arche.Lessons.Next.N14Orbits.WhatMapsKeep.what_maps_keep
+  scope: Parts (a), (b), (c) for maps of systems between any two sets, including the bijection of the points back
+    after n steps for a conjugacy. It follows the three steps of the prose and uses the existence of the two lengths
+    from the certificate of top.orbits.tail-and-cycle.

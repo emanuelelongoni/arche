@@ -39,8 +39,8 @@ annotations:
   - '[[grp.free.walks-in-folded-graphs]], statement 4; [[grp.free.core-graph]]; [[grp.free.basis-from-spanning-tree]],
     statement 4.'
   packaging:
-  - Direct. Only one proof is given. The usual proofs of this theorem without graphs work with double
-    cosets and Schreier transversals and are longer; the lesson does not give one.
+  - Direct. Only one proof is given. The usual proofs of this theorem without graphs work with double cosets and
+    Schreier transversals and are longer; the lesson does not give one.
 requires:
 - atom: grp.free.labelled-graph
   capability: apply
@@ -54,3 +54,14 @@ requires:
 - atom: grp.free.basis-from-spanning-tree
   capability: apply
   reason: Read off a finite free basis and its rank in the component of the base pair.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeUniversal2/Intersection.lean
+  declaration: Arche.Lessons.GroupProofs.FreeUniversal2.Intersection.intersection_of_fg_subgroups
+  scope: 'Statement 1 for any two connected folded based graphs labelled by any set X: the part Π of the product
+    that can be reached from the base pair is connected and folded, and its subgroup is the intersection. Statement
+    2: in every free group the intersection of two finitely generated subgroups is finitely generated, and for subgroups
+    of F(X) with their cores Π is finite, has at most as many vertices as the product of the two numbers of vertices,
+    and the intersection has a free basis with one element more than the number of edges minus the number of vertices.
+    The proof follows the text; the results it cites on reading words in folded graphs, on the core and on the basis
+    from a spanning tree are proved in the same folder. The remarks after the statement, that the product may be
+    disconnected, that Π may be larger than the core, and that the theorem fails in other groups, are not formalised.'

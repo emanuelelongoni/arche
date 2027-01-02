@@ -1,0 +1,65 @@
+id: ring.quadratic.residue-count.proof
+kind: proof
+cluster: ring-gaussian
+status: draft
+title: Count modulo the norm first
+gist: The number of classes is multiplicative and does not change under conjugation, so its square is the number
+  of classes modulo the norm.
+body: |-
+  *The idea*
+
+  For an ordinary integer the classes can be listed. For $z$ they cannot be listed so easily. But $z\bar z$ is an ordinary integer.
+
+  *The argument*
+
+  Write $c(z)$ for the number of elements of $R/(z)$.
+
+  *Step 1.* Let $n$ be a positive integer. The multiples of $n$ are the numbers $nx+ny\theta$, so $c(n)=n^2$. For $z\ne0$ the ideal $(z)$ contains $z\bar z=N(z)$. Hence each class modulo $z$ is a union of classes modulo $N(z)$, and $c(z)$ is finite.
+
+  *Step 2.* For nonzero $z,v$ we have $c(zv)=c(z)\,c(v)$. Indeed $(zv)\subseteq(v)\subseteq R$. Each of the $c(v)$ classes modulo $v$ is a translate of $(v)$, and it splits into as many classes modulo $zv$ as $(v)$ does. Multiplication by $v$ is a one-to-one map of $R$ onto $(v)$ that respects sums and carries $(z)$ onto $(zv)$. So $(v)$ splits into $c(z)$ classes modulo $zv$.
+
+  *Step 3.* Since $\bar\theta=t-\theta$ lies in $R$, conjugation is a one-to-one map of $R$ onto itself that respects sums and carries $(z)$ onto $(\bar z)$. So $c(\bar z)=c(z)$.
+
+  *Step 4.* Therefore $c(z)^2=c(z)\,c(\bar z)=c(z\bar z)=N(z)^2$, and $c(z)=N(z)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.quadratic.residue-count
+requires:
+- atom: ring.quadratic.prime-from-root
+  capability: apply
+  reason: The rings and the formula for the norm are taken from there.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $n$ be a positive integer.
+  title: Modulo an integer
+- id: s2
+  output: For nonzero $z,v$ we have $c(zv)=c(z)\,c(v)$.
+  title: Products
+  after:
+  - s1
+- id: s3
+  output: Since $\bar\theta=t-\theta$ lies in $R$, conjugation is a one-to-one map of $R$ onto itself that respects
+    sums and carries $(z)$ onto $(\bar z)$.
+  title: Conjugation
+- id: s4
+  output: Therefore $c(z)^2=c(z)\,c(\bar z)=c(z\bar z)=N(z)^2$, and $c(z)=N(z)$.
+  title: The square
+  after:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N1Gaussian/ResidueCount.lean
+  declaration: Arche.Lessons.Next.N1Gaussian.ResidueCount.residue_count
+  scope: 'Everything: for z not 0 the ring R/(z) is finite and has exactly N(z) = |z|^2 elements. The four steps
+    of the prose: c(n) = n^2, finiteness from z zbar = N(z), c(zv) = c(z)c(v) by multiplication with v, c(zbar)
+    = c(z) by conjugation, and the comparison of squares. The number of classes is the index of the group of multiples.
+    R is the ring of pairs x + y theta of Shared.lean, embedded in the complex numbers by any root theta. The three
+    examples with Gaussian integers are the theorem examples in the same file.'

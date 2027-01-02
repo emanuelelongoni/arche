@@ -2,7 +2,7 @@ id: ana.series.harmonic.proof-by-blocks
 kind: proof
 cluster: ana-series
 status: draft
-title: Blocks that are worth one half
+title: Blocks that are worth at least one half
 gist: Each block from one power of two to the next adds at least one half.
 body: |-
   *The idea*
@@ -17,6 +17,12 @@ source:
   original: true
 references: []
 proves: ana.series.harmonic
+techniques:
+- atom: tech.compare-with-a-known-one
+  citation: In the block from $2^k+1$ to $2^{k+1}$ every term is replaced by the smallest one, $\frac1{2^{k+1}}$.
+    The $2^k$ equal terms make $\frac12$, and there are infinitely many blocks.
+  distance: 1
+  span: whole
 requires:
 - atom: ana.series.harmonic
   capability: read
@@ -31,7 +37,7 @@ steps:
   output: For every $k\ge0$ we have $\sum_{n=1}^{2^k}\frac1n\ge1+\frac k2$.
   title: Estimate a block
 hypotheses:
-- hypothesis: The terms decrease.
+- hypothesis: The terms are the numbers $\frac1n$, and they decrease.
   used_in:
   - s1
 lean:

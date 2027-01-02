@@ -1,0 +1,29 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Two factors too many'
+  ask: '$f$ is holomorphic and bounded near a hole. Why does one multiply by $z^2$, and not by $z$? And why does this not
+    mend $\sin\frac1x$ on the line?'
+  say: 'That $f$ is bounded shows at once that $zf(z)$ is continuous at $0$. But its difference quotient there is $f$ itself, whose limit we
+    do not know yet. With $z^2$ the quotient is $zf(z)$, and this tends to $0$. So the
+    product is holomorphic on the disc, hence a power series, and its constant and its linear term are $0$. So one can divide by $z^2$ again. On the line
+    a derivative at each point does not give a power series.'
+- part: 'Large, but in order'
+  ask: '$f$ is holomorphic near $a$, except at $a$ itself. It is not bounded there, but $(z - a)^kf(z)$ is, for some $k$.
+    What does $f$ look like near $a$?'
+  say: 'The product can be mended and is a power series. Dividing by $(z - a)^k$ gives finitely many negative powers and a
+    holomorphic rest. If $k \ge 1$ is the smallest such number, then $f$ has a pole of order $k$, and $|f(z)|$ tends
+    to infinity from every side.'
+- part: 'Everywhere at once'
+  ask: '$f$ is holomorphic near $a$, except at $a$ itself, and no power of $z - a$ calms the hole. Why can $f$ not keep away
+    from any number $c$?'
+  say: 'If it did, $\frac1{f - c}$ would be bounded near $a$. So it could be mended, and it would have at most a zero of some
+    finite order at $a$. Then $f$ would have at most a pole, and some power of $z - a$ would calm it after all.'
+- part: 'What a round trip costs'
+  ask: 'A pole may have many negative powers. Why does only one coefficient count for a round trip?'
+  say: 'The powers with the exponents $-2, -3, \dots$ have antiderivatives on the plane without $a$, and the holomorphic rest
+    has one on the disc. So they cost nothing on a small circle. Only $\frac{c_1}{z - a}$ is left and costs $2\pi
+    i\,c_1$, once round counterclockwise. If $f$ is holomorphic on the closed disc except for finitely many poles
+    inside, one takes the negative powers away at each of them.'
+- part: 'An integral without integrating'
+  ask: 'Why can one find $\int_0^{2\pi}\frac{dt}{2 + \cos t}$ without an antiderivative?'
+  say: 'With $z = e^{it}$ the interval becomes a round trip on the unit circle, and the integrand becomes a quotient of
+    polynomials in $z$. Only the poles inside the circle count, and here there is one.'

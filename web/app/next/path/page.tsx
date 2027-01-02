@@ -10,6 +10,7 @@ export default function PathPage() {
       <Header />
       <main className="page page--desk">
         <h1 className="t-h1">Your path</h1>
+        <p><a href="/way">Find your way</a> · <a href="/way#journey">Your journey</a></p>
         <Paths />
       </main>
     </>

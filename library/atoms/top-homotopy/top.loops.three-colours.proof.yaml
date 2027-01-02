@@ -18,6 +18,10 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: comb.tally.double-count
+  capability: apply
+  reason: Counting pairs of a room and one of its doors by rooms and by doors is the double count that yields oddness.
 proves: top.loops.three-colours
 parts:
 - id: idea
@@ -33,6 +37,13 @@ steps:
   title: Doors of the rooms
   after:
   - s1
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The pairs of a small triangle and one of its doors are counted twice. By doors the number is odd, since
+    only those on the border count once. By triangles it is odd exactly if the number with three colours is.
+  distance: 1
+  span:
+  - s2
 lean:
   path: lean/Arche/Lessons/Loops/ThreeColours.lean
   declaration: Arche.Lessons.Loops.ThreeColours.parity

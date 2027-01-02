@@ -5,7 +5,7 @@ status: draft
 body: |-
   $S_3$ with $N = A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. $N$ is cyclic of order $3$ and $S_3/N$ has order $2$, so both are abelian; $S_3$ is not, since $(1\,2)(1\,3) = (1\,3\,2)$ and $(1\,3)(1\,2) = (1\,2\,3)$. It is the smallest witness: every group of order less than $6$ is abelian.
 
-  *Where the argument fails.* Proof A, part 3, pushes $G^{(m)}$ into $N$ and then needs $k$ more steps to reach $1$. Here $m = k = 1$: $G' \le N$ by (F1), and only $G'' \le N' = 1$ follows. Abelian means derived length at most $1$, and part 3 gives at most $1 + 1 = 2$. In Proof B, splicing two series of length $1$ gives a series of length $2$. Solvable groups are closed under extensions exactly because their definition allows series of any length. Nilpotent groups ([[grp.nilpotent.nilpotent-group]]) fail in the same way with the same witness, and so do supersolvable groups ([[grp.solvable.supersolvable-group]]), with $A_4$, $N = V_4$ (`grp.solvable.false-supersolvable-closed-under-extensions`, lesson `lesson.grp.solvable.supersolvable-groups`).
+  *Where the argument fails.* The derived-series proof, part 3, pushes $G^{(m)}$ into $N$ and then needs $k$ more steps to reach $1$. Here $m = k = 1$: $G' \le N$ by (F1), and only $G'' \le N' = 1$ follows. Abelian means derived length at most $1$, and part 3 gives at most $1 + 1 = 2$. In the abelian-series proof, splicing two series of length $1$ gives a series of length $2$. Solvable groups are closed under extensions exactly because their definition allows series of any length. Nilpotent groups ([[grp.nilpotent.nilpotent-group]]) fail in the same way with the same witness, and so do supersolvable groups ([[grp.solvable.supersolvable-group]]), with $A_4$, $N = V_4$ (`grp.solvable.false-supersolvable-closed-under-extensions`, lesson `lesson.grp.solvable.supersolvable-groups`).
 source:
   path: lessons/groups/solvable/04-closure-properties.md
   first: 347
@@ -14,3 +14,22 @@ refutes: grp.solvable.false-extension-of-abelian-is-abelian
 references:
 - grp.nilpotent.nilpotent-group
 - grp.solvable.supersolvable-group
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness is the symmetric group $S_3$ and its permutations $(1\,2)$ and $(1\,3)$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The products $(1\,2)(1\,3)=(1\,3\,2)$ and $(1\,3)(1\,2)=(1\,2\,3)$ are read in cycle notation.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The normal subgroup $N$ is identified as $A_3=\lbrace e,(1\,2\,3),(1\,3\,2)\rbrace$, whose order and normality in $S_3$ are given there.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $S_3/N$ of order $2$ is a quotient group by the normal subgroup $N$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The example compares the commutativity of $N$, of $S_3/N$ and of $S_3$ in order to refute the claim.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The cyclic subgroup $N$ of order $3$ is abelian because every cyclic group is abelian.

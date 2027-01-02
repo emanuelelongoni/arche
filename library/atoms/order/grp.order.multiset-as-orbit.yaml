@@ -19,6 +19,22 @@ source:
   first: 144
   last: 156
 references: []
+requires:
+- atom: grp.order.multiset
+  capability: read
+  reason: The map from a tuple to its multiplicity record and the set of multisets of size $n$ require the definition of a multiset.
+- atom: grp.actions.action
+  capability: read
+  reason: The formula defines an action of $S_n$ on $X^n$, and the closing paragraph verifies that it is a left action.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The first two claims speak of two tuples lying in the same orbit.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The acting group $S_n$ consists of the permutations of the positions of an $n$-tuple.
+- atom: comb.count.binomial
+  capability: read
+  reason: The final count is stated as a binomial coefficient, so its meaning is required.
 relations:
 - relation: same-idea-as
   target: grp.permutations.conjugacy-is-cycle-type

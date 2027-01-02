@@ -26,3 +26,13 @@ source:
 references:
 - grp.foundations.hasse-diagram
 - grp.foundations.subgroup-lattice-of-cyclic
+requires:
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: apply
+  reason: Part 3 identifies the subgroups of $G$ with the divisors of $24$ and converts meets and joins to gcd and lcm of orders.
+- atom: grp.foundations.hasse-diagram
+  capability: apply
+  reason: The notion of covering gives the rule that $d'$ covers $d$ exactly when $d'/d$ is prime and yields the ladder with two uprights.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: The computations of intersections and joins use the greatest common divisor and least common multiple of the orders.

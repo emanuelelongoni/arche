@@ -1,8 +1,8 @@
 id: grp.foundations.one-step-subgroup-test.proof
 kind: proof
-body: A subgroup has both properties. Conversely take h in H. Closure gives hh⁻¹ = e in H. With e as first
-  input it gives b⁻¹ in H for each b in H. Using b⁻¹ as second input gives ab in H for a,b in H. The restricted
-  operations therefore give a group.
+body: A subgroup has both properties. Conversely take h in H. Closure gives hh⁻¹ = e in H. With e as first input
+  it gives b⁻¹ in H for each b in H. Using b⁻¹ as second input gives ab in H for a,b in H. The restricted operations
+  therefore give a group.
 cluster: foundations
 status: draft
 source:
@@ -15,3 +15,10 @@ requires:
 - atom: grp.foundations.subgroup
   capability: apply
   reason: Identifies the closure conditions for the inherited operations.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/ExponentsAndOneSidedAxioms.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.ExponentsAndOneSidedAxioms.oneStepSubgroupTest
+  scope: The equivalence for any subset of any group, where a subgroup is a subset closed under the product that
+    is a group under the restricted product; these subsets are also shown to be the subgroups of Mathlib. The Lean
+    follows the prose, which obtains the identity, then inverses, then products from the test. The forward direction,
+    which the prose only states, is proved from the group axioms of the restricted product.

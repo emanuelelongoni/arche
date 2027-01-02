@@ -16,5 +16,9 @@ references: []
 relations:
 - relation: uses
   target: grp.linear.regular-action-on-bases
-  reason: Proof A counts ordered bases, which are in bijection with GL_n(F_q) because the action on ordered
+  reason: The basis-counting proof counts ordered bases, which are in bijection with GL_n(F_q) because the action on ordered
     bases is simply transitive.
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It defines the group whose elements are counted.

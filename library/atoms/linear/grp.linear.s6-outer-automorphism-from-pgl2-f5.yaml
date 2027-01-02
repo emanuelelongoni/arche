@@ -15,3 +15,28 @@ source:
   first: 283
   last: 291
 references: []
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The group $H = PGL_2(\mathbb{F}_5)$ sits in $S_6$ through its action on the six points of $P^1(\mathbb{F}_5)$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The theorem constructs an automorphism of $S_6$, with $S_5$ isomorphic to the subgroup $H$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroup $H$ has index $6$ in $S_6$, which gives six left cosets to number.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The point of part 1 is that $H$ is transitive on the six points.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Parts 1 and 3 contrast $H$ with the stabiliser of a point.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The map $\theta$ is the action of $S_6$ by left multiplication on the left cosets of $H$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The claim is that $\alpha$ is an automorphism of $S_6$ that is not given by conjugation.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Part 3 says that $\alpha$ carries a transposition to a product of three disjoint transpositions.

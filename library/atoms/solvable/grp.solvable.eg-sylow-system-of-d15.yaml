@@ -20,3 +20,28 @@ source:
   last: 396
 references:
 - grp.solvable.sylow-systems-exist
+requires:
+- atom: grp.solvable.sylow-system
+  capability: read
+  reason: The example verifies that $S_2, S_3, S_5$ form a Sylow system of $D_{15}$ in the sense of this definition.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The products $S_2S_3$, $S_2S_5$, and $S_3S_5$ are identified as Hall subgroups of the stated orders.
+- atom: grp.solvable.sylow-systems-exist
+  capability: apply
+  reason: The conjugacy statement for the $15$ Sylow systems is checked against part (c) of the Sylow system theorem.
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: The subgroup theorem for $D_{15}$ identifies the subgroups of orders $2,3,5$ and the fifteen subgroups $\langle r^k s \rangle$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: The subgroups $S_3$ and $S_5$ are normal in $D_{15}$, so each permutes with every subgroup and the products $S_iS_j$ are subgroups.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The subgroups $S_2,S_3,S_5$ are the Sylow subgroups for the primes dividing $30$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The fifteen Sylow $2$-subgroups are conjugate, which supplies the conjugation of Sylow systems.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The stabiliser is computed as $N(\langle s \rangle)$ and as the intersection of the three normalisers.

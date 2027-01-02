@@ -23,6 +23,25 @@ references:
 - grp.nilpotent.closure-properties
 - grp.solvable.closure-properties
 - tech.restrict-and-project-a-series
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: It supplies the recurrences $\gamma_{i+1}(H) = [\gamma_i(H), H]$ and $\gamma_{i+1}(G) = [\gamma_i(G), G]$ used in the induction of part (a).
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: Its element criterion gives $[x, h] \in Z_i(G)$ and then $x \in Z_{i+1}(H)$ in part (b).
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: It gives the monotonicity (C5) that turns $\gamma_i(H) \le \gamma_i(G)$ and $H \le G$ into the needed inclusion of commutators.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It supplies the centre of $G = D_4$ from which $Z(G) \cap H = \langle r^2 \rangle$ is read for $H = \langle r \rangle$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It explains why $H = \langle r \rangle$ is abelian, so $Z(H) = H$ in part (c).
+- atom: grp.nilpotent.central-series
+  capability: apply
+  reason: The alternative proof of part (d) uses its statement converting $\gamma_{c+1}(G) = 1$ into the conclusion $Z_c(H) = H$ for $H$.
 annotations:
   technique_note:
   - '[[tech.restrict-and-project-a-series]].'

@@ -1,0 +1,46 @@
+id: top.sheets.false-universal.witness
+kind: witness
+cluster: top-sheets
+status: draft
+title: Rings that shrink to a point
+gist: Every neighbourhood of the common point contains a whole ring, and pressing all other rings to the point shows
+  that this ring cannot be contracted.
+body: |-
+  For $m\ge1$ let $C_m$ be the circle in the plane with the centre $(\frac1m,0)$ and the radius $\frac1m$. All of them contain $0=(0,0)$, and no other point lies on two of them. Let $H$ be the union of all $C_m$.
+
+  *$H$ is path connected and locally path connected.* Every point is joined to $0$ on its circle. The circle $C_m$ lies in the closed disc of radius $\frac2m$ around $0$. So a point $x\ne0$ has a neighbourhood in the plane that meets only one circle, and small open arcs are neighbourhoods of $x$ in $H$. For $0<r<1$ the set $H\cap\{|x|<r\}$ consists of all circles $C_m$ with $\frac2m<r$ and, for each other circle, an open arc that contains $0$. Every point of it is joined to $0$ inside it. So it is path connected.
+
+  *No neighbourhood of $0$ has only loops that can be contracted in $H$.* Every neighbourhood contains some $C_m$. Let $r_m:H\to C_m$ be the identity on $C_m$ and $0$ on all other circles. This map is continuous. It is continuous on the closed set $C_m$, and constant on the union of the other circles. This union is closed in $H$, because its complement $C_m\setminus\{0\}$ is open. Both agree at $0$. The loop $\alpha$ that runs once around $C_m$ satisfies $r_m\circ\alpha=\alpha$. If it were homotopic in $H$ to a constant loop, then $r_m$ would give such a homotopy in $C_m$, against [[top.turns.circle-integers]].
+
+  So $H$ is not semilocally simply connected. By the converse in [[top.coverings.universal]] it has no simply connected covering.
+
+  *What is true*
+
+  A nonempty path connected and locally path connected space has a simply connected covering exactly if every point has a neighbourhood whose loops can be contracted in the whole space. An example is every such space in which each point has a neighbourhood homeomorphic to a disc, or to a ball of some dimension.
+
+  *Where the argument breaks.* The points above are the walks from a fixed point, up to deformation. Two walks to neighbouring points should count as neighbours if they differ by a small walk. Near $0$ a small walk can go round a small ring, and then it is not small above.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.sheets.false-universal
+requires:
+- atom: top.coverings.universal
+  capability: apply
+  reason: A space with a simply connected covering has neighbourhoods whose loops can be contracted in the space.
+- atom: top.turns.circle-integers
+  capability: apply
+  reason: Once around a circle cannot be contracted.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N4Sheets/FalseUniversal.lean
+  declaration: Arche.Lessons.Next.N4Sheets.FalseUniversal.falseUniversal
+  scope: 'The claim is false, with H as the witness: H is path connected and locally path connected, every neighbourhood
+    of 0 in H contains a loop at 0 that cannot be contracted in H, and no covering of H has a simply connected space
+    above. The arcs, the maps r_m that press the other rings to the point and the degree of a loop in the circle
+    are those of the prose; that a point other than 0 has a neighbourhood that meets only one ring is shown with
+    the continuous function 2 Re z / |z|², which is m on the ring C_m. Also formalised is the section What is true,
+    by the certificate of top.coverings.universal, with the example of spaces in which every point has a neighbourhood
+    homeomorphic to an open or closed ball. The paragraph Where the argument breaks is not formalised.'

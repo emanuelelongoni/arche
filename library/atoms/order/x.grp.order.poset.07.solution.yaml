@@ -17,6 +17,22 @@ techniques: []
 references:
 - grp.order.false-supremum-independent-of-ambient
 - grp.order.maximal-subgroup-exists
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The proof for the product $hk$ rests on the closure of a subgroup under products and inverses.
+- atom: grp.foundations.subgroup-identity
+  capability: apply
+  reason: Line H is rejected because every subgroup contains the identity.
+- atom: grp.foundations.join-of-subgroups
+  capability: apply
+  reason: It identifies the supremum of two subgroups with the subgroup they generate.
+- atom: grp.foundations.union-of-two-subgroups
+  capability: apply
+  reason: It states that the union of two subgroups is a subgroup only when one contains the other.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The counterexample uses that in $V_4$ the union of two subgroups of order $2$ is not a subgroup.
 annotations:
   technique_note:
   - None from the registry. The proof takes one element from outside each subgroup and asks where their

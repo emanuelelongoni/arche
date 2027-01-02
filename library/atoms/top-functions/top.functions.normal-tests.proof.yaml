@@ -1,0 +1,76 @@
+id: top.functions.normal-tests.proof
+kind: proof
+cluster: top-functions
+status: draft
+title: A mountain from its contour lines
+gist: Between two nested sets one inserts another one again and again, and the height of a point is read off from
+  the sets that contain it.
+body: |-
+  *The idea*
+
+  Draw one contour line between the coast and the summit, then one more in each gap, and so on. If neighbouring lines never touch, every point has a height, and the height is continuous.
+
+  *The argument*
+
+  *Step 1.* (a) implies (b). Let $A\subseteq U$ with $A$ closed and $U$ open. The closed sets $A$ and $X\setminus U$ are disjoint. By (a) there are disjoint open sets $V\supseteq A$ and $W\supseteq X\setminus U$. The closed set $X\setminus W$ contains $V$. So $\overline V\subseteq X\setminus W\subseteq U$.
+
+  *Step 2.* If (b) holds and $A$, $B$ are closed and disjoint, there are open sets $U(r)$, one for each fraction $r=\frac k{2^n}$ with $0\le r\le1$, such that $A\subseteq U(0)$, $U(1)=X\setminus B$ and $\overline{U(r)}\subseteq U(s)$ whenever $r<s$. Let $U(1)=X\setminus B$. By (b) there is an open $U(0)$ with $A\subseteq U(0)$ and $\overline{U(0)}\subseteq U(1)$. Suppose that the sets for all $\frac k{2^n}$ have been chosen with $\overline{U(\frac k{2^n})}\subseteq U(\frac{k+1}{2^n})$. By (b) there is an open set $U(\frac{2k+1}{2^{n+1}})$ that contains $\overline{U(\frac k{2^n})}$ and whose closure lies in $U(\frac{k+1}{2^n})$. So the condition holds for neighbours with the denominator $2^{n+1}$. Any two fractions $r<s$ have a common denominator $2^n$, and between them there are finitely many steps from neighbour to neighbour.
+
+  *Step 3.* (b) implies (c). Take the sets of Step 2. For $x\in X$ let $f(x)$ be the greatest lower bound of the set that consists of $1$ and of all $r$ with $x\in U(r)$. Then $0\le f(x)\le1$. On $A$ the value is $0$, because $A\subseteq U(0)$. A point of $B$ is not in $U(1)$, hence in no $U(r)$, and its value is $1$. For the continuity it is enough that for each real $t$ the sets where $f<t$ and where $f>t$ are open. We claim, for $0<t\le1$ and for $0\le t<1$ respectively,
+  $$\{x:f(x)<t\}=\bigcup_{r<t}U(r),\qquad\{x:f(x)>t\}=\bigcup_{r>t}\bigl(X\setminus\overline{U(r)}\bigr).$$
+  For all other $t$ these sets are $\varnothing$ or $X$. The first equation is the definition of a greatest lower bound. For the second let $f(x)>t$. There are fractions with $t<r<s<f(x)$. Then $x\notin U(s)$, and $\overline{U(r)}\subseteq U(s)$, so $x\notin\overline{U(r)}$. Conversely let $x\notin\overline{U(r)}$ with $r>t$. Then $x$ lies in no $U(q)$ with $q\le r$, so $f(x)\ge r>t$.
+
+  *Step 4.* (c) implies (a). For $f$ as in (c) the sets where $f<\frac12$ and where $f>\frac12$ are open, disjoint and contain $A$ and $B$.
+
+  *Step 5.* (a) implies (d), and (d) implies (c). The first is Tietze's theorem, [[top.compact.tietze]] (b). For the second let $A$ and $B$ be closed and disjoint. The set $A\cup B$ is closed. The function on it that is $0$ on $A$ and $1$ on $B$ is continuous, since $A$ and $B$ are both open in $A\cup B$. By (d) it has a continuous extension $g:X\to\mathbb R$. Then $f=\max(0,\min(1,g))$ is as required in (c). $\blacksquare$
+
+  *Remarks*
+
+  The second equation of Step 3 is the place where the closures are used, and where a second fraction $s$ is needed between $r$ and $f(x)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.functions.normal-tests
+requires:
+- atom: top.compact.tietze
+  capability: apply
+  reason: It gives the step from (a) to (d).
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: Disjoint neighbourhoods give room for one more set
+- id: s2
+  output: If (b) holds and $A$, $B$ are closed and disjoint, there are open sets $U(r)$, one for each fraction $r=\frac
+    k{2^n}$ with $0\le r\le1$, such that $A\subseteq U(0)$, $U(1)=X\setminus B$ and $\overline{U(r)}\subseteq U(s)$
+    whenever $r<s$.
+  title: One more set again and again gives a scale of sets
+  after:
+  - s1
+- id: s3
+  output: (b) implies (c).
+  title: The scale gives a continuous height
+  after:
+  - s2
+- id: s4
+  output: (c) implies (a).
+  title: A function gives disjoint neighbourhoods
+- id: s5
+  output: (a) implies (d), and (d) implies (c).
+  title: Extension and separation
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N4Functions/NormalTests.lean
+  declaration: Arche.Lessons.Next.N4Functions.NormalTests.tests
+  scope: The four conditions are equivalent for every topological space, by the implications of the prose. The scale
+    of open sets is built level by level for the fractions k/2^n, the height is the greatest lower bound, and both
+    equations of Step 3 are proved. Tietze's theorem, (a) to (d), is taken from Mathlib, as the prose cites it;
+    Urysohn's lemma is not used for (b) to (c).

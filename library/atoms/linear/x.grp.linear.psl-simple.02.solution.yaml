@@ -19,9 +19,40 @@ references:
 - grp.linear.eg-normal-subgroups-of-gl2-f5
 - grp.linear.normal-subgroups-of-sl-and-gl
 - grp.zoo.cn-subgroup-lattice
+requires:
+- atom: grp.linear.normal-subgroups-of-sl-and-gl
+  capability: apply
+  reason: The four lists of normal subgroups and the formulas $\tau(2) + 1$ and $2\tau(k)$ come from this classification.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The orders $15 \cdot 12 = 180$, $168$ and $80 \cdot 72 = 5760$ are computed by the formula for $|GL_n(\mathbb{F}_q)|$.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: The order of $SL_2(\mathbb{F}_9)$ is $9 \cdot 80 = 720$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The centre orders $\gcd(2, 8) = 2$, $3$, and $1$ decide the central normal subgroups.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The multiplicative group $\mathbb{F}_9^\ast$ is cyclic of order $8$, so its subgroups can be listed by divisor.
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: apply
+  reason: A cyclic group of order $8$ has exactly four subgroups, giving $2\tau(8) = 8$ normal subgroups.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: The groups containing $SL_2$ are described as determinant preimages of subgroups of the scalar quotient $\mathbb{F}_q^\ast$.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: The orders $720, 1440, 2880, 5760$ of those determinant preimages are obtained from the fibre size over a subgroup.
 annotations:
   technique_note:
   - None from the registry. The solution applies the theorem and counts divisors.
   related_uses:
-  - '[[grp.linear.eg-normal-subgroups-of-gl2-f5]] does $GL_2(\mathbb{F}_5)$ and $GL_2(\mathbb{F}_7)$;
-    the count of subgroups of a cyclic group is [[grp.zoo.cn-subgroup-lattice]].'
+  - '[[grp.linear.eg-normal-subgroups-of-gl2-f5]] does $GL_2(\mathbb{F}_5)$ and $GL_2(\mathbb{F}_7)$; the count
+    of subgroups of a cyclic group is [[grp.zoo.cn-subgroup-lattice]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B36.lean
+  declaration: Arche.Lessons.Sol.L4.B36.ex02
+  scope: 'For any field of the stated order: the number of normal subgroups and the set of their orders for all
+    four groups, the centre of SL2(F9), and simplicity of GL3(F2). The description of the non-central normal subgroups
+    by their determinants and the count of subgroups of the multiplicative group are not stated separately.'

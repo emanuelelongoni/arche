@@ -25,6 +25,25 @@ references:
 - grp.free.eg-kernel-onto-s3
 - grp.free.schreier-index-formula
 - tech.rewrite-along-a-transversal
+requires:
+- atom: grp.free.schreier-transversal
+  capability: recognise
+  reason: The set $T=\lbrace \epsilon,a,b,ab \rbrace$ is seen to be a Schreier transversal because its images are all four elements of $C_2 \times C_2$ and it is prefix-closed.
+- atom: grp.free.schreier-basis
+  capability: apply
+  reason: The table of $\gamma(t,a)$ and $\gamma(t,b)$ produces the five listed free-basis elements of $H$.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: The four distinct images $(0,0)$, $(1,0)$, $(0,1)$ and $(1,1)$ show that $T$ has exactly one word in each coset of $H$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The parity test for the representative uses addition of the two coordinates in $C_2 \times C_2$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Reading the representative from the parities of the exponent sums of $a$ and $b$ uses preservation of powers and inverses.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The identity $ba\,(ab)^{-1}=bab^{-1}a^{-1}$ in the table uses the rule for the inverse of a product.
 annotations:
   technique_note:
   - '[[tech.rewrite-along-a-transversal]].'

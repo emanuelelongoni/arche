@@ -25,10 +25,12 @@ references:
 requires:
 - atom: grp.actions.cauchy
   capability: apply
-  reason: The least-order paragraph uses it to show that a finite group whose non-identity elements all have order p has order a power of p.
+  reason: The least-order paragraph uses it to show that a finite group whose non-identity elements all have order
+    p has order a power of p.
 - atom: grp.foundations.exponent-two-abelian
   capability: apply
-  reason: It excludes the prime 2 from the least-order paragraph, so that groups of order 8 and 16 need no separate look.
+  reason: It excludes the prime 2 from the least-order paragraph, so that groups of order 8 and 16 need no separate
+    look.
 - atom: grp.cosets.prime-order-cyclic
   capability: apply
   reason: With commutativity of cyclic groups it excludes order p from the least-order paragraph.
@@ -38,3 +40,11 @@ requires:
 - atom: grp.pgroups.order-p-squared
   capability: apply
   reason: It excludes order p^2 from the least-order paragraph, which leaves p^3 as the least possible order.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B2.lean
+  declaration: Arche.Lessons.Sol.L8.B2.exponent_p_implies_abelian_witness
+  scope: For every odd prime p the unitriangular group over F_p has p^3 elements, every non-identity element has
+    order p, and the two elementary matrices do not commute; over F_2 the square of U(1,1,0) is not the identity;
+    every finite non-abelian group of prime exponent has order at least 27, which order 27 attains; the refuted
+    claim is false. Element orders are proved by a power formula rather than the binomial expansion, and the remark
+    on where the p = 2 proof fails is left out.

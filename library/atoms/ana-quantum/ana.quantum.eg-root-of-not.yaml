@@ -1,0 +1,55 @@
+id: ana.quantum.eg-root-of-not
+kind: example
+cluster: ana-quantum
+status: draft
+title: Two coin tosses that exchange a bit
+gist: A unitary matrix whose entries all have the squared size one half, and whose square exchanges the two basis
+  vectors.
+body: |-
+  *The matrix*
+
+  Let
+  $$V=\frac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix},\qquad X=\begin{pmatrix}0&1\\1&0\end{pmatrix}.$$
+  The columns of $V$ have the length $1$, since $|1+i|^2=|1-i|^2=2$. Their inner product is $\frac14\bigl((1-i)(1-i)+(1+i)(1+i)\bigr)=\frac14(-2i+2i)=0$. So $V$ is unitary.
+
+  *One step is a coin toss*
+
+  If one applies $V$ to $e_0$ or to $e_1$ and measures, both outcomes have the probability $\frac12$, because $\bigl|\frac{1\pm i}2\bigr|^2=\frac12$. If one looks after the first step and then applies $V$ again, the result is again $0$ or $1$ with probability $\frac12$ each.
+
+  *Two steps are certain*
+
+  We have $V^2=X$. The entries on the diagonal are $\frac14\bigl((1+i)^2+(1-i)^2\bigr)=0$, and the others are $\frac14\cdot2(1+i)(1-i)=1$. So without a look in between the bit is exchanged with certainty. For $e_0$ the two ways to the outcome $0$ have the amplitudes $\frac{(1+i)^2}4=\frac i2$ and $\frac{(1-i)^2}4=-\frac i2$. They cancel. The two ways to the outcome $1$ have the amplitude $\frac12$ each.
+
+  *Why complex numbers*
+
+  No real $2\times2$ matrix $B$ has the square $X$. Otherwise $(\det B)^2=\det X=-1$. If the two steps shall lead back to the beginning, real numbers are enough. The matrix $\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ has the square $1$, and each step alone is a coin toss.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.quantum.state
+  capability: read
+  reason: The probabilities of the outcomes are the squares of the absolute values of the coordinates.
+- atom: ana.quantum.eg-qubit
+  capability: read
+  reason: One qubit and the matrix $X$.
+- atom: lin.spectral.unitary
+  capability: read
+  reason: Unitary matrices.
+parts:
+- id: the-matrix
+  title: The matrix
+- id: one-step-is-a-coin-toss
+  title: One step is a coin toss
+- id: two-steps-are-certain
+  title: Two steps are certain
+- id: why-complex-numbers
+  title: Why complex numbers
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumB/RootOfNot.lean
+  declaration: Arche.Lessons.Next.N13QuantumB.RootOfNot.root_of_not
+  scope: 'All claims: the lengths and the inner product of the columns, V unitary, one step a coin toss, probability
+    1/2 for each result with a look in between (summed over the first outcome, with the state after the measurement),
+    V² = X, the exchange with certainty, the four amplitudes of the ways, no real square root of X by the determinant,
+    and the real matrix with square 1, each step of which is a coin toss.'

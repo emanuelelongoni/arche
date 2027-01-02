@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-two-subspaces-meet" of the inquiry "dimension" in docs/proposals/levels (issue 1297)
 checks: dev.lin.dimension.meeting.forced-to-share/checks/
 mathematics: dev.lin.dimension.meeting.forced-to-share/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -25,7 +27,7 @@ How small can you make what the two have in common? Guess a dimension, and say w
 
 Let $U$ and $W$ be subspaces of a space. All vectors $u + w$ with $u$ in $U$ and $w$ in $W$ form a subspace, the *sum* $U + W$. How large is it?
 
-Look at the *pairs* $(u, w)$. They form a space too, written $U \times W$, if one adds and scales in both places. Let $u_1, \dots, u_m$ be a basis of $U$ and $w_1, \dots, w_n$ one of $W$, both finite. Every pair is the sum of $(u, 0)$ and $(0, w)$, and so the pairs $(u_i, 0)$ and $(0, w_j)$ are a basis. So the pairs have dimension $\dim U + \dim W$.
+Look at the *pairs* $(u, w)$. They form a space too, written $U \times W$, if one adds and scales in both places. Let $u_1, \dots, u_m$ be a basis of $U$ and $w_1, \dots, w_n$ one of $W$, both finite. Every pair $(u, w)$ is the sum of $(u, 0)$ and $(0, w)$, and $u$ and $w$ have exactly one name each in their bases. So every pair is a combination of the pairs $(u_i, 0)$ and $(0, w_j)$ in exactly one way, and these are a basis. So the pairs have dimension $\dim U + \dim W$.
 
 Now add: $f(u, w) = u + w$. This is a linear map from the pairs onto $U + W$. What does it lose? We have $u + w = 0$ exactly if $w = -u$. Then $u$ lies in $U$, and since $u = -w$ it lies in $W$ too. So the kernel consists of the pairs $(x, -x)$ with $x$ in both subspaces. It has the same dimension as $U \cap W$, because $x \mapsto (x, -x)$ is an isomorphism between the two.
 
@@ -45,6 +47,8 @@ And how does this answer the question? Let both subspaces lie in a space $V$ of 
 $$\dim (U \cap W) \ge \dim U + \dim W - \dim V .$$
 
 In ten dimensions two subspaces of dimension $7$ share at least dimension $4$. There is no room for them to share less. And $4$ occurs: if $e_1, \dots, e_{10}$ is a basis, then the span of the first seven vectors and the span of the last seven share the span of $e_4, \dots, e_7$. In space two planes share at least $2 + 2 - 3 = 1$. In four dimensions this gives $2 + 2 - 4 = 0$, and we have seen that $0$ occurs.
+
+::live lin-dimension/room
 
 :::pause
 Let $V$ have dimension $n$, and let $H_1, \dots, H_k$ be subspaces of dimension $n - 1$. How small can their intersection be? What does this say about $k$ equations?
@@ -103,6 +107,8 @@ Could *another* formula with the same seven dimensions on the right be true, a c
 
 Where does the reason break down? Take three sets $A$, $B$ and $C$. The part of $C$ that lies in $A$ or $B$ is made of the part in $A$ and the part in $B$. For subspaces the part of $W$ that lies in $U + V$ can be larger than the sum of the part in $U$ and the part in $V$. The third line lies wholly in $U + V$, and its parts in $U$ and in $V$ are only $\{0\}$.
 
+::live lin-dimension/three-flats
+
 ::drills three
 
 ## Dimension without a single vector
@@ -133,7 +139,7 @@ And if $V$ has no finite basis? Begin with $\{0\}$ and add a vector that is not 
 
 This is more than a curiosity. In other parts of mathematics there need not be bases, but there are still chains. There one *defines* a dimension like this. And [groups have chains of subgroups][^groups] too, if you have met them.
 
-[^groups]: One takes chains in which each subgroup is normal in the next, and into which no further one can be inserted. Then each step is not only a number, but a group. What two such chains have in common is said by the [theorem of Jordan and Hölder](/inquiry/jordan-holder).
+[^groups]: One takes chains from $\{1\}$ to the whole group in which each subgroup is normal in the next, and into which no further one can be inserted. Then each step is not only a number, but a group. What two such chains have in common is said by the [theorem of Jordan and Hölder](/inquiry/jordan-holder).
 
 ::drills chains
 

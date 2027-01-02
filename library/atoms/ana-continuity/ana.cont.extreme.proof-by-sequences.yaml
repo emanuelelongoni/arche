@@ -3,11 +3,11 @@ kind: proof
 cluster: ana-continuity
 status: draft
 title: Following better and better points
-gist: Choose points whose values approach the best possible, and let them converge.
+gist: Choose points whose values approach the best possible, and pass to a convergent subsequence.
 body: |-
   *The idea*
 
-  Choose points $x_n$ whose values come as close as possible to the upper bound. The points need not converge, but some of them do. At their limit the bound is reached.
+  Choose points $x_n$ whose values approach the least upper bound, or grow beyond every number if there is no bound. The points need not converge, but a subsequence does. No value is larger than the value at its limit.
 
   *The argument*
 
@@ -19,6 +19,12 @@ source:
   original: true
 references: []
 proves: ana.cont.extreme
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: Points $x_n$ are chosen whose values approach the least upper bound, or grow beyond every number. A subsequence converges,
+    and by continuity the largest value is taken at its limit.
+  distance: 1
+  span: whole
 requires:
 - atom: ana.line.bolzano-weierstrass
   capability: apply
@@ -42,6 +48,9 @@ hypotheses:
 - hypothesis: $f$ is continuous.
   used_in:
   - s2
+- hypothesis: The interval is not empty, since $a\le b$.
+  used_in:
+  - s1
 - hypothesis: The interval is closed and bounded.
   used_in:
   - s2

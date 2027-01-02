@@ -16,3 +16,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The expression $r s r^{-1} s^{-1}$ is the commutator whose value the missing step must determine.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The claim concerns containment of $r^2$ in the derived subgroup, so the definition of that subgroup is required.
+- atom: grp.zoo.dn-normal-form
+  capability: read
+  reason: The relations $s^{-1}=s$ and $s r s=r^{-1}$ quoted in the proof, and the product of $r$ and $s$ in the displayed computation, come from the normal form theorem for $D_n$.

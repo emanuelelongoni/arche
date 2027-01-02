@@ -2,12 +2,11 @@ id: grp.free.nielsen-schreier.proof-nielsen-reduction.comparison
 kind: comparison
 cluster: free
 status: draft
-body: '**Comparing the three proofs.** Proofs A and B are complete, and they are the two routes of this
-  lesson. A uses the action on the tree and the theorem on free actions; it gives no formula for the basis
-  until the subtree is identified with a transversal, which is Proof B of [[grp.free.schreier-basis]].
-  B uses only words, and it gives the basis explicitly. Both work for every subgroup, of any index, in
-  a free group of any rank; both need a form of the axiom of choice when the index is uncountable. Proof
-  C is of another kind: it starts from generators of the subgroup, not from its cosets, it only covers
+body: '**Comparing the three proofs.** The tree-action and Schreier proofs are complete, and they are the two routes of this
+  lesson. The tree-action proof uses the action on the tree and the theorem on free actions; it gives no formula for the basis
+  until the subtree is identified with a transversal, which is the tiling proof of [[grp.free.schreier-basis]].
+  The Schreier proof uses only words, and it gives the basis explicitly. Both work for every subgroup, of any index, in
+  a free group of any rank; both need a form of the axiom of choice when the index is uncountable. The Nielsen-reduction proof is of another kind: it starts from generators of the subgroup, not from its cosets, it only covers
   finitely generated subgroups, and here it is only outlined. What it gives that the others do not is
   an algorithm that turns a finite generating list into a free basis, and the fact that any generating
   list of $m$ elements can be so changed; it is the origin of the study of the automorphisms of a free
@@ -22,3 +21,16 @@ source_proof_group:
 - grp.free.nielsen-schreier.proof-nielsen-reduction
 references:
 - grp.free.schreier-basis
+requires:
+- atom: grp.free.nielsen-schreier.proof-restrict-the-free-action
+  capability: read
+  reason: The comparison describes this tree-action proof as complete and as giving no basis formula until a subtree is identified with a transversal.
+- atom: grp.free.nielsen-schreier.proof-schreier-rewriting
+  capability: read
+  reason: The comparison contrasts this Schreier proof, which uses only words and gives the basis explicitly, with the other routes.
+- atom: grp.free.nielsen-schreier.proof-nielsen-reduction
+  capability: read
+  reason: The comparison identifies this proof as starting from generators, covering only finitely generated subgroups, and being only outlined.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The claim that both complete proofs need a form of the axiom of choice when the index is uncountable turns on the principle defined there.

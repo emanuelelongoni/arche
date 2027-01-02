@@ -18,3 +18,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The phrases order $n$ and order $m$ in the statement are read through this definition.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The expressions $b^m$, $b^{-1}$, $a^{t^m}$ and $a^s$ use the integer powers defined there.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: read
+  reason: Step 4 quotes the criterion $a^s=e$ exactly when $n\mid s$ for an element of order $n$.

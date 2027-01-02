@@ -1,0 +1,25 @@
+id: ring.spec.cover
+kind: statement
+cluster: ring-shape
+status: draft
+title: No common zero means a sum equal to one
+gist: Elements of a commutative ring have no common zero among the primes exactly if finitely many of them have
+  a combination equal to one.
+body: |-
+  Let $R$ be a commutative ring with $1$ and let $f_i$, $i\in I$, be elements of $R$. The sets $D(f_i)$ cover $\operatorname{Spec}R$ if and only if there are a finite set $J\subseteq I$ and elements $r_i\in R$ with
+  $$\sum_{i\in J}r_if_i=1 .$$
+  In particular an ideal that is contained in no prime ideal is the whole ring.
+
+  For example $D(36)$, $D(100)$ and $D(225)$ cover $\operatorname{Spec}\mathbb Z$, since $225+100-9\cdot36=1$. No two of them do.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.open
+  capability: read
+  reason: The set D(f) consists of the primes at which f is not zero.
+relations:
+- relation: illuminates
+  target: ring.primary.spectrum-topology
+  reason: Part (a) there says that finitely many of the sets are enough, and here the reason is a finite sum.

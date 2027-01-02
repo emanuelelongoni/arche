@@ -13,3 +13,19 @@ source:
 refutes: grp.nilpotent.false-trivial-on-frattini-quotient
 references:
 - grp.nilpotent.action-on-frattini-quotient
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The witness must place $C_4$ among the finite prime-power groups to which the refuted claim applies.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_4$ is the cyclic group of order $4$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The map induced on $C_4/\Phi$ is read on a quotient of order $2$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: With $n=4$ and $k=-1$, the theorem makes $p_{-1}$, that is inversion, an automorphism of $C_4$.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: For $C_4$ this theorem gives $\Phi(C_4)=\lbrace 0,2\rbrace$ and shows that $\Phi(C_4)$ is characteristic.

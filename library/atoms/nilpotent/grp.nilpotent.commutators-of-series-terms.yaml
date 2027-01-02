@@ -17,10 +17,17 @@ references:
 relations:
 - relation: uses
   target: grp.nilpotent.three-subgroups-lemma
-  reason: Proof A is an induction whose step is one application of the lemma to a term of the series,
+  reason: The three-subgroups proof is an induction whose step is one application of the lemma to a term of the series,
     the whole group and another term.
 - relation: same-idea-as
   target: grp.nilpotent.unitriangular-nilpotent
   reason: For unitriangular matrices the inclusion says that a product of a matrix supported from the
     i-th superdiagonal upward with one supported from the j-th upward is supported from the (i + j)-th
     upward; the general theorem is the same additivity of indices without matrices.
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The theorem is about the terms of this series.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: read
+  reason: It introduces the commutator subgroup of two subgroups.

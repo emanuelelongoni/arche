@@ -1,0 +1,26 @@
+id: x.nt.remainders.fourth-powers
+kind: problem
+cluster: nt-remainders
+status: draft
+title: Numbers that need many fourth powers
+gist: Use the modulus sixteen to find numbers that need fifteen fourth powers, and infinitely many that need sixteen.
+body: |-
+  Which remainders do fourth powers of integers leave on division by $16$? Use the answer for the following.
+
+  (a) Let $n\ge0$ with $n\equiv15\pmod{16}$. Prove that $n$ is not a sum of fewer than $15$ fourth powers of integers.
+
+  (b) Prove that none of the numbers $31\cdot16^r$ with $r\ge0$ is a sum of $15$ fourth powers of integers. Zeros are allowed as summands.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.congruence
+  capability: apply
+  reason: Fourth powers are examined modulo sixteen.
+exercises:
+- atom: nt.division.congruence
+  capability: apply
+cue: hinted
+difficulty:
+- idea

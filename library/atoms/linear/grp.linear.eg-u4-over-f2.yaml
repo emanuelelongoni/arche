@@ -19,3 +19,25 @@ references:
 - grp.linear.superdiagonal-filtration
 - grp.linear.triangular-group-solvable
 - grp.linear.unitriangular-group
+requires:
+- atom: grp.linear.superdiagonal-filtration
+  capability: apply
+  reason: The order formula in part 4 gives $|U_4(\mathbb{F}_2)|=64$, $|U_{4,2}|=8$ and $|U_{4,3}|=2$, while the levels $\mathcal{N}_2$ and $\mathcal{N}_4=0$ defined there give $A^2\in\mathcal{N}_4=0$.
+- atom: grp.linear.unitriangular-group
+  capability: apply
+  reason: This identifies the lower central and upper central series with the chain $U_4(\mathbb{F}_2)>U_{4,2}>U_{4,3}>\lbrace I\rbrace$.
+- atom: grp.linear.triangular-group-solvable
+  capability: apply
+  reason: It gives the derived series $U_4(\mathbb{F}_2)>U_{4,2}>[U_{4,2},U_{4,2}]=U_{4,4}=\lbrace I\rbrace$.
+- atom: grp.linear.orders-of-unipotent-matrices
+  capability: apply
+  reason: The theorem gives exponent $4$ for $U_4(\mathbb{F}_2)$, the least power of $2$ that is at least $4$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The conclusion that the class is $3$ uses the definition of the class of a nilpotent group.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The conclusion that the derived length is $2$ uses the definition of the derived series and its length.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The assertion that the exponent is $4$ uses the definition of the exponent as the least positive power killing every element.

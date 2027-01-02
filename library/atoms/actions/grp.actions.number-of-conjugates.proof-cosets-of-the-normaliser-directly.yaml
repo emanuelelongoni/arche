@@ -11,28 +11,28 @@ body: |-
 
   $$aHa^{-1} = bHb^{-1} \iff b^{-1}a \in N \iff aN = bN ,$$
 
-  the last step by the criterion for two left cosets to be equal ([[grp.cosets.coset]]). Define $\psi$ on the left cosets of $N$ by $\psi(aN) = aHa^{-1}$. Read from right to left, the chain says that $\psi$ does not depend on the element chosen to name the coset; read from left to right, it says that $\psi$ is injective. Every conjugate of $H$ is $aHa^{-1} = \psi(aN)$ for some $a$, so $\psi$ is surjective. The number of left cosets of $N$ is $[G : N]$ ([[grp.cosets.index]]), which is the number of conjugates. $\blacksquare$
+  the last step by the criterion for two left cosets to be equal ([[grp.cosets.coset-equality]]). Define $\psi$ on the left cosets of $N$ by $\psi(aN) = aHa^{-1}$. Read from right to left, the chain says that $\psi$ does not depend on the element chosen to name the coset; read from left to right, it says that $\psi$ is injective. Every conjugate of $H$ is $aHa^{-1} = \psi(aN)$ for some $a$, so $\psi$ is surjective. The number of left cosets of $N$ is $[G : N]$ ([[grp.cosets.index]]), which is the number of conjugates. $\blacksquare$
 source:
   path: lessons/groups/actions/07-subgroups-and-subsets.md
   first: 241
   last: 256
 cited_uses:
 - atom: grp.actions.conjugation-on-subgroups
-  citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset]], [[grp.cosets.index]].'
-- atom: grp.cosets.coset
-  citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+  citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset-equality]], [[grp.cosets.index]].'
+- atom: grp.cosets.coset-equality
+  citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset-equality]], [[grp.cosets.index]].'
 - atom: grp.cosets.index
-  citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+  citation: '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset-equality]], [[grp.cosets.index]].'
 proves: grp.actions.conjugates-count-by-normaliser-index
 scope_review: reconciled
 references:
 - grp.actions.conjugates-count-by-normaliser-index
 - grp.actions.conjugation-on-subgroups
-- grp.cosets.coset
+- grp.cosets.coset-equality
 - grp.cosets.index
 annotations:
   uses_note:
-  - '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset]], [[grp.cosets.index]].'
+  - '[[grp.actions.conjugation-on-subgroups]], [[grp.cosets.coset-equality]], [[grp.cosets.index]].'
   packaging:
   - 'Direct: an explicit bijection.'
 requires:
@@ -41,8 +41,15 @@ requires:
   reason: Use the composition law for conjugation and the normaliser as the stabiliser of H.
 - atom: grp.cosets.coset-equality
   capability: apply
-  reason: Translate two elements conjugating H to the same subgroup into equality of the corresponding
-    normaliser cosets.
+  reason: Translate two elements conjugating H to the same subgroup into equality of the corresponding normaliser
+    cosets.
 - atom: grp.cosets.index
   capability: apply
   reason: Identify the cardinality of the coset set with the index.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/NormaliserCosets.lean
+  declaration: Arche.Lessons.Catalogue.Actions.NormaliserCosets.conjugatesCount
+  scope: For any subgroup H of any group, finite or not, sending the coset of a to the conjugate of H by a is a
+    well-defined bijection from the left cosets of the normaliser to the conjugates of H. The proof is the chain
+    of equivalences of the prose. The equality of the number of conjugates with the index is stated as an equality
+    of natural numbers, where an infinite number counts as 0; the bijection covers the infinite case.

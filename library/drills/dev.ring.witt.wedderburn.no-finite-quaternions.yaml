@@ -1,0 +1,220 @@
+owner: dev.ring.witt.wedderburn.no-finite-quaternions
+piles:
+- name: quaternions
+  title: Without commuting
+  show: 2
+  place: after the wrong proof with the cyclic group
+  note: '*Keep the order of the factors.* Many rules for fields survive if one is careful. The ones that count roots do not, for they put a number into
+    a product.'
+  items:
+  - id: dev.ring.witt.wedderburn.no-finite-quaternions/square-of-sum
+    marks:
+      purpose: calculate-without-commuting
+      capability: apply
+      about:
+      - fld.power.eg-no-finite-quaternions
+      needs: []
+      world: quaternions
+      load: 1
+      belief: The square of a sum is a^2 + 2ab + b^2.
+    form: choice
+    question: In Hamilton's quaternions, what is $(1+i+j)^2$?
+    options:
+    - $1+2i+2j$
+    - $-1+2i+2j$
+    - $-1+2i+2j+2k$
+    - $3$
+    notes:
+    - $i^2$ and $j^2$ are not $0$.
+    - ''
+    - $ij$ and $ji$ both occur.
+    - This is the product with $1-i-j$.
+    answer: 1
+    explanation: $1+2(i+j)+(i+j)^2$, and $(i+j)^2=i^2+j^2+ij+ji=-1-1+k-k=-2$. So the result is $-1+2i+2j$.
+    lean:
+      status: open
+  - id: dev.ring.witt.wedderburn.no-finite-quaternions/roots-of-square-plus-one
+    marks:
+      purpose: roots-without-commuting
+      capability: explain
+      about:
+      - grp.foundations.false-finite-subgroup-of-division-ring
+      needs: []
+      world: quaternions
+      load: 2
+      belief: A polynomial of degree two has at most two roots.
+    form: fault
+    question: Someone wants to show that in Hamilton's quaternions $x^2=-1$ has only the solutions $i$ and $-i$. Which is the first line that is wrong?
+    lines:
+    - Let $x^2+1=0$.
+    - We have $X^2+1=(X-i)(X+i)$, if the letter $X$ commutes with $i$.
+    - So $(x-i)(x+i)=x^2+1=0$ for our $x$.
+    - A product is $0$ only if one factor is $0$.
+    - So $x=i$ or $x=-i$.
+    answer: 2
+    explanation: $(x-i)(x+i)=x^2+xi-ix+1$. This is $x^2+1$ only if $x$ commutes with $i$. For $x=j$ it is $ji-ij=-2k\ne0$. The fourth line is right in every
+      division ring.
+    lean:
+      status: open
+- name: centre
+  title: Sizes inside
+  show: 2
+  place: after the dimensions that are primes have been excluded
+  note: '*Take the centre as the numbers.* What commutes with one element is a division ring that contains the centre, so it is a vector space over it. If the centre has $q$ elements and the whole $q^n$, it has $q^d$
+    elements, and $d$ divides $n$.'
+  items:
+  - id: dev.ring.witt.wedderburn.no-finite-quaternions/centraliser-sizes
+    marks:
+      purpose: possible-centralisers
+      capability: apply
+      about:
+      - ring.witt.centraliser-division
+      needs: []
+      world: finite rings
+      load: 2
+      belief: Every number between occurs.
+    form: choice
+    many: true
+    question: Suppose there were a division ring with $3^{12}$ elements whose centre has $3$ elements. Let $x$ be outside the centre, and count the elements that commute with $x$. Which of
+      these numbers pass the test, that is, are $3^d$ with $1<d<12$ and $d$ a divisor of $12$?
+    options:
+    - $3$
+    - $9$
+    - $3^4$
+    - $3^5$
+    - $3^6$
+    - $3^{12}$
+    notes:
+    - The element itself is not in the centre, and it commutes with itself.
+    - ''
+    - ''
+    - $5$ does not divide $12$.
+    - ''
+    - Then it would be in the centre.
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: The number is $3^d$, where $d$ divides $12$ and $1<d<12$. So $d=2,3,4,6$. The numbers for $2$, $4$ and $6$ are in the list. (The test only says what is not possible. By the theorem below there is no such division ring at all.)
+    lean:
+      status: open
+  - id: dev.ring.witt.wedderburn.no-finite-quaternions/centre-of-hamilton
+    marks:
+      purpose: find-a-centre
+      capability: apply
+      about:
+      - ring.witt.centre-field
+      needs: []
+      world: quaternions
+      load: 1
+      belief: The centre is the complex numbers inside.
+    form: choice
+    question: Which quaternions $x+yi+zj+wk$ with real coefficients commute with all others?
+    options:
+    - Only $0$.
+    - Those with $y=z=w=0$.
+    - Those with $z=w=0$.
+    - All.
+    notes:
+    - What about $1$?
+    - ''
+    - $i$ does not commute with $j$.
+    - ''
+    answer: 1
+    explanation: To commute with $i$ one needs $z=w=0$, since $ij=-ji$ and $ik=-ki$. To commute with $j$ one needs also $y=0$. The real numbers do commute
+      with everything.
+    lean:
+      status: open
+- name: factor
+  title: The new factor
+  show: 2
+  place: after the factor that survives each division
+  note: '*Take away what smaller exponents have.* $\Phi_n$ is $X^n-1$ divided by all $\Phi_e$ with $e<n$ and $e$ dividing $n$. Its degree is the number
+    of corners of order $n$.'
+  items:
+  - id: dev.ring.witt.wedderburn.no-finite-quaternions/phi-twelve
+    marks:
+      purpose: calculate-cyclotomic
+      capability: apply
+      about:
+      - ring.witt.cyclotomic
+      - ring.witt.product
+      needs: []
+      world: whole polynomials
+      load: 2
+      belief: Phi_n is (X^n - 1)/(X - 1).
+    form: choice
+    question: Which polynomial is $\Phi_{12}$? Begin with $X^{12}-1=(X^6-1)(X^6+1)$.
+    options:
+    - $X^6+1$
+    - $X^4-X^2+1$
+    - $X^4+X^2+1$
+    - $X^{11}+X^{10}+\dots+X+1$
+    notes:
+    - $i$ is a root of it, and $i$ has the order $4$.
+    - ''
+    - Its roots satisfy $z^6=1$.
+    - Its root $-1$ has the order $2$.
+    answer: 1
+    explanation: The solutions of $z^6=1$ do not have the order $12$. The roots of $X^6+1=(X^2+1)(X^4-X^2+1)$ have the order $4$ or $12$. Those of order
+      $4$ are the roots of $X^2+1$.
+    lean:
+      status: open
+  - id: dev.ring.witt.wedderburn.no-finite-quaternions/common-divisor-eight
+    marks:
+      purpose: find-the-common-divisor
+      capability: apply
+      about:
+      - ring.witt.quotient
+      needs: []
+      world: whole numbers
+      load: 2
+      belief: One must factor all the sizes.
+    form: numbers
+    question: For $q=3$ and $n=8$ the test "$d$ divides $n$ and $1<d<n$" leaves two candidates for the sizes of the classes outside the centre, $\frac{3^8-1}{3^2-1}$ and $\frac{3^8-1}{3^4-1}$. Find $\Phi_8(3)$, which divides
+      both.
+    rows:
+    - $\Phi_8(3)$
+    answer:
+    - 82
+    explanation: $X^8-1=(X^4-1)(X^4+1)$, and the roots of $X^4+1$ have the order $8$. So $\Phi_8=X^4+1$, and $3^4+1=82$. The two candidates are $820=10\cdot82$ and
+      $82$. And $82$ does not divide $q-1=2$.
+    lean:
+      status: open
+- name: whole
+  title: Use the result
+  show: 1
+  place: after the theorem and the question about finiteness
+  note: '*Check three things:* finite, $1\ne0$, and an inverse for everything except $0$. Then one may exchange factors. If one of them is missing, the
+    theorem says nothing.'
+  items:
+  - id: dev.ring.witt.wedderburn.no-finite-quaternions/where-it-applies
+    marks:
+      purpose: where-the-theorem-applies
+      capability: select
+      about:
+      - ring.witt.wedderburn
+      needs: []
+      world: rings
+      load: 2
+      belief: Every finite ring commutes.
+    form: choice
+    many: true
+    question: In which of these rings does it follow from the theorem that $ab=ba$ for all elements?
+    options:
+    - A ring with $343$ elements in which every element except $0$ has an inverse.
+    - The $2\times2$ matrices over $\mathbb{F}_2$.
+    - A finite ring with $1\ne0$ in which a product of two elements other than $0$ is never $0$.
+    - A ring with infinitely many elements in which every element except $0$ has an inverse.
+    notes:
+    - ''
+    - $16$ elements, but many without an inverse.
+    - Multiplying by $a\ne0$ is injective, so it is bijective.
+    - Hamilton's quaternions.
+    answer:
+    - 0
+    - 2
+    explanation: In the third ring let $a\ne0$. The map $x\mapsto ax$ is injective on a finite set, so it takes the value $1$. In the same way $x\mapsto
+      xa$ does. So $a$ has an inverse, and the theorem applies. The matrices do not commute, and Hamilton's quaternions do not.
+    lean:
+      status: open

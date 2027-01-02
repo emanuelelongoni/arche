@@ -7,7 +7,7 @@ body: |-
 
   Step 3 needs an element $c$ outside $A$ with $c^2 = e$: then $|c| = 2$ and $\langle c \rangle = \lbrace e, c \rbrace$ meets $A$ only in $e$. The element $b$ itself does not do, since it has order $4$. The element $a^3 b = a^{-1} b$ works equally well. In $C_4 \times C_2$ with $a = (1, 0)$ and $b = (1, 1)$, the step gives $c = (2, 1)$, an involution.
 
-  Proof A reached the same conclusion by a count: the elements squaring to $e$ form the kernel of the squaring map, of order $4$, so two of them lie outside $A$. The step here finds one of them by multiplying $b$ by a power of $a$.
+  The largest-order proof reached the same conclusion by a count: the elements squaring to $e$ form the kernel of the squaring map, of order $4$, so two of them lie outside $A$. The step here finds one of them by multiplying $b$ by a power of $a$.
 source:
   path: lessons/groups/classification/03-order-8.md
   first: 470
@@ -26,6 +26,22 @@ references:
 - grp.products.internal-direct-product
 - tech.choose-better-generators
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: If $c \in A$, then $b = a^{-1} c$ would also lie in the subgroup $A$.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The computation $c^2 = a^2 b^2$ uses that $a$ and $b$ commute in the abelian group $G$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The equation $a^4 = e$ for an element $a$ of order $4$ shows $c^2 = e$, and $c \ne e$ then gives order $2$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: From $b^2 = a^2$ one gets $c^2 = a^2 b^2 = a^2 \cdot a^2 = a^4 = e$ by the laws of exponents.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element $c$ of order $2$ generates $\langle c \rangle = \lbrace e, c \rbrace$.
 annotations:
   technique_note:
   - '[[tech.choose-better-generators]]: replace $b$ by $ab$ so that the outside generator becomes an involution.

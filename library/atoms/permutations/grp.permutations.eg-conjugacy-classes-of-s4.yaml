@@ -19,3 +19,16 @@ source:
   first: 364
   last: 376
 references: []
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: Each row of the table is one cycle type, described by the numbers $m_i$ of cycles of length $i$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: It is why the classes of $S_4$ correspond to the cycle types, one for each partition of $4$.
+- atom: grp.permutations.centraliser-order-from-cycle-type
+  capability: apply
+  reason: Its formula $\prod_i i^{m_i} m_i!$ gives the centraliser order in every row.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: Each class size is found by dividing $24$ by the order of the centraliser.

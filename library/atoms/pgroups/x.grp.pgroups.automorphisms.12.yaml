@@ -21,3 +21,19 @@ task:
   marking: judged
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis says that $z$ is an element of the centre of $G$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $\lambda\colon G\to\mathbb{Z}/p$ is assumed to be a homomorphism, and step 1 checks that $\sigma$ is one.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The target $\mathbb{Z}/p$ of $\lambda$ is the additive group of residues.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The expression $z^{\lambda(g)}$ and the powers $\sigma^k$ use integer powers and multiples.
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: Step 4 rewrites the iteration using the exponent law for $(z^p)^{\lambda(g)}$.

@@ -23,6 +23,19 @@ source:
   original: true
 references: []
 proves: fld.galois.equivalent
+techniques:
+- atom: tech.count-by-fibres
+  citation: The isomorphisms $L\to L'$ are sorted by the image of one root $\alpha$. There are $d$ possible images,
+    and over each lie $[L:K(\alpha)]$ isomorphisms, together $[L:K]$.
+  distance: 2
+  span:
+  - s4
+- atom: tech.average-over-the-group
+  citation: The factors $x-\alpha_i$, one for each image of $\alpha$ under the group, are multiplied. The group
+    permutes them, so the coefficients of the product lie in $K$.
+  distance: 2
+  span:
+  - s2
 requires:
 - atom: fld.galois.artin
   capability: apply

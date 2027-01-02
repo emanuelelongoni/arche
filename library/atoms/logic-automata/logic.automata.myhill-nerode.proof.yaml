@@ -20,6 +20,10 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: logic.automata.automaton
+  capability: apply
+  reason: The proof compares $i\cdot u$ and $i\cdot v$ in a deterministic automaton and constructs an automaton whose states are the languages $u^{-1}L$.
 proves: logic.automata.myhill-nerode
 parts:
 - id: idea
@@ -38,6 +42,13 @@ steps:
   title: Uniqueness
   after:
   - s1
+  - s2
+techniques:
+- atom: tech.make-it-from-its-descriptions
+  citation: The states of the automaton are not given. A word describes the state it leads to, and two words mean
+    the same state if the same continuations complete them to words of $L$.
+  distance: 2
+  span:
   - s2
 lean:
   path: lean/Arche/Lessons/Automata/MyhillNerode.lean

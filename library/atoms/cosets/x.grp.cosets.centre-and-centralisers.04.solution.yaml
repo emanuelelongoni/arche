@@ -28,12 +28,11 @@ references:
 - grp.linear.projective-groups-centreless
 annotations:
   technique_note:
-  - None from the registry. The solution brackets the centre between the centraliser of two chosen elements
-    and a set of elements that commute with everything.
+  - None from the registry. The solution brackets the centre between the centraliser of two chosen elements and
+    a set of elements that commute with everything.
   related_uses:
-  - For every $n$ the centre of $GL_n(F)$ is the scalars ([[grp.linear.centre-of-gl]]), by the same method
-    with the elementary matrices in place of $U$ and $L$. Dividing out these centres gives the projective
-    groups of [[grp.linear.projective-groups-centreless]].
+  - For every $n$ the centre of $GL_n(F)$ is the scalars ([[grp.linear.centre-of-gl]]), by the same method with
+    the elementary matrices in place of $U$ and $L$. Dividing out these centres gives the projective groups of [[grp.linear.projective-groups-centreless]].
 requires:
 - atom: grp.cosets.centre-from-generators
   capability: apply
@@ -41,3 +40,8 @@ requires:
 - atom: grp.linear.determinant-laws
   capability: apply
   reason: The determinant of a scalar matrix aI is a^2.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B34.lean
+  declaration: Arche.Lessons.Sol.L1.B34.centreGL2SL2
+  scope: Over every field the commuting conditions with U and L, the centre of GL_2 as the non-zero scalars, the
+    centre of SL_2 as plus or minus I, and its order 1 or 2 according to the characteristic.

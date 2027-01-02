@@ -1,0 +1,70 @@
+id: x.ana.quantum.all-ones.solution
+kind: solution
+cluster: ana-quantum
+status: draft
+title: Look for a zero
+gist: The product of all bits has the full degree. A search for a zero never finds something false.
+body: |-
+  *The answer*
+
+  (a) The function is $x_1x_2\cdots x_n$, of degree $n$. (b) Search $k$ times for a zero with a random number of turns, test each place that is found, and say yes if no zero was found.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The function that is $1$ exactly for the table with all bits $1$ is the product $x_1\cdots x_n$. Its degree is $n$. By [[ana.quantum.polynomials]] $2T\ge n$.
+
+  *Step 2.* One trial needs at most $m$ questions, and if some bit is $0$, it finds a zero with probability at least $\frac14$. Mark the places with $x_i=0$. The operator $O$ of [[ana.quantum.grover]] multiplies $e_i$ by $-1$ if $x_i=0$. So it is $-O_x$ on the span of $e_1,\ldots,e_n$, and it costs one question. Choose $r$ from $0,\ldots,m-1$ by chance, measure $(DO)^rs$, and ask for the bit at the place that was found. These are at most $m$ questions. If some bits are $0$ and some are $1$, use [[ana.quantum.search-unknown]]. If all bits are $0$, then $O$ is $-1$, and $Ds=s$. So the state stays $s$ up to the sign, and the measurement finds a zero with certainty.
+
+  *Step 3.* The whole method has the stated properties. Make $k$ independent trials, and answer "not all" exactly if a bit $0$ has been seen. If all bits are $1$, this never happens. If some bit is $0$, all trials fail with probability at most $\bigl(\frac34\bigr)^k$. $\blacksquare$
+
+  *Remarks*
+
+  For a million bits and $k=20$ these are at most $20\cdot501=10\,020$ questions with an error below $0.0032$. For certainty at least $500\,000$ are needed.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.ana.quantum.all-ones
+requires:
+- atom: ana.quantum.polynomials
+  capability: apply
+  reason: The degree of a function that is always given is at most $2T$.
+- atom: ana.quantum.search-unknown
+  capability: apply
+  reason: A random number of turns succeeds with probability at least $\frac14$ if some, but not all, places are
+    marked.
+- atom: ana.quantum.grover
+  capability: read
+  reason: The operators $O$ and $D$ and the vector $s$.
+- atom: ana.quantum.look-later
+  capability: read
+  reason: Measurements in between can be put off to the end.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Certainty
+- id: s2
+  output: One trial needs at most $m$ questions, and if some bit is $0$, it finds a zero with probability at least
+    $\frac14$.
+  title: One trial
+- id: s3
+  output: The whole method has the stated properties.
+  title: Several trials
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumA/AllOnes.lean
+  declaration: Arche.Lessons.Next.N13QuantumA.AllOnes.all_ones
+  scope: 'Part (a) for every method that is always right. Part (b) for the procedure of the solution: k independent
+    trials, each with a number r < m chosen by chance, a search with r questions that is a method in the sense of
+    ana.quantum.questions, and one question for the bit that was found; every result uses at most km questions,
+    the answer is certain if all bits are 1, and the error is at most (3/4)^k otherwise. As in the prose, the trials
+    with their coins and measurements in between are not turned into one method with a single measurement at the
+    end. The remarks with numbers are not formalised.'

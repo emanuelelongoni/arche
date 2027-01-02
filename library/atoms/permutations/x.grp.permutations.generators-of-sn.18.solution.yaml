@@ -31,6 +31,16 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.count-by-successive-choices
 - tech.rewrite-along-a-transversal
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The factors in $T_k$ are transpositions acting only on points up to $k$, so $t_2,\dots,t_{n-1}$ fix $n$ and $t_n^2=e$, which makes the value $t_n(n)$ determine $t_n$.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: After comparing the images of $n$, cancelling $t_n$ on the right reduces uniqueness to the induction hypothesis.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The product rule for finite counting sets gives $2\cdot3\cdots n=n!$ for $T_2\times\cdots\times T_n$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]]; [[tech.compare-sizes-to-force-equality]] (for the converse

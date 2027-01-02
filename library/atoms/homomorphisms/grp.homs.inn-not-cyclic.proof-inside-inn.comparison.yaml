@@ -3,9 +3,9 @@ kind: comparison
 cluster: homomorphisms
 status: draft
 body: '**Comparing the two proofs.** They are one idea, and they differ only in the proof of the first
-  sentence. Proof B is the usual proof of [[grp.cosets.quotient-by-centre-cyclic]] carried out inside
+  sentence. The direct proof is the usual proof of [[grp.cosets.quotient-by-centre-cyclic]] carried out inside
   $\operatorname{Inn}(G)$ instead of inside $G/Z(G)$; the isomorphism of [[grp.homs.inner-automorphisms]]
-  is what makes the two settings interchangeable. Proof A is the better habit: once $G/Z(G) \cong \operatorname{Inn}(G)$
+  is what makes the two settings interchangeable. The transport proof is the better habit: once $G/Z(G) \cong \operatorname{Inn}(G)$
   is known, every fact about central quotients is a fact about inner automorphisms, and conversely.'
 source:
   path: lessons/groups/homomorphisms/09-automorphisms.md
@@ -17,3 +17,16 @@ source_proof_group:
 references:
 - grp.cosets.quotient-by-centre-cyclic
 - grp.homs.inner-automorphisms
+requires:
+- atom: grp.homs.inn-not-cyclic.proof-inside-inn
+  capability: read
+  reason: The comparison identifies the direct proof as the one that works with the conjugations themselves inside the inner automorphism group.
+- atom: grp.homs.inn-not-cyclic.proof-through-central-quotient
+  capability: read
+  reason: The comparison identifies the transport proof as the one that carries the statement across the isomorphism from the central quotient.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: read
+  reason: The comparison says the direct proof is the usual proof of this theorem carried out inside the inner automorphism group instead of the central quotient.
+- atom: grp.homs.inner-automorphisms
+  capability: read
+  reason: The comparison uses the theorem's isomorphism between the central quotient and the inner automorphism group to explain why the two settings are interchangeable.

@@ -19,3 +19,16 @@ source:
 references:
 - grp.pgroups.maximal-subgroup-count
 - grp.pgroups.maximal-subgroups
+requires:
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: The statement that the maximal subgroups are the subgroups of order $4$, and are all normal, uses the theorem on maximal subgroups of a $p$-group.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In $C_8$ there is one subgroup of order $4$ because a cyclic group has one subgroup of each order.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The three subgroups $\langle r \rangle$, $\langle s, r^2 \rangle$ and $\langle rs, r^2 \rangle$ depend on the generators of $D_4$ defined there.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The three subgroups $\langle i \rangle$, $\langle j \rangle$ and $\langle k \rangle$ use the definition of $Q_8$.

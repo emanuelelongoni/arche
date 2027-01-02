@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'What do the pairs know?'
+  ask: 'Three sets have two elements each, and any two of them have exactly one in common. Why is the size of the union not decided?'
+  say: 'It can be three, as in a triangle of three lines, or four, as in a star. If one adds the three sizes and subtracts the three common parts, an element that lies in all three sets is added three times and subtracted three times. So one has to know how many elements lie in all three.'
+- part: 'Ask a single element'
+  ask: 'Why is an element that lies in at least one of the sets counted $0$ times in $S_0 - S_1 + S_2 - \cdots$?'
+  say: 'Let $D$ be the set of the indices of the sets in which it lies. It is counted once for each even subset of $D$ and minus once for each odd one. Choose one $c$ in $D$ as a switch, and put it in or take it out. This matches the even subsets with the odd ones. Only for $D = \varnothing$ there is no switch, and the element is counted once.'
+- part: 'Stopping early'
+  ask: 'If one stops after $S_r$, why does one know on which side one errs?'
+  say: 'Use the switch only for subsets with at most $r$ elements. Those with exactly $r$ elements and without $c$ lose their partner. They all have the same sign, plus for even $r$ and minus for odd $r$. So for even $r$ the result is not too small, and for odd $r$ it is not too large.'
+- part: 'Back to the hats'
+  ask: 'Why does the number of people hardly matter for the chance that nobody gets their own hat?'
+  say: 'Of the $n!$ ways there are $\frac{n!}{k!}$ in the sum $S_k$, so after dividing by $n!$ the number $n$ has disappeared: $1 - 1 + \frac12 - \frac16 + \cdots$ It only decides where the sum stops. The terms become small very quickly, and an unfinished sum errs by at most the next term.'

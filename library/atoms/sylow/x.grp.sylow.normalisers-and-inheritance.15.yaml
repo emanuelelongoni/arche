@@ -17,3 +17,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis makes $N$ a normal subgroup of $G$, so $G/N$ and $PN/N$ are defined.
+- atom: grp.cosets.subgroup-times-normal
+  capability: read
+  reason: The quotient $PN/N$ and the equality $N_G(P)N/N$ require the product $PN$ to be a subgroup, which the normal factor $N$ guarantees.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The question asks for the normaliser in the quotient $G/N$ and uses the subgroup $PN/N$ of that quotient.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: It defines the Sylow subgroup notation used for $P$ in $G$ and for the number $n_p(G/N)$ of Sylow $p$-subgroups of $G/N$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The equality to prove is about $N_{G/N}(PN/N)$ and $N_G(P)$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The expressions $PN/N$ and $N_G(P)N/N$ use the product of subgroups and their images in the quotient.

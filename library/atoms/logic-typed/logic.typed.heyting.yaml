@@ -6,10 +6,10 @@ title: Heyting algebras
 gist: An order in which one can say and, or, false and if, where a implies b is the largest element that together
   with a lies below b.
 body: |-
-  A *Heyting algebra* is a set $H$ with a partial order $\le$ such that
+  A *Heyting algebra* is a set $H$ with a partial order $\le$ ([[grp.order.poset]]) such that
 
   - there are a least element $0$ and a greatest element $1$;
-  - any two elements $a,b$ have a greatest lower bound $a\land b$ and a least upper bound $a\lor b$;
+  - any two elements $a,b$ have a greatest lower bound $a\land b$ and a least upper bound $a\lor b$ ([[grp.order.supremum]]);
   - for all $a,b\in H$ there is an element $a\to b$ such that for every $c\in H$
   $$c\le a\to b\quad\text{if and only if}\quad c\land a\le b.$$
 
@@ -31,3 +31,9 @@ requires:
 - atom: logic.sentences.values
   capability: recognise
   reason: The two truth values are the smallest example.
+- atom: grp.order.poset
+  capability: read
+  reason: A Heyting algebra is a partially ordered set with more structure.
+- atom: grp.order.supremum
+  capability: read
+  reason: The least upper bound and the greatest lower bound of two elements are defined there.

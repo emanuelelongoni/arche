@@ -1,0 +1,50 @@
+id: x.top.orbits.round-table.solution
+kind: solution
+cluster: top-orbits
+status: draft
+title: The sum stays and the squares fall
+gist: The mean of all numbers is kept, and the sum of the squares falls unless all numbers are equal.
+body: |-
+  *Answer*
+
+  (a) All numbers converge to the mean $\frac{x_1+\cdots+x_n}n$ of the numbers at the beginning. (b) The numbers $1,0,1,0$ change to $0,1,0,1$ and back. The sum of the squares does not fall, although the numbers are not equal.
+
+  *The argument*
+
+  *Step 1.* In (a) the sum $x_1+\cdots+x_n$ does not change. In the new sum each $\frac{x_i}2$ occurs twice.
+
+  *Step 2.* In (a) the sum of the squares changes from $V(x)$ to $V(x)-\frac14\sum_i(x_i-x_{i+1})^2$. For real numbers $u,v$ we have $\bigl(\frac{u+v}2\bigr)^2=\frac{u^2+v^2}2-\frac{(u-v)^2}4$. Take the sum over all pairs of neighbours, in which each $x_i^2$ occurs twice with the factor $\frac12$.
+
+  *Step 3.* In (a) the numbers converge to their mean $\mu$. Let $c$ be the greatest $|x_i|$ at the beginning, and let $X$ be the set of all $y\in[-c,c]^n$ with $y_1+\cdots+y_n=n\mu$. It is closed and bounded, so it is compact, and the rule in (a) maps it to itself by Step 1. By Step 2 the sum of the squares falls unless all neighbours are equal, that is, unless all numbers are equal. In $X$ this is only the point $(\mu,\ldots,\mu)$, and it is fixed. By [[top.orbits.watched-quantity]] (b) the orbit converges to it.
+
+  *Step 4.* In (b) the sum of the squares does not always fall. For $1,0,1,0$ both neighbours of a person with $1$ have $0$, and both neighbours of a person with $0$ have $1$. So the new numbers are $0,1,0,1$, with the same sum of squares, and after two steps all is as before. The sum of the numbers is kept in (b) as well, and the squares never grow. What fails is only that the squares fall at every point that is not fixed. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.orbits.round-table
+requires:
+- atom: top.orbits.watched-quantity
+  capability: apply
+  reason: The sum of the squares falls except at one fixed point.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) the sum $x_1+\cdots+x_n$ does not change.
+- id: s2
+  output: In (a) the sum of the squares changes from $V(x)$ to $V(x)-\frac14\sum_i(x_i-x_{i+1})^2$.
+- id: s3
+  output: In (a) the numbers converge to their mean $\mu$.
+- id: s4
+  output: In (b) the sum of the squares does not always fall.
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/RoundTable.lean
+  declaration: Arche.Lessons.Next.N14Orbits.RoundTable.round_table
+  scope: 'For every n ≥ 1, with the places in ℤ/n: in (a) the sum is kept, the sum of the squares changes by the
+    stated formula, and all numbers converge to the mean, by the certified top.orbits.watched-quantity (b) on the
+    compact set of the prose. In (b) the numbers 1,0,1,0 and 0,1,0,1 change into each other with the same sum of
+    squares and no place converges; for every n the sum is kept and the squares never grow.'

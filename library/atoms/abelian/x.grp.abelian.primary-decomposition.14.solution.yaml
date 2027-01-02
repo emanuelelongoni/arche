@@ -33,10 +33,44 @@ references:
 - tech.identify-a-quotient-by-a-surjection
 - tech.search-the-small-groups-first
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The answers for $S_3$ use its identity, three transpositions of order $2$, two $3$-cycles of order $3$, and their products.
+- atom: grp.zoo.q8
+  capability: apply
+  reason: The witness group is $Q_8$ with its eight elements $\pm1,\pm i,\pm j,\pm k$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The witness uses that the six non-central elements have order $4$, that their squares are $-1$, and that $(ij)^2=k^2=-1$ while $i^2j^2=1$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Deciding whether $G[2]$, $G^2$, $G[3]$ and $G^3$ are subgroups uses closure under products and inverses.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The four-element set $G[2]$ is refused as a subgroup because $4\nmid 6$, which is Lagrange's theorem in $S_3$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The assertion that $g^n$ depends only on $n$ modulo $6$, and the separate residue computations, use the laws of integer powers.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: For $n\equiv5$ the solution uses $f(ab)=b^{-1}a^{-1}=ba$, the formula for the inverse of a product.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Each candidate exponent is tested against the defining identity $f(ab)=f(a)f(b)$ for a homomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: When $\pi_n$ is a homomorphism, its kernel is $G[n]$ and its image is $G^n$, so the first isomorphism theorem gives $G/G[n]\cong G^n$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.study-the-nth-power-map]].'
   related_uses:
-  - The witnesses in (a) are [[grp.abelian.false-power-map-homomorphism-nonabelian]]. The isomorphism
-    in (d) is the first isomorphism theorem used as in [[grp.homs.first-isomorphism]]; $G / G[n] \cong
-    G^n$ for abelian $G$ is used again in [[grp.abelian.dual-group]].
+  - The witnesses in (a) are [[grp.abelian.false-power-map-homomorphism-nonabelian]]. The isomorphism in (d) is
+    the first isomorphism theorem used as in [[grp.homs.first-isomorphism]]; $G / G[n] \cong G^n$ for abelian $G$
+    is used again in [[grp.abelian.dual-group]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B3.lean
+  declaration: Arche.Lessons.Sol.L4.B3.exercise14
+  scope: 'Parts (a) to (d) for S3, the quaternion group of order 8 and arbitrary groups, and the closing remarks:
+    squaring or inversion a homomorphism forces abelian, a non-abelian example (S3 x C5 with n = 6) of a homomorphic
+    power map that is neither identity nor constant, and the exponents for Q8.'

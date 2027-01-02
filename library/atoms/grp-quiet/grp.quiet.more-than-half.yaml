@@ -1,0 +1,21 @@
+id: grp.quiet.more-than-half
+kind: statement
+cluster: grp-quiet
+status: draft
+title: More than half of all pairs
+gist: If more than half of all pairs of elements of a finite group commute, there is at most one commutator other
+  than the identity, and the share is one of the numbers 1, 5/8, 17/32, 65/128 and so on.
+body: |-
+  Let $G$ be a finite group, and let $d$ be the number of pairs $(x,y)\in G\times G$ with $xy=yx$, divided by $|G|^2$. If $d>\frac12$, then the derived subgroup $G'$ has at most two elements, and
+  $$d=1\qquad\text{or}\qquad d=\frac12\Bigl(1+\frac1{4^s}\Bigr)\ \text{ with }s\ge1\text{ and }[G:Z(G)]=4^s .$$
+  So $G$ is nilpotent of class at most $2$. Each of these numbers occurs. (The result is known. See D. Rusin, $1979$, and P. Lescot, $1995$.)
+
+  The bound $\frac12$ is sharp. In $S_3$ exactly half of all pairs commute, and $S_3$ is not nilpotent.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.cosets.commuting-probability
+  capability: compare
+  reason: The share is at most five eighths if the group is not commutative.

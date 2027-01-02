@@ -12,6 +12,22 @@ source:
   first: 202
   last: 207
 references: []
+requires:
+- atom: grp.zoo.circle
+  capability: read
+  reason: The statement speaks of the circle group $\mathbb{T}$, its roots of unity and the groups $\mu_n$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The group $\mathbb{R}/\mathbb{Z}$ and its elements $\overline{t}$ are a quotient group and its cosets.
+- atom: grp.zoo.q-mod-z-torsion
+  capability: read
+  reason: The subgroup $\mathbb{Q}/\mathbb{Z}$ named as the set of finite-order elements is the group described there.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Both parts classify elements or subgroups by finite order and order $n$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The final claim that each unique subgroup of order $n$ is cyclic uses the definition of a cyclic group.
 relations:
 - relation: illuminates
   target: grp.abelian.torsion-subgroup

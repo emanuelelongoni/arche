@@ -20,3 +20,22 @@ references:
 - grp.actions.cosets-fixed-by-a-subgroup
 - grp.sylow.conjugacy
 - grp.sylow.containment
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis that $P$ is a Sylow $p$-subgroup gives $p \nmid [G:P]$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The acting subgroup $Q$ is a $p$-subgroup, so its order is a power of $p$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The set $G/P$ has $[G:P]$ elements, the index.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The rule $x \cdot gP=xgP$ on the left cosets $G/P$ is the left-coset action.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The number of fixed cosets is congruent to $[G:P]$ modulo $p$, so it is not a multiple of $p$.
+- atom: grp.actions.cosets-fixed-by-a-subgroup
+  capability: apply
+  reason: A coset $gP$ fixed by $Q$ is translated into $Q \le gPg^{-1}$.

@@ -24,6 +24,22 @@ references:
 - grp.series.false-fitting-for-arbitrary-endomorphisms
 - tech.ask-what-the-proof-used
 - x.grp.series.indecomposable-groups.07
+requires:
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: The wrong step 4 confuses the image being normal in $\varphi(G)$ with normality in $G'$.
+- atom: grp.series.eg-retraction-of-s3
+  capability: apply
+  reason: The counterexample is the endomorphism $\rho$ of $S_3$ whose kernel is $A_3$ and image is $\langle (1\,2)\rangle$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The image $\langle (1\,2)\rangle$ is not normal in $S_3$.
+- atom: grp.series.normal-endomorphism-properties
+  capability: apply
+  reason: The final explanation uses that if $f$ is normal then $f^n$ is normal and the image of a normal endomorphism is a normal subgroup.
+- atom: grp.series.endomorphism-chains-stabilise
+  capability: apply
+  reason: The assertion that steps 1, 2 and 3 are correct for every endomorphism of a finite group uses the stabilisation of the kernel and image chains.
 annotations:
   technique_note:
   - '[[tech.ask-what-the-proof-used]]: a proof of Fitting''s lemma that does not mention normality of

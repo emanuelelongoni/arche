@@ -30,7 +30,7 @@ test("what was opened opens again without a connection, with its fonts and scrip
   await expect(page.locator("main h1")).toBeVisible();
   expect(await page.evaluate(async () => (await document.fonts.ready, [...document.fonts].some((f) => f.status === "loaded" && /newsreader/i.test(f.family))))).toBe(true);
   // What is written on it is kept as always.
-  await write(page, 400);
+  await write(page, 520);
   await expect(drawn(page)).toHaveCount(1);
   await page.reload();
   await expect(drawn(page)).toHaveCount(1);
@@ -51,7 +51,7 @@ test("a whiteboard can be begun and opened again without a connection", async ({
   await page.waitForTimeout(1500);
   await context.setOffline(true);
   await board(page);
-  await write(page, 400);
+  await write(page, 520);
   await expect(drawn(page)).toHaveCount(1);
   const mine = page.url();
   await page.goto("/desk");

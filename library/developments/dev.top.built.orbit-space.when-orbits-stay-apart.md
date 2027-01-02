@@ -5,6 +5,8 @@ status: draft
 commission: the tangent "what-orbits-form" of the inquiry "gluing-spaces" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.built.orbit-space.when-orbits-stay-apart/checks/
 mathematics: dev.top.built.orbit-space.when-orbits-stay-apart/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -100,6 +102,8 @@ We have shown that $X / G$ is a Hausdorff space if $E$ is closed. Conversely, le
 
 Now look at the lines again. For the shifts by whole numbers $E$ consists of the lines $y = x + n$. They keep their distance, and a point between two of them has room around it. For the shifts by fractions the lines $y = x + r$ come near to every point of the plane. But $(0, \sqrt 2)$ lies on none of them. So $E$ is not closed.
 
+::live top-built/own-shifts
+
 :::pause
 It remains to show the third statement. Let $G$ be finite and $X$ a Hausdorff space. Why is $E$ closed?
 +++
@@ -186,5 +190,5 @@ Let $C$ be a closed subset of the plane, and let $z_1^2, z_2^2, \dots$ with $z_n
 
 Now let $B$ be a closed set of orbits, and $C$ the set of the points in these orbits. It is closed, and $h(B) = f(C)$ is closed. So $h$ is a continuous bijection that carries closed sets to closed sets, and it is a homeomorphism.
 
-A sheet of paper shows it: cut the plane along a line through the origin, keep one half, and glue the two halves of its border to each other. You get a cone, and a cone over a disc can be projected straight down onto the plane.
+A sheet of paper shows it: cut the plane along a line through the origin, keep one half, and glue the two halves of its border to each other. You get a cone that widens without end, and it can be projected straight down onto the whole plane.
 :::

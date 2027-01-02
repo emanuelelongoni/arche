@@ -25,6 +25,22 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.series.composition-series-of-cyclic-groups
 - grp.series.pair-z12-and-s4
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: It identifies $\mathbb{Z}/30$ as cyclic, so its subgroups are described by divisors of $30$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It identifies the subgroup <d> as the unique subgroup of order 30/d in the cyclic group, which is used to compute the grid cells.
+- atom: grp.series.butterfly-grid
+  capability: apply
+  reason: The formulas $H_{i,j}=H_{i+1}(H_i\cap K_j)$ and $K_{j,i}=K_{j+1}(K_j\cap H_i)$ are the grid cells computed in the solution.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: Each factor of the refined series is a quotient of a cyclic group and is therefore cyclic of the quotient order.
+- atom: grp.series.refinement
+  capability: apply
+  reason: It defines equivalent series and matching factors, which is what the identification of the non-trivial cells records.
 annotations:
   technique_note:
   - None from the registry. The grid formulas are applied directly, with sums and intersections of subgroups

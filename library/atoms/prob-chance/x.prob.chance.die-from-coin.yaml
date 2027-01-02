@@ -1,0 +1,33 @@
+id: x.prob.chance.die-from-coin
+kind: problem
+cluster: prob-chance
+status: draft
+title: A die made of coins
+gist: Make the six results of a die with a fair coin, and do not throw chance away.
+body: |-
+  You have a fair coin and want to choose one of the numbers $1,\ldots,6$, each with the chance $\frac16$.
+
+  (a) Show that no procedure that always stops after at most $n$ tosses can do this, whatever $n$ is.
+
+  (b) Three tosses give one of the numbers $1,\ldots,8$ with equal chances. Take it if it is at most $6$, and otherwise begin again. Show that this works, and that it needs $4$ tosses on average.
+
+  (c) If the number in (b) is $7$ or $8$, one still knows which of the two it is. Use this to find a procedure that needs only $\frac{11}3$ tosses on average.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.one-coin
+  capability: recognise
+  reason: It shows why a bounded number of tosses cannot be enough.
+- atom: prob.chance.tail-sum
+  capability: apply
+  reason: The mean number of tosses is asked.
+exercises:
+- atom: prob.chance.one-coin
+  capability: apply
+- atom: prob.chance.discrete
+  capability: apply
+cue: hinted
+difficulty:
+- idea

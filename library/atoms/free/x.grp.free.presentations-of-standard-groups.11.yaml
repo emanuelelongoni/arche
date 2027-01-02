@@ -20,3 +20,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The question asks which step in the argument about $G = \langle a, b \mid a^2,\ b^3,\ (ab)^4 \rangle$ is wrong, so its generator-and-relator notation must be understood.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Step 1 forms $H = \langle b \rangle$ and uses that $b \in H$ and that $H$ has at most $3$ elements.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The argument labels six right cosets of $H$ and computes moves such as $2 = 1 \cdot a$ and $4 \cdot a = 3$.

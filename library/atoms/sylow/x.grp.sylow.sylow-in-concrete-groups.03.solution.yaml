@@ -18,6 +18,28 @@ references:
 - grp.sylow.simple-168-first-facts
 - grp.sylow.sylow-of-sp
 - tech.count-elements-by-order
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: Since $|S_7| = 5040 = 7 \cdot 720$, it makes a Sylow $7$-subgroup have order $7$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It fixes the notion of the order of an element used when an element of order $7$ is identified as a $7$-cycle.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It shows that an element of order $7$ in $S_7$ is a $7$-cycle.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: It gives the $6! = 720$ seven-cycles in $S_7$.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: It lets the $720$ seven-cycles be split into sixes among subgroups of order $7$, which meet only in $e$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It gives that the number $120$ of Sylow $7$-subgroups is the index $[S_7:N_{S_7}(P)]$ of the normaliser of a Sylow $7$-subgroup $P$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It turns the index $120$ into the normaliser order $5040 / 120 = 42$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

@@ -1,0 +1,69 @@
+id: x.nt.equations.seven-places.solution
+kind: solution
+cluster: nt-equations
+status: draft
+title: Three neighbouring squares
+gist: The values are compared with the squares of three quadratic polynomials whose values are neighbours, so only
+  eleven integers are left.
+body: |-
+  *The answer*
+
+  $x=-4,-2,-1,0,2,3,6$, with the roots $13,3,2,1,1,8,37$.
+
+  *The argument*
+
+  Let $f=X^4+X^3-3X^2-6X+1$.
+
+  *Step 1.* The theorem [[nt.equations.quartic-squeeze]] gives $-17\le x\le17$. Here $g=8X^2+4X-13$ and $\alpha X+\beta=-280X-105$, which has no integer root. For $x\ge0$ the inequality gives $16x^2+8x-27\le280x+105$, so $16x^2-272x-132\le0$ and $x\le17$. For $x=-n<0$ it gives $16n^2-8n-27\le280n-105$, so $16n^2-288n+78\le0$ and $n\le17$. One could now try $35$ numbers. The next steps do it with fewer.
+
+  *Step 2.* With $h=2X^2+X$ we have
+  $$4f-(h-4)^2=3X^2-16X-12,\quad4f-(h-3)^2=-(X^2+18X+5),\quad4f-(h-2)^2=-5X(X+4).$$
+  One multiplies out.
+
+  *Step 3.* If $f(x)$ is a square, then $-4\le x\le6$. Let $f(x)=y^2$. Then $4f(x)=(2y)^2$ is the square of an integer. For $x\ge7$ we have $3x^2-16x-12>0$ and $x^2+18x+5>0$. So $4f(x)$ lies strictly between the squares of $h(x)-4>0$ and $h(x)-3$, which are neighbours. For $x\le-18$ the same two inequalities hold, and $h(x)-4>0$. For $-17\le x\le-5$ we have $x^2+18x+5=x(x+18)+5\le-17+5<0$ and $-5x(x+4)<0$. So $4f(x)$ lies strictly between the squares of $h(x)-3>0$ and $h(x)-2$, which are neighbours too.
+
+  *Step 4.* Exactly the seven numbers of the answer remain. The values are
+
+  | $x$ | $-4$ | $-3$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | $f(x)$ | $169$ | $46$ | $9$ | $4$ | $1$ | $-6$ | $1$ | $64$ | $249$ | $646$ | $1369$ |
+
+  and $1369=37^2$, while $46$, $-6$, $249$ and $646$ are no squares. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.equations.seven-places
+requires:
+- atom: nt.equations.quartic-squeeze
+  capability: apply
+  reason: It gives a first bound without any choice.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The theorem [[nt.equations.quartic-squeeze]] gives $-17\le x\le17$.
+  title: The bound of the theorem
+- id: s2
+  output: With $h=2X^2+X$ we have $4f-(h-4)^2=3X^2-16X-12,\quad4f-(h-3)^2=-(X^2+18X+5),\quad4f-(h-2)^2=-5X(X+4)$.
+  title: Three squares to compare with
+- id: s3
+  output: If $f(x)$ is a square, then $-4\le x\le6$.
+  title: Only eleven numbers are left
+  after:
+  - s2
+- id: s4
+  output: Exactly the seven numbers of the answer remain.
+  title: The eleven values
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N5Equations/QuarticSqueeze.lean
+  declaration: Arche.Lessons.Next.N5Equations.QuarticSqueeze.sevenPlaces
+  scope: 'The seven x with their roots 13, 3, 2, 1, 1, 8, 37, and no others. Step 1 applies the certified theorem
+    on quartics: g, α = -280, β = -105, and the inequality holds exactly for the 35 integers from -17 to 17. The
+    answer itself is proved as in steps 2 to 4, by comparison with the squares of h - 4, h - 3, h - 2 for h = 2x²
+    + x, which leaves -4 ≤ x ≤ 6, and by the values there.'

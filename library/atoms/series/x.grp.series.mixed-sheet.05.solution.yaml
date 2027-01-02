@@ -25,10 +25,20 @@ references:
 - grp.series.minimal-normal-subgroups-commute
 - grp.series.socle
 - tech.take-a-minimal-normal-subgroup
+requires:
+- atom: grp.series.minimal-normal-subgroups-commute
+  capability: apply
+  reason: Since $P_j$ is normal and $M_{j+1}$ is a minimal normal subgroup not contained in $P_j$, its first part gives $M_{j+1} \cap P_j = 1$.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: It ensures that $P_j$, being a product of normal subgroups, is normal in $G$, so the intersection theorem can be applied to it.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Its one-sided criterion applies to the normal subgroups $M_1, \dots, M_{j+1}$ and shows that $P_{j+1}$ is their internal direct product.
 annotations:
   technique_note:
   - '[[tech.take-a-minimal-normal-subgroup]].'
   related_uses:
-  - '[[grp.series.socle]]; Proof A of [[grp.series.completely-reducible-groups]] adds minimal normal subgroups
+  - '[[grp.series.socle]]; the minimal-subgroup proof of [[grp.series.completely-reducible-groups]] adds minimal normal subgroups
     in the same way; [[grp.series.direct-decomposition-exists]] uses a chain condition to stop a similar
     process.'

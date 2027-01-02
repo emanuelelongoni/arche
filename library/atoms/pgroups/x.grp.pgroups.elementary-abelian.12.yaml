@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The right-hand side is a direct product of elementary abelian groups for distinct primes, so the defining condition of an elementary abelian group is needed.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The left-hand side says every subgroup is a direct factor, so the internal direct product and direct-factor relation must be understood.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The conclusion writes $A$ as a direct product of components, so the direct-product construction is needed.

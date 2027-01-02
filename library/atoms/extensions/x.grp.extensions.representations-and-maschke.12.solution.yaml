@@ -30,6 +30,28 @@ references:
 - grp.extensions.eg-standard-representation-of-s3
 - grp.zoo.q8
 - tech.eigenspaces-of-commuting-maps-are-invariant
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: An invariant line in $\mathbb{C}^2$ makes a restriction reducible, and irreducible means that a non-zero invariant subspace must be all of it; both are used for the $Q_8$ action.
+- atom: grp.zoo.q8
+  capability: apply
+  reason: It gives the eight matrices $\pm I, \pm A, \pm B, \pm C$ and the multiplication used to test the two lines.
+- atom: grp.extensions.eg-standard-representation-of-s3
+  capability: apply
+  reason: It shows that the plane $S$ is irreducible, and after a choice of basis this gives the second representation on $\mathbb{C}^2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $Q_8$ and $S_3$ have orders $8$ and $6$, it restricts the order of a proper subgroup $H$ to $1$, $2$ or $4$ for $Q_8$ and to $1$, $2$ or $3$ for $S_3$.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: It makes every group of order $2$, $3$ or $4$, hence every proper subgroup $H$ of the listed orders, abelian.
+- atom: grp.extensions.commuting-maps-common-eigenvector
+  capability: apply
+  reason: The commuting matrices of an abelian subgroup $H$ have a common eigenvector, whose line is invariant under $H$.
+- atom: lin.channels.closed
+  capability: recognise
+  reason: The common-eigenvector lemma is applied over $\mathbb{C}$, which that entry states is algebraically closed.
 annotations:
   technique_note:
   - '[[tech.eigenspaces-of-commuting-maps-are-invariant]], for the proper subgroups. Irreducibility is

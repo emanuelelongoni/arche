@@ -17,7 +17,7 @@ body: |-
   Here $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$, and in $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ the identity is written $1$. The reasons, group by group:
 
   - $V_4$: every permutation of the three non-identity elements is an automorphism ([[grp.homs.aut-of-v4]]), so each subgroup of order $2$ is carried to each other one. Only $\lbrace e \rbrace$ and $V_4$ survive, and these two are fully invariant in any group.
-  - $C_4$: each subgroup is the only one of its order ([[grp.foundations.subgroups-of-cyclic]]), and each is $\lbrace x : x^d = e \rbrace$ for its order $d$, so each is fully invariant by part 3 of [[grp.homs.centre-characteristic]] and the remark after Proof A.
+  - $C_4$: each subgroup is the only one of its order ([[grp.foundations.subgroups-of-cyclic]]), and each is $\lbrace x : x^d = e \rbrace$ for its order $d$, so each is fully invariant by part 3 of [[grp.homs.centre-characteristic]] and the remark after the direct proof.
   - $S_3$: an automorphism permutes the three transpositions, the elements of order $2$, which generate $S_3$, so there are at most $6$ automorphisms; the six conjugations are distinct, since $c_g = c_h$ only when $h^{-1} g$ is central and $Z(S_3)$ is trivial; so there are exactly $6$. $A_3$ is the only subgroup of order $3$ and equals $\lbrace x : x^3 = e \rbrace$, so it is fully invariant; the three subgroups of order $2$ are not normal.
   - $D_4$: the normal subgroups are $\lbrace e \rbrace$, $Z(D_4) = \lbrace e, r^2 \rbrace$, $\langle r \rangle$, $K_1$, $K_2$ and $D_4$. The centre is characteristic, and it is the set of squares $\lbrace x^2 : x \in D_4 \rbrace = \lbrace e, r^2 \rbrace$, so it equals $D_4^2$ and is fully invariant ([[grp.homs.power-subgroup-fully-invariant]]). $\langle r \rangle$ is characteristic (the opening pair) but not fully invariant ([[grp.homs.false-characteristic-is-fully-invariant]]). $K_1$ and $K_2$ are exchanged by $\tau$ ([[grp.homs.eg-dihedral-and-quaternion]]).
   - $Q_8$: every subgroup is normal, but the three cyclic subgroups of order $4$ are permuted by an automorphism ([[grp.homs.eg-dihedral-and-quaternion]]). $\lbrace \pm 1 \rbrace$ is the centre, and it is also the set of squares, so it is fully invariant.
@@ -39,3 +39,37 @@ references:
 - grp.homs.false-characteristic-is-fully-invariant
 - grp.homs.power-subgroup-fully-invariant
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The table and the group-by-group reasons decide which subgroups are characteristic, so the reader needs the definition of a characteristic subgroup.
+- atom: grp.homs.fully-invariant-subgroup
+  capability: read
+  reason: The last column separates characteristic from fully invariant subgroups, so the notion of a subgroup carried into itself by every endomorphism is needed.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: For $V_4$ every permutation of the three non-identity elements is an automorphism, which makes the three subgroups of order $2$ interchangeable.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In $C_4$ each subgroup is the only one of its order by the theorem on subgroups of a cyclic group.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: Part 1 makes the centre characteristic in $D_4$, and part 3 applies to the solution sets of $x^d=e$ in $C_4$.
+- atom: grp.homs.power-subgroup-fully-invariant
+  capability: apply
+  reason: In $D_4$ the centre is the set of squares and in $Q_8$ the centre is likewise the set of squares, so the subgroup of squares is fully invariant.
+- atom: grp.homs.eg-dihedral-and-quaternion
+  capability: apply
+  reason: An automorphism exchanges $K_1$ and $K_2$ in $D_4$ and permutes the three cyclic subgroups of order $4$ in $Q_8$.
+- atom: grp.homs.eg-alternating-four
+  capability: apply
+  reason: The list of subgroups of $A_4$ and the non-normality of those of order $2$ rely on that example of the subgroup $V$ in $A_4$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The ruling out of a subgroup of order $6$ in $A_4$ uses that a subgroup of index $2$ would be normal.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The eight $3$-cycles in $S_4$ form one conjugacy class, so the centralizer of a $3$-cycle has order $24/8 = 3$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The orbit-stabiliser formula gives the centralizer order $24/8 = 3$ from the class size of eight $3$-cycles.

@@ -15,3 +15,19 @@ source:
 references:
 - grp.classification.order-8
 - grp.products.endomorphisms-as-matrices
+requires:
+- atom: grp.products.endomorphisms-as-matrices
+  capability: apply
+  reason: The example represents an endomorphism of $\mathbb{Z}/4 \oplus \mathbb{Z}/2$ by the displayed array of four homomorphisms.
+- atom: grp.homs.homs-between-cyclic
+  capability: apply
+  reason: The possible entries $u$, $\beta$, $\gamma$ and $\delta$ are found from the homomorphisms between the cyclic groups $C_4$ and $C_2$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The example counts the endomorphisms that are automorphisms and studies the group $\operatorname{Aut}(C_4 \times C_2)$.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: The comparison with $D_4$ and $Q_8$, and the use of the number of elements of order $2$, depend on the classification of groups of order $8$.
+- atom: grp.zoo.q8-versus-d4
+  capability: apply
+  reason: The comparison uses that of $D_4$ and $Q_8$ only $D_4$ has more than one element of order $2$.

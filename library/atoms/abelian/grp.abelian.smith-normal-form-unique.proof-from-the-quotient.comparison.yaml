@@ -2,12 +2,12 @@ id: grp.abelian.smith-normal-form-unique.proof-from-the-quotient.comparison
 kind: comparison
 cluster: abelian
 status: draft
-body: '**Comparing the two proofs of uniqueness.** Proof A stays with matrices. It proves more: part 1
+body: '**Comparing the two proofs of uniqueness.** The minors proof stays with matrices. It proves more: part 1
   holds for all matrices, and it gives a formula, $d_k = \Delta_k(A) / \Delta_{k-1}(A)$, that computes
-  the Smith normal form from minors without any reduction. Proof B explains why the diagonal is unique:
+  the Smith normal form from minors without any reduction. The group-to-matrix proof explains why the diagonal is unique:
   it records an abelian group, and that group has only one description of this kind. It rests on the uniqueness
   theorem for finitely generated abelian groups, and through it on the uniqueness of rank and of invariant
-  factors of finite groups (lesson 07); Proof A rests on determinants alone.'
+  factors of finite groups (lesson 07); the minors proof rests on determinants alone.'
 source:
   path: lessons/groups/abelian/10-smith-normal-form.md
   first: 372
@@ -16,3 +16,19 @@ source_proof_group:
 - grp.abelian.smith-normal-form-unique.proof-minors-unchanged
 - grp.abelian.smith-normal-form-unique.proof-from-the-quotient
 references: []
+requires:
+- atom: grp.abelian.smith-normal-form-unique.proof-minors-unchanged
+  capability: recognise
+  reason: The minors proof compared stays with matrices and proves the formula $d_k = \Delta_k(A) / \Delta_{k-1}(A)$.
+- atom: grp.abelian.smith-normal-form-unique.proof-from-the-quotient
+  capability: recognise
+  reason: The other proof compared records the abelian group determined by the matrix and derives uniqueness from the group's unique description.
+- atom: grp.abelian.smith-normal-form-unique
+  capability: state
+  reason: The comparison refers to part $1$ holding for all matrices and to the diagonal entries whose uniqueness is at issue.
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The comparison uses integer matrices, determinantal divisors $\Delta_k$, and the definition of Smith normal form.
+- atom: grp.abelian.finitely-generated-invariants-unique
+  capability: read
+  reason: The group-to-matrix proof is said to rest on the uniqueness of finitely generated abelian group invariants, including rank and finite invariant factors.

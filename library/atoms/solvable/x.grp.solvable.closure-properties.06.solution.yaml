@@ -23,6 +23,25 @@ references:
 - grp.solvable.products-of-solvable-groups
 - grp.solvable.solvable-residual
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The map $\varphi$ is built into the direct product $G/M\times G/N$, so that product must be formed.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: The assertion that the two coordinate homomorphisms make $\varphi$ a homomorphism is the universal property of the direct product.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The cosets $gM$ and $gN$ are used to define $\varphi$ and the quotients $G/M$, $G/N$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The kernel $\ker \varphi = M\cap N$ yields the isomorphism of $G/(M\cap N)$ with a subgroup of the product by the first isomorphism theorem.
+- atom: grp.solvable.products-of-solvable-groups
+  capability: apply
+  reason: The claim that $G/M\times G/N$ is solvable is part 1 of the product theorem.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: The subgroup of the solvable product is solvable by part 1 of the closure theorem.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]].'

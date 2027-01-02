@@ -30,6 +30,31 @@ references:
 - grp.permutations.order-twice-odd
 - grp.permutations.subgroup-half-even
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Parts (a), (b) and (d) replace odd and even by the sign being $-1$ or $1$, so the definition of parity is used.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: It supplies the sign homomorphism restricted to $H$ and the multiplicativity used to show that a square has sign $1$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It identifies $A_n$ as the kernel of the sign in $S_n$, gives the example $A_4$ and its order, and handles the intersection with $A_n$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It turns the image of order $2$ into the statement that the quotient by the kernel has order $2$, hence that the kernel has index $2$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It identifies the order of the quotient of $H$ by its intersection with $A_n$ with the index of that intersection in $H$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It converts index $2$ into the size relation for $H$, and it gives that the order of each element of $E$ divides $k$.
+- atom: grp.permutations.an-has-no-subgroup-of-index-two
+  capability: apply
+  reason: The example $H = A_4$ is justified by the theorem that $A_4$ has no subgroup of index $2$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The representation of $g$ of odd order $r$ as $g = g^{r+1}$ and the conclusion about orders in $E$ use the definition of the order of an element.
 annotations:
   technique_note:
   - '[[tech.show-normal-as-a-kernel]] in (a): the subgroup of index $2$ is found as the kernel of the

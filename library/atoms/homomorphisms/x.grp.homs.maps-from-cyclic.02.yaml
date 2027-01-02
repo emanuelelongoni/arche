@@ -15,3 +15,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The task concerns homomorphisms from $\mathbb{Z}$ or an infinite cyclic group into $G$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The rule $n\mapsto b^n$ uses integer powers of $b$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The last part asks the same for an infinite cyclic group $\langle a\rangle$.

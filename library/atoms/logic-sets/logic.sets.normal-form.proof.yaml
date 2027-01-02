@@ -20,6 +20,13 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: logic.sets.ordinals
+  capability: read
+  reason: The proof takes the smallest $\gamma$ with $\alpha<\omega^\gamma$ and uses that ordinals have no infinite descending chain.
+- atom: logic.sets.arithmetic
+  capability: apply
+  reason: The estimates use ordinal multiplication and exponentiation, notably $\omega^{\beta_1}\omega=\omega^{\beta_1+1}$ and the term $\omega^{\beta_1}c_1$.
 proves: logic.sets.normal-form
 parts:
 - id: idea

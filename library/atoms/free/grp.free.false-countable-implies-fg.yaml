@@ -12,6 +12,10 @@ source:
   last: 472
 references:
 - grp.free.fg-quotients-and-extensions
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The claim asserts that every countable group has a finite generating set, so the definition of a finitely generated group is required.
 relations:
 - relation: uses
   target: grp.products.cardinality-of-products

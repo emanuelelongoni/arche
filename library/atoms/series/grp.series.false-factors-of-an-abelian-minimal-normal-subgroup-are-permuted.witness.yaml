@@ -5,10 +5,26 @@ status: draft
 body: |-
   $N = V_4$ in $G = A_4$. A decomposition of $V_4$ into simple subgroups consists of two of the three subgroups $\langle a \rangle, \langle b \rangle, \langle c \rangle$. Conjugation by $(1\,2\,3)$ permutes the three in a cycle, $\langle a \rangle \to \langle c \rangle \to \langle b \rangle \to \langle a \rangle$, so it maps no set of two of them to itself.
 
-  *Where the argument fails.* In case (B) the factors are permuted because they are *all* the minimal normal subgroups of $N$. In $V_4$ there are three minimal normal subgroups and only two fit into a direct product; conjugation permutes the three, not the chosen two. Proof A does give factors that are conjugates of $S$, but the list of conjugates it picks is not closed under conjugation.
+  *Where the argument fails.* In case (B) the factors are permuted because they are *all* the minimal normal subgroups of $N$. In $V_4$ there are three minimal normal subgroups and only two fit into a direct product; conjugation permutes the three, not the chosen two. The largest-product proof does give factors that are conjugates of $S$, but the list of conjugates it picks is not closed under conjugation.
 source:
   path: lessons/groups/series/08-minimal-normal-subgroups.md
   first: 587
   last: 595
 refutes: grp.series.false-factors-of-an-abelian-minimal-normal-subgroup-are-permuted
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The claim concerns a finite minimal normal subgroup, and the witness is $V_4$ inside $A_4$.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: Since the only normal subgroups of $A_4$ are $1$, $V_4$ and $A_4$, the subgroup $V_4$ is minimal normal.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The three subgroups of order $2$ of $V_4$ are the only candidates for the simple factors.
+- atom: grp.products.internal-direct-product
+  capability: recognise
+  reason: You must see that any two of the three subgroups of order $2$ decompose $V_4$ as a direct product.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It computes how conjugation by $(1\,2\,3)$ moves the three double transpositions in a cycle.

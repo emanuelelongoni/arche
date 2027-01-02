@@ -1,0 +1,69 @@
+id: geo.shapes.from-sides.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: Two factors cannot be negative at once
+gist: The sum of any two of the last three factors is twice a side, which is positive, and this turns the sign of
+  a product into three inequalities.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $D>0$ if and only if each of the three numbers $-a+b+c$, $a-b+c$, $a+b-c$ is positive. If they are positive, so is $D$. Conversely let $D>0$. Then none of the three is $0$, and the number of negative ones is even. If two were negative, their sum would be negative. But the sums of two of them are $2a$, $2b$ and $2c$. So none is negative.
+
+  *Step 2.* There is a triangle with the sides $a,b,c$ if and only if $D>0$. In a triangle each side is smaller than the sum of the two others, so $D>0$ by the first step. Conversely let $D>0$. Put $A=(0,0)$, $B=(c,0)$ and $C=(p,q)$ with
+  $$p=\frac{b^2+c^2-a^2}{2c},\qquad q=\frac{\sqrt D}{2c}.$$
+  Multiplying out gives $D=4b^2c^2-(b^2+c^2-a^2)^2$. So $p^2+q^2=b^2$, which says $|AC|=b$. And $|BC|^2=(p-c)^2+q^2=b^2-2pc+c^2=a^2$. Since $q>0$, the three points are not on one line.
+
+  *Step 3.* With $x=a^2$, $y=b^2$, $z=c^2$ we have $D=(x+y+z)^2-2(x^2+y^2+z^2)$. From $D=4yz-(y+z-x)^2$ we get
+  $$D=2xy+2yz+2zx-x^2-y^2-z^2,$$
+  and this is the claim.
+
+  *Step 4.* The area $F$ of a triangle with the perimeter $p=a+b+c$ satisfies $F\le\frac{p^2}{12\sqrt3}$, with equality exactly for $a=b=c$. By [[geo.plane.heron]] we have $16F^2=D=p\,(p-2a)(p-2b)(p-2c)$. The last three factors are positive and have the sum $p$. The geometric mean of positive numbers is at most their arithmetic mean, with equality exactly if they are equal. So their product is at most $\left(\frac p3\right)^3$, and $16F^2\le\frac{p^4}{27}$. Equality holds exactly for $p-2a=p-2b=p-2c$, that is, for $a=b=c$. $\blacksquare$
+
+  *Remarks*
+
+  In space with the coordinates $x,y,z$ the condition $(x+y+z)^2>2(x^2+y^2+z^2)$, together with $x+y+z>0$, describes the inside of a round cone around the line $x=y=z$. So the squares of the sides of all triangles fill a round cone. The equilateral triangles are its axis, and three points on one line give points of its boundary.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.from-sides
+requires:
+- atom: geo.plane.heron
+  capability: apply
+  reason: It says that $D$ is sixteen times the square of the area.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $D>0$ if and only if each of the three numbers $-a+b+c$, $a-b+c$, $a+b-c$ is positive.
+  title: The sign of the product
+- id: s2
+  output: There is a triangle with the sides $a,b,c$ if and only if $D>0$.
+  title: A triangle is constructed
+  after:
+  - s1
+- id: s3
+  output: With $x=a^2$, $y=b^2$, $z=c^2$ we have $D=(x+y+z)^2-2(x^2+y^2+z^2)$.
+  title: The squares of the sides
+- id: s4
+  output: The area $F$ of a triangle with the perimeter $p=a+b+c$ satisfies $F\le\frac{p^2}{12\sqrt3}$, with equality
+    exactly for $a=b=c$.
+  title: The largest area
+hypotheses:
+- hypothesis: $a,b,c>0$
+  used_in:
+  - s1
+  - s2
+  - s4
+  note: Without it two factors could be negative, as for $a=b=1$, $c=-1$, where $D=3$ and there is no triangle.
+lean:
+  path: lean/Arche/Lessons/Next/N10Shapes/Sides.lean
+  declaration: Arche.Lessons.Next.N10Shapes.Sides.from_sides
+  scope: 'All three parts, for a triangle in the complex plane given by three points not on one line, with the area
+    defined as half the absolute value of the determinant. The four steps of the prose: the signs of the factors,
+    the triangle with C = (p, q), the formula in the squares, and the mean inequality after Heron''s formula, which
+    is taken from the certified geo.plane.heron. The remark on the round cone is not formalised.'

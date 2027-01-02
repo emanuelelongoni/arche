@@ -1,0 +1,20 @@
+id: set.complex.addition
+kind: statement
+cluster: set-complex
+status: draft
+title: The cosine and the sine of a sum
+gist: Two turns one after the other are one turn, and in coordinates this gives the formulas for a sum of angles.
+body: |-
+  For all angles $\alpha$ and $\beta$
+  $$\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta,\qquad\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta .$$
+  For every angle $\varphi$ and every integer $n$
+  $$(\cos\varphi+i\sin\varphi)^n=\cos n\varphi+i\sin n\varphi .$$
+  The second formula is named after *de Moivre*.
+source:
+  path: docs/proposals/levels/designs/quarter-turns.yaml
+  original: true
+references: []
+requires:
+- atom: set.complex.turn
+  capability: read
+  reason: A number of length $1$ is given by its angle.

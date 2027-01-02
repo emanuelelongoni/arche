@@ -1,0 +1,28 @@
+id: comb.chains.joins
+kind: statement
+cluster: comb-chains
+status: draft
+title: Weights are counted by the lowest elements
+gist: In a finite lattice the Möbius function from the least element to x counts the sets of atoms with join x,
+  with a sign for their size, so it is zero if x is no join of atoms.
+body: |-
+  Let $L$ be a finite lattice with the least element $0$ and the greatest element $1$. An *atom* is a minimal element of $L\setminus\{0\}$, and a *coatom* is a maximal element of $L\setminus\{1\}$. The join of no elements is $0$, and the meet of no elements is $1$.
+
+  (a) For each $x\in L$
+  $$\mu(0,x)=\sum_S(-1)^{|S|},$$
+  where $S$ runs through the sets of atoms with join $x$. In particular $\mu(0,x)=0$ if $x$ is not a join of atoms.
+
+  (b) For each $x\in L$ we have $\mu(x,1)=\sum_S(-1)^{|S|}$, where $S$ runs through the sets of coatoms with meet $x$. In particular $\mu(x,1)=0$ if $x$ is not a meet of coatoms.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.mobius
+  capability: read
+  reason: The Möbius function of an order is the subject of the statement.
+relations:
+- relation: generalises
+  target: comb.moves.subsets
+  reason: For the lattice of all subsets the atoms are the single elements, and each set is the join of exactly
+    one set of atoms.

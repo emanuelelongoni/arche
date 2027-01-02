@@ -55,6 +55,25 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.evaluate-a-word-on-lifts
 - x.grp.extensions.central-extensions.11
+requires:
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Since $\mathrm{Dic}_3/\langle a\rangle$ is cyclic and hence abelian, the criterion puts $G'$ inside $\langle a\rangle$.
+- atom: grp.extensions.linear-characters
+  capability: apply
+  reason: Because $[G:G']=4$ in both groups, the theorem gives exactly four characters of degree $1$.
+- atom: grp.extensions.permutation-character
+  capability: apply
+  reason: Part 4 says the squares of all character degrees sum to $12$, so the two remaining squares add to $8$.
+- atom: grp.extensions.character-values
+  capability: apply
+  reason: Part 2 gives $\chi(g^{-1}) = \overline{\chi(g)}$.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: For $D_{12}$ the theorem identifies the centre as the two-element subgroup $\langle \rho^6\rangle$.
+- atom: grp.extensions.metacyclic-group
+  capability: recognise
+  reason: The defining relations of the order-$12$ quotient make it $G(6,2,5)$, and the same recognition shows that this is $D_6$.
 annotations:
   technique_note:
   - '[[tech.abelianise]] and [[tech.complete-the-table-from-the-regular-character]] in (a); [[tech.distinguish-by-an-invariant]]

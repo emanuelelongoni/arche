@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The statement concerns a group in which every element has order a power of $p$, which is the notion of an infinite $p$-group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The condition that every element has order a power of $p$ uses the order of an element.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question asks whether the centre of $G$ is non-trivial.

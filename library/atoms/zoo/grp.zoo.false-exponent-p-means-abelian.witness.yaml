@@ -5,7 +5,7 @@ status: draft
 body: |-
   $H_3$: by [[grp.zoo.heisenberg-p-exponent]] all $26$ non-identity elements have order $3$, but $U(1, 0, 0) U(0, 1, 0) = U(1, 1, 1) \ne U(1, 1, 0) = U(0, 1, 0) U(1, 0, 0)$. The same holds for $H_p$ for every odd prime $p$. The same false statement, with the same witness checked another way, is [[grp.zoo.false-exponent-p-implies-abelian]].
 
-  *Where the argument fails.* For $p = 2$ the argument uses that each element is its own inverse, which is false for odd $p$. The power rule of Proof B for [[grp.zoo.heisenberg-p-exponent]] shows what happens instead: in a group whose commutators are central, $(xy)^p = x^p y^p [y, x]^{\binom{p}{2}}$. For $p = 2$ the exponent $\binom{2}{2} = 1$, so exponent $2$ forces $[y, x] = e$. For odd $p$ the exponent $\binom{p}{2}$ is a multiple of $p$, so $[y, x]^{\binom{p}{2}} = e$ whatever $[y, x]$ is, and exponent $p$ puts no condition on the commutator.
+  *Where the argument fails.* For $p = 2$ the argument uses that each element is its own inverse, which is false for odd $p$. The power rule of the commutator proof for [[grp.zoo.heisenberg-p-exponent]] shows what happens instead: in a group whose commutators are central, $(xy)^p = x^p y^p [y, x]^{\binom{p}{2}}$. For $p = 2$ the exponent $\binom{2}{2} = 1$, so exponent $2$ forces $[y, x] = e$. For odd $p$ the exponent $\binom{p}{2}$ is a multiple of $p$, so $[y, x]^{\binom{p}{2}} = e$ whatever $[y, x]$ is, and exponent $p$ puts no condition on the commutator.
 source:
   path: lessons/groups/zoo/12-small-nonabelian-semidirect-products.md
   first: 476
@@ -14,3 +14,17 @@ refutes: grp.zoo.false-exponent-p-means-abelian
 references:
 - grp.zoo.false-exponent-p-implies-abelian
 - grp.zoo.heisenberg-p-exponent
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: It defines $H_3$ and its $U$-notation, so the displayed products can be computed and seen to differ.
+- atom: grp.zoo.heisenberg-p-exponent
+  capability: apply
+  reason: Its power formula shows that all $26$ non-identity elements of $H_3$ have order $3$.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B2.lean
+  declaration: Arche.Lessons.Sol.L8.B2.exponent_p_means_abelian_witness
+  scope: H_3 has 26 non-identity elements, all of order 3, and the two displayed products differ; the same holds
+    in H_p for every odd prime p; in any group with central commutators (xy)^n = x^n y^n [y,x]^C(n,2), exponent
+    2 then forces [y,x] = e and for odd p the commutator factor is trivial; the refuted claim is false. The pointer
+    to the other witness of the same claim is left out.

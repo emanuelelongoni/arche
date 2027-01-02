@@ -22,6 +22,25 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: The rectangle $R$, its dual $R^*$ and the boundary set $F$ are graphs whose paths, edges and vertices are used throughout.
+- atom: comb.walks.connected
+  capability: apply
+  reason: The proof uses the connected set $C$ reached from the left side and connected parts of $F$.
+- atom: comb.count.handshake
+  capability: apply
+  reason: It gives that in each connected part of $F$ the number of vertices of odd degree is even, and the same degree sum enters the strip parity argument.
+- atom: nt.division.congruence
+  capability: apply
+  reason: The parity function $h$ and the parity of crossings are used modulo $2$ to detect exactly where the dual path $Q$ crosses an edge.
+- atom: prob.finite.space
+  capability: apply
+  reason: In the finite rectangle there are finitely many open-closed configurations, so the two complementary events of part (a) have probabilities summing to $1$.
+- atom: prob.independence.blocks
+  capability: apply
+  reason: For $p=\frac12$ the dual edges are closed independently with the same probability, which gives equal probabilities to the two reflected crossing events.
 proves: prob.percolation.crossing
 parts:
 - id: idea

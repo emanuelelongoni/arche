@@ -23,6 +23,22 @@ references:
 - grp.homs.n-over-c
 - grp.solvable.derived-subgroup
 - tech.act-on-normal-subgroup-by-automorphisms
+requires:
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Line A is the N/C theorem with $N_G(N)=G$, giving the map to $Aut(N)$ and its kernel $C_G(N)$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Line B's assertion that $Aut(N)$ is abelian is justified by the theorem on automorphisms of cyclic groups.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Line D expands $\varphi(xyx^{-1}y^{-1})$ into a commutator of $\varphi(x)$ and $\varphi(y)$ because $\varphi$ respects products and inverses.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Line F reads off that $xyx^{-1}y^{-1}$ commutes with every element of $N$ from the description of $C_G(N)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Replacing $N_G(N)$ by $G$ uses that the cyclic subgroup $N$ is normal in $G$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]].'

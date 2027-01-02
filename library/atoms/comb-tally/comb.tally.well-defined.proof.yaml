@@ -21,6 +21,19 @@ source:
   original: true
 references: []
 proves: comb.tally.well-defined
+techniques:
+- atom: tech.split-off-one-piece
+  citation: After an exchange the last of the $m$ things has the last of the $n$ places. Both are taken away, and
+    $m-1$ things with different places among $n-1$ remain.
+  distance: 1
+  span:
+  - s1
+- atom: tech.strengthen-the-statement-to-induct
+  citation: The induction on the number $n$ of places makes the claim for all numbers $m$ of things at once. When
+    a thing and its place are taken away, $m$ changes as well.
+  distance: 2
+  span:
+  - s1
 requires:
 - atom: comb.tally.number
   capability: apply

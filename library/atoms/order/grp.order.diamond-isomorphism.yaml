@@ -19,3 +19,28 @@ source:
   first: 242
   last: 254
 references: []
+requires:
+- atom: grp.order.lattice
+  capability: read
+  reason: Part 1 is an assertion about meets, joins and order in a lattice, so those operations must be known.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The hypothesis on $L$ is modularity, and the proof compares $a\wedge b$, $a\vee b$ and their intervals in a modular lattice.
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: The intervals $[a\wedge b,a]$ and $[b,a\vee b]$ are the objects on which the two maps are required to be mutually inverse.
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: The equivalence between $a$ covering $a\wedge b$ and $a\vee b$ covering $b$ uses the covering relation.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: Part 2 works with the interval structure of $\operatorname{Sub}(G)$ and the intervals $[H\cap N,H]$ and $[N,HN]$.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: The displayed maps are asserted to be mutually inverse lattice isomorphisms, so lattice isomorphism must be understood.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The expressions $KN$ and $HN$ are subgroup products formed as products of subsets.
+- atom: grp.cosets.index
+  capability: read
+  reason: The index equality $[K':K]=[K'N:KN]$ is part of the second assertion.

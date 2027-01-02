@@ -1,0 +1,25 @@
+id: x.comb.moves.minus-one
+kind: problem
+cluster: comb-moves
+status: draft
+title: A square root of minus one, found by counting
+gist: Pair the numbers modulo a prime with their inverses, up to sign, and decide when minus one is a square.
+body: |-
+  Let $p$ be an odd prime number. Consider the nonzero remainders modulo $p$, and put $x$ and $-x$ together into one set $\{x,-x\}$.
+
+  (a) How many such sets are there?
+
+  (b) The map $\{x,-x\}\mapsto\{x^{-1},-x^{-1}\}$ undoes itself. Which sets does it leave alone?
+
+  (c) For which $p$ is there an integer $x$ with $x^2\equiv-1\pmod p$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.moves.cancel
+  capability: apply
+  reason: A set and the fixed points of a map that undoes itself have numbers of the same parity.
+cue: named
+difficulty:
+- idea

@@ -12,6 +12,25 @@ source:
   last: 478
 references:
 - grp.permutations.parity-reduces-to-the-identity
+requires:
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The definition of the sign $\operatorname{sgn}$ gives the homomorphism to $\lbrace 1, -1 \rbrace$ that $\sigma \mapsto \det P_\sigma$ is shown to equal.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The cycle notation identifies $\tau$ as a transposition, so $P_\tau$ is the identity matrix with two columns exchanged.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The definition of invertible matrices supplies the target group and the matrix product in which $P_\sigma P_\tau = P_{\sigma\tau}$ is computed.
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: The characterizing alternating property of the determinant shows that exchanging two columns changes its sign, so $\det P_\tau = -1$ for a transposition $\tau$.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: The multiplicativity of the determinant shows that $\sigma \mapsto \det P_\sigma$ is a homomorphism to $\lbrace 1, -1 \rbrace$.
+- atom: grp.permutations.parity-reduces-to-the-identity
+  capability: apply
+  reason: The lemma on the three equivalent forms of the parity theorem identifies the homomorphism that is $-1$ on transpositions with $\operatorname{sgn}$.
 relations:
 - relation: contrasts-with
   target: grp.permutations.sign.proof-act-on-the-difference-product

@@ -1,0 +1,168 @@
+owner: dev.nt.remainders.power-fixes-all.two-test-numbers
+piles:
+- name: exponents
+  title: Only the divisors count
+  show: 2
+  place: before "It is worth looking back"
+  note: '*One smaller, one larger.* Write down the divisors of $n - 1$, add $1$ to each, and keep the primes. If you test
+    a modulus instead, begin with its prime factors.'
+  items:
+  - id: dev.nt.remainders.power-fixes-all.two-test-numbers/largest-divisor
+    marks:
+      purpose: largest-fixed-modulus
+      capability: apply
+      about:
+      - nt.remainders.power-fixes-all
+      needs: []
+      world: integers
+      load: 2
+      belief: A larger exponent has a larger modulus.
+    form: numbers
+    question: What is the greatest number that divides $a^n - a$ for every integer $a$?
+    rows:
+    - $n = 3$
+    - $n = 8$
+    - $n = 9$
+    - $n = 11$
+    answer:
+    - 6
+    - 2
+    - 30
+    - 66
+    explanation: For $n = 3$ the divisors of $2$ give the primes $2, 3$. For $n = 8$ the divisors of $7$ give $2$ and $8$,
+      and $8$ is not prime. For $n = 9$ the divisors $1, 2, 4, 8$ give $2, 3, 5$ and $9$, so the product is $30$. For $n =
+      11$ the divisors $1, 2, 5, 10$ give $2, 3, 6, 11$, so it is $66$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.power-fixes-all.two-test-numbers/last-digit
+    marks:
+      purpose: largest-fixed-modulus
+      capability: apply
+      about:
+      - nt.remainders.power-fixes-all
+      needs: []
+      world: integers
+      load: 2
+      belief: Odd exponents keep the last digit.
+    form: choice
+    many: true
+    question: For which of these $n$ has $a^n$ the same last digit as $a$, for every integer $a \ge 0$?
+    options:
+    - $n = 5$
+    - $n = 7$
+    - $n = 9$
+    - $n = 13$
+    - $n = 15$
+    notes:
+    - ''
+    - What is $2^7$?
+    - ''
+    - ''
+    - What does $5$ ask of $n - 1$?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The last digits agree exactly if $10 = 2 \cdot 5$ divides $a^n - a$. The prime $2$ is always content, and
+      $5$ asks that $4$ divides $n - 1$. This holds for $5$, $9$ and $13$. For $n = 7$ take $2^7 = 128$, and for $n = 15$
+      take $2^{15} = 32768$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.power-fixes-all.two-test-numbers/who-notices
+    marks:
+      purpose: choose-a-test-number
+      capability: select
+      about:
+      - nt.remainders.power-fixes-all
+      needs: []
+      world: Z/n
+      load: 2
+      belief: A failure is noticed by numbers that are coprime to the modulus.
+    form: choice
+    question: The congruence $a^7 \equiv a \pmod 9$ does not hold for every $a$. Which of these numbers shows it?
+    options:
+    - $a = 1$
+    - $a = 2$
+    - $a = 3$
+    - $a = 8$
+    notes:
+    - $1^7 = 1$.
+    - $128 = 126 + 2$.
+    - ''
+    - $8 \equiv -1$.
+    answer: 2
+    explanation: 'For $a$ coprime to $9$ we have $a^6 \equiv 1$ by Euler''s theorem, because $\varphi(9) = 6$. So $1$, $2$
+      and $8$ notice nothing: $2^7 = 128 = 14 \cdot 9 + 2$. But $3^7$ is divisible by $9$, and $3$ is not. A square factor
+      is noticed by the prime itself.'
+    lean:
+      scope: To be written.
+      status: open
+- name: pass
+  title: Which numbers pass?
+  show: 2
+  place: after "nobody knows"
+  note: '*Two conditions, in this order.* First no square of a prime, then $p - 1$ against $n - 1$ for each prime factor.
+    The full power is never computed.'
+  items:
+  - id: dev.nt.remainders.power-fixes-all.two-test-numbers/find-the-carmichael-numbers
+    marks:
+      purpose: test-korselt
+      capability: apply
+      about:
+      - nt.modular.korselt
+      needs: []
+      world: integers
+      load: 3
+      belief: It is enough if one $a$ satisfies the congruence.
+    form: choice
+    many: true
+    question: For which of these $n$ does $a^n \equiv a \pmod n$ hold for every integer $a$?
+    options:
+    - $15 = 3 \cdot 5$
+    - $45 = 3^2 \cdot 5$
+    - $341 = 11 \cdot 31$
+    - $1105 = 5 \cdot 13 \cdot 17$
+    - $2465 = 5 \cdot 17 \cdot 29$
+    notes:
+    - What does $5$ ask?
+    - Test $a = 3$.
+    - $2^{341} \equiv 2$ holds. What does $31$ ask?
+    - ''
+    - ''
+    answer:
+    - 3
+    - 4
+    explanation: $1105 - 1 = 1104$ is divisible by $4$, $12$ and $16$, and $2465 - 1 = 2464$ by $4$, $16$ and $28$. But $14$
+      is not divisible by $4$, and $340$ is not divisible by $30$. And $45$ is divisible by $9$, so $a = 3$ fails.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.power-fixes-all.two-test-numbers/is-euler-needed
+    marks:
+      purpose: euler-is-not-sharp
+      capability: explain
+      about:
+      - nt.modular.korselt
+      - grp.cosets.fermat-euler
+      needs: []
+      world: integers
+      load: 3
+      belief: $\varphi(m)$ is the smallest exponent that works for all units.
+    form: fault
+    question: Somebody argues that $561 = 3 \cdot 11 \cdot 17$ cannot satisfy $a^{561} \equiv a$ for all $a$. Which is the
+      first line that does not follow?
+    lines:
+    - $\varphi(561) = 2 \cdot 10 \cdot 16 = 320$.
+    - So $a^{320} \equiv 1 \pmod{561}$ for every $a$ that is coprime to $561$.
+    - $560$ is not a multiple of $320$.
+    - So there is an $a$, coprime to $561$, with $a^{560} \not\equiv 1 \pmod{561}$.
+    - For this $a$ we have $a^{561} \not\equiv a \pmod{561}$.
+    answer: 3
+    explanation: '$\varphi(561)$ is an exponent that works for all units, and every multiple of it works too. That other exponents
+      fail is not said, and it is false: modulo $3$, $11$ and $17$ one needs the exponents $2$, $10$ and $16$, and $80$ is
+      a multiple of all three. So $a^{80} \equiv 1$ for all units, and $560 = 7 \cdot 80$.'
+    lean:
+      scope: To be written.
+      status: open

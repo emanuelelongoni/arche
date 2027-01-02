@@ -1,0 +1,30 @@
+id: geo.shapes.polygons
+kind: statement
+cluster: geo-shapes
+status: draft
+title: Every polygon becomes regular
+gist: Isosceles triangles on the sides, with a different angle at the tips in each round, turn any polygon into
+  a regular one after a fixed number of rounds, in whatever order the angles are used.
+body: |-
+  Let $n\ge3$ and $\zeta=e^{2\pi i/n}$. A *polygon* is here a list $z=(z_0,\dots,z_{n-1})$ of complex numbers, not necessarily different, and the indices are read modulo $n$. For $k=1,\dots,n-1$ let $T_k(z)$ be the polygon $w$ such that the counterclockwise turn by $\frac{2\pi k}n$ about $w_j$ carries $z_j$ to $z_{j+1}$. So $w_j$ is the tip of an isosceles triangle on the side from $z_j$ to $z_{j+1}$, or its midpoint if $2k=n$.
+
+  (a) $T_k(T_{k'}(z))=T_{k'}(T_k(z))$ for all $k,k'$ and $z$.
+
+  (b) Let $1\le m\le n-1$. Apply to $z$ all $T_k$ with $1\le k\le n-1$ and $k\ne m$, each once and in any order. The result is the polygon with the corners
+  $$g+C\zeta^{mj}\qquad(j=0,\dots,n-1),$$
+  where $g$ is the mean of $z_0,\dots,z_{n-1}$ and $C$ is a complex number that depends on $z$ and $m$ but not on the order.
+
+  For $m=1$ and for $m=n-1$ this is a regular polygon with $n$ corners, in counterclockwise and in clockwise order, or a single point.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.transform
+  capability: read
+  reason: The parts of a polygon are the Fourier coefficients of a function on the integers modulo the number of
+    corners.
+relations:
+- relation: generalises
+  target: geo.plane.napoleon
+  reason: For three corners one round is enough.

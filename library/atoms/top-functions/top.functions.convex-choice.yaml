@@ -1,0 +1,22 @@
+id: top.functions.convex-choice
+kind: statement
+cluster: top-functions
+status: draft
+title: Local choices from convex sets can be averaged
+gist: If near each point a continuous choice is possible and the allowed values form convex sets, then one continuous
+  choice is possible on the whole metric space.
+body: Let $X$ be a metric space, and for each $x\in X$ let $C_x\subseteq\mathbb R^m$ be a convex set. Suppose that
+  each point $p\in X$ has an open neighbourhood $U_p$ with a continuous map $s_p:U_p\to\mathbb R^m$ such that $s_p(x)\in
+  C_x$ for all $x\in U_p$. Then there is a continuous map $s:X\to\mathbb R^m$ with $s(x)\in C_x$ for all $x\in X$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.functions.partition
+  capability: read
+  reason: The functions with sum one are the weights.
+relations:
+- relation: illuminates
+  target: top.sheaves.partition
+  reason: There the same averaging shows that nothing obstructs the passage from local to global.

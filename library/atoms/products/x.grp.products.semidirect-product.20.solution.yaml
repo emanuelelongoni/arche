@@ -25,6 +25,31 @@ references:
 - grp.free.infinite-dihedral-as-free-product
 - grp.products.semidirect-structure
 - grp.zoo.infinite-dihedral
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The equation $(k, 1)(k, 1) = (k - k,\ 0) = (0, 0)$ is used to conclude that the displayed elements have order $2$.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: Its description of $\widehat{N}$ and $\widehat{H}$, and its part 3, justify that $(1, 0)$ generates $\widehat{N}$ and together with $(0, 1)$ generates $D_\infty$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality makes the conjugate $(1, 0)(a, 1)(-1, 0) = (1 + a + 1,\ 1) = (a + 2,\ 1)$ lie in $M$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: It makes $M\cap\widehat{N}$ a subgroup to which the classification of subgroups of $\mathbb{Z}$ can be applied.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: 'It says a non-trivial subgroup of $\widehat{N}\cong\mathbb{Z}$ is $\lbrace (dk, 0) : k \in \mathbb{Z} \rbrace$ for some $d\ge1$.'
+- atom: grp.cosets.coset
+  capability: read
+  reason: The decomposition into the cosets $(r, j)(M \cap \widehat N)$ is read with the definition of a coset.
+- atom: grp.cosets.index
+  capability: read
+  reason: Counting the left cosets of $M\cap\widehat{N}$ is counting an index, as defined there.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Because $M$ contains the subgroup whose cosets were bounded, the tower law for indices makes $M$ have finite index.
 annotations:
   packaging:
   - Cases; the second by contradiction.

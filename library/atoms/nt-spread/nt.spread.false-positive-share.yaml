@@ -1,0 +1,16 @@
+id: nt.spread.false-positive-share
+kind: refuted-claim
+cluster: nt-spread
+status: draft
+title: Does a divergent sum of reciprocals need a positive share?
+gist: It is claimed that a set of numbers with share zero has reciprocals with a bounded sum.
+body: Let $M$ be a set of positive integers such that the number of its elements up to $x$, divided by $x$, tends
+  to $0$ for $x\to\infty$. Then the sums $\sum_{m\in F}\frac1m$ over the finite subsets $F$ of $M$ are bounded.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.spread.avoiding
+  capability: read
+  reason: The share of a set is meant in the sense of that theorem, as a limit of quotients.

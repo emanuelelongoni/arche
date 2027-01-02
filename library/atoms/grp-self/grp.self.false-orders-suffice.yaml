@@ -1,0 +1,25 @@
+id: grp.self.false-orders-suffice
+kind: refuted-claim
+cluster: grp-self
+status: draft
+title: '"Generators may go to generators of the same orders"'
+gist: It is not enough for an automorphism that the images of two generators have the right orders and generate
+  the group.
+body: |-
+  "Let $x,y$ generate a finite group $G$, and let $x',y'$ also generate $G$. If $x'$ has the same order as $x$ and $y'$ the same order as $y$, then some automorphism of $G$ sends $x$ to $x'$ and $y$ to $y'$."
+
+  *Why it is tempting.* The conditions are necessary, and for the pairs that one meets first, in $S_3$ or in the quaternion group, they are also sufficient.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The claim assumes that $x,y$ generate $G$ and that $x',y'$ also generate $G$, so the definition of a generated subgroup is used.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The conclusion is that some automorphism sends $x$ to $x'$ and $y$ to $y'$, so the notion of automorphism is used.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis compares the order of $x'$ with that of $x$ and similarly for $y$ and $y'$, so the definition of order is used.

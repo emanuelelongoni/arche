@@ -22,6 +22,12 @@ proves: cat.transpose.cantor
 annotations:
   provenance:
   - 'Written by Archē for #509.'
+techniques:
+- atom: tech.differ-from-each-on-the-list
+  citation: Suppose the functions $\varphi(a)$ were all functions $A \to K$. A map $j$ that moves every member of
+    $K$ gives the function $a \mapsto j(\varphi(a)(a))$, which differs from each $\varphi(a)$ at $a$.
+  distance: 1
+  span: whole
 requires:
 - atom: cat.transpose.fixed-point
   capability: apply

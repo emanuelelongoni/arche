@@ -13,3 +13,13 @@ source:
   first: 169
   last: 175
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: '$GL_2(\mathbb{F}_3)$ is the group of invertible $2 \times 2$ matrices over the field with three elements.'
+- atom: grp.zoo.pair-four-lines-and-seven-vectors
+  capability: read
+  reason: The map $\pi$ is defined through the four lines $L_1, \dots, L_4$ of $\mathbb{F}_3^2$ that are listed and numbered there.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The map $\pi$ takes values in $S_4$, the group of permutations of the four line numbers.

@@ -17,3 +17,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: It fixes the alternating group $A_5$ whose elements are considered in the first part.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It defines the group $GL_2(\mathbb{F}_3)$ whose elements are considered in the third part.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: It fixes what it means for an element of $A_5$, $S_6$ or $GL_2(\mathbb{F}_3)$ to lie in a Sylow subgroup.

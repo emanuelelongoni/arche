@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof B of the theorem on finitely generated normal subgroups: a normal free factor is the whole group.**
+  **Proof of the theorem on finitely generated normal subgroups: a normal free factor is the whole group.**
 
   *Idea.* A finitely generated subgroup is a free factor of a subgroup of finite index. If the basis of the larger group had an element $b$ outside the basis of $N$, the conjugate $b\,a\,b^{-1}$ of a basis element $a$ of $N$ would be a reduced word in the larger basis that involves $b$, so it could not lie in $N$.
 
@@ -52,5 +52,9 @@ requires:
   reason: Use finite generation of the free subgroup to deduce finite rank.
 - atom: grp.free.schreier-index-formula
   capability: apply
-  reason: Exclude infinite rank of the ambient group because a finite-index subgroup would then have infinite
-    rank.
+  reason: Exclude infinite rank of the ambient group because a finite-index subgroup would then have infinite rank.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeSchreierIndexFormula1/Factor.lean
+  declaration: Arche.Lessons.Astra.FreeSchreierIndexFormula1.Factor.certificate
+  scope: Finite index by completion and the reduced conjugate of a basis element. Finite ambient alphabet via the
+    infinite-rank clause of the index formula.

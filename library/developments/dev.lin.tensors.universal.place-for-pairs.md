@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-tensor" of the inquiry "tensors" in docs/proposals/levels (issue 1297)
 checks: dev.lin.tensors.universal.place-for-pairs/checks/
 mathematics: dev.lin.tensors.universal.place-for-pairs/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -47,6 +49,10 @@ So the four products are enough for *all* bilinear maps at once, whatever $W$ is
 
 ::drills bilinear
 
+Now a bilinear map of your own. It is known as soon as four numbers are known.
+
+::live lin-tensors/own-bilinear
+
 ## A space made for one purpose
 
 Can we do this for any two vector spaces, without choosing a basis? Let us first say exactly what we want. We look for a space $X$ and a bilinear map $s$ that gives each pair $(u, v)$ its place in $X$.
@@ -66,7 +72,7 @@ The idea is simple, and a little shameless. We take all pairs as basis vectors, 
 
 Let $\mathcal F$ be the vector space that has the set of *all* pairs $(u, v)$ as a basis. Its vectors are finite formal sums such as $3\,(u, v) - 5\,(u', v')$. Here a pair is only a label. In $\mathcal F$ the vectors $(2u, v)$ and $2\,(u, v)$ have nothing to do with each other: the first is a basis vector, and the second is twice the basis vector $(u, v)$. Even $(0, 0)$ is a basis vector, and not the vector $0$.
 
-But if every bilinear map $f$ is to pass through, $(2u, v)$ and $2\,(u, v)$ must become equal. So let $S$ be the subspace of $\mathcal F$ that is spanned by all differences which bilinearity makes $0$:
+But the place of a pair has to be bilinear in $u$ and $v$. So $(2u, v)$ and $2\,(u, v)$ must become equal. So let $S$ be the subspace of $\mathcal F$ that is spanned by all differences which bilinearity makes $0$:
 
 $$\begin{aligned} & (au + bu',\, v) - a\,(u, v) - b\,(u', v) , \\ & (u,\, av + bv') - a\,(u, v) - b\,(u, v') . \end{aligned}$$
 
@@ -127,6 +133,10 @@ No. If a vector $u' \ne 0$ is held fixed, $u + u'$ is not linear in $u$: for $u 
 :::
 
 ::drills define
+
+Try to break some rules yourself.
+
+::live lin-tensors/own-rule
 
 ## Forget how it was built
 

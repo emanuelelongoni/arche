@@ -1,0 +1,31 @@
+id: x.grp.renaming.five-unknowns
+kind: problem
+cluster: grp-renaming
+status: draft
+title: Formulas in five unknowns
+gist: Find how many values some polynomials in five unknowns take, exclude three and four, and describe all polynomials
+  with two values.
+body: |-
+  Consider polynomials in $x_1,\dots,x_5$ with rational coefficients. The symmetric group $S_5$ permutes the unknowns, and the *values* of a polynomial are the different polynomials that arise in this way [[grp.renaming.values]].
+
+  (a) How many values has $x_1x_2+x_3x_4$? How many has $p=x_1x_2+x_2x_3+x_3x_4+x_4x_5+x_5x_1$?
+
+  (b) Let $s$ be the sum of all ten products $x_ix_j$ with $i<j$. Show that $p\,(s-p)$ has exactly six values.
+
+  (c) Show that no polynomial in five unknowns has exactly three or exactly four values.
+
+  (d) Let $f$ have exactly two values. Show that $f=g+h\cdot\prod_{i<j}(x_i-x_j)$ with polynomials $g$ and $h\ne0$ that have only one value each.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.renaming.values
+  capability: apply
+  reason: The number of values is the index of the group that leaves the polynomial alone.
+- atom: grp.permutations.small-index-in-sn
+  capability: apply
+  reason: Only one proper subgroup has an index less than five.
+cue: named
+difficulty:
+- coordination

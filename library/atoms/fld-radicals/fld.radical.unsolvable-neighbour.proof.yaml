@@ -1,0 +1,75 @@
+id: fld.radical.unsolvable-neighbour.proof
+kind: proof
+cluster: fld-radicals
+status: draft
+title: Three real roots, two others, and the prime 5
+gist: The polynomial is irreducible, so there is a cycle of length five, and complex conjugation exchanges exactly
+  two roots.
+body: |-
+  *The argument*
+
+  Let $f=x^5-5x+1$.
+
+  *Step 1.* The polynomial $f$ is irreducible over $\mathbb Q$. Put $x-1$ for $x$ to get $x^5-5x^4+10x^3-10x^2+5$. Apply [[ring.reduction.eisenstein]] with the prime $5$, and [[ring.content.transfer]].
+
+  *Step 2.* Exactly three roots are real. The values at $-2,-1,0,1,2$ are $-21,5,1,-3,23$. So there is a root between $-2$ and $-1$, one between $0$ and $1$, and one between $1$ and $2$. The derivative $5(x^4-1)$ has only two real zeros, so by [[ana.deriv.rolle]] there are no more than three.
+
+  *Step 3.* The group consists of all permutations. By the first step the five roots are different, and the group is transitive on them. Complex conjugation maps the splitting field to itself. By the second step it fixes three roots and exchanges the other two. Use [[grp.permutations.prime-degree-with-a-transposition]].
+
+  *Step 4.* No root can be reached with radicals. By [[grp.solvable.eg-derived-series-of-s5]] the group is not solvable. So $f$ is not solvable by radicals [[fld.galois.radicals]]. By [[fld.radical.one-root-is-enough]] not even one root can be reached. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.radical.unsolvable-neighbour
+requires:
+- atom: fld.galois.radicals
+  capability: apply
+  reason: Solvable by radicals means a solvable group.
+- atom: ring.reduction.eisenstein
+  capability: apply
+  reason: Irreducibility after replacing x by x-1.
+- atom: ring.content.transfer
+  capability: apply
+  reason: From whole to rational coefficients.
+- atom: ana.deriv.rolle
+  capability: apply
+  reason: The number of real roots is at most three.
+- atom: grp.permutations.prime-degree-with-a-transposition
+  capability: apply
+  reason: A transitive group of prime degree with an exchange is everything.
+- atom: grp.solvable.eg-derived-series-of-s5
+  capability: apply
+  reason: This group is not solvable.
+- atom: fld.radical.one-root-is-enough
+  capability: apply
+  reason: One root is as hard as all.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomial $f$ is irreducible over $\mathbb Q$.
+  title: Irreducible
+- id: s2
+  output: Exactly three roots are real.
+  title: Real roots
+- id: s3
+  output: The group consists of all permutations.
+  title: The group
+  after:
+  - s1
+  - s2
+- id: s4
+  output: No root can be reached with radicals.
+  title: No radicals
+  after:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N3Radicals/UnsolvableNeighbour.lean
+  declaration: Arche.Lessons.Next.N3Radicals.UnsolvableNeighbour.main
+  scope: The polynomial has five complex roots, its group acts on them faithfully by all 120 permutations, and no
+    root in any extension of the rationals lies in a field reached by radicals. The steps are those of the prose;
+    Mathlib supplies the criterion of Eisenstein, the bound on real roots by the derivative (Rolle), the theorem
+    on a transposition in prime degree and the fact that the group of all permutations of five things is not solvable.

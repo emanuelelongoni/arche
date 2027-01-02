@@ -1,0 +1,30 @@
+id: x.grp.rows.zeros-from-sizes
+kind: problem
+cluster: grp-rows
+status: draft
+title: Zeros in a table that nobody has shown you
+gist: From the sizes of the classes and the degrees of the simple group with 168 elements find entries of its character
+  table that must be zero.
+body: |-
+  (a) Let $G$ be a finite simple group that is not commutative. Let $\chi$ be an irreducible complex character with $\chi(e)>1$, and let $C\ne\{e\}$ be a class of conjugate elements such that $|C|$ and $\chi(e)$ have no common prime. Show that $\chi$ is $0$ on $C$.
+
+  (b) There is a simple group with $168$ elements whose classes have $1,21,56,42,24,24$ elements and whose irreducible characters have the degrees $1,3,3,6,7,8$. Take this as known. Which entries of its table are $0$ by (a)?
+
+  (c) What do you know about zeros in the row of degree $6$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.rows.coprime-zero
+  capability: read
+  reason: Coprime numbers force a zero, or the class acts by numbers.
+- atom: grp.rows.has-zero
+  capability: compare
+  reason: Every row of degree above one has a zero.
+exercises:
+- atom: grp.rows.coprime-zero
+  capability: apply
+cue: named
+difficulty:
+- idea

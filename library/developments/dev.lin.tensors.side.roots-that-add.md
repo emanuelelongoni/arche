@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-tensor-product-do-to-maps" of the inquiry "tensors" in docs/proposals/levels (issue 1297)
 checks: dev.lin.tensors.side.roots-that-add/checks/
 mathematics: dev.lin.tensors.side.roots-that-add/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -65,6 +67,10 @@ $A \otimes 1$ and $1 \otimes B$ commute, $A^2 = 2$ and $B^2 = 3$. So $M^2 = 2 + 
 :::
 
 ::drills side
+
+Take two polynomials of your own. There is nothing to be lucky about.
+
+::live lin-tensors/own-roots
 
 ## Numbers that satisfy an equation
 

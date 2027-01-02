@@ -21,6 +21,20 @@ source:
   original: true
 references: []
 proves: cat.bidual.finite
+techniques:
+- atom: tech.check-on-generators
+  citation: The functionals $f$ and $\sum_if(b_i)b_i^*$ are both linear. They have the same value at each basis
+    vector $b_j$, so they are equal everywhere.
+  distance: 1
+  span:
+  - s1
+- atom: tech.kill-all-but-one
+  citation: In $\sum_ic_ib_i^*=0$ put in the basis vector $b_j$. All $b_i^*$ with $i\ne j$ vanish there, and $c_j=0$
+    is left. In the same way $b_i^*$ picks the coordinate $a_i$ out of $v=\sum_ja_jb_j$.
+  distance: 1
+  span:
+  - s2
+  - s3
 requires:
 - atom: lin.maps.agreement
   capability: apply

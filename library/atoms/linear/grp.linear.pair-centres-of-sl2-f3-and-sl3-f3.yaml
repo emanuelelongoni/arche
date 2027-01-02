@@ -31,3 +31,25 @@ source:
   last: 119
 references:
 - grp.linear.order-of-sl
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: Both cases work with the determinant-one groups $SL_2(\mathbb{F}_3)$ and $SL_3(\mathbb{F}_3)$.
+- atom: grp.linear.order-of-sl
+  capability: state
+  reason: The orders $24$ of $SL_2(\mathbb{F}_3)$ and $5616$ of $SL_3(\mathbb{F}_3)$ are supplied by this formula.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The computation determines which matrices commute with every element and hence belong to the centre.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The matrices $u=E_{12}(1)$, $l=E_{21}(1)$ and $E_{ij}(1)$ are elementary transvections as defined there.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: The entry-by-entry products $Au$, $uA$, $Al$ and $lA$ are computed with matrix multiplication in the square-matrix ring.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The facts that $E_{12}(1)$ and $E_{21}(1)$ have determinant $1$ and that $\det(aI)=a^2$ or $a^3$ follow from the determinant rules stated there.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The count $\gcd(n,q-1)$ for the scalar matrices of determinant $1$ uses that the nonzero elements of a finite field form a finite cyclic group.

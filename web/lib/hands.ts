@@ -8,6 +8,14 @@ import type { World } from "../components/Worlds";
 import type { BenchView, Without } from "./bench";
 import { escapeHtml, inline, md } from "./render";
 import { ROOT } from "./repo";
+import { saidOfWords, wordsOf } from "./said";
+
+const HANDS = path.join(process.cwd(), "components/study/hands");
+/** What the words of a thing to work with say of its colours (lib/said.ts), read from its own file. */
+export function saidOfHand(name: string): string {
+  const file = path.join(HANDS, `${name}.tsx`);
+  return existsSync(file) ? saidOfWords(wordsOf(readFileSync(file, "utf8"))) : "";
+}
 
 const load = <T>(...at: string[]): T | null => {
   const file = path.join(ROOT, "library", ...at);

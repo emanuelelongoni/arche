@@ -22,6 +22,31 @@ references:
 - grp.zoo.a5-subgroups
 - grp.zoo.s4-subgroups-of-order-6
 - tech.act-by-conjugation-on-subgroups
+requires:
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: It makes a point stabiliser $(S_5)_i$ the permutations fixing $i$, hence the permutations of the other four points.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: Restriction to the other four points is an injective homomorphism onto their symmetric group, so this definition identifies the stabiliser with a copy of $S_4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives that a subgroup of order $24$ cannot lie in $A_5$ because $24$ does not divide $60$, and it yields the order $12$ of a subgroup of index $2$ in $H$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign restricted to $H$ is non-trivial and has kernel $H\cap A_5$, so it is onto $\lbrace 1, -1 \rbrace$ and identifies this kernel with the even elements of $H$.
+- atom: grp.zoo.a5-subgroups
+  capability: apply
+  reason: It identifies the order-$12$ subgroup $H\cap A_5$ of the order-$60$ group $A_5$ as a point stabiliser $(A_5)_i$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Since $H\cap A_5$ has index $2$ in $H$, it is normal in $H$, and it also makes $A_5$ normal in $S_5$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: It defines $N_{S_5}((A_5)_i)$ as the elements normalising the subgroup, so normality in $H$ puts $H$ inside it and $s$ normalises it exactly when $s(i)=i$.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: It gives $s (A_5)_i s^{-1}=(A_5)_{s(i)}$ when conjugation by $s$ stays in $A_5$.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]].'

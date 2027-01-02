@@ -23,6 +23,22 @@ source:
   first: 148
   last: 164
 references: []
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The theorem classifies the groups of order at most $7$ up to isomorphism and says that no two of the nine are isomorphic.
+- atom: grp.zoo.cn
+  capability: read
+  reason: Most of the nine groups in the table are cyclic groups $C_n$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The four-group $V_4$ is the second group of order $4$ in the table.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The group $S_3$ is the second group of order $6$ in the table.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The theorem states that $S_3$ is the only group in the table that is not abelian.
 relations:
 - relation: illuminates
   target: grp.classification.false-agreeing-invariants-isomorphic

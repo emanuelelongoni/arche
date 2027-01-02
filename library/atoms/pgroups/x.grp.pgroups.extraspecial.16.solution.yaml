@@ -21,6 +21,25 @@ references:
 - grp.pgroups.extraspecial-symplectic-form.proof-radical-of-the-commutator-pairing-is-the-centre
 - tech.ask-what-the-proof-used
 - x.grp.pgroups.class-two-and-order-p-cubed.16
+requires:
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: Since $\mathbb{F}_p$ is a field, $2 \det A = 0$ with $p$ odd forces $\det A = 0$.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The form is recorded by its matrix on a basis $w_1, \dots, w_m$, and a vector $v = \sum c_j w_j$ with $c \ne 0$ is non-zero.
+- atom: lin.nearest.form
+  capability: read
+  reason: The exercise is about a non-degenerate bilinear form and whether it is symmetric or alternating.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The argument compares $\det A$, $\det A^{T}$ and $\det(-A) = (-1)^m \det A$.
+- atom: lin.volume.kernel
+  capability: apply
+  reason: It gives that $\det A = 0$ would yield a non-zero column $c$ with $Ac = 0$, which non-degeneracy forbids.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: read
+  reason: Part (b) asks which property of the commutator form on $G/Z(G)$ rules out the example, namely $f(v,v) = 0$.
 annotations:
   technique_note:
   - 'None from the registry: a determinant identity from linear algebra. The habit of asking where each

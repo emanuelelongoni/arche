@@ -23,6 +23,22 @@ references:
 - grp.linear.transvections-conjugate
 - grp.zoo.psl2-f7-fano-model
 - tech.count-by-successive-choices
+requires:
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: The elements counted must be invertible, and every $I+N$ with $N^2 = 0$ is shown to be its own inverse.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The solution counts precisely those $g \ne I$ with $g^2 = I$, which are the elements of order $2$.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: From image inside kernel the proof gets $\operatorname{rank} N \le \dim \ker N = 3 - \operatorname{rank} N$, hence $\operatorname{rank} N \le 1$.
+- atom: lin.systems.rank
+  capability: read
+  reason: The argument works throughout with the rank of the matrix $N$ and its kernel and image.
+- atom: lin.rank.factorisation
+  capability: apply
+  reason: A matrix of rank $1$ is written as $N = vf$ with a non-zero column $v$ and row $f$, and then $N^2 = v(fv)f$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

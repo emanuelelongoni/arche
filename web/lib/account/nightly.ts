@@ -4,16 +4,19 @@ import type { NeonQueryFunction } from "@neondatabase/serverless";
 
 /** Characters of records in one answer of the database. */
 const LOAD = 8_000_000;
-export type Counts = { user: number; study_readers: number; study_papers: number; study_reviews: number };
+export type Counts = { user: number; study_readers: number; study_papers: number; study_reviews: number; study_editors: number; study_editorial: number };
 
 export async function* nightly(db: NeonQueryFunction<false, false>): AsyncGenerator<string, Counts> {
-  const counts: Counts = { user: 0, study_readers: 0, study_papers: 0, study_reviews: 0 };
+  const counts: Counts = { user: 0, study_readers: 0, study_papers: 0, study_reviews: 0, study_editors: 0, study_editorial: 0 };
   const line = (table: keyof Counts, row: string) => (counts[table]++, `{"table":"${table}","row":${row}}\n`);
   yield `${JSON.stringify({ file: "arche-nightly", v: 1, made: new Date().toISOString() })}\n`;
 
   // Without the addresses nobody's work could be given back to them if the accounts were lost too.
   for (const { row } of await db`select row_to_json(u)::text as row from neon_auth."user" as u`) yield line("user", row);
   for (const { row } of await db`select row_to_json(r)::text as row from study_readers as r`) yield line("study_readers", row);
+  // What the editors say of the site, and who they are.
+  for (const { row } of await db`select row_to_json(e)::text as row from study_editors as e`) yield line("study_editors", row);
+  for (const { row } of await db`select row_to_json(e)::text as row from study_editorial as e`) yield line("study_editorial", row);
   let [reader, id] = ["", ""];
   for (;;) {
     const rows = await db`

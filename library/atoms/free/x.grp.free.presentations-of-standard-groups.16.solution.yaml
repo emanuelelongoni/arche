@@ -38,6 +38,37 @@ references:
 - tech.count-elements-by-order
 - tech.distinguish-by-an-invariant
 - x.grp.free.presentations-of-standard-groups.02
+requires:
+- atom: grp.free.product-presentations
+  capability: apply
+  reason: Parts (a), (c), (d) and (f) identify the presented groups through the theorem on presentations of direct and semidirect products.
+- atom: grp.free.dihedral-presentation
+  capability: recognise
+  reason: Part (b) uses the second presentation of $D_6$, and part (f) uses the first presentation at $n=3$ for $D_3=\langle x,y\mid x^2,y^3,xyxy\rangle$.
+- atom: grp.zoo.s3-realisations
+  capability: recognise
+  reason: The presentation $S_3 = \langle x, y \mid x^2, y^3, xyxy \rangle$ identifies the factor with the symmetric group $S_3$ through the dihedral group of order six.
+- atom: grp.free.eg-dicyclic-group-of-order-12
+  capability: recognise
+  reason: Part (a) recognises the semidirect product $C_3 \rtimes C_4$ as $\mathrm{Dic}_3$ using the example of the dicyclic group of order $12$.
+- atom: grp.classification.order-12
+  capability: apply
+  reason: Part (f) uses that the non-abelian groups of order $12$ are $A_4$, $D_6$ and $\mathrm{Dic}_3$.
+- atom: grp.zoo.eg-order-statistics-of-order-12
+  capability: apply
+  reason: The counts of elements of order $2$, namely $1$, $7$ and $3$, and the absence of an element of order $6$ in $A_4$ are used to place and separate the classes.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Part (d) proves that $xy$ has order $12$ and hence that the generated group $C_3 \times C_4$ is $C_{12}$.
+- atom: grp.free.triangle-presentation
+  capability: read
+  reason: Part (e) uses the triangle presentation notation $T(3, 3, 2)$.
+- atom: grp.free.triangle-presentation-symmetry
+  capability: apply
+  reason: The step from $T(3, 3, 2)$ to the polyhedral list uses that permuting the three exponents gives an isomorphic presentation.
+- atom: grp.free.polyhedral-presentations
+  capability: apply
+  reason: The identification $T(3, 3, 2) \cong A_4$ is obtained from the polyhedral-presentation theorem after permuting the exponents.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]], [[tech.count-elements-by-order]].'

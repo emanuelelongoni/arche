@@ -3,11 +3,11 @@ kind: proof
 cluster: ana-line
 status: draft
 title: Removing the last interval
-gist: Reduce to finitely many intervals and remove the one that covers the right end.
+gist: Reduce to finitely many intervals and remove one that covers the right end.
 body: |-
   *The idea*
 
-  For finitely many intervals use induction. The interval that contains the right end $b$ covers a last piece. The others must cover what remains.
+  For finitely many intervals use induction. An interval that contains the right end $b$ covers a last piece. The others must cover what remains.
 
   *The argument*
 
@@ -21,7 +21,7 @@ references: []
 proves: ana.line.length-cover
 techniques:
 - atom: tech.split-off-one-piece
-  citation: The open interval $(u,v)$ that contains the right end $b$ is taken away. If $u\ge a$, the other $k-1$
+  citation: An open interval $(u,v)$ that contains the right end $b$ is taken away. If $u\ge a$, the other $k-1$
     intervals must cover $[a,u]$, which is the same problem with one interval fewer.
   distance: 1
   span:

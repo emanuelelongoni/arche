@@ -22,6 +22,13 @@ source:
   last: 305
 references:
 - grp.homs.characteristic-implies-normal
+requires:
+- atom: grp.products.holomorph
+  capability: read
+  reason: It supplies the multiplication in $\operatorname{Hol}(G)$ with which $(e,a)(g,\mathrm{id})(e,a)^{-1}=(a(g),\mathrm{id})$ is computed.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: It defines characteristic subgroups, allowing part 2 to say that $\widehat{K}$ is normal in $\operatorname{Hol}(G)$ exactly when $K$ is characteristic.
 relations:
 - relation: illuminates
   target: grp.homs.characteristic-subgroup

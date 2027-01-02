@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: It supplies the subgroup lattices of $V_4$, $S_3$ and $D_4$ with their meets and joins, which are the expressions compared in the three parts.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The group structure of $V_4$ is needed to speak of its subgroups in part (a).
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (c) asks for subgroups in $Sub(D_4)$ using the $D_4$ notation of Exercise 1, so the group definition is needed.

@@ -1,0 +1,238 @@
+owner: dev.mod.glue.sum.where-did-they-go
+piles:
+- name: pairs
+  title: Add and compare
+  show: 2
+  place: before "Minus an extension"
+  note: '*Pairs over the same element.* Then add the right sides.'
+  items:
+  - id: dev.mod.glue.sum.where-did-they-go/rule-of-the-sum
+    marks:
+      purpose: add-extensions
+      capability: apply
+      about:
+      - mod.homological.baer-sum
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: The group in the middle of the sum is the larger one.
+    form: numbers
+    question: Two extensions of $\mathbb Z/m$ by $\mathbb Z$ have the given rules. How many elements of finite order has the
+      group of their sum?
+    rows:
+    - $6x=2$ and $6y=3$
+    - $12x=5$ and $12y=7$
+    - $8x=3$ and $8y=5$
+    - $12x=4$ and $12y=5$
+    answer:
+    - 1
+    - 12
+    - 8
+    - 3
+    explanation: 'The sum has the rule with the sum of the right sides. The number is the greatest common divisor of this
+      sum and $m$: of $5$ and $6$, of $12$ and $12$, of $8$ and $8$, of $9$ and $12$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.sum.where-did-they-go/what-is-a-pair
+    marks:
+      purpose: elements-of-the-sum
+      capability: apply
+      about:
+      - mod.homological.baer-sum
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: The sum consists of all pairs.
+    form: choice
+    many: true
+    question: In the sum of the groups with $6x=2$ and $6y=3$, which of these pairs are allowed?
+    options:
+    - $(2x+5,\,2y)$
+    - $(x,\,2y)$
+    - $(7x,\,y-1)$
+    - $(4,\,0)$
+    notes:
+    - ''
+    - The first one lies over $1$, the second one over $2$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Both entries must lie over the same class modulo $6$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.sum.where-did-they-go/only-the-groups
+    marks:
+      purpose: sum-depends-on-the-maps
+      capability: state
+      about:
+      - mod.homological.baer-sum
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: The groups in the middle determine the group of the sum.
+    form: yesno
+    question: Is the group in the middle of $E+E'$ known up to isomorphism if one knows $C$, $A$ and the groups in the middle
+      of $E$ and $E'$?
+    answer: false
+    explanation: For $6x=1$ and $6y=5$ both groups are $\mathbb Z$. But the first one with itself gives $6z=2$, and with the
+      second one it gives $6z=6$.
+    lean:
+      scope: To be written.
+      status: open
+- name: change
+  title: Below and on top
+  show: 2
+  place: before "Coprime parts never stick"
+  note: '*Below extend, on top lift.* This decides whether the result splits.'
+  items:
+  - id: dev.mod.glue.sum.where-did-they-go/push-the-rule
+    marks:
+      purpose: change-the-bottom
+      capability: apply
+      about:
+      - mod.glue.move
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: Changing the bottom does not change the rule.
+    form: numbers
+    question: Take $6x=2$ over $\mathbb Z$ and change the bottom along $h$. Which $6x=\ldots$ holds afterwards? Give the smallest
+      right side from $0$ on that is as good.
+    rows:
+    - $h:\mathbb Z\to\mathbb Z$, times $3$
+    - $h:\mathbb Z\to\mathbb Z$, times $5$
+    - $h:\mathbb Z\to\mathbb Z/4$, the remainder
+    answer:
+    - 0
+    - 4
+    - 0
+    explanation: 'The right side becomes $h(2)$: $6$ in $\mathbb Z$, which is as good as $0$, then $10$, as good as $4$. In
+      $\mathbb Z/4$ it is $2$, and $6$-folds are $0$ and $2$ there. So it is as good as $0$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.sum.where-did-they-go/when-does-it-split
+    marks:
+      purpose: split-by-lift-or-extension
+      capability: explain
+      about:
+      - mod.glue.move
+      needs: []
+      world: modules
+      load: 2
+      belief: An extension splits if some map is $0$.
+    form: choice
+    question: $E$ is an extension of $C$ by $A$, and $k:C'\to C$ is a linear map. When does $Ek$ split?
+    options:
+    - exactly if $k=0$
+    - exactly if $k$ can be lifted to a linear map $C'\to E$
+    - exactly if $k$ can be extended to $E$
+    - exactly if $E$ splits
+    notes:
+    - For $k=0$ it splits, but not only then.
+    - ''
+    - $k$ goes to $C$. One extends maps from $A$.
+    - If $E$ does not split, $Ek$ may split.
+    answer: 1
+    explanation: A section of $Ek$ has the form $c'\mapsto(g(c'),c')$, and then $g$ lies over $k$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.sum.where-did-they-go/opposite
+    marks:
+      purpose: inverse-of-an-extension
+      capability: apply
+      about:
+      - mod.homological.baer-sum
+      needs: []
+      world: modules
+      load: 2
+      belief: The opposite extension has another module in the middle.
+    form: choice
+    many: true
+    question: $E$ is an extension of $C$ by $A$. Which of these give an extension with the opposite class for every $E$?
+    options:
+    - Put $A$ in by $a\mapsto-a$, and leave the rest.
+    - Use the projection $e\mapsto-p(e)$, and leave the rest.
+    - Do both.
+    - Exchange $A$ and $C$.
+    notes:
+    - ''
+    - ''
+    - Then $e\mapsto-e$ is an equivalence with $E$. So the class is the same, and in general it is not its own opposite.
+    - This would need maps from $C$ into $E$ and from $E$ onto $A$. In general there are none that fit.
+    answer:
+    - 0
+    - 1
+    explanation: If one puts $-a$ in place of $a$, what the relations have become gets the opposite sign. For the projection $-p$
+      take the lift $-w$ in place of $w$, since $(-p)(-w)=pw$. Then the relations go to $-u$ too.
+    lean:
+      scope: To be written.
+      status: open
+- name: coprime
+  title: Do they stick?
+  show: 1
+  place: after "Coprime parts never stick"
+  note: '*Who kills what?* If two coprime numbers kill the class, it is $0$.'
+  items:
+  - id: dev.mod.glue.sum.where-did-they-go/surely-splits
+    marks:
+      purpose: coprime-annihilators
+      capability: select
+      about:
+      - mod.glue.coprime
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: If the orders are different, the extension splits.
+    form: choice
+    many: true
+    question: For which $C$ and $A$ does every extension of $C$ by $A$ with an abelian group in the middle split?
+    options:
+    - $C=\mathbb Z/8$, $A=\mathbb Z/15$
+    - $C=\mathbb Z/4$, $A=\mathbb Z/2$
+    - $C=\mathbb Z/5$, $A=\mathbb Z$
+    - $C=\mathbb Z/3\oplus\mathbb Z/9$, $A=\mathbb Z/4$
+    notes:
+    - ''
+    - $\mathbb Z/8$ is an extension that does not split.
+    - The rule $5x=1$ gives $\mathbb Z$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: $8$ and $15$, and also $9$ and $4$, are coprime. For $\mathbb Z/4$ on $\mathbb Z/2$ there is $\mathbb Z/8$.
+      On $\mathbb Z$ there is the rule $5x=1$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.sum.where-did-they-go/how-many-copies
+    marks:
+      purpose: order-of-a-class
+      capability: apply
+      about:
+      - mod.glue.move
+      - mod.glue.one-rule
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: After $m$ copies it splits for the first time.
+    form: numbers
+    question: What is the smallest number $r\ge1$ for which the sum of $r$ copies of the extension splits?
+    rows:
+    - $12x=8$ over $\mathbb Z$
+    - $12x=5$ over $\mathbb Z$
+    - $10x=5$ over $\mathbb Z$
+    answer:
+    - 3
+    - 12
+    - 2
+    explanation: $r$ copies of $mx=a$ have the rule $mx=ra$. So one looks for the smallest $r\ge1$ for which $m$ divides $ra$.
+    lean:
+      scope: To be written.
+      status: open

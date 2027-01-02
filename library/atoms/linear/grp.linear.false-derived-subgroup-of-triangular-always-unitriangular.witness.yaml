@@ -13,6 +13,19 @@ source:
 refutes: grp.linear.false-derived-subgroup-of-triangular-always-unitriangular
 references:
 - grp.linear.heisenberg-group
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: Over $\mathbb{F}_2$ this definition gives $B_3(\mathbb{F}_2) = U_3(\mathbb{F}_2)$ with $1$ on every diagonal and order $8$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The comparison asks for the derived subgroup of $U_3(\mathbb{F}_2)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The claim that this derived subgroup is the centre uses the definition of the centre.
+- atom: grp.linear.heisenberg-group
+  capability: apply
+  reason: For $H(\mathbb{F}_2) = U_3(\mathbb{F}_2)$ that entry gives the derived subgroup $(0, 0, c)$ of order $2$.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B7.lean
   declaration: Arche.Lessons.Sol.L4.B7.derivedTriangular

@@ -18,3 +18,13 @@ source:
   last: 454
 references:
 - grp.linear.projective-frames
+requires:
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The calculation takes place among the points of $P^2(\mathbb{Q})$ and their representing vectors.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The final answer is written as $\pi(A)$ for an element of $PGL_3(\mathbb{Q})$, so the quotient map is in use.
+- atom: grp.linear.projective-frames
+  capability: apply
+  reason: The construction follows the basis-rescaling proof of the theorem on projective frames and uses its uniqueness of the matrix up to scalar.

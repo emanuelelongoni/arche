@@ -18,3 +18,22 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The four subgroups and the relevant elements are those of $S_3$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The subgroups are chosen one from each conjugacy class.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The subgroup $C_3$ is identified with the alternating group $A_3$.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The question counts fixed points on the coset spaces $S_3/K$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The numbers $|X^L|$ count the points fixed by every element of $L$.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: Part (c) asks whether finite actions are determined up to isomorphism by the four numbers $|X^L|$.

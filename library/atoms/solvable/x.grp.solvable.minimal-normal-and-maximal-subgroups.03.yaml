@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Statements (a), (b) and (d) concern minimal normal subgroups, so their definition is needed.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Parts (b), (c) and (d) concern finite solvable groups, so solvability must be understood.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (c) asks whether a non-trivial finite solvable group has a non-trivial centre, so $Z(G)$ must be known.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (a) through (d) turn on normality, especially the abelian normal subgroup in part (d).

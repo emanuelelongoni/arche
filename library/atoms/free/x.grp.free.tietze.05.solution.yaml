@@ -36,6 +36,31 @@ references:
 - tech.change-the-presentation
 - tech.compare-sizes-to-force-equality
 - x.grp.free.tietze.12
+requires:
+- atom: grp.free.tietze-transformations
+  capability: apply
+  reason: Part (e) follows because (T3) adds one generator and one relator, while (T4) removes one of each.
+- atom: grp.free.tietze-moves-preserve-the-group
+  capability: apply
+  reason: Removing the redundant relators in (a) leaves another presentation of the same group.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The relations $a^4 = b^6$ and $a^6 = b^9$ from $a^2 = b^3$, and the identity $a = a^3(a^2)^{-1}$, are power calculations.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: The groups $\langle a \mid a^3\rangle \cong C_3$ and $\langle a \mid a^2\rangle \cong C_2$ show that neither relator in (b) follows from the other.
+- atom: grp.free.generator-elimination
+  capability: apply
+  reason: In (c), statements 1 and 3 justify eliminating $x_1$ from $\langle X \mid S\rangle$.
+- atom: grp.free.rank
+  capability: apply
+  reason: The free group left after eliminating $x_1$ is isomorphic to $F(X)$ by the rank theorem.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Von Dyck gives the homomorphism $q \colon \langle X \mid R \rangle \to \langle X \mid S \rangle$ with $q(\bar x) = \bar x$ in (d).
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: The empty word is the identity of $F(X)$, so the non-empty reduced word $x_1$ is not equal to $e$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]] in (d); [[tech.change-the-presentation]] in (c). The others

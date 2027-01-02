@@ -17,6 +17,16 @@ techniques: []
 references:
 - grp.zoo.pruefer-group-subgroups
 - grp.zoo.q-ascending-union
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The proof uses that $\langle1/d_k\rangle$ contains the integer multiples $(d_{k+1}/d_k)\cdot1/d_{k+1}$ and $a(d_k/b)\cdot1/d_k$.
+- atom: nt.primes.infinite
+  capability: apply
+  reason: The alternative sequence $d_k=(p_1p_2\cdots p_k)^k$ requires an infinite list $p_1<p_2<\cdots$ of primes.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Unique factorisation lets $n$ divide $(p_1\cdots p_k)^k$ once $k$ is at least its largest prime exponent and $p_k$ is at least its largest prime factor.
 annotations:
   technique_note:
   - None from the registry. The solution checks the definition of a generated subgroup three times.

@@ -15,6 +15,16 @@ references:
 - grp.foundations.eg-power-laws-in-s3
 - grp.foundations.shifted-power-law
 - grp.zoo.d4
+requires:
+- atom: grp.foundations.eg-power-laws-in-s3
+  capability: apply
+  reason: The example shows that $x^6 = e$ for every $x \in S_3$, so at $n = 6$ both sides of $(ab)^n = a^n b^n$ are $e$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness takes $S_3$ as a group that is not abelian, which is exactly what refutes the claimed implication.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The conclusion under test is that a group is abelian, so the witness needs the definition of commuting elements to see that $S_3$ does not satisfy it.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B06.lean
   declaration: Arche.Lessons.Sol.L1.B06.one_exponent_law_false

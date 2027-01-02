@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The expression joining the subgroups of multiples of $m$ and $n$ uses the operation called the join of subgroups.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The terms formed by the multiples of $m$, $n$ and their greatest common divisor are subgroups of the integers as described by that theorem.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The residues modulo $n$ and the group they form under addition are the residue group in which the two residues must generate.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The assertion that the residues of $a$ and $b$ generate the residue group uses the definition of a generating set.

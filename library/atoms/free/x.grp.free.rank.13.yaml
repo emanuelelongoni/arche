@@ -21,3 +21,28 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It supplies the notion of homomorphism and kernel used when two maps are said to have the same kernel.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: It names surjective homomorphisms and automorphisms appearing in the statement and in the lines.
+- atom: grp.homs.first-isomorphism
+  capability: state
+  reason: Line F invokes the first isomorphism theorem to produce $\bar f,\bar f'$ with $f=\bar f\circ q$ and $f'=\bar f'\circ q$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: It defines $\mathrm{Aut}(Q)$ and automorphisms in the conclusion and in lines A and E.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: read
+  reason: It makes the inverse $\bar f^{-1}$ in line A an isomorphism, as the phrase composite of isomorphisms asserts.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: read
+  reason: It makes the composite $Q\to G/N\to Q$ in line A an automorphism and justifies the composition in line B.
+- atom: grp.homs.hom-preserves-structure
+  capability: read
+  reason: It gives $\beta^{-1}(e)=e$ in line E and the preservation of inverses used throughout the lines.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: It defines the quotient map $q\colon G\to G/N$ introduced in line D.

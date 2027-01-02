@@ -1,0 +1,96 @@
+owner: alg.corners.pairs
+piles:
+- name: rows
+  title: Do the shadows know it?
+  show: 2
+  note: '*Let three rows vote.* If the vote is outside, the shadows know too little.'
+  items:
+  - id: alg.corners.pairs/extra-rows
+    marks:
+      purpose: reconstruct-from-pairs
+      capability: apply
+      about:
+      - alg.corners.pairs
+      - alg.corners.eg-two-values
+      needs: []
+      world: rows of zeros and ones
+      load: 2
+      belief: The shadows on two places always know the set.
+    form: numbers
+    question: How many rows of zeros and ones agree at any two places with some row of the set?
+    rows:
+    - $\{000, 011, 101, 110\}$
+    - $\{100, 010, 001\}$
+    - $\{000, 111\}$
+    answer:
+    - 8
+    - 4
+    - 2
+    explanation: For the even rows all pairs occur everywhere, so all $8$ rows fit. For $100, 010, 001$ no two entries are
+      $1$ together, and $000$ fits as well. For $000, 111$ any two entries are equal, so only these two fit.
+    lean:
+      scope: To be written.
+      status: open
+- name: use
+  title: What may you check?
+  show: 2
+  note: '*Any two places* are enough, if there is a vote. How many questions are these?'
+  items:
+  - id: alg.corners.pairs/how-many-pairs
+    marks:
+      purpose: use-of-two-places
+      capability: state
+      about:
+      - alg.corners.pairs
+      needs: []
+      world: lattices
+      load: 2
+      belief: It is enough that each single place is right.
+    form: choice
+    question: $R$ is a part of a product of $5$ lattices, and $a$ is an element of the product. What is enough for $a$ to
+      lie in $R$?
+    options:
+    - For each of the $10$ pairs of places some element of $R$ agrees with $a$ there.
+    - For each of the $5$ places some element of $R$ agrees with $a$ there.
+    - For the $4$ pairs of neighbouring places some element of $R$ agrees with $a$ there.
+    notes:
+    - ''
+    - Take $R = \{00, 11\}$ in a product of two.
+    - Let $R$ consist of the rows of zeros and ones whose first entry is at most the third, and let $a = 100$.
+    answer: 0
+    explanation: 'There are $10$ pairs of places. One place at a time is not enough: the rows $00$ and $11$ show all values
+      at each place, and $01$ is missing.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: alg.corners.pairs/which-term
+    marks:
+      purpose: recognise-a-majority-term
+      capability: apply
+      about:
+      - alg.corners.pairs
+      needs: []
+      world: lattices
+      load: 2
+      belief: Every symmetric term is a majority term.
+    form: choice
+    many: true
+    question: Which terms are majority terms in every lattice?
+    options:
+    - $(x \wedge y) \vee (y \wedge z) \vee (z \wedge x)$
+    - $(x \vee y) \wedge (y \vee z) \wedge (z \vee x)$
+    - $x \wedge y \wedge z$
+    - $x \vee (y \wedge z)$
+    notes:
+    - ''
+    - ''
+    - Put $x, x, y$.
+    - Put $y, x, x$.
+    answer:
+    - 0
+    - 1
+    explanation: The second is the dual of the first, and the same check works. The third gives $x \wedge y$ for $x, x, y$.
+      The last gives $x \vee y$ for $y, x, x$.
+    lean:
+      scope: To be written.
+      status: open

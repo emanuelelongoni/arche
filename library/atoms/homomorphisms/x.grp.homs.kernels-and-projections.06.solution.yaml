@@ -25,6 +25,16 @@ references:
 - grp.homs.first-isomorphism
 - grp.homs.image-preimage-set-rules
 - tech.dualise-the-statement
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: apply
+  reason: The witness and both inclusions are written in terms of $f(S\setminus X)$ and $f(X)$, images of subsets under a map.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: It makes sign a map from $S_3$ to $\lbrace1,-1\rbrace$, as used in the witness with $X=\lbrace e\rbrace$.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: It gives sign $1$ to the $3$-cycle $(1\,2\,3)$ and sign $-1$ to the transposition $(1\,2)$, yielding $f(S_3\setminus X)=\lbrace1,-1\rbrace$.
 annotations:
   technique_note:
   - '[[tech.dualise-the-statement]].'

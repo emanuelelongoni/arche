@@ -14,3 +14,10 @@ source:
   last: 558
 references:
 - grp.linear.orders-of-unipotent-matrices
+requires:
+- atom: grp.linear.orders-of-unipotent-matrices
+  capability: apply
+  reason: The theorem turns $N^3=0$ and $N^9=0$ into the orders $4$ and $9$ of $J_3$ and $J_5$.
+- atom: grp.linear.unipotent-matrix
+  capability: read
+  reason: The matrices $I+N$ can be treated by that theorem only because a matrix with nilpotent $N$ is unipotent.

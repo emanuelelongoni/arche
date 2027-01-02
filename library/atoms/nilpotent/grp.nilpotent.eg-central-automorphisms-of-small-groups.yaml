@@ -13,3 +13,31 @@ source:
   first: 419
   last: 425
 references: []
+requires:
+- atom: grp.nilpotent.central-automorphisms
+  capability: read
+  reason: The example counts the central automorphisms $\mathrm{Aut}_c(G)$ and uses the correspondence between such automorphisms and homomorphisms into the centre.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The isomorphism $G/Z(G)\cong\operatorname{Inn}(G)$ gives $|\operatorname{Inn}(G)|=|G|/|Z(G)|$, the count used when identifying the inner automorphisms with the central ones.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The argument repeatedly uses the centre $Z(G)$, the central involution $z$, and the equality $G'=Z(G)$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The inclusions $G'\le Z(G)$, the equality $G'=Z(G)$, and the quotient $G/G'$ are computed with the derived subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The example forms $G/Z(G)$ and $G/G'$ and identifies the latter with $V_4$, so the quotient group construction is needed.
+- atom: grp.linear.aut-of-elementary-abelian
+  capability: apply
+  reason: For $C_p\times C_p$ the example identifies all automorphisms with $GL_2(\mathbb{F}_p)$ and uses the order $(p^2-1)(p^2-p)$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The first case uses the symmetries of the square with generators $r$, $s$ and the element $r^2$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The first case uses the quaternion group $Q_8$ and its element $-1$.
+- atom: grp.homs.aut-of-s3
+  capability: read
+  reason: The final claim that the six automorphisms of $S_3$ are inner is the theorem on automorphisms of $S_3$.

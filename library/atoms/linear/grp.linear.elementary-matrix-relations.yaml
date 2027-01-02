@@ -14,3 +14,16 @@ source:
   first: 151
   last: 158
 references: []
+requires:
+- atom: grp.linear.transvection
+  capability: read
+  reason: The relations are among the elementary transvections $E_{ij}(a)$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Part 1 computes $E_{ij}(a)^m$ for every integer $m$, including negative ones.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Parts 2 and 4 evaluate commutators such as $[E_{ij}(a), E_{jk}(b)]$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: Part 4 conjugates $E_{ij}(a)$ by an invertible diagonal matrix $D$.

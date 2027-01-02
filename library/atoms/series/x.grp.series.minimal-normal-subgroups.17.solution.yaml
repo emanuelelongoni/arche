@@ -36,6 +36,37 @@ references:
 - tech.narrow-the-sylow-count
 - tech.pass-through-a-characteristic-subgroup
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: apply
+  reason: Minimality gives $P = N$ once $P$ is shown to be a non-trivial normal subgroup of $G$, and later gives $Z(N) = N$.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: An automorphism sends the Sylow $p$-subgroup $P$ to another Sylow $p$-subgroup of the same order, and $P \ne 1$ because $p$ divides $|N|$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: It makes a normal Sylow $p$-subgroup $P$ the only Sylow $p$-subgroup of $N$, and later makes the unique Sylow $q$-subgroup normal.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The proof establishes that every automorphism of $N$ maps $P$ to $P$, which is exactly the condition that $P$ is characteristic in $N$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: It transfers characteristicity of $P$ and of $Z(N)$ in $N$ to normality in $G$.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Once $N = P$ is a non-trivial finite $p$-group, its centre is not trivial.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: It makes $Z(N)$ characteristic in $N$, so that minimality can be applied to it.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion $Z(N) = N$ means that every element of $N$ commutes with every element, so $N$ is abelian.
+- atom: grp.series.abelian-or-centreless-minimal-normal
+  capability: apply
+  reason: Its abelian case identifies the abelian minimal normal subgroup $N$ as an elementary abelian $p$-group, with the prime forced by $|N|$ being a power of $p$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: For $|N| = pq$ with $p < q$, the number of Sylow $q$-subgroups is $1$ modulo $q$ and divides $p$, so it must equal $1$.
 annotations:
   technique_note:
   - '[[tech.show-normal-by-uniqueness]] (the only Sylow $p$-subgroup is characteristic) and [[tech.pass-through-a-characteristic-subgroup]],

@@ -12,3 +12,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.abelian.minimal-number-of-generators
+  capability: read
+  reason: The question asks for the least number of elements generating $C_2 \times C_6 \times C_{10} \times C_{15}$, the invariant that entry names.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The displayed group $C_2 \times C_6 \times C_{10} \times C_{15}$ is an external direct product, so its elements are tuples with componentwise multiplication.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Each displayed factor $C_2$, $C_6$, $C_{10}$ and $C_{15}$ means a cyclic group of that order.

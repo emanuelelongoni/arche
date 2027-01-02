@@ -19,6 +19,16 @@ references:
 - grp.solvable.false-prime-power-indices-imply-solvable
 - grp.solvable.huppert-converse.proof-act-on-the-minimal-normal-subgroup
 - grp.solvable.supersolvable-maximal-subgroups-prime-index
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The hypothesis is a condition on every maximal subgroup of $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The condition is that each such subgroup has prime index $[G:M]$.
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The conclusion is that $G$ is supersolvable.
 relations:
 - relation: contrasts-with
   target: grp.solvable.false-prime-power-indices-imply-solvable

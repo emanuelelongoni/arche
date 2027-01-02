@@ -13,3 +13,10 @@ source:
 references:
 - grp.permutations.an-simple
 - grp.permutations.normal-subgroup-containing-a-3-cycle
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The false claim concerns the groups $A_n$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The claim asserts that each of these groups is simple, so the meaning of a simple group is used.

@@ -22,3 +22,16 @@ source:
   last: 409
 references:
 - grp.cosets.lagrange
+requires:
+- atom: grp.homs.butterfly
+  capability: state
+  reason: The false statement is about the conclusion of the butterfly lemma with the hypothesis $A_0\le A$ weakened, so its exact statement tells us which quotient should exist.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The witness uses $S_3$ and the product $(1\,2)(1\,3)=(1\,3\,2)$ inside it, so the reader needs the symmetric group and its composition.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The count that $4$ does not divide $6$ uses that $S_3$ has $6$ elements.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The conclusion that $L$ is not a subgroup from its having $4$ elements and $4$ not dividing $6$ is Lagrange's theorem.

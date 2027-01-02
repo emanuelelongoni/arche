@@ -1,0 +1,33 @@
+# Two proofs that a prime which divides all coefficients of a product divides all those of a factor.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise from one ground to one goal. The ground: a prime divides a product of two numbers only if it divides one of them. Left stem: in one
+  coefficient of the product, p divides all terms except one. Right stem: modulo p the leading coefficients are multiplied, so a product of two polynomials other than 0
+  is not 0. The goal: if p divides all coefficients of a product, it divides all coefficients of one factor.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. On the left one looks at the sum in one coefficient. On the right one calculates with remainders and needs no sum.'
+height: {wide: 516, narrow: 600}
+ground: {wide: 374, narrow: 452}
+rooms:
+  goal:
+    text: 'If $p$ divides all coefficients of $g_1h_1$,<br>it divides all those of $g_1$ or of $h_1$'
+    wide: [50, 50, 58, 80]
+    narrow: [50, 56, 92, 94]
+    tone: goal
+  term:
+    text: 'In one coefficient $p$ divides<br>all terms except one'
+    wide: [24, 218, 40, 92]
+    narrow: [24, 246, 45, 124]
+  modulo:
+    text: 'Modulo $p$ the leading<br>coefficients are multiplied'
+    wide: [76, 218, 40, 92]
+    narrow: [76, 246, 45, 124]
+  prime:
+    text: 'A prime divides a product of two<br>numbers only if it divides<br>one of them'
+    wide: [50, 440, 56, 108]
+    narrow: [50, 526, 88, 116]
+    tone: ground
+struts:
+  - [term, goal, 14, -20]
+  - [modulo, goal, 14, 20]
+  - [prime, term, 14, -20]
+  - [prime, modulo, 14, 20]

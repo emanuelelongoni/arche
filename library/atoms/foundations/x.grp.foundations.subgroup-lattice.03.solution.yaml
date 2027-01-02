@@ -37,6 +37,31 @@ solves: x.grp.foundations.subgroup-lattice.03
 techniques: []
 references:
 - grp.zoo.d4
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The computation $srs=(1\,4\,3\,2)=r^3$ and the list of elements use the cycle notation for permutations.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: From $srs=r^{-1}$ the proof obtains $sr^j s=r^{-j}$ for every $j$ by the rule for powers of a conjugate.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Products such as $(r^is)(r^js)=r^{i-j}$ and the reductions of exponents modulo $4$ use the laws of exponents.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof determines which elements have order $2$ and which have order $4$, for example $r^2$ and $r$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The subgroups $\langle r\rangle$ and $\langle r^2\rangle$ are the sets of powers of their generators.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The listed sets are shown to be subgroups by checking closure under products and inverses.
+- atom: grp.foundations.hasse-diagram
+  capability: apply
+  reason: The required subgroup diagram is the Hasse diagram whose segments join covering pairs of subgroups.
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: The subgroups of order $4$ are maximal and those of order $2$ are minimal under the definition of maximal and minimal subgroups.
 annotations:
   technique_note:
   - None from the registry. The relation $s r s = r^{-1}$ reduces every product to a normal form, and the completeness

@@ -19,3 +19,22 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The divisor $d$ ranges over the divisors of the index $[G:N]$, and the orders counted are $d|N|$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The number $b_d$ counts subgroups of the quotient $G/N$, so the quotient group must be understood.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (a) asks for the counts when $G$ is the symmetric group $S_4$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (a) uses the specific group $V_4$ as the normal subgroup of $S_4$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (a) asks for the counts in the dihedral group $D_4$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The normal subgroup in the $D_4$ case is the centre $Z(D_4)$.

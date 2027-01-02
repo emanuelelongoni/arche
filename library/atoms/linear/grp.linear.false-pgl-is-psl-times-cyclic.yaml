@@ -12,3 +12,13 @@ source:
   last: 370
 references:
 - grp.linear.psl-inside-pgl
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The asserted isomorphism compares $PGL_n(\mathbb{F}_q)$ and $PSL_n(\mathbb{F}_q)$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The right side is the direct product of $PSL_n(\mathbb{F}_q)$ with the cyclic group $C_d$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factor $C_d$ is the cyclic group of order $d = \gcd(n, q - 1)$ named in the claim.

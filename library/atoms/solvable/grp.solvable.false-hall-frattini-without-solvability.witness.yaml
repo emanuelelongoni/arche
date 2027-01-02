@@ -15,3 +15,22 @@ source:
 refutes: grp.solvable.false-hall-frattini-without-solvability
 references:
 - grp.solvable.false-hall-subgroups-conjugate-in-every-group
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The subgroup $H$ has to be a Hall $\lbrace 2,3 \rbrace$-subgroup of $N$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The normal subgroup is $N = GL_3(\mathbb{F}_2)$, acting on column vectors.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The group $G = N \rtimes \langle \tau \rangle$ adjoins the inverse transpose to $N$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The witness computes $N_G(H) = H$, so that $N\,N_G(H) = N$ is not all of $G$.
+- atom: grp.linear.eg-two-classes-of-s4-in-gl3-f2
+  capability: apply
+  reason: It shows that the stabiliser of a vector and the stabiliser of a plane are subgroups of order $24$ that are not conjugate.
+- atom: grp.sylow.eg-gl3-f2
+  capability: apply
+  reason: Simplicity of $GL_3(\mathbb{F}_2)$ shows that $H$ is not normal in $N$.

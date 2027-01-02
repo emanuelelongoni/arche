@@ -13,3 +13,19 @@ source:
   last: 222
 references:
 - grp.free.presentation
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: It introduces $A_4$, its $3$-cycles, its double transpositions and the subgroup $V$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The generators $x = (1\,2\,3)$ and $y = (1\,2)(3\,4)$ are written in cycle notation.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The first part says which sets of elements generate $A_4$.
+- atom: grp.free.presentation
+  capability: read
+  reason: The group $G$ is defined by the presentation $\langle X, Y \mid X^3,\ Y^2,\ (XY)^3 \rangle$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim is that $X \mapsto x$, $Y \mapsto y$ extends to an isomorphism from $G$ onto $A_4$.

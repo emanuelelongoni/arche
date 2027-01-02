@@ -1,0 +1,182 @@
+owner: dev.nt.squares.three.a-line-through-a-sphere
+piles:
+- name: eight
+  title: Modulo eight
+  show: 2
+  place: before "A line through a circle"
+  note: '*First take out the factors $4$,* then look modulo $8$.'
+  items:
+  - id: dev.nt.squares.three.a-line-through-a-sphere/which-fail
+    marks:
+      purpose: recognise-excluded-numbers
+      capability: recognise
+      about:
+      - nt.squares.not-three
+      needs: []
+      world: numbers up to 1000
+      load: 2
+      belief: Only numbers that are 7 modulo 8 fail.
+    form: choice
+    question: Which of these numbers are *not* sums of three squares?
+    many: true
+    options:
+    - $92$
+    - $112$
+    - $84$
+    - $56$
+    notes:
+    - ''
+    - ''
+    - $84 = 4 \cdot 21$, and $21 \equiv 5$ modulo $8$.
+    - $56 = 4 \cdot 14$, and $14$ is not divisible by $4$ and not $7$ modulo $8$.
+    answer:
+    - 0
+    - 1
+    explanation: $92 = 4 \cdot 23$ and $112 = 16 \cdot 7$. Take out factors $4$ as long as possible, and only then look at the remainder modulo $8$. $84
+      = 64 + 16 + 4$ and $56 = 36 + 16 + 4$.
+    lean:
+      status: open
+  - id: dev.nt.squares.three.a-line-through-a-sphere/product-fails
+    marks:
+      purpose: no-rule-for-products
+      capability: explain
+      about:
+      - nt.squares.not-three
+      needs: []
+      world: products
+      load: 2
+      belief: A product of two sums of three squares is one.
+    form: choice
+    question: Which products show that sums of three squares cannot be multiplied?
+    many: true
+    options:
+    - $3 \cdot 5$
+    - $3 \cdot 13$
+    - $2 \cdot 14$
+    - $3 \cdot 3$
+    notes:
+    - ''
+    - ''
+    - ''
+    - $9 = 4 + 4 + 1$.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: $15$, $39$ and $28$ are not sums of three squares, but $3, 5, 13, 2$ and $14 = 9 + 4 + 1$ are. One such example is enough to exclude a
+      rule. $3 \cdot 3 = 9$ is a sum of three squares itself, so it does not exclude one.
+    lean:
+      status: open
+- name: line
+  title: Down the line
+  show: 2
+  place: before "Three parts make a theorem"
+  note: '*As new denominator one can take the old one times the square of the distance.* After cancelling it may be still smaller.'
+  items:
+  - id: dev.nt.squares.three.a-line-through-a-sphere/line-in-plane
+    marks:
+      purpose: follow-a-line
+      capability: apply
+      about:
+      - nt.counting-squares.fractions-to-integers
+      needs: []
+      world: a circle
+      load: 2
+      belief: The second point has integer coordinates at once.
+    form: numbers
+    question: $10 = \left(\frac{13}5\right)^2 + \left(\frac95\right)^2$. Draw the line through this point and the nearest point $(3, 2)$ with integer coordinates.
+    rows:
+    - the new denominator
+    - the first coordinate of the second point
+    - its second coordinate
+    answer:
+    - 1
+    - -3
+    - -1
+    explanation: '$x - y = \left(-\frac25, -\frac15\right)$, and the square of the distance is $\frac5{25} = \frac15$. So the new denominator is $5 \cdot
+      \frac15 = 1$. $y \cdot y - n = 13 - 10 = 3$, so $s'' = 3 : \frac15 = 15$. The point is $(3, 2) + 15 \cdot \left(-\frac25, -\frac15\right) = (-3, -1)$.'
+    lean:
+      status: open
+  - id: dev.nt.squares.three.a-line-through-a-sphere/why-three
+    marks:
+      purpose: why-only-three-coordinates
+      capability: explain
+      about:
+      - nt.counting-squares.fractions-to-integers
+      needs: []
+      world: dimensions
+      load: 2
+      belief: The line works only in dimensions up to three.
+    form: choice
+    question: The estimate for the distance to a nearest integer point shows that the denominator falls. Why does this estimate alone do it only for up to
+      three coordinates?
+    options:
+    - In four dimensions a point can have the distance $1$ from all nearest integer points.
+    - In four dimensions a line may miss the sphere.
+    - In four dimensions the second point need not have fractional coordinates.
+    - In four dimensions there is no nearest integer point.
+    notes:
+    - ''
+    - It goes through a point of the sphere, so it does not miss it.
+    - The quadratic equation has fractional coefficients there too.
+    - There is always one, perhaps several.
+    answer: 0
+    explanation: Four differences of $\frac12$ give $4 \cdot \frac14 = 1$. Then $t' = t$, and the estimate no longer says that the denominator falls. The
+      line itself still helps, if one chooses the integer point well.
+    lean:
+      status: open
+- name: three
+  title: Three squares
+  show: 2
+  place: before "Triangles"
+  note: '*Find fractions first.* The line does the rest.'
+  items:
+  - id: dev.nt.squares.three.a-line-through-a-sphere/count-odd
+    marks:
+      purpose: use-the-theorem
+      capability: apply
+      about:
+      - nt.quadratic.three-squares
+      needs: []
+      world: remainders
+      load: 2
+      belief: About half of all numbers need four squares.
+    form: numbers
+    question: How many of the numbers from $1$ to $64$ are not sums of three squares? Count them by the form.
+    rows:
+    - those of the form $8b + 7$
+    - those of the form $4(8b + 7)$
+    - those of the form $16(8b + 7)$
+    - all together
+    answer:
+    - 8
+    - 2
+    - 0
+    - 10
+    explanation: $7, 15, \dots, 63$ are eight numbers. $28$ and $60$ are two. $16 \cdot 7 = 112$ is too large. In the long run the share is $\frac18 + \frac1{32}
+      + \cdots = \frac16$. For each fixed $a$ the numbers $4^a(8b + 7)$ are one in $8 \cdot 4^a$, and no number has two such forms. Those with $a \ge A$ are all multiples of $4^A$,
+      so they are at most one in $4^A$, and for large $A$ this does not matter.
+    lean:
+      status: open
+  - id: dev.nt.squares.three.a-line-through-a-sphere/order-of-parts
+    marks:
+      purpose: assemble-the-proof
+      capability: explain
+      about:
+      - nt.quadratic.three-squares
+      needs: []
+      world: the proof
+      load: 3
+      belief: The line proves the theorem by itself.
+    form: fault
+    question: A proof that $n = 22$ is a sum of three squares of integers. Which is the first line whose reason is not enough?
+    lines:
+    - $22 = 8 \cdot 2 + 6$ is not of the form $4^a(8b + 7)$.
+    - So $22$ is a sum of three squares of fractions, by the line through the sphere.
+    - So there is one with the smallest common denominator $t$.
+    - If $t > 1$, the line through a nearest integer point gives a smaller denominator. So $t = 1$.
+    answer: 1
+    explanation: 'The line needs a fractional point to begin with. That there is one comes from the theorem of Hasse and Minkowski: a positive integer that is not
+      of the form $4^a(8b + 7)$ is a sum of three squares of fractions. The conclusion is true: $22 = 9 + 9 + 4$. But the reason given does not prove it.'
+    lean:
+      status: open

@@ -21,6 +21,28 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: The argument works over the field $k$, forms $k(t)$ and uses that nonzero elements have inverses when solving the equations.
+- atom: ring.multiple.derivative
+  capability: read
+  reason: It defines the formal derivatives of the polynomials $u,v,w$ and of $F(\gamma(t))$.
+- atom: ring.multiple.product
+  capability: apply
+  reason: The product rule supplies the formal differentiation of the products in $F(\gamma(t))$.
+- atom: ring.poly.degree
+  capability: read
+  reason: The proof takes $e$ as the greatest degree of $u,v,w$ and compares it with the degrees $2e-2$ and $(d-1)e$.
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: The degree bounds $2e-2$ for components such as $vw'-wv'$ and $(d-1)e$ for $\nabla F(\gamma)$ come from the degree rule for products.
+- atom: lin.wedge.eg-cross
+  capability: read
+  reason: The direction perpendicular to both $\gamma$ and $\gamma'$ is identified with their cross product $\gamma\times\gamma'$.
+- atom: lin.bases.dependent
+  capability: read
+  reason: The split between the cases $\gamma\times\gamma'=0$ and $\gamma\times\gamma'\ne0$ follows the distinction between linearly dependent and independent vectors over $k(t)$.
 proves: geo.plane-curves.no-parametrisation
 parts:
 - id: idea

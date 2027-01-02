@@ -25,6 +25,19 @@ references:
 - tech.exponent-map
 - x.grp.foundations.generated-subgroup.10
 - x.grp.foundations.subgroup-lattice.01
+requires:
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: apply
+  reason: Parts (a), (b) and (c) use generated subgroups by gcd and containment by divisibility in $\mathbb{Z}/90$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Part (b) counts one subgroup for each positive divisor of $90$.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: It identifies $\mathbb{Z}/90$ as a finite cyclic group so the cyclic subgroup theorems apply.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Part (c) tests when the subgroup of order $d < 90$ is maximal.
 annotations:
   technique_note:
   - '[[tech.exponent-map]]: subgroups of $\mathbb{Z}/90$ are handled as divisors of $90$.'

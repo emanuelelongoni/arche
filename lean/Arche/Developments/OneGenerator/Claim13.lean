@@ -22,7 +22,7 @@ theorem certificate :
     (∀ (R M : Type*) [Ring R] [AddCommGroup M] [Module R M], EveryGenerates R M →
       ∀ f : M →ₗ[R] M, f ≠ 0 → Function.Bijective f ∧
         ∃ g : M →ₗ[R] M, (∀ x, g (f x) = x) ∧ ∀ x, f (g x) = x) ∧
-    -- the `ℤ`-modules with this property are those isomorphic to `ℤ/p` for a prime number `p`
+    -- the `ℤ`-modules with more than one element that each `x ≠ 0` generates are those isomorphic to `ℤ/p` for a prime number `p`
     ∀ (A : Type*) [AddCommGroup A],
       EveryGenerates ℤ A ↔ ∃ p : ℕ, p.Prime ∧ Nonempty (A ≃+ ZMod p) := by
   refine ⟨fun R M _ _ _ h f hf => ?_, fun A _ => ⟨fun h => ?_, ?_⟩⟩

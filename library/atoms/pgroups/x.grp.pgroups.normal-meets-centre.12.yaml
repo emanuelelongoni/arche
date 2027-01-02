@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The question concerns a finite $p$-group and asks how large it can be under the stated condition.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $A$ of order $p^2$ is required to be normal in $G$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The condition on the group is written as $C_G(A)=A$, so the centraliser of the subgroup $A$ must be understood.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The quantity to be found is the largest possible order of the finite group $G$.

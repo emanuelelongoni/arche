@@ -15,3 +15,25 @@ source:
 references:
 - grp.homs.centre-characteristic
 - grp.homs.n-over-c
+requires:
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The opening list consisting of $e$, the eight $3$-cycles and the three double transpositions is the description of $A_4$ supplied by that theorem.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The images $(1\,2)(3\,4)\mapsto(2\,3)(1\,4)$ and the other two follow because conjugation by $(1\,2\,3)$ relabels the entries of a cycle.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange is used to rule out a subgroup of order $4$ containing an element of order $3$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Checking that none of the three subgroups of order $2$ of $V$ is normal in $A_4$ uses the conjugation criterion for normality.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: The conclusion that $V$ is characteristic is drawn from part 2 of this theorem, using that $V$ is the only subgroup of order $4$.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: With $V$ normal in $A_4$, the N/C theorem embeds $A_4/C_{A_4}(V)$ in $\operatorname{Aut}(V)$, and since $C_{A_4}(V)=V$ this is an embedding of $A_4/V$ as a subgroup of order $3$.
+- atom: grp.zoo.v4-automorphisms
+  capability: apply
+  reason: The identification $\operatorname{Aut}(V)\cong S_3$ supplies the target in which $A_4/V$ embeds as its subgroup of order $3$.

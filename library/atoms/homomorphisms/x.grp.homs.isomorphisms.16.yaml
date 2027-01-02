@@ -22,3 +22,19 @@ task:
   form: explore
 references:
 - grp.products.direct-product
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: It supplies the componentwise product by which $G_1=C_4\times C_4$ and $G_2=Q_8\times C_2$ are defined.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The group $Q_8$ occurring in $G_2=Q_8\times C_2$ must be known before orders are counted.
+- atom: grp.zoo.cn
+  capability: read
+  reason: It provides the cyclic groups $C_2,C_4$ and the arithmetic modulo $4$ used in $G_3$ and in the two products.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (a) and (b) count elements of each order, and part (c) compares these counts.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (b) asks which of the three groups are isomorphic, so isomorphism must be understood.

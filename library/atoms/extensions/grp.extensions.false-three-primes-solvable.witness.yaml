@@ -16,3 +16,13 @@ references:
 - grp.solvable.false-three-primes-always-solvable
 - grp.solvable.smallest-nonsolvable-group
 - grp.solvable.sn-not-solvable
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The counterexample is the alternating group $A_5$ of order $60$, so the group of even permutations must be understood.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The text observes that $A_5$ is equal to its own derived subgroup on the way to showing that it is not solvable.
+- atom: grp.solvable.sn-not-solvable
+  capability: apply
+  reason: For $A_5$, the theorem that alternating groups of degree at least five are not solvable supplies non-solvability.

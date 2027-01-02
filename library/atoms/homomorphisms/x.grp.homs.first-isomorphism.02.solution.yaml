@@ -40,6 +40,22 @@ references:
 - grp.products.diagonal-subgroup
 - tech.identify-a-quotient-by-a-surjection
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It identifies each quotient by a kernel with its image, which is the isomorphism written in each part.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It supplies the definitions by which $3x\equiv0\pmod{12}$ and the other calculations give the kernel and image.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: It supplies the equality and arithmetic of residue classes modulo 4, 6 and 12 used in the congruence calculations and in counting the pairs.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: It makes the quotient in (a) cyclic of order $4$ and supports the identification with its image.
+- atom: grp.products.direct-product
+  capability: read
+  reason: It gives componentwise equality and multiplication in $\mathbb{Z}/4\mathbb{Z}\times\mathbb{Z}/6\mathbb{Z}$ and $\mathbb{Z}/4\mathbb{Z}\times\mathbb{Z}/4\mathbb{Z}$.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]] in (b), where the kernel of a map into a product is the

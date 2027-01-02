@@ -6,6 +6,8 @@ commission: maps in docs/proposals/levels/designs/coset-actions.yaml
 purpose: >-
   For a reader who knows that transitive actions are actions on cosets: how all equivariant maps out of a coset space
   are found by looking for fixed points, and what the symmetries of an action are.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.coset-action, capability: apply}
   - {atom: grp.actions.equivariant-map, capability: apply}
@@ -77,6 +79,8 @@ The stabiliser of $aK$ is $aKa^{-1}$. So $H$ must be contained in $aKa^{-1}$. Th
 So there is an equivariant map from $G/H$ to $G/K$ exactly when $H$ is contained in a conjugate of $K$, and the maps are $gH \mapsto gaK$ with $a^{-1}Ha \subseteq K$.
 
 ::drills from-coset-to-coset
+
+::live grp-actions/own-cosets show=maps
 
 What if we begin at another coset $bH$? Its stabiliser is $bHb^{-1}$, so its image must be a point that $bHb^{-1}$ leaves in its place. This gives the same maps. We only read them at $bH$ instead of $H$, where $f(bH) = b \cdot f(H)$.
 
@@ -151,6 +155,8 @@ The quotient $N_G(H)/H$ is a group because $H$ is normal in its normaliser. Here
 For the square, $H$ consists of $e$ and [the reflection $t$][^normaliser]. Since $t$ is the only element of $H$ besides $e$, the normaliser consists of the symmetries that commute with $t$. These are $e$, $t$, the other reflection in a diagonal, and the half turn. So $N_G(H)/H$ has two elements. They act as the two permutations that we found at the beginning.
 
 ::drills symmetries
+
+::live grp-actions/own-cosets show=selves
 
 [^normaliser]: ![normaliser]
   The lines of the two reflections in the normaliser of $\lbrace e, t \rbrace$. The half turn is the product of the two reflections. It carries each corner to the opposite one.

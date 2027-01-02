@@ -18,6 +18,16 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: logic.interactive.counting
+  capability: read
+  reason: Part (c) takes the polynomial constructed there for the clauses '$a$ or $b$' and 'not $a$, or $c$', so its form must be known before $f$ can be calculated.
+- atom: logic.complexity.machine
+  capability: read
+  reason: Part (d) asks what would follow for $\mathbf P$ and $\mathbf{NP}$, so the class of problems decidable in polynomial time is needed.
+- atom: logic.complexity.np
+  capability: read
+  reason: Part (d) also asks what would follow for $\mathbf{NP}$, whose definition is in terms of short certificates checked quickly.
 exercises:
 - atom: logic.interactive.counting
   capability: apply

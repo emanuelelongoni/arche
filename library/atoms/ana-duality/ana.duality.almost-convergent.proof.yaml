@@ -1,0 +1,67 @@
+id: ana.duality.almost-convergent.proof
+kind: proof
+cluster: ana-duality
+status: draft
+title: The Banach limits are the functions below one bound
+gist: A linear function is a Banach limit exactly if it never exceeds the largest long average.
+body: |-
+  *The idea*
+
+  A Banach limit does not change if a sequence is replaced by its moving average over $n$ terms. So it lies below the largest of these averages. This bound is sublinear, and [[ana.duality.freedom]] knows all values of the linear functions below it.
+
+  *The argument*
+
+  Let $s_n(x)=\sup_m(x_m+\cdots+x_{m+n-1})$, and let $Sx=(x_2,x_3,\ldots)$.
+
+  *Step 1.* The limit $p(x)=\lim\frac{s_n(x)}n$ exists, and $p$ is sublinear. We have $s_{n+k}\le s_n+s_k$ and $|s_n|\le n\|x\|_\infty$. Let $a=\inf_n\frac{s_n}n$, let $\varepsilon>0$, and choose $k$ with $\frac{s_k}k\le a+\varepsilon$. For $n=qk+r$ with $0\le r<k$ we get $s_n\le qs_k+r\|x\|_\infty$. So $a\le\frac{s_n}n\le a+2\varepsilon$ for all large $n$. From $s_n(x+y)\le s_n(x)+s_n(y)$ and $s_n(tx)=ts_n(x)$ for $t\ge0$ the same follows for $p$.
+
+  *Step 2.* Every Banach limit $L$ satisfies $L\le p$. The sequence $y=\frac1n(x+Sx+\cdots+S^{n-1}x)$ has $L(y)=L(x)$, and all its terms are at most $\frac{s_n(x)}n$. So $L(x)\le\frac{s_n(x)}n$ for every $n$.
+
+  *Step 3.* Every linear $L\le p$ is a Banach limit. If all $x_n\ge0$, then $-L(x)=L(-x)\le p(-x)\le0$. For the constant sequence $1$ we have $L(1)\le1$ and $-L(1)\le p(-1)=-1$. For $z=x-Sx$ the sums telescope: $z_m+\cdots+z_{m+n-1}=x_m-x_{m+n}$. So $p(z)\le\lim\frac{2\|x\|_\infty}n=0$, and in the same way $p(-z)\le0$. So $L(z)=0$.
+
+  *Step 4.* Both claims hold. By part (c) of [[ana.duality.freedom]] the values at $x$ of the linear $L\le p$ fill $[-p(-x),p(x)]$. Here $-p(-x)$ is the limit of the smallest averages, $\lim_n\inf_m\frac1n(x_m+\cdots+x_{m+n-1})$. Both ends are $s$ if and only if the largest and the smallest average over $n$ terms tend to $s$, and this says that the averages tend to $s$ uniformly in $m$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+proves: ana.duality.almost-convergent
+requires:
+- atom: ana.duality.freedom
+  capability: apply
+  reason: Find all values of the linear functions below p.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The bound
+  output: The limit exists, and p is sublinear.
+- id: s2
+  title: Banach limits lie below it
+  output: L ≤ p for every Banach limit L.
+  after:
+  - s1
+- id: s3
+  title: And nothing else does
+  output: Every linear L ≤ p is a Banach limit.
+  after:
+  - s1
+- id: s4
+  title: The values
+  output: Both claims hold.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $x$ is bounded.
+  used_in:
+  - s1
+  - s3
+techniques:
+- atom: tech.telescope
+  citation: The sum of $n$ terms of $x-Sx$ is $x_m-x_{m+n}$, and divided by $n$ it disappears.
+  distance: 1
+  span:
+  - s3

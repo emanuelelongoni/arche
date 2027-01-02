@@ -12,3 +12,13 @@ source:
   last: 181
 references:
 - x.grp.solvable.schur-zassenhaus.09
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The theorem says that the property of being a Hall $\pi$-subgroup passes to $H \cap M$ and to $HM/M$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The second claim is about the subgroup $HM/M$ of the quotient group $G/M$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: read
+  reason: The product $HM$ is a subgroup containing $M$ because $M$ is normal, which is what makes $HM/M$ meaningful.

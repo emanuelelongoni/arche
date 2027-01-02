@@ -23,6 +23,13 @@ references:
 - grp.permutations.sign
 - grp.zoo.dn-normal-form
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: This theorem gives the normal forms and multiplication rule, producing $\rho\sigma = \sigma\rho^{-1}$ and putting $\sigma^a\rho^k \cdot \sigma^b\rho^l \cdot \sigma^c\rho^m$ into the form $\sigma^{a+b+c}\rho^{t}$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The formula for the order of $\rho^2$ gives $n/\gcd(2,n)$, which is $n/2$ for even $n$.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]] for (a), (c) and (e).'

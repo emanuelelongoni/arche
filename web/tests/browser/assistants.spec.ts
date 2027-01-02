@@ -112,6 +112,13 @@ test("an assistant sees its own reader, all their answers, and no longer once th
   };
   await log("user-studies", "grp.cosets.lagrange/below-six");
   await log("user-neighbour", "grp.cosets.lagrange/not-theirs");
+  // Many pages with nothing but highlights take no place from what the reader wrote, and are not named.
+  const page_ = async (n: number, thing: object) => {
+    const paper = { v: 2, id: `page:/p${n}`, title: `Page number ${n}`, strokes: [], things: [{ id: "t", at: "", x: 0, y: 0, source: "", hand: null, ...thing }], made: at, changed: at };
+    await sql("insert into study_papers (reader, id, version, size, body) values ('user-studies', $1, $2, 100, $3)", [paper.id, 1000 + n, JSON.stringify(paper)]);
+  };
+  await page_(0, { type: "text", source: "a note from before" });
+  for (let n = 1; n <= 41; n++) await page_(n, { type: "mark", ink: "canopy", anchor: { kind: "Words", quote: "marked", before: "", after: "", way: "body", heading: null } });
   await sql("insert into study_reviews (reader, exercise, source, remarks, outcome, disputed) values ('user-studies', 'grp.cosets.lagrange/below-six', 'x', $1, 'gap', false), ('user-studies', 'grp.cosets.lagrange/below-six', 'x', $2, 'error', true)", [
     JSON.stringify([{ kind: "gap", quote: "so it is cyclic", text: "Why?" }]),
     JSON.stringify([{ kind: "error", quote: "", text: "a disputed remark" }]),
@@ -123,7 +130,8 @@ test("an assistant sees its own reader, all their answers, and no longer once th
   const told = await a.ask();
   expect(told).toContain("grp.cosets.lagrange/below-six");
   expect(told).toContain("so it is cyclic");
-  expect(told).not.toMatch(/not-theirs|disputed remark|example\.org|user-/);
+  expect(told).toContain("a note from before");
+  expect(told).not.toMatch(/Page number [1-9]|not-theirs|disputed remark|example\.org|user-/);
   expect(told).toMatch(/They last answered an exercise at 20/);
 
   await page.goto("/account");

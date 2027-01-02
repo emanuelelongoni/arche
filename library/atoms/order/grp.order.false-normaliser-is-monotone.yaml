@@ -11,3 +11,10 @@ source:
   first: 483
   last: 491
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The map in the claim sends $H$ to $N_G(H)$, so the reader needs the definition of the normaliser of a subgroup.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The claim is that this map is order-preserving on subgroups, so the reader needs the definition of an order-preserving map.

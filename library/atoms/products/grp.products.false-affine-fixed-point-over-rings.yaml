@@ -12,3 +12,10 @@ source:
   last: 664
 references:
 - grp.products.affine-group-classes
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The false statement quantifies over maps whose coefficient $a$ is a unit modulo $n$, so the definition of a unit modulo $n$ is used.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The claim speaks of exactly one fixed point of the map $x \mapsto ax + b$, so the notion of a point left in place by a map is needed.

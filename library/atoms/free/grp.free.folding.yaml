@@ -23,6 +23,22 @@ references:
 - grp.free.basis-from-spanning-tree
 - grp.free.false-unreduced-generators-fold-to-the-core
 - grp.free.hopfian
+requires:
+- atom: grp.free.labelled-graph
+  capability: read
+  reason: The wedge and its folds are $X$-graphs, and the claims concern folded graphs and the subgroup $L(W,v_0)$ of a based graph.
+- atom: grp.free.core-graph
+  capability: state
+  reason: Statement 3 says that the folded graph $\Delta$ obtained from the wedge is isomorphic to $\mathrm{Core}(H)$.
+- atom: grp.free.basis-from-spanning-tree
+  capability: apply
+  reason: It supplies the free basis of $H$ and the rank $\lvert E\rvert-\lvert V\rvert+1$ read off from a spanning tree of $\Delta$.
+- atom: grp.free.rank
+  capability: read
+  reason: Statement 4 gives the rank $r$ of $H$ and compares it with the number $m$ of generating words.
+- atom: grp.cosets.index
+  capability: read
+  reason: Statement 4 decides from $\Delta$ whether $[F(X):H]$ is finite and computes it as $\lvert V\rvert$.
 relations:
 - relation: uses
   target: grp.free.folded-graph-embeds

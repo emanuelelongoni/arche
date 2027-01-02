@@ -25,3 +25,25 @@ references:
 - grp.series.jordan-holder
 - grp.series.schreier-refinement
 - tech.restrict-and-project-a-series
+requires:
+- atom: grp.order.modular-chain-lengths.proof-induct-across-a-diamond
+  capability: read
+  reason: The diamond side uses the diamond isomorphism twice and proves statement 1 only.
+- atom: grp.order.modular-chain-lengths.proof-push-the-chain-above-the-first-cover
+  capability: read
+  reason: The chain-pushing side uses cancellation and proves the stronger statement 2.
+- atom: grp.order.modular-chain-lengths
+  capability: read
+  reason: The comparison distinguishes statements 1 and 2 of the theorem on maximal chains in a modular lattice.
+- atom: grp.order.diamond-isomorphism
+  capability: read
+  reason: The two applications of the diamond isomorphism in the first proof must be understood to follow the contrast.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: Both proofs work in a modular lattice and the comparison uses joins and intervals there.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The proofs use covers, and the comparison says that the join of $x_1$ and $y_1$ covers both of them.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The comparison speaks of finite and infinite maximal chains and their lengths.

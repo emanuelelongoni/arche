@@ -31,3 +31,16 @@ source:
   last: 401
 references:
 - grp.order.false-bounded-pairs-have-suprema
+requires:
+- atom: grp.foundations.meet-and-join
+  capability: read
+  reason: The calculations of joins and meets in $P_1,\dots,P_4$ use the definitions of least upper and greatest lower bound.
+- atom: grp.foundations.lattice
+  capability: read
+  reason: It supplies the criterion that every pair has a join and a meet, which $P_2$ and $P_3$ fail and $P_1$ satisfies.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: It explains why $P_1$ is a lattice although the join of $2$ and $3$ in $D(12)$ is $6$, which is not in $P_1$, so $P_1$ is not a sublattice.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: read
+  reason: It supplies the divisor order $D(12)$, in which the join of $2$ and $3$ is their least common multiple $6$.

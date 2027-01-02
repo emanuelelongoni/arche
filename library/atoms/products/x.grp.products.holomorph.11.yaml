@@ -19,3 +19,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The argument concerns a permutation $\sigma \in \mathrm{Sym}(G)$ of the underlying set of $G$.
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The symbols $\lambda(g)$ denote the left translations of $G$, and $L=\lambda(G)$ is their group.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Step 5 makes a claim about the centraliser of $L$ in $\mathrm{Sym}(G)$.

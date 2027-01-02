@@ -17,6 +17,13 @@ references:
 - grp.products.semidirect-cyclic-acting-group
 - grp.products.semidirect-isomorphism-criterion
 - grp.zoo.f20-not-dicyclic
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Multiplication by $2$ and by $4$ are automorphisms of $C_5$ because they are coprime to $5$, which is what this theorem specifies.
+- atom: grp.zoo.f20-not-dicyclic
+  capability: apply
+  reason: This theorem identifies the two resulting groups as $F_{20}$ and $\mathrm{Dic}_5$ and distinguishes them by centres of orders $1$ and $2$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B4.lean
   declaration: Arche.Lessons.Sol.L8.B4.two_semidirect

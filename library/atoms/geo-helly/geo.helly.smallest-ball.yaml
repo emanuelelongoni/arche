@@ -17,6 +17,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.contract.compact
+  capability: read
+  reason: The set $S\subseteq\mathbb R^n$ is assumed compact, and that entry supplies compactness for metric spaces.
+- atom: geo.motions.space
+  capability: read
+  reason: The points, centre, radius and distances in $\mathbb R^n$ are Euclidean notions from that entry.
+- atom: top.baire.closed
+  capability: read
+  reason: The closed balls that contain $S$ require the notion of a closed ball recorded there.
+- atom: geo.between.hull
+  capability: read
+  reason: The set $T$ and its $\operatorname{conv}T$ are governed by the convex hull defined there.
 relations:
 - relation: illuminates
   target: geo.convex.caratheodory

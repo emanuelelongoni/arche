@@ -24,3 +24,22 @@ references:
 - grp.cosets.dedekind-group
 - x.grp.actions.orbit-stabiliser.15
 - x.grp.actions.transitive-and-regular.14
+requires:
+- atom: grp.actions.abelian-faithful-transitive-is-regular.proof-commute-and-move
+  capability: recognise
+  reason: This is the proof written out through the computation $g \cdot (h \cdot x) = h \cdot ((h^{-1} g h) \cdot x)$.
+- atom: grp.actions.abelian-faithful-transitive-is-regular.proof-stabiliser-equals-kernel
+  capability: recognise
+  reason: This is the kernel proof, which uses only that $G_x$ is normal and computes $G_{h \cdot x} = h G_x h^{-1}$.
+- atom: grp.actions.abelian-faithful-transitive-is-regular
+  capability: state
+  reason: The comparison is between proofs that a faithful transitive action of an abelian group is regular.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The normality of the stabiliser and the conjugation formula for stabilisers are central to the comparison.
+- atom: grp.actions.kernel-of-transitive-action
+  capability: apply
+  reason: The kernel proof uses that whenever a stabiliser of a transitive action is normal it is the kernel.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: The conclusion being compared is that the faithful transitive action is regular.

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-photograph-keeps" of the inquiry "projective" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.infinity.cross-ratio.the-car/checks/
 mathematics: dev.geo.infinity.cross-ratio.the-car/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -84,6 +86,8 @@ Let two hyperplanes of a projective space be given, and a point $z$ that lies on
 
 ::drills formula
 
+::live geo-infinity/road
+
 ## When are ratios kept?
 
 Some photographs do keep ratios. In our formula $x$ is a multiple of $s$ exactly when $\gamma = 0$, that is, when $v$ is a multiple of $w$. Then the road is parallel to its picture, and the point at infinity of the road stays at infinity. This is the general rule.
@@ -133,6 +137,8 @@ $$\frac{40 - 0}{15 - 0} \cdot \frac{15 - 60}{40 - 60} = \frac{40}{15} \cdot \fra
 This is the sixth post, as before. *On a line in a photograph you may measure with any unit and from any place, if you measure four points.*
 
 ::drills cross
+
+::live geo-infinity/road show=ruler
 
 ## With a ruler and nothing else
 

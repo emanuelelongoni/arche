@@ -22,11 +22,11 @@ function Alive({ tell }: { tell: (yes: true) => void }) {
 }
 
 /** What the reader takes in hand, as wide as the text and its margin. */
-function Plate({ name, state }: { name: string; state: Record<string, unknown> }) {
+function Plate({ name, said, state }: { name: string; said?: string; state: Record<string, unknown> }) {
   const [alive, tell] = useState(false);
   const Hand = hand(name);
   return (
-    <div className="plate" data-study="" data-waits={alive ? undefined : ""}>
+    <div className="plate" data-said={said || undefined} data-study="" data-waits={alive ? undefined : ""}>
       <Suspense>
         <Hand {...state} />
         <Alive tell={tell} />
@@ -35,9 +35,9 @@ function Plate({ name, state }: { name: string; state: Record<string, unknown> }
   );
 }
 
-/** A live object in a reading. What the reader does with it there is not kept. */
-export function Live({ name, state }: { name: string; state: Record<string, unknown> }) {
-  if (name.includes("/")) return <Plate name={name} state={state} />;
+/** A live object in a reading. What the reader does with it there is not kept. `said`: what its words say of its colours (lib/said.ts). */
+export function Live({ name, said, state }: { name: string; said?: string; state: Record<string, unknown> }) {
+  if (name.includes("/")) return <Plate name={name} said={said} state={state} />;
   const o = OBJECTS[name];
   return <div className="live">{o.show({ ...(o.first as object), ...state }, () => {})}</div>;
 }

@@ -11,6 +11,13 @@ source:
   first: 436
   last: 444
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The claim concerns a finite solvable group, so the definition of solvability is needed.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The property says every proper subgroup is properly contained in its normaliser, so the normaliser definition is needed.
 relations:
 - relation: contrasts-with
   target: grp.nilpotent.normaliser-condition

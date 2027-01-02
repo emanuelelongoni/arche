@@ -29,6 +29,34 @@ references:
 - grp.sylow.simple-168-first-facts
 - tech.conjugate-by-relabelling
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.sylow.eg-gl3-f2
+  capability: apply
+  reason: The numbering $x_1+2x_2+4x_3$ and the action of $GL_3(\mathbb{F}_2)$ on the non-zero vectors are used to read off the permutations of $A$ and $B$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Computing $BAB^{-1}$ by applying $B$ to every entry of the cycle of $A$ is precisely the relabelling formula for conjugate permutations.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: The statement that $A^2$ sends each entry of the cycle of $A$ two places on is the formula for powers of a cycle.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The cycle types of $A$ and $B$ give their orders $7$ and $3$, which are used as coprime orders.
+- atom: grp.cosets.normalising-product
+  capability: apply
+  reason: Because $B$ normalises $\langle A\rangle$, the product $\langle A\rangle\langle B\rangle$ is a subgroup.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The groups $\langle A\rangle$ and $\langle B\rangle$, of coprime orders $7$ and $3$, meet only in the identity.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula then gives the stated order $21$ for the subgroup $\langle A\rangle\langle B\rangle$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Since the product is a subgroup containing $A$ and $B$, it equals the generated subgroup $\langle A,B\rangle$.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The equality $BAB^{-1}=A^2\ne A$ shows $A$ and $B$ do not commute, so $\langle A,B\rangle$ is not abelian.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]], [[tech.realise-inside-a-concrete-group]].'

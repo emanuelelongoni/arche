@@ -26,6 +26,25 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: lin.turn.fields
+  capability: read
+  reason: The proof works with complex numbers $a,b,z$ and their products and quotients.
+- atom: ana.near.norm
+  capability: read
+  reason: The distances $|z-a|$ and $|z-b|$ are measured by the complex modulus.
+- atom: ana.near.limits
+  capability: read
+  reason: The convergence claims $z_n\to a$, $z_n\to b$ and the assumed convergence in part (b) use limits of sequences.
+- atom: ana.near.sequences
+  capability: apply
+  reason: From $z_n\to z$ the proof passes to $\varphi(z_n)\to\varphi(z)$ and hence to $\varphi(z)=\varphi(z)^2$.
+- atom: ana.series.ratio-root
+  capability: apply
+  reason: Since $|\varphi(z_0)|<1$, the powers $|\varphi(z_0)|^{2^n}$ tend to $0$.
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: It supplies the complex notion of continuity used for the rational expression $\varphi$.
 proves: ana.complex-dynamics.newton
 parts:
 - id: idea

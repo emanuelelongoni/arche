@@ -18,3 +18,25 @@ source:
 references:
 - grp.foundations.algebraic-structure
 - grp.foundations.neutral-element-unique
+requires:
+- atom: grp.foundations.operation
+  capability: read
+  reason: It defines binary and nullary operations, which $a\ast b=a^2b$ and the constant $-17$ are.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The calculations $(a\ast b)\ast c=a^4b^2c$ and $a\ast(b\ast c)=a^2b^2c$ use the definition of associativity.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: The values $2\ast1=4$ and $1\ast2=2$ refute commutativity by its definition.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The tests $l\ast b=b$ and $1\ast r=r$ use the definitions of left and right neutral elements.
+- atom: grp.foundations.neutral-element-unique
+  capability: apply
+  reason: The proposition explains why a right neutral element would have to equal both left neutral elements $1$ and $-1$.
+- atom: grp.foundations.algebraic-structure
+  capability: read
+  reason: It defines algebraic structure and signature, under which $(\mathbb{Z}, \ast, -17)$ has one binary and one nullary operation.
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The claim that $(\mathbb{Z},\ast,-17)$ is not a monoid because $(-17)\ast1=289\ne1$ uses the definition of monoid.

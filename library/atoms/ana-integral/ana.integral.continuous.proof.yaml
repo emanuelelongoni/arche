@@ -3,16 +3,16 @@ kind: proof
 cluster: ana-integral
 status: draft
 title: Thin rectangles and stacked rectangles
-gist: For a continuous function all error rectangles are thin, and for a monotone one they can be stacked into a
-  single tower.
+gist: For a continuous function all error rectangles over short enough pieces are low, and for a nondecreasing one they can
+  be stacked into a single tower.
 body: |-
   *The idea*
 
-  The difference of the upper and the lower sum is the area of the rectangles that contain the graph. If $f$ is continuous, all these rectangles are low. If $f$ increases, the rectangles over pieces of equal length fit on top of each other without overlapping.
+  The difference of the upper and the lower sum is the area of the rectangles that contain the graph. If $f$ is continuous and the pieces are short enough, all these rectangles are low. If $f$ never decreases, the rectangles over pieces of equal length fit on top of each other without overlapping.
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Let $\varepsilon>0$. By [[ana.cont.uniform]] there is $\delta>0$ with $|f(x)-f(y)|<\frac\varepsilon{b-a}$ for $|x-y|<\delta$. Choose a partition with pieces shorter than $\delta$. The function is bounded, and on each piece $M_i-m_i\le\frac\varepsilon{b-a}$. So $U(f,P)-L(f,P)\le\varepsilon$.
+  *Step 1.* Part (a) holds. Let $\varepsilon>0$. By [[ana.cont.uniform]] there is $\delta>0$ with $|f(x)-f(y)|<\frac\varepsilon{2(b-a)}$ for $|x-y|<\delta$. Choose a partition with pieces shorter than $\delta$. On each piece $|f|$ is at most $\frac\varepsilon{2(b-a)}$ plus its value at the left end. There are finitely many pieces, so $f$ is bounded. And on each piece $M_i-m_i\le\frac\varepsilon{2(b-a)}$. So $U(f,P)-L(f,P)\le\frac\varepsilon2<\varepsilon$.
 
   *Step 2.* Part (b) holds. The values lie between $f(a)$ and $f(b)$. Divide $[a,b]$ into $n$ pieces of length $\frac{b-a}n$. On each piece $m_i=f(x_{i-1})$ and $M_i=f(x_i)$. So
   $$U(f,P)-L(f,P)=\frac{b-a}n\sum_{i=1}^n\bigl(f(x_i)-f(x_{i-1})\bigr)=\frac{b-a}n\bigl(f(b)-f(a)\bigr),$$
@@ -24,7 +24,7 @@ references: []
 proves: ana.integral.continuous
 techniques:
 - atom: tech.telescope
-  citation: For an increasing function on equal pieces, the error on each piece is a multiple of $f(x_i)-f(x_{i-1})$.
+  citation: For a nondecreasing function on equal pieces, the error on each piece is a multiple of $f(x_i)-f(x_{i-1})$.
     The sum of these differences is just $f(b)-f(a)$.
   distance: 1
   span:
@@ -44,16 +44,16 @@ steps:
   title: Continuous functions
 - id: s2
   output: Part (b) holds.
-  title: Monotone functions
+  title: Nondecreasing functions
 hypotheses:
 - hypothesis: $f$ is continuous, in part (a).
   used_in:
   - s1
-- hypothesis: $f$ is increasing, in part (b).
+- hypothesis: $f(x)\le f(y)$ for all $x\le y$, in part (b).
   used_in:
   - s2
 lean:
   path: lean/Arche/Lessons/RiemannIntegral/Classes.lean
   declaration: Arche.Lessons.RiemannIntegral.Classes.classes
-  scope: Uniform continuity controls the gap on a fine equal grid, and monotone endpoint bounds telescope on that
-    grid. The separate bridge theorem encloses the continuous interval integral between all Darboux sums.
+  scope: Uniform continuity controls the gap on a fine equal grid, and for f(x) ≤ f(y) whenever x ≤ y the endpoint bounds telescope on
+    that grid. The separate bridge theorem encloses the continuous interval integral between all Darboux sums.

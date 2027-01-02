@@ -34,6 +34,37 @@ references:
 - grp.linear.psl2-f5-is-a5
 - grp.zoo.s5-classes
 - tech.classify-matrices-by-canonical-form
+requires:
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: The isomorphism preserves orders, so the images of elements of order $2,3,4,5,6$ act with those same orders on the six points.
+- atom: grp.linear.psl2-f5-is-a5
+  capability: apply
+  reason: It identifies $A_5$ with $PSL_2(\mathbb{F}_5)$ under the isomorphisms $\rho$ and $\varphi$, so parity corresponds to membership in $PSL_2(\mathbb{F}_5)$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: Representing elements of $PGL_2(\mathbb{F}_5)$ by matrices $A$ modulo scalars underlies the determinant and $A^2$ arguments.
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: apply
+  reason: A nonidentity Möbius map fixes at most two points, and a transposition has no fixed point because the quadratic $x^2+\delta$ has no root.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Conjugate elements have the same cycle type, so checking one element of a class, such as one $4$-cycle, determines the whole class.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It restricts the possible cycle types on six points of the orders $2,3,4,5,6$ and yields $5\cdot1$, $3^2$, $4\cdot1^2$ and $6$.
+- atom: grp.permutations.even-and-odd
+  capability: apply
+  reason: Parity separates the double transpositions from the transpositions and shows that the order-$2$ double transpositions lie in $A_5$.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: The identity $A^2=\tau A-\delta I$ with $\tau=0$ produces the characteristic polynomial $x^2+\delta$ used for transpositions.
+- atom: x.grp.linear.exceptional-isomorphisms.08.solution
+  capability: apply
+  reason: Exercise 8 is quoted for the fact that an element of order $2$ of $PSL_2(\mathbb{F}_5)$ fixes two points, giving the type $2^2\cdot1^2$.
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: It provides the map $z\mapsto2z$, which fixes $\infty$ and $0$ and has order $4$.
 annotations:
   technique_note:
   - '[[tech.classify-matrices-by-canonical-form]] for the transpositions; otherwise the solution eliminates cycle

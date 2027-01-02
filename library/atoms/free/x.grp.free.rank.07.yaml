@@ -19,3 +19,10 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: It supplies the definitions of $F(a,b)$, $F(a,b,c)$ and a free basis used in the argument.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: It fixes what an isomorphism and its injectivity mean in the proposed proof.

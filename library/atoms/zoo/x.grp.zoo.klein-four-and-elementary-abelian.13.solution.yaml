@@ -19,6 +19,25 @@ references:
 - grp.sylow.sylow-of-sn
 - grp.zoo.s4
 - grp.zoo.v4-characterisation
+requires:
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The assertion that $(1\,2)$ and $(3\,4)$ commute because they are disjoint is the special case of this theorem on disjoint permutations.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The counting step's description of a copy of $V_4$ as the identity and three commuting elements of order $2$ uses the abelian exponent-$2$ multiplication of $V_4$.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: The displayed four-element set is recognised as a copy of $V_4$ because every element squares to $e$ and it has order $4$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Conjugating the displayed set by $(2\,3)$ produces $(1\,3)$ outside it, which shows it is not normal under the definition of a normal subgroup.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The set of the identity and the three double transpositions is used as the normal subgroup $K$, which that entry identifies as the normal four-group of $S_4$.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: The statement that the elements of order $2$ in $S_4$ are the six transpositions and the three double transpositions uses the cycle types and their orders.
 annotations:
   technique_note:
   - None from the registry. The count sorts the copies by whether they contain a transposition, and uses that conjugation

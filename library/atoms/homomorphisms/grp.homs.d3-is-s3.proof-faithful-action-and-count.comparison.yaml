@@ -25,3 +25,10 @@ source_proof_group:
 - grp.homs.d3-is-s3.proof-faithful-action-and-count
 references:
 - grp.zoo.dn
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The comparison uses the normal form and relation of $D_3$ taken from the definition of the dihedral groups.
+- atom: tech.inverse-is-a-power
+  capability: apply
+  reason: The alternative distinctness argument for the six products uses that in a finite group the inverse of an element is a positive power of it.

@@ -15,6 +15,28 @@ source:
   last: 165
 references:
 - grp.sylow.false-abelian-simple-in-alternating
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The theorem assumes a non-abelian simple group, so the definition of a simple group is needed.
+- atom: grp.cosets.index
+  capability: read
+  reason: Both parts speak of a subgroup of index $n>1$ and of the number of left cosets, so the definition of index is needed.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: Part 1 uses the action by left multiplication on the left cosets of $H$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Part 2 uses the action of $G$ by conjugation on its set of Sylow $p$-subgroups.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The conclusion places $G$ inside the alternating group $A_n$, whose definition is required.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The integer $n_p(G)$ in part 2 is the number of Sylow $p$-subgroups given by the counting theorem.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: The step from a faithful action to an isomorphism onto a subgroup of permutations uses the permutation representation homomorphism.
 relations:
 - relation: specialises
   target: grp.classification.simple-order-filters

@@ -14,6 +14,40 @@ refutes: grp.linear.false-iwasawa-without-primitive
 references:
 - grp.linear.normal-subgroups-of-primitive-groups
 - grp.linear.sl-perfect
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The witness takes $G = SL_2(\mathbb{F}_5)$ and uses its determinant-one matrices acting on vectors.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The action on the $24$ non-zero vectors is checked to be transitive.
+- atom: grp.actions.kernel-of-transitive-action
+  capability: read
+  reason: The proof that the action is faithful uses its kernel.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: 'The stabiliser of $e_1$ is computed as $A = \lbrace E_{12}(b) : b \in \mathbb{F}_5 \rbrace$.'
+- atom: grp.linear.transvection
+  capability: read
+  reason: The matrices $E_{12}(b)$ in the stabiliser are elementary transvections.
+- atom: grp.linear.transvections-conjugate
+  capability: apply
+  reason: It ensures that the conjugates of these elementary transvections account for all transvections used to generate the group.
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: The conjugates of $A$ generate $SL_2(\mathbb{F}_5)$ because transvections generate the special linear group.
+- atom: grp.linear.sl-perfect
+  capability: apply
+  reason: It gives that $SL_2(\mathbb{F}_5)$ is perfect because $\mathbb{F}_5$ has more than three elements.
+- atom: grp.linear.centre-of-gl
+  capability: read
+  reason: The scalar matrix $-I$ is central in $SL_2(\mathbb{F}_5)$, so $\lbrace I, -I \rbrace$ is normal.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The normal subgroup $\lbrace I, -I \rbrace$ of order $2$ is used to show that the group is not simple.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: A proper nontrivial normal subgroup shows that $SL_2(\mathbb{F}_5)$ is not simple.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B9.lean
   declaration: Arche.Lessons.Sol.L4.B9.iwasawaWithoutPrimitive

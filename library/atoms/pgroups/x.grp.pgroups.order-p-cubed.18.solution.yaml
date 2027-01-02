@@ -16,6 +16,13 @@ references:
 - grp.pgroups.abelian-order-p-cubed.proof-split-off-an-element-of-largest-order
 - grp.pgroups.dihedral-quaternion-semidihedral
 - grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The equation $b^2=a^k$ is used to say that $b^2$ lies in $\langle a\rangle$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The interpretation of $k \equiv 0$ or $2 \pmod 4$ as step 3 relies on the four powers in $\langle a\rangle$.
 annotations:
   technique_note:
   - None from the registry. The step computes one conjugate in two ways from the two facts given.

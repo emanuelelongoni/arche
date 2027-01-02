@@ -23,6 +23,22 @@ references:
 - grp.homs.first-isomorphism
 - grp.order.canonical-factorisation
 - tech.fibres-are-cosets
+requires:
+- atom: grp.order.canonical-factorisation
+  capability: apply
+  reason: The non-empty fibres are read as the classes of the kernel of $f$ and of $g$.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: Part (c) uses the additive group structure of $\mathbb{Z}/8$ to call $g$ a homomorphism.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The notion of homomorphism and its kernel $K$ is applied to $g$.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Each non-empty fibre is described as a coset of $K$ because $g(x)=y$ is equivalent to $x-a\in K$.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Every such coset has $|K|=2$ elements because all cosets have the size of $K$.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]].'

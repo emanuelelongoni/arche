@@ -19,3 +19,13 @@ source_proof_group:
 references:
 - grp.abelian.elementary-divisors
 - grp.abelian.number-of-abelian-groups
+requires:
+- atom: grp.abelian.order-p-squared.proof-two-subgroups-of-order-p
+  capability: reconstruct
+  reason: The comparison uses this elementary proof with Lagrange's theorem and the criterion for an internal direct product.
+- atom: grp.abelian.order-p-squared.proof-from-the-cyclic-decomposition
+  capability: reconstruct
+  reason: The comparison uses this proof's passage through the product theorem and the classification by partitions of $k$.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The comparison says the pattern uses the uniqueness of the elementary divisors to match decompositions of order $p^k$ with partitions of $k$.

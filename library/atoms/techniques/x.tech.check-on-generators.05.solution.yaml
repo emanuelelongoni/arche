@@ -24,6 +24,19 @@ techniques:
 references:
 - grp.free.sanov-subgroup
 - tech.check-on-generators
+requires:
+- atom: grp.linear.sl2-over-the-integers
+  capability: read
+  reason: It provides the group $SL_2(Z)$ and its matrix multiplication and inverses used to test membership in $\Gamma$.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: Part 1 gives $E_{12}(1)^3=E_{12}(3)$, the identity used in the product that yields $Q$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The checks that $\Gamma$ contains $I$, is closed under products and contains inverses show that $\Gamma$ is a subgroup.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Because $\Gamma$ is a subgroup containing both generators, it contains the subgroup $H$ that they generate.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]] for $P$ and $R$; for $Q$, none from the registry: a product of generators

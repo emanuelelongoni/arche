@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: All four items ask whether a subgroup is characteristic, that is invariant under every automorphism of the ambient group.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Item (a) asks about every subgroup of an abelian group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Item (b) asks about every subgroup of a cyclic group, finite or infinite.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Item (d) asks about the product $HK$ of two characteristic subgroups.

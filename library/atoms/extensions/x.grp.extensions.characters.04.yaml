@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.extensions.permutation-character
+  capability: read
+  reason: The question is about a permutation character, so the reader needs its definition and its interpretation through fixed points.
+- atom: grp.extensions.character
+  capability: read
+  reason: The inner products $\langle \pi,1_G\rangle$ and $\langle \pi,\pi\rangle$ require the definition of the inner product of characters.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The phrase the five classes of $S_4$ requires the notion of conjugacy classes.

@@ -24,6 +24,31 @@ references:
 - grp.abelian.quotient-from-the-diagonal
 - grp.abelian.smith-normal-form-unique
 - tech.diagonalise-the-relation-matrix
+requires:
+- atom: grp.abelian.smith-normal-form-unique
+  capability: apply
+  reason: In (a) it gives $d_1 = \Delta_1 = 1$ for the row.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: It gives $C_1 \times \mathbb{Z} \cong \mathbb{Z}$ in (a) and $C_2 \times \mathbb{Z}^2$ in (c).
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The implication from $5x = 3y$ and $\gcd(3, 5) = 1$ to $3 \mid x$ uses Euclid's lemma.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The map $(x, y) \mapsto 5x - 3y$ from $\mathbb{Z}^2$ onto $\mathbb{Z}$ has kernel $\langle (3, 5) \rangle$, so this theorem identifies the quotient with $\mathbb{Z}$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The orders of $(1, 0)$, $(-1, 1)$ and $(0, 1)$ in $\mathbb{Z} \times C_2$ are read from their coordinates by this theorem.
+- atom: grp.abelian.bases-and-unimodular-matrices
+  capability: apply
+  reason: The determinant-one matrix with rows $(1, 2, 3), e_2, e_3$ shows these form a basis of $\mathbb{Z}^3$ by this criterion.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: In (b), failing closure under addition is used to show that the set is not a subgroup.
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: It defines torsion-freeness in (a) and the torsion subgroup formed by the elements of finite order in (c).
 annotations:
   technique_note:
   - '[[tech.diagonalise-the-relation-matrix]] in (a) and (c); in (b) none from the registry: a witness found by

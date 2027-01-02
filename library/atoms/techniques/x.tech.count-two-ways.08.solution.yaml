@@ -28,6 +28,28 @@ references:
 - grp.pgroups.centre-nontrivial
 - grp.zoo.c7-c3
 - tech.orbit-sizes-divide-the-order
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proof first reads that $Z(G)$ is either all of $G$ or a proper normal subgroup, and that $Z(G)=G$ would make $G$ abelian.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem makes the order of $Z(G)$ and every class size divide $21$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/Z(G)$ has order $[G:Z(G)]$, so when $|Z(G)|$ is $3$ or $7$ its order is the other prime.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: If $G/Z(G)$ had prime order, it would be cyclic and the theorem would force $G$ abelian.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: Once $Z(G)$ is trivial, the only element whose class has size $1$ is $e$.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: Every other class has size $[G:C_G(x)]$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The classes partition $G$, so their sizes satisfy $1+3a+7b=21$.
 annotations:
   technique_note:
   - '[[tech.orbit-sizes-divide-the-order]].'

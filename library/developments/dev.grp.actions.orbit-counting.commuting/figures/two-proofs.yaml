@@ -1,0 +1,30 @@
+# How the two proofs hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs that a finite group with k conjugacy classes has k times |G| commuting pairs, drawn as two stems on one ground. The left one adds up the marks of one class after another. The right one uses the theorem that the number of orbits is the average number of fixed points. Both stand on this: the group acts on itself by conjugation, and x fixes y exactly when the two commute.
+caption: 'The left proof does for the classes what the theorem on the average does for all orbits. The right one uses that theorem.'
+height: {wide: 488, narrow: 524}
+ground: {wide: 330, narrow: 350}
+rooms:
+  goal:
+    text: 'With $k$ classes there are<br>$k|G|$ commuting pairs'
+    wide: [50, 52, 50, 84]
+    narrow: [50, 52, 84, 88]
+    tone: goal
+  left:
+    text: '**Class by class**<br>$m$ elements with<br>$|G|/m$ marks each<br>make $|G|$ marks'
+    wide: [24, 224, 36, 132]
+    narrow: [23, 235, 43, 150]
+  right:
+    text: '**By the average**<br>$k$ orbits, so an<br>element fixes $k$<br>points on average'
+    wide: [76, 224, 36, 132]
+    narrow: [77, 235, 43, 150]
+  ground:
+    text: '$G$ moves its own elements by<br>conjugation. $x$ fixes $y$ exactly<br>when $x$ and $y$ commute'
+    wide: [50, 410, 56, 108]
+    narrow: [50, 438, 86, 124]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [ground, left, 14, -20]
+  - [ground, right, 14, 20]

@@ -1,0 +1,117 @@
+.lw {
+  display: block;
+  width: 100%;
+  margin: 8px auto;
+  overflow: visible;
+}
+.lw path {
+  fill: none;
+  stroke-linejoin: round;
+}
+.lw .g {
+  stroke: var(--rule-strong);
+  stroke-width: 1.2;
+}
+.lw .f {
+  stroke: var(--canopy);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+.lw .l {
+  stroke: var(--canopy);
+  stroke-width: 2.6;
+}
+.lw .o {
+  stroke: var(--other);
+  stroke-width: 2.6;
+}
+.lw path.sheet {
+  fill: var(--moss-soft);
+  stroke: var(--canopy);
+  stroke-width: 2.4;
+  fill-opacity: 0.85;
+}
+.lw path.shade {
+  fill: var(--ink-5);
+  fill-opacity: 0.35;
+  stroke: var(--ink-5);
+  stroke-width: 1;
+}
+.lw .a {
+  fill: var(--canopy);
+}
+.lw .b {
+  fill: var(--other);
+}
+.lw .n {
+  fill: var(--rule-strong);
+}
+.lw .r {
+  fill: var(--air);
+  stroke: var(--canopy);
+  stroke-width: 2.4;
+}
+.lw text {
+  font-size: 15px;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+.lw-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  align-items: center;
+  margin: 10px 0;
+}
+.lw-row > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lw-mat {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), 2.4em);
+  gap: 4px 0;
+  padding: 3px 5px;
+  text-align: center;
+  border: solid var(--ink-5);
+  border-width: 0 1.5px;
+  border-radius: 9px;
+}
+.lw-mat button {
+  min-height: 30px;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.lw-mat button[aria-pressed="true"],
+.lw-mat [data-on] {
+  background: var(--moss-soft);
+  border-radius: 7px;
+}
+.lw-cells rect {
+  fill: var(--air);
+  stroke: var(--rule-strong);
+}
+.lw-cells rect[data-p] {
+  fill: var(--canopy);
+}
+.lw-cells rect.at {
+  stroke: var(--other);
+  stroke-width: 4;
+}
+.lw [role="button"] {
+  cursor: pointer;
+}
+.lw [role="button"]:focus-visible {
+  outline: 2px solid var(--other);
+  outline-offset: 2px;
+}
+.duo__say .choose button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

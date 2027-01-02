@@ -22,6 +22,31 @@ solves: x.grp.extensions.transfer.01
 techniques: []
 references:
 - grp.extensions.derived-exponent-divides-index
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: The values $V(i)$ and $V(j)$ are computed from the defining factors using the transversal $1,j$.
+- atom: grp.extensions.transfer-homomorphism-and-transversal-independence
+  capability: apply
+  reason: The identities $V(k)=V(ij)=V(i)V(j)$ and $V(-g)=V(-1)V(g)$ use the multiplicativity of the transfer.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The factor calculations use $i\cdot j=k$, the factor $j\cdot(-i)$ and $i^2=-1$.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: The second transfer is into the centre, which the entry gives as $Z(Q_8)=\lbrace 1,-1\rbrace$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Since $H$ is abelian, the argument needs $H'=\{1\}$, so that the transfer takes values in $H$.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: The vanishing $H'=\{1\}$ follows because in an abelian group every commutator is trivial.
+- atom: grp.extensions.transfer-into-central-subgroup
+  capability: apply
+  reason: For the transfer into $Z(Q_8)$ of index $4$, the theorem gives $V(g)=g^4$ for every $g$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The image $\{1,-1\}$ and the kernel $\langle i\rangle$ are read off as the image and kernel of the transfer homomorphism.
 annotations:
   technique_note:
   - 'None from the registry. The statement names the transfer, so nothing has to be chosen: its values

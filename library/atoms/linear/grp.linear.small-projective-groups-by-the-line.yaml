@@ -15,6 +15,22 @@ source:
   first: 224
   last: 232
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The groups $PGL_2(\mathbb{F}_q)$ and $PSL_2(\mathbb{F}_q)$ in the three assertions are defined there.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The map $\varphi_q$ regards a Möbius map as a permutation of the $q+1$ points of $P^1(\mathbb{F}_q)$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The target and the symbols $S_3$ and $S_4$ are symmetric groups of permutations.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The phrases even permutations and the groups $A_4$ and $A_5$ refer to alternating groups.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: The equality $PSL_2(\mathbb{F}_4)=PGL_2(\mathbb{F}_4)$, the identification of $GL_2(\mathbb{F}_2)$, $SL_2(\mathbb{F}_2)$ and $PSL_2(\mathbb{F}_2)$, and the restriction from $SL_2(\mathbb{F}_4)$ use the theorem placing $PSL_n$ inside $PGL_n$.
 relations:
 - relation: uses
   target: grp.linear.kernel-on-lines

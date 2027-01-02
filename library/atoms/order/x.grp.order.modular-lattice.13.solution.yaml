@@ -24,6 +24,25 @@ references:
 - grp.order.m3-n5-criterion
 - grp.order.pentagon-criterion
 - x.grp.order.modular-lattice.05
+requires:
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: Statement 1 gives the two distributive laws (D) and (D$'$) used in the expansions of the first part.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The modular law (M) is what the identity reduces to under the assumption $x \le z$.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: The fact that an identity involving only meets and joins passes to every sublattice lets the argument reduce to excluding copies of $M_3$ and $N_5$.
+- atom: grp.order.m3-n5-criterion
+  capability: apply
+  reason: The criterion defines $M_3$ and, at the end, turns the absence of sublattices isomorphic to $M_3$ and $N_5$ into distributivity.
+- atom: grp.order.pentagon-criterion
+  capability: apply
+  reason: A modular lattice has no sublattice isomorphic to $N_5$, which excludes the pentagon.
+- atom: grp.order.lattice
+  capability: apply
+  reason: The laws of meet and join, such as absorption and $x \wedge y = x$ for $x \le y$, simplify both sides of the identity.
 annotations:
   technique_note:
   - None from the registry. The first part expands with (D) and its dual; the third part rules out the

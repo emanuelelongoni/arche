@@ -27,6 +27,31 @@ references:
 - grp.zoo.a5
 - grp.zoo.s3-subgroup-lattice
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The elements of order $2$ are the three transpositions and the elements of order $3$ are the two $3$-cycles, with products such as $(1\,2)(1\,3)=(1\,3\,2)$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The arguments use that $4$ does not divide $6$ and that the order of an image divides $3$ by Lagrange's theorem in $C_3$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotients $S_3/N$ in part (b) are read from the normal subgroups and have orders $6$, $2$ and $1$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Part (c) identifies the image of $f$ with $S_3/\ker f$ by the first isomorphism theorem.
+- atom: grp.homs.finite-order-of-image-element-divides
+  capability: apply
+  reason: The second route to part (c) uses that $f(t)$ has order dividing $2$ and also order dividing $3$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The classification of the elements according to order $2$ and order $3$ uses the definition of element order.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: apply
+  reason: The order $3$ of $C_3$, used when Lagrange's theorem is applied to its image, comes from the cyclic group of each order.
+- atom: grp.zoo.s3-subgroup-lattice.proof-what-two-elements-generate
+  capability: apply
+  reason: Its proof supplies the normal subgroups $1$, $A_3$, $S_3$, identifies $A_3$ as the subgroup of the two $3$-cycles, and proves that two different transpositions generate $S_3$.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]] in (b) and (c): a homomorphism''s kernel is one of $1$, $A_3$, $S_3$.'

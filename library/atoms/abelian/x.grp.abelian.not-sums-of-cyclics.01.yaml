@@ -19,3 +19,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The question writes subgroups such as $\langle \tfrac34,\tfrac56\rangle$ and asks for one rational that generates each of them.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The ambient group in the question is the additive group $\mathbb{Q}$.

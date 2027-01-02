@@ -23,6 +23,13 @@ references:
 - grp.zoo.s4-cycle-types
 - grp.zoo.s5-classes
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It gives that $\sigma^k=e$ exactly when the order of $\sigma$ divides $k$, which converts the four questions into selecting the listed orders.
+- atom: grp.zoo.s5-classes
+  capability: apply
+  reason: It supplies the counts $1,25,20,30,24,20$ of the elements of $S_5$ of orders $1,2,3,4,5,6$ that are added for the four powers.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

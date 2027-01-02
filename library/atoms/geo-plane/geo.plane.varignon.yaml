@@ -14,3 +14,13 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: geo.affine.average
+  capability: read
+  reason: The midpoints $m_1=\frac{a+b}2$, $m_2=\frac{b+c}2$, $m_3=\frac{c+d}2$ and $m_4=\frac{d+a}2$ are affine averages of the four points.
+- atom: geo.affine.flat
+  capability: read
+  reason: The statement concludes that $m_1m_2m_3m_4$ is a parallelogram whose sides are parallel to the diagonals $ac$ and $bd$.
+- atom: lin.volume.plane
+  capability: read
+  reason: The signed area of a quadrilateral is defined as $\frac12\det(c-a,d-b)$, and the comparison of signed areas uses this plane determinant.

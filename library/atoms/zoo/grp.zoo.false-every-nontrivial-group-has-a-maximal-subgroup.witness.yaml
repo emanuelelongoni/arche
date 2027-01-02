@@ -14,6 +14,10 @@ refutes: grp.zoo.false-every-nontrivial-group-has-a-maximal-subgroup
 references:
 - grp.zoo.pruefer-group-subgroups
 - grp.zoo.q-no-minimal-or-maximal-subgroup
+requires:
+- atom: grp.zoo.q-no-minimal-or-maximal-subgroup
+  capability: apply
+  reason: It states that $\mathbb{Q}$ has no maximal subgroup, so this non-trivial group refutes the claim.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B1.lean
   declaration: Arche.Lessons.Sol.L8.B1.no_maximal_subgroup

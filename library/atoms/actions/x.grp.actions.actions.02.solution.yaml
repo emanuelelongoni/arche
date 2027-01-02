@@ -28,6 +28,28 @@ references:
 - grp.homs.aut-of-cyclic
 - grp.permutations.order-from-cycle-type
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: x.grp.actions.actions.01
+  capability: apply
+  reason: The reduction to permutations whose sixth power is the identity and the faithfulness criterion are taken from the exercise on actions of a cyclic group.
+- atom: grp.actions.two-forms-agree
+  capability: apply
+  reason: An action of $C_6$ is treated as a homomorphism into the symmetric group on five points.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The condition that the sixth power is the identity is equivalent to the order of the permutation dividing $6$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order of a permutation is the least common multiple of its cycle lengths, which selects the admissible cycle types in five points.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: The permutations are sorted according to their disjoint cycle decomposition.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The quoted counts $\binom{5}{2}$ and $\binom{5}{3}$ choose the points moved by the cycles.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The table totals the separate cycle types and counts the ways to split four points into two pairs.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'

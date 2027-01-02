@@ -34,6 +34,25 @@ references:
 - grp.classification.order-8
 - grp.free.von-dyck
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.classification.order-6
+  capability: apply
+  reason: Since $ac=d$ and $ca=f$ differ, the group is non-abelian and thus $S_3$; the same theorem also supplies the relation used for $c$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The orders $1,2,3$ of elements and the relation $cac^{-1}=a^{-1}$ are the data of $S_3$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: From $cac^{-1}=a^{-1}$ the text obtains the rule $ca^k=a^{-k}c$ for all $k$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The six elements $a^ic^j$ are distinct because $a$ has order $3$ and $c\notin\langle a\rangle$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument that $a^2=b\ne e$ makes the order of $a$ equal to $3$ uses the definition of the order of an element.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The non-abelianness is detected by $ac=d$ and $ca=f$ being different.
 annotations:
   technique_note:
   - '[[tech.take-an-outside-element-and-find-its-relations]]: the whole table follows from the relations

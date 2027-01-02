@@ -16,6 +16,19 @@ source:
   last: 218
 references:
 - grp.pgroups.false-hamming-corrects-two-errors
+requires:
+- atom: grp.pgroups.linear-code
+  capability: read
+  reason: The code $H_r$, the syndrome map $s$ and the phrase linear code are those introduced in the definition of binary linear codes and the Hamming codes.
+- atom: grp.pgroups.block-code
+  capability: read
+  reason: The number $d(H_r)$ and the correction of a word differing in one letter use the notion of a block code with its distance.
+- atom: grp.zoo.binary-words-hamming-weight
+  capability: read
+  reason: The words of $\mathbb{F}_2^n$ and the statement that one letter is changed belong to the binary-word and Hamming-weight setup.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The syndrome map is asserted to be a surjective homomorphism and its kernel is named $H_r$.
 relations:
 - relation: uses
   target: grp.homs.first-isomorphism

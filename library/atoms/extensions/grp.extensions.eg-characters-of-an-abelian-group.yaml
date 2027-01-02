@@ -19,3 +19,25 @@ references:
 - grp.extensions.character-orthogonality
 - grp.extensions.irreducibles-of-abelian-groups
 - grp.extensions.linear-characters
+requires:
+- atom: grp.extensions.irreducibles-of-abelian-groups
+  capability: apply
+  reason: The example uses the theorem that every irreducible representation of the finite abelian group $A$ has dimension $1$.
+- atom: grp.extensions.linear-characters
+  capability: apply
+  reason: It uses the theorem identifying the characters of degree $1$ with homomorphisms from the abelian group.
+- atom: grp.abelian.character
+  capability: read
+  reason: The characters of $A$ are collected as the elements of the dual group $\widehat{A}$.
+- atom: grp.abelian.dual-group
+  capability: apply
+  reason: The statement that there are $|A|$ such characters comes from the duality theorem.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The example notes that every conjugacy class is a single element.
+- atom: grp.extensions.character-orthogonality
+  capability: apply
+  reason: The displayed sum $\sum_{x\in A}\chi(x)\overline{\psi(x)}$ is read as the orthogonality theorem's formula.
+- atom: grp.abelian.orthogonality-relations
+  capability: state
+  reason: The comparison identifies this sum with the first formula of relation 3 in the orthogonality relations for finite abelian groups.

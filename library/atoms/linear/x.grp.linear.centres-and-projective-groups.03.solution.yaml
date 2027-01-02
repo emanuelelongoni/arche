@@ -31,6 +31,37 @@ references:
 - grp.linear.psl-inside-pgl
 - tech.compare-sizes-to-force-equality
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: It gives the index $d = \gcd(n,q-1)$ of $\pi(SL_n(\mathbb{F}_q))$ in $PGL_n(\mathbb{F}_q)$, which yields the answers for (a), (b) and (d).
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: It supplies the order $d$ of the kernel of $SL_n(\mathbb{F}_q) \to PSL_n(\mathbb{F}_q)$ and the order of $Z(SL_2(\mathbb{F}_5))$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The definitions of $PGL_n$ and $PSL_n$ as quotient groups are needed to speak of the quotient map and to compare $SL_n(\mathbb{F}_q)$ with $PGL_n(\mathbb{F}_q)$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The quotient map used in (c) is a homomorphism onto, as stated for projections onto quotients.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Parts (c) and (e) pass from a trivial kernel to injectivity.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: The quoted common order $60$ of $SL_2(\mathbb{F}_4)$ and $PGL_2(\mathbb{F}_4)$ is obtained from the order formula for $SL_n(\mathbb{F}_q)$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: In (e), injectivity together with the common finite order $60$ is used to conclude that the map is a bijection.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: The conclusions of (c) and (e) say that an injective and onto homomorphism is an isomorphism.
+- atom: grp.linear.projective-groups-centreless
+  capability: apply
+  reason: Part (f) uses the triviality of $Z(PGL_2(\mathbb{F}_5))$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Part (f) compares the centres, using that an isomorphism carries the centre onto the centre.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]] in (e); [[tech.distinguish-by-an-invariant]] in (f).'

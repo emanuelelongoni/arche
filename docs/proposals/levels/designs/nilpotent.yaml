@@ -6,6 +6,7 @@ belongs: >-
   A reading belongs if it measures how far commutators reach, or compares a finite group with its nilpotent part. Properties of the groups with a power of a prime as their order, the layers as a Lie ring and the counting of conjugacy classes have inquiries of their own.
 readings:
   - id: what-two-central-series-count
+    exists: dev.grp.nilpotent.two-series.eight-lamps
     question: How many commutators can one nest before nothing is left?
     role: spine
     answer: >-
@@ -38,6 +39,7 @@ readings:
       The tick is the commutator with the turn of the circle, and this carries the page. It is said right after the lamps have gone dark. For $1,2,4,8,16$ lamps everything goes dark, and with one lamp on at the start it takes exactly that many ticks. For all other numbers one lit lamp never goes dark. The wrong turn is that each round loses something, so in a finite group it has to end. With three lamps the pattern with one light becomes one with two lights, and the three patterns with two lights follow each other for ever. In the same way $S_3$ stops at $A_3$. On the lamps the commutator with the turn, or with its inverse, is the linear map $T-1$, and modulo $2$ its eighth power is $T^8-1=0$. The pages before write $aba^{-1}b^{-1}$ for the commutator, the atoms here $a^{-1}b^{-1}ab$. No subgroup changes with it, and the page says so once. The picture has the circle of eight in nine rows, the last one dark. Close with $\texttt{x.grp.nilpotent.central-series.12}$.
 
   - id: what-commutators-commutators-obey
+    exists: dev.grp.nilpotent.depths.first-diagonal
     question: How fast do nested commutators sink?
     role: spine
     answer: >-
@@ -65,6 +67,7 @@ readings:
       With four rows two rounds in pairs always end in the identity, and one by one it takes three. With eight rows it is three rounds against seven, because the class of the group is $7$. Both times the depth has to reach the number of rows. In pairs it doubles in each round, and one by one it grows by one. This contrast carries the page. The wrong turn is to move brackets as in a product. For subgroups $[[H,K],L]$ and $[H,[K,L]]$ differ already in $S_3$. What is true is a law with three terms in a circle, and its proof writes three words whose neighbours cancel. The picture is a matrix in which the first diagonal that is not zero sinks by addition. Close with $\texttt{x.grp.nilpotent.commutator-calculus.17}$, which shows that the bound is reached for every $c$.
 
   - id: how-many-ways-can-finite
+    exists: dev.grp.nilpotent.finite.orders-that-multiply
     question: What do the orders of elements say about a finite group?
     role: spine
     answer: >-
@@ -94,6 +97,7 @@ readings:
       One count carries the page. Choose a Sylow subgroup for each prime and multiply one element from each. If orders multiply, all these products are different, so every element of the group is one of them, and then each Sylow subgroup contains all elements of its kind. The wrong turn is to look at one pair and to conclude that it commutes. In $C_3\times S_3$ there is a pair of orders $3$ and $2$ whose product has the order $6$ and which does not commute. The list of equivalent conditions is closed with short steps. The first page gives that a product of finitely many nilpotent groups is nilpotent. The page on Sylow normalisers gives that a Sylow subgroup is normal as soon as normalisers grow or maximal subgroups are normal. The picture is a box with one edge for each prime, and it is filled exactly once. Close with $\texttt{x.grp.nilpotent.finite-characterisation.16}$, a search among small groups which prepares the page on groups that are almost nilpotent. Its last part is proved, and its conjecture is left open here.
 
   - id: what-may-left-out-every
+    exists: dev.grp.nilpotent.frattini.three-eighths
     question: What may be left out of every generating set?
     role: spine
     answer: >-
@@ -125,6 +129,7 @@ readings:
       The chance is $\frac38$ in both groups, because both have the quotient $C_2\times C_2$ modulo the Frattini subgroup, and there six of the sixteen ordered pairs generate. This carries the page. The wrong turn is to think of bases, where a list from which nothing can be dropped always has the same length. In $\mathbb Z/30$ such lists have one, two or three elements. For infinite groups the first proof needs Zorn's lemma, and in $\mathbb Q$ every single element may be left out, though not all of them together. The picture shows $D_4$ as four cosets above $C_2\times C_2$, and the pairs that generate above are those over pairs that generate below. Close with $\texttt{x.grp.nilpotent.frattini-subgroup.13}$.
 
   - id: what-normal-nilpotent-subgroups-generate
+    exists: dev.grp.nilpotent.fitting.four-elements
     question: How large can a finite solvable group be over its largest nilpotent normal subgroup?
     role: spine
     answer: >-
@@ -157,6 +162,7 @@ readings:
       The action on $F$ by conjugation carries the page. The question what an element does to $V$, and what can be said about one that does nothing, comes after the reader has tried. The group of the opening has at most $24$ elements, and the closing problem $\texttt{x.grp.quiet.four-elements}$ finds that only $C_4$, $C_2\times C_2$, $A_4$ and $S_4$ are possible. The wrong turn is to forget the word solvable. In $A_5$ the largest nilpotent normal subgroup is trivial, everything commutes with it, and it says nothing about the group. A second one is to forget the word normal, since $S_3$ is generated by two nilpotent subgroups. The picture shows $S_4$ over $V$, with $S_3$ moving the three other elements. The older proof of Huppert's theorem, $\texttt{grp.solvable.huppert-converse.proof-act-on-the-minimal-normal-subgroup}$, can be read after this page, and one closing paragraph says how. It also needs that a finite group is nilpotent if its quotient by the Frattini subgroup is. In it the quotient by $F$ turns out to be commutative, because $F$ is all that acts trivially on lines.
 
   - id: what-group-almost-nilpotent-look
+    exists: dev.grp.nilpotent.test.two-elements
     question: Do two elements suffice to see that a finite group is not nilpotent?
     role: spine
     answer: >-
@@ -181,6 +187,7 @@ readings:
       In $S_3$ the machine stops exactly if $x$ is $e$ or a cycle of three letters, or if $y$ is $e$ or $x$. If $x$ is a transposition and $y$ a cycle of three letters, then $[y,x]=y^{-2}=y$, and nothing ever moves. If $y$ is another transposition, the first round gives such a cycle. The lamps of the first page are a machine of this kind, with the turn of the circle, or its inverse, as $x$. The proof of the test is short once the shape of the smallest groups that are not nilpotent is known, and this shape is the second result of the page. That such a group is solvable is stated, and only the idea of its proof is told. The wrong turn is that a group is nilpotent if all its proper subgroups are, and $S_3$ and $A_4$ refute it. That it suffices to look at all subgroups with two generators follows from the test in a line. For infinite groups the test fails. There is a group in which every element has a power of $2$ as its order and every two elements generate a finite group. There the machine always stops, and the group is not nilpotent. The picture shows the machine on $S_3$ as arrows, one drawing for each kind of $x$. Close with $\texttt{x.grp.quiet.games-without-end}$.
 
   - id: what-can-computed-by-hand
+    exists: dev.grp.nilpotent.heisenberg.ten-thousand
     question: How many steps does it take to reach a power of a commutator?
     role: spine
     answer: >-
@@ -208,6 +215,7 @@ readings:
       The walk carries the page. The factors $x$ and $y$ are steps in a grid, and the corner entry is the area that the walk goes round, counted with a sign. So $400$ factors are enough, and no fewer. The first wrong turn is to pay four factors for each unit, which costs $40\,000$. The second one is the hope that a walk which goes round twice encloses more, and the proof excludes it without any drawing. For most areas no rectangle fits, and a rectangle with a step in its border does it. The subgroup of the powers of $z$ is a straight line in itself, but from outside its points lie much closer together. The circle is the best curve in the plane, and on the grid nearly square rectangles take its place. The two theorems are only alike. Close with $\texttt{x.grp.quiet.dearer}$. The atom on the group writes its elements as $x^ay^bz^c$. This matrix has the corner entry $c+ab$, and the page says so in one line. The opening uses $xyx^{-1}y^{-1}$ and the atoms on class two $x^{-1}y^{-1}xy$, and in class two these are the same element. That commutators are a form on the quotient by the centre comes last, in a few lines, because the next page uses it.
 
   - id: what-more-than-half-forces
+    exists: dev.grp.nilpotent.commuting.more-than-half
     question: How close to commuting can a finite group come without commuting?
     role: spine
     answer: >-
@@ -233,6 +241,7 @@ readings:
       There is no group between $\frac{17}{32}$ and $\frac58$. The search of the opening is meant to come back empty, and the page asks why. The next values are $\frac{65}{128}$ and $\frac{257}{512}$. The counting is the page. An element outside the centre commutes with at most half of all elements, so the average leaves almost no room for elements that commute with only a third. The wrong turn is to think that such elements are rare but possible. A trick excludes them. One writes such an element as a product of two elements that each commute with half of the group, and nearly every element can be a factor. Then the element commutes with only a quarter of the group, and also with each of these factors, which are at least half of the group. After this every centraliser has index one or two, and there is only one commutator besides $e$. The index of the centre is found by splitting off two elements that do not commute. Direct products of two groups that do not commute multiply the shares, and $\frac58\cdot\frac58$ is below one half. A search by computer through all groups with at most $100$ elements finds only $1$, $\frac58$ and $\frac{17}{32}$ above one half. It stands before the proof, as the reason for a guess. The result is known, and the page names its sources. The picture has the tables of three groups with the commuting pairs in black, and beside them the line from $\frac12$ to $1$ with its points, which crowd towards $\frac12$. Close with $\texttt{x.grp.quiet.over-s3}$.
 
   - id: what-fixes-every-layer-chain
+    exists: dev.grp.nilpotent.chains.eight-runs
     question: What fixes every layer of a chain?
     role: tangent
     answer: >-

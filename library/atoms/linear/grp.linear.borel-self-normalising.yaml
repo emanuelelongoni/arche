@@ -14,6 +14,22 @@ source:
   last: 289
 references:
 - grp.sylow.sylow-subgroup
+requires:
+- atom: grp.linear.borel-subgroup
+  capability: read
+  reason: The symbols $U$, $B$, $V_k$ and the standard flag come from the Borel subgroup theorem, and the claims about their stabilisers and normalisers are read with them.
+- atom: grp.linear.complete-flag
+  capability: read
+  reason: Parts 1 and 3 speak of complete flags fixed by $U$ or by a Sylow $p$-subgroup.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part 3 asserts that over $\mathbb{F}_q$ the group $U$ is a Sylow $p$-subgroup with the defining maximal $p$-power order.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part 2 is the equality $N_G(U)=B$ together with $N_G(B)=B$.
+- atom: grp.linear.complete-flag-count-by-dimension
+  capability: read
+  reason: The count of complete flags in $\mathbb{F}_q^n$ identifies the product $\prod_{i=1}^{n}[i]_q$ as the number of complete flags to which Sylow subgroups are bijected.
 relations:
 - relation: specialises
   target: grp.sylow.normaliser-self-normalising

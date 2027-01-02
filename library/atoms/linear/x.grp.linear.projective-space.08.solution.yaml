@@ -22,6 +22,19 @@ references:
 - grp.linear.sl-two-transitive-on-points
 - tech.count-orbits-by-averaging
 - x.grp.linear.projective-line.09
+requires:
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: It converts the sums of $\mathrm{fix}(g)$ and $\mathrm{fix}(g)^2$ into the numbers of orbits on $X$ and on $X\times X$.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: The definition of $2$-transitivity is used to see that the pairs of distinct points form one orbit and that the action is transitive.
+- atom: grp.linear.sl-two-transitive-on-points
+  capability: apply
+  reason: Since $GL_3(\mathbb F_2)=SL_3(\mathbb F_2)$, it makes the action on the seven projective points $2$-transitive.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It evaluates $|GL_3(\mathbb F_2)|=(8-1)(8-2)(8-4)=168$, which is needed for the counts in (b).
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]], read backwards: the number of orbits is known and the sum of fixed points

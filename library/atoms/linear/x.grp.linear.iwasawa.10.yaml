@@ -16,3 +16,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The action is assumed to be faithful.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The action is assumed to be primitive.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The hypothesis and both conclusions involve the point stabiliser $G_x$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: One alternative concludes that $G$ is cyclic of prime order.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Both the second alternative and its conclusion use the derived subgroup $G'$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The second alternative speaks of normal subgroups and whether they contain $G'$.

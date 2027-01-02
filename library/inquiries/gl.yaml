@@ -1,0 +1,55 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: secret-mixing
+  title: Mixing letters
+  question: |-
+    An old way to hide a message: write the letters as numbers from $0$ to $25$, take them in pairs, and multiply each pair, as a column, by a secret $2 \times 2$ matrix modulo $26$. Whoever knows the matrix can undo this if it is invertible modulo $26$.
+
+    1. Choose a matrix and hide a sentence of your own. When is a matrix modulo $26$ invertible? How many keys are there?
+    2. Suppose that you do not know the matrix, but you know four letters of a message and what became of them. When can you find the matrix? How likely is it that four random letters are enough?
+    3. Use blocks of $n$ letters. How many known letters does one need now, and how does the chance that they are enough depend on $n$?
+    4. Two people use two different matrices one after the other. Does this make the secret safer?
+    5. Change the method such that knowing some letters does not give away everything at once. Say what your change costs.
+  good:
+    - "The number of keys is proved, and it is said what is different because $26$ is not a prime."
+    - "In part 2 there is a condition on the known letters, and not only an example."
+    - "It becomes clear why a method that respects sums cannot hide much."
+  note: |-
+    Two checks. There are $157\,248$ keys for pairs of letters. And a random pair of known blocks is enough with the chance $\frac38 \cdot \left(1 - \frac1{13}\right)\left(1 - \frac1{169}\right)$, which is about $0.344$.
+  why: |-
+    *Linear means easy to guess.* A linear map is known from a basis. That makes it good for calculating and bad for keeping secrets. Here counting invertible matrices meets the protection of messages.
+- id: fewest-slides
+  title: How many slides does one need?
+  question: |-
+    Every matrix of determinant $1$ is a product of slides. How long must the product be?
+
+    1. Work with $2 \times 2$ matrices over a field. Show that four slides are always enough. Which matrices are products of two slides, and which of three?
+    2. Do the same with whole numbers: matrices of whole numbers with determinant $1$, and slides that add whole multiples. Begin with matrices whose first row is $(F_{k+1}, F_k)$, two neighbours of the list $1, 1, 2, 3, 5, 8, \dots$. What happens if every slide may add or subtract a vector only once?
+    3. How is the number of slides connected with the division of the first row with remainder?
+    4. Over a field with $q$ elements count how many matrices are products of two slides. Compare the count with the number of all matrices of determinant $1$. Could you have foreseen that two are not enough?
+    5. What changes for $3 \times 3$ matrices over a field? Find a bound that you can prove, and compare it with what counting gives.
+  good:
+    - "The statement on four slides has a proof that covers the matrices with zeros."
+    - "A lower bound is proved for at least one kind of matrix, and not only that a certain way takes many steps."
+    - "Counting is used at least once to show that something is impossible."
+  note: |-
+    A check: $\operatorname{diag}(2, \frac12)$ over the rational numbers is a product of four slides and not of three.
+  why: |-
+    *From "possible" to "how fast".* That something can be reached is the first question. The number of steps is the second, and it often shows a new structure, here the division of whole numbers.
+- id: your-own-clock
+  title: A rule that forgets nothing
+  question: |-
+    A row of $n$ lamps moves one place to the left at every tick, and the new lamp on the right is calculated modulo $2$ from some of the old ones, chosen once and for all. For three lamps there are eight such rules.
+
+    1. For $n = 3$ and $n = 4$ find all rules that run through all patterns with some light before they come back. Are they invertible matrices? How many matrices commute with each of them?
+    2. For the other rules draw the picture of all patterns with their arrows. Which shapes occur? Explain them by the lines, planes and other parts that the rule maps into themselves.
+    3. Listen to one lamp only, and write down whether it is on or off at each tick. For a rule that runs through all patterns, how often does each short word of zeros and ones come up in one round?
+    4. Such a sequence looks random. Find tests that it passes, and one that it fails. How many of its values does one need to guess the rule?
+    5. Look for a good rule for $n = 5$, and find out where such rules are used.
+  good:
+    - "The rules for three and four lamps are complete, with a reason why there are no more."
+    - "The pictures in part 2 are explained and not only drawn."
+    - "It is said what \"random\" is supposed to mean in part 4, and the guess of the rule in the end uses linear equations."
+  note: |-
+    A check: for three lamps there are $2$ rules that run through all seven patterns, and for four lamps there are $2$ that run through all fifteen.
+  why: |-
+    *A field at work.* Behind a rule that runs through everything there is a field with $2^n$ elements, and one tick multiplies by one of them. So algebra makes sequences that look like chance.

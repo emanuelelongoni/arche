@@ -29,6 +29,28 @@ references:
 - grp.sylow.sylow-of-gl
 - tech.stabilise-a-flag
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The first paragraph verifies $I\cdot(W_k) = (W_k)$ and $(gh)\cdot(W_k) = g\cdot(h\cdot(W_k))$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: It defines the stabiliser, here the set of $g$ with $gV_k = V_k$ whose identification with $B_n(F)$ is being found.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It defines $GL_n(F)$ and the linear action on $F^n$ needed for $gW_k$.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Injectivity of $g$ and rank-nullity give $\dim gW_k = \dim W_k = k$.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: It interprets $V_k = \langle e_1, \dots, e_k \rangle$ and the opposite chain as spans of basis vectors.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: Its flag description says $gV_k \subseteq V_k$ for all $k$ exactly when $g$ is upper triangular, and similarly lower for the opposite flag.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: It gives $G_{g\cdot x} = gG_xg^{-1}$ and hence $B_n^-(F) = w_0 B_n(F) w_0^{-1}$.
 annotations:
   technique_note:
   - '[[tech.stabilise-a-flag]], [[tech.transport-structure-along-an-isomorphism]].'

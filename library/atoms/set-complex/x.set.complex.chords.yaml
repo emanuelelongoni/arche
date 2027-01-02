@@ -1,0 +1,28 @@
+id: x.set.complex.chords
+kind: problem
+cluster: set-complex
+status: draft
+title: From one corner to all the others
+gist: The product of all these lengths is a whole number.
+body: |-
+  A regular polygon with $n\ge2$ corners is inscribed in a circle of radius $1$. (For $n=2$ take the two ends of a diameter.) From one corner a line is drawn to each of the $n-1$ other corners.
+
+  (a) Calculate the product of the lengths for $n=2,3,4$.
+
+  (b) What is it for every $n$?
+
+  (c) What is the sum of the squares of the lengths?
+source:
+  path: docs/proposals/levels/designs/quarter-turns.yaml
+  original: true
+references: []
+requires:
+- atom: set.complex.roots
+  capability: read
+  reason: If the centre is $0$ and the chosen corner is $1$, the corners are the powers of one number.
+exercises:
+- atom: set.complex.roots
+  capability: apply
+cue: named
+difficulty:
+- idea

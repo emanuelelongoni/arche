@@ -25,6 +25,28 @@ references:
 - grp.order.galois-closure
 - grp.sylow.existence
 - tech.build-a-set-to-act-on
+requires:
+- atom: grp.order.eg-fixed-points-and-stabilisers
+  capability: apply
+  reason: The first paragraph and the general identity $G_B=\bigcap_{y\in B}G_y$ use the pointwise stabilisers and fixed points introduced in that entry.
+- atom: grp.order.galois-closure
+  capability: apply
+  reason: Part (ii) uses statement 4 to say that $H$ is closed exactly when $H=G_{\operatorname{Fix}(H)}$.
+- atom: grp.actions.action
+  capability: read
+  reason: The constructions of the action on $\lbrace1,2,3,+,-\rbrace$, of left multiplication and of the disjoint union of coset actions are checked as group actions.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The proof uses that in the action on the left cosets of $H$, the stabiliser of the coset $H$ is $H$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The added action on $\lbrace1,2,3,+,-\rbrace$ uses that the parity of a product is the sum of the parities.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: The last general point identifies the kernel of the action with the intersection of the point stabilisers, here $G_Y$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The first and second paragraphs list the six subgroups of $S_3$ and use $A_3$ and the three subgroups of order $2$.
 annotations:
   technique_note:
   - '[[tech.build-a-set-to-act-on]]: the points $+$ and $-$, and the cosets in (iii), are built so that

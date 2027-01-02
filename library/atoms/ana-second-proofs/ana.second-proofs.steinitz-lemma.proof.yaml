@@ -3,7 +3,7 @@ kind: proof
 cluster: ana-second-proofs
 status: draft
 title: Move along a linear relation
-gist: Among the solutions of a few linear equations in a cube there is one with few fractional coordinates.
+gist: If a few linear equations have a solution in a cube, they have one with few fractional coordinates.
 body: |-
   *The idea*
 
@@ -13,7 +13,7 @@ body: |-
 
   Call a number *fractional* if it lies strictly between $0$ and $1$.
 
-  *Step 1.* Let $u_1,\ldots,u_n\in\mathbb R^m$ and $t\in[0,1]^n$. There is $t'\in[0,1]^n$ with $\sum t'_iu_i=\sum t_iu_i$ that has at most $m$ fractional coordinates. Among all $t'\in[0,1]^n$ with this sum take one with the smallest number of fractional coordinates, and let $F$ be the set of their indices. Suppose that $F$ has more than $m$ elements. Then the vectors $u_i$ with $i\in F$ are not independent: there are numbers $r_i$, not all $0$, with $\sum_{i\in F}r_iu_i=0$. Change $t'_i$ to $t'_i+sr_i$ for $i\in F$, and let $s$ grow from $0$ until for the first time one of these coordinates is $0$ or $1$. The sum has not changed, all coordinates are in $[0,1]$, and there are fewer fractional ones, a contradiction.
+  *Step 1.* Let $u_1,\ldots,u_n\in\mathbb R^m$ and $t\in[0,1]^n$. There is $t'\in[0,1]^n$ with $\sum t'_iu_i=\sum t_iu_i$ that has at most $m$ fractional coordinates. Among all $t'\in[0,1]^n$ with this sum take one with the smallest number of fractional coordinates, and let $F$ be the set of their indices. Suppose that $F$ has more than $m$ elements. Then the vectors $u_i$ with $i\in F$ are not independent: there are numbers $r_i$, not all $0$, with $\sum_{i\in F}r_iu_i=0$. Change $t'_i$ to $t'_i+sr_i$ for $i\in F$, and let $s$ grow from $0$ until for the first time one of these coordinates is $0$ or $1$. This happens, since some $r_i$ is not $0$ and there are finitely many coordinates. The sum has not changed, all coordinates are in $[0,1]$, and there are fewer fractional ones, a contradiction.
 
   *Step 2.* Part (a) holds. Apply the first step with $m=d$, $u_i=v_i$ and $t=\lambda$. Let $\mu_i=t'_i$ if this is $0$ or $1$, and $\mu_i=0$ if $t'_i$ is fractional. The two sums differ by at most $d$ terms $t'_iv_i$, each of a norm of at most $1$.
 
@@ -40,7 +40,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $u_1,\ldots,u_n\in\mathbb R^m$ and $t\in[0,1]^n$.
+  output: For $u_1,\ldots,u_n\in\mathbb R^m$ and $t\in[0,1]^n$ there is $t'\in[0,1]^n$ with $\sum t'_iu_i=\sum t_iu_i$ and at most $m$ fractional coordinates.
   title: Few fractional coordinates
 - id: s2
   output: Part (a) holds.
@@ -48,7 +48,7 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $n\ge d$ and $\sum v_i=0$.
+  output: For $n\ge d$ and $\sum v_i=0$ there are sets $A_n\supset\cdots\supset A_d$ with $k$ elements in $A_k$, and numbers $\lambda_i\in[0,1]$ for $i\in A_k$ with the sum $k-d$ and $\sum\lambda_iv_i=0$.
   title: A chain of sets
   after:
   - s1

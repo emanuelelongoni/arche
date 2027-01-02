@@ -23,3 +23,19 @@ source_proof_group:
 - grp.zoo.a5-classes.proof-split-the-classes-of-s5
 references:
 - grp.permutations.class-splitting-in-an
+requires:
+- atom: grp.zoo.a5-classes.proof-centraliser-orders
+  capability: read
+  reason: The comparison begins from this proof's computation of the centraliser orders and the two class sizes.
+- atom: grp.zoo.a5-classes.proof-split-the-classes-of-s5
+  capability: read
+  reason: The comparison contrasts this proof's splitting criterion with the direct centraliser count.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The comparison uses that $C_{A_5}(c)$ is the kernel of the sign restricted to $C_{S_5}(c)$ to make the index $1$ or $2$.
+- atom: grp.permutations.class-splitting-in-an
+  capability: apply
+  reason: The comparison applies the cycle-type criterion to rule out $3+1+1$ and $2+2+1$ while type $5$ remains.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The comparison computes the class sizes as $120/|C_{S_5}(c)|$ and $60/|C_{A_5}(c)|$ with the finite class-size formula.

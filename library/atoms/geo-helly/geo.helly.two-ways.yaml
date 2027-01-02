@@ -12,6 +12,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: geo.affine.combination
+  capability: read
+  reason: The expression $p=\sum_it_ix_i$ is a point because $\sum_it_i=1$.
+- atom: geo.convex.hull
+  capability: read
+  reason: The conclusion says that $p$ is a convex combination of the remaining points, using the convex-combination notion attached to the hull.
 relations:
 - relation: illuminates
   target: geo.convex.caratheodory

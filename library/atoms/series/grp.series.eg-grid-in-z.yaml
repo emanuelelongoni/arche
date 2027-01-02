@@ -16,3 +16,28 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.series.false-every-group-has-a-composition-series
 - x.grp.series.series-and-refinements.16
+requires:
+- atom: grp.series.butterfly-grid
+  capability: apply
+  reason: The intersection and sum entries of the refinement grid give the displayed refinements of the two series.
+- atom: grp.series.refinement
+  capability: read
+  reason: The two series and their refinements are tested for equivalence after deleting repeated terms.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The text explains that neither refined series is a composition series because the factor isomorphic to the integers is not simple.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: state
+  reason: Every term of a series of the integers is of the form $a\mathbb{Z}$, and $2\mathbb{Z}\cong\mathbb{Z}\cong3\mathbb{Z}$.
+- atom: grp.foundations.lattice-of-z-gcd-and-lcm
+  capability: apply
+  reason: It gives $a\mathbb{Z}+b\mathbb{Z}=gcd(a,b)\mathbb{Z}$ and $a\mathbb{Z}\cap b\mathbb{Z}=lcm(a,b)\mathbb{Z}$, hence the entries for $2$ and $3$.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: It identifies the factor $a\mathbb{Z}/b\mathbb{Z}$ with a cyclic group of order $b/a$ when $b\ne0$.
+- atom: grp.series.eg-integers-no-composition-series
+  capability: state
+  reason: It states that the integers have no composition series, so no refinement of the displayed series ever becomes one.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: state
+  reason: The infinite cyclic factor is not simple because a simple abelian group has prime order.

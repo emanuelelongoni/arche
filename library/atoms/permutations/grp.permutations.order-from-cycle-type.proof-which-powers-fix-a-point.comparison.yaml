@@ -29,3 +29,13 @@ source_proof_group:
 - grp.permutations.order-from-cycle-type.proof-which-powers-fix-a-point
 references:
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.permutations.order-from-cycle-type.proof-power-the-cycles-separately
+  capability: read
+  reason: The comparison calls this the cycle-by-cycle proof, which factorises $\sigma$ into commuting pieces with disjoint supports.
+- atom: grp.permutations.order-from-cycle-type.proof-which-powers-fix-a-point
+  capability: read
+  reason: The comparison calls this the point-by-point proof, which looks at one point at a time and needs only the orbits of $\langle \sigma \rangle$.
+- atom: tech.compute-order-as-lcm
+  capability: read
+  reason: The comparison identifies the move of the cycle-by-cycle proof with this technique and tests its condition on three commuting elements of $S_4$ whose cyclic subgroups meet pairwise only in $e$.

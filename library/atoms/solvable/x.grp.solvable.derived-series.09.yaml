@@ -19,3 +19,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Step 1 uses the definition of a solvable group and an abelian series.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Step 5 claims that the resulting series is a composition series.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: Step 4 invokes the correspondence theorem for passing to preimages in $G_i$.
+- atom: grp.homs.third-isomorphism
+  capability: read
+  reason: Step 4 invokes the third isomorphism theorem to identify the factors of the lifted chain.

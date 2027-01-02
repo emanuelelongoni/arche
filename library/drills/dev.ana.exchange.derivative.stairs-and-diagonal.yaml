@@ -4,8 +4,7 @@ piles:
   title: Heights and slopes
   show: 2
   place: after "It is the wrong promise"
-  note: '*How high is the wave, and how steep is it?* These are two numbers, and each can be small without the other. The
-    change of a function between two points is at most the bound for its slope times the distance.'
+  note: '*How high is the wave, and how steep is it?* These are two numbers, and each can be small without the other. If a function is continuous from one point to another, both included, and the size of its slope between them is at most $M$, it changes by at most $M$ times the distance.'
   items:
   - id: dev.ana.exchange.derivative.stairs-and-diagonal/which-waves
     marks: {purpose: separate-height-and-slope, capability: recognise, about: [ana.exchange.eg-corner, ana.second-proofs.false-termwise],
@@ -40,7 +39,7 @@ piles:
     marks: {purpose: bound-the-heights-by-the-slopes, capability: apply, about: [ana.exchange.derivative], needs: [], world: numbers,
       load: 2, belief: About the values one learns nothing from the slopes.}
     form: numbers
-    question: Two functions on the numbers from $0$ to $10$ have at every point slopes that differ by at most $2$. At $4$
+    question: Two functions on the numbers from $0$ to $10$ have at every point slopes that differ by at most $2$ (at the ends from one side). At $4$
       their values differ by at most $3$. How large can the difference of the values be at most at $0$? And, asked for itself,
       at $10$?
     rows:
@@ -63,8 +62,7 @@ piles:
   title: Term by term
   show: 4
   place: after "as often as one likes"
-  note: '*Which numbers bound the slopes of the terms?* Take the slope of each term first, and look for its largest size.
-    Then ask whether these numbers have a finite sum. For the slope at one point it is enough to look at an interval around
+  note: '*Which numbers bound the slopes of the terms?* Take the slope of each term first, and look for the least bound for its size. Then ask whether these numbers have a finite sum. For the slope at one point it is enough to look at an interval around
     it.'
   items:
   - id: dev.ana.exchange.derivative.stairs-and-diagonal/what-follows
@@ -72,7 +70,7 @@ piles:
       load: 3, belief: 'If the slopes converge, the functions converge.'}
     form: choice
     many: true
-    question: The functions $f_1, f_2, \dots$ have a slope at every point of $0 \le x \le 1$, and the slopes $f_n'$ converge
+    question: The functions $f_1, f_2, \dots$ have a slope at every point of $0 \le x \le 1$ (at the ends from one side), and the slopes $f_n'$ converge
       uniformly to $g$. What follows from this alone?
     options:
     - $f_n(x)$ converges for every $x$.
@@ -90,8 +88,7 @@ piles:
     explanation: 'The functions $f_n(x) = n$ have the slope $0$ and converge nowhere. If one takes away the value at $0$,
       the functions $f_n(x) - f_n(0)$ have the same slopes and converge at $0$. If slopes converge uniformly on a bounded
       interval and the functions converge at one point, then the functions converge, and the limit has the limit of the
-      slopes as its slope. This applies to them, and if $f_n(0) \to 5$, to the $f_n$ themselves. A slope need not be continuous:
-      let all $f_n$ be the same function with a slope that is not.'
+      slopes as its slope. This applies to them, and if $f_n(0) \to 5$, to the $f_n$ themselves. A slope need not be continuous. Let all $f_n$ be the same function $h$, with $h(0) = 0$ and $h(x) = x + 2x^2\sin\frac1x$ for $x > 0$. Its slope at $0$ is $1$. For $x > 0$ it is $1 + 4x\sin\frac1x - 2\cos\frac1x$, and at the places $x = \frac1{2\pi j}$, as close to $0$ as one likes, this is $-1$.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/StairsAndDiagonal.lean
@@ -105,8 +102,7 @@ piles:
     marks: {purpose: enough-is-not-needed, capability: explain, about: [ana.exchange.derivative], needs: [], world: numbers,
       load: 2, belief: 'If a condition of a theorem fails, its conclusion fails.'}
     form: yesno
-    question: Functions $f_n$ on the numbers $0 \le x < 1$ converge to $f$, and their slopes converge to $g$ at every point,
-      but *not* uniformly. Can $f' = g$ be true all the same?
+    question: Functions $f_n$ on the numbers $0 \le x < 1$ converge to $f$ at every point. Their slopes (at $0$ from the right) converge to $g$ at every point, too, but the slopes do *not* converge uniformly. Can $f' = g$ be true all the same?
     answer: true
     explanation: Take $f_n(x) = \frac{x^{n + 1}}{n + 1}$. They go to $0$, and the slopes $x^n$ go to $0$ at every point,
       but not uniformly, for near $1$ they are still close to $1$. And the slope of the limit $0$ is $0$. That the slopes
@@ -140,8 +136,7 @@ piles:
     - 1
     - 2
     explanation: The slopes are $\frac{\cos(kx)}k$, $\frac{\cos(kx)}{k^2}$, $\left(\frac23\right)^k\cos(2^kx)$ and $\cos(2^kx)$.
-      At $x = 0$ they have the sizes $\frac1k$, $\frac1{k^2}$, $\left(\frac23\right)^k$ and $1$, and nowhere larger ones.
-      Only the second and the third of these have a finite sum.
+      At $x = 0$ they have the sizes $\frac1k$, $\frac1{k^2}$, $\left(\frac23\right)^k$ and $1$, and nowhere larger ones. The numbers $\frac1k$ have no finite sum, and the numbers $1$ have none either. The numbers $\frac1{k^2}$ have one, and so do the powers of $\frac23$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/StairsAndDiagonal.lean
@@ -162,8 +157,8 @@ piles:
     answer:
     - 2
     - 4
-    explanation: 'The first derivative gives $\sum kx^{k - 1} = \frac1{(1 - x)^2}$. Multiply by $x$ and put $x = \frac12$:
-      $\frac12 \cdot 4 = 2$. The second gives $\sum k(k - 1)x^{k - 2} = \frac2{(1 - x)^3}$. Multiply by $x^2$: $\frac14
+    explanation: 'The first derivative gives $\sum kx^{k - 1} = \frac1{(1 - x)^2}$, for $k = 1, 2, 3, \dots$ Multiply by $x$ and put $x = \frac12$:
+      $\frac12 \cdot 4 = 2$. The second gives $\sum k(k - 1)x^{k - 2} = \frac2{(1 - x)^3}$, for $k = 2, 3, 4, \dots$ Multiply by $x^2$: $\frac14
       \cdot 16 = 4$.'
     lean:
       status: certified
@@ -175,8 +170,8 @@ piles:
   title: A parameter in the integral
   show: 2
   place: after "The last problem shows it"
-  note: '*Where does the parameter stand?* If it stands in the function, keep $x$ fixed, take the slope in $t$ and add up.
-    If it stands at the upper end, ask how much area is added there. If it stands in both, add the two.'
+  note: '*Where does the parameter stand?* If it stands only in the function, and the function and its slope in $t$ are continuous in $t$ and $x$ together, keep $x$ fixed, take the slope in $t$ and integrate it.
+    If it stands at the upper end, ask how much area is added there. If it stands in both, look at each place by itself first, as in the second question.'
   items:
   - id: dev.ana.exchange.derivative.stairs-and-diagonal/slope-in-t
     marks: {purpose: differentiate-under-the-integral, capability: apply, about: [ana.exchange.parameter], needs: [], world: numbers,
@@ -189,7 +184,7 @@ piles:
     answer:
     - 6
     - 8
-    explanation: For $t = 0$ the function is $3$, and $F(0) = 6$. The slope in $t$ is $3x^2e^{tx^2}$, for $t = 0$ it is
+    explanation: For $t = 0$ the function is $3$, and $F(0) = 6$. The slope in $t$ is $3x^2e^{tx^2}$. Both functions are continuous in $t$ and $x$ together, so one may differentiate under the integral. For $t = 0$ the slope is
       $3x^2$. Its integral from $0$ to $2$ is $8$. No formula for $F(t)$ is needed.
     lean:
       status: certified
@@ -211,7 +206,7 @@ piles:
     - 8
     - 4
     explanation: For the moving end the slope is the height there, $2 \cdot 2 \cdot 2 = 8$. For the $t$ in the function
-      it is $\int_0^2 2x\,dx = 4$. Together this is $12$. And indeed $F(t) = t^3$, with the slope $3 \cdot 4 = 12$ at $2$.
+      it is $\int_0^2 2x\,dx = 4$. Here the two add up to the whole slope, $12$, for $F(t) = t^3$, with the slope $3 \cdot 4 = 12$ at $2$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/StairsAndDiagonal.lean

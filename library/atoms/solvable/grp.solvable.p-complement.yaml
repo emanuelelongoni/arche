@@ -13,3 +13,10 @@ source:
   first: 134
   last: 140
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: A $p$-complement is defined as a Hall $p'$-subgroup, and the order criterion is about Hall $\pi$-subgroups.
+- atom: grp.cosets.index
+  capability: read
+  reason: The definition requires the index $[G:H]$ to be a power of $p$.

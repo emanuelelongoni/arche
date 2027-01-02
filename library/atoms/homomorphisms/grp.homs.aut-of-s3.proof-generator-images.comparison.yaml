@@ -20,3 +20,16 @@ source_proof_group:
 references:
 - grp.permutations.aut-of-sn
 - grp.permutations.automorphisms-preserving-transpositions
+requires:
+- atom: grp.homs.aut-of-s3.proof-generator-images
+  capability: read
+  reason: The comparison refers to the image-counting proof's count of candidate images of the two generators.
+- atom: grp.homs.aut-of-s3.proof-permute-transpositions
+  capability: read
+  reason: The comparison refers to the transposition proof's embedding of $\operatorname{Aut}(S_3)$ in the permutations of the transpositions.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Both proofs meet the upper bound using inner automorphisms, so the notion of an inner automorphism is needed.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The comparison says that $\operatorname{Aut}(S_3)$ acts faithfully on the transpositions, which uses the kernel of the permutation representation of an action.

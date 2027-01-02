@@ -16,6 +16,28 @@ source:
 references:
 - grp.abelian.finite-structure
 - grp.nilpotent.false-centre-index-square-in-class-two
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The hypothesis that $G$ has class at most $2$ uses the class of a nilpotent group.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The cyclic hypothesis is on $G'$, which the derived subgroup entry makes precise.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The quotient $G/Z$ and the index $[G:Z]$ are taken over $Z=Z(G)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/Z$ is the group whose structure part 1 describes.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The hypothesis that $G'$ is cyclic and the cyclic factors in the decomposition require the notion of a cyclic group.
+- atom: grp.abelian.finite-structure
+  capability: state
+  reason: Part 1 says the cyclic prime-power decomposition of $G/Z$ is unique by this structure theorem and that each cyclic factor occurs an even number of times.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part 1's shape $G/Z \cong B \times B$ uses the direct product of two copies of an abelian group.
 relations:
 - relation: generalises
   target: grp.pgroups.extraspecial-symplectic-form

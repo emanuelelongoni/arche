@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-may-roots-do" of the inquiry "symmetric-extension" in docs/proposals/levels, for issue 1294 (docs/commissions/first-readings/README.md)
 checks: dev.fld.symmetry.relations.which-permutations/checks/
 mathematics: dev.fld.symmetry.relations.which-permutations/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: fld.embeddings.normal, capability: apply}
   - {atom: fld.embeddings.count, capability: apply}
@@ -32,6 +34,8 @@ Eight. The first root can go to any of the $4$ places. Then the place of its par
 
 The four numbers are the corners of a square, and the pairs are its diagonals. The eight permutations are the symmetries of the square.
 :::
+
+::live fld-symmetry/rename
 
 ::drills notice
 
@@ -141,6 +145,8 @@ And $c^2=\sqrt2$ goes to $(ic)^2=-\sqrt2$, to the other side of $0$. So the four
 
 Another of the eight is a real motion of the plane, the reflection $\tau$ in the real axis: $\tau(c)=c$ and $\tau(i)=-i$.
 
+::live fld-symmetry/rename show=field
+
 ::drills square
 
 :::recall guess
@@ -168,6 +174,8 @@ So $\mathbb{Q}(a)$ contains all roots, and an automorphism is known as soon as t
 
 If $a$ goes to $b$, then $b$ goes to $b^2-2=a^4-4a^2+2=-a^2-a+2=-a-b$, the third root. So the three permutations are the identity and the two ways to go around in a circle. An exchange of two roots is forbidden.
 :::
+
+::live fld-symmetry/rename show=cubic
 
 The two polynomials look alike. To see the difference we needed no formula for the roots of the second one, only an equation between them.
 

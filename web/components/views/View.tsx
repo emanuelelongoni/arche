@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { orderOf, reach, wayTo, type Order } from "../../lib/views/order";
 import { sceneOf, type SceneName } from "../../lib/views/scenes";
 import { Space } from "../../lib/views/space";
 import { FLOOR, FLOORS, VIEWS, type OrderIn } from "../../lib/views/types";
 import { Close, Finder, Head, Rows, useData, Waiting } from "./parts";
-import { BAR, BAR_BENEATH } from "./ViewBar";
+import { viewTop } from "./ViewBar";
 
 /** Goals to begin with. */
 const GOALS: [name: string, readings: string[]][] = [
@@ -75,7 +75,7 @@ function Shown({ view, data }: { view: SceneName; data: OrderIn }) {
         },
         covered: () => {
           const box = side.current!.getBoundingClientRect();
-          const top = 56 + (window.matchMedia(BAR_BENEATH).matches ? BAR : 0);
+          const top = viewTop();
           return window.innerWidth > 760 ? { left: box.right + 8, top, bottom: 0 } : { left: 0, top, bottom: window.innerHeight - box.top };
         },
       },
@@ -117,9 +117,10 @@ function Shown({ view, data }: { view: SceneName; data: OrderIn }) {
     window.history.replaceState(window.history.state, "", window.location.pathname + (say && `?${say}`));
   }, [items, subjects, at, goals, known, subject]);
 
-  useEffect(() => {
+  // Before the page is painted, so that Escape works from the first moment that there is something to let go of.
+  useLayoutEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      if (e.key !== "Escape" || document.querySelector("dialog[open], .going-veil, .sheet-veil")) return;
       if (typed) setTyped("");
       else setAt(null);
     };

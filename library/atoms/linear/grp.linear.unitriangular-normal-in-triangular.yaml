@@ -17,6 +17,22 @@ source:
   first: 165
   last: 175
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: It defines the groups $B_n(F)$, $U_n(F)$ and $T_n(F)$ that the theorem relates.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part 1 says that taking the diagonal is a surjective homomorphism $\delta$ with kernel $U_n(F)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 1 concludes that $U_n(F)$ is a normal subgroup of $B_n(F)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 1 identifies the quotient $B_n(F)/U_n(F)$ with $(F^\ast)^n$.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: Part 2 says that $B_n(F)$ is the internal semidirect product of $U_n(F)$ by $T_n(F)$.
 relations:
 - relation: same-idea-as
   target: grp.linear.sl-normal-in-gl

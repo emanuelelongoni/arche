@@ -53,6 +53,40 @@ references:
 - tech.follow-a-sylow-into-subgroup-or-quotient
 - tech.frattini-argument
 - tech.tabulate-and-guess
+requires:
+- atom: grp.sylow.eg-inheritance-in-s4
+  capability: apply
+  reason: The rows for $S_4$, $A_4$ and $V_4$ in the table are taken from this worked example.
+- atom: grp.products.eg-d6-centre-times-s3
+  capability: apply
+  reason: The row for $D_6$ with its centre uses the description of $D_6$ as its centre times a copy of $S_3$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The row for $S_3$ and the quotient $S_3$ appearing in the $D_6$ row use the subgroup data of $S_3$.
+- atom: grp.sylow.sylow-of-normal-subgroup
+  capability: apply
+  reason: The step $Q=P\cap N\in\operatorname{Syl}_p(N)$ uses the theorem that intersecting a Sylow $p$-subgroup with a normal subgroup gives a Sylow $p$-subgroup of that subgroup.
+- atom: grp.sylow.sylow-of-quotient
+  capability: apply
+  reason: The counting theorem is applied to $n_p(G/N)$ on the assumption that $PN/N$ is a Sylow $p$-subgroup of the quotient.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The comparison of $P$ and $gPg^{-1}$ as Sylow $p$-subgroups of $PN$ uses that they are conjugate in $PN$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The identities for $n_p(G)$, $n_p(G/N)$ and $n_p(N)$ as indices of normalisers are instances of the Sylow counting theorem.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The proof works throughout with $N_G(P)$, $N_N(P)$ and $N_N(Q)$ as the subgroups of elements conjugating the relevant subgroup to itself.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The equality $[N N_G(P):N_G(P)]=|N|/|N\cap N_G(P)|$ is the subgroup-product formula applied to $N$ and $N_G(P)$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The factorisations of indices from $G$ down to $N_G(P)$ and from $N$ down to $N_N(P)$ are instances of the tower law for subgroup indices.
+- atom: grp.cosets.conjugation-respects-meets-and-joins
+  capability: apply
+  reason: The containment $N_N(P)\le N_N(Q)$ rests on the fact that conjugation respects the intersection $Q=P\cap N$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.frattini-argument]], [[tech.follow-a-sylow-into-subgroup-or-quotient]].'

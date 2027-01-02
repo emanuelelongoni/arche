@@ -19,6 +19,16 @@ references:
 - grp.cosets.product-is-subgroup
 - grp.foundations.generated-by-commuting
 - grp.foundations.join-is-products-from-the-union
+requires:
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The join of $H$ and $K$ is a subgroup containing both, so it contains the product $(1\,3)(1\,2)=(1\,2\,3)$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The product set $HK$ is computed as the four products of elements of $H$ and $K$, and $(1\,2\,3)$ is not among them.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The products $(1\,2)(1\,3)=(1\,3\,2)$ and $(1\,3)(1\,2)=(1\,2\,3)$ are read with cycle notation.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B05.lean
   declaration: Arche.Lessons.Sol.L1.B05.join_need_not_be_product_set

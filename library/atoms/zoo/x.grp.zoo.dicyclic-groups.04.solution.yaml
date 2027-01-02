@@ -18,6 +18,16 @@ references:
 - grp.zoo.dicn-uniqueness
 - grp.zoo.dn
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.zoo.dicn-uniqueness
+  capability: apply
+  reason: Part 2 gives that the $2n$ elements $a^{2i}b^j$ with $0\le i<n$ and $j\in\{0,1\}$ are different, and part 3 supplies the product rule used to see that $T$ is closed.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: Once the finite non-empty set $T$ is shown closed under multiplication, the finite subgroup test makes it a subgroup of $\mathrm{Dic}_n$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The subgroup $T$ contains $a^2$ and $b$ and every element of $T$ is a product of their powers, so it equals $H=\langle a^2,b\rangle$.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]].'

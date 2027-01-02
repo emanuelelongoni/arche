@@ -40,6 +40,34 @@ references:
 - grp.sylow.p-core
 - tech.define-the-smallest-such-object
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Normality of $N$ ensures that the product $NK$ of two members of the family is a subgroup in which both factors can be absorbed.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The formula $|N|\,|K| / |N \cap K|$ controls the order of $NK$ and shows that it divides $|N|\,|K|$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: A subgroup is normal when every $gng^{-1}$ stays in it, which is checked for $NK$ and gives the centrality of a normal subgroup of order $2$ that occurs later.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal form of the elements of $D_6$, together with the rule for moving $s$ past a power of $r$, permits the reflection form $r^i s$ and the conjugations in the centre calculation.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: The theorem lists the seven elements of order $2$ in $D_6$ and counts the elements of order $3$, the facts used to test the possible normal subgroups.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Conjugation carries a subgroup to a subgroup of the same order, so the only subgroup of order $3$ in $D_6$ is mapped to itself.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A normal Sylow $2$-subgroup would be the only Sylow $2$-subgroup, which is the uniqueness criterion invoked.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: Each element of order $2$ lies in some Sylow $2$-subgroup, so a unique Sylow $2$-subgroup would have to contain all seven of them.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The theorem lists every normal subgroup of $A_4$ as $\lbrace e\rbrace$, $V$ and $A_4$, so these are the only candidates for the two subgroups sought.
 annotations:
   technique_note:
   - '[[tech.define-the-smallest-such-object]] for the existence; [[tech.show-normal-by-uniqueness]] for

@@ -22,6 +22,19 @@ references:
 - grp.homs.fibres-of-homomorphism
 - grp.homs.homs-between-cyclic
 - tech.fibres-are-cosets
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The solution defines $m(x)=9x$ and uses that $9(x+y)=9x+9y$ makes it a homomorphism, so it needs the homomorphism notion together with kernel and fibre.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: The step that all solutions are obtained by adding the kernel of $m$ to one solution uses that a non-empty fibre of a homomorphism is a coset of its kernel.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The calculations modulo $24$, including the kernel condition and the residue check for $5$, use the residue-class arithmetic described there.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The equivalence between $8$ dividing $3x$ and $8$ dividing $x$ uses Euclid's lemma, since $3$ and $8$ are coprime.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]].'

@@ -21,6 +21,19 @@ references:
 - grp.foundations.eg-quarter-turn-and-shear
 - grp.foundations.false-product-of-finite-orders-finite
 - grp.foundations.false-two-involutions-small
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The example states that $A$ has order $4$, $C$ has order $3$, and $AC$ has infinite order.
+- atom: grp.foundations.eg-quarter-turn-and-shear
+  capability: apply
+  reason: That entry proves that the shear $B$ has infinite order, and its matrix is the product $AC$ computed there.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: An element of infinite order has pairwise different powers, so $\langle A,C\rangle$ contains infinitely many elements.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroup $\langle A,C\rangle$ contains $AC$ and hence all powers of $AC$.
 relations:
 - relation: uses
   target: grp.foundations.false-product-of-finite-orders-finite

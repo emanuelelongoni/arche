@@ -19,3 +19,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks whether $P \cap H$ is a Sylow $p$-subgroup of $H$ when $P$ is one of $G$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The quoted argument treats $P \cap H$ as a subgroup, the intersection of the subgroups $P$ and $H$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The argument calls $P$ a $p$-group and its intersection $P \cap H$ a $p$-subgroup.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The set $PH$ is explicitly the set of products $xy$ with $x \in P$ and $y \in H$.
+- atom: grp.cosets.product-formula
+  capability: read
+  reason: It explains why the quoted set $PH$ has $|P| \, |H| / |P \cap H|$ elements.
+- atom: grp.cosets.index
+  capability: read
+  reason: It defines the index $[H:P\cap H]$ and, since $H$ is finite, gives $[H:P\cap H]=|H|/|P\cap H|$.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: It is quoted to conclude that $|P|$ divides $|PH|$ and $|PH|$ divides $|G|$.

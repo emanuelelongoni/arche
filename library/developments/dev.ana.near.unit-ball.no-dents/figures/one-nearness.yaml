@@ -1,9 +1,9 @@
 # Why all norms on R^n have the same limits. Every strut is a true dependence: what stands lower is used by what stands
 # higher.
 alt: >-
-  The proof that all lengths on R^n agree about limits, drawn as a tree. Root: finitely many coordinates. From it on the left: a length is at most C times the sum of the absolute values of the coordinates. On the right: vectors with
-  bounded coordinates pile up somewhere. Both carry the next result: a length is at least c times this sum. This and the bound on the left carry the top: all lengths agree about limits.
-caption: 'Read it from the bottom: what stands lower is used by what stands higher. For functions the ground is missing, and nothing need pile up.'
+  The proof that all lengths on R^n agree about limits, drawn as a tree. Root: finitely many coordinates. From it on the left: a length is at most C times the sum of the absolute values of the coordinates. On the right: from a sequence of vectors with
+  bounded coordinates one can choose a subsequence that converges in each coordinate. Both carry the next result: a length is at least c times this sum, for some positive c that depends on the length. This and the bound on the left carry the top: all lengths agree about limits.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. For the continuous functions on $[0, 1]$ the ground is missing, for finitely many coordinates are not enough: the powers $x, x^2, x^3, \dots$ all have the height $1$, and no subsequence converges for the height.'
 height: {wide: 560, narrow: 640}
 ground: {wide: 400, narrow: 470}
 rooms:
@@ -13,7 +13,7 @@ rooms:
     narrow: [50, 62, 66, 100]
     tone: goal
   below:
-    text: '$\|v\| \ge c\,|v|_1$<br>*only $0$ has<br>the length $0$*'
+    text: '$\|v\| \ge c\,|v|_1$, $c > 0$<br>*only $0$ has<br>the length $0$*'
     wide: [72, 200, 28, 116]
     narrow: [74, 220, 42, 126]
   above:
@@ -21,9 +21,9 @@ rooms:
     wide: [24, 310, 32, 100]
     narrow: [24, 350, 43, 110]
   pile:
-    text: 'Bounded vectors<br>pile up somewhere'
+    text: 'Bounded sequences<br>have convergent<br>subsequences'
     wide: [78, 330, 32, 94]
-    narrow: [78, 372, 40, 104]
+    narrow: [77, 372, 44, 110]
   root:
     text: 'Finitely many coordinates'
     wide: [50, 484, 50, 96]

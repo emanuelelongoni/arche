@@ -39,3 +39,16 @@ source:
   last: 175
 references:
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: read
+  reason: Case 1 lists the unique subgroup of each order dividing $12$ and uses the orders to determine containment.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The comparison describes covers between subgroups and divisors and speaks of the Hasse diagram of each poset.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The summary names the bijections carrying the order both ways as order isomorphisms and counts them.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The uniqueness discussion uses least and greatest elements and elements lying below or above everything.

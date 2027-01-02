@@ -1,0 +1,162 @@
+owner: top.loops.brouwer
+piles:
+- name: must-there-be-one
+  title: Must there be a fixed point?
+  show: 2
+  note: '*Disc, continuous, into itself.* If one of these is missing, try to construct a map without a fixed point. Often
+    a rotation or a shift is enough.'
+  items:
+  - id: top.loops.brouwer/spaces-with-the-property
+    marks:
+      purpose: fixed-point-property
+      capability: recognise
+      about:
+      - top.loops.brouwer
+      needs: []
+      world: plane
+      load: 1
+      belief: Every bounded set has the property.
+    form: choice
+    many: true
+    question: On which sets does every continuous map of the set to itself have a fixed point?
+    options:
+    - a square with its inside
+    - a ring between two circles
+    - the open disc
+    - the interval $[0, 1]$
+    - the surface of a ball
+    notes:
+    - ''
+    - Turn it.
+    - Push everything towards a point of the rim.
+    - ''
+    - Look at opposite points.
+    answer:
+    - 0
+    - 3
+    explanation: 'The square is homeomorphic to the disc. For the interval use the intermediate value theorem. The other three
+      have maps without a fixed point: a rotation, a contraction to a point of the rim, and $x \mapsto -x$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.loops.brouwer/only-one-fixed
+    marks:
+      purpose: fixed-point-property
+      capability: recognise
+      about:
+      - top.loops.brouwer
+      needs: []
+      world: disc
+      load: 2
+      belief: The fixed point lies always in the open disc.
+    form: yesno
+    question: A continuous map $f$ of the closed disc to itself leaves every point of the rim fixed. Must it leave a point
+      of the open disc fixed?
+    answer: false
+    explanation: Let $f$ push all points of the open disc a little to the right, less and less near the rim. For example $f(x)
+      = x + \frac12 (1 - |x|) u$ with the vector $u$ of length $1$ to the right. It stays in the disc, since $|f(x)| \le |x|
+      + \frac12 (1 - |x|) \le 1$, and it moves every point of the open disc.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.loops.brouwer/union-of-discs
+    marks:
+      purpose: fixed-point-property
+      capability: apply
+      about:
+      - top.loops.brouwer
+      needs: []
+      world: plane
+      load: 3
+      belief: The set must be homeomorphic to a disc.
+    form: yesno
+    question: Two closed discs in the plane touch in exactly one point. Must every continuous map of their union to itself
+      have a fixed point?
+    answer: true
+    explanation: Let $c$ be the common point, and suppose $f(c) \ne c$, with $f(c)$ in the first disc $D$. Let $p$ be the
+      map that is the identity on $D$ and sends the other disc to $c$. Then $p \circ f$ maps $D$ to $D$ and has a fixed point
+      $x$. If $f(x)$ is in $D$, then $f(x) = x$. Otherwise $x = p(f(x)) = c$, but $f(c)$ is in $D$, so this case does not
+      occur.
+    lean:
+      status: open
+      scope: To be written.
+- name: use-a-fixed-point
+  title: Use a fixed point
+  show: 2
+  note: '*Write the problem as $f(x) = x$.* Then ask only one thing: which disc or square does $f$ send into itself?'
+  items:
+  - id: top.loops.brouwer/system
+    marks:
+      purpose: apply-brouwer
+      capability: apply
+      about:
+      - top.loops.brouwer
+      needs: []
+      world: equations
+      load: 2
+      belief: Every system with continuous functions has a solution.
+    form: choice
+    many: true
+    question: Which systems certainly have a solution $(x, y)$, by the theorem on a square with $|x| \le R$ and $|y| \le R$?
+    options:
+    - $x = \cos(xy) + 1, \quad y = \sin(x + y)$
+    - $x = x + e^y, \quad y = \sin x$
+    - $x = \frac12 \cos y + \frac14 y, \quad y = \frac12 \sin x - \frac14 x$
+    - $x = x^2 + y^2 + 1, \quad y = xy$
+    notes:
+    - ''
+    - Can $e^y$ be zero?
+    - ''
+    - Compare $x$ with $x^2 + 1$.
+    answer:
+    - 0
+    - 2
+    explanation: In the first system the right sides are bounded by $2$, so $R = 2$ works. In the third they are at most $\frac12
+      + \frac R4$, so $R = 1$ works. The second would need $e^y = 0$, and in the last $x^2 - x + 1 + y^2 > 0$ always.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.loops.brouwer/iterate
+    marks:
+      purpose: apply-brouwer
+      capability: reconstruct
+      about:
+      - top.loops.brouwer
+      needs: []
+      world: disc
+      load: 1
+      belief: Repeating the map leads to a fixed point.
+    form: fault
+    question: Someone wants to find a fixed point of a continuous map $f$ of the disc $D$ to itself. Which is the first line
+      that does not follow?
+    lines:
+    - Choose any $x_0$ in $D$ and let $x_{n + 1} = f(x_n)$.
+    - The disc is compact, so a subsequence $x_{n_k}$ converges to a point $x$ of $D$.
+    - By continuity $x_{n_k + 1} = f(x_{n_k})$ converges to $f(x)$.
+    - Both sequences have the same limit, so $f(x) = x$.
+    answer: 3
+    explanation: The sequences $x_{n_k}$ and $x_{n_k + 1}$ may have different limits. For a rotation by half a turn and $x_0
+      \ne 0$ the sequence jumps between two points for ever.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.loops.brouwer/two-maps
+    marks:
+      purpose: apply-brouwer
+      capability: recognise
+      about:
+      - top.loops.brouwer
+      needs: []
+      world: disc
+      load: 2
+      belief: Commuting maps share a fixed point by the theorem.
+    form: yesno
+    question: $f$ and $g$ are continuous maps of the closed disc to itself with $f(g(x)) = g(f(x))$ for all $x$. The theorem
+      gives each of them a fixed point. Does it give a common one?
+    answer: false
+    explanation: The theorem applies to each map, and the fixed points may be different. $f$ sends fixed points of $g$ to
+      fixed points of $g$. But these form some closed set, which need not be a disc. In fact there are commuting continuous
+      maps, already of an interval, without a common fixed point. This was found only in 1967.
+    lean:
+      status: open
+      scope: To be written.

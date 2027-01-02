@@ -19,6 +19,13 @@ techniques: []
 references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.zoo.c7-c3-data-sheet
+requires:
+- atom: grp.zoo.c7-c3
+  capability: read
+  reason: The model of $C_7\rtimes C_3$ defined there identifies $b$ with $x\mapsto2x$ and $b^2$ with $x\mapsto4x$, whose different multipliers give the answer to part (c).
+- atom: grp.zoo.c7-c3-data-sheet
+  capability: apply
+  reason: It states that the class of $a$ is $\lbrace a,a^2,a^4\rbrace$, which shows that $a^{-1}=a^6$ is not conjugate to $a$.
 annotations:
   technique_note:
   - None from the registry. Parts (a) and (b) read the classes off the data sheet; part (c) uses that the multiplier

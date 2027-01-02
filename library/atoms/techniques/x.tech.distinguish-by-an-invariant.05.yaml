@@ -17,3 +17,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Both groups are given by presentations in the generators $a$ and $x$, so their relators must be read.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The question asks whether $G \cong H$.

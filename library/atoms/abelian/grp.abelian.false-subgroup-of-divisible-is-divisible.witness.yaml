@@ -13,3 +13,10 @@ source:
 refutes: grp.abelian.false-subgroup-of-divisible-is-divisible
 references:
 - grp.abelian.torsion-free-divisible-is-rational-vector-space
+requires:
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: The witness uses the failure of $1$ to lie in $2\mathbb{Z}$, so the definition of divisibility in a group is needed.
+- atom: grp.zoo.q-divisibility-consequences
+  capability: apply
+  reason: The assertion that $\mathbb{Q}$ is divisible is supplied by the theorem on divisibility in $\mathbb{Q}$.

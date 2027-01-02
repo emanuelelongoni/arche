@@ -14,6 +14,22 @@ solves: x.grp.products.infinite-products-and-direct-sums.13
 techniques: []
 references:
 - grp.products.false-product-of-torsion-is-torsion
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: apply
+  reason: The element $f=(g_i)_{i\in I}$ is a family in the product, and $f(i)^L=e$ is checked in every coordinate.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The proof compares $|g_i|$ with $m$ and concludes that $f$ has infinite order when no $m\ge1$ has $f^m=e$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Each element of $G_i$ has order dividing $\operatorname{Exp}(G_i)$, and $f^m=e$ implies $|g_i|$ divides $m$ for every $i$.
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: To form $f=(g_i)_{i\in I}$ one chooses a largest-order element $g_i$ from each $G_i$, which needs the axiom of choice when $I$ is infinite.
+- atom: grp.foundations.finite-group-is-torsion
+  capability: apply
+  reason: Each $G_i$ is finite, so every element has finite order and $|g|\le |G_i|$; hence a largest element order occurs and can be chosen as $|g_i|$.
 annotations:
   technique_note:
   - 'None from the registry. The proof works place by place: an element''s order is a common multiple

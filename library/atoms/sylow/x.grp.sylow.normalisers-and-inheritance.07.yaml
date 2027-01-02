@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question is about a Sylow $p$-subgroup $P$ of the finite group $G$, so it uses the meaning of a Sylow $p$-subgroup.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The expression $N_G(P)$ is the normaliser whose being normal in $G$ is being tested.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both $N_G(P)$ being normal in $G$ and $P$ being normal in $G$ use the definition of a normal subgroup.

@@ -25,6 +25,25 @@ references:
 - grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways
 - grp.foundations.one-sided-axioms
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.foundations.eg-maps-of-a-set-under-composition
+  capability: apply
+  reason: Part (a) uses the monoid of all maps from the natural numbers to itself under composition as its example.
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The argument about a finite monoid and the definition of the identity $e$ in part (b) use the monoid axioms.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The notions of left inverse, right inverse and two-sided inverse are used throughout parts (a) and (b).
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: In a finite monoid the injective map sending $x$ to $ax$ is therefore onto.
+- atom: grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways
+  capability: apply
+  reason: The equality $c=b$ at the end of the finite argument rests on the left-right inverse argument linked here.
+- atom: grp.foundations.one-sided-axioms
+  capability: apply
+  reason: 'Part (b) uses the right-hand version: a monoid whose every element has a right inverse must be a group.'
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]] in the remark on finite monoids: an injective translation of a finite

@@ -29,6 +29,25 @@ references:
 - grp.order.lattice-inequalities.proof-test-against-the-bound
 - grp.order.sublattice-and-homomorphism
 - x.grp.order.lattice.02
+requires:
+- atom: grp.foundations.lattice
+  capability: read
+  reason: Parts (a), (d) and (f) use the defining properties of a lattice and of a complete lattice.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: apply
+  reason: In (c) and (d) the proof uses the meaning of sublattice and the homomorphism identity $f(x\wedge y)=f(x)\wedge f(y)$.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Parts (a) and (e) use that any two elements of a chain are comparable.
+- atom: grp.order.supremum
+  capability: read
+  reason: Part (a) identifies the infimum and supremum in a chain, and part (f) compares $\bigvee S$ with $\bigwedge T$.
+- atom: grp.order.complete-lattice
+  capability: apply
+  reason: Part (f) uses statement 3 to obtain the least and greatest elements $0$ and $1$ when $S$ or $T$ is empty.
+- atom: grp.order.eg-divisibility-complete
+  capability: apply
+  reason: Part (c) uses that $(\mathbb{N},\mid)$ is a complete lattice.
 annotations:
   technique_note:
   - 'None from the registry. Part (f) makes the move of testing against a bound: to show $\bigvee S \le

@@ -14,6 +14,19 @@ refutes: grp.zoo.false-nonabelian-group-is-a-semidirect-product
 references:
 - grp.products.complement
 - grp.zoo.q8-subgroup-lattice
+requires:
+- atom: grp.zoo.q8-hamiltonian
+  capability: recognise
+  reason: The counterexample is the quaternion group $Q_8$, and this theorem supplies the fact that $Q_8$ is not abelian, so it satisfies the hypothesis of the claim.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: The definition states that an internal semidirect product $Q_8 = N \rtimes H$ has $N \trianglelefteq Q_8$ and a subgroup $H \le Q_8$ with $NH = Q_8$ and $N \cap H = \lbrace e \rbrace$.
+- atom: grp.products.complement
+  capability: read
+  reason: The conditions $N \cap H = 1$ and $NH=Q_8$ that rule out a complement are precisely the definition of a complement.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The fact that every non-trivial subgroup contains $-I$ makes any two non-trivial subgroups meet, so no subgroup $N$ as above can have a complement.
 relations:
 - relation: uses
   target: grp.zoo.q8-subgroup-lattice

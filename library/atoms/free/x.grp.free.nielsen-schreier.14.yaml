@@ -19,3 +19,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The ambient object is a free group whose free basis contains two different elements $x$ and $y$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (a) concerns a subgroup isomorphic to the direct product $\mathbb{Z}\times\mathbb{Z}$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (a) speaks of a subgroup being isomorphic to $\mathbb{Z}\times\mathbb{Z}$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) quantifies over every normal subgroup of $F$ other than $\lbrace e\rbrace$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (c) considers every subgroup of finite index in $F$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (a), (b) and (c) ask about abelian and non-abelian subgroups.

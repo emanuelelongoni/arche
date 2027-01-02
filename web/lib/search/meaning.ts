@@ -2,6 +2,7 @@
 // points near each other mean something similar, whatever their words. The model (all-MiniLM-L6-v2, Apache 2.0, 23 MB) runs in the
 // server itself: no question goes to a service, and none costs anything. Without the model or its points, the
 // search goes by words and formulas alone.
+import { begin, failure } from "../diagnostics/probe";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -51,6 +52,8 @@ interface Model {
   points: (texts: string[]) => Promise<Float32Array[]>;
 }
 export async function load(folder: string, threads: number): Promise<Model> {
+  // The library would otherwise tell its maker about each start, also from the site. It reads this when it is loaded.
+  process.env.ORT_DISABLE_TELEMETRY = "1";
   const { InferenceSession, Tensor } = await import("onnxruntime-node");
   const known = new Map(Object.entries((JSON.parse(readFileSync(path.join(/*turbopackIgnore: true*/ folder, MODEL.words), "utf8")) as { model: { vocab: Record<string, number> } }).model.vocab));
   const session: InferenceSession = await InferenceSession.create(path.join(/*turbopackIgnore: true*/ folder, MODEL.program), { intraOpNumThreads: threads, interOpNumThreads: 1 });
@@ -81,7 +84,9 @@ interface Ready {
 }
 const g = globalThis as typeof globalThis & { __archeMeaning?: Promise<Ready | null> };
 function ready(docs: Doc[]): Promise<Ready | null> {
-  return (g.__archeMeaning ??= (async () => {
+  if (g.__archeMeaning) return g.__archeMeaning;
+  const end = begin("model");
+  return (g.__archeMeaning = (async () => {
     if (!existsSync(POINTS)) return null;
     const file = readFileSync(POINTS);
     const points = new Int8Array(file.buffer, file.byteOffset, file.length);
@@ -93,7 +98,10 @@ function ready(docs: Doc[]): Promise<Ready | null> {
       size[i] = Math.sqrt(s) || 1;
     }
     return { model: await load(PACK, 1), points, size };
-  })().catch((e) => (console.error("Search by meaning is off:", e), null)));
+  })().then(
+    (loaded) => { end?.(loaded ? "ok" : "fallback"); return loaded; },
+    (e) => { end?.(failure(e)); console.error("Search by meaning is off:", e); return null; },
+  ));
 }
 
 /** How near each page is to a question, from -1 to 1, in the order of the pages. Null where there is no model. */

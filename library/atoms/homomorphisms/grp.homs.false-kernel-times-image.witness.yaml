@@ -13,3 +13,19 @@ source:
 refutes: grp.homs.false-kernel-times-image
 references:
 - x.grp.homs.first-isomorphism.15
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $G = C_4 = \langle a \rangle$ and its elements $e,a^2$ are given by cyclic generation.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Because $C_4$ is abelian, the rule $f(x) = x^2$ preserves products and defines a homomorphism.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The sets $\ker f = \lbrace e, a^2 \rbrace$ and $\operatorname{im} f = \lbrace e, a^2 \rbrace$ are the kernel and image of the homomorphism $f$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The classification of groups of order $4$ says that $C_4$ and $V_4=C_2\times C_2$ are the two distinct isomorphism classes, so $C_2\times C_2$ is not isomorphic to $C_4$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statement that $C_2 \times C_2$ has no element of order $4$ while $C_4$ has such an element uses the notion of the order of an element.

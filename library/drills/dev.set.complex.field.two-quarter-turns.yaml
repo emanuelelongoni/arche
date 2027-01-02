@@ -1,0 +1,283 @@
+owner: dev.set.complex.field.two-quarter-turns
+piles:
+- name: multiply
+  title: Read the instruction
+  show: 2
+  place: before "Why the laws hold"
+  note: '*Draw before you calculate.* A product can be read from a sketch if one asks what the first number does to the
+    arrow of the second. The rule with four products is only a check.'
+  items:
+  - id: dev.set.complex.field.two-quarter-turns/four-products
+    marks:
+      purpose: multiply-complex
+      capability: apply
+      about:
+      - set.complex.numbers
+      needs: []
+      world: complex numbers
+      load: 1
+      belief: The two imaginary parts multiply to a positive real number.
+    form: numbers
+    question: Give the real part of each product.
+    rows:
+    - $(2+i)(1+3i)$
+    - $i\,(4-5i)$
+    - $(1+i)(1+i)$
+    - $(1+2i)(1-2i)$
+    answer:
+    - -1
+    - 5
+    - 0
+    - 5
+    explanation: $(2+i)(1+3i)=2-3+\ldots$, so $-1$. $i(4-5i)=5+4i$. $(1+i)(1+i)=2i$. $(1+2i)(1-2i)=1+4=5$. Each time $i\cdot
+      i=-1$ changes the sign of the last term.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.complex.field.two-quarter-turns/which-instruction
+    marks:
+      purpose: read-a-factor
+      capability: recognise
+      about:
+      - set.complex.numbers
+      needs: []
+      world: arrows
+      load: 1
+      belief: A factor $a+bi$ shifts the arrow by $(a,b)$.
+    form: choice
+    question: Which description is true for every arrow $z\ne0$ when it is multiplied by $-2i$?
+    options:
+    - It becomes twice as long and is turned to the right by a right angle.
+    - It becomes twice as long and is turned to the left by a right angle.
+    - It is moved two steps down.
+    - It becomes twice as long and points the opposite way.
+    notes:
+    - ''
+    - This is what $2i$ does.
+    - This is what adding $-2i$ does.
+    - This is what $-2$ does.
+    answer: 0
+    explanation: '$-2i$ says: take the arrow after a quarter turn to the left, $-2$ times. A quarter turn to the left followed
+      by a half turn is a quarter turn to the right.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.complex.field.two-quarter-turns/find-the-factor
+    marks:
+      purpose: read-a-factor
+      capability: apply
+      about:
+      - set.complex.numbers
+      needs: []
+      world: arrows
+      load: 2
+      belief: To find a factor one compares the coordinates one by one.
+    form: choice
+    question: By which number must one multiply $1+2i$ to get $-4+2i$?
+    options:
+    - $2i$
+    - $-4+i$
+    - $-2i$
+    - $-5$
+    notes:
+    - ''
+    - Here the coordinates were divided one by one.
+    - This gives $4-2i$.
+    - This is the difference, and not the factor.
+    answer: 0
+    explanation: 'The arrow $(-4,2)$ is twice $(-2,1)$, and $(-2,1)$ is $(1,2)$ after a quarter turn to the left. So the
+      factor is $2i$. Check: $2i(1+2i)=2i-4$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoQuarterTurns.lean
+      declaration: Arche.Drills.Items.TwoQuarterTurns.find_the_factor
+      scope: "Over the complex numbers, w(1+2i) = -4+2i holds exactly for w = 2i, and each other option is checked to fail.
+        Also the steps of the explanation, multiplication by i as (x,y) to (-y,x), and the three notes."
+- name: divide
+  title: Undo it
+  show: 2
+  place: before "What is lost"
+  note: '*Use the mirror image.* To divide, make the number below real. And before you multiply out long products, ask if
+    only a length is wanted, because lengths are simply multiplied.'
+  items:
+  - id: dev.set.complex.field.two-quarter-turns/three-quotients
+    marks:
+      purpose: divide-complex
+      capability: apply
+      about:
+      - set.complex.field
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: One divides real parts and imaginary parts separately.
+    form: numbers
+    question: Each quotient is a number $a+bi$. Give $a$.
+    rows:
+    - $\dfrac{5}{2+i}$
+    - $\dfrac{1+i}{1-i}$
+    - $\dfrac{3+4i}{1+2i}$
+    answer:
+    - 2
+    - 0
+    - 11/5
+    explanation: $\frac5{2+i}=2-i$. $\frac{1+i}{1-i}=\frac{(1+i)^2}2=i$. $\frac{(3+4i)(1-2i)}5=\frac{11-2i}5$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.complex.field.two-quarter-turns/length-of-a-power
+    marks:
+      purpose: lengths-multiply
+      capability: apply
+      about:
+      - set.complex.modulus
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: To know the length of a power one must first multiply it out.
+    form: numbers
+    question: How long are the arrows of these numbers?
+    rows:
+    - $(3+4i)^3$
+    - $(1+i)^{10}$
+    - $\dfrac{(2+i)^2}{(1-2i)^2}$
+    answer:
+    - 125
+    - 32
+    - 1
+    explanation: Lengths are multiplied. $5^3=125$. $(\sqrt2)^{10}=2^5=32$. And $2+i$ and $1-2i$ both have the length $\sqrt5$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/TwoQuarterTurns.lean
+      declaration: Arche.Drills.Items.TwoQuarterTurns.length_of_a_power
+      scope: "The three lengths are 125, 32 and 1. Also that lengths are multiplied, and the lengths 5, √2, √5 and √5 that
+        the explanation uses."
+  - id: dev.set.complex.field.two-quarter-turns/when-is-it-real
+    marks:
+      purpose: conjugates
+      capability: recognise
+      about:
+      - set.complex.modulus
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: A sum or a product of numbers off the line lies off the line.
+    form: choice
+    many: true
+    question: Which of these are real numbers for *every* complex number $z$?
+    options:
+    - $z+\bar z$
+    - $z\bar z$
+    - $z^2$
+    - $z^2+\bar z^2$
+    notes:
+    - ''
+    - ''
+    - For $z=1+i$ this is $2i$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: A number is real exactly if it is its own mirror image. The mirror image of $z+\bar z$ is $\bar z+z$, and
+      in the same way for $z\bar z$ and $z^2+\bar z^2$. The mirror image of $z^2$ is $\bar z^2$, and this is another number
+      in general.
+    lean:
+      scope: To be written.
+      status: open
+- name: lost
+  title: What may one still say?
+  show: 2
+  place: before "It took a long time"
+  note: '*Old habits.* Some sentences that are true on the line are false in the plane. For each sentence
+    ask if it speaks of lengths, of equality, or of an order.'
+  items:
+  - id: dev.set.complex.field.two-quarter-turns/sentences-from-the-line
+    marks:
+      purpose: what-survives
+      capability: recognise
+      about:
+      - set.complex.field
+      - set.complex.modulus
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: Everything that holds for real numbers holds for complex numbers.
+    form: choice
+    many: true
+    question: Which sentences are true for *all* complex numbers $z$ and $w$?
+    options:
+    - If $zw=0$, then $z=0$ or $w=0$.
+    - If $z^2=w^2$, then $z=w$ or $z=-w$.
+    - If $z^2+w^2=0$, then $z=w=0$.
+    - If $|z|=|w|$, then $z=w$ or $z=-w$.
+    notes:
+    - ''
+    - ''
+    - Take $z=1$ and $w=i$.
+    - Take $z=1$ and $w=i$.
+    answer:
+    - 0
+    - 1
+    explanation: The first is true because one can divide by a number that is not $0$. The second follows from it, because
+      $z^2-w^2=(z-w)(z+w)$. The third used on the line that squares are not negative. In the fourth all points of a circle
+      around $0$ have the same length.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.complex.field.two-quarter-turns/first-wrong-line
+    marks:
+      purpose: roots-of-products
+      capability: recognise
+      about:
+      - set.complex.false-roots
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: $\sqrt a\sqrt b=\sqrt{ab}$ holds for all numbers.
+    form: fault
+    question: Here $\sqrt{\phantom x}$ means some fixed choice of a square root for every number, with $\sqrt1=1$. Which
+      is the first line that does not follow?
+    lines:
+    - $\dfrac{1}{-1}=\dfrac{-1}{1}$
+    - $\sqrt{\dfrac1{-1}}=\sqrt{\dfrac{-1}1}$
+    - $\dfrac{\sqrt1}{\sqrt{-1}}=\dfrac{\sqrt{-1}}{\sqrt1}$
+    - $\sqrt1\cdot\sqrt1=\sqrt{-1}\cdot\sqrt{-1}$
+    - $1=-1$
+    answer: 2
+    explanation: 'In the first two lines the same number stands on both sides. The third line uses that a root of a quotient
+      is the quotient of the roots. With $\sqrt1=1$ its left side is $\frac1{\sqrt{-1}}=-\sqrt{-1}$, and its right side
+      is $\sqrt{-1}$. The other steps are right: they only say what would follow.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.complex.field.two-quarter-turns/order-by-alphabet
+    marks:
+      purpose: no-order
+      capability: explain
+      about:
+      - set.complex.field
+      needs: []
+      world: the plane
+      load: 3
+      belief: One cannot order the points of the plane at all.
+    form: choice
+    question: 'Order the plane like words in a dictionary: $z$ comes before $w$ if its real part is smaller, or if the real
+      parts are equal and its imaginary part is smaller. Call $z$ positive if $0$ comes before $z$. Which rule for positive
+      numbers fails?'
+    options:
+    - The product of two positive numbers is positive.
+    - The sum of two positive numbers is positive.
+    - For $z\ne0$ exactly one of $z$ and $-z$ is positive.
+    - None of the three fails.
+    notes:
+    - ''
+    - Real parts that are not negative have a sum that is not negative. If the sum is $0$, both are $0$, and the imaginary
+      parts are positive.
+    - If the real part is not $0$, it decides. If it is $0$, the imaginary part decides.
+    - By the theorem at least one must fail.
+    answer: 0
+    explanation: $i$ is positive, because its real part is $0$ and its imaginary part is $1$. But $i\cdot i=-1$ is not positive.
+      So there are orders of the plane, but none that fits the products.
+    lean:
+      scope: To be written.
+      status: open

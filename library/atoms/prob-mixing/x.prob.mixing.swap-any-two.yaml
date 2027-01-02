@@ -16,6 +16,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: prob.chains.chain
+  capability: read
+  reason: Part (a) asks whether two descriptions give the same chain, so the notion of a Markov chain and its transition rule is needed.
+- atom: prob.finite.space
+  capability: read
+  reason: At a fixed step the choices are uniformly random among finitely many places or cards, and part (c) compares probabilities with the uniform one on the finite set of orders.
+- atom: prob.independence.product
+  capability: read
+  reason: The two places $i$ and $j$, and later the card $c$ and place $p$, are chosen independently, so independence of two random choices is needed.
 exercises:
 - atom: prob.mixing.coupling
   capability: apply

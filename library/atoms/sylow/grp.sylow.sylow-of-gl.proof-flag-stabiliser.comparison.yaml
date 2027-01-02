@@ -24,3 +24,10 @@ source_proof_group:
 - grp.sylow.sylow-of-gl.proof-flag-stabiliser
 references:
 - grp.sylow.existence.proof-embed-in-gl
+requires:
+- atom: grp.sylow.sylow-of-gl.proof-order-count
+  capability: read
+  reason: The comparison contrasts the basis-counting proof, which gets $|G|$ by counting bases and reaches the flags as cosets of $B$.
+- atom: grp.sylow.sylow-of-gl.proof-flag-stabiliser
+  capability: read
+  reason: The comparison contrasts the flag proof, which starts from flags, uses the fixed-point congruence and concludes that $n_p$ is the number of flags.

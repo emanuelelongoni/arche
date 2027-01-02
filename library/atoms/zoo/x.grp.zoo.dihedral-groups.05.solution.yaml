@@ -23,6 +23,10 @@ references:
 - grp.zoo.dn-presentation-rotation-reflection.proof-map-onto-the-polygon-group
 - grp.zoo.q8
 - tech.detect-in-a-concrete-model
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The definition gives $\rho(v_x)=v_{x+1}$ and $\sigma(v_x)=v_{-x}$, from which the maps $\pi_{\rho^k}$ and $\pi_{\sigma\rho^k}$ are computed.
 annotations:
   technique_note:
   - '[[tech.detect-in-a-concrete-model]]: the elements are shown to be different by computing their images in a

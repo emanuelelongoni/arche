@@ -19,6 +19,13 @@ source:
   first: 117
   last: 129
 references: []
+requires:
+- atom: grp.zoo.q-subgroup-denominators
+  capability: read
+  reason: The theorem is about $z_S$, the denominators $D_S$, the numerator sets $N_b$ and fractions in reduced form.
+- atom: nt.division.exponent
+  capability: read
+  reason: Part 4 says that $b$ lies in $D$ exactly when $p^{v_p(b)}$ does for every prime $p$ dividing $b$.
 relations:
 - relation: generalises
   target: grp.zoo.z

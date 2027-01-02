@@ -1,0 +1,16 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Count the wrong pairs
+  ask: Why are exactly $45$ exchanges of neighbours needed to reverse ten volumes?
+  say: All $45$ pairs are wrong at first, and an exchange of neighbours changes one pair. As long as the order is not right, two neighbours form a wrong pair, so one can always remove one.
+- part: The walk through the rooms
+  ask: Which mirror does a letter of a word cross?
+  say: If $v$ is the product of the letters before it and $r$ is the letter, then step $r$ goes from $vC$ to $vrC$ and crosses the mirror of $vrv^{-1}$, the image under $v$ of a wall of $C$.
+- part: Folding
+  ask: What happens if the walk of a word crosses the same mirror twice?
+  say: Reflect the part between in this mirror. The two letters that crossed it can be left out, the others stay, and the value is the same.
+- part: The length is a number of mirrors
+  ask: What is the length of $w$ in terms of mirrors?
+  say: The number of mirrors that separate $C$ from $wC$. A word is shortest exactly if its walk crosses no mirror twice.
+- part: No plan is needed
+  ask: Why does the careless walk home never take too long?
+  say: As long as you are not at home, some wall of your room separates you from the first room. To cross it takes away one separating mirror. So the walk has $\ell(w)$ steps, whatever you choose.

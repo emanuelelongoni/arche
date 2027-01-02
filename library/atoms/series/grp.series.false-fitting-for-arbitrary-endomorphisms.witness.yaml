@@ -15,3 +15,19 @@ source:
 refutes: grp.series.false-fitting-for-arbitrary-endomorphisms
 references:
 - grp.series.eg-retraction-of-s3
+requires:
+- atom: grp.series.eg-retraction-of-s3
+  capability: apply
+  reason: It provides the endomorphism $\rho$ of $S_3$ with its kernels and images, which is the witness.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: You need to know what it means for $\rho$ to be nilpotent and why normality is the hypothesis that is missing.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Both factors of an internal direct product are normal, so the non-normal image $\langle (1\,2) \rangle$ cannot be a factor.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The second half of the claim is about indecomposable groups.
+- atom: grp.products.sn-indecomposable
+  capability: apply
+  reason: It shows that $S_3$ is indecomposable.

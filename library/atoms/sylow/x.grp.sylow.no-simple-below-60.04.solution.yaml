@@ -30,6 +30,16 @@ references:
 - grp.sylow.simple-embeds-in-alternating
 - tech.compare-the-order-with-n-factorial
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The divisibility and congruence conditions give $n_7 = 8$, $n_3 \in \lbrace 7, 28 \rbrace$ and $n_2 \in \lbrace 7, 21 \rbrace$ after the failed values are discarded.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: Because $168$ is not prime, $G$ is not abelian.
+- atom: grp.sylow.simple-embeds-in-alternating
+  capability: apply
+  reason: It explains why $n_p > 1$ and why the surviving values must satisfy $168 \mid 8!/2 = 20160$ and $7!/2 = 2520 = 15 \cdot 168$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]].'

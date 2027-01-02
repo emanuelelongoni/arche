@@ -18,3 +18,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The phrases 'element of order $6$' and 'of order $2$' in the questions require the definition of the order of an element.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Part (d)'s phrase 'fixes exactly one of the five points' requires the definition of a point fixed by a permutation.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The contrast between $A_5$ and $S_5$ in parts (a)--(c) depends on $A_5$ being the group of even permutations.

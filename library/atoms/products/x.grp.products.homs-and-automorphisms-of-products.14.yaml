@@ -14,3 +14,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Parts (a) and (c) use the centres $Z(G)$ and $Z(H)$ and the subgroup $Z(G)\times Z(H)$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: All three parts ask whether a subgroup is characteristic, so the invariance under every automorphism is required.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The ambient group is $G\times H$, and products such as $Z(G)\times Z(H)$ are formed inside it.
+- atom: grp.products.factors-in-product
+  capability: read
+  reason: Parts (b) and (c) concern the factor $G\times 1$ inside $G\times H$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The condition in part (c) is that $G$ equals its own derived subgroup.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: One of the cases in part (c) assumes that $H$ is abelian.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The first case in part (c) speaks of finite groups of coprime orders.

@@ -22,3 +22,22 @@ references:
 - grp.abelian.finite-structure
 - grp.nilpotent.finite-characterisation
 - grp.pgroups.subgroups-of-every-order
+requires:
+- atom: grp.abelian.converse-of-lagrange.proof-quotient-and-pull-back
+  capability: read
+  reason: The prime-order quotient proof is the first proof compared, and the comparison describes its chain of subgroups and its use of quotients.
+- atom: grp.abelian.converse-of-lagrange.proof-one-prime-at-a-time
+  capability: read
+  reason: The prime-by-prime proof is the second proof compared, and the comparison describes how it builds the subgroup from the prime parts.
+- atom: grp.abelian.cauchy-abelian
+  capability: read
+  reason: The prime-order quotient proof is said to use Cauchy's theorem to obtain a subgroup of prime order.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: The comparison lists the correspondence theorem among the tools used by the prime-order quotient proof.
+- atom: grp.abelian.primary-decomposition
+  capability: read
+  reason: The prime-by-prime proof is said to use the primary decomposition of the group.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The comparison uses the $p$-th power map and the subgroups written $P[p]$ and $P^p$ in its account of the prime-by-prime proof.

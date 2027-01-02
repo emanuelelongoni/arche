@@ -42,3 +42,16 @@ source:
 references:
 - grp.zoo.v4
 - grp.zoo.v4-automorphisms
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The symmetries of the rectangle under composition and the odd residues modulo $8$ under multiplication are presented as two groups with their tables.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The reader is asked whether either group of four elements is cyclic.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Neither group is cyclic because every element has order $1$ or $2$, so none has order $4$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Renaming $h, v, t$ as $3, 5, 7$ turns one table into the other, which is what makes the two groups isomorphic.

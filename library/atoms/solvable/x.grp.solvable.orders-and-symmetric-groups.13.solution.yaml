@@ -39,6 +39,43 @@ references:
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.lift-from-a-quotient
 - tech.take-a-minimal-counterexample
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: It is the subgroup $G'$ that part (a) proves equals $G$ and that reappears in the inequality $G'\le R$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: It says $G/G'$ is abelian in part (a) and that $G/R$ abelian would imply $G'\le R$ in part (b).
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Its extension clause turns solvability of the proper subgroup $G'$ and abelian $G/G'$ into solvability of $G$.
+- atom: grp.solvable.solvable-radical
+  capability: apply
+  reason: It guarantees the largest solvable normal subgroup $R$ whose maximality drives the proof in part (b).
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It translates a normal subgroup $M/R$ of $G/R$, different from $G/R$, into a proper normal subgroup $M$ of $G$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: It is the criterion by which the absence of a proper nontrivial normal subgroup of $G/R$ makes that quotient simple.
+- atom: grp.solvable.perfect-group
+  capability: apply
+  reason: It defines $G'=G$ as perfect and equivalently says that the only abelian quotient is trivial, which shows that the non-trivial $SL_2(\mathbb{F}_5)$ is not solvable.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: It makes the centre $Z=\{I,-I\}$ an abelian normal subgroup, so $Z\le R$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The argument forms the quotients $G/R$ and $G/Z$ and uses their group orders.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes the order of $G/R$ divide $120/|Z|=60$ because $Z\le R$.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: It says the non-abelian simple quotient $G/R$ has order at least $60$.
+- atom: grp.sylow.simple-of-order-60
+  capability: apply
+  reason: Once $G/R$ has order $60$, it identifies $G/R$ as isomorphic to $A_5$.
 annotations:
   technique_note:
   - '[[tech.take-a-minimal-counterexample]] is the setting (a group all of whose proper subgroups are

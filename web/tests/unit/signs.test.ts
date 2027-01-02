@@ -6,6 +6,7 @@ const signs = (...all: [string, unknown][]) => all.map(([of, raw]) => ({ of, sig
 
 test("a wrong answer shows a mistake only where the file says so", () => {
   assert.equal(shows(undefined, 1), null);
+  assert.equal(shows([{ of: "a", sign: { rows: { 1: 0.5 } } }], ["3", "1/2"]), "a");
   assert.equal(shows(signs(["a", [1, 3]]), 1), "a");
   assert.equal(shows(signs(["a", [1, 3]]), 2), null);
   assert.equal(shows(signs(["a", [1, 3]]), [0, 3]), "a");

@@ -4,6 +4,8 @@ title: When does a greatest common divisor exist?
 status: draft
 commission: the reading "when-greatest-common-divisor-exist" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.circle.gcd.odd-number/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -118,6 +120,8 @@ The list must be a part of the common list $0, \tfrac\pi2, \pi$, and it must hav
 
 This is the reason: *three points are common, a common divisor can take only two of them, and it matters which one is left out.*
 
+::proofs no-degree-or-three-zeros
+
 :::atom ring.circle.gcd | When two functions on the circle have a greatest common divisor
 Let $f, g \ne 0$ be in $T$, and let $m$ be the number of their common zeros on the circle, each counted with the smaller one of its two multiplicities.
 
@@ -139,6 +143,8 @@ Compare with your guess. Is there a third candidate that you did not think of?
 :::
 
 ::drills zeros
+
+::live ring-circle/own-zeros
 
 ## Greatest common divisor or combination?
 

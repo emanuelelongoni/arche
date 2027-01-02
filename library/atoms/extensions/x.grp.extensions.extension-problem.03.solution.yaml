@@ -31,6 +31,28 @@ techniques: []
 references:
 - grp.classification.order-8
 - grp.extensions.false-isomorphic-kernels-isomorphic-quotients
+requires:
+- atom: grp.classification.order-8
+  capability: apply
+  reason: The table starts from the five groups of order $8$ listed by that theorem.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Every subgroup of order $4$ has index $2$, so this theorem says it is normal and may be one of the listed $N$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A quotient of order $2$ has prime order, so it is $C_2$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: Order $4$ quotients are $V_4$ or $C_4$, and the criterion about squares lying in $N$ is read through the two groups in this classification.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: For $C_8 = \langle x \rangle$ this theorem gives exactly one subgroup of each order, $\langle x^4 \rangle \cong C_2$ and $\langle x^2 \rangle \cong C_4$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: The fact that $Z(D_4) = \langle r^2 \rangle$ identifies the only possible normal subgroup of order $2$ in $D_4$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: In $Q_8$ the lattice theorem gives the single subgroup $\langle -1 \rangle$ of order $2$ and shows that $\langle i \rangle$, $\langle j \rangle$ and $\langle k \rangle$ are cyclic of order $4$.
 annotations:
   technique_note:
   - None from the registry. The solution lists normal subgroups from the known structure of each group

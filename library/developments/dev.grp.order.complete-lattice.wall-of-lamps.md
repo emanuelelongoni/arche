@@ -5,6 +5,8 @@ status: draft
 commission: the reading "best-bounds" of the inquiry "two-orders" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.grp.order.complete-lattice.wall-of-lamps/checks/
 mathematics: dev.grp.order.complete-lattice.wall-of-lamps/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -65,6 +67,8 @@ Every element is a lower bound of $\varnothing$ as well. The infimum is the grea
 :::
 
 So in our order the infimum of the empty set lies *above* its supremum. This is not a mistake. The more elements a set has, the harder it is to be a bound. So with more elements the supremum can only move up or stay, and the infimum can only move down or stay. With no elements each stands at the opposite end.
+
+::live grp-order/own-lamps
 
 ## One side is enough
 

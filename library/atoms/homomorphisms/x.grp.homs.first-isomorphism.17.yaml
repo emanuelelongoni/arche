@@ -13,3 +13,13 @@ task:
   marking: judged
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question asks for a normal subgroup $N$ of $G$ distinct from $\lbrace e\rbrace$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The required condition uses the quotient group $G/N$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The condition $G/N\cong G$ uses the notion of isomorphic groups.

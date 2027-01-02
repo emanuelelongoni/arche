@@ -25,6 +25,16 @@ references:
 - grp.order.eg-hasse-diagrams
 - grp.order.false-bounded-pairs-have-suprema
 - tech.read-the-hasse-diagram
+requires:
+- atom: grp.order.poset
+  capability: apply
+  reason: The verification that the seven-element relation is a partial order checks transitivity and uses the definitions of partial order.
+- atom: grp.order.covering-and-hasse
+  capability: apply
+  reason: It makes the listed covers determine the finite order stated by those covering relations.
+- atom: grp.order.supremum
+  capability: apply
+  reason: The discussion of upper bounds, least upper bounds and incomparability uses the definition of supremum throughout the example and the minimality proof.
 annotations:
   technique_note:
   - '[[tech.read-the-hasse-diagram]]: the upper bounds of each pair are read off the upward lines of the

@@ -17,3 +17,10 @@ references:
 - grp.free.metacyclic-presentation
 - grp.free.von-dyck
 - grp.products.eg-c4-by-c4
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The witness speaks of the group presented by $\langle a, b \mid a^4,\ b^4,\ b a b^{-1} a \rangle$, so the presentation notation and relators must be understood.
+- atom: grp.free.metacyclic-presentation
+  capability: apply
+  reason: This theorem identifies the presented group as the case $m=n=4$, $t=-1$ and gives its order and semidirect form.

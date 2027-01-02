@@ -1,0 +1,184 @@
+owner: dev.geo.helly.few.crumbs-and-coin
+piles:
+- name: slide
+  title: Sliding and splitting
+  show: 3
+  note: '*Look at the signs.* Take a relation whose coefficients have the sum zero and are not all zero. Then both signs occur. The points with a positive coefficient are one group, and all others are the other one.'
+  items:
+  - id: dev.geo.helly.few.crumbs-and-coin/split-of-four
+    marks: {purpose: split-a-relation, capability: apply, about: [geo.convex.radon], needs: [], world: points of the plane, load: 1, belief: Two groups
+        of four points always consist of two points each.}
+    form: choice
+    question: The points $a = (0, 0)$, $b = (6, 0)$, $c = (0, 6)$, $d = (2, 2)$ are to be divided into two groups whose hulls have a common point. Which
+      division works?
+    options:
+    - $d$ alone, and $a, b, c$
+    - $a, d$ and $b, c$
+    - $a, b$ and $c, d$
+    - $a$ alone, and $b, c, d$
+    notes:
+    - ''
+    - The segment from $b$ to $c$ is on the line $x + y = 6$. How far does the other one go?
+    - One segment is on the first axis. Does the other come down to it?
+    - All points of the triangle $bcd$ have $x + y \ge 4$.
+    answer: 0
+    explanation: $d = \frac13a + \frac13b + \frac13c$. The relation is $a + b + c - 3d = 0$, with one negative coefficient. So one group has only one point.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.few.crumbs-and-coin/slide-to-the-end
+    marks: {purpose: slide-to-zero, capability: apply, about: [geo.helly.two-ways], needs: [], world: points of the plane, load: 2}
+    form: numbers
+    question: Let $p = \frac1{10}a + \frac2{10}b + \frac3{10}c + \frac4{10}d$, where $a, b, d, c$ are the corners of a parallelogram (not on one line),
+      so that $a + d = b + c$. Write $p$ as an average without $a$. Which weights do the other points get?
+    rows:
+    - $b$, in tenths
+    - $c$, in tenths
+    - $d$, in tenths
+    answer:
+    - 3
+    - 4
+    - 3
+    explanation: Nothing changes if one takes $\lambda$ from the weights of $a$ and $d$ and adds it to those of $b$ and $c$. For $\lambda = \frac1{10}$
+      the weight of $a$ is $0$. So the others are $\frac3{10}, \frac4{10}, \frac3{10}$, and their sum is $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.few.crumbs-and-coin/other-direction
+    marks: {purpose: slide-to-zero, capability: apply, about: [geo.helly.two-ways], needs: [], world: points of the plane, load: 2, belief: One slides until
+        all weights of one sign are zero.}
+    form: choice
+    question: Again $p = \frac1{10}a + \frac2{10}b + \frac3{10}c + \frac4{10}d$, where $a, b, d, c$ are the corners of a parallelogram (not on one line)
+      and $a + d = b + c$. Now slide in the other direction, adding to $a$ and $d$. Which point drops out first?
+    options:
+    - $b$
+    - $c$
+    - $d$
+    - $b$ and $c$ at the same time
+    notes:
+    - ''
+    - The weight of $b$ is smaller, and both go down equally fast.
+    - Its weight grows.
+    - They have different weights at the start.
+    answer: 0
+    explanation: The weights of $b$ and $c$ go down at the same speed, from $\frac2{10}$ and $\frac3{10}$. So $b$ is the first to vanish, and $p = \frac3{10}a
+      + \frac1{10}c + \frac6{10}d$. If one went on until $c$ vanished, the weight of $b$ would be negative.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.few.crumbs-and-coin/how-many-are-needed
+    marks: {purpose: count-the-dimension, capability: recognise, about: [geo.helly.two-ways], needs: [], world: spaces of any dimension, load: 1}
+    form: choice
+    question: A colour is mixed from ten given paints. A colour is described by three numbers between $0$ and $1$, the strengths of its red, green and blue light. Each of the three can be
+      chosen freely, so colours can also be brighter or darker. In this model mixing averages these numbers, with weights that are not negative. What is the smallest number of the ten paints that is always enough for the same colour?
+    options:
+    - $4$
+    - $3$
+    - $5$
+    - It may need all ten.
+    notes:
+    - ''
+    - In the plane three are needed. What is the dimension here?
+    - Five points of space can still be reduced.
+    - Slide along a relation.
+    answer: 0
+    explanation: The colours are points of $\mathbb{R}^3$, and mixtures are averages with weights that are not negative. So $3 + 1 = 4$ paints are enough.
+      Fewer are not always enough. Let one paint be $(1, 0, 0)$, one $(0, 1, 0)$, one $(0, 0, 1)$ and the other seven $(0, 0, 0)$. For the colour
+      $\left(\frac14, \frac14, \frac14\right)$ each of the first three must have the weight $\frac14$, and the last quarter must come from a fourth paint.
+    lean:
+      status: open
+      scope: To be written.
+- name: helly
+  title: How many at a time?
+  show: 3
+  note: '*What is being looked for?* Ask how many numbers describe it. If there are $n$ of them, groups of at most $n + 1$ are enough under the hypotheses of the theorem, and for some shapes smaller ones are. Then ask whether the sets are convex, and, if there are infinitely many, whether they are compact.'
+  items:
+  - id: dev.geo.helly.few.crumbs-and-coin/which-may-be-tested
+    marks: {purpose: check-the-hypotheses, capability: recognise, about: [geo.convex.helly], needs: [], world: sets in the plane, load: 2, belief: Helly's
+        theorem holds for all sets that look simple.}
+    form: choice
+    many: true
+    question: For which families of sets in the plane does it follow, from a common point of any three, that all have a common point?
+    options:
+    - a hundred triangles with their inside
+    - four circles without their inside
+    - all closed discs that contain a given point
+    - a hundred open half-planes
+    - the closed half-planes $x \ge k$ for $k = 1, 2, 3, \dots$
+    notes:
+    - ''
+    - A circle without its inside contains two points, but not the segment between them.
+    - ''
+    - ''
+    - They are infinitely many and not bounded.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Triangles, discs and half-planes are convex. For finitely many of them nothing else is needed, and the sets need not be closed. The discs
+      of the third family are compact, and besides they have the given point in common. A circle is not convex. Take four points that do not lie on one
+      circle, no three of them on a line, and the four circles through three of them each. Any three of these circles have one of the points in common.
+      But all four have none. Let the points be $A, B, C, D$. The circles through $A, B, C$ and through $A, B, D$ are different and meet in $A$ and $B$,
+      so nowhere else. The circle through $B, C, D$ does not contain $A$, and the one through $A, C, D$ does not contain $B$. The half-planes $x \ge k$ have no common point at all.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.few.crumbs-and-coin/how-many-intervals
+    marks: {purpose: count-the-dimension, capability: apply, about: [geo.convex.helly], needs: [], world: intervals of time, load: 1, belief: One has to
+        compare all with all in one go.}
+    form: choice
+    question: Fifty guests come to a party, and each of them stays for one stretch of time, from coming to going. Any two of them meet. What follows?
+    options:
+    - At some moment all fifty are there.
+    - At some moment at least three are there, but perhaps never all.
+    - One of the guests is there all the time.
+    - Nothing, because three at a time were not tested.
+    notes:
+    - ''
+    - How many at a time must one test on a line?
+    - Let $25$ guests stay from one to three o'clock, and the others from two to four.
+    - The time is a line, not a plane.
+    answer: 0
+    explanation: 'The stays are intervals on the line of time, and $n = 1$. So two at a time are enough. One can also see it directly: at the moment when
+      the last guest comes, nobody has left yet, for otherwise the two would not have met.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.few.crumbs-and-coin/fault-with-middle
+    marks: {purpose: write-without-each, capability: explain, about: [geo.convex.helly.proof-by-radon], needs: [], world: sets in the plane, load: 2, belief: A
+        point near to all four points lies in all sets.}
+    form: fault
+    question: Someone proves that four convex sets of the plane have a common point if any three of them have one. Which is the first line that does not
+      follow?
+    lines:
+    - For each $i$ there is a point $x_i$ that lies in the three sets other than $C_i$.
+    - So $C_1$ contains $x_2, x_3, x_4$, and therefore every average of these three with weights that are not negative.
+    - After a slide along a relation the middle of $x_1, x_2, x_3, x_4$ is an average of $x_2, x_3, x_4$ with weights that are not negative.
+    - In the same way the middle lies in the other three sets.
+    answer: 2
+    explanation: Sliding removes *some* point, and one cannot choose which one. It need not remove $x_1$. For $x_1 = (4,0)$, $x_2 = (0,0)$, $x_3 = (0,4)$, $x_4 = (1,1)$ the middle has the first coordinate $\frac54$, and each average without $x_1$, with weights that are not negative, has
+      at most $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.few.crumbs-and-coin/ball-with-pictures
+    marks: {purpose: count-the-dimension, capability: apply, about: [geo.helly.coin], needs: [], world: a photograph, load: 2}
+    form: choice
+    question: A square frame is to contain all twenty bright points of a photograph. The sides of the frame are parallel to the edges of the picture. It
+      has a fixed size and may only be shifted. What is the smallest number of points that it is always enough to test at a time, for this shape?
+    options:
+    - $2$
+    - $3$
+    - $4$
+    - $20$
+    notes:
+    - ''
+    - This is enough for any convex shape that is only shifted. What is special about this one?
+    - One of the four sides could be tested on its own, but look at one direction at a time.
+    - Convexity saves most of the work.
+    answer: 0
+    explanation: 'The place of the frame has two coordinates, and each is asked for separately: the frame covers a point if both of its coordinates lie
+      in certain intervals. On a line two at a time are enough. So if any two of the points fit in the frame, then all do. To test one point at a time is not enough. A single point always fits, but two of the twenty points may be farther apart from left to right than the side of the frame.'
+    lean:
+      status: open
+      scope: To be written.

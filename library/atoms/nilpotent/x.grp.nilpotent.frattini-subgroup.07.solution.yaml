@@ -21,6 +21,25 @@ references:
 - grp.nilpotent.generators-modulo-frattini
 - grp.pgroups.cyclic-iff-one-maximal
 - tech.discard-non-generators
+requires:
+- atom: grp.nilpotent.frattini-supplement
+  capability: apply
+  reason: Part 1 turns $G = \Phi \langle g \rangle$ into $\langle g \rangle = G$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: It supplies the Frattini subgroup and the quotient notation used throughout.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof works in $G/\Phi$ and reads generators there.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The first part uses a generator $g\Phi$ of the cyclic quotient and later $G$ cyclic of order $n$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It says that a group of prime order is cyclic, which combines with part (a) in part (b).
+- atom: grp.nilpotent.eg-frattini-of-standard-groups
+  capability: apply
+  reason: It gives that the Frattini subgroup of a cyclic group of order $n$ has index $\operatorname{rad}(n)$.
 annotations:
   technique_note:
   - '[[tech.discard-non-generators]].'

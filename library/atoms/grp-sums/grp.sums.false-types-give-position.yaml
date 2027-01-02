@@ -13,6 +13,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: grp.cosets.abelian-all-normal
+  capability: read
+  reason: The subgroups $H$ and $K$ are automatically normal because $G$ is abelian, which allows the quotients $G/H$ and $G/K$ to be formed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The claim compares $G/H$ and $G/K$, so the quotient group construction is required.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The conclusion says that some automorphism of $G$ carries $H$ to $K$, so the notion of an automorphism must be known.
 relations:
 - relation: contrasts-with
   target: grp.abelian.false-quotient-type-determined

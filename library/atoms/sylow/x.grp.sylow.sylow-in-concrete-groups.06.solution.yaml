@@ -22,6 +22,28 @@ references:
 - grp.permutations.order-from-cycle-type
 - grp.sylow.false-sylow-2-of-sn-is-dihedral
 - grp.sylow.sylow-of-sn
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: It identifies the order $p^e$ of a Sylow $p$-subgroup, where $p^e$ is the largest power of $p$ dividing $n!$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It fixes the notion of the order of the generator of the cyclic group, namely $p^e$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It gives that a generator of a cyclic group of order $p^e$ has order $p^e$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It says the order of a permutation is the least common multiple of its cycle lengths, so order $p^e$ forces a cycle of length $p^e$.
+- atom: grp.sylow.sylow-of-sn
+  capability: apply
+  reason: Its first part gives $e \ge m + 1$ from $m = \lfloor n/p \rfloor$ and $\lfloor n/p^2 \rfloor \ge 1$.
+- atom: top.dyadic.floor
+  capability: apply
+  reason: It gives $n < (m+1)p$ from $m = \lfloor n/p \rfloor$.
+- atom: ana.ineq.bernoulli
+  capability: apply
+  reason: It yields $2^m \ge m+1$, and hence $p^m \ge m+1$, in the estimate $p^e \ge p \cdot p^m$.
 annotations:
   technique_note:
   - None from the registry. The solution plays the order of an element, bounded by $n$, against Legendre's

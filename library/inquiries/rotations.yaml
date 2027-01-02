@@ -1,0 +1,53 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: catalogue-of-patterns
+  title: A catalogue of the patterns around you
+  question: |-
+    Collect at least ten patterns that fill a surface: tiles, bricks, wallpaper, cloth, wire fences, the holes in a sieve, a page of stamps.
+
+    1. For each one draw one cell of the shifts, and mark all centres of turns, all mirrors and all glides in it.
+    2. Check the centres with the equation $\sum\bigl(1 - \frac1{m_i}\bigr) = 2$, applied to the part that does not turn the plane over.
+    3. Find the point group, and say which lines of the table of seventeen remain possible.
+    4. Two of your patterns have the same point group. Decide whether their groups are isomorphic, and prove it.
+    5. Which kinds are common in your collection, and which did you not find? Look for reasons in the way the things are made.
+  good:
+    - "For every pattern it is said what is ignored: colours, faults, the edge."
+    - "The equation is used as a check, and at least one centre was found only because the sum was too small."
+    - "In the fourth part an element with a certain property is named that exists in one group and not in the other, or an isomorphism is given."
+  note: |-
+    In the fourth part it often helps to ask whether a motion that turns the plane over has order two.
+  why: |-
+    *Theory as a pair of glasses.* Whoever has the list sees more in an old floor.
+- id: gyroscope-in-a-telephone
+  title: How does a telephone know which way is up?
+  question: |-
+    A telephone measures many times in a second how fast it is being turned, and about which of its own axes. From this it calculates its position.
+
+    1. Write its position as a quaternion $q$. In a short time it turns by a small angle $\varepsilon$ about the axis $u$, measured in its own coordinates. Which quaternion describes the new position? On which side does one multiply, and why?
+    2. Turn a book by $90°$ about two axes that are perpendicular to each other, in both orders. By how much do the results differ? Do the same with $\varepsilon$ in place of $90°$, and calculate the angle between the two results for small $\varepsilon$.
+    3. After many steps $q$ no longer has the length $1$ exactly. What does one do, and why is this easier than with matrices?
+    4. Write a program or a table for a turn that is made of a hundred small ones, and compare it with the exact result for one example.
+  good:
+    - "The side of the multiplication is explained by the question whose axes are meant, and tested on a book."
+    - "It is shown that for small angles the two orders differ by about $\\varepsilon^2$ and not by $\\varepsilon$."
+    - "The comparison in the last part has an exact result to compare with."
+  note: |-
+    For the second part look at $pqp^{-1}q^{-1}$ and use $\sin\frac\varepsilon2 \approx \frac\varepsilon2$.
+  why: |-
+    *A group that everybody carries in a pocket.* The order of rotations matters most where one would like to forget it.
+- id: less-than-and-more-than
+  title: Less than two, two, and more than two
+  question: |-
+    For whole numbers $m_1, \dots, m_k \ge 2$ let $s = \sum\bigl(1 - \frac1{m_i}\bigr)$. On the sphere $s < 2$, in the plane $s = 2$.
+
+    1. For $k = 3$ let $\frac{180°}{m_i}$ be the angles of a triangle. What does $s$ say about their sum? Find for each case with $s \le 2$ how the triangle lies on the sphere or in the plane.
+    2. For $s < 2$ with $k = 3$ there is always a group. Look at the solutions with $k = 1$, and with $k = 2$ and two different numbers. Is there a finite group of rotations for them? What goes wrong?
+    3. How close to $2$ can $s$ come from above if $k = 3$? Prove that there is a smallest value, and find it.
+    4. Find out in a book on what kind of surface the triangles with $s > 2$ live, and explain in your own words why there are so many of them.
+  good:
+    - "The connection between $s$ and the sum of the angles is a formula and is proved."
+    - "In the third part all cases are gone through in an order that shows that none is missing."
+    - "What comes from the book is marked as such."
+  note: |-
+    For the third part begin with $m_1 = 2$ and $m_2 = 3$.
+  why: |-
+    *One number with three worlds.* The same sum decides whether a surface is curved like a ball, flat, or curved like a saddle.

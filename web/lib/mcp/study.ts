@@ -68,6 +68,8 @@ export function told(papers: Paper[], now: number, reviews: Reviewed[] = []): st
     );
 
   const written = papers
+    // Comments and highlights on a page are the reader's alone, on words or drawn beside them.
+    .map((p) => ({ ...p, things: p.things.filter((t) => t.type !== "mark"), strokes: p.strokes.filter((s) => s.tool !== "marker") }))
     .filter((p) => !p.id.startsWith("done:") && isWorth(p))
     .sort((x, y) => y.changed - x.changed)
     .slice(0, 12)

@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $G=C_4\times C_6$ is an external direct product of cyclic groups.
+- atom: grp.abelian.character
+  capability: read
+  reason: Questions (a) and (b) concern characters of $G$ and their orders in $\widehat{G}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) asks for characters of order $12$ in $\widehat{G}$, so the order of an element is used.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (c) asks whether $\widehat{G}$ is cyclic.

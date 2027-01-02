@@ -19,3 +19,16 @@ source_proof_group:
 - grp.pgroups.burnside-basis.proof-phi-consists-of-non-generators
 references:
 - grp.nilpotent.generators-modulo-frattini
+requires:
+- atom: grp.pgroups.burnside-basis.proof-maximal-subgroups-are-hyperplanes
+  capability: read
+  reason: The comparison contrasts the hyperplane proof's use of maximal subgroups of index $p$ with the non-generator proof.
+- atom: grp.pgroups.burnside-basis.proof-phi-consists-of-non-generators
+  capability: read
+  reason: The comparison contrasts the non-generator proof's look at what can be discarded from the Frattini subgroup with the hyperplane proof.
+- atom: grp.foundations.finitely-generated-has-maximal
+  capability: apply
+  reason: The comparison says both proofs start from the fact that a proper subgroup of a finite group lies in a maximal subgroup.
+- atom: grp.nilpotent.generators-modulo-frattini
+  capability: read
+  reason: The comparison states that the first steps of the non-generator proof give the generators-modulo-Frattini theorem in every finite group.

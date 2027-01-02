@@ -22,6 +22,25 @@ references:
 - grp.homs.false-third-without-containment
 - grp.homs.quotient-universal-property
 - tech.check-well-definedness
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The criterion $aN=bN$ exactly when $a^{-1}b\in N$ is used to test whether the rule on cosets is well defined.
+- atom: grp.homs.false-third-without-containment.witness
+  capability: apply
+  reason: The witness with $G=C_6$ and the subgroups $N$ and $M$ shows that the claimed isomorphism fails when $N$ is not contained in $M$.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Step 1 is confirmed because the product $MN$ of normal subgroups is normal and contains $N$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Steps 3 to 5 concern the multiplicativity of $\varphi$ and the computation of its kernel.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Step 6 is the first isomorphism theorem applied to a well-defined $\varphi$.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: The corrected conclusion uses the third theorem to give $(G/N)/(MN/N)\cong G/MN$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

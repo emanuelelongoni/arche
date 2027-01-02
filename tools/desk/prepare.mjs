@@ -3,9 +3,11 @@
 // ever pushed.
 import { execFile, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
+import { shared } from "./imports.mjs";
 
 const exec = promisify(execFile);
 export const run = async (command, args, options = {}) => (await exec(command, args, { maxBuffer: 1 << 28, ...options })).stdout.trim();
@@ -81,10 +83,10 @@ export async function ready(last) {
 export function fromGit(last, refs) {
   const at = new Map(refs.split("\n").filter(Boolean).map((l) => l.split("\t").reverse()));
   const branches = new Map([...at].filter(([ref]) => ref.startsWith("refs/heads/")).map(([ref, sha]) => [sha, ref.slice(11)]));
-  const known = last.pulls.flatMap((p) => { const sha = at.get(`refs/heads/${p.branch}`); return sha ? [{ ...p, sha }] : []; });
+  const known = last.pulls.filter((p) => !forReading(p.base)).flatMap((p) => { const sha = at.get(`refs/heads/${p.branch}`); return sha ? [{ ...p, sha }] : []; });
   const newer = [...at].flatMap(([ref, sha]) => {
     const n = Number(ref.match(/^refs\/pull\/(\d+)\/head$/)?.[1]), branch = branches.get(sha);
-    return n > last.newest && branch && ![BASE, "main", "online"].includes(branch) && !branch.startsWith("codex/") && !known.some((p) => p.branch === branch) ? [{ n, branch, base: BASE, sha, draft: false, title: `Pull request ${n}` }] : [];
+    return n > last.newest && branch && !forReading(branch) && ![BASE, "main", "online"].includes(branch) && !branch.startsWith("codex/") && !known.some((p) => p.branch === branch) ? [{ n, branch, base: BASE, sha, draft: false, title: `Pull request ${n}` }] : [];
   });
   return [...known, ...newer.sort((a, b) => a.n - b.n)];
 }
@@ -101,12 +103,18 @@ export async function open(repo, last) {
   }
 }
 
+/**
+ * A pull request for a reviewer only: it shows one text that is in the working branch already, and is closed when the text
+ * is settled. Corrections come through another one. To merge it here would lay an old state over a newer one.
+ */
+export const forReading = (branch) => branch.startsWith("claude/review-"); // its base, and its own name if git alone is asked
+
 const signed = (heads, pulls) => createHash("sha256").update(JSON.stringify([heads.sort(), pulls.map((p) => [p.n, p.sha, p.draft])])).digest("hex");
 
 async function listed(repo, last) {
   const all = [];
   for (let page = 1; all.length === 100 * (page - 1); page++) all.push(...JSON.parse(await run("gh", ["api", `repos/{owner}/{repo}/pulls?state=open&per_page=100&page=${page}`], { cwd: repo })));
-  const pulls = all.filter((p) => !p.head.ref.startsWith("codex/") && p.head.repo?.full_name === p.base.repo.full_name)
+  const pulls = all.filter((p) => !p.head.ref.startsWith("codex/") && !forReading(p.base.ref) && p.head.repo?.full_name === p.base.repo.full_name)
     .map((p) => ({ n: p.number, branch: p.head.ref, base: p.base.ref, sha: p.head.sha, draft: p.draft, title: p.title }))
     // Where two touch the same lines the later one counts, so drafts come first and the newest work last.
     .sort((a, b) => b.draft - a.draft || a.n - b.n);
@@ -120,11 +128,15 @@ async function listed(repo, last) {
 export async function blamed(repo, pulls, error) {
   // Files that only lead to the error say nothing. The message may begin in the middle of a list of them.
   error = error.replace(/^.*\[(Client Component \w+|Server Component)\]$/gm, "").split(/^(Import traces?:| +at .*node_modules)/m)[0];
+  error = error.replace(/^> .*\n?/gm, ""); // npm repeats the command, which names files too
+  // What fell comes before the calls that led there, and nearly everybody changes a file somewhere below.
+  const top = error.replace(/^ +at .*\n?/gm, "");
+  if (top.trim() && top !== error) { const first = await blamed(repo, pulls, top); if (first.length) return first; }
   const found = [];
   for (const p of pulls) {
     // A pull request on top of another answers only for what it adds itself.
     const own = (base) => run("git", ["-C", repo, "diff", "--name-only", `origin/${base}...origin/${p.branch}`]);
-    const files = (await own(p.base).catch(() => own(BASE))).split("\n");
+    const files = (await own(p.base).catch(() => own(BASE))).split("\n").filter(Boolean); // one that changes nothing yet is not to blame
     if (files.some((f) => { const name = f.split("/").at(-1).replace(/\.\w+$/, ""); return error.includes(f.replace(/^web\//, "")) || (name.length > 9 && name.includes(".") && error.includes(name)); })) found.push(p);
   }
   return found;
@@ -133,42 +145,160 @@ export async function blamed(repo, pulls, error) {
 /** What the site and the counts are made from. When it is the same as before, nothing has to be built. */
 export const made = async (site) => createHash("sha256").update((await run("git", ["-C", site, "ls-tree", "HEAD"])).split("\n").filter((l) => !/\t(tools|tests|jobs|\..*|[A-Z]+\.md)$/.test(l)).join("\n")).digest("hex");
 
-/** The checkout, brought up to date with these pull requests. `tell(step, detail)` is called as it goes. `made` asks for an earlier state instead: the commit to begin with and the heads that were merged into it, in their order. */
-export async function gather(repo, site, pulls, tell, made = null) {
-  const git = (...args) => run("git", ["-C", repo, ...args]);
-  const there = (...args) => run("git", ["-C", site, "-c", "user.name=The editor's desk", "-c", "user.email=desk@localhost", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", ...args]);
-  tell("Fetching what was written");
-  const branches = made ? made.heads : ["main", ...pulls.map((p) => p.branch)].map((b) => `origin/${b}`), first = made?.root ?? `origin/${BASE}`;
-  if (!made) await git("fetch", "-q", "origin", ...[BASE, "online", "main", ...pulls.map((p) => p.branch)].map((b) => `+refs/heads/${b}:refs/remotes/origin/${b}`));
-  if (existsSync(join(site, ".git"))) {
-    await there("merge", "--abort").catch(() => {});
-    await there("checkout", "-q", "--detach", "-f", first);
-  } else {
-    await git("worktree", "prune");
-    await git("worktree", "add", "-q", "--detach", site, first);
-  }
-  // Style sheets, lists of checks and the list of scenes grow by whole entries: keep both sides. A style sheet is joined by whole rules (rules.mjs).
-  const unions = join(site, "..", "unions");
-  writeFileSync(unions, "*.css merge=rules\nweb/scripts/check-pages.mjs merge=union\nweb/scenes/index.js merge=union\n");
+/** The site hand-off needs the same import resolution as the preview. */
+export function mergeOptions(attributes, preview = false) {
+  // Of two lines that fit one file, git takes the later one.
+  writeFileSync(attributes, (preview ? ["ts", "tsx", "js", "mjs"].map((e) => `web/**/*.${e} merge=imports\n`).join("") : "") + "web/lib/views/data.ts merge=views\n" + (preview ? "*.css merge=rules\nweb/scripts/check-pages.mjs merge=union\nweb/scenes/index.js merge=union\n" : ""));
   const quoted = (path) => `'${path.replaceAll("'", "'\\''")}'`;
-  const rules = `${quoted(process.execPath)} ${quoted(join(import.meta.dirname, "rules.mjs"))} %O %A %B`;
+  const driver = (name) => `${quoted(process.execPath)} ${quoted(join(import.meta.dirname, name))} %O %A %B`;
+  return ["-c", `core.attributesFile=${attributes}`, "-c", `merge.rules.driver=${driver("rules.mjs")}`, "-c", `merge.imports.driver=${driver("imports.mjs")} %P`, "-c", `merge.views.driver=${driver("views.mjs")}`];
+}
+
+const LIST = "web/components/study/objects.tsx";
+const remembered = (file) => { try { return JSON.parse(readFileSync(file, "utf8")); } catch { return {}; } }; // none yet, or written halfway
+
+/** Can this git merge without a checkout, and take their side? git 2.43 is the first that can. */
+const inObjects = (repo) => run("git", ["-C", repo, "merge-tree", "--write-tree", "-X", "theirs", "HEAD", "HEAD"]).then(() => true, () => false);
+
+/** What the driver for modules has to know (imports.mjs): the working branch, where this branch left it, and where to note what gave way. */
+const fitting = async (git, first, theirs, gone) => ({ DESK_FIRST: first, DESK_FORK: await git(["merge-base", first, theirs]).catch(() => ""), DESK_LOST: gone });
+
+/** Which side counts of the files that git could not join, from its rows `mode blob stage<tab>path`, and every shared file where the branch gave way. */
+function leftOver(rows, gone) {
+  const files = new Map(), stages = new Map(), less = new Set(readFileSync(gone, "utf8").split("\n").filter(Boolean));
+  for (const row of rows) { const [, mode, blob, stage, path] = row.match(/^(\d+) (\w+) (\d)\t([^]*)$/); stages.set(path, { ...stages.get(path), [stage]: [mode, blob, path] }); }
+  for (const [path, at] of stages) {
+    const stays = shared(path) && at[1] && !(at[2] && at[3]);
+    if (stays) less.add(path);
+    files.set(path, at[stays ? 2 : 3] ?? [null, null, path]);
+  }
+  return { files, less };
+}
+
+/**
+ * Merges the branches among git's objects, without touching a file, and returns the last commit. With three hundred
+ * branches that takes seconds where a checkout takes minutes. Style sheets, lists of checks and the list of scenes grow
+ * by whole entries: `options` keeps both sides. `known` is a file that remembers each merge of the last time, so that
+ * only what comes after the first new branch is merged again. `lost(branch, files)` hears where lines of a branch in the
+ * site's shared code gave way to the working branch.
+ */
+export async function together(repo, first, branches, options, { known = null, tell = () => {}, lost = () => {} } = {}) {
+  const git = (args, more) => run("git", ["-C", repo, ...args], more);
+  const who = { GIT_AUTHOR_NAME: "The editor's desk", GIT_AUTHOR_EMAIL: "desk@localhost", GIT_COMMITTER_NAME: "The editor's desk", GIT_COMMITTER_EMAIL: "desk@localhost" };
+  const folder = mkdtempSync(join(tmpdir(), "desk-merge-")), gone = join(folder, "lost");
+  // Another way of joining gives another result, so it begins anew.
+  const rules = createHash("sha256").update(options.filter((o) => !o.startsWith("core.attributesFile=")).join("\n"));
+  for (const o of options) if (o.startsWith("core.attributesFile=")) rules.update(readFileSync(o.slice(20)));
+  for (const name of ["prepare.mjs", "imports.mjs", "rules.mjs", "views.mjs"]) rules.update(readFileSync(join(import.meta.dirname, name)));
+  const way = rules.digest("hex");
+  /** The tree with some files exchanged: `[mode, blob, path]`, and no blob for a file that goes. */
+  const exchange = async (tree, files) => {
+    const env = { ...process.env, GIT_INDEX_FILE: join(folder, "index") };
+    await git(["read-tree", tree], { env });
+    for (const [mode, blob, path] of files) await git(["update-index", ...(blob ? ["--add", "--cacheinfo", `${mode},${blob},${path}`] : ["--force-remove", "--", path])], { env });
+    return git(["write-tree"], { env });
+  };
+  try {
+    let [head, ...heads] = (await git(["rev-parse", ...[first, ...branches].map((b) => `${b}^{commit}`)])).split("\n");
+    const fresh = new Set((await git(["rev-list", ...heads, "--not", head])).split("\n")), kept = remembered(known), before = kept.way === way ? kept.merges : {}, now = {}, start = head;
+    let done = 0;
+    for (; done < heads.length; done++) {
+      const step = `${head} ${heads[done]}`;
+      if (fresh.has(heads[done])) { if (!before[step]) break; now[step] = before[step]; head = now[step].commit; }
+    }
+    // Nothing points to these commits, so git may have thrown them away by now.
+    if (!(await git(["cat-file", "-e", `${head}^{commit}`]).then(() => true, () => false))) { head = start; done = 0; }
+    for (const [step, m] of Object.entries(now).slice(0, done ? undefined : 0)) if (m.lost.length) lost(branches[heads.indexOf(step.split(" ")[1])], m.lost);
+    for (const [i, theirs] of heads.entries()) {
+      if (i < done || !fresh.has(theirs)) continue; // merged last time, or in the first commit already
+      const step = `${head} ${theirs}`;
+      tell(i + 1);
+      writeFileSync(gone, "");
+      const merged = await exec("git", ["-C", repo, ...options, "merge-tree", "--write-tree", "-z", "--no-messages", "-X", "theirs", head, theirs], { maxBuffer: 1 << 28, env: { ...process.env, ...(await fitting(git, start, theirs, gone)) } }).catch((e) => { if (e.code !== 1) throw e; return e; });
+      const [found, ...left] = merged.stdout.split("\0").filter(Boolean);
+      let tree = found;
+      // What is left is a file deleted on one side or added on both. The newer side counts, but of what the site shares, the one that is there.
+      const { files, less } = leftOver(left, gone);
+      if (files.size) tree = await exchange(tree, [...files.values()]);
+      const blob = (of) => git(["rev-parse", "-q", "--verify", `${of}:${LIST}`]).catch(() => null), [was, is] = await Promise.all([blob(head), blob(tree)]);
+      if (was && is && was !== is) {
+        const [mine, both] = await Promise.all([was, is].map((b) => exec("git", ["-C", repo, "cat-file", "blob", b], { maxBuffer: 1 << 28 }).then((r) => r.stdout)));
+        const whole = joined(both, mine);
+        if (whole !== both) {
+          writeFileSync(join(folder, "list"), whole);
+          tree = await exchange(tree, [["100644", await git(["hash-object", "-w", "--no-filters", join(folder, "list")]), LIST]]);
+        }
+      }
+      head = await git(["commit-tree", tree, "-p", head, "-p", theirs, "-m", `Merge ${branches[i]}`], { env: { ...process.env, ...who } });
+      now[step] = { commit: head, lost: [...less].sort() };
+      if (less.size) lost(branches[i], now[step].lost);
+    }
+    if (known) writeFileSync(known, JSON.stringify({ way, merges: now }));
+    return head;
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+}
+
+/** git in a checkout, under the desk's own name. `with` takes an environment first. */
+export function checkout(site) {
+  const call = (env, ...args) => run("git", ["-C", site, "-c", "user.name=The editor's desk", "-c", "user.email=desk@localhost", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", ...args], { env });
+  return Object.assign((...args) => call(process.env, ...args), { with: call });
+}
+
+/** Merges the branches in the checkout itself, one after another. It takes minutes, and only an older git needs it. */
+export async function oneByOne(site, there, branches, options, tell, lost = () => {}) {
+  const git = (args) => there(...args), gone = `${site}.lost`, first = await there("rev-parse", "HEAD");
   for (const [i, branch] of branches.entries()) {
     tell("Putting the branches together", `${i + 1} of ${branches.length}`);
+    writeFileSync(gone, "");
+    const theirs = await there("rev-parse", `${branch}^{commit}`), env = { ...process.env, ...(await fitting(git, first, theirs, gone)) };
+    let rows = [];
     try {
-      await there("-c", `core.attributesFile=${unions}`, "-c", `merge.rules.driver=${rules}`, "merge", "-q", "--no-edit", "-X", "theirs", branch);
+      await there.with(env, ...options, "merge", "-q", "--no-edit", "-X", "theirs", branch);
     } catch (e) {
-      // What is left is a file deleted on one side or added on both: the newer side counts.
-      const files = (await there("diff", "--name-only", "--diff-filter=U")).split("\n").filter(Boolean);
-      if (!files.length) throw e;
-      for (const f of files) await there("checkout", "--theirs", "--", f).then(() => there("add", "--", f), () => there("rm", "-q", "--cached", "--", f));
-      await there("commit", "-q", "--no-edit");
+      rows = (await there("ls-files", "-u", "-z")).split("\0").filter(Boolean);
+      if (!rows.length) throw e;
     }
+    const { files, less } = leftOver(rows, gone);
+    for (const [mode, blob, path] of files.values()) {
+      if (!blob) { await there("rm", "-q", "-f", "--ignore-unmatch", "--", path); continue; }
+      await there("update-index", "--add", "--cacheinfo", `${mode},${blob},${path}`);
+      await there("checkout", "--", path);
+    }
+    if (rows.length) await there("commit", "-q", "--no-edit");
+    if (less.size) lost(branch, [...less].sort());
     const list = "web/components/study/objects.tsx", before = await there("show", `HEAD^1:${list}`).catch(() => "");
     const whole = joined(readFileSync(join(site, list), "utf8"), before);
     if (whole !== readFileSync(join(site, list), "utf8")) {
       writeFileSync(join(site, list), whole);
       await there("commit", "-qam", "Things that compute, from both sides");
     }
+  }
+}
+
+/** The checkout, brought up to date with these pull requests. It returns those that lost lines in the site's shared code, with the files. `tell(step, detail)` is called as it goes. `made` asks for an earlier state instead: the commit to begin with and the heads that were merged into it, in their order. */
+export async function gather(repo, site, pulls, tell, made = null) {
+  const git = (...args) => run("git", ["-C", repo, ...args]);
+  const there = checkout(site);
+  tell("Fetching what was written");
+  const branches = made ? made.heads : ["main", ...pulls.map((p) => p.branch)].map((b) => `origin/${b}`), first = made?.root ?? `origin/${BASE}`;
+  if (!made) await git("fetch", "-q", "origin", ...[BASE, "online", "main", ...pulls.map((p) => p.branch)].map((b) => `+refs/heads/${b}:refs/remotes/origin/${b}`));
+  if (existsSync(join(site, ".git"))) {
+    await there("merge", "--abort").catch(() => {});
+  } else {
+    await git("worktree", "prune");
+    await git("worktree", "add", "-q", "--detach", site, first);
+  }
+  const options = mergeOptions(join(site, "..", "unions"), true), less = [], lost = (branch, files) => { const p = pulls.find((x) => `origin/${x.branch}` === branch); if (p) less.push({ n: p.n, title: p.title, files }); };
+  if (await inObjects(repo)) {
+    const joinedUp = await together(site, first, branches, options, { known: join(site, "..", "merges.json"), tell: (i) => tell("Putting the branches together", `${i} of ${branches.length}`), lost });
+    tell("Putting the files in place");
+    // Only what is new is written. A file that stays as it is keeps its date, so that the next build can take it over.
+    await there("checkout", "-q", "--detach", "-f", joinedUp);
+  } else {
+    await there("checkout", "-q", "--detach", "-f", first);
+    await oneByOne(site, there, branches, options, tell, lost);
   }
   const order = join(site, "docs/proposals/levels/order.yaml");
   writeFileSync(order, onceEach(readFileSync(order, "utf8")));
@@ -177,6 +307,7 @@ export async function gather(repo, site, pulls, tell, made = null) {
     const file = join(readings, name), text = readFileSync(file, "utf8"), whole = oneHead(text);
     if (whole !== text) writeFileSync(file, whole);
   }
+  return less;
 }
 
 /** The site, built in the checkout, after everything else the computer has to do (`nice`). The packages are installed again only when their list has changed. */
@@ -208,11 +339,11 @@ async function seek(own) {
 }
 
 /** The texts, the levels and the numbers. */
-export async function count(tools, site, file, tell) {
+export async function count(tools, site, file, tell, signal) {
   tell("Counting");
   const which = await python(join(site, ".."));
   mkdirSync(join(file, ".."), { recursive: true });
-  const collect = () => long("nice", [which, join(tools, "collect.py"), site, file], { cwd: site, env: { ...process.env, ARCHE_GITHUB_STALE: "1" } }, () => {});
+  const collect = () => long("nice", [which, join(tools, "collect.py"), site, file], { cwd: site, env: { ...process.env, ARCHE_GITHUB_STALE: "1" }, signal }, () => {});
   // A branch may be merged and deleted while its texts are being counted. The second time it is no longer asked for.
-  await collect().catch(collect);
+  await collect().catch((e) => { if (signal?.aborted) throw e; return collect(); });
 }

@@ -30,6 +30,22 @@ references:
 - grp.products.crt
 - tech.argue-one-prime-at-a-time
 - tech.bezout-on-exponents
+requires:
+- atom: grp.foundations.coprime-factorisation
+  capability: apply
+  reason: It produces the factors $x=g^{vn}=g^{-3}=g^9$ and $y=g^{um}=g^4$ in part (a).
+- atom: grp.foundations.primary-factorisation-of-element
+  capability: apply
+  reason: It makes the first exponent in part (c) a multiple of $45$ congruent to $1$ modulo $8$, and similarly for the other two prime powers.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It verifies the displayed orders of $g^9$ and $g^4$ and the three orders checked at the end of part (c).
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: It allows $g^{-3}$ to be replaced by $g^9$ and makes the chosen exponents unique modulo the order of $g$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: It gives the meaning of negative powers such as $g^{-3}$ and of the power notation used throughout.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]], and [[tech.argue-one-prime-at-a-time]] applied to one element: $g$ is split into

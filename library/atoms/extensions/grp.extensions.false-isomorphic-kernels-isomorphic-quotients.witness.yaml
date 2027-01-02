@@ -18,3 +18,28 @@ refutes: grp.extensions.false-isomorphic-kernels-isomorphic-quotients
 references:
 - grp.homs.false-iso-quotients-iso-kernels
 - grp.homs.false-iso-subgroups-iso-quotients
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $G=C_4\times C_2$ is written additively from the two cyclic factors, so its direct-product operation is used.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_4$ and $C_2$ are cyclic and supply the element $(1,0)$ and the double $2(a,b)$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Cyclic groups are abelian, which makes $C_4\times C_2$ abelian.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Because the ambient group is abelian, the subgroups $N$ and $M$ are normal, as the claim requires.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The quotient $G/N$ has exponent $2$ and order $4$, so it is the four-group $V_4$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both $G/N$ and $G/M$ are read as quotient groups in which multiples are taken modulo $N$ and $M$.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: The assertion that $(1,0)$ has order $4$ modulo $M$ rests on the description of the order of a coset in $G/M$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion that $G/N$ is $V_4$ while $G/M\cong C_4$ uses the notion of isomorphism of groups to see they differ.

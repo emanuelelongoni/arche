@@ -4,6 +4,8 @@ title: What if a prime divides almost all coefficients?
 status: draft
 commission: the reading "slopes" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.factoring.one-edge.a-tilted-line/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -97,7 +99,7 @@ $$(\text{height of } b_ic_j) + s(i + j) .$$
 If the product is $0$, the cell stays empty. Otherwise its number is the sum of a number for $b_i$, which is at least $w(g)$, and a number for $c_j$, which is at least $w(h)$. So it is at least $w(g) + w(h)$. This holds in every cell, so $w(gh) \ge w(g) + w(h)$.
 
 [^table]: ![table]
-  The table of the products. The black cell is the first one in both directions where the minimum is reached. Every other cell on its diagonal lies in the shaded part.
+  The table of the products. The cell with the full dot is the first one in both directions where the minimum is reached. Every other cell on its diagonal lies in the shaded part.
 
 :::pause
 Now show that there is equality. Take the *first* $i_0$ where $b_i$ reaches the minimum $w(g)$, and the *first* $j_0$ where $c_j$ reaches $w(h)$. What is true of the other cells on the diagonal through $(i_0, j_0)$?
@@ -140,6 +142,8 @@ In particular $X^n + 4$ is irreducible for all odd $n$.
 
 Eisenstein's criterion is the case where the line falls by $1$ altogether.
 
+::proofs remainders-or-line
+
 :::pause
 Use it to find for every $n \ge 1$ an irreducible polynomial of degree $n$ over the rational numbers.
 +++
@@ -172,6 +176,8 @@ So a whole point does not prove that there is a factor. It only leaves room for 
 
 ::drills edge
 
+::live ring-factoring/own-edge
+
 ## When the picture says nothing
 
 Take $1 + X + X^2 + X^3 + X^4$. All coefficients are $1$, so for every prime number all points have the height $0$. The picture is flat, and it says nothing.
@@ -195,6 +201,8 @@ If $p$ is a prime number, $1 + X + \cdots + X^{p - 1}$ is irreducible in $\mathb
 :::
 
 If the number of terms is a product $ab$ with $a, b > 1$, it is false: the sum is $(1 + X + \cdots + X^{a - 1})(1 + X^a + \cdots + X^{(b - 1)a})$. For four terms this is $(1 + X)(1 + X^2)$. The zeros of $1 + X + \cdots + X^{p - 1}$ are the $p$-th roots of $1$ except $1$ itself. Together with $1$ they divide the unit circle into $p$ equal parts. As the sum is irreducible, no polynomial of smaller positive degree with rational coefficients is $0$ at any of the $p$-th roots of $1$ other than $1$.
+
+::live ring-factoring/own-shift
 
 :::write whole-proof proof | The first criterion, from memory
 Let $p$ be a prime number and $f = a_nX^n + \cdots + a_0$ a polynomial with integer coefficients and $n \ge 1$. Let $p$ divide $a_0, \dots, a_{n - 1}$ but not $a_n$, and let $p^2$ not divide $a_0$. Prove that $f$ is not a product of two polynomials of positive degree with integer coefficients. You may use that polynomials over the field $\mathbb{F}_p$ of remainders modulo $p$ factor in only one way.

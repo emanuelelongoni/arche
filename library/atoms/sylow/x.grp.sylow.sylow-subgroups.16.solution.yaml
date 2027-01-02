@@ -24,6 +24,25 @@ references:
 - grp.sylow.normal-sylow-index
 - grp.sylow.normaliser-self-normalising
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Part (d) makes $P$ a Sylow $p$-subgroup of $M$, and part (b) keeps $gPg^{-1}$ a Sylow $p$-subgroup under conjugation.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: It gives that the normal Sylow subgroup $P$ is the only Sylow $p$-subgroup of $M$ and contains every $p$-element of $M$.
+- atom: grp.sylow.normal-sylow-index
+  capability: apply
+  reason: Applied to $M$ and its normal Sylow subgroup $P$, it yields that $p$ does not divide $[M:P]$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: It says that $P\trianglelefteq N_G(P)$, that a subgroup lies in its own normaliser, and that $g\in N_G(M)$ means $gMg^{-1}=M$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The conclusion speaks of $p$-elements of $M$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The notation $\mathrm{Syl}_p(M)$ and the maximality of a Sylow $p$-subgroup tell what must be proved for $P$ and $gPg^{-1}$.
 annotations:
   technique_note:
   - '[[tech.show-normal-by-uniqueness]] in (b): $P$ is the only subgroup of $M$ with a property that conjugation

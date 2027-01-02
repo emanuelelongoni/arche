@@ -14,3 +14,13 @@ source:
   last: 469
 refutes: grp.order.false-bounded-lattice-is-complete
 references: []
+requires:
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The first part checks that the family of finite or cofinite subsets of the natural numbers is a lattice.
+- atom: grp.order.supremum
+  capability: read
+  reason: The failure is that the family $S$ has no supremum in this lattice.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The witness checks that the lattice has a least element and a greatest element, namely the empty set and the whole set.

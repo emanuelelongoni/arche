@@ -3,11 +3,11 @@ kind: proof
 cluster: products
 status: draft
 title: Realising the pairs as labelled permutations
-gist: The twisted product is composition of bijections of $N$ in disguise, so the group laws are carried back from a group of permutations.
+gist: Each pair is a bijection of $N$ with a label from $H$. The twisted product composes the bijections and multiplies the labels, so the group laws are carried back from $\operatorname{Sym}(N) \times H$.
 body: |-
   *The idea*
 
-  Read the pair $(n, h)$ as the bijection $x \mapsto n\, \varphi_h(x)$ of $N$, labelled by $h$. Composing two such labelled bijections gives the labelled bijection of the twisted product, so the twisted product is composition of maps in disguise, and composition is associative.
+  Read the pair $(n, h)$ as the bijection $x \mapsto n\, \varphi_h(x)$ of $N$, labelled by $h$. Compose two such bijections and multiply their labels: this gives the labelled bijection of the twisted product. So the twisted product is the product of the group $\operatorname{Sym}(N) \times H$, which is associative. The label is needed, because two different $h$ may give the same bijection. If $\varphi$ is injective, the bijection alone is enough.
 
   *The argument*
 
@@ -92,7 +92,7 @@ hypotheses:
   note: Only the count in s5 uses it.
 techniques:
 - atom: tech.realise-inside-a-concrete-group
-  citation: The abstractly defined pairs are modelled as permutations of $N$ carrying a label, where the product is composition.
+  citation: The abstractly defined pairs are modelled as permutations of $N$ carrying a label from $H$, where the product composes the permutations and multiplies the labels.
   span: whole
 - atom: tech.transport-structure-along-an-isomorphism
   citation: The last step carries associativity, the identity and inverses back along the bijection $R$.
@@ -128,8 +128,8 @@ annotations:
 relations:
 - relation: illuminates
   target: grp.products.holomorph-as-normaliser
-  reason: This proof places N x| H inside Sym(N) x H through the maps x -> n phi_h(x); for H = Aut(N) these
-    maps form the normaliser of the left translations.
+  reason: This proof places N x| H inside Sym(N) x H through the maps x -> n phi_h(x); for H = Aut(N) acting
+    naturally these maps form the normaliser of the left translations.
 - relation: uses
   target: grp.products.semidirect-product-is-a-group.proof-check-the-axioms
   reason: The count of the pairs at the end is the one made in the last step of that proof.

@@ -16,3 +16,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (a) asks to identify $G$ up to isomorphism, so isomorphism must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The given numbers of elements of order $2$, $4$ and $3$ require the definition of element order.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (b) asks how many subgroups of orders $18$, $24$ and $12$ the group has.

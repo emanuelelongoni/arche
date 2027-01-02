@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The claim distinguishes generating $A_n$ from generating $S_n$, so the alternating group $A_n$ must be known.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The set whose generation is at issue is the set of $m$-cycles of $S_n$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The phrase that the $m$-cycles generate $A_n$ or $S_n$ is the definition of being a generating set.

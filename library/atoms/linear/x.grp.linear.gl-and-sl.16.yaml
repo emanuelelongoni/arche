@@ -12,3 +12,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The question asks for the normaliser $N_{GL_n(F)}(U_n(F))$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: '$GL_n(F)$ is the ambient group in which the normaliser is taken.'
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The groups $U_n(F)$ and $B_n(F)$ are defined in the question's claim.

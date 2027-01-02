@@ -15,6 +15,13 @@ techniques: []
 references:
 - grp.zoo.q8
 - grp.zoo.s3
+requires:
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: That entry identifies $e$ and the eight $3$-cycles as the elements whose orders divide $3$, and makes $(1\,3)(2\,4)$ a double transposition of order $2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup of $A_4$ must have order dividing $12$, and $9$ does not divide $12$.
 annotations:
   technique_note:
   - None from the registry. The solution compares a count with Lagrange's theorem and then computes one product.

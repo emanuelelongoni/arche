@@ -12,6 +12,19 @@ source:
   last: 450
 refutes: grp.linear.false-fixing-a-point-means-diagonalisable
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The witness works in $PGL_2(F)$ and uses that matrices differing by a nonzero scalar represent the same element.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The map $z \mapsto z + 1$ is read as a Möbius map on the projective line, with $\infty$ as a fixed point.
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: The check computes the characteristic polynomial $(x-\nu)^2$ of the matrices representing the map.
+- atom: lin.operator.diagonalisable
+  capability: read
+  reason: The conclusion that the matrix is not diagonalisable uses that a diagonalisable matrix with the single eigenvalue $\nu$ would be $\nu I$.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B8.lean
   declaration: Arche.Lessons.Sol.L4.B8.translationNotDiagonalisable

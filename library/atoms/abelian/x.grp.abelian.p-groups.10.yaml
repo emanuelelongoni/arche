@@ -17,3 +17,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: All three parts concern a finite abelian $p$-group $A$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Parts (a), (b) and (c) ask whether subgroups or the whole group occur as direct factors.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: Part (b) uses the subgroup $A^p$ of $p$-th powers and asks when a subgroup fails to lie in it.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (c) speaks of the quotient $A/H$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (c) assumes that the quotient $A/H$ is cyclic.

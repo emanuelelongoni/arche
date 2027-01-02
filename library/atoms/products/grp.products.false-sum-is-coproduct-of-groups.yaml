@@ -13,3 +13,13 @@ source:
 references:
 - grp.products.coproduct-of-abelian-groups
 - grp.products.homs-from-sum-commuting-images
+requires:
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The statement asks whether every family of homomorphisms out of the factors comes from a homomorphism out of $\bigoplus_i G_i$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: 'The assertion is about homomorphisms $\varphi_i : G_i \to K$ and a resulting homomorphism from the direct sum.'
+- atom: cat.families.coproduct
+  capability: read
+  reason: The final clause restates the assertion as saying that the direct sum is the coproduct among all groups.

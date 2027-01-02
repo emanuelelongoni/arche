@@ -14,6 +14,13 @@ refutes: grp.linear.false-every-isometry-is-linear
 references:
 - grp.linear.euclidean-group-decomposition
 - grp.linear.o2-rotations-and-reflections
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The first counterexample is the translation $t_{(1,0)}$ of the plane, which preserves distance and moves the origin to $(1,0)$.
+- atom: lin.maps.linear
+  capability: apply
+  reason: The contradiction uses linearity, which forces a linear map to send the zero vector to the zero vector.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B8.lean
   declaration: Arche.Lessons.Sol.L4.B8.isometryNotLinear

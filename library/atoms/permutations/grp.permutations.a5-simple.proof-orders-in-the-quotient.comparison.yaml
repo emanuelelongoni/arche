@@ -24,3 +24,22 @@ references:
 - grp.permutations.classes-of-a5
 - grp.permutations.eg-a5-table-of-class-sums
 - grp.sylow.simple-of-order-60
+requires:
+- atom: grp.permutations.a5-simple.proof-add-up-class-sizes
+  capability: reconstruct
+  reason: This is the class-size proof, whose use of the class list of $A_5$ the comparison assesses.
+- atom: grp.permutations.a5-simple.proof-force-a-3-cycle
+  capability: reconstruct
+  reason: This is the 3-cycle proof, whose conjugacy and generation steps the comparison contrasts with class sizes.
+- atom: grp.permutations.a5-simple.proof-orders-in-the-quotient
+  capability: reconstruct
+  reason: This is the element-counting proof, which uses only how many elements have each order and the trivial centre.
+- atom: grp.permutations.classes-of-a5
+  capability: read
+  reason: The class-size proof needs the five conjugacy classes of $A_5$ and the splitting of the five-cycles.
+- atom: grp.permutations.eg-a5-table-of-class-sums
+  capability: read
+  reason: The comparison cites the table of class-sum totals to show the verdict is unchanged if the five-cycles are counted as one block.
+- atom: grp.permutations.an-simple
+  capability: read
+  reason: The comparison says the 3-cycle proof is the one that extends to $A_n$ for every $n$ at least $5$.

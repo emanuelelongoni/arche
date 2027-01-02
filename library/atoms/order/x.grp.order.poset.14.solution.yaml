@@ -24,6 +24,34 @@ references:
 - grp.order.eg-hasse-diagrams
 - grp.order.isomorphism-invariants
 - tech.dualise-the-statement
+requires:
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: The proof compares comparable pairs through an isomorphism and uses that an isomorphism carries a least element to a least element.
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: The distinction between $V$ and $\Lambda$ uses that $V$ has a least element while $\Lambda$ does not.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The comparisons in (c) are made with the subgroups covering $\lbrace e \rbrace$ and those covered by the whole group.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It identifies the subgroup poset of $C_{12}$ with the positive divisors of $12$ ordered by divisibility.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: It gives the three intermediate subgroups used to see that swapping the least and greatest elements gives the dual of the $V_4$ subgroup poset.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: It supplies the four intermediate subgroups that give the stated self-dual shape for $S_3$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It supplies the counts five and three for subgroups of $D_4$ covering $\lbrace e \rbrace$ and covered by $D_4$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It says that one subgroup of $Q_8$ covers $\lbrace 1 \rbrace$ and three are covered by $Q_8$.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: It gives the seven subgroups of $A_4$ covering $\lbrace e \rbrace$ and the five covered by $A_4$.
 annotations:
   technique_note:
   - '[[tech.dualise-the-statement]].'

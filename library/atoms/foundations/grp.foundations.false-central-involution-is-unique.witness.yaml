@@ -14,6 +14,16 @@ refutes: grp.foundations.false-central-involution-is-unique
 references:
 - grp.zoo.d4
 - grp.zoo.v4
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The first witness is $V_4$, which supplies several involutions, so its definition and element list are needed.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The count of three involutions in $V_4$ uses the definition of an involution.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: That every element of $V_4$ commutes with every element uses the definition of an abelian group.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B01.lean
   declaration: Arche.Lessons.Sol.L1.B01.central_involution_not_unique

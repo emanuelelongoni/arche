@@ -68,7 +68,8 @@ section Exponential
 
 open Nat (choose factorial)
 
-/-- The factor `(n - j)/n`; it is `0` for `j ≥ n`. -/
+/-- The factor `max (n - j) 0 / n`; it is `0` for `j ≥ n`, because the subtraction is that of `ℕ`. For
+`n = 0` it is `0`, too. That row plays no part in the limit. -/
 noncomputable def factor (n j : ℕ) : ℝ := ((n - j : ℕ) : ℝ) / n
 
 theorem factor_nonneg (n j : ℕ) : 0 ≤ factor n j := by unfold factor; positivity
@@ -88,7 +89,8 @@ theorem factor_tendsto (j : ℕ) : Tendsto (fun n => factor n j) atTop (𝓝 1) 
 /-- The table: the `k`-th term of the binomial theorem for `(1 + x/n)ⁿ`. -/
 noncomputable def entry (x : ℂ) (n k : ℕ) : ℂ := (choose n k : ℂ) * (x ^ k / (n : ℂ) ^ k)
 
-/-- The entry is `x^k/k!` times the `k` factors `n/n`, `(n-1)/n`, …, `(n-k+1)/n`. -/
+/-- The entry is `x^k/k!` times the `k` factors `max (n - j) 0 / n` with `0 ≤ j < k`. For `1 ≤ k ≤ n` these are
+`n/n`, `(n-1)/n`, …, `(n-k+1)/n`, and for `k > n` one of them is `0`. -/
 theorem entry_eq (x : ℂ) (n k : ℕ) :
     entry x n k = x ^ k / (factorial k : ℂ) * ((∏ j ∈ range k, factor n j : ℝ) : ℂ) := by
   have h1 : (factorial k : ℂ) * (choose n k : ℂ) = ∏ j ∈ range k, ((n - j : ℕ) : ℂ) := by

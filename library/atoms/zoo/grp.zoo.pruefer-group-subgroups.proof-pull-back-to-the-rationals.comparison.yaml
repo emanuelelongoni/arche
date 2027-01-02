@@ -20,3 +20,25 @@ source_proof_group:
 - grp.zoo.pruefer-group-subgroups.proof-pull-back-to-the-rationals
 references:
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.zoo.pruefer-group-subgroups.proof-largest-order-present
+  capability: reconstruct
+  reason: Among the two compared proofs, this is the largest-order proof, which works inside $P$ and uses only the cyclic layers.
+- atom: grp.zoo.pruefer-group-subgroups.proof-pull-back-to-the-rationals
+  capability: reconstruct
+  reason: The pull-back proof is the other proof compared, the one that gets the list from the classification in $\mathbb{Q}$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The step that an element of order $p^m$ generates $C_m$ uses the fact that a cyclic group has exactly one subgroup of each order dividing its order.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The statement that subgroups of $\mathbb{Q}/\mathbb{Z}$ correspond to subgroups of $\mathbb{Q}$ containing $\mathbb{Z}$ is the correspondence theorem.
+- atom: grp.zoo.q-subgroup-classification
+  capability: read
+  reason: The identification of the subgroups of $\mathbb{Q}$ containing $\mathbb{Z}$ with the sets $S_{1,M}$ is the classification of subgroups of $\mathbb{Q}$.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The comparison works with $\mathbb{Q}/\mathbb{Z}$ and the Prüfer group $P$, so their definition as groups is used.
+- atom: grp.zoo.q-subgroup-exponent-sequence
+  capability: read
+  reason: The sets $S_{1,M}$, one for every exponent sequence $M$, are the notation for the subgroups of $\mathbb{Q}$ in the pull-back description.

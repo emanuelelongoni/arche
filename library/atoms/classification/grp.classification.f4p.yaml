@@ -16,3 +16,16 @@ references:
 - grp.classification.faithful-c4-on-cp-unique
 - grp.products.semidirect-product
 - grp.zoo.f20
+requires:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: It shows that $(\mathbb{Z}/p)^\times$ is cyclic, so that an element $i$ of order $4$ exists.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It provides elements of order $4$ and the single element of order $2$, giving $i^2 \equiv -1 \pmod p$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It says that $a^k \mapsto a^{ki}$ is an automorphism of $C_p$, so $C_4$ can act on $C_p$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: '$F_{4p}$ is defined as the semidirect product $C_p \rtimes C_4$.'

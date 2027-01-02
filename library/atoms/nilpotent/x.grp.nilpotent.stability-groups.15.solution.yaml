@@ -31,6 +31,34 @@ references:
 - tech.expand-one-plus-nilpotent-binomially
 - tech.test-against-infinite-groups
 - tech.work-in-a-quotient
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof speaks of $b$ having order $m$ and of an element of order $3$ or $1$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: For $c = b^{m/q}$ the order is $m/\gcd(m,m/q)=q$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The proof forms $Q = \mathbb{Z}^n / 3^k \mathbb{Z}^n$, a finite quotient group of order $3^{kn}$.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Because $c$ maps $3^k\mathbb{Z}^n$ into itself, it induces an endomorphism $\bar c$ of $Q$.
+- atom: grp.homs.order-of-image-element
+  capability: apply
+  reason: The induced map $\bar c$ is an image of $c$, so its order divides $q$.
+- atom: grp.nilpotent.stability-group
+  capability: read
+  reason: The proof says that $\bar c$ stabilises the chain $Q = Q_0 \ge Q_1 \ge \dots \ge Q_k = 0$.
+- atom: grp.nilpotent.stability-group-coprime
+  capability: apply
+  reason: The order of $\bar c$ is the prime $q$ prime to $|Q|$, contradicting the coprime stability theorem.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: Since $I$ and $B$ commute, the binomial theorem gives $I = a^3 = I + 3^{k+1} B + 3^{2k+1} B^2 + 3^{3k} B^3$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The statement about the reduction map is that its kernel is trivial, hence the map is injective.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]], [[tech.expand-one-plus-nilpotent-binomially]], [[tech.test-against-infinite-groups]].'

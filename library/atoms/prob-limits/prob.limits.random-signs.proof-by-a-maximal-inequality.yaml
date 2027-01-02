@@ -18,6 +18,25 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: prob.independence.blocks
+  capability: apply
+  reason: The variable $T_k1_{A_k}$ depends on signs up to $k$ and $T_n-T_k$ only on later signs, so the mean of their product is $0$ and the mixed terms vanish.
+- atom: ana.integrate.linear
+  capability: apply
+  reason: Linearity and monotonicity of the integral are used when the events $A_k$ are added and when $E(T_n^2)=\sum_{m<k\le n}a_k^2$ is computed.
+- atom: ana.measure.probability
+  capability: read
+  reason: The proof works in a probability space with events $A_k$ and $B_t$ and with expectations of random variables.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: For each fixed $m$ the events that some $m<k\le n$ reaches the level increase with $n$, so continuity from below gives the bound for some $k>m$; these bounds then tend to $0$ as $m\to\infty$.
+- atom: ana.line.cauchy
+  capability: apply
+  reason: Outside the union of the events $B_{1/j}$ the partial sums $S_k$ form a Cauchy sequence, which is the criterion for convergence.
+- atom: ana.series.sum
+  capability: apply
+  reason: The series $\sum\varepsilon_na_n$ and its partial sums $S_k$ are interpreted as an infinite series in the sense of that entry.
 proves: prob.limits.random-signs
 parts:
 - id: idea

@@ -18,3 +18,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The product rule for $gh$ and $hg$ in $H(F)$ is the one introduced with the Heisenberg group.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: The assertion that a $2 \times 2$ determinant is zero exactly for dependent columns uses the determinant defined there.
+- atom: lin.bases.dependent
+  capability: read
+  reason: The final characterisation of commuting pairs depends on the meaning of linearly dependent vectors given there.

@@ -25,6 +25,22 @@ references:
 - grp.abelian.number-of-abelian-groups
 - tech.argue-one-prime-at-a-time
 - tech.separate-existence-completeness-distinctness
+requires:
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The proof uses the subgroups $G[2]$, $G[4]$ and $G[8]$ determined by the given numbers of solutions.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: The numbers $r_{2,1}$, $r_{2,2}$ and $r_{2,3}$ read from the counts determine the $2$-power factors of $G$.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The checks $|G[2]| = 2 \cdot 2$, $|G[4]| = 4 \cdot 4$ and $|G[8]| = 8 \cdot 4$ use the size formula for $G[n]$ in a product of cyclic groups.
+- atom: grp.abelian.isomorphism-criterion
+  capability: apply
+  reason: The absence of another group fitting the counts and the distinction between the two groups in part (b) are settled by the isomorphism criterion.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: Part (b) says the two listed groups have different elementary divisors.
 annotations:
   technique_note:
   - '[[tech.separate-existence-completeness-distinctness]], [[tech.argue-one-prime-at-a-time]].'

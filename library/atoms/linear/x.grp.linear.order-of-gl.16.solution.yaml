@@ -37,6 +37,34 @@ references:
 - tech.act-by-conjugation-on-subgroups
 - tech.stabilise-a-flag
 - x.grp.linear.gl-and-sl.16
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: The proof writes an element of $U_n(\mathbb{F}_q)$ with diagonal $1$, zeros below, and arbitrary entries above, which is the definition of the upper unitriangular group.
+- atom: lin.pivot.triangle
+  capability: apply
+  reason: Every matrix in $U_n(\mathbb{F}_q)$ has determinant $1$ because it is upper triangular with all diagonal entries $1$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The equality $|U_n(\mathbb{F}_q)|=q^{n(n-1)/2}$ is compared with the largest power of $p$ dividing $|GL_n(\mathbb{F}_q)|$, and $|GL_2(\mathbb{F}_q)|=q(q-1)^2(q+1)$ is used later.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: The conclusion that a subgroup of order $q^{n(n-1)/2}$ is a Sylow $p$-subgroup uses the definition of Sylow subgroups.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The Sylow $p$-subgroups of $GL_2(\mathbb{F}_q)$ are the conjugates of $U$, by the conjugacy theorem for Sylow subgroups.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The number of Sylow subgroups is written using the normaliser $N_G(U)$, so the elements normalising a subgroup must be known.
+- atom: grp.cosets.conjugates-of-subgroup-count
+  capability: apply
+  reason: The equality between the number of conjugates of $U$ and the index of $N_G(U)$ is what yields $[G:N_G(U)]$.
+- atom: grp.linear.unitriangular-normal-in-triangular
+  capability: apply
+  reason: The converse step $N_G(U)=B_2(\mathbb{F}_q)$ uses that $U$ is normal in $B_2(\mathbb{F}_q)$.
+- atom: grp.linear.counting-subspaces
+  capability: apply
+  reason: The final bijection compares the $q+1$ Sylow subgroups with the $q+1$ lines of $\mathbb{F}_q^2$.
 annotations:
   technique_note:
   - '[[tech.stabilise-a-flag]], [[tech.act-by-conjugation-on-subgroups]].'

@@ -21,6 +21,25 @@ references:
 - grp.nilpotent.finite-characterisation
 - grp.sylow.all-sylow-normal
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: The proof starts from the equivalence between nilpotence and all Sylow subgroups being normal with the direct-product decomposition.
+- atom: grp.extensions.normal-p-complement
+  capability: apply
+  reason: In the only-if part that entry says the normal $p_j$-complement $K_j$ consists exactly of the $p_j'$-elements, so $P\le K_j$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The conclusion $M=P$ uses maximality of a Sylow $p_i$-subgroup containing the $p_i$-group $M$.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: It makes both the intersection $M=\bigcap_{j\ne i}K_j$ and the product of the normal factors normal.
+- atom: grp.homs.quotient-of-product
+  capability: apply
+  reason: For the direct product of the Sylow subgroups this gives $G/K_i\cong P_i$ in the if part.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The statement that $|M|$ divides $|K_j|$ for $j\ne i$ is Lagrange's theorem applied to $M\le K_j$.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]].'

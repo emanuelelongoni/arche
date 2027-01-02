@@ -14,3 +14,13 @@ refutes: grp.free.false-terminating-rewriting-has-unique-normal-forms
 references:
 - grp.free.confluence-lemma
 - grp.free.eg-systems-without-unique-forms
+requires:
+- atom: grp.free.rewriting-system
+  capability: read
+  reason: The rules $a\, b \to a$ and $b\, a \to b$ are a rewriting system, and termination and irreducibility are read from it.
+- atom: grp.free.word
+  capability: read
+  reason: The word $a\, b\, a$ and its forms $a\, a$ and $a$ are words over the alphabet of $a$ and $b$.
+- atom: grp.free.eg-systems-without-unique-forms
+  capability: apply
+  reason: This example states that the given terminating system has two irreducible forms for $a\, b\, a$, namely $a\, a$ and $a$.

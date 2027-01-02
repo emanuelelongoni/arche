@@ -18,6 +18,16 @@ references:
 - grp.zoo.cn-subgroup-lattice
 - grp.zoo.zn-is-a-group
 - x.grp.zoo.cyclic-groups-and-integers.11
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: In $\mathbb{Z}/n$ the equation $dx = 0$ means $r_n(dx) = 0$, that is $n$ divides $dx$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Since $n'$ is prime to $d'$, the step from $n'$ divides $d'x$ to $n'$ divides $x$ is Euclid's lemma.
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: The solution writes $an' + bd' = 1$ and $x = an'x + b(d'x)$, which is Bézout's identity for the coprime pair $n', d'$.
 annotations:
   technique_note:
   - None from the registry. The solution turns the equation into a divisibility of integers and cancels the common

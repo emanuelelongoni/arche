@@ -17,6 +17,22 @@ references:
 - grp.series.refine-to-composition-series
 - grp.series.refine-to-composition-series.proof-refine-against-a-composition-series
 - grp.series.subnormal-subgroup
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: Line B is read as the chain supplied by the definition of a subnormal subgroup.
+- atom: grp.series.refine-to-composition-series
+  capability: apply
+  reason: Line F applies the theorem on refining to a composition series and records that a refinement keeps the old terms.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Line E concludes that the tail is a composition series of $T$, and the V4 counterexample also uses the notion of a composition series.
+- atom: grp.series.refinement
+  capability: read
+  reason: The selection of lines uses the meaning of a refinement of a series and of keeping its terms.
+- atom: grp.zoo.v4
+  capability: read
+  reason: In $V_4$ the elements $a$ and $b$ generate distinct order-$2$ subgroups, giving the counterexample to line C.
 annotations:
   technique_note:
   - None from the registry. The order is forced by which line introduces each object the next one uses.

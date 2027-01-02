@@ -17,3 +17,28 @@ source:
 references:
 - grp.solvable.closure-properties
 - grp.zoo.f20
+requires:
+- atom: grp.zoo.f20
+  capability: read
+  reason: The example works with the group of $20$ affine maps $x \mapsto ax+b$ of $\mathbb{F}_5$ and writes its translations and multipliers.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since $T$ is the kernel of the homomorphism $\delta$ onto $C_4$, the quotient $G/T$ is isomorphic to $C_4$.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Part 3 of the closure theorem gives $\operatorname{dl}(G) \le 1 + 1 = 2$ from the abelian kernel and quotient.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The equalities $G' = T$ and $T' = 1$ concern the derived subgroup of a group.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The notation $G''$ and the derived length $\operatorname{dl}(G)$ come from the derived series.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Because $G/T \cong C_4$ is abelian, the criterion gives $G' \le T$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The computation of $[m_a,t_b]$ and its value $t_{(a-1)b}$ uses the definition of the commutator.
+- atom: grp.solvable.metabelian-group
+  capability: read
+  reason: The closing conclusion that $G$ is metabelian without being abelian uses the definition $G'' = 1$.

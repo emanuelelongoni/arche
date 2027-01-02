@@ -15,3 +15,10 @@ references:
 - grp.nilpotent.subgroups-subnormal
 - grp.series.false-subnormal-defect-at-most-two
 - grp.series.normal-closure-series
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The values $N(H)$ and $N(N(H))$ are normalisers, so their definition is used.
+- atom: grp.nilpotent.pair-d8-and-s3-normalisers
+  capability: apply
+  reason: Case 1 of this comparison supplies $N(H)=\langle s, r^4\rangle$ and $N(N(H))=\langle s, r^2\rangle$ in $D_8$, showing that the tower does not reach $D_8$.

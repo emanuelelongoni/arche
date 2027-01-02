@@ -19,3 +19,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The six Sylow $5$-subgroups of $G$ are being acted on by conjugation, and that entry gives that subgroup action.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The kernel of the action on the six Sylow $5$-subgroups is the kernel of its permutation homomorphism, which is what $K$ is here.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (b) asks for the conclusion $G \cong S_5$, so the notion of an isomorphism of groups is needed to read the question.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis $n_5(G)=6$ and the action on the six Sylow $5$-subgroups require the definition of Sylow subgroups and the notation $n_5$.

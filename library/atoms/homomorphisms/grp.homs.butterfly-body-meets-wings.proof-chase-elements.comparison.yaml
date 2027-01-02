@@ -18,3 +18,13 @@ source_proof_group:
 - grp.homs.butterfly-body-meets-wings.proof-chase-elements
 references:
 - grp.homs.false-intersection-distributes
+requires:
+- atom: grp.homs.butterfly-body-meets-wings.proof-chase-elements
+  capability: read
+  reason: The comparison describes this element-chasing proof and the way it handles each wing separately.
+- atom: grp.homs.butterfly-body-meets-wings.proof-dedekind
+  capability: read
+  reason: The comparison describes this proof through Dedekind's law and the rearrangement of products.
+- atom: grp.cosets.dedekind-law
+  capability: read
+  reason: The Dedekind proof rearranges products into the shape required by Dedekind's modular law, so that law's statement is needed.

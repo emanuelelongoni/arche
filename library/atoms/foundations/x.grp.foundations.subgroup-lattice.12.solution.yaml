@@ -28,6 +28,31 @@ references:
 - grp.pgroups.elementary-abelian
 - grp.zoo.elementary-abelian
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The elements are residue classes and $pv = 0$ lets the scalar multiple be defined independently of the integer representative.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: A subgroup is closed under adding an element to itself, so it is closed under multiplication by scalars.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: The residues modulo $p$ form the field $\mathbb{F}_p$, so the scalar multiplication makes $G$ the vector space $\mathbb{F}_p^2$ and nonzero differences have inverses.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: The identification of subgroups with subspaces uses the definition of a vector space and its subspaces.
+- atom: grp.linear.linear-independence
+  capability: apply
+  reason: The argument checks that $v$ and $w$ are linearly independent when $w$ is outside the line $\mathbb{F}_p v$.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Two independent vectors in a space of dimension $2$ give coordinates, so every element is $\alpha v + \beta w$.
+- atom: lin.exchange.subspace
+  capability: apply
+  reason: The step from two independent vectors to a basis in a space of dimension two uses that in a known finite dimension one half of the definition of a basis implies the other.
+- atom: grp.foundations.hasse-diagram
+  capability: apply
+  reason: The diagram with $0$, the $p+1$ lines and $G$ is the subgroup diagram whose edges join comparable covers.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]].'

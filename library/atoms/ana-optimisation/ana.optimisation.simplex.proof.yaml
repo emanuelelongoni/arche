@@ -22,6 +22,13 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: lin.systems.same-solutions
+  capability: apply
+  reason: A step solves the equation for $x_j$ and inserts it in the other equations, an invertible change that keeps the solutions.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Since a dictionary is determined by $B$ and only finitely many sets $B$ exist, a run that never stops must repeat one dictionary.
 proves: ana.optimisation.simplex
 parts:
 - id: idea

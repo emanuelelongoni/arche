@@ -34,6 +34,46 @@ references:
 - tech.lift-from-a-quotient
 - tech.pass-through-a-characteristic-subgroup
 - tech.work-in-a-quotient
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It makes $Z=Z(P)$ non-trivial, as line E requires and as makes $|G/Z|<|G|$.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: It makes $Z(P)$ characteristic in $P$, the point used to prefer line B.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Together with $P$ normal in $G$, it gives that $Z$ is normal in $G$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It allows the quotients $G/Z$, $N/Z$ and $N/Z\cong S_3$ in the counterexample to be formed.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It turns a complement of $N/Z$ in $G/Z$ into the subgroup $K/Z$ of line A.
+- atom: grp.solvable.schur-zassenhaus-abelian-case
+  capability: apply
+  reason: It justifies line F, which applies the abelian case inside $K$.
+- atom: grp.solvable.complement-of-normal-hall-subgroup-by-order
+  capability: apply
+  reason: It is the lemma that line C uses to recognize $H$ of order $m$ as a complement of $N$.
+- atom: grp.zoo.d4-normality-not-transitive
+  capability: apply
+  reason: It shows that normality is not transitive, so the reasoning of line D is invalid; line B separately proves the conclusion.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: It forms the counterexample $G=C_7\times S_3\times C_5$ with $N=C_7\times S_3$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: In the counterexample to line Y, $N/Z\cong S_3$ is non-abelian.
+- atom: grp.homs.quotient-of-product
+  capability: apply
+  reason: It computes $N/Z\cong S_3$ in $G=C_7\times S_3\times C_5$ with $N=C_7\times S_3$.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The induction hypothesis applies to $N/Z$ as a normal Hall subgroup of $G/Z$.
+- atom: grp.products.complement
+  capability: read
+  reason: Line C and the application of the abelian case use the notion of a complement.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]], [[tech.work-in-a-quotient]], [[tech.lift-from-a-quotient]],

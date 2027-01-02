@@ -1,0 +1,21 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Every line has two halves
+  ask: 'What stands on the left of a line of a proof, and why must one keep it?'
+  say: 'The assumptions that are open at the moment. A sentence in the middle of a proof is claimed only under them. A proof is a finite list of such
+    lines, each of which comes from earlier ones by a rule, and so it can be checked without an idea of what it is about.'
+- part: 'A proof, checked line by line'
+  ask: 'How is "there is one, call it $x$" written with both halves, and what must hold for the letter?'
+  say: 'One assumes $\varphi$ for this $x$ and reaches some $\chi$. Then the assumption is dropped, since $\exists x\,\varphi$ is known. The letter
+    $x$ must be free neither in the other assumptions nor in $\chi$.'
+- part: 'Which word is wrong?'
+  ask: '"Assume that $x$ is zero. As $x$ was arbitrary, every number is zero." What exactly does "arbitrary" promise?'
+  say: 'That $x$ does not occur free in any assumption that is still open. Here $x=0$ is assumed, so the step is forbidden. And at the end the
+    assumption was forgotten as well.'
+- part: What the rules respect
+  ask: 'How can one know that nobody will ever derive "every number is zero" without assumptions?'
+  say: 'Each rule leads from lines that are true in a structure, for every assignment that makes their assumptions true, to a line of the same kind.
+    So what is derivable is true in every structure. In the integers "every number is zero" is false.'
+- part: What no step changes
+  ask: 'There are infinitely many attempts. How does one show that something cannot be reached at all?'
+  say: 'Find a property that is there in the beginning, that no single step loses, and that the goal does not have. For derivations it is truth in a
+    chosen world. That each true consequence can also be derived is the converse, a theorem of Gödel.'

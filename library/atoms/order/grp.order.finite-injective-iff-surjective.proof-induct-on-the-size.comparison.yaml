@@ -19,3 +19,10 @@ source_proof_group:
 - grp.order.finite-injective-iff-surjective.proof-induct-on-the-size
 references:
 - grp.order.false-injective-self-map-is-onto
+requires:
+- atom: grp.order.finite-injective-iff-surjective.proof-add-up-the-fibres
+  capability: read
+  reason: The comparison contrasts the fibre-adding proof with the inductive one, so the reader needs the count of the fibres carried out in that proof.
+- atom: grp.order.finite-injective-iff-surjective.proof-induct-on-the-size
+  capability: read
+  reason: The comparison describes the inductive proof that removes one point and passes through a right inverse, so the reader must know that argument.

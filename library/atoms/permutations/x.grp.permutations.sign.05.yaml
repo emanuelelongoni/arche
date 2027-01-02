@@ -17,3 +17,10 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.permutations.inversions
+  capability: read
+  reason: The displayed formula for $\varepsilon(\pi)$ uses $\mathrm{inv}(\sigma)$ and $\mathrm{inv}(\tau)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim is that $\varepsilon$ is a homomorphism, so the product condition it is meant to satisfy must be understood.

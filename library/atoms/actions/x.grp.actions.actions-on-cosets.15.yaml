@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The question asks for actions of $S_3$ and for homomorphisms out of it.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: Counting actions up to isomorphism requires knowing when two actions are isomorphic.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The equivalent formulation counts homomorphisms into the symmetric groups on $3$ and $6$ points.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The parenthetical formulation of the question is in terms of homomorphisms from $S_3$ to $S_n$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The parenthetical equivalence identifies two homomorphisms when they differ by conjugation in $S_n$.

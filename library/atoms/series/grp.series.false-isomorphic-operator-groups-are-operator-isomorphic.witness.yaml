@@ -14,3 +14,13 @@ source:
   last: 463
 refutes: grp.series.false-isomorphic-operator-groups-are-operator-isomorphic
 references: []
+requires:
+- atom: grp.series.operator-group
+  capability: read
+  reason: The two structures on $C_2$ are $W$-groups with the one operator acting in two ways, and the witness checks the condition for a $W$-isomorphism.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The witness asks whether the two copies of $C_2$ are isomorphic as groups and checks that their only group isomorphism is the identity, so the definition of group isomorphism is used.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The two operators are specified as the identity and the trivial endomorphism of $C_2$, so the notion of an endomorphism is used.

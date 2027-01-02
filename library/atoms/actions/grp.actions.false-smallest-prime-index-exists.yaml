@@ -16,6 +16,10 @@ source:
   last: 377
 references:
 - grp.actions.smallest-prime-index
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim asks for a subgroup whose index is a specified prime, so the definition of index is needed.
 title: A subgroup of smallest prime index need not exist
 gist: The theorem on the smallest prime index is conditional, and reading it as a statement of existence
   is an error.

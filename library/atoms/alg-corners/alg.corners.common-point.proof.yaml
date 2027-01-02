@@ -14,6 +14,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: The last part treats congruence classes on an algebra with an operation $m$.
+- atom: alg.structures.quotient
+  capability: read
+  reason: 'A congruence is compatible with the operations, so replacing an argument by a congruent one gives congruent results: in particular $m(a,b,c)\mathrel{\alpha}m(a,a,c)$.'
 proves: alg.corners.common-point
 parts:
 - id: argument

@@ -25,6 +25,22 @@ references:
 - grp.free.false-generating-set-of-free-group-is-a-basis
 - grp.free.rank
 - tech.rewrite-along-a-transversal
+requires:
+- atom: grp.free.eg-kernel-onto-c3
+  capability: apply
+  reason: The example states that $K$ is the set of words whose exponent sum is divisible by $3$, and that $K$ is free of rank $4$.
+- atom: grp.free.schreier-transversal
+  capability: recognise
+  reason: The missing prefix $a$ of $ab$ shows that $T$ is not closed under prefixes, so $T$ fails the definition of a Schreier transversal.
+- atom: grp.free.schreier-basis
+  capability: apply
+  reason: The displayed values of $\gamma(t,x)$ use the definition in that theorem, and the failure of $T$ to be Schreier explains why its conclusion does not apply.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Exponent sums $0$, $1$ and $2$ give three different values in $C_3$, so the kernel cosets containing $\epsilon$, $b$ and $ab$ are distinct.
+- atom: grp.free.free-group
+  capability: apply
+  reason: A free basis cannot contain two elements inverse to one another, since then a non-empty reduced word of length $2$ would evaluate to $e$.
 annotations:
   technique_note:
   - '[[tech.rewrite-along-a-transversal]] for the computation; the verdict comes from exhibiting a relation.'

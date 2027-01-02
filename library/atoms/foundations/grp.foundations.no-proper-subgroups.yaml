@@ -16,3 +16,13 @@ source:
   last: 182
 references:
 - grp.foundations.false-no-proper-subgroups-implies-prime-order
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The statement concerns the subgroups of $G$, including $\lbrace e\rbrace$ and $G$ itself.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (c) characterises the groups in question as cyclic of prime order, so the meaning of cyclic is needed.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The phrase prime order in part (c) uses finiteness and the order of a group.

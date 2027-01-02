@@ -25,6 +25,31 @@ references:
 - grp.abelian.subgroups-of-prufer
 - grp.abelian.torsion-need-not-split
 - grp.abelian.torsion-primary-decomposition
+requires:
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: Parts 1, 2, 3 and 5 decide when quotients, products and generated subgroups of divisible groups are divisible, as used in (a), (c), (d) and (e).
+- atom: grp.products.direct-product
+  capability: read
+  reason: The componentwise product in the direct product gives $2(q,s)=(2q,0)$ and makes the projection onto $C_2$ a homomorphism in (a).
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The definitions fix the groups $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{Z}(2^\infty)$ in which orders and components are computed in (c) and (d).
+- atom: grp.zoo.circle
+  capability: apply
+  reason: The proposition on the circle gives the correspondence $\overline{x}\mapsto e^{2\pi i x}$ between $\mathbb{Q}/\mathbb{Z}$ and the roots of unity in (d).
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The order of $e^{2\pi i x}$ equals the order of $\overline{x}$ because the correspondence in (d) is an isomorphism.
+- atom: grp.abelian.torsion-primary-decomposition
+  capability: apply
+  reason: The primary decomposition says that the order of an element of $\mathbb{Q}/\mathbb{Z}$ is the product of the orders of its primary components.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: The theorem on $\mathbb{Z}(p^\infty)$ supplies that each Prüfer group is divisible in (e).
+- atom: grp.abelian.divisible-group
+  capability: apply
+  reason: The definition shows that failure of $3y = 1$ to have a solution $y$ in $\mathbb{Z}[1/2]$ means that group is not divisible in (b).
 annotations:
   technique_note:
   - None from the registry. Each part applies one part of [[grp.abelian.divisible-closure]] or exhibits

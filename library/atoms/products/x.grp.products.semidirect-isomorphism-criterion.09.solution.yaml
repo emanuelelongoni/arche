@@ -50,6 +50,43 @@ references:
 - tech.classify-actions-up-to-equivalence
 - tech.distinguish-by-an-invariant
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: The solution begins from $\operatorname{Aut}(C_p \times C_p) = GL_2(\mathbb{F}_p)$ and its order.
+- atom: grp.products.unique-nontrivial-action-of-prime
+  capability: apply
+  reason: Part 1 reduces nontrivial actions of $C_q$ to conjugacy classes of subgroups of order $q$ in the automorphism group.
+- atom: grp.products.count-semidirect-products
+  capability: apply
+  reason: In parts (a), (b) and (c) the counting theorem turns classes of actions into the number of groups, and in part (d) it gives only the upper bound.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: In part (a) all subgroups of order $3$ in the group of order $6$ are conjugate Sylow subgroups.
+- atom: lin.channels.polynomial
+  capability: apply
+  reason: The claim that the minimal polynomial of $A$ divides $(x - 1)(x - 2)(x - 4)$ uses that the minimal polynomial divides every annihilating polynomial.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: The stated bound of degree at most $2$ on the minimal polynomial is attributed in the text to Cayley–Hamilton.
+- atom: lin.operator.diagonalisable
+  capability: apply
+  reason: The possible matrices of order $2$ or $3$ are classified by passing to a basis of eigenvectors for the split minimal polynomial.
+- atom: lin.turn.similarity
+  capability: apply
+  reason: Conjugate matrices have the same eigenvalues with multiplicities, and the swap of coordinates makes the two diagonal orders conjugate.
+- atom: grp.products.semidirect-centre
+  capability: apply
+  reason: The centre of each group $G_A$ is computed as the vectors fixed by $A$ together with $0$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: A subgroup of order $7$ is normal in $G_A$ exactly when $A$ maps its line to itself, which uses the definition of a normal subgroup.
+- atom: grp.products.semidirect-isomorphism-converse
+  capability: apply
+  reason: Part 2 of the converse shows that a subgroup of order $7$ lies in the normal factor $\widehat{N}$.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: Part (d) uses that $GL_2(\mathbb{F}_2)$ is isomorphic to $S_3$ and has three conjugate elements of order $2$.
 annotations:
   technique_note:
   - '[[tech.classify-actions-up-to-equivalence]], [[tech.do-linear-algebra-over-fp]], [[tech.distinguish-by-an-invariant]].'

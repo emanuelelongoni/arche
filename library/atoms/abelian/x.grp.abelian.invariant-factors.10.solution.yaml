@@ -15,6 +15,22 @@ techniques: []
 references:
 - grp.abelian.generators-and-invariant-factors.proof-map-onto-an-elementary-group
 - grp.abelian.minimal-number-of-generators
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The ordering turns on what a homomorphism does with images and why the map of line B is a homomorphism.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The claim that images of generators generate the image of $\varphi$, and the conclusion $k \ge r$, rest on taking generated subgroups.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Checking that the map of line B is well defined uses the normal form of elements in an internal direct product.
+- atom: grp.abelian.eg-bound-attained
+  capability: apply
+  reason: Line E's assertion that $(\mathbb{Z}/p)^r$ needs $r$ generators is the attained bound for an elementary abelian group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Checking that the map of line B is well defined also uses that exponents on a cyclic factor are determined modulo the order of its generator.
 annotations:
   technique_note:
   - None from the registry. The order is fixed by which line uses which.

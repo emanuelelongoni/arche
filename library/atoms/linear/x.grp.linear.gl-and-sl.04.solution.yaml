@@ -14,6 +14,13 @@ solves: x.grp.linear.gl-and-sl.04
 techniques: []
 references:
 - grp.linear.unitriangular-normal-in-triangular
+requires:
+- atom: lin.pivot.product
+  capability: apply
+  reason: Row $1$ and row $2$ of $g$ are multiplied by the columns of $u$ and then $gu$ is multiplied by $g^{-1}$ using the row-by-column rule.
+- atom: ring.witt.field
+  capability: apply
+  reason: The cancellation $-b/d+b/d=0$ and the simplification to $ax/d$ use field arithmetic and the nonzero assumptions on $a$ and $d$.
 annotations:
   technique_note:
   - None from the registry. The missing step is one matrix product.

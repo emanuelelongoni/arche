@@ -23,6 +23,25 @@ references:
 - grp.permutations.centraliser-of-n-cycle
 - grp.permutations.cycle-decomposition
 - grp.permutations.power-of-a-cycle
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: It identifies the cycle of $\sigma$ through $y$ with the orbit of $y$ under $\langle\sigma\rangle$, which is the set used in (ii).
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The notions of $n$-cycle and of the cycle through $y$ are those defined there.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It explains why the order of $\sigma^m$ being $n$ makes the order of $\sigma$ a multiple of $n$ rather than equal to $n$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It confirms that $(1\,2\,3)(4\,5)$ in $S_6$ has order $6$, the counterexample showing that order $n$ need not mean an $n$-cycle.
+- atom: grp.permutations.power-of-a-cycle
+  capability: read
+  reason: Candidate (iv) is rejected because part 2 applies only when $\sigma$ is already a single cycle.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Having $n$ different powers gives an order at least $n$, the step discussed under candidate (iii).
 annotations:
   technique_note:
   - None from the registry. The step uses only that a power of $\sigma$ keeps every point inside its cycle

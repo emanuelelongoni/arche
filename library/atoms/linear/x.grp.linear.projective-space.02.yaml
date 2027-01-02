@@ -20,3 +20,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The problem concerns points and lines of the projective plane over $\\mathbb{F}_2$ or $\\mathbb{F}_3$ that a given matrix fixes.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The question asks for the number of points and lines left in place by each matrix.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The matrices have entries in the fields $\\mathbb{F}_2$ and $\\mathbb{F}_3$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The matrix $\mathrm{diag}(1,1,2)$ in (b) is written in the notation for diagonal matrices defined there.

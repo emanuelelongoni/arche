@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.actions.action-on-subsets
+  capability: read
+  reason: The stabiliser is taken for the action of $G$ on its subsets by left translation.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup $K$ is the stabiliser of the finite subset $S$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Parts (a) and (b) express $S$ as right cosets such as $Ks$ and $Lx$.

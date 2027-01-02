@@ -26,6 +26,19 @@ references:
 - grp.foundations.q-no-maximal-subgroup
 - tech.distinguish-by-an-invariant
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.foundations.eg-number-systems
+  capability: apply
+  reason: The proof uses the additive groups of $\mathbb{Q}$ and $\mathbb{R}$ and the multiplicative group of non-zero rationals, in which the positive rationals are multiplied, and the group of positive reals.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: 'The definition of an isomorphism is used both to check $exp(a + b) = exp(a) exp(b)$ and to suppose that $f : \mathbb{Q} \to \mathbb{Q}_{>0}$ preserves sums as products.'
+- atom: grp.homs.eg-standard-maps
+  capability: apply
+  reason: The exponential with the rule $exp(a + b) = exp(a) exp(b)$ is the standard homomorphism from the additive reals to the positive reals.
+- atom: nt.approx.root-two
+  capability: apply
+  reason: The obstruction in part (b) uses that $2$ has no rational square root.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] in (b): being divisible by $2$ is preserved by isomorphisms. [[tech.transport-structure-along-an-isomorphism]]:

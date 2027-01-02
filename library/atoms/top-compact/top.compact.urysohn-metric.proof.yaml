@@ -18,6 +18,22 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: ana.line.supremum
+  capability: apply
+  reason: The passage from $d(x,C)\le d(x,y)+d(y,c)$ for every $c\in C$ to $d(x,C)\le d(x,y)+d(y,C)$ uses the infimum provided by the least-upper-bound property of the reals.
+- atom: top.base.metric
+  capability: read
+  reason: The proof works with the distance, balls and open sets of a metric space, and uses the triangle inequality in $d(x,C)\le d(x,c)\le d(x,y)+d(y,c)$.
+- atom: ana.near.maps
+  capability: read
+  reason: The inequality $|d(x,C)-d(y,C)|\le d(x,y)$ is used to verify continuity in the sense of maps between metric spaces.
+- atom: top.weights.normalise
+  capability: apply
+  reason: With the nonnegative continuous functions $d(x,A)$ and $d(x,B)$ and positive denominator, it gives continuity of the quotient $f(x)=\frac{d(x,A)}{d(x,A)+d(x,B)}$.
+- atom: top.sep.closed-set
+  capability: read
+  reason: For closed $C$, the equality $d(x,C)=0$ makes every ball around $x$ meet $C$, and closedness then forces $x\in C$.
 proves: top.compact.urysohn-metric
 parts:
 - id: idea

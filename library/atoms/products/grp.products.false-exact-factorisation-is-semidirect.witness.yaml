@@ -13,3 +13,19 @@ source:
 refutes: grp.products.false-exact-factorisation-is-semidirect
 references:
 - grp.zoo.s4
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The subgroups lie in $S_4$, and the elements $C$ and $P$ are computed as permutations in the symmetric group.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup $P$ is the stabiliser of $4$, so the definition of a stabiliser is used.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The cyclic subgroup $C=\langle (1\,2\,3\,4) \rangle$ is formed by the powers of one permutation.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The step $|C| \cdot |P| = 24$, hence $CP = S_4$, uses the size formula for a product of subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Showing that neither $C$ nor $P$ is normal uses the condition on conjugates in the definition of a normal subgroup.

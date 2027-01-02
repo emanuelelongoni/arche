@@ -12,3 +12,13 @@ source:
   last: 427
 refutes: grp.extensions.false-maschke-in-any-characteristic
 references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The example is a representation of $C_2$ on $\mathbb{F}_2^2$, and the claim concerns invariant complements for such representations.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The plane $\mathbb{F}_2^2$, its three lines and the complements of the invariant line are subspaces of a vector space.
+- atom: lin.invariant.subspace
+  capability: read
+  reason: The line $W$ through $(1,1)$ is invariant under the coordinate swap, and the reader must know what an invariant subspace is.

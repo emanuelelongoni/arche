@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The exercise asks for the number of composition series of four groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The direct-product definition explains the coordinatewise multiplication in the products $C_{10} \times C_{10}$ and $C_3 \times C_3$, and in the direct powers $C_2^4$ and $C_5^3$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The notation $C_2$, $C_3$, $C_5$ and $C_{10}$ refers to cyclic groups.

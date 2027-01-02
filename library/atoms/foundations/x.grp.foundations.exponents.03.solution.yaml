@@ -17,6 +17,16 @@ techniques: []
 references:
 - grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one
 - grp.foundations.powers-in-a-monoid
+requires:
+- atom: grp.foundations.associativity
+  capability: apply
+  reason: The second equality identifies the re-association in $a^m (a^{-1})^m (a^{-1})^{k-m}$ with the product where the first two factors are grouped.
+- atom: grp.foundations.powers-in-a-monoid
+  capability: apply
+  reason: The first step $(a^{-1})^k = (a^{-1})^m (a^{-1})^{k-m}$ is the non-negative exponent law in a monoid.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: The fourth step and the writing $(a^{-1})^{k-m} = a^{-(k-m)} = a^{m-k}$ use the definition of negative integer powers.
 annotations:
   technique_note:
   - None from the registry. The missing case reuses the pairing of Case 1 on the other factor.

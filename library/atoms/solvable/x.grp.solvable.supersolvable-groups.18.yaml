@@ -17,3 +17,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: All three statements ask whether groups are supersolvable, so the defining property must be understood.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (a) asks about the direct product $S_3\times S_3$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Parts (b) and (c) impose conditions on the Sylow $3$-subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (b) and (c) require that the Sylow $3$-subgroup be normal.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (c) strengthens normality to a cyclic Sylow $3$-subgroup.

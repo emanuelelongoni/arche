@@ -13,3 +13,25 @@ source:
 references:
 - grp.extensions.all-sylow-cyclic
 - grp.extensions.z-group-converse
+requires:
+- atom: grp.extensions.z-group-converse
+  capability: state
+  reason: The hypotheses are the conditions of the converse for each triple, namely $r^n\equiv 1\pmod m$ and $\gcd(m,n(r-1))=1$.
+- atom: grp.extensions.all-sylow-cyclic
+  capability: apply
+  reason: The consequent passes from the parametrised groups to all Z-groups of order $N$ using the structure theorem.
+- atom: grp.extensions.metacyclic-group
+  capability: read
+  reason: The statement uses the notion of a Z-group and of the groups $G(m,n,r)$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The condition compares the generated subgroups in the group of units $(\mathbb{Z}/m)^\times$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The classification speaks of $H$ as a cyclic subgroup of $(\mathbb{Z}/m)^\times$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The classification requires $H$ to be a cyclic subgroup of $(\mathbb{Z}/m)^\times$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The first criterion asks whether $r$ and $r'$ generate the same subgroup of $(\mathbb{Z}/m)^\times$.

@@ -31,3 +31,28 @@ references:
 - grp.classification.order-12-normal-sylow
 - grp.classification.split-data-determine-group
 - grp.zoo.dic3
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: It gives the orders $3$ and $4$ of the Sylow $3$- and Sylow $2$-subgroups of a group of order $12$.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The Sylow $3$-subgroup and any Sylow $2$-subgroup have coprime orders and therefore meet only in the identity.
+- atom: grp.classification.order-12-normal-sylow
+  capability: apply
+  reason: It states that in a group of order $12$ either the subgroup of order $3$ is normal or the Sylow $2$-subgroup is normal and isomorphic to $V_4$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The uniqueness of the Sylow subgroup in question is what turns it into a normal subgroup.
+- atom: grp.products.semidirect-finite-criterion
+  capability: apply
+  reason: With one of the two subgroups normal, coprime orders and product equal to $12$, this gives the semidirect decomposition of $G$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The subgroup of order $3$ is cyclic, so it is written $C_3$.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The Sylow $2$-subgroup of order $4$ is either cyclic $C_4$ or the Klein four-group $V_4$.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The table names $Dic_3$ and records generators $a,b$ with $b$ of order $4$ inverting $a^2$.

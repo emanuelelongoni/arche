@@ -1,0 +1,148 @@
+owner: dev.geo.conics.ruler.sixth-point
+piles:
+- name: hexagons
+  title: Opposite sides
+  show: 3
+  note: '*Write the order down.* $1\,2\,3\,4\,5\,6$, and opposite are $12$ and $45$, $23$ and $56$, $34$ and $61$.'
+  items:
+  - id: dev.geo.conics.ruler.sixth-point/another-order
+    marks: {purpose: choose-the-order, capability: apply, about: [geo.projective.pascal], needs: [], world: six points on a conic, load: 1, belief: Opposite
+        sides depend only on the six points.}
+    form: choice
+    question: The six points $A, B, C, D, E, F$ of a conic are taken in the order $A, C, E, B, D, F$. Which pairs of lines are opposite sides?
+    options:
+    - $AC$ and $BD$, $CE$ and $DF$, $EB$ and $FA$
+    - $AC$ and $EB$, $CE$ and $BD$, $BD$ and $FA$
+    - $AB$ and $DE$, $BC$ and $EF$, $CD$ and $FA$
+    - $AC$ and $DF$, $CE$ and $FA$, $EB$ and $BD$
+    notes:
+    - ''
+    - The first side is opposite to the fourth.
+    - This is the order $A, B, C, D, E, F$.
+    - The first side is opposite to the fourth.
+    answer: 0
+    explanation: The sides are $AC, CE, EB, BD, DF, FA$. The first belongs to the fourth, the second to the fifth, and the third to the sixth.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.ruler.sixth-point/parabola-parallel
+    marks: {purpose: compute-on-a-parameter, capability: apply, about: [geo.plane.pascal], needs: [], world: points of a parabola, load: 2}
+    form: choice
+    question: On the parabola $y = x^2$ the line through the points with $x = s$ and $x = t$ has the slope $s + t$. Six points with $x = t_1, \dots, t_6$
+      form a hexagon. The first and the fourth side are parallel, and so are the second and the fifth. What follows?
+    options:
+    - The third and the sixth side are parallel, too.
+    - The third and the sixth side are perpendicular.
+    - Nothing about the third and the sixth side.
+    - All sides are parallel.
+    notes:
+    - ''
+    - Add and subtract the two equations for the slopes.
+    - Where is the line through the first two common points?
+    - The slopes $t_1 + t_2$ and $t_2 + t_3$ are different.
+    answer: 0
+    explanation: From $t_1 + t_2 = t_4 + t_5$ and $t_2 + t_3 = t_5 + t_6$ one gets $t_1 - t_3 = t_4 - t_6$, so $t_3 + t_4 = t_6 + t_1$. In Pascal's theorem
+      the line is the line at infinity.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.ruler.sixth-point/degree-of-form
+    marks: {purpose: count-zeros-on-the-curve, capability: apply, about: [geo.projective.pascal.proof], needs: [], world: forms on a conic, load: 2}
+    form: numbers
+    question: A conic is run through by forms of degree two in $s$ and $t$. A curve of degree $4$ does not contain it.
+    rows:
+    - In how many points can they meet at most?
+    answer:
+    - 8
+    explanation: Put the parameters into the equation of the curve. One gets a form of degree $4 \cdot 2 = 8$ that is not zero, and it has at most eight
+      zeros.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.ruler.sixth-point/where-is-r
+    marks: {purpose: spend-the-free-choice, capability: explain, about: [geo.table.pascal-converse.proof], needs: [], world: a cubic and a line, load: 2}
+    form: choice
+    question: In the proof of the converse $\lambda$ is chosen such that $f - \lambda g$ is zero at a point $r$ of the line $m$. Why must $r$ be different
+      from $X$, $Y$ and $Z$?
+    options:
+    - There $f - \lambda g$ is zero for every $\lambda$, so one would not get a fourth zero on $m$.
+    - There $g(r) \ne 0$, so $\lambda$ would not exist.
+    - Otherwise the six points would lie on $m$.
+    - It need not be different.
+    notes:
+    - ''
+    - How large are $f$ and $g$ at $X$?
+    - Do the six points depend on $r$?
+    - How many zeros on $m$ are needed for degree three?
+    answer: 0
+    explanation: A form of degree three that has only three zeros on a line need not contain it.
+    lean:
+      status: open
+      scope: To be written.
+- name: duality
+  title: Exchange the words
+  show: 2
+  note: '*Point and line, lies on and passes through, common point and line through both.* Exchange all of them at once.'
+  items:
+  - id: dev.geo.conics.ruler.sixth-point/dual-of-five
+    marks: {purpose: exchange-points-and-lines, capability: apply, about: [geo.conics.brianchon], needs: [], world: lines in the real plane, load: 2}
+    form: choice
+    question: Five points, no three on a line, lie on exactly one conic, and it is no pair of lines. What does this say after points and lines are exchanged?
+    options:
+    - Five lines, no three through one point, are tangents of exactly one conic.
+    - Five lines, no two parallel, are tangents of exactly one conic.
+    - Five tangents of a conic have five common points on one conic.
+    - Five points with their tangents fix a conic.
+    notes:
+    - ''
+    - Parallel lines meet at infinity. What about three lines through one point?
+    - Which object replaces "lies on the conic"?
+    - Only points were given. What do they become?
+    answer: 0
+    explanation: Points become lines, "on a line" becomes "through a point", and points of a conic become tangents of a conic. The tangents of the
+      conic with the matrix $A$ are the solutions for $A^{-1}$, so the conic is known if its tangents are.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.ruler.sixth-point/diagonals-around-circle
+    marks: {purpose: exchange-points-and-lines, capability: recognise, about: [geo.conics.brianchon], needs: [], world: hexagons around a circle, load: 1,
+      belief: Only regular hexagons have diagonals through one point.}
+    form: choice
+    question: All six sides of a convex hexagon touch one circle. What is true of its three long diagonals, which join opposite corners?
+    options:
+    - They pass through one point.
+    - They pass through the centre of the circle.
+    - They have three common points on one line.
+    - They are equally long.
+    notes:
+    - ''
+    - Take a hexagon that is not symmetric.
+    - This would be a word from Pascal's theorem.
+    - Take the square with the corners $(\pm1, \pm1)$ and cut off the two right corners along $x + y = \sqrt2$ and $x - y = \sqrt2$.
+    answer: 0
+    explanation: This is Brianchon's theorem for a circle. The point need not be the centre.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.ruler.sixth-point/triangle-touching
+    marks: {purpose: let-things-fall-together, capability: apply, about: [geo.conics.brianchon], needs: [], world: a triangle around a circle, load: 3}
+    form: choice
+    question: 'Let the hexagon around a circle degenerate into a triangle: each side counts twice, and the common point of a double tangent is its point
+      of contact. What does Brianchon''s theorem become?'
+    options:
+    - The lines from the corners to the points of contact on the opposite sides pass through one point.
+    - The perpendiculars to the sides at the points of contact pass through one point.
+    - The three points of contact lie on one line.
+    - The lines that halve the angles pass through one point.
+    notes:
+    - ''
+    - This is true, but it says nothing about corners.
+    - They lie on the circle.
+    - This is true, but which lines join opposite corners here?
+    answer: 0
+    explanation: The corners of the hexagon are, in turn, a point of contact and a corner of the triangle. Opposite to a corner of the triangle is the point
+      of contact on the opposite side. To be exact, take two tangents near to each side. For six different tangents the theorem holds. The three diagonals move
+      into the three lines, and the determinant of their coefficients is $0$ all the time, so also at the end.
+    lean:
+      status: open
+      scope: To be written.

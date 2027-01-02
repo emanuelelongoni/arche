@@ -16,3 +16,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: Part (a) treats an endomorphism not assumed normal, and part (b) asks whether the constructed $u$ is normal.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question uses $K=\ker f^n$, $H=\operatorname{im} f^n$ and restrictions of $f$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Part (a) states $KH=G$ and asks what kind of product of $K$ and $H$ the group is.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (b) is set in $D_4$ and names its elements $r$ and $s$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (b) asks whether the image of $u$ is central.

@@ -21,6 +21,19 @@ references:
 - grp.series.minimal-normal-subgroup
 - grp.series.special-cases-of-operators
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.series.special-cases-of-operators
+  capability: apply
+  reason: Part 2 tells us that the normal $G$-subgroups of $N$ are exactly the normal subgroups of $G$ contained in $N$.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: The terms $G$-simple and $G$-simple quotient used in both parts are defined there.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (b) works in the quotient groups $H/K$ and $G/K$ and with conjugation by $gK$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It translates the condition that $H/K$ have no proper nontrivial subgroup normal in $G/K$ into the absence of a normal subgroup of $G$ strictly between $K$ and $H$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]] (part (b): normal subgroups of $G/K$ inside $H/K$ are the images of

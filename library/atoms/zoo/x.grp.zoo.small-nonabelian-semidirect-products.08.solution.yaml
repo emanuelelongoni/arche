@@ -15,6 +15,10 @@ techniques: []
 references:
 - grp.zoo.dic3-power-formula
 - grp.zoo.heisenberg-p-exponent
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: apply
+  reason: The first equality applies the product rule for $U(a,b,c)$ to $U(na,nb,\ldots)U(a,b,c)$, gaining the cross term $na\cdot b$ in the corner.
 annotations:
   technique_note:
   - None from the registry. The step is the product rule (H1) followed by Pascal's rule for binomial coefficients.

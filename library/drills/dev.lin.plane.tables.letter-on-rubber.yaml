@@ -1,0 +1,272 @@
+owner: dev.lin.plane.tables.letter-on-rubber
+piles:
+- name: read-the-columns
+  title: Read the columns
+  show: 2
+  place: before "How much larger?"
+  note: '*Ask the two arrows.* Where does $(1,0)$ go, and where does $(0,1)$? The answers are the columns, and there is
+    nothing else to find out.'
+  items:
+  - id: dev.lin.plane.tables.letter-on-rubber/image-of-a-point
+    marks:
+      purpose: image-from-columns
+      capability: apply
+      about:
+      - lin.plane.tables
+      needs: []
+      world: the plane
+      load: 1
+      belief: The rows are the images of the two arrows.
+    form: numbers
+    question: An even pull carries $(1,0)$ to $(3,1)$ and $(0,1)$ to $(-2,2)$. To which point does $(2,-1)$ go?
+    rows:
+    - First coordinate
+    - Second coordinate
+    answer:
+    - 8
+    - 0
+    explanation: $2\cdot(3,1)-1\cdot(-2,2)=(6+2,\;2-2)=(8,0)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LetterOnRubber.lean
+      declaration: Arche.Drills.Items.LetterOnRubber.image_of_a_point
+      scope: "Every linear map of the real plane with the two given values carries (2,-1) to (8,0), by the calculation of
+        the explanation, and such a map exists. An even pull is taken to mean a linear map."
+  - id: dev.lin.plane.tables.letter-on-rubber/table-of-a-diagonal-mirror
+    marks:
+      purpose: write-a-table
+      capability: apply
+      about:
+      - lin.plane.tables
+      needs: []
+      world: the plane
+      load: 2
+      belief: A mirror has a minus sign in its table.
+    form: choice
+    question: Which table belongs to the mirror in the line $y=x$?
+    options:
+    - $\begin{pmatrix}0&1\\1&0\end{pmatrix}$
+    - $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$
+    - $\begin{pmatrix}-1&0\\0&-1\end{pmatrix}$
+    - $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$
+    notes:
+    - ''
+    - The first column is right. But $(0,1)$ goes to $(-1,0)$ here, so this is the quarter turn to the left.
+    - It carries $(1,0)$ to $(-1,0)$ and turns everything by half a turn. A mirror in $y=x$ leaves $(1,1)$ where it is.
+    - This mirror keeps $(1,0)$, so its line is the first axis.
+    answer: 0
+    explanation: The mirror exchanges $(1,0)$ and $(0,1)$. So the first column is $(0,1)$ and the second one is $(1,0)$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.plane.tables.letter-on-rubber/enough-information
+    marks:
+      purpose: determined-by-two-arrows
+      capability: recognise
+      about:
+      - lin.plane.tables
+      needs: []
+      world: the plane
+      load: 3
+      belief: Only the images of $(1,0)$ and $(0,1)$ determine a linear map.
+    form: choice
+    many: true
+    question: A linear map carries two arrows to known places. From which pairs can one find its table?
+    options:
+    - $(1,1)$ and $(1,-1)$
+    - $(1,2)$ and $(2,4)$
+    - $(3,0)$ and $(1,1)$
+    - $(0,0)$ and $(1,0)$
+    notes:
+    - ''
+    - The second is twice the first, so its image tells nothing new.
+    - ''
+    - Every linear map carries $(0,0)$ to $(0,0)$.
+    answer:
+    - 0
+    - 2
+    explanation: From the first pair one gets $(1,0)$ as half of the sum and $(0,1)$ as half of the difference. From the
+      third pair $(1,0)$ is a third of the one, and $(0,1)=(1,1)-(1,0)$. In the other pairs the two arrows lie on one line through $0$.
+    lean:
+      scope: To be written.
+      status: open
+- name: areas
+  title: Areas and their sign
+  show: 2
+  place: before "Can one go back?"
+  note: '*Two questions, one number.* The size of $ad-bc$ is the factor by which areas are multiplied. It does not decide how long a single arrow becomes: the tables with the rows $(4,0)$, $(0,1)$ and $(1,0)$, $(0,4)$ both have the number $4$, but they take $(1,0)$ to arrows with the lengths $4$ and $1$. The sign, which one must
+    not read from single entries, says if the plane was turned over.'
+  items:
+  - id: dev.lin.plane.tables.letter-on-rubber/area-of-the-image
+    marks:
+      purpose: factor-for-areas
+      capability: apply
+      about:
+      - lin.plane.area
+      needs: []
+      world: the plane
+      load: 1
+      belief: The area is multiplied by the sum of the entries.
+    form: numbers
+    question: A triangle has the area $5$. What is the area of its image?
+    rows:
+    - Under $\begin{pmatrix}2&1\\1&3\end{pmatrix}$
+    - Under $\begin{pmatrix}1&7\\0&1\end{pmatrix}$
+    - Under $\begin{pmatrix}1&2\\3&1\end{pmatrix}$
+    answer:
+    - 25
+    - 5
+    - 25
+    explanation: The numbers $ad-bc$ are $6-1=5$, then $1$, and $1-6=-5$. The area is multiplied by $5$, by $1$ and by $5$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.plane.tables.letter-on-rubber/turned-over
+    marks:
+      purpose: sign-of-the-factor
+      capability: recognise
+      about:
+      - lin.plane.area
+      needs: []
+      world: the plane
+      load: 2
+      belief: A table with a minus sign turns the plane over.
+    form: choice
+    many: true
+    question: Under which tables does the letter F become a mirror image, perhaps slanted or stretched?
+    options:
+    - $\begin{pmatrix}0&1\\1&0\end{pmatrix}$
+    - $\begin{pmatrix}-1&0\\0&-1\end{pmatrix}$
+    - $\begin{pmatrix}1&2\\1&1\end{pmatrix}$
+    - $\begin{pmatrix}1&-5\\0&1\end{pmatrix}$
+    notes:
+    - ''
+    - Two minus signs look like a mirror, but $ad-bc=(-1)(-1)=1$. This is half a turn.
+    - ''
+    - A minus sign alone does not turn the plane over. This is a slide, with $ad-bc=1$.
+    answer:
+    - 0
+    - 2
+    explanation: One needs $ad-bc<0$. The numbers are $-1$, $1$, $-1$ and $1$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.plane.tables.letter-on-rubber/twice-as-long
+    marks:
+      purpose: factor-for-areas
+      capability: explain
+      about:
+      - lin.plane.area
+      needs: []
+      world: the plane
+      load: 2
+      belief: If all lengths are doubled, all areas are doubled.
+    form: choice
+    question: A table has $ad-bc=4$. What follows?
+    options:
+    - All areas are multiplied by $4$.
+    - All lengths are multiplied by $2$.
+    - All lengths are multiplied by $4$.
+    - No arrow keeps its length.
+    notes:
+    - ''
+    - Only if the table stretches equally in all directions. $\begin{pmatrix}4&0\\0&1\end{pmatrix}$ does not.
+    - Then areas would be multiplied by $16$.
+    - $\begin{pmatrix}4&0\\0&1\end{pmatrix}$ keeps $(0,1)$.
+    answer: 0
+    explanation: The factor speaks about areas only. Lengths in different directions may change very differently.
+    lean:
+      scope: To be written.
+      status: open
+- name: the-way-back
+  title: The way back
+  show: 2
+  place: before "What if one pulls twice?"
+  note: '*Is it flat?* Ask first if $ad-bc$ is $0$. If it is not, every point has exactly one origin, and the formula for
+    the way back gives it.'
+  items:
+  - id: dev.lin.plane.tables.letter-on-rubber/find-the-origin
+    marks:
+      purpose: undo-a-table
+      capability: apply
+      about:
+      - lin.plane.area
+      needs: []
+      world: the plane
+      load: 2
+      belief: The way back has the table with the inverses of the entries.
+    form: numbers
+    question: Which point goes to $(4,7)$ under $\begin{pmatrix}1&1\\2&3\end{pmatrix}$?
+    rows:
+    - First coordinate
+    - Second coordinate
+    answer:
+    - 5
+    - -1
+    explanation: Here $ad-bc=1$, and the way back is $\begin{pmatrix}3&-1\\-2&1\end{pmatrix}$. It carries $(4,7)$ to $(12-7,\;-8+7)=(5,-1)$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.plane.tables.letter-on-rubber/pressed-flat
+    marks:
+      purpose: flat-tables
+      capability: recognise
+      about:
+      - lin.plane.area
+      needs: []
+      world: the plane
+      load: 2
+      belief: A table that presses the plane flat contains a $0$.
+    form: choice
+    many: true
+    question: Which tables cannot be undone?
+    options:
+    - $\begin{pmatrix}2&4\\1&2\end{pmatrix}$
+    - $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$
+    - $\begin{pmatrix}1&0\\0&0\end{pmatrix}$
+    - $\begin{pmatrix}3&3\\3&-3\end{pmatrix}$
+    notes:
+    - ''
+    - It contains two zeros, but $ad-bc=1$. It is a quarter turn to the right, and the turn to the left undoes it.
+    - ''
+    - The entries look alike, but the columns $(3,3)$ and $(3,-3)$ do not lie on one line through $0$. $ad-bc=-18$.
+    answer:
+    - 0
+    - 2
+    explanation: $2\cdot2-4\cdot1=0$ and $1\cdot0-0\cdot0=0$. In the first table the second column is twice the first one.
+      The third table throws every point straight onto the first axis.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/LetterOnRubber.lean
+      declaration: Arche.Drills.Items.LetterOnRubber.pressed_flat
+      scope: "The first and the third table cannot be undone, the second and the fourth can. For every real 2 by 2 table, to
+        be undone by some table on both sides is proved equivalent to ad-bc ≠ 0 and to the map of the plane
+        being bijective. Also the four values of ad-bc and what the notes and the explanation say of the
+        tables."
+  - id: dev.lin.plane.tables.letter-on-rubber/what-goes-to-zero
+    marks:
+      purpose: flat-tables
+      capability: apply
+      about:
+      - lin.plane.area
+      needs: []
+      world: the plane
+      load: 3
+      belief: Only $0$ goes to $0$.
+    form: choice
+    question: Which points go to $(0,0)$ under $\begin{pmatrix}1&2\\2&4\end{pmatrix}$?
+    options:
+    - All multiples of $(2,-1)$
+    - Only $(0,0)$
+    - All multiples of $(1,2)$
+    - All multiples of $(2,1)$
+    notes:
+    - ''
+    - $(2,-1)$ goes there as well.
+    - This is the line on which all images lie. The question is where the points come from, not where they go.
+    - $(2,1)$ goes to $(4,8)$.
+    answer: 0
+    explanation: One needs $x+2y=0$. The second equation $2x+4y=0$ is the same one twice. So $x=-2y$.
+    lean:
+      scope: To be written.
+      status: open

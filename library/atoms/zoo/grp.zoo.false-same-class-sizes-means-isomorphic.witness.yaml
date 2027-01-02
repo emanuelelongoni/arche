@@ -12,6 +12,19 @@ source:
   last: 495
 refutes: grp.zoo.false-same-class-sizes-means-isomorphic
 references: []
+requires:
+- atom: grp.zoo.dic3-data-sheet
+  capability: apply
+  reason: The data sheet gives the dicyclic group its class sizes $1, 1, 2, 2, 3, 3$ and its single element of order $2$.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: For $D_6$ it gives the class sizes $1, 1, 2, 2, 3, 3$, matching those of the first group.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: For $D_6$ it counts $7$ elements of order $2$, while the first group has only $1$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism would preserve how many elements have order $2$, so the counts $1$ and $7$ rule out an isomorphism.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B6.lean
   declaration: Arche.Lessons.Sol.L8.B6.class_sizes

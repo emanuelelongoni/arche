@@ -27,6 +27,19 @@ references:
 - grp.linear.transvections-generate
 - grp.permutations.generators-of-sn
 - tech.reach-a-known-generating-set
+requires:
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: The products $UL$, $LU$ and $PUP$ are computed with matrix multiplication modulo $2$.
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: Part (a) counts the matrices for which $ad-bc$ is $1$ modulo $2$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The six matrices generate $GL_2(\mathbb{F}_2)$, and $U^2\equiv I$ gives $\langle U\rangle=\lbrace I,U\rbrace$.
+- atom: grp.foundations.check-on-generators
+  capability: apply
+  reason: Since $PUP$ is shown to equal $L$, checking on generators gives that $\langle P,U\rangle$ contains $\langle U,L\rangle$.
 annotations:
   technique_note:
   - '[[tech.reach-a-known-generating-set]] in (c): the new set is shown to generate by producing from it the members

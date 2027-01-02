@@ -22,6 +22,28 @@ references:
 - grp.pgroups.elementary-abelian-classification
 - grp.pgroups.elementary-abelian-subgroup-count
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Part (a) expands $px$ using distributivity over sums of scalars and vectors, and then handles $\bar 0\cdot x=0$.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: The vector-space structure is over $\mathbb{F}_p$, so the fact that the prime residue field is a field is used.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Parts (a) and (b) work with the additive groups of residues modulo $p$ and modulo $p^2$.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Part (c) notes that the multiples $1,1+1,1+1+1,\dots$ cannot all be different in a finite field, so two coincide.
+- atom: ring.witt.field
+  capability: apply
+  reason: Part (c) uses that a field has no zero divisors when it concludes that $m=ab$ with both factors nonzero is impossible.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Parts (a) and (c) conclude that the additive group under consideration is elementary abelian, so that notion must be understood.
+- atom: grp.pgroups.elementary-abelian-classification
+  capability: apply
+  reason: The last step applies that a finite elementary abelian $p$-group has order $p^n$ for some $n$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]] in (c): the additive group of $F$ is read as a vector space over

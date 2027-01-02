@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Parts (a) and (b) concern finite $p$-groups and $2$-groups.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (a) asks whether the centre of a finite $p$-group is cyclic.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) uses cyclic groups as the property to test.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Parts (b) and (c) speak of conjugacy classes and their sizes.

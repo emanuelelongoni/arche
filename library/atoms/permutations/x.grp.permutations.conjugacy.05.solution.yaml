@@ -25,6 +25,13 @@ references:
 - grp.permutations.centraliser-of-permutation
 - grp.permutations.class-splitting-in-an
 - grp.permutations.outer-automorphism-of-s6
+requires:
+- atom: grp.permutations.centraliser-of-permutation
+  capability: apply
+  reason: All four answers use the formula $\prod_i i^{m_i}m_i!$ for the centraliser order.
+- atom: grp.permutations.centraliser-of-n-cycle
+  capability: apply
+  reason: In part (c) the $6$-cycle has centraliser $\langle(1\,2\,3\,4\,5\,6)\rangle$ by this theorem.
 annotations:
   technique_note:
   - None from the registry. Each answer applies the centraliser formula to a cycle type and reads off

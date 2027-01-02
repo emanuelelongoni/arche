@@ -1,0 +1,19 @@
+- part: Two conditions
+  ask: Why do partial sums not solve the problem?
+  say: Among $n$ integers there is always a block of neighbours whose sum is divisible by $n$, since $n + 1$ partial sums
+    cannot all have different remainders. But the block can have any length. That it has exactly $n$ terms is a second condition.
+- part: A switch
+  ask: Why are $2p - 1$ integers enough for a prime $p$?
+  say: Give each position an unknown $x_i$ modulo $p$ and choose it if $x_i \ne 0$. Then $x_i^{p-1}$ is $1$ or $0$. The number
+    and the sum of the chosen terms become two equations of degree at most $p - 1$. Zero solves both, and there are $2p - 1$ unknowns, more than the
+    degrees add up to. So they have a solution other than zero, and the number of chosen terms, a multiple of $p$ between $1$ and $2p - 1$, is $p$.
+- part: From primes to products
+  ask: How does one go from $k$ and $m$ to $km$?
+  say: Out of $2km - 1$ integers one can take $2k - 1$ disjoint groups of $m$ with a sum divisible by $m$. Divide each sum
+    by $m$, and choose $k$ of the $2k - 1$ results with a sum divisible by $k$.
+- part: How to find them
+  ask: How does one find the choice for a prime $p$?
+  say: Sort the $2p - 1$ remainders, put the last one aside, and join the first with the one $p - 1$ places further, the second
+    with the one $p - 1$ places further, and so on, in $p - 1$ pairs. If a pair is equal, $p$ equal numbers are found. If not,
+    take one from each pair, and the last one. Each further pair in which one may exchange opens a new class, as long as not
+    all are reached. So every sum modulo $p$ can be reached, also the one that makes the total divisible by $p$.

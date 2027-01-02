@@ -23,3 +23,34 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.pgroups.order-p-cubed-models
+  capability: read
+  reason: It defines the target group $C_{p^2}\rtimes C_p$ and the five groups of order $p^3$ among which the proof works.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Lines A, B and H speak of elements of order $p^2$ and $p$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Line A says that $N=\langle x\rangle$ has index $p$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line A concludes that $N$ is normal, a notion the displayed proof uses.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Line B states that $g\mapsto g^p$ is a homomorphism and takes its kernel.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Line B sends the $p$-th power map into $Z(G)$.
+- atom: grp.cosets.fermat-euler
+  capability: read
+  reason: Line D quotes Fermat's theorem to pass from $r^p\equiv1\pmod{p^2}$ to $r\equiv1\pmod p$.
+- atom: grp.pgroups.c-p-squared-by-c-p-recognition
+  capability: read
+  reason: Line G invokes the recognition theorem for $C_{p^2}\rtimes C_p$.
+- atom: grp.pgroups.maximal-subgroups
+  capability: read
+  reason: It gives that a subgroup of index $p$, such as $N$, is normal in this $p$-group context.
+- atom: grp.foundations.elements-of-order-d-in-cyclic-count
+  capability: read
+  reason: It describes all elements of order $p^2$ in the cyclic subgroup $\langle x\rangle$, so line H can be checked against the claim that only $x$ and $x^{-1}$ occur.

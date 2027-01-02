@@ -32,6 +32,19 @@ references:
 - grp.actions.orbit-stabiliser-finite-count
 - tech.orbit-sizes-divide-the-order
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The orbit-stabiliser formula shows that an orbit size divides $|G|$ and not the size of the set on which $G$ acts.
+- atom: grp.zoo.s3-classes-and-trivial-centre
+  capability: apply
+  reason: For $S_3$ this gives a class of two $3$-cycles inside $A_3$ and centre $\lbrace e\rbrace$, so step (3) gives $3=1+2$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: This identifies $A_3$ as a normal subgroup of $S_3$ of order $3$ containing the two $3$-cycles.
+- atom: grp.actions.normal-of-smallest-prime-order-is-central
+  capability: apply
+  reason: With the repaired divisibility bound, this theorem gives the cases in which such a normal prime-order subgroup does lie in the centre.
 annotations:
   technique_note:
   - '[[tech.orbit-sizes-divide-the-order]], [[tech.use-the-smallest-prime-divisor]]. The answer turns

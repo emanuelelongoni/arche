@@ -31,6 +31,31 @@ references:
 - grp.sylow.counting
 - tech.act-by-conjugation-on-subgroups
 - tech.orbit-sizes-divide-the-order
+requires:
+- atom: grp.series.abelian-or-centreless-minimal-normal
+  capability: apply
+  reason: Its case (B) gives the transitive conjugation action on the simple factors, and it also tells that a non-abelian minimal normal subgroup is of this kind.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: It identifies the action on $\lbrace S_1, \dots, S_k \rbrace$ and its stabiliser of $S_1$ with $N_G(S_1)$.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: 'The transitive orbit of the factors has size $k$, so $k = [G : N_G(S_1)]$.'
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: 'It gives $[G : N] = [G : N_G(S_1)] \cdot [N_G(S_1) : N] = k \cdot [N_G(S_1) : N]$, so $k$ divides $[G : N]$.'
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The subgroup $N_G(S_1)$ and the containment $N \le N_G(S_1)$ are used in the index calculation.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: The factors supply $|N| = |S_1|^k$ and the fact that $S_1$ is normal in $N$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Since $N$ is not simple, the number $k$ of simple factors is at least $2$.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Unique factorization makes every exponent in the prime factorization of $|S_1|^k$ a multiple of $k$, so from $3600 = 2^4 \cdot 3^2 \cdot 5^2$ and $k \ge 2$ one gets $k = 2$.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]] with [[tech.orbit-sizes-divide-the-order]].'

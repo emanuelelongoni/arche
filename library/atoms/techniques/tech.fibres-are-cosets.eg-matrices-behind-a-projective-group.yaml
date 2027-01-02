@@ -19,3 +19,22 @@ source:
 references:
 - grp.linear.centre-of-gl
 - grp.linear.projective-groups
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The definition of $PGL_2$ and $PSL_2$ gives the quotient maps whose fibres are being counted.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: The fibres of each quotient map are the cosets of its kernel, so their common size is the size of that kernel.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The centre of $GL_2(\mathbb{F}_7)$ consists of the six nonzero scalar matrices, and its intersection with $SL_2(\mathbb{F}_7)$ is $\lbrace I,-I\rbrace$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The order formula gives $|GL_2(\mathbb{F}_7)|=(49-1)(49-7)=2016$.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: The determinant has kernel $SL_2(\mathbb{F}_7)$ and image all nonzero field elements, so there are six determinant cosets and $|SL_2(\mathbb{F}_7)|=336$.
+- atom: ring.divisors.field
+  capability: apply
+  reason: A field has no zero divisors, so $(a-1)(a+1)=0$ in $\mathbb{F}_7$ forces $a=\pm1$.

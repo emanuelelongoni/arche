@@ -17,3 +17,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: 'Every part concerns a semigroup with its associative operation: parts (a) and (c) a finite non-empty one, and part (b) an infinite one.'
+- atom: grp.foundations.group
+  capability: read
+  reason: Part (c) asks for another proof that a semigroup satisfying both cancellation laws is a group.

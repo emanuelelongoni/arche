@@ -18,3 +18,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Parts (c) and (d) speak of $H$ being a $p$-subgroup, so the reader needs the definition of a $p$-subgroup.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Parts (b) and (d) use the conjugate subgroup $gPg^{-1}$, so the reader needs that construction.

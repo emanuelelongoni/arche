@@ -26,6 +26,25 @@ references:
 - grp.foundations.order-of-conjugate
 - tech.expand-and-cancel
 - x.grp.foundations.first-consequences.01
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: Steps 1 and 2 and the true conclusion $b = a^{-1}ca$ use group inverses and associativity.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Moving $a^{-1}$ past $c$ is allowed only when the two commute, and the solution compares this with $ac = ca$.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: The witness $a = (1\,2)$, $b = (1\,2\,3)$ is taken in $S_3$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness is written using cycle notation such as $(1\,2)$ and $(1\,2\,3)$.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: It supplies the final implication from $ab = ac$ to $b = c$.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: It supplies the final implication from $ba = ca$ to $b = c$.
 annotations:
   technique_note:
   - '[[tech.expand-and-cancel]], done correctly in steps 1 and 2 and incorrectly in step 3.'

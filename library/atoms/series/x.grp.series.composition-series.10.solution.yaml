@@ -21,6 +21,31 @@ references:
 - grp.homs.simple-abelian
 - grp.permutations.an-simple
 - grp.series.false-maximal-normal-subgroup-is-a-maximal-subgroup
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (a) uses that $[G:K]=1$ forces $K=G$ and $[K:N]=1$ forces $K=N$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Part (a) uses $[G:N]=[G:K]\,[K:N]$ to restrict the possible values of $[G:K]$.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Part (b) uses that a subgroup is maximal normal exactly when the corresponding quotient is simple.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Every subgroup of the finite abelian group $A$ is normal, so maximal normal subgroups are considered through all its subgroups.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: It decides that the abelian quotient $A/M$ is simple exactly when its order is prime.
+- atom: grp.products.coordinate-factor-quotients
+  capability: apply
+  reason: Part (c) identifies $G/M$ with $A_5$ through the quotient of the second coordinate factor in $A_5\times C_2$.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: The quotient $A_5$ is simple by the theorem that alternating groups from degree five on are simple.
+- atom: grp.zoo.a5
+  capability: read
+  reason: Part (c) needs the group $A_5$ and its order $60$ to obtain a maximal normal subgroup of index $60$.
 annotations:
   technique_note:
   - None from the registry. (a) compares indices; (b) and (c) apply the criterion "maximal normal exactly

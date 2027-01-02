@@ -1,0 +1,76 @@
+id: ana.exp.circle.proof
+kind: proof
+cluster: ana-exp
+status: draft
+title: Forget the drawing
+gist: The laws of the exponential series give a point that moves on the circle with speed one, and the first zero
+  of the cosine measures a quarter.
+body: |-
+  *The idea*
+
+  Put $it$ into the exponential series. Its value has the coordinates $C(t)$ and $S(t)$, and everything follows from the two facts that $E$ turns sums into products and is its own derivative.
+
+  *The argument*
+
+  *Step 1.* The laws in (a) hold. Since $i^2=-1$, the real part of $E(it)$ is $C(t)$ and its imaginary part is $S(t)$. By [[ana.exp.series]] the series converge, and the derivative of $t\mapsto E(it)$ is $iE(it)=-S(t)+iC(t)$. The formulas for $s+t$ are $E(i(s+t))=E(is)E(it)$ in coordinates. The conjugate of $E(it)$ is $E(-it)$, so $C(t)^2+S(t)^2=E(it)E(-it)=1$.
+
+  *Step 2.* For $0<t\le2$ the number $S(t)$ is positive. Take the terms in pairs,
+  $$\frac{t^m}{m!}-\frac{t^{m+2}}{(m+2)!}=\frac{t^m}{m!}\Bigl(1-\frac{t^2}{(m+1)(m+2)}\Bigr)\qquad(m=1,5,9,\ldots).$$
+  Each is positive, because $t^2\le4<6$.
+
+  *Step 3.* Part (b) holds. The terms of $C(2)$ after the third one are $-\frac{2^6}{6!}+\frac{2^8}{8!}-\cdots$. In pairs they are negative, as in Step 2. So $C(2)<1-2+\frac23<0$. In the same way $C(t)>1-\frac{t^2}2>0$ for $0<t\le1$. By Step 2 $C'=-S<0$ on $(0,2]$, so $C$ falls strictly there. Hence it has exactly one zero in $[0,2]$. Call it $\frac\pi2$. There $S^2=1$ and $S>0$, so $S=1$.
+
+  *Step 4.* While $t$ runs from $0$ to $\frac\pi2$, the point $E(it)$ runs once through the quarter of the circle from $1$ to $i$. The first coordinate falls strictly from $1$ to $0$ and takes every value between them once. The second one is $\sqrt{1-C(t)^2}\ge0$.
+
+  *Step 5.* Part (c) holds. By Step 3 $E(i\frac\pi2)=i$. So $E(i(t+\frac\pi2))=i\,E(it)$: in the next quarter of the time the point runs through the next quarter of the circle, and after four quarters it is back, since $i^4=1$. The velocity $iE(it)$ has the length $1$, and the length of a way is the integral of its speed. So the length of the way up to the time $t$ is $t$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+proves: ana.exp.circle
+requires:
+- atom: ana.exp.series
+  capability: apply
+  reason: The series turns sums into products and is its own derivative.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: A continuous function that changes its sign has a zero.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: A function with a negative derivative falls.
+- atom: set.complex.turn
+  capability: apply
+  reason: Multiplying by $i$ is a quarter turn.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One series, two coordinates
+  output: The laws in (a) hold.
+- id: s2
+  title: The sine is positive for a while
+  output: For $0<t\le2$ the number $S(t)$ is positive.
+  after:
+  - s1
+- id: s3
+  title: The first zero of the cosine
+  output: Part (b) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: A quarter of the circle
+  output: While $t$ runs from $0$ to $\frac\pi2$, the point $E(it)$ runs once through the quarter of the circle
+    from $1$ to $i$.
+  after:
+  - s1
+  - s3
+- id: s5
+  title: The whole circle
+  output: Part (c) holds.
+  after:
+  - s3
+  - s4

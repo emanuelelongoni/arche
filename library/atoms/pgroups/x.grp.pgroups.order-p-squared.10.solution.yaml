@@ -25,6 +25,10 @@ references:
 - grp.sylow.order-pq
 - tech.recognise-a-product-from-inside
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The reason $H \cap K = \lbrace e \rbrace$ in line C uses that a proper subgroup of the prime-order group $K$ must be trivial.
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]], [[tech.recognise-a-product-from-inside]].'

@@ -25,3 +25,22 @@ source:
 references:
 - grp.products.affine-group
 - grp.linear.heisenberg-over-prime-fields
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The matrix group $H(F_2)=U_3(F_2)$ and its triples are given by the Heisenberg group over a commutative ring.
+- atom: grp.linear.heisenberg-over-prime-fields
+  capability: apply
+  reason: The entry uses that every element is a product of $r$ and $s$ and that there are five elements of order $2$.
+- atom: grp.permutations.faithful-representation
+  capability: read
+  reason: The action on the four vectors is shown to be faithful before the group is identified with the symmetries of the square.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The group of eight symmetries of the square is $D_4$, so its identification and order are used.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The half turn is described as the only non-identity central element, and the centre of the group is written down.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The classification into elements of order $4$ and order $2$ uses the order of a group element.

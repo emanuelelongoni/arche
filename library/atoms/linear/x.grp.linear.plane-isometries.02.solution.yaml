@@ -15,6 +15,16 @@ techniques: []
 references:
 - grp.linear.o2-rotations-and-reflections.proof-inner-products-are-preserved
 - grp.linear.orthogonal-group
+requires:
+- atom: grp.linear.plane-isometry
+  capability: apply
+  reason: The rewriting uses $|s(x)|=d(s(x),s(0))=d(x,0)=|x|$ and the same for $s(y)$ and $s(x)-s(y)$ because $s$ is an isometry fixing $0$.
+- atom: lin.singular.dots
+  capability: apply
+  reason: The missing expression is written with $|x|^2$, $|y|^2$ and $|x-y|^2$, and the rejected alternative $x_1y_1+x_2y_2$ uses coordinates.
+- atom: grp.linear.right-angle-by-distance
+  capability: apply
+  reason: Both equalities use the identity $|u-w|^2=|u|^2+|w|^2-2\,u\cdot w$, solved for $u\cdot w$.
 annotations:
   technique_note:
   - None from the registry. The step expands a squared distance and uses the definition of an isometry.

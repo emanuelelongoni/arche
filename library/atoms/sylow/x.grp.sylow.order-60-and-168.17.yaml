@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The hypothesis says that $G$ is a simple group of order $60$.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The question concerns the action of $G$ on the left cosets of $H$ by left multiplication.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Parts (b) and (c) ask for the kernel and the image of this action as a subgroup of a symmetric group.

@@ -33,6 +33,37 @@ references:
 - grp.pgroups.extraspecial-symplectic-form
 - tech.compute-with-central-commutators
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: From class $2$ and $\lvert Z(G)\rvert=p$ the proof gets $G'=Z(G)$ of order $p$.
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: The cited identities give $[xy,z]=[x,z][y,z]$ and $[x^p,y]=[x,y]^p=1$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The conclusion $x^p\in Z(G)$ and the non-degeneracy test $B(xZ,\cdot)=0$ both use the definition of $Z(G)$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The proof forms $V=G/Z(G)$ and uses its abelian quotient structure.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The quotient $G/Z(G)$ has order $p^3$ from the two orders stated in the proof.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Since $V$ is abelian of exponent $p$ and order $p^3$, the theorem turns it into a vector space of dimension $3$ over $\mathbb{F}_p$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The fixed factor $Z(G)$ of order $p$ is identified with $\mathbb{F}_p$ using that a group of prime order is cyclic.
+- atom: grp.nilpotent.alternating-pairing
+  capability: apply
+  reason: The map $B(xZ,yZ)=[x,y]$ is shown to be alternating, bilinear and non-degenerate, so the definition of an alternating pairing applies.
+- atom: lin.dimension.injective-iff-surjective
+  capability: apply
+  reason: A skew-symmetric matrix with determinant $0$ gives a non-zero vector $v$ with $B(v,\cdot)=0$, since a non-injective map between spaces of dimension $3$ has a non-zero kernel.
+- atom: grp.nilpotent.class-bound-for-p-groups
+  capability: apply
+  reason: The class is at most $3$ by the class bound for a group of order $p^4$.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]]; [[tech.do-linear-algebra-over-fp]].'

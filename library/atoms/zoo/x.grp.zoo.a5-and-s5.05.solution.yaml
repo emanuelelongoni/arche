@@ -20,6 +20,19 @@ references:
 - grp.permutations.squares-in-sn
 - grp.zoo.a5-classes
 - grp.zoo.index-two-subgroup-contains-squares
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Writing $g^m=e$ for an element $g$ of odd order $m$ uses the definition of order to justify $g=(g^{(m+1)/2})^2$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: It gives the order of $y^2$ as $m/\gcd(m,2)$ when $y$ has order $m$, forcing $m=4$ if $y^2$ has order $2$.
+- atom: grp.zoo.a5-classes
+  capability: apply
+  reason: It shows that $A_5$ has no element of order $4$ and lists the double transpositions that remain to be tested.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: It yields the formula $(a\,b\,c\,d)^2=(a\,c)(b\,d)$, which makes every double transposition a square in $S_5$.
 annotations:
   technique_note:
   - None from the registry. The solution uses the order of a power and the census of element orders.

@@ -21,6 +21,19 @@ references:
 - grp.actions.eg-tetrahedron
 - grp.actions.orbits-partition
 - x.grp.actions.colourings.15
+requires:
+- atom: grp.actions.bracelet-count
+  capability: read
+  reason: The action of the dihedral group on the beads supplies the rotations and reflections whose products show that the mirror necklace is well defined.
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The expressions $r^j\cdot f$ and $s_0\cdot f$ use the action by which a bead symmetry moves a colouring.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Two necklaces are orbits of the rotation group, so this result allows them to be called equal or disjoint when counting mirror pairs.
+- atom: grp.actions.eg-necklace-table
+  capability: apply
+  reason: The values $4,6,8$ and $14,13$ for two colours, and $11,10$ for three colours at $n=3$, are read from this table to prove minimality.
 annotations:
   technique_note:
   - None from the registry. The solution reads the first difference off the tables of the two formulas,

@@ -16,6 +16,16 @@ references:
 - grp.extensions.commutator-power-shortens
 - grp.extensions.schur-centre-finite-index
 - grp.extensions.transfer-into-central-subgroup
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The equality $c^n = y c^n y^{-1}$ uses that the central element $c^n$ commutes with $y$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by $y$ is a homomorphism, so it sends $c^n$ to the $n$-th power of the image $y c y^{-1}$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: A homomorphism carries the $n$-th power $c^n$ to the $n$-th power of the image, giving $(y c y^{-1})^n$.
 annotations:
   technique_note:
   - None from the registry. The missing step is the observation that a central element equals each of

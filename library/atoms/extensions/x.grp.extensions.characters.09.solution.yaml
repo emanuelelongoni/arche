@@ -50,6 +50,28 @@ references:
 - grp.zoo.s4-normal-series
 - tech.build-normal-subgroups-from-classes
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.extensions.character-values
+  capability: apply
+  reason: It gives that $\chi(g)=\chi(e)$ exactly when $\rho(g)=\mathrm{id}$, so $K_\chi=\ker\rho$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: It makes a kernel of a homomorphism a normal subgroup, proving that $K_\chi$ is normal.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof forms the quotient group $G/N$ and its regular representation on $\mathbb{C}[G/N]$.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: It provides the fact that the regular representation of $G/N$ is faithful.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: It defines the regular representation on $\mathbb{C}[G/N]$ used for $R$.
+- atom: grp.extensions.complete-reducibility
+  capability: apply
+  reason: It decomposes $V$ into irreducible invariant summands $U_1\oplus\dots\oplus U_k$.
+- atom: grp.extensions.eg-table-of-s4
+  capability: apply
+  reason: Reading the rows at the identity gives $K_{1_G}=S_4$, $K_{\operatorname{sgn}}=A_4$, $K_{\chi_2}=V_4$ and $K_{\chi_3}=K_{\chi_3'}=\lbrace e\rbrace$.
 annotations:
   technique_note:
   - '[[tech.show-normal-as-a-kernel]], [[tech.build-normal-subgroups-from-classes]] (the second way to

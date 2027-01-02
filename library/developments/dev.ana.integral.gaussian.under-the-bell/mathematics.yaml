@@ -161,3 +161,12 @@
       - Classical.choice
       - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: What the tool "stairs" says of the powers
+  claim: For real p > 0 and n >= 1 let S(n) = 1 + 1/2^p + ... + 1/n^p and let A(n) be the integral of x^(-p) from 1 to n. Then 0 < S(n) - A(n) <= 1. If
+    p > 1, then A(n) < 1/(p - 1) and S(n) < 1 + 1/(p - 1) for every n. If p <= 1, then A(n) and S(n) have no bound.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaIntegralGaussianUnderTheBell1/Stairs.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaIntegralGaussianUnderTheBell1.Stairs.certificate
+    scope: "For all real p positive and natural n at least one, the sum exceeds the integral by at most one and strictly more than zero. Both strict upper bounds hold for p above one. Otherwise both quantities exceed any specified bound at a common n."

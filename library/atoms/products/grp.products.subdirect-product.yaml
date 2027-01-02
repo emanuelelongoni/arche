@@ -12,3 +12,10 @@ source:
   last: 172
 references:
 - grp.products.false-subdirect-is-everything
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: A subdirect product sits inside $G\times H$ and is described by the projections $p_1$ and $p_2$ onto the factors.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The object defined is a subgroup $L$ of $G\times H$, not merely a subset with full projections.

@@ -15,3 +15,25 @@ source:
   first: 147
   last: 155
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: It defines $V_4$, the group of which all five listed groups are models.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The theorem says that each of the five groups is isomorphic to $V_4$.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The first model is built from two copies of the cyclic group $C_2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The first model is the direct product $C_2 \times C_2$ with its componentwise operation.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements of $K \subseteq S_4$ are written as products of transpositions such as $(1\,2)(3\,4)$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Two of the models are the groups of units modulo $8$ and modulo $12$ under multiplication.
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The last model consists of the rigid motions of the plane that carry a rectangle onto itself.

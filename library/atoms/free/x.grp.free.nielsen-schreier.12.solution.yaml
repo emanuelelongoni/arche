@@ -21,6 +21,19 @@ references:
 - grp.free.free-equivalence-by-reduced-form
 - grp.free.schreier-transversal.proof-least-word-in-each-coset
 - tech.choose-an-extremal-object
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The equality $Hu'=Hu$ is what places $u'y$ in the coset of $t$ when line (U) is put in order.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: Only one word from each coset belongs to $T$, which explains why line (R) is false while the least word still lies in $T$.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The remarks that $u'$ may end with $y^{-1}$ and that $\rho(u'y)$ can be shorter use reductions and reduced words.
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: The inequalities $u'<u$ and the contradiction with the least word of the coset rely on the well-ordering defining $T$.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]]: the least word of each coset is taken, and a prefix that was

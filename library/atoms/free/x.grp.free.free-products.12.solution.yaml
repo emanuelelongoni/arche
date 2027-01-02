@@ -31,6 +31,28 @@ references:
 - grp.free.free-product-presentation
 - tech.extend-from-a-free-basis
 - tech.universal-property-uniqueness
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The maps $n \mapsto k^n$ are homomorphisms because $k^{m+n} = k^m k^n$.
+- atom: grp.free.free-product
+  capability: apply
+  reason: The universal property of the free product produces $f \colon P \to K$ and gives its uniqueness.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: The maps $f' \circ \iota_1$ and $f' \circ \iota_2$ are homomorphisms because a composite of homomorphisms is a homomorphism.
+- atom: grp.free.free-product-normal-form
+  capability: apply
+  reason: The two reduced sequences $[x]$ and $[y]$ are different, so $x$ and $y$ are different elements of $P$.
+- atom: grp.free.free-group
+  capability: read
+  reason: The stated extension property is the defining property of a free group on the two-element set $\lbrace x, y \rbrace$.
+- atom: grp.free.free-group-unique
+  capability: apply
+  reason: The uniqueness theorem for free groups gives $P \cong F(x, y)$ by an isomorphism fixing $x$ and $y$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: It shows that a homomorphism from $\mathbb{Z}$ is determined by its value at $1$, giving uniqueness of the homomorphism with prescribed image of $1$.
 annotations:
   technique_note:
   - '[[tech.universal-property-uniqueness]]; [[tech.extend-from-a-free-basis]] for the homomorphisms out

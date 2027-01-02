@@ -24,6 +24,28 @@ references:
 - grp.linear.false-kernel-modulo-two-torsion-free
 - grp.linear.finite-subgroups-of-gl2-z
 - tech.rule-out-a-complement-by-element-orders
+requires:
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: The statement that $SL_2(\mathbb{F}_2)$ has order $6$ comes from the formula for $|SL_n(\mathbb{F}_q)|$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: A subgroup containing elements of orders $2$ and $3$ has order divisible by $6$, so it must be all of $SL_2(\mathbb{F}_2)$.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The product of $E$ and $E'$ that has order $3$ is computed by matrix multiplication, which that entry describes.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: For $M^2=I$ and trace $t$, the equation $M^2-tM+I=0$ is the Cayley–Hamilton theorem in size $2$.
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: The deductions $\det M=(2/t)^2=1$ and that the determinant of $W$ is $-1=1$ in $\mathbb{F}_2$ use the determinant.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: For a homomorphic section $s$, the equality $s(W)^2=s(W^2)=I$ uses that homomorphisms preserve powers.
+- atom: grp.extensions.split-extension
+  capability: apply
+  reason: A splitting would give a homomorphic section $s$ of the reduction, whose nonexistence proves the answer false.
 annotations:
   technique_note:
   - '[[tech.rule-out-a-complement-by-element-orders]].'

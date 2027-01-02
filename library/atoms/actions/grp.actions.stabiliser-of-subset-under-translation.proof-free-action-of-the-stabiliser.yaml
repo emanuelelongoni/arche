@@ -3,9 +3,9 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of [[grp.actions.translation-stabiliser-size-divides-subset-size]] (part 3 of [[grp.actions.stabiliser-of-subset-under-translation]]): the stabiliser acts on $S$ without fixed points.**
+  **Proof of [[grp.actions.translation-stabiliser-size-divides-subset-size]] (part 3 of [[grp.actions.stabiliser-of-subset-under-translation]]): the stabiliser acts freely on $S$.**
 
-  *Idea.* $K$ permutes the elements of $S$ by left multiplication, and only $e$ fixes an element; so every orbit of $K$ on $S$ has $|K|$ elements.
+  *Idea.* $K$ permutes the elements of $S$ by left multiplication, and no element of $K$ except $e$ leaves any element of $S$ in its place; so every orbit of $K$ on $S$ has $|K|$ elements.
 
   Choose $s_0\in S$. The map $k\mapsto ks_0$ sends $K$ into $S$ and is injective by right cancellation, so $K$ is finite. Let $K$ act on the set $S$ by $k \cdot s = ks$. This lands in $S$ because $kS = S$, and it is an action because it is left multiplication. The stabiliser of $s \in S$ in $K$ is $\lbrace k \in K : ks = s \rbrace = \lbrace e \rbrace$, since $ks = s$ gives $k = e$ on multiplying by $s^{-1}$ on the right. By [[grp.actions.orbit-stabiliser-finite-count]] every orbit of $K$ on $S$ has $|K| / 1 = |K|$ elements. The orbits partition $S$ ([[grp.actions.orbits-partition]]), so $|S|$ is $|K|$ times the number of orbits. $\blacksquare$
 source:
@@ -35,7 +35,10 @@ requires:
   reason: Use left translation so that K is a stabiliser and restrict its action to S.
 - atom: grp.actions.stabiliser
   capability: apply
-  reason: Use that K is a subgroup and identify the stabiliser of an element of S in K as trivial.
+  reason: Identify the elements of K as those that carry S to itself, and the stabiliser in K of an element of S as trivial.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: Use that K is a subgroup, so that it is a group that can act on S.
 - atom: grp.foundations.cancellation-right
   capability: apply
   reason: Embed K in S by k↦ks and rule out any nonidentity element fixing s.

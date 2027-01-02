@@ -12,3 +12,7 @@ source:
   last: 537
 references:
 - grp.order.galois-closure
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The expression $C_G(C_G(H))$ iterates the centraliser of a subgroup, so the definition of $C_G(H)$ as the elements commuting with $H$ is needed.

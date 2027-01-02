@@ -28,3 +28,37 @@ references:
 - grp.homs.correspondence
 - grp.linear.kernel-on-lines
 - grp.sylow.p-core
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The initial value $|G|=48$ for $G=GL_2(\mathbb{F}_3)$ is computed with the order formula for a general linear group.
+- atom: grp.sylow.sylow-of-gl
+  capability: apply
+  reason: The case $p=3$ uses the description of Sylow subgroups of $GL_2(\mathbb{F}_3)$ by lines and flags, giving four Sylow $3$-subgroups.
+- atom: grp.linear.kernel-on-lines
+  capability: apply
+  reason: The homomorphism on the four lines has the two scalar matrices as kernel by the theorem on matrices that fix every line.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The equality $|\lambda(G)|=48/2=24$ comes from dividing the order of $G$ by the size of the kernel of $\lambda$.
+- atom: grp.sylow.p-core
+  capability: apply
+  reason: The normal $2$-subgroup $Z$ lies in every Sylow $2$-subgroup by the proposition on normal $p$-subgroups and the $p$-core.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Taking preimages under $\lambda$ matches subgroups of $S_4$ with subgroups of $G$ containing $Z$ and doubles their orders.
+- atom: grp.sylow.pair-squares-and-lines
+  capability: apply
+  reason: The Sylow $2$-subgroups are recognized as the stabilisers of the three splittings of the four lines by Case 1 of this comparison.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The value $n_2(G)=3$ and the index $48/3=16$ identify the normaliser of a Sylow $2$-subgroup as that subgroup itself.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: The comparison with a dihedral group of order $16$ uses the fact that it has nine elements of order $2$, unlike the five counted in $S$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statements that $x$ has order $8$ and that $S$ has elements of order $2$ use the definition of the order of an element.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The statement that the centre of $S$ is $Z$ requires the definition of the centre of a group.

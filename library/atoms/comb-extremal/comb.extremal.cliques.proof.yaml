@@ -22,6 +22,13 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.tally.double-count
+  capability: apply
+  reason: The proof counts the ordered pairs $(A,B)$ both by their common $(s-1)$-clique $C$ and by the clique $A$ together with its new vertex.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Step 1 uses Cauchy–Schwarz to obtain $\sum_Cd(C)^2\ge\frac{(sN_s)^2}{N_{s-1}}$ before combining the two counts.
 proves: comb.extremal.cliques
 parts:
 - id: idea

@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Part (a) assumes $G$ nilpotent, so the meaning of nilpotent must be understood.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'Part (a) speaks of a subgroup of index $p$ and part (b) of the index $[N_G(H) : H]$.'
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) asks the reader to prove that a subgroup is normal, so normality must be defined.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: 'Part (b) asks about the quotient $[N_G(H) : H]$, so the normaliser of a subgroup is needed.'

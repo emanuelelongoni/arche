@@ -13,6 +13,13 @@ source:
 refutes: tech.bezout-on-exponents.false-factors-without-commuting
 references:
 - grp.foundations.false-coprime-orders-without-commuting
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: It fixes the permutations $a=(1 2)$, $b=(1 2 3)$ and computes their product $ab=(2 3)$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives $|a|=2$, $|b|=3$ and $|ab|=2$, so the powers of $ab$ are only $e$ and $(2 3)$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B36.lean
   declaration: Arche.Lessons.Sol.L8.B36.factors_without_commuting

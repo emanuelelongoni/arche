@@ -12,3 +12,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The question asks about automorphisms of $D_4$ sending $r$ to itself.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question counts automorphisms of $D_4$, so the definition of an automorphism is needed.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The question asks which automorphisms are inner, so the definition of inner and outer automorphisms is needed.

@@ -34,6 +34,19 @@ references:
 - grp.zoo.s3-realisations
 - grp.zoo.s3-subgroup-lattice
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.zoo.pair-triangle-and-binary-plane
+  capability: read
+  reason: The labels $v_1,v_2,v_3$ and the identification of the matrices $P,Q,R,U,U^2$ with permutations are taken from the paired record.
+- atom: grp.zoo.s3-realisations
+  capability: apply
+  reason: Part 2 of the theorem supplies the isomorphism recording each matrix by the permutation it makes of $v_1,v_2,v_3$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The six subgroups listed are the images of the six subgroups of $S_3$ given by the subgroup lattice theorem.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The passage to subgroups of $GL_2(\mathbb{F}_2)$ uses that an isomorphism carries subgroups, inclusions and normal subgroups across.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]]: the lattice is computed in the permutation model and carried to the

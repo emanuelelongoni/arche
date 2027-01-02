@@ -22,6 +22,22 @@ references:
 - grp.sylow.sylow-of-gl
 - tech.count-by-successive-choices
 - tech.stabilise-a-flag
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives $|GL_3(\mathbb{F}_2)| = 168 = 8 \cdot 21$ from the choices of columns for a basis.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: It names the unitriangular group $U$ and the upper triangular group $B$ used in $N(U) = B$.
+- atom: grp.sylow.sylow-of-gl
+  capability: apply
+  reason: It states that $U$ is a Sylow $2$-subgroup and that $N(U) = B$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It gives $n_2 = 168 / 8 = 21$ as the index of the normaliser of $U$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It justifies the quotient $168 / 8$ of group orders for the index of the normaliser.
 annotations:
   technique_note:
   - '[[tech.stabilise-a-flag]], [[tech.count-by-successive-choices]].'

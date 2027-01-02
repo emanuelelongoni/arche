@@ -14,3 +14,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The question considers extensions of $A$ by $C_2$, so the definition of an extension is needed.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: To speak of a $C_2$-action on the abelian group $A$ is to make $A$ a module over $C_2$.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: The demand that every extension with the given action splits uses the definition of a split extension.

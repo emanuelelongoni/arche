@@ -28,6 +28,19 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.foundations.subgroups-of-z
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.foundations.eg-subgroups-of-small-groups
+  capability: apply
+  reason: The counterexample $V_4$ is abelian, not cyclic, and has all its elements squaring to $e$, as recorded in this example.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Every subgroup of a cyclic group of order $20$ has order dividing $20$, and $8\nmid20$.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: A non-zero subgroup of $(\mathbb{Z},+)$ is $n\mathbb{Z}$ with $n\ge1$.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: The map $k\mapsto nk$ is shown to be an isomorphism by its bijectivity and its preservation of addition.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for (a) and (d).'

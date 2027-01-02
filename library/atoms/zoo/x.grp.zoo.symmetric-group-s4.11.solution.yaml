@@ -21,6 +21,25 @@ references:
 - grp.zoo.s4-normal-series
 - grp.zoo.s4-sylow-subgroups
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: It gives the true value $n_2=3$ and provides the subgroup $P_3$ used to disprove normality of an order-$8$ subgroup.
+- atom: grp.zoo.s4-normal-series
+  capability: apply
+  reason: It gives the normal subgroups of $S_4$ with orders $1, 4, 12, 24$, showing that the conclusion of a normal subgroup of order $8$ is false.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It computes that conjugating $(1\,2)$ by $(2\,3)$ gives $(1\,3)$, which is not in $P_3$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion that $P_3$ is not normal uses the requirement that a normal subgroup contain every conjugate of its elements.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: It justifies step (5) by saying that a conjugate of a subgroup of order $8$ is again a subgroup of order $8$.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The statement that step (2) is correct uses Sylow's existence and counting conditions for the subgroups of order $8$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], whose output is a list of candidates and not a single value.'

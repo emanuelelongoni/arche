@@ -32,6 +32,28 @@ references:
 - grp.linear.false-subspaces-counted-by-binomials
 - grp.linear.points-and-hyperplanes
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.linear.counting-subspaces
+  capability: apply
+  reason: Its formula for $\binom{n}{k}_q$ is used in the first proof and rewritten in terms of the polynomials $[m]_q$.
+- atom: lin.coords.basis
+  capability: read
+  reason: A basis $w_1, \dots, w_k$ of $W$ supplies unique coordinates and so lets the condition defining $W^\perp$ be written as $k$ linear equations.
+- atom: lin.spaces.kernel-image
+  capability: apply
+  reason: The condition $v^T w = 0$ for all $w \in W$ identifies $W^\perp$ as the kernel of the map given by the matrix $M$.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Since $M$ has rank $k$, it gives the kernel dimension $n - k$.
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: The independent rows of $M$ give rank $k$ for the associated linear map.
+- atom: lin.exchange.subspace
+  capability: apply
+  reason: The inclusion $W \subseteq (W^\perp)^\perp$ between spaces of the same dimension $k$ forces equality, so the orthogonal-complement map is a bijection.
+- atom: comb.count.binomial
+  capability: read
+  reason: At $q = 1$ the product $\frac{n(n-1)\cdots(n-k+1)}{k!}$ is the binomial coefficient $\binom{n}{k}$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'

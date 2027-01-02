@@ -15,3 +15,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The question asks for the commuting pairs of $S_3$, so the reader needs the six permutations of three points and their products.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The question refers to $D_4$ as the eight symmetries of a square, whose multiplication is needed before pairs can be compared.
+- atom: grp.zoo.a4
+  capability: read
+  reason: For part (c) the reader needs the twelve even permutations of four points that make up $A_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: For part (d) the reader needs the eight elements and multiplication rules of $Q_8$.

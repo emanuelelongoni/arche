@@ -16,3 +16,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The condition defining an internal semidirect product requires $N$ to be a normal subgroup.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The condition $NH=G$ concerns the product of the two subgroups as sets.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (a) asks for normal factors isomorphic to $C_4$ and to $V_4$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (a) asks about the subgroups and factorisations of the dihedral group $D_4$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (a) asks for a normal factor isomorphic to the Klein four-group $V_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (b) asks which subgroups of $Q_8$ can serve as the two factors.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factor $N$ in part (a) is required to be the cyclic group $C_4$.

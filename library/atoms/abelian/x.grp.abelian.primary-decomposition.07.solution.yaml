@@ -29,6 +29,25 @@ references:
 - grp.foundations.cyclic-by-counting
 - tech.argue-one-prime-at-a-time
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: The identifications $P=A_2$ and $Q=A_3$ use part 2 of primary decomposition after comparing the orders $8$ and $27$.
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The symbols $A_2$ and $A_3$ denote the primary components for the primes $2$ and $3$ in which $P$ and $Q$ are said to lie.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The formula $|a|=|b|\cdot|c|$ uses that commuting elements of coprime orders have product of their orders as order.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The coordinate description of $A=C_2\times C_4\times C_3\times C_9$ and of the subgroups $P$ and $Q$ comes from the direct product.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The counts repeatedly pass between $b^2=e$, $c^3=e$ and divisibility of the orders of $b$ and $c$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The counts in the cyclic coordinate groups $C_2,C_4,C_3,C_9$, such as the $2\cdot2=4$ solutions of $b^2=e$, use the elements and orders in a cyclic group.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]], [[tech.compute-order-as-lcm]].'

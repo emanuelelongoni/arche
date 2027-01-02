@@ -9,6 +9,13 @@ source:
   first: 205
   last: 207
 references: []
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The hypothesis is that the subgroup is characteristic in $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion is that the subgroup is normal in $G$.
 relations:
 - relation: uses
   target: grp.homs.conjugation-automorphism

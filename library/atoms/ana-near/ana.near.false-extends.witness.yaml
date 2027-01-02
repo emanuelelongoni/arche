@@ -3,8 +3,7 @@ kind: witness
 cluster: ana-near
 status: draft
 title: A jump that the rational numbers do not notice
-gist: A function on the rational numbers can jump at the square root of two and still be continuous at every rational
-  number.
+gist: A function on the rational numbers can have two different one-sided limits at the square root of two and still be continuous at every rational number.
 body: |-
   Let $X=\mathbb Q$ and $Y=\mathbb R$ with the distance $|x-y|$. Every real number is a limit of rational numbers, and $\mathbb R$ is complete, so $\mathbb R$ is a completion of $\mathbb Q$. For $x\in\mathbb Q$ let $f(x)=1$ if $x>0$ and $x^2>2$, and $f(x)=0$ otherwise.
 
@@ -18,7 +17,7 @@ body: |-
 
   *Where the argument breaks*
 
-  One wants to define $F(\sqrt2)$ as the limit of $f(x_n)$ for rational $x_n\to\sqrt2$. Continuity at the points of $\mathbb Q$ says nothing about such a sequence, since its limit is not in $\mathbb Q$. No single $\delta$ serves for all points of $\mathbb Q$, because it would have to be smaller than all the distances $|x-\sqrt2|$.
+  One wants to define $F(\sqrt2)$ as the limit of $f(x_n)$ for rational $x_n\to\sqrt2$. Continuity at the points of $\mathbb Q$ does not ensure that these values converge, since the limit of the $x_n$ is not in $\mathbb Q$. For the sequence $a_1,b_1,a_2,b_2,\ldots$ they do not. For $\varepsilon=1$ no single $\delta>0$ serves for all points of $\mathbb Q$: there are rational numbers on both sides of $\sqrt2$ at a distance less than $\frac\delta3$ from it. They are less than $\delta$ apart, and their values are $0$ and $1$.
 
   *What is true*
 
@@ -31,14 +30,14 @@ refutes: ana.near.false-extends
 requires:
 - atom: ana.near.false-extends
   capability: read
-  reason: Find a bounded continuous function with no extension.
+  reason: Find a bounded continuous function with no continuous extension.
 - atom: nt.approx.root-two
   capability: apply
   reason: No rational number has the square 2.
 relations:
 - relation: contrasts-with
   target: ana.near.completion-arrows
-  reason: Uniformly continuous maps extend.
+  reason: Uniformly continuous maps into a complete space extend.
 parts:
 - id: it-is-continuous
   title: It is continuous

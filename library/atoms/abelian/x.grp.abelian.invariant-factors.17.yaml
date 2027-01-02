@@ -20,3 +20,19 @@ task:
   form: prove
 references:
 - grp.abelian.eg-order-72
+requires:
+- atom: grp.abelian.number-of-abelian-groups
+  capability: read
+  reason: The question uses the notion of an integer partition of $a$, which the theorem on counting abelian groups introduces when it defines partition numbers.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The expression counts isomorphism classes of abelian groups, so isomorphism classes must be understood.
+- atom: grp.abelian.minimal-number-of-generators
+  capability: read
+  reason: The question speaks of groups that need exactly $k$ generators, so the least number of generators must be known.
+- atom: grp.abelian.eg-order-72
+  capability: read
+  reason: Part (b) asks to check the answer against the table in the example on the six abelian groups of order $72$.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: read
+  reason: The exponents $a_i$ in $n = p_1^{a_1} \cdots p_t^{a_t}$ are used as well-defined data, so unique prime factorisation is needed.

@@ -14,6 +14,16 @@ refutes: grp.linear.false-sl2-f3-is-s4
 references:
 - grp.linear.sl2-f3-structure
 - grp.zoo.sl2-f3-no-subgroup-of-order-12
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The count concerns the determinant-one matrix group $SL_2(\mathbb{F}_3)$.
+- atom: grp.linear.sl2-f3-structure
+  capability: apply
+  reason: The two counts, one element of order $2$ in $SL_2(\mathbb{F}_3)$ and nine in $S_4$, are exactly what this theorem supplies.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Different numbers of elements of order $2$ rule out an isomorphism only because an isomorphism preserves element orders.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B12.lean
   declaration: Arche.Lessons.Sol.L4.B12.sl23_not_s4

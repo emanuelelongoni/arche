@@ -55,6 +55,43 @@ references:
 - x.grp.abelian.p-groups.16
 - x.grp.abelian.primary-decomposition.11
 - x.grp.abelian.primary-decomposition.13
+requires:
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The cyclic factors $\langle a\rangle$ and $\langle b\rangle$ are abelian, a fact used when products such as $x^iy^j$ are multiplied.
+- atom: grp.products.product-abelian-iff
+  capability: apply
+  reason: The direct product of these factors is abelian, which justifies that the formula $f(a^ib^j)=x^iy^j$ defines a homomorphism when $x$ and $y$ commute.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: An automorphism must send $a$ to an element $x$ of order $p^2$ and $b$ to $y$ of order $p$.
+- atom: grp.cosets.trivial-intersection-product-size
+  capability: apply
+  reason: When $\langle x\rangle\cap\langle y\rangle=\{e\}$, the product $\langle x\rangle\langle y\rangle$ has $p^2\cdot p$ elements.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: A homomorphism whose image has $|G|$ elements is onto, and the finite criterion makes it bijective.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The count starts with $|G[p]|=\gcd(p,p^2)\gcd(p,p)=p^2$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The cyclic group $\langle x\rangle$ of order $p^2$ contains $p-1$ elements of order $p$, which are subtracted from the $p^2-1$ order-$p$ elements.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: If $G$ is cyclic of order $n$, the cited theorem gives $\operatorname{Aut}(G)\cong(\mathbb Z/n)^\times$, which is abelian.
+- atom: x.grp.abelian.primary-decomposition.11
+  capability: apply
+  reason: If $G$ is not cyclic, the cited criterion supplies a primary component $G_p$ that is not cyclic.
+- atom: grp.abelian.p-group-product-of-cyclics
+  capability: apply
+  reason: The non-cyclic $p$-component is written as a direct product of at least two non-trivial cyclic subgroups.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Grouping the remaining cyclic factors and primary components into $S$ gives a three-factor decomposition and the unique normal form $a^i b^j s$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The formulas $(ab)^{|a|}=e$ and $(ba^k)^{|b|}=e$, and the well-definedness of the inverse maps, use the laws of exponents in the abelian group.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]] and [[tech.count-by-successive-choices]] in (a); [[tech.recognise-a-product-from-inside]]

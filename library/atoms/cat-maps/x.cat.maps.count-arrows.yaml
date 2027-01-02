@@ -12,6 +12,13 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: cat.maps.groupoid
+  capability: read
+  reason: The objects and arrows form a groupoid, so the definition supplies the automorphism groups at the objects and the inverses of connecting arrows.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (a) counts with $m$ as the number of elements of an automorphism group, and part (b) asks for the possible orders of two such groups.
 exercises:
 - atom: cat.maps.isomorphisms-torsor
   capability: apply

@@ -21,6 +21,13 @@ references:
 - grp.pgroups.elementary-abelian-complements
 - tech.choose-an-extremal-object
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.linear.linear-independence
+  capability: apply
+  reason: The displayed relation $\lambda v+\sum_{c\in C}\lambda_c c=0$ is shown to force every coefficient to vanish, which proves linear independence of $C\cup\lbrace v\rbrace$.
+- atom: grp.linear.linear-span
+  capability: apply
+  reason: The argument uses that $C$ lies in its own span and that $v=-\lambda^{-1}\sum_c\lambda_c c$ would place $v$ in the span of $C$.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]]; [[tech.do-linear-algebra-over-fp]].'

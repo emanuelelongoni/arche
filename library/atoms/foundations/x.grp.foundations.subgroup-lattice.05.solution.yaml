@@ -19,6 +19,13 @@ references:
 - grp.foundations.lattice-of-z
 - grp.foundations.order-isomorphism-preserves-bounds.proof-pull-back-an-upper-bound
 - tech.dualise-the-statement
+requires:
+- atom: grp.foundations.order-isomorphism
+  capability: apply
+  reason: The missing step uses that $v$ is $f(t)$, which requires $f$ to be onto, and passes from $f(t) \le f(a)$ to $t \le a$, which requires that an order isomorphism reflects the order.
+- atom: grp.foundations.meet-and-join
+  capability: apply
+  reason: The last line concludes that $f(m)$ is the greatest lower bound of $f(a)$ and $f(b)$, which is what $f(a) \wedge f(b)$ means.
 annotations:
   technique_note:
   - '[[tech.dualise-the-statement]]: the proof is the proof for joins in [[grp.foundations.order-isomorphism-preserves-bounds.proof-pull-back-an-upper-bound]]

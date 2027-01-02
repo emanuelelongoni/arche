@@ -24,6 +24,22 @@ references:
 - grp.foundations.neutral-element-unique
 - grp.linear.order-of-gl
 - tech.count-by-successive-choices
+requires:
+- atom: grp.foundations.operation
+  capability: read
+  reason: The count treats a binary operation on $A$ as its table of values on the $n^2$ ordered pairs of elements.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: The count of commutative operations uses the condition that the cell in row $i$, column $j$ equals the cell in row $j$, column $i$.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: For fixed $e\in A$, requiring $e$ to be neutral forces row $e$ and column $e$ to repeat the labels.
+- atom: grp.foundations.neutral-element-unique
+  capability: apply
+  reason: The sets of operations counted for the $n$ choices of $e$ do not overlap because an operation cannot have two neutral elements.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The values $n^{n^2}$, $n^{n(n+1)/2}$ and $n^{(n-1)^2}$ come from the product rule, and the final factor $n$ from the sum rule for disjoint cases.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

@@ -22,6 +22,28 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.homs.cyclic-unit-groups
 - tech.pair-off-with-an-involution
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The proof identifies $G$ as the finite abelian group of units modulo $n$, in which products such as $(xy)^2=x^2y^2$ are computed.
+- atom: grp.abelian.product-of-all-elements
+  capability: apply
+  reason: The theorem replaces the product of all elements of $G$ by the product of the elements of order $2$.
+- atom: grp.homs.cyclic-unit-groups
+  capability: apply
+  reason: For $n$ equal to $4$, a prime power or twice an odd prime power the cyclicity of $G$ gives the one involution, and for the remaining $n$ the same theorem is used through its proof.
+- atom: grp.homs.cyclic-unit-groups.proof-count-involutions
+  capability: apply
+  reason: For $n$ not on that list the existence of two different order-two elements $v$ and $w$ is taken from the involution-counting proof of the cyclicity criterion.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has at most one element of order $2$, so in the cyclic case $V$ must be the pair consisting of $1$ and $-1$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The checks that $V$ and $W$ are subgroups use the criterion for being a subgroup.
+- atom: grp.cosets.coset-partitions
+  capability: apply
+  reason: The distinct cosets of $W$ partition $V$, so the product over $V$ is the product of the products over its coset blocks.
 annotations:
   technique_note:
   - None from the registry. The solution quotes the theorem on the product of all elements and splits

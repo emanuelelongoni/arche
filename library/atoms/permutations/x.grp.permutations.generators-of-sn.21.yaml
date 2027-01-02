@@ -17,3 +17,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Writing $\alpha$ and $\beta$ as products of transpositions uses the definition of a transposition as a two-cycle.
+- atom: grp.permutations.standard-transpositions-generate-sn
+  capability: read
+  reason: The statement writes the adjacent transpositions as $(j\,j+1)$ for $1\le j<n$, so the reader knows which swaps are meant.

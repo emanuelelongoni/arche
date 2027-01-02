@@ -25,3 +25,25 @@ references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.pgroups.subgroups-of-every-order
 - tech.ask-for-the-converse.false-solvable-groups-are-clt
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives the divisor relation behind the converse and the count of cosets for a subgroup of order $6$ in $A_4$.
+- atom: grp.pgroups.subgroups-of-every-order
+  capability: apply
+  reason: During the search, a group of prime-power order is said to have a subgroup of every order dividing its order, and this theorem supplies those subgroups.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Groups of order twice an odd prime get subgroups of order $2$ and $p$ from elements of those orders, which Cauchy's theorem supplies.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: In the witness for $A_4$, a subgroup of order $6$ has index $2$, and this theorem makes it normal so that the quotient exists.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The witness forms the quotient by the subgroup of order $6$, and the quotient-group entry supplies that group and its order.
+- atom: grp.zoo.order-two-forced
+  capability: apply
+  reason: The quotient in the witness has order $2$, and the forced table of a two-element group gives that every element squares to the identity.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The witness counts the eight three-cycles together with $e$ in $A_4$, so the theorem listing the elements of $A_4$ supplies that count.

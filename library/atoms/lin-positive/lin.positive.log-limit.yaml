@@ -1,0 +1,21 @@
+id: lin.positive.log-limit
+kind: statement
+cluster: lin-positive
+status: draft
+title: From sums of products to the greatest sum
+gist: The logarithm of a Perron number becomes the greatest mean of a round trip.
+body: |-
+  Let $B=(b_{ij})$ be an $n$ by $n$ matrix whose entries are real numbers or $-\infty$, and such that the arrows from $j$ to $i$ with $b_{ij}\ne-\infty$ lead from every place to every place. For $h>0$ let $A_h$ be the matrix with the entries $e^{hb_{ij}}$, where $e^{-\infty}=0$. Let $\mu$ be the greatest mean of a round trip, that is, of the sum of the $b_{ij}$ on its arrows divided by its length. Then
+  $$\mu\le\frac{\ln\rho(A_h)}h\le\mu+\frac{\ln n}h .$$
+  So $\frac1h\ln\rho(A_h)$ tends to $\mu$ as $h\to\infty$.
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+requires:
+- atom: geo.tropical.eigenvalue
+  capability: read
+  reason: Know that the mean of round trips is the eigenvalue for the least and plus.
+- atom: lin.positive.frobenius
+  capability: read
+  reason: Know the Perron number.

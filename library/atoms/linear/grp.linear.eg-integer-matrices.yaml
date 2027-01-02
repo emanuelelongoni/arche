@@ -16,3 +16,25 @@ source:
   last: 358
 references:
 - grp.linear.sl-normal-in-gl
+requires:
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: The proof that invertible matrices over a field form a group is reused word for word for $GL_n(\mathbb{Z})$.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: From $AB = I$ one gets $\det A \det B = 1$ because the determinant of a product is the product of the determinants.
+- atom: lin.exterior.adjugate
+  capability: apply
+  reason: The identity $A\,\mathrm{adj}(A) = (\det A) I$ produces an integer inverse when $\det A = \pm 1$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The kernel of the determinant on $GL_n(\mathbb{Z})$ is $SL_n(\mathbb{Z})$.
+- atom: grp.linear.sl-normal-in-gl
+  capability: read
+  reason: The example shows that this theorem over fields still holds over the integers.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: '$SL_n(\mathbb{Z})$ is normal because it is the kernel of the determinant homomorphism.'
+- atom: grp.cosets.index
+  capability: read
+  reason: The example states that $SL_n(\mathbb{Z})$ has index $2$ in $GL_n(\mathbb{Z})$.

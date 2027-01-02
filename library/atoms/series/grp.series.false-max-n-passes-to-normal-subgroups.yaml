@@ -11,3 +11,10 @@ source:
   first: 491
   last: 499
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim is about a normal subgroup of a group, so normality is needed.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The property claimed to pass to the normal subgroup is Max-n, the ascending chain condition on normal subgroups.

@@ -39,6 +39,31 @@ references:
 - grp.sylow.order-pq
 - tech.narrow-the-sylow-count
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The step saying the number of subgroups of order $q$ divides $p$ and is $1$ modulo $q$ is the Sylow counting theorem.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Once the number of subgroups of order $q$ is $1$, this theorem makes the subgroup $\langle a\rangle$ normal.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: It provides the element $b$ of order $p$ once the subgroup of order $q$ is found.
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: It gives the condition $t^p \equiv 1 \pmod q$ for the twist of $b$ on $\langle a\rangle$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: When $t \equiv 1$ the elements $a$ and $b$ commute and have coprime orders, so this theorem gives a cyclic group of order $pq$.
+- atom: grp.classification.twist-up-to-generator-change
+  capability: apply
+  reason: It says all twists $t \not\equiv 1$ give one and the same group, so each listed $n$ has only one non-cyclic group.
+- atom: grp.classification.eg-affine-model
+  capability: apply
+  reason: This construction supplies the non-abelian group with that twist, so the non-abelian candidate is known to exist.
+- atom: grp.classification.order-2p
+  capability: apply
+  reason: For $p = 2$ this theorem identifies the non-abelian groups as dihedral, giving $D_{11}$ and $D_{13}$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.take-an-outside-element-and-find-its-relations]].'

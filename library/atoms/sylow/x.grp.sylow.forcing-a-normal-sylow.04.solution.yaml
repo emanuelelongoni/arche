@@ -16,6 +16,10 @@ solves: x.grp.sylow.forcing-a-normal-sylow.04
 techniques: []
 references:
 - grp.sylow.false-unforced-means-not-normal
+requires:
+- atom: grp.sylow.arithmetic-condition
+  capability: apply
+  reason: The proof rewrites $n = p^a m$ and $d = p^b m'$ and uses that only $1$ among the divisors of $m$ is $1$ modulo $p$, which is the definition of being forced at $p$.
 annotations:
   technique_note:
   - None from the registry. The solution compares the divisor lists of the two values of $m$.

@@ -11,6 +11,13 @@ source:
   first: 496
   last: 504
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The claim speaks of all complements of a normal subgroup, so the defining intersection and product conditions must be understood.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The conclusion asks whether the complements are conjugate as subgroups of the ambient group.
 relations:
 - relation: same-idea-as
   target: grp.products.false-complements-conjugate

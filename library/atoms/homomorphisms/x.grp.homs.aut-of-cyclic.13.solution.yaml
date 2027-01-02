@@ -23,6 +23,31 @@ references:
 - grp.homs.order-of-one-plus-p
 - grp.homs.units-mod-n-decomposition
 - grp.homs.units-mod-odd-prime-power
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The condition $u^2\equiv1\pmod n$ for every unit $u$ comes from the theorem on automorphisms of a cyclic group.
+- atom: grp.homs.units-mod-n-decomposition
+  capability: apply
+  reason: The passage to the product of the $(\mathbb{Z}/q)^\times$ over prime powers uses the decomposition theorem.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Checking the condition coordinate by coordinate uses that squaring in a direct product is coordinatewise.
+- atom: grp.homs.units-mod-odd-prime-power
+  capability: apply
+  reason: For $q=p^a$ the cyclic order $p^{a-1}(p-1)$ comes from the theorem on units modulo an odd prime power.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: The step from a generator $c$ with $c^2=1$ to a group of at most $2$ elements uses that the powers of a generator exhaust a cyclic group.
+- atom: grp.homs.units-mod-power-of-two
+  capability: apply
+  reason: The cases $a=1,2,3$ for $q=2^a$ use the description of the units modulo powers of $2$.
+- atom: grp.homs.order-of-one-plus-p
+  capability: apply
+  reason: For $a\ge4$ the statement that $5$ has order $2^{a-2}\ge4$ comes from the theorem on units close to $1$ modulo a prime power.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The inference from the order $2^{a-2}\ge4$ to $5^2\not\equiv1$ uses the meaning of the order of an element.
 annotations:
   technique_note:
   - None from the registry. The solution reduces to prime powers through the decomposition and reads each

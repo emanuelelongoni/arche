@@ -18,3 +18,13 @@ source_proof_group:
 - grp.nilpotent.commutators-of-series-terms.proof-commutator-map-constant-on-classes
 references:
 - grp.nilpotent.lower-factors-from-generators
+requires:
+- atom: grp.nilpotent.commutators-of-series-terms.proof-induct-with-three-subgroups
+  capability: read
+  reason: The comparison describes this proof as using the three subgroups lemma once per step and no element computation.
+- atom: grp.nilpotent.commutators-of-series-terms.proof-commutator-map-constant-on-classes
+  capability: read
+  reason: The comparison describes this proof as using the rules (C2) to (C5) and showing that $[a, b]\,\gamma_{i+j+1}$ depends multiplicatively on $a \in \gamma_i$.
+- atom: grp.nilpotent.three-subgroups-lemma
+  capability: read
+  reason: The comparison says the short proof carries its computation through this lemma.

@@ -17,3 +17,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.cayley-graph
+  capability: read
+  reason: The question concerns edges labelled $s$ from $v$ to $vs$ and maps preserving those labelled edges, which is the Cayley graph defined there.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The counterexample uses the cycle notation $(1\,2)$, $(2\,3)$ and $(1\,2\,3)$ to specify elements of $S_3$.

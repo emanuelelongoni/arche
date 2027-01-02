@@ -40,6 +40,28 @@ references:
 - tech.search-the-small-groups-first
 - x.grp.zoo.cyclic-groups-and-integers.05
 - x.grp.zoo.cyclic-groups-and-integers.08
+requires:
+- atom: grp.zoo.cn-automorphisms
+  capability: apply
+  reason: The question is turned into whether the unit group $U_n$ is cyclic, because $\operatorname{Aut}(\mathbb{Z}/n)$ is identified with $U_n$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument speaks of elements of order $2$ and of a unit of order $\varphi(n)$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The number $\varphi(n)$ is the number of invertible classes modulo $n$, hence the order of $U_n$ against which the order of a unit is tested.
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: Bézout's identity from part 3 gives integers $s, t$ with $sa + tb = 1$, used to build $u = r_n(tb - sa)$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: From $b$ divides $aj$ and $\gcd(a, b) = 1$ the solution concludes $b$ divides $j$, which is Euclid's lemma.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The case analysis uses $n = 2^s p^k$ and the splitting of two different odd prime factors, hence that every positive integer is a product of primes.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: Part 3 with $d=2$ gives that a finite cyclic group has at most one element of order $2$, so two distinct units with $u^2=1$ rule out $U_n$ being cyclic.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]]: cyclic groups have at most one element of order $2$. [[tech.search-the-small-groups-first]]:

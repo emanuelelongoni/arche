@@ -39,6 +39,25 @@ references:
 - grp.order.union-of-chain-of-subgroups
 - grp.order.union-of-chain-of-subgroups.proof-two-elements-in-one-member
 - tech.finitely-many-elements-lie-in-one-member
+requires:
+- atom: grp.order.union-of-chain-of-subgroups
+  capability: apply
+  reason: The solution takes $U$ to be a subgroup for the union of a chain in cases (a) to (g).
+- atom: grp.order.eg-families-not-closed-under-chain-unions
+  capability: apply
+  reason: The chain $\tfrac{1}{n!}\mathbb{Z}$ with union $\mathbb{Q}$ is the counterexample in (b) and is reused in (e) and (g).
+- atom: grp.abelian.prufer-group
+  capability: apply
+  reason: The chain $P_0 \subsetneq P_1 \subsetneq \cdots$ of finite subgroups has union the infinite group $P$, giving the counterexample in (c).
+- atom: grp.foundations.q-not-finitely-generated
+  capability: apply
+  reason: The failure of cyclicity in (e) uses that $\mathbb{Q}$ is not finitely generated.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: In (h) a linear relation involves finitely many vectors of $U$, which lie in one independent member of the chain.
+- atom: grp.order.basis-exists.proof-maximal-independent-set
+  capability: apply
+  reason: 'The proof of (h) is the chain step from this proof: independence is tested on finitely many vectors at a time.'
 annotations:
   technique_note:
   - '[[tech.finitely-many-elements-lie-in-one-member]] in (a), (d), (f) and (h): each property is decided

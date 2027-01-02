@@ -39,3 +39,28 @@ references:
 - grp.solvable.schur-zassenhaus-abelian-case
 - grp.solvable.schur-zassenhaus-abelian-case.proof-act-on-classes-of-transversals
 - grp.solvable.schur-zassenhaus-abelian-case.proof-average-a-section
+requires:
+- atom: grp.solvable.schur-zassenhaus-abelian-case
+  capability: read
+  reason: The example runs both proofs of the abelian Schur-Zassenhaus statement for the group $A_4$ and its subgroup $V$, so the statement fixing what must be found is needed.
+- atom: grp.solvable.schur-zassenhaus-abelian-case.proof-average-a-section
+  capability: apply
+  reason: The example computes the factor set, the averaging, the corrected section and the conjugating element in the steps of this proof.
+- atom: grp.solvable.schur-zassenhaus-abelian-case.proof-act-on-classes-of-transversals
+  capability: apply
+  reason: The example counts and sorts the transversals and reports the classes and stabilisers predicted by this proof.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The subgroup $V$ is displayed with its four permutations and has to be recognised as the normal four-group inside $A_4$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The three cosets $V$, $aV$ and $a^2V$ are written out and used in both constructions.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The cosets of $V$ are treated as the elements $1, x, x^2$ of a quotient group, so the quotient group construction is used.
+- atom: grp.extensions.section
+  capability: read
+  reason: The chosen values $s(1)$, $s(x)$ and $s(x^2)$ are called a section, so the notion of a section is used.
+- atom: grp.products.complement
+  capability: read
+  reason: The image $H$ and the subgroup $K$ are each called a complement of $V$, so the notion of complement is used.

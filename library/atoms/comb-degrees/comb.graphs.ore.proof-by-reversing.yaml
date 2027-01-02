@@ -25,6 +25,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The proof counts the neighbours of $v_1$ and $v_n$ and forms a cycle through all vertices, so it uses the graph notions of edge, neighbour and cycle.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Among the $n-1$ places $i$ the $d(v_1)$ neighbours of $v_1$ and the $d(v_n)$ neighbours of $v_n$ together are at least $n$, so the pigeonhole principle gives an $i$ with both properties.
 proves: comb.graphs.ore
 parts:
 - id: idea

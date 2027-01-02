@@ -11,3 +11,13 @@ source:
   first: 487
   last: 495
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The claim concerns the special linear group $SL_n(F)$ of determinant-one matrices.
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The points of $P^{n-1}(F)$ and the induced action of $GL_n(F)$, hence of $SL_n(F)$, are defined there.
+- atom: grp.permutations.faithful-representation
+  capability: read
+  reason: Faithfulness of the action means that no non-identity element of $SL_n(F)$ acts trivially on all points.

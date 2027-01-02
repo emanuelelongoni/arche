@@ -26,6 +26,19 @@ references:
 - grp.foundations.eg-subgroups-of-small-groups
 - grp.foundations.false-lattice-determines-group
 - grp.foundations.false-maximal-subgroups-same-order
+requires:
+- atom: grp.foundations.eg-subgroups-of-small-groups
+  capability: apply
+  reason: The solution starts from the list of the six subgroups of $S_3$ given in this example.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The subgroup diagram is drawn using covers in the subgroup lattice.
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: The joins and the meet in the question are computed in the lattice of subgroups.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The last step identifies the four middle subgroups as maximal and minimal using the definition of these terms.
 annotations:
   technique_note:
   - None from the registry. The diagram is drawn from the known list of subgroups.

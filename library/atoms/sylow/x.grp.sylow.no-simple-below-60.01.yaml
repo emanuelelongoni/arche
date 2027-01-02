@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.sylow.counting
+  capability: read
+  reason: Listing the values of $n_2$ and $n_3$ that the counting theorem allows needs the Sylow counting theorem.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Deciding whether $G$ can be simple needs the definition of a simple group.

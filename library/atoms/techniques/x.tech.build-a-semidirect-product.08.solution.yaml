@@ -22,6 +22,37 @@ references:
 - grp.zoo.eg-order-21-in-s7
 - tech.build-a-semidirect-product.eg-holomorph
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The multiplication $(x,b^j)(y,b^k)=(x+2^j y,b^{j+k})$ used to check the permutation map is the semidirect product rule.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The points $y,z$ on which the permutations act are elements of $\mathbb{Z}/7$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Numbering the points as $1,\dots,7$ places the image in $S_7$, and the second part concerns $S_6$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The calculation that $\pi_{x,j}\pi_{y,k}$ and the image of the product agree verifies the homomorphism condition.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The map $y\mapsto2^j y+x$ is a bijection because $2^j$ is a unit modulo $7$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The proof checks that $\pi_{x,j}$ is the identity only when $x=0$ and $b^j=e$, which is the trivial-kernel test for injectivity.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: It shows that the image of the homomorphism is a subgroup of $S_7$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The image subgroup of $S_7$ is therefore isomorphic to $G$, as the question asks.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The count $720=2^4\cdot3^2\cdot5$ is the order of $S_6$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $21$ does not divide $720$, Lagrange's theorem forbids a subgroup of order $21$.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]].'

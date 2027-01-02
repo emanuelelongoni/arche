@@ -1,0 +1,37 @@
+.leaves {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 6px 4px;
+  text-align: center;
+  font-feature-settings: "lnum";
+}
+.leaves > div {
+  padding: 8px 0;
+  border-radius: var(--r-md);
+  background: var(--air-2);
+}
+.leaves > div[data-clash] {
+  background: #f3cf9f;
+}
+.leaves b {
+  display: block;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.leaves span {
+  display: block;
+  line-height: 1.7;
+}
+.leaves span[data-now] {
+  font-weight: 600;
+}
+.leaves small {
+  color: var(--ink-3);
+  font-size: 0.72em;
+}
+@media (max-width: 720px) {
+  .leaves {
+    gap: 3px;
+    font-size: 14px;
+  }
+}

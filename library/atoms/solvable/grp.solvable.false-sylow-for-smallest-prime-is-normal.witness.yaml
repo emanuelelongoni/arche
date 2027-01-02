@@ -16,3 +16,13 @@ references:
 - grp.pgroups.order-p-squared
 - grp.solvable.supersolvable-sylow-tower
 - grp.sylow.normal-iff-unique
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: recognise
+  reason: You must see that $S_3 > A_3 > 1$ makes $S_3$ supersolvable.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: '$A_3$ has index $2$ in $S_3$, so it is normal.'
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: '$S_3$ has three Sylow $2$-subgroups, so none of them is normal.'

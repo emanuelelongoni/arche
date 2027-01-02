@@ -56,6 +56,31 @@ references:
 - tech.count-edges-and-vertices
 - tech.tabulate-and-guess
 - x.grp.free.nielsen-schreier.19
+requires:
+- atom: grp.free.intersection-of-fg-subgroups
+  capability: apply
+  reason: The table of ranks of the intersections is computed from products of cores as stated there.
+- atom: grp.homs.order-of-image-index
+  capability: apply
+  reason: The first row gets index $4$ for $K_1 \cap K_2$ as the kernel of the map to $C_2 \times C_2$.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: It provides the maps from $F(a, b)$ to $C_2$ and to $C_2 \times C_2$ used to define $K_1$, $K_2$ and the first row.
+- atom: grp.free.schreier-index-formula
+  capability: apply
+  reason: It converts an index $i$ in $F(a, b)$ into $m - 1 = i$, and the index of $H_1 \cap H_2$ into $r - 1$.
+- atom: grp.cosets.poincare
+  capability: apply
+  reason: The index of $H_1 \cap H_2$ is at most $ij$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: It shows that the index of the intersection is divisible by both $i$ and $j$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: When $i$ and $j$ are coprime, it lets their product $ij$ divide the index and gives equality.
+- atom: grp.free.rank
+  capability: apply
+  reason: It gives rank $0$ to the trivial subgroup used to test the condition $m = 0$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]]; [[tech.bound-the-index-of-an-intersection]] for the proof at finite

@@ -38,6 +38,34 @@ references:
 - grp.zoo.sl2-f3-quaternion-subgroup
 - tech.iwasawa-criterion
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.zoo.sl2-f3-quaternion-subgroup
+  capability: apply
+  reason: It identifies $S'=Q_8$, the order-eight subgroup used to describe the normal subgroups of $S$.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: For $A^2=I$ and $\det A=1$ it gives $tA=2I$, so $-I$ is the only element of order $2$ in $S$.
+- atom: grp.linear.psl-simple
+  capability: apply
+  reason: Its second statement says a normal subgroup of $S$ lies in $Z$ or contains $S'=Q_8$, which forces the list for $S$.
+- atom: grp.zoo.gl2-f3-acts-on-four-lines
+  capability: apply
+  reason: It supplies the map $G\to S_4$ with kernel $Z$ and the images $A_4$ and $V_4$.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The list $\{e\},V_4,A_4,S_4$ pulls back to the normal subgroups of $G$ containing $Z$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence identifies normal subgroups of $G$ containing $Z$ with those of $G/Z\cong S_4$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: An even-order subgroup $N\cap S$ has an element of order $2$, which can only be $-I$, giving the contradiction.
+- atom: grp.linear.exceptional-cases-solvable
+  capability: apply
+  reason: Its fourth statement gives $G'=S$, $S'=Q_8$, $Q_8'=Z$ and $Z'=\{I\}$, from which the derived series are read.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The definition makes $\{I\}<Z<C<Q_8<S<G$ a composition series once each quotient is seen to have prime order.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]]; [[tech.iwasawa-criterion]] for the list in $S$.'

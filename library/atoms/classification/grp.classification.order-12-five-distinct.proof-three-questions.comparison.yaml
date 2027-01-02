@@ -24,3 +24,16 @@ source_proof_group:
 references:
 - grp.classification.false-order-statistics-complete
 - grp.classification.order-12
+requires:
+- atom: grp.classification.order-12-five-distinct.proof-order-statistics
+  capability: read
+  reason: The comparison says this proof computes one invariant completely for all five groups and separates all ten pairs by comparing rows.
+- atom: grp.classification.order-12-five-distinct.proof-three-questions
+  capability: read
+  reason: The comparison says this proof asks only three questions, with the last one harder because it needs that $A_4$ has no subgroup of order $6$.
+- atom: grp.classification.order-statistics
+  capability: read
+  reason: The comparison speaks of the order statistics as the invariant that the first proof computes for all five groups.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: state
+  reason: The comparison says the last question of the three-questions proof needs the fact that $A_4$ has no subgroup of order $6$.

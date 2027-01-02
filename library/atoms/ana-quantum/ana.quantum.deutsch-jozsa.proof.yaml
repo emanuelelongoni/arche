@@ -18,6 +18,13 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.quantum.state
+  capability: apply
+  reason: The proof reads the squared coefficients of the final vector as outcome probabilities in the measured orthonormal basis.
+- atom: lin.spectral.orthonormal-basis
+  capability: read
+  reason: The operator $W$ is defined on the orthonormal basis $e_x$, and coefficients in that basis are used.
 proves: ana.quantum.deutsch-jozsa
 parts:
 - id: idea

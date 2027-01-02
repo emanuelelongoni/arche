@@ -20,6 +20,16 @@ source:
   last: 138
 references:
 - grp.extensions.false-transfer-without-abelianising
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroup $H$ has finite index $n$, which makes the product $h_1 h_2 \cdots h_n$ finite.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The elements $h_i$ are built from a left transversal $t_1, \dots, t_n$ of $H$.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The transfer takes its values in the abelianisation $H/H'$ of $H$.
 relations:
 - relation: uses
   target: grp.actions.coset-action

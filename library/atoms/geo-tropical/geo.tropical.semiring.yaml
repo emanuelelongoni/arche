@@ -28,6 +28,16 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: The rules say that both $\oplus$ and $\odot$ are commutative.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The rules say that both $\min$ and $+$, taken as operations on $\mathbb T$, are associative.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: You need the term to read that $\infty$ is neutral for $\oplus$ and $0$ is neutral for $\odot$.
 relations:
 - relation: illuminates
   target: ring.valuations.valuation

@@ -15,3 +15,22 @@ source:
 references:
 - grp.foundations.exponent-two-abelian
 - grp.pgroups.normal-of-order-p-central
+requires:
+- atom: grp.pgroups.subgroups-of-every-order.proof-through-the-whole-centre
+  capability: apply
+  reason: The example describes what this proof finds when dividing $C_2 \times D_4$ by its whole centre $Z(G)$.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: The identification $Z(G) = C_2 \times \langle r^2 \rangle$, of order $4$, uses the theorem on the centre of a direct product.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: The conclusion that $G/Z(G)$ is abelian because every square $(a, x)^2 = (e, x^2)$ lies in $Z(G)$ uses the theorem that exponent two forces commutativity.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Pulling the three subgroups of order $2$ of $G/Z(G)$ back to three normal subgroups of order $8$ uses the correspondence theorem.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The subgroup $\lbrace e \rbrace \times D_4$ is normal because it is the kernel of the projection onto $C_2$.
+- atom: grp.pgroups.normal-of-order-p-central
+  capability: apply
+  reason: The claim that the normal subgroups of order $2$ are exactly the three found in $Z(G)$ uses the corollary that a normal subgroup of order $p$ is central.

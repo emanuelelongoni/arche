@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.order-p-cubed-models
+  capability: read
+  reason: The group $H_p$ whose automorphisms are counted is one of the defined models.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The expression $\operatorname{Aut}(H_p)$ requires the definition of the automorphism group.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The second method uses the quotient $H_p/\Phi(H_p)$, so the Frattini subgroup must be defined.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The notation $H_p/\Phi(H_p)$ is a quotient group construction.

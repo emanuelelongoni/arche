@@ -22,6 +22,22 @@ references:
 - grp.products.crt
 - grp.products.product-commutative-associative
 - grp.series.krull-remak-schmidt-for-finite-abelian-groups
+requires:
+- atom: grp.products.crt
+  capability: apply
+  reason: The counterexample starts from the isomorphism $C_6\cong C_2\times C_3$ given by the Chinese remainder theorem.
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: Regrouping the displayed factors turns $(C_2\times C_3)\times(C_2\times C_3)$ into $(C_2\times C_2)\times(C_3\times C_3)$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_6$, $C_2$, and $C_3$ used in the counterexample are cyclic groups.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The sizes $4$ and $9$ for the two direct products are obtained from the orders of their factors by the product count for finite sets.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism preserves the number of elements, so the different element counts show that $G$ is isomorphic to neither $H$ nor $K$.
 annotations:
   technique_note:
   - None from the registry; the witness regroups the factors of $C_2 \times C_3 \times C_2 \times C_3$

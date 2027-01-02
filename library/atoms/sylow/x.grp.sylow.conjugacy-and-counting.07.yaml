@@ -3,7 +3,7 @@ kind: problem
 cluster: sylow
 status: draft
 body: |-
-  The following argument claims to show that any two subgroups of order $p$ of a finite group $G$ are conjugate. Exactly one step does not follow from what stands before it. Which, and why?
+  Let $p$ be a prime. The following argument claims to show that any two subgroups of order $p$ of a finite group $G$ are conjugate. Exactly one step does not follow from what stands before it. Which, and why?
 
   > Let $A$ and $B$ be subgroups of $G$ of order $p$, and let $\Omega$ be the set of conjugates of $A$. Both $A$ and $B$ act on $\Omega$ by conjugation.
   > (1) A member $R$ of $\Omega$ is fixed by $A$ exactly when $A \le N_G(R)$, and fixed by $B$ exactly when $B \le N_G(R)$.
@@ -21,3 +21,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Steps (1) and (2) use the normaliser $N_G(R)$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The subgroups $A$ and $B$ act on $\Omega$ by conjugation.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The argument repeatedly refers to a member $R$ of $\Omega$ being fixed by $A$ or by $B$.
+- atom: grp.actions.fixed-point-congruence
+  capability: state
+  reason: Step (4) quotes the congruence between the number of fixed members and $|\Omega|$ modulo $p$.

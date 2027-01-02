@@ -1,0 +1,21 @@
+- part: A point that runs
+  ask: Why is $\cos$ the slope of $\sin$, and why are angles measured by arcs for this?
+  say: A point that starts at $(1,0)$ and runs against the clock round the circle with the radius $1$ at the speed $1$ has as velocity its place after a quarter
+    turn to the left, that is $(-\sin t,\cos t)$. The time is then the length of the arc. With degrees the speed would be another one,
+    and a factor would stand in every slope.
+- part: Two sums
+  ask: How do the terms of the two sums come out of the slopes, one after the other?
+  say: From $\cos t\le1$ follows $\sin t\le t$ for $t\ge0$, because $t-\sin t$ begins at $0$ and its slope is not negative.
+    From this follows $\cos t\ge1-\frac{t^2}2$, and so on. Each bound gives the next.
+- part: Twenty degrees
+  ask: How does one know that three terms give six digits of $\sin20°$?
+  say: The sine lies between two neighbouring partial sums. They differ by the next term, and $\frac{t^7}{5040}$ is less
+    than $0.00000013$ for $t=\frac\pi9$.
+- part: Throw the drawing away
+  ask: How does one get the circle back from the two sums alone?
+  say: The slopes, taken term by term, are $C'=-S$ and $S'=C$. So $C^2+S^2$ has the slope $0$ and is constant, and at $0$
+    it is $1$. The velocity $(-S,C)$ has the length $1$ as well.
+- part: What is π?
+  ask: How can one define $\pi$ without a drawing?
+  say: $\frac\pi2$ is the first positive zero of $C$. It exists because $C(0)=1$, $C(2)<0$, and it is the only one between
+    $0$ and $2$ because $C$ falls there.

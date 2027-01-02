@@ -23,6 +23,10 @@ references:
 - grp.order.knaster-tarski.proof-meet-of-the-pre-fixed-points
 - tech.define-the-smallest-such-object
 - tech.double-inclusion
+requires:
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: Applying $f$ to $f(m) \le m$ to get $f(f(m)) \le f(m)$ is the order-preserving property used in the missing step.
 annotations:
   technique_note:
   - '[[tech.double-inclusion]]: $f(m) = m$ is proved as $f(m) \le m$ and $m \le f(m)$. [[tech.define-the-smallest-such-object]]:

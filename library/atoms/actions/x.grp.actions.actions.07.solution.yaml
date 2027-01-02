@@ -16,6 +16,13 @@ solves: x.grp.actions.actions.07
 techniques: []
 references:
 - grp.actions.pair-square-vertices-and-two-subsets
+requires:
+- atom: grp.actions.eg-permuting-variables
+  capability: apply
+  reason: The computation $\sigma\cdot f=x_{\sigma(1)}+x_{\sigma(2)}-x_{\sigma(3)}-x_{\sigma(4)}$ uses the action on polynomials given by permuting variables.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The four final answers are written in cycle notation as $e$, $(1\,2)$, $(3\,4)$ and $(1\,2)(3\,4)$.
 annotations:
   technique_note:
   - None from the registry. The condition $\sigma \cdot f = f$ is turned into a condition on $\sigma$

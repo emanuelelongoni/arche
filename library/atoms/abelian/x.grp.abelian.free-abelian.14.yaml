@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Kernel, section and composition of homomorphisms appear in the three parts, so the definition of homomorphism and its kernel is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $\mathbb{Z}\times C_2$ is a direct product, so that construction must be understood.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (b) asks whether a kernel is isomorphic to $\mathbb{Z}$, so group isomorphism must be understood.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: Part (c) asks whether $\mathbb{Z}[\tfrac12]$ is free abelian, so that notion is needed.

@@ -19,6 +19,19 @@ references:
 - grp.zoo.false-exponent-is-an-element-order
 - grp.zoo.q8
 - grp.zoo.s3-exponent
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The transpositions and the two $3$-cycles whose orders are computed are the six elements of the data sheet for $S_3$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: It is used to conclude that a transposition has order $2$ and a $3$-cycle has order $3$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The least $n$ is found from the statement that $g^n=e$ exactly when $|g|$ divides $n$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The calculations $(1\,2\,3)^2=(1\,3\,2)$ and $(1\,2\,3)^3=e$ use how powers of a cycle move its points.
 annotations:
   technique_note:
   - None from the registry. The orders are read off the cycles, and the least $n$ is the least common multiple of

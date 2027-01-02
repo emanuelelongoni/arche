@@ -28,6 +28,25 @@ references:
 - grp.linear.projective-space-action
 - grp.linear.stabilisers-on-the-line
 - tech.count-orbits-by-averaging
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: It supplies the description of $P^1(\mathbb F_q)$ and the action of $PGL_2(\mathbb F_q)$ on which all the fixed-point counts take place.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: Sharp $3$-transitivity supplies transitivity and $2$-transitivity, and the group order $q(q^2-1)$ used in the averages.
+- atom: grp.linear.stabilisers-on-the-line
+  capability: apply
+  reason: It gives the common stabiliser of two points as a copy of $z\mapsto az$ of order $q-1$ and describes the maps fixing only $\infty$.
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: apply
+  reason: A non-identity Möbius map has at most two fixed points, so the non-identity elements of that stabiliser fix exactly the chosen pair.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The fixed-point averages on $P^1(\mathbb F_q)$ and on its ordered pairs are interpreted as the numbers of orbits.
+- atom: comb.count.binomial
+  capability: apply
+  reason: It counts the two-element subsets of the projective line as $(q+1)q/2$.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]].'

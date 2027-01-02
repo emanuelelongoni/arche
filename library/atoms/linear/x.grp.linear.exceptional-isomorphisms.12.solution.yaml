@@ -54,6 +54,46 @@ references:
 - tech.define-on-generators-and-check-relations
 - tech.tabulate-and-guess
 - x.grp.linear.psl-simple.20
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The text works with $PSL_2(\mathbb{F}_q)$ as a quotient group, and its elements and subgroups are understood through that definition.
+- atom: grp.linear.orders-of-simple-psl
+  capability: apply
+  reason: The quotient-order formula for $PSL_2(\mathbb{F}_q)$ converts the $SL_2$ order into the listed orders for even and odd $q$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem justifies every 'no' in the divisibility tables, because the order of a subgroup must divide $|PSL_2(\mathbb{F}_q)|$.
+- atom: grp.free.polyhedral-presentations
+  capability: apply
+  reason: For $n=3,4,5$ it identifies the presented group with $A_4,S_4,A_5$, which begins the recognition criterion.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The relations $a^2=b^3=(ab)^n=e$ yield a homomorphism from the corresponding presented group onto $\langle a,b\rangle$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of that homomorphism is a normal subgroup, so the classification of normal subgroups can decide injectivity.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The normal-subgroup lists of $A_4$ and $S_4$, together with the stated positions of $\alpha$ and $(\alpha\beta)^2$, rule out every nontrivial kernel there.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It shows that every nonidentity element of order $2$ in $A_4$ lies in $V$, which is why $\alpha$ and $(\alpha\beta)^2$ fall into $V$.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: Because $A_5$ is simple, a normal kernel in the $n=5$ case can only be the whole group or the trivial subgroup.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Once the kernel is shown to contain no nonidentity element, the criterion gives the injectivity of the quotient map.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: For $q=8$ it conjugates a subgroup of order $4$ into the Sylow $2$-subgroup consisting of translations.
+- atom: fld.finite.quoted-characteristic
+  capability: read
+  reason: In characteristic $2$ every translation $z\mapsto z+b$ satisfies $2b=0$, so its square is the identity and its order is at most $2$.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The Möbius description explains the translations $z\mapsto z+b$, the affine form $z\mapsto cz+d$ when $\infty$ is fixed, and the unique fixed point $\infty$ of a nonzero translation.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]]; [[tech.define-on-generators-and-check-relations]] for the criterion in (b).'

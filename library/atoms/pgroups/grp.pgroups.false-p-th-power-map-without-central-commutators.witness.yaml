@@ -13,3 +13,10 @@ source:
 refutes: grp.pgroups.false-p-th-power-map-without-central-commutators
 references:
 - grp.pgroups.false-elements-of-order-p-form-subgroup
+requires:
+- atom: grp.products.wreath-product
+  capability: apply
+  reason: The group $C_3 \wr C_3$ is multiplied out to see that $t^3 = e_1^3 = e$ while $(t e_1)^3 \ne e$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Since the quotient by the base $C_3^3$ is abelian, every commutator lies in the base and so has order dividing $3$.

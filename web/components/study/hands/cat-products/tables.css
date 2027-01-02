@@ -1,0 +1,84 @@
+.recipes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+.recipes table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-size: 17px;
+  line-height: 1.3;
+  text-align: center;
+}
+.recipes :is(th, caption) {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.recipes caption {
+  font-style: italic;
+  text-align: left;
+}
+.recipes td {
+  height: 44px;
+  padding: 0;
+  border-radius: var(--r-md);
+}
+.recipes td[data-way="0"] {
+  background: var(--canopy-tint);
+}
+.recipes td[data-way="1"] {
+  background: #f3cf9f;
+}
+.recipes .sum {
+  grid-column: 1 / -1;
+}
+.recipes td button,
+.compose button {
+  width: 100%;
+  height: 44px;
+  font: inherit;
+  font-feature-settings: "lnum";
+  color: inherit;
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.recipes td button[aria-pressed="true"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.compose {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 72px));
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.15em;
+}
+.compose :is(span, b) {
+  display: grid;
+  place-items: center;
+  height: 56px;
+  font-weight: 400;
+}
+.compose span {
+  color: var(--ink-3);
+  font-style: italic;
+}
+.compose button {
+  height: 56px;
+}
+.compose :is(button, b)[data-same] {
+  background: #f3cf9f;
+}
+:is(.recipes, .compose) button:hover {
+  box-shadow: inset 0 0 0 2px var(--moss);
+}
+@media (max-width: 720px) {
+  .recipes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

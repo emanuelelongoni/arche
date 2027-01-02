@@ -31,6 +31,43 @@ references:
 - grp.permutations.normal-subgroups-of-s4
 - grp.zoo.a4
 - grp.zoo.s4
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: apply
+  reason: In part (a) the six subgroups $C$, $K$, $L$, $L_0$, $R$, $R_0$ of the chosen $A = S_4$, $A_0 = V_4$, $B$, $B_0 = \lbrace e \rbrace$ are computed from their definitions.
+- atom: grp.homs.butterfly
+  capability: apply
+  reason: It matches the wings with the body, so non-abelian wings force the body $C/K$ to be non-abelian.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: It lists the normal subgroups of $S_4$ and of $A_4$, which is why $A_0$ contains $V_4$ and why the quotients of $A_4$ are abelian.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of prime order is cyclic, which is a step in showing that a group of order at most $5$ is abelian.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: In a group of order $4$ every element has order $1$, $2$ or $4$.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: A group of order $4$ with $x^2 = e$ for every $x$ is abelian.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Cyclic groups are abelian, which finishes the cases of prime order and of an element of order $4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives $|C| \ge 6$ from $|C/K| \ge 6$, the bound $2|C| \ge 12$ for a proper overgroup $C < A$, the order at most $4$ of a dihedral group of order $8$ divided by a subgroup other than $\lbrace e \rbrace$, and that no dihedral subgroup of order $8$ lies in $A_4$.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: It is why $A_4$ contains no copy of $S_3$.
+- atom: grp.zoo.s4-quotient-by-v4
+  capability: apply
+  reason: It identifies the quotient $S_4/V_4$ with $S_3$, so the wing $S_4/V_4$ is isomorphic to $S_3$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Since $A_0 \cap B = \lbrace e \rbrace$ with $A_0 = V_4$, the product count gives $L = V_4 B = S_4$ its $24$ elements.
+- atom: grp.zoo.s4-subgroups
+  capability: apply
+  reason: 'It tabulates all subgroups of $S_4$ by order: four copies of $S_3$, three subgroups of order $8$ isomorphic to $D_4$, one subgroup $A_4$ of order $12$, and $S_4$ itself, which are exactly the subgroups of order at least $6$.'
 annotations:
   technique_note:
   - None from the registry. Part (b) runs through the list of subgroups and normal subgroups of $S_4$,

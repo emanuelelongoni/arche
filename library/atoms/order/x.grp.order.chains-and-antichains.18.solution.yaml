@@ -22,6 +22,16 @@ solves: x.grp.order.chains-and-antichains.18
 techniques: []
 references:
 - grp.order.false-both-conditions-finite-height
+requires:
+- atom: grp.order.disjoint-and-ordinal-sum
+  capability: apply
+  reason: The proof verifies the order axioms case by case from the definition of $P \sqcup Q$ and $P \oplus Q$.
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: The length and antichain bounds use the definitions of chain, antichain, height and width, for example when bounding $|A|$ and counting the elements of $C$.
+- atom: grp.order.poset
+  capability: apply
+  reason: Reflexivity, antisymmetry and transitivity of both sums are checked directly using the corresponding properties of $P$ and $Q$.
 annotations:
   technique_note:
   - None from the registry. Part (a) checks each axiom by cases according to which part each element lies

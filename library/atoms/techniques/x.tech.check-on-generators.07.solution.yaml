@@ -27,6 +27,16 @@ references:
 - grp.cosets.false-conjugate-into-is-equal
 - grp.cosets.normality-on-generators
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It provides $GL_2(Q)$ and matrix multiplication, where $E_{12}(t)$ and $Y$ are taken.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: It explains $G=\langle X,Y\rangle$ and $H=\langle X\rangle$ as the generated subgroups of $GL_2(Q)$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Since $Y^{-1} X Y=E_{12}(1/3)$ does not lie in $H$, the normality condition fails and $H$ is not normal in $G$.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]]: the step that fails is one that counting justifies for finite

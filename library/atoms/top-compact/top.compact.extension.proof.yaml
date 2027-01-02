@@ -3,7 +3,7 @@ kind: proof
 cluster: top-compact
 status: draft
 title: Take the limit of the values
-gist: Points that approach x have values that form a Cauchy sequence.
+gist: A uniformly continuous map sends a sequence that approaches x to a Cauchy sequence, and in a complete space this has a limit.
 body: |-
   *The idea*
 
@@ -13,11 +13,27 @@ body: |-
 
   *Step 1.* For $x\in X$ and any sequence $(a_n)$ in $D$ with $a_n\to x$ the values $f(a_n)$ converge, and the limit $F(x)$ depends only on $x$. Such sequences exist, because $D$ is dense. The $a_n$ form a Cauchy sequence. As $f$ is uniformly continuous, the $f(a_n)$ form a Cauchy sequence too, and $Z$ is complete. If $b_n\to x$ as well, then $d(a_n,b_n)\to0$, so $d(f(a_n),f(b_n))\to0$.
 
-  *Step 2.* The map $F$ is the only continuous extension, and it has the stated properties. A continuous extension must have the value $\lim f(a_n)$ at $x$. For $x\in D$ choose $a_n=x$ to see $F(x)=f(x)$. Let $\varepsilon>0$, and let $\delta>0$ be such that $d(f(a),f(b))<\varepsilon$ for $a,b\in D$ with $d(a,b)<\delta$. If $d(x,y)<\delta$, $a_n\to x$ and $b_n\to y$, then $d(a_n,b_n)<\delta$ for large $n$. In the limit $d(F(x),F(y))\le\varepsilon$. If $f$ preserves distances, take the limit in $d(f(a_n),f(b_n))=d(a_n,b_n)$. $\blacksquare$
+  *Step 2.* The map $F$ is the only continuous extension, and it has the stated properties. A continuous extension must have the value $\lim f(a_n)$ at $x$. For $x\in D$ choose $a_n=x$ to see $F(x)=f(x)$. Let $\varepsilon>0$, and let $\delta>0$ be such that $d(f(a),f(b))<\frac\varepsilon2$ for $a,b\in D$ with $d(a,b)<\delta$. If $d(x,y)<\delta$, $a_n\to x$ and $b_n\to y$, then $d(a_n,b_n)<\delta$ for large $n$. In the limit $d(F(x),F(y))\le\frac\varepsilon2<\varepsilon$. So $F$ is uniformly continuous. If $f$ preserves distances, take the limit in $d(f(a_n),f(b_n))=d(a_n,b_n)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: top.base.dense
+  capability: read
+  reason: Density of $D$ supplies sequences $a_n\to x$ and $b_n\to x$ in $D$ for any point of $X$.
+- atom: ana.near.maps
+  capability: apply
+  reason: Uniform continuity makes the $f(a_n)$ Cauchy and gives a $\delta>0$ with $d(f(a),f(b))<\varepsilon$ whenever $d(a,b)<\delta$.
+- atom: top.baire.complete
+  capability: apply
+  reason: Completeness of the target supplies the limit of the Cauchy sequence $f(a_n)$, which is called $F(x)$.
+- atom: ana.near.limits
+  capability: apply
+  reason: Limit properties take $d(a_n,b_n)\to0$ and $d(f(a_n),f(b_n))<\varepsilon$ to the limits, yielding $d(F(x),F(y))\le\varepsilon$.
+- atom: ana.near.sequences
+  capability: apply
+  reason: A uniformly continuous map sends Cauchy sequences to Cauchy sequences, and the sequential test for continuity forces any continuous extension to take the value $\lim f(a_n)$ at $x$.
 proves: top.compact.extension
 parts:
 - id: idea

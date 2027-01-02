@@ -3,8 +3,7 @@ kind: statement
 cluster: ring-free
 status: draft
 title: Highest terms cannot cancel
-gist: If the coefficients have no zero divisors and the exponents can be ordered so that multiplication respects
-  the order, the ring of the monoid has no zero divisors.
+gist: If the coefficients have no zero divisors and the exponents have a total order that multiplication on both sides strictly respects, the ring of the monoid has no zero divisors.
 body: |-
   Let $R$ be a ring with $1\ne0$ and without zero divisors, that is, $ab=0$ only if $a=0$ or $b=0$. Let $M$ be a monoid.
 
@@ -24,4 +23,4 @@ requires:
 relations:
 - relation: generalises
   target: ring.poly.product-degree
-  reason: There the order of the exponents is that of the natural numbers.
+  reason: There the exponents are the natural numbers, and the same look at the highest terms even gives the degree of a product.

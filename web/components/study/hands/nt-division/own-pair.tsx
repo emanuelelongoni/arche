@@ -1,0 +1,120 @@
+"use client";
+
+import { useRef } from "react";
+import { Choose, Grip, Scrub, kept, signed } from "../kit";
+import { clamp } from "../numbers";
+import { Cut, count, sum } from "./parts";
+import { books, euclid, gcd, solve } from "./whole";
+import "./division.css";
+
+/** The reader's two numbers, and what they want to reach. */
+const own = kept({ a: 45, b: 33, c: 12 });
+const GIVEN = [
+  { name: "45 and 33", a: 45, b: 33 },
+  { name: "coprime", a: 34, b: 21 },
+  { name: "one divides the other", a: 48, b: 12 },
+  { name: "one is 0", a: 30, b: 0 },
+];
+const [A, B, S] = [60, 40, 9];
+
+/** Two numbers of the reader's own: the divisions and what they reach (`steps`), and the books with all solutions (`books`). */
+export default function OwnPair({ show = "steps" }: { show?: "steps" | "books" }) {
+  const { a, b, c } = own.use();
+  const svg = useRef<SVGSVGElement>(null);
+  const d = gcd(a, b);
+  const put = (x: number, y: number) => own.set({ a: clamp(Math.round(x), 1, A), b: clamp(Math.round(y), 0, B) });
+  const pick = (
+    <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.a === a && g.b === b)} on={(i) => own.set({ a: GIVEN[i].a, b: GIVEN[i].b })} label="Two numbers to begin with" />
+  );
+  if (show === "books") {
+    const lines = books(a, b);
+    const s = b ? solve(a, b, c) : null;
+    return (
+      <>
+        <p>
+          Your numbers <Scrub value={a} min={1} max={A} px={8} label="The first number" on={(v) => put(v, b)} /> and <Scrub value={b} min={0} max={B} px={8} label="The second number" on={(v) => put(a, v)} />, and the books beside them. What do you want to reach? <Scrub value={c} min={-60} max={60} px={8} label="The number to be reached" on={(v) => own.set({ c: v })} />
+        </p>
+        {pick}
+        <div className="duo">
+          <div className="nt-keep" style={{ "--keep": "18em" } as React.CSSProperties}>
+            <div className="nt-books" style={{ gridTemplateColumns: "repeat(3, auto)" }}>
+              <span data-head="">number</span>
+              <span data-head="">times {a}</span>
+              <span data-head="">times {b}</span>
+              {lines.map((l, i) =>
+                [l.n, l.x, l.y].map((v, j) => (
+                  <span key={`${i} ${j}`} data-on={(b ? i === lines.length - 2 : i === 0) || undefined}>
+                    {signed(v)}
+                  </span>
+                )),
+              )}
+            </div>
+          </div>
+          <div className="duo__say" aria-live="polite" style={{ "--say": "14.5em" } as React.CSSProperties}>
+            {!b ? (
+              <>
+                <p className="big">{c % a ? `${signed(c)} cannot be reached.` : `${signed(c)} is reached.`}</p>
+                <p>With 0 as the second number there is nothing to divide by. Steps of length 0 lead nowhere, so only the multiples of {a} are reached. And y may be any integer.</p>
+              </>
+            ) : s ? (
+              <>
+                <p className="big">
+                  {signed(c)} = {sum(s.x, a, s.y, b)}.
+                </p>
+                <p>
+                  The marked line reaches {d}, and {signed(c)} is {signed(c / d)} times {d}. The last line is a way back to 0. Up to the sign it is ({s.step.x}, {signed(s.step.y)}), and it leads to all the others:
+                </p>
+                <p>{[1, 2, -1].map((k) => `(${signed(s.x + k * s.step.x)}, ${signed(s.y + k * s.step.y)})`).join(", ")}, …</p>
+              </>
+            ) : (
+              <>
+                <p className="big">{signed(c)} cannot be reached.</p>
+                <p>
+                  Whatever is reached from {a} and {b} is a multiple of {d}. The nearest numbers on both sides that you can reach are {signed(Math.floor(c / d) * d)} and {signed(Math.ceil(c / d) * d)}.
+                </p>
+              </>
+            )}
+          </div>
+        </div>
+      </>
+    );
+  }
+  const steps = euclid(a, b);
+  return (
+    <>
+      <p>Pull the corner of the rectangle. Its sides are your two numbers.</p>
+      {pick}
+      <div className="duo">
+        <svg ref={svg} viewBox={`-14 -14 ${A * S + 60} ${B * S + 50}`} className="art" role="group" aria-label={b ? `A rectangle of ${a} by ${b}, cut into squares; the smallest has the side ${d}` : `A line of length ${a}`}>
+          {b > 0 ? <Cut a={a} b={b} width={a * S} height={b * S} /> : <path className="goal" d={`M0 0H${a * S}`} />}
+          <text x={a * S + 34} y={Math.max(6, (b * S) / 2 + 6)} className="cap">
+            {b}
+          </text>
+          <text x={(a * S) / 2} y={b * S + 28} className="cap">
+            {a}
+          </text>
+          <Grip svg={svg} x={a * S} y={b * S} now={a} min={1} max={A} says={`${a} by ${b}`} kind="a" label="The corner of the rectangle" move={(x, y) => put(x / S, y / S)} nudge={(k, upright) => (upright ? put(a, b - k) : put(a + k, b))} />
+        </svg>
+        <div className="duo__say" aria-live="polite" style={{ "--say": "17em" } as React.CSSProperties}>
+          <p className="big">{b ? `Reached: ${d === 1 ? "every integer" : `the multiples of ${d}`}.` : `Reached: the multiples of ${a}.`}</p>
+          {steps.map((s, i) => (
+            <div key={i} style={{ fontFeatureSettings: '"lnum"' }}>
+              {s.a} = {s.q} · {s.b} + {s.r}
+            </div>
+          ))}
+          <p style={{ marginTop: "0.6em" }}>
+            {!b
+              ? "One number is 0 already, and there is nothing to divide."
+              : a < b
+                ? `The first division only exchanges the two numbers. ${count(steps.length, "division")} in all.`
+                : steps.length === 1
+                  ? `${b} fits into ${a} without a rest, so one division is enough.`
+                  : d === 1
+                    ? `The last square has the side 1. Your numbers have no common divisor but 1 and −1.`
+                    : `The last squares have the side ${d}. It divides every side in the picture, so it divides ${a} and ${b}.`}
+          </p>
+        </div>
+      </div>
+    </>
+  );
+}

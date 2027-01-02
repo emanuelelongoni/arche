@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import type { Found } from "../../lib/search/kinds";
 
 const kept = new Map<string, Found>();
@@ -13,7 +13,8 @@ export function useFound(q: string | null, { n = 16, kind = "" }: { n?: number; 
   useEffect(() => {
     if (q === null) return;
     const params = new URLSearchParams({ q: q.trimStart().replace(/\s+/g, " "), n: String(n), ...(kind && { kind }) }).toString();
-    const show = (x: Found) => (setFound({ q, kind, ...x }), setFailed(false));
+    // Typing goes before showing what was found.
+    const show = (x: Found) => startTransition(() => (setFound({ q, kind, ...x }), setFailed(false)));
     const had = kept.get(params);
     if (had) return show(had);
     const stop = new AbortController();

@@ -16,3 +16,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: All four parts ask about subgroups of $A_5$, $A_n$ or $S_n$, so the reader needs the alternating group and its surrounding symmetric group.
+- atom: grp.cosets.index
+  capability: read
+  reason: The question asks for subgroups of index $2$, $3$, $4$ or $m$ with $1 < m < n$, so the notion of index is used throughout.

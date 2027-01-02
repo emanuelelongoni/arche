@@ -1,0 +1,31 @@
+id: x.ana.exp.many-waves
+kind: problem
+cluster: ana-exp
+status: draft
+title: Many waves with equal delays
+gist: Equal waves that arrive one after another with the same delay are added as arrows.
+body: |-
+  Let $n\ge1$ and let $t$ be a real number. A signal is the sum of $n$ equal waves, each a little later than the one before:
+  $$\begin{aligned}w(x)={}&\cos x+\cos(x-t)+\cos(x-2t)\\&+\cdots+\cos\bigl(x-(n-1)t\bigr).\end{aligned}$$
+
+  (a) Show that $w(x)=R\cos(x-\varphi)$ with a fixed $\varphi$ and
+  $$R=\Bigl|\frac{\sin\frac{nt}2}{\sin\frac t2}\Bigr|,$$
+  if $t$ is not an integer multiple of $2\pi$. What is $R$ if it is one?
+
+  (b) For which $t$ do the waves cancel completely?
+
+  (c) Two musicians play two tones of equal strength, $\cos at$ and $\cos bt$, where $a$ and $b$ are positive, different and nearly equal, and $t$ is the time. Write the sum as a product of a quick wave and a slow one. How many times in a unit of time does the sound swell and fade?
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+requires:
+- atom: ana.exp.euler
+  capability: read
+  reason: A cosine is the real part of an imaginary power.
+exercises:
+- atom: ana.exp.euler
+  capability: select
+cue: unnamed
+difficulty:
+- idea

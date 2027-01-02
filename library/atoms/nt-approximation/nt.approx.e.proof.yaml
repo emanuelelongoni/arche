@@ -7,7 +7,7 @@ gist: Multiplied by a factorial, the rest of the series would be a positive inte
 body: |-
   *The idea*
 
-  If $e=p/q$, then $q!\,e$ is an integer. The first terms of $q!\,e$ are integers too, so the rest is one. But the rest is positive and less than $1$.
+  If $e=p/q$, then $q!\,e$ is an integer. The first terms of $q!\,e$ are integers too, so the rest is an integer. But the rest is positive and less than $1$.
 
   *The argument*
 
@@ -30,7 +30,7 @@ techniques:
 requires:
 - atom: nt.approx.e
   capability: read
-  reason: Know the series for $e$.
+  reason: Know that $e$ is given as the sum of this series.
 parts:
 - id: idea
   title: The idea
@@ -48,7 +48,6 @@ steps:
 hypotheses:
 - hypothesis: $e$ is the sum of the reciprocals of the factorials.
   used_in:
-  - s1
   - s2
 lean:
   path: lean/Arche/Lessons/Approximation/Exponential.lean

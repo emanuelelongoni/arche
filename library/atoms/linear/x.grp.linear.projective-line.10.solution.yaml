@@ -24,6 +24,25 @@ references:
 - grp.linear.false-sl-isomorphic-to-pgl
 - grp.linear.fixed-points-of-mobius-maps
 - tech.classify-matrices-by-canonical-form
+requires:
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: The identity $A^2=tA-\delta I$ for a representing matrix with trace $t$ and determinant $\delta$ is obtained from Cayley–Hamilton.
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: apply
+  reason: For trace $0$, the discriminant $\Delta=-4\delta=4(a^2+bc)$ decides whether the involution fixes two points, one point, or none.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The matrices counted are grouped into classes of $q-1$ nonzero scalar multiples, one for each element of $PGL_2(\mathbb{F}_q)$.
+- atom: lin.volume.trace
+  capability: read
+  reason: The trace-$0$ matrices have rows $(a,b),(c,-a)$, and the trace also rules out a nonzero scalar matrix of trace $2a=0$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant of a trace-$0$ matrix is $-(a^2+bc)$, so singular trace-$0$ matrices are counted by $a^2+bc=0$.
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: Because $q$ is odd one has $2\ne0$ in $\mathbb{F}_q$, as used in excluding scalar matrices of trace $0$ and in the discriminant test.
 annotations:
   technique_note:
   - '[[tech.classify-matrices-by-canonical-form]].'

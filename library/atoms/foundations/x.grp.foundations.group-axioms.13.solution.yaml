@@ -29,6 +29,16 @@ references:
 - grp.foundations.eg-number-systems
 - grp.foundations.transport-of-structure
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.foundations.eg-number-systems
+  capability: apply
+  reason: The positive reals form the known group under multiplication from which the operation on $(0, \infty)$ is carried over.
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: Along the bijection $f=g^{-1}$, the identity $f(s)\ast f(t)=f(st)$ makes $\ast$ the operation transported from multiplication by statement 4, and statement 1 makes it a group operation.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The conclusion that the transported group is abelian uses the meaning of an abelian group when real multiplication is commutative.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]].'

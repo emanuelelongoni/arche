@@ -18,3 +18,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.series.fitting-lemma
+  capability: read
+  reason: The Fitting decomposition and the stable kernel and stable image are exactly what this theorem supplies for the powers of $f_p$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (a) writes $C_4 \times C_6$ as an external direct product, whose elements are multiplied coordinatewise.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) explicitly asks for a description in terms of the orders of elements and the least $n$ involved.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernels and images of the powers of the map $f_p$ use the definitions of kernel and image recalled there.

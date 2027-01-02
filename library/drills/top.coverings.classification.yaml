@@ -1,0 +1,154 @@
+owner: top.coverings.classification
+piles:
+- name: count-subgroups
+  title: Count the coverings
+  show: 2
+  note: '*Count subgroups up to conjugation.* For index two all subgroups are normal, so nothing is identified. One can also
+    count shuffles of the sheets.'
+  items:
+  - id: top.coverings.classification/index-two-counts
+    marks:
+      purpose: count-coverings
+      capability: apply
+      about:
+      - top.coverings.classification
+      - top.sheets.torus-coverings
+      needs: []
+      world: spaces
+      load: 1
+      belief: Each loop gives one covering with two sheets.
+    form: numbers
+    question: How many coverings with two sheets and a path connected space above are there, up to isomorphism?
+    rows:
+    - three rings that touch at one point
+    - the torus
+    - the space of lines through $0$ in space, whose group has two elements
+    answer:
+    - '7'
+    - '3'
+    - '1'
+    explanation: 'Homomorphisms onto a group with two elements: for three free loops there are $2^3 - 1 = 7$. For the torus
+      $2^2 - 1 = 3$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.coverings.classification/finite-group-finitely-many
+    marks:
+      purpose: count-coverings
+      capability: apply
+      about:
+      - top.coverings.classification
+      needs: []
+      world: finite groups
+      load: 1
+      belief: Every space has infinitely many coverings.
+    form: yesno
+    question: The group of loops of $X$ is finite, and $X$ satisfies the hypotheses. Are there, up to isomorphism, only finitely
+      many path connected coverings?
+    answer: true
+    explanation: A finite group has only finitely many subgroups. The number of sheets is each time a divisor of the order
+      of the group.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.coverings.classification/odd-index
+    marks:
+      purpose: count-coverings
+      capability: apply
+      about:
+      - top.coverings.classification
+      needs: []
+      world: finite groups
+      load: 1
+      belief: Any number of sheets occurs.
+    form: yesno
+    question: The group of loops of $X$ has $6$ elements, and $X$ satisfies the hypotheses. Is there a path connected covering
+      with $4$ sheets?
+    answer: false
+    explanation: The number of sheets is the index of a subgroup, and this divides $6$.
+    lean:
+      status: open
+      scope: To be written.
+- name: which-lies-over-which
+  title: Which lies over which?
+  show: 2
+  note: '*The smaller subgroup belongs to the space on top.* Compare the subgroups, up to conjugation.'
+  items:
+  - id: top.coverings.classification/over-circles
+    marks:
+      purpose: order-of-coverings
+      capability: apply
+      about:
+      - top.coverings.classification
+      - top.coverings.examples
+      needs: []
+      world: circle
+      load: 1
+      belief: The covering with more sheets always lies over that with fewer.
+    form: choice
+    many: true
+    question: $E_n$ is the circle over the circle by $z \mapsto z^n$. Over which of these does $E_{12}$ lie, by a map that
+      respects the maps to the lowest circle?
+    options:
+    - $E_4$
+    - $E_5$
+    - $E_1$
+    - $E_{24}$
+    - $E_6$
+    notes:
+    - ''
+    - Does $5$ divide $12$?
+    - ''
+    - Which one is on top?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The subgroup of $E_n$ is $n \mathbb Z$. We have $12 \mathbb Z \subseteq n \mathbb Z$ exactly if $n$ divides
+      $12$. The map is $z \mapsto z^{12/n}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.coverings.classification/universal-on-top
+    marks:
+      purpose: order-of-coverings
+      capability: recognise
+      about:
+      - top.coverings.classification
+      - top.coverings.universal
+      needs: []
+      world: coverings
+      load: 1
+      belief: Universal means only simply connected.
+    form: yesno
+    question: Does the universal covering lie over every path connected covering of $X$?
+    answer: true
+    explanation: Its subgroup has only the neutral element, so it is contained in every other.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.coverings.classification/same-index
+    marks:
+      purpose: order-of-coverings
+      capability: reconstruct
+      about:
+      - top.coverings.classification
+      needs: []
+      world: coverings
+      load: 2
+      belief: Infinite indices can be compared like numbers.
+    form: fault
+    question: Someone shows that two path connected coverings with the same finite number of sheets, one of which lies over
+      the other, are isomorphic. Which is the first line that does not follow?
+    lines:
+    - Let $E$ lie over $E'$. Then, for suitable points, $H \subseteq H'$.
+    - Both subgroups have the same finite index.
+    - So $H = H'$, for the index of $H$ is the index of $H'$ times the index of $H$ in $H'$.
+    - So the coverings are isomorphic. The same is true for infinitely many sheets, with the same proof.
+    answer: 3
+    explanation: The first statement is right and proved. For infinitely many sheets the third line fails. For two touching
+      rings both the subgroup with one element and many larger subgroups have infinite index.
+    lean:
+      status: open
+      scope: To be written.

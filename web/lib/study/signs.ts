@@ -1,3 +1,5 @@
+import { numberOf } from "../drill.ts";
+
 // Whether a wrong answer shows a mistake that comes back. Which answers do is written in library/mistakes.
 
 /** Wrong options, any of which is a sign; the options marked, and no others; or the number given in some of the rows. */
@@ -22,9 +24,9 @@ const strength = (sign: Sign, given: number[]) => {
   return Object.entries(sign.rows).filter(([row, n]) => given[Number(row)] === n).length;
 };
 
-/** The mistake that a wrong answer shows, or null. Where it fits several, the one with the most signs, and of equals the first. */
+/** The mistake that a wrong answer shows, or null. Numbers may come as they were typed. Where it fits several, the one with the most signs, and of equals the first. */
 export function shows(signs: Signs[] | undefined, given: unknown): string | null {
-  const list = typeof given === "number" ? [given] : Array.isArray(given) ? (given as number[]) : [];
+  const list = typeof given === "number" ? [given] : Array.isArray(given) ? given.map((g) => (typeof g === "string" ? numberOf(g) : (g as number))) : [];
   let best: string | null = null;
   let most = 0;
   for (const { of, sign } of signs ?? []) {

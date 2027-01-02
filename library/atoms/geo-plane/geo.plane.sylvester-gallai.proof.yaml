@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: The proof measures perpendicular distances from points to lines in the real plane and uses the right triangle formed by the foot $Q$.
+- atom: lin.nearest.projection
+  capability: apply
+  reason: The foot $Q$ of the perpendicular from $P$ to $\ell$ is the nearest point of the line, which defines the distance $h$.
+- atom: geo.plane.pythagoras
+  capability: apply
+  reason: In the right triangle with hypotenuse $PY$ and leg $QY$, the inequality $|QY|<|PY|$ used in the estimate follows from Pythagoras.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Among three points of $\ell$, two lie on the same side of $Q$ allowing $Q$ itself, giving $X$ and $Y$ with $0\le|QX|<|QY|$.
 proves: geo.plane.sylvester-gallai
 parts:
 - id: idea

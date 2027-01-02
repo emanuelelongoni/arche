@@ -27,6 +27,25 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: grp.linear.right-angle-by-distance
+  capability: apply
+  reason: The value $\cos\theta=\frac13$ is obtained by applying the distance-and-dot-product relation to the triangle formed by the two face heights and their upper ends.
+- atom: lin.coords.between
+  capability: apply
+  reason: The linearly independent pair $\pi$ and $\theta$ is completed to a basis of the space $W$ of their rational combinations.
+- atom: lin.maps.existence
+  capability: apply
+  reason: The values $f(\pi)=0$ and $f(\theta)=1$ are prescribed on a basis to obtain the rational-valued linear function $f$.
+- atom: lin.maps.linear
+  capability: read
+  reason: The additivity of $f$ over $\mathbb Q$ is applied to sums of angles such as $\pi$ and $2\pi$.
+- atom: geo.polytopes.faces
+  capability: read
+  reason: The quantity $D(P)$ is summed over the edges $e$ of $P$, and the decomposition is tracked through the faces meeting an edge.
+- atom: geo.motions.congruence
+  capability: read
+  reason: The conclusion that congruent pieces give equal values of $D$ uses that a congruence preserves all edge lengths and face angles.
 proves: geo.polytopes.dehn
 parts:
 - id: idea

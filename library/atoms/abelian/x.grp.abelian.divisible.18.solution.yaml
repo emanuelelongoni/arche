@@ -45,6 +45,22 @@ references:
 - tech.check-well-definedness
 - tech.pin-down-a-map-by-generator-images
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: It gives $P[p^n]=L_n$, the complete list of subgroups of $P$, and $P/L_k\cong P$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: From $p^n x=0$ it gives $p^n f(x)=0$, and it makes $f$ send the powers of $\overline{1/p^n}$ to multiples of their value.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: In part (c), it turns the quotient by the kernel into the image so that the image can be compared with $P$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: In part (c), injectivity is tested through the kernel, which reduces injectivity to the condition $k=0$.
+- atom: cat.transpose.diagonal-scheme
+  capability: apply
+  reason: It supplies the diagonal argument that makes the strings of digits $(c_0, c_1, c_2, \dots)$ with $0 \le c_j < p$ uncountable in part (d).
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]] on each layer; [[tech.check-well-definedness]] in (b);

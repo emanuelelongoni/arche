@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: It defines the direct product of $G$ and $H$, with pairs $(g,h)$ and componentwise multiplication, which is the ambient group of $S$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: It says what a subgroup $S$ of the direct product and subgroups $A$ of $G$ and $B$ of $H$ are.

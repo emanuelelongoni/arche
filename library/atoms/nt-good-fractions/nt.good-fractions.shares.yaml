@@ -18,6 +18,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: The digits $a_i$ and the quantities $q_{k-1}$ and $q_k$ are those belonging to the continued fraction of the numbers being counted.
+- atom: ana.lebesgue.existence
+  capability: read
+  reason: Part (c) states that a set has Lebesgue measure 0, so the definition of Lebesgue measure is needed.
 relations:
 - relation: uses
   target: nt.continued-fractions.bounded

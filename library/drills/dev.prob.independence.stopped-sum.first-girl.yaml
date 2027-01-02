@@ -1,0 +1,111 @@
+owner: dev.prob.independence.stopped-sum.first-girl
+piles:
+- name: rules
+  title: Is this a rule one can follow?
+  show: 2
+  note: '*When must one decide?* If the decision to go on needs the result of the next round, the rule looks into the future, and the theorem says nothing.'
+  items:
+  - id: dev.prob.independence.stopped-sum.first-girl/which-rules
+    marks: {purpose: recognise-stopping-times, capability: recognise, about: [prob.finite.martingale, prob.independence.stopped-sum], needs: [], world: a hundred throws, load: 2, belief: Every time that is described by the results is a stopping time.}
+    form: choice
+    many: true
+    question: 'A fair die is thrown $100$ times, and the throws are independent. Which of these are stopping times?'
+    options:
+    - The first throw at which the sum so far is more than $20$.
+    - The throw with the last six, or $100$ if no six comes.
+    - Always $7$.
+    - The first throw that is smaller than the next one, or $100$ if there is none.
+    notes:
+    - 'After each throw one knows the sum so far. It is above $20$ after at most $21$ throws.'
+    - 'Whether another six will come is not known at the time.'
+    - 'This does not depend on anything, and so one surely can tell when to stop.'
+    - 'One would have to know the next throw.'
+    answer:
+    - 0
+    - 2
+    explanation: 'Ask whether one could call "stop!" at that very moment, without knowing what comes next. For the last rule one could do so one throw later. So "one more than this" is a stopping time, if one also stops at $100$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.stopped-sum.first-girl/wald
+    marks: {purpose: multiply-mean-by-time, capability: apply, about: [prob.independence.stopped-sum], needs: [], world: a die until a five or six, load: 2}
+    form: numbers
+    question: 'A fair die is thrown until a five or a six comes, but at most twice. The throws are independent. What is the average number of throws? What is the average sum of all numbers that are thrown?'
+    rows:
+    - number of throws
+    - sum
+    answer:
+    - 5/3
+    - 35/6
+    explanation: 'The second throw takes place with the chance $\frac23$. So there are $1 + \frac23 = \frac53$ throws on average. Each is worth $\frac72$, and $\frac72 \cdot \frac53 = \frac{35}6$. It does not matter that the last number is often a large one. To make up for it, the numbers before it are small.'
+    lean:
+      status: open
+      scope: To be written.
+- name: clock
+  title: What is on the table at the end?
+  show: 2
+  note: '*Find a fair game.* On average its next value, given all that has happened, is the present one. Then compare the beginning with the end. If the game has no fixed bound, stop it after $n$ rounds first, and ask what happens when $n$ grows.'
+  items:
+  - id: dev.prob.independence.stopped-sum.first-girl/ruin
+    marks: {purpose: fortune-stays, capability: apply, about: [prob.finite.ruin], needs: [], world: two players, load: 1}
+    form: numbers
+    question: 'Ann has $30$ coins and Ben has $20$. In each round of a fair game one coin goes from the loser to the winner, and the rounds are independent. They play until one of them has nothing. How likely is it that Ann wins everything?'
+    rows:
+    - chance
+    answer:
+    - 3/5
+    explanation: 'Ann''s average fortune stays $30$, and at the end it is $50$ or $0$. So $50$ times the chance is $30$. Who has more coins has the better chance, and still the game is fair, for Ann also has more to lose.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.stopped-sum.first-girl/three-heads
+    marks: {purpose: gamblers-clock, capability: apply, about: [prob.finite.optional-stopping], needs: [], world: words of heads and tails, load: 2, belief: Words of the same length take equally long on average.}
+    form: numbers
+    question: 'A fair coin is tossed, each toss independent of the earlier ones. How many tosses does it take on average until $HHH$ comes? And how many until $HTH$ comes?'
+    rows:
+    - HHH
+    - HTH
+    answer:
+    - 14
+    - 10
+    explanation: 'A new gambler comes before each toss and bets on the letters of the word. At $HHH$ the last three gamblers have $8$, $4$ and $2$ coins. At $HTH$ the one who began the word has $8$, the next one bet on $H$ and saw $T$, and the last one has $2$. So the sums are $14$ and $10$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.stopped-sum.first-girl/no-end
+    marks: {purpose: a-last-round-is-needed, capability: explain, about: [prob.independence.stopped-sum], needs: [], world: one coin ahead, load: 2, belief: The theorem holds for every stopping time.}
+    form: fault
+    question: 'A fair coin is tossed, heads wins one coin and tails loses one, and the tosses are independent. It can be proved that with the chance $1$ one is ahead by one coin at some time. Which is the first line that does not follow?'
+    lines:
+    - Let $\tau$ be the first time at which I am ahead by one coin.
+    - Whether $\tau \le t$ is determined by the first $t$ tosses.
+    - Each toss has the average $0$, so the average of my win at the time $\tau$ is $0$.
+    - But my win at the time $\tau$ is always $1$, so the theorem is false.
+    answer: 2
+    explanation: 'The theorem needs a bound for the number of rounds that is fixed beforehand, and here there is none, although each game ends with the chance $1$. If one stops after $n$ tosses at the latest, the average is $0$ for every $n$. So the games that are still going on then make up for all the games that were won. On average their loss is $\frac{P(\tau \le n)}{P(\tau > n)}$, and this grows beyond every bound. The average number of tosses is infinite, too. A loss after $n$ tosses is at most $n$, so $n\,P(\tau > n) \ge P(\tau \le n)$, which tends to $1$. But if $E(\tau)$ were finite, $n\,P(\tau > n)$ would tend to $0$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.stopped-sum.first-girl/same-row
+    marks: {purpose: first-is-not-sooner, capability: explain, about: [prob.finite.optional-stopping], needs: [], world: two friends and one coin, load: 2, belief: What takes longer on average comes later more often.}
+    form: choice
+    many: true
+    question: 'Two friends watch the same row of independent tosses of a fair coin. One waits for $HH$, the other for $TH$. What is true?'
+    options:
+    - '$TH$ comes first with the chance $\frac34$.'
+    - 'Each comes first with the chance $\frac12$.'
+    - '$TH$ takes four tosses on average.'
+    - 'If the row begins with $T$, then $TH$ comes first with the chance $1$.'
+    notes:
+    - '$HH$ comes first only if the row begins with it.'
+    - 'This holds for $HH$ and $HT$. Here look at the toss before the first $HH$.'
+    - 'At the end only the gambler who began the word has won, and has $4$ coins.'
+    - 'After a tails the next heads completes $TH$, before there can be two heads. And a heads comes with the chance $1$.'
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'If $HH$ does not stand at the very beginning, a tails has come before it, and then $TH$ was complete earlier. So $HH$ wins with the chance $\frac14$. For $HH$ and $HT$ the chances were equal, although $HT$ also takes four tosses on average. The average times do not tell who comes first. One has to look at the same row.'
+    lean:
+      status: open
+      scope: To be written.

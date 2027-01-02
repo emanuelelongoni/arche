@@ -1,0 +1,40 @@
+id: ana.exp.slow.proof
+kind: proof
+cluster: ana-exp
+status: draft
+title: One crude bound, used for a small power
+gist: The logarithm of a number is smaller than the number, and this is applied to a small power of it.
+body: |-
+  *The argument*
+
+  *Step 1.* The logarithm loses against every power. By [[ana.exp.logarithm]] $\log y\le y-1<y$ for $y>0$. For $x>1$ take $y=x^{c/2}$. Then $0<\frac c2\log x<x^{c/2}$, and so $0<\frac{\log x}{x^c}<\frac2c\,x^{-c/2}$. The right side tends to $0$.
+
+  *Step 2.* Every power loses against the exponential. We have $\frac{x^c}{a^x}=e^{c\log x-x\log a}$, and the exponent is $x\bigl(c\,\frac{\log x}x-\log a\bigr)$. By Step 1 with the exponent $1$ the bracket tends to $-\log a<0$. So the exponent tends to $-\infty$.
+
+  *Step 3.* Near zero the power wins. Put $x=\frac1y$. Then $x^c\log x=-\frac{\log y}{y^c}$, and $y\to\infty$ for $x\to0$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+proves: ana.exp.slow
+requires:
+- atom: ana.exp.logarithm
+  capability: apply
+  reason: Use $\log y\le y-1$ and the laws of the logarithm.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Logarithm and power
+  output: The logarithm loses against every power.
+- id: s2
+  title: Power and exponential
+  output: Every power loses against the exponential.
+  after:
+  - s1
+- id: s3
+  title: Near zero
+  output: Near zero the power wins.
+  after:
+  - s1

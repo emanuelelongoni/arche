@@ -30,6 +30,34 @@ references:
 - grp.zoo.s4-cycle-types
 - grp.zoo.s4-subgroups
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: The entry gives the element orders and cycle types in $S_4$, used to rule out order $6$ and to describe elements of order $3$ and $4$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The exclusion of order $6$ uses that the order is the least common multiple of the cycle lengths.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Non-normality in (b) is shown by a conjugate of an element escaping the subgroup.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The conjugate of $(1\,2\,3\,4)$ by $(1\,2)$ and the conjugate of $(1\,2)$ by $(2\,3)$ are computed by relabelling the entries.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of order $12$ has index $2$ in $S_4$ and is therefore normal.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The proof uses that a $3$-cycle is even and a $4$-cycle is odd.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The even elements lie in $A_4$, and a product of two $4$-cycles is even so lies in $A_4$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The product of two odd $4$-cycles is even because the sign is multiplicative.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Elements of order $3$ lie in $A_4$, so the subgroup they generate is contained in $A_4$ and cannot be $S_4$.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]] in *(b)*. Parts *(a)*, *(c)*, *(d)*, *(e)* use no technique from the registry:

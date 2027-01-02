@@ -48,6 +48,28 @@ references:
 - grp.zoo.s4
 - tech.act-by-conjugation-on-subgroups
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.actions.number-of-conjugates
+  capability: apply
+  reason: It gives the normaliser order as $24$ divided by the number of subgroups in the class, as used in every row of the table.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Conjugation preserves cycle type, so elements of one type are conjugate and elements of different types are not.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: The four subgroups of order $6$ are the stabilisers of the four points under the natural action, which is transitive, so they are conjugate.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: It supplies the counts $6$ transpositions, $3$ elements of type $(2,2)$ and six $4$-cycles used for the classes of orders $2$ and $4$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: Conjugating a generator conjugates the subgroup it generates, so the action on subgroups accounts for the classes listed.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The representatives $(1\,2)$, $(1\,2\,3)$ and $(1\,2\,3\,4)$ are written as cycles, so the notation must be understood.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating $W$ by $\sigma$ relabels its transpositions, giving $\lbrace e, (\sigma 1\,\sigma 2), (\sigma 3\,\sigma 4), (\sigma 1\,\sigma 2)(\sigma 3\,\sigma 4) \rbrace$.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]], [[tech.conjugate-by-relabelling]].'

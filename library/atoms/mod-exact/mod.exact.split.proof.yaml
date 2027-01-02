@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: mod.exact.sequence
+  capability: apply
+  reason: Exactness of $0\to A\xrightarrow{f}B\xrightarrow{g}C\to0$ gives $\ker g=\operatorname{im} f$ and supplies the choices of $r(b)$ and of $b'$ with $g(b')=c$.
+- atom: mod.balance.linear
+  capability: apply
+  reason: The module and linear-map axioms are used to show that $r$ is linear and to form the linear map $h(b)=(r(b),g(b))$.
+- atom: mod.first.sum
+  capability: apply
+  reason: The isomorphism $h:B\to A\oplus C$ and its values $hf(a)=(a,0)$ use maps into the finite direct sum $A\oplus C$.
 proves: mod.exact.split
 parts:
 - id: idea

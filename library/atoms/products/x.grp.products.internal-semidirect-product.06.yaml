@@ -15,3 +15,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The questions are stated in terms of complements of a normal subgroup.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (a) asks that any two complements are isomorphic, so the notion of isomorphism is required.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The action $gHg^{-1}$ and conjugacy classes of complements are the subgroup-conjugacy notion.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_3$ in $S_3$ is the alternating group.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The subgroup $\langle r\rangle$ in $D_4$ is read from the dihedral data.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (c) is set in the Klein four-group whose generators $a$ and $b$ and products are given there.

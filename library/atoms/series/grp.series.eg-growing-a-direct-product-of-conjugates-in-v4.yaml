@@ -11,3 +11,16 @@ source:
   first: 503
   last: 507
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The example works with the minimal normal subgroup $V_4$ and concludes that $N \cong C_2 \times C_2$ as a direct product of its conjugates, which is the structure theorem for minimal normal subgroups.
+- atom: grp.series.minimal-normal-subgroup.proof-largest-direct-product-of-conjugates
+  capability: apply
+  reason: The numbered steps describe the largest direct product of conjugates argument, starting from $T_1 = \langle a \rangle$ and enlarging the list until $P = N$.
+- atom: grp.products.internal-direct-product
+  capability: recognise
+  reason: When $\langle b \rangle$ is not inside $P$ and meets it only in $e$, the example recognises $\langle a \rangle \times \langle b \rangle = V_4$ as an internal direct product.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: read
+  reason: It states that the normal subgroups of $A_4$ are $1$, $V$ and $A_4$, which makes $V_4$ a minimal normal subgroup of $A_4$.

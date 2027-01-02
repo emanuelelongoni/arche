@@ -20,6 +20,13 @@ source:
 references:
 - grp.nilpotent.commutator-subgroup-basics
 - grp.nilpotent.false-three-subgroups-without-normality
+requires:
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The hypotheses and the conclusion are inclusions of iterated commutator subgroups such as $[H, K, L] = [[H, K], L]$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The lemma requires $N$ to be normal in $G$.
 relations:
 - relation: uses
   target: grp.nilpotent.hall-witt

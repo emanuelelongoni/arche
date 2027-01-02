@@ -25,3 +25,19 @@ references:
 - grp.linear.eg-gl2-f2-is-s3
 - grp.linear.fixed-points-of-mobius-maps
 - grp.linear.stabilisers-on-the-line
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The computation identifies $PGL_2(\mathbb{F}_2)$ with $GL_2(\mathbb{F}_2)$ and counts $PGL_2(\mathbb{F}_3)$ modulo scalar matrices, which requires the definition of the projective linear groups.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The points $0,1,\infty$ and the maps $z\mapsto z+1$, $z\mapsto 1/z$ and the others are given by the action of $PGL_2$ on $P^1(F)$.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: Sharp $3$-transitivity gives exactly six maps over $\mathbb{F}_2$ and exactly the $24$ maps corresponding to the permutations of $0,1,2,\infty$ over $\mathbb{F}_3$.
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: apply
+  reason: Sorting the maps by their number of fixed points uses this theorem to determine the fixed points of each Möbius map.
+- atom: grp.linear.stabilisers-on-the-line
+  capability: apply
+  reason: The counts one map for each pair of fixed points and two maps for each single fixed point use the description of stabilisers on the projective line.

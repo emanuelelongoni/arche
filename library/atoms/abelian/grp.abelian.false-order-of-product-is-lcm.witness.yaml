@@ -12,3 +12,13 @@ source:
   last: 269
 refutes: grp.abelian.false-order-of-product-is-lcm
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The smallest witness is the cyclic group $C_2=\langle g\rangle$ with $a=b=g$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: '$g$ has order $2$, while $ab=g^2=e$ has order $1$, and $\operatorname{lcm}(2,2)=2$.'
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: In $C_2=\langle g\rangle$ the generator $g$ has order $2$.

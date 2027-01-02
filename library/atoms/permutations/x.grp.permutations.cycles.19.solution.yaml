@@ -33,6 +33,13 @@ references:
 - grp.permutations.order-from-cycle-type
 - grp.zoo.units-mod-n
 - tech.tabulate-and-guess
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The table in (b) and the cycle through position $1$ in (c) are written in cycle notation for the shuffles.
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: apply
+  reason: Part (d) uses Part 2 of the proposition to decide when the $k$-th power fixes every card, namely when $3$ divides $k$, or both $6$ and $2$ divide $k$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

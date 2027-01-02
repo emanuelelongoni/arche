@@ -24,6 +24,25 @@ references:
 - grp.foundations.generators-of-cyclic
 - grp.foundations.order-of-cyclic-group
 - grp.foundations.order-of-power
+requires:
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: It shows that a cyclic group of order $mn$ can have more than one generator, so step (4) fails.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It confirms the orders of $g^n$ and $g^m$ asserted in step (1).
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: It confirms that $g^n g^m$ has order $mn$ in step (2).
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: It shows that an element of order $mn$ has $mn$ different powers and that $g^{m+n}=g$ exactly when $mn$ divides $m+n-1$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: It identifies the powers of $g$ with the whole subgroup they generate in step (3).
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It turns $g^n g^m$ into $g^{m+n}$.
 annotations:
   technique_note:
   - None from the registry. The solution checks each step against the smallest case with $m, n \ge 2$, which is

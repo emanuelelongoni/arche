@@ -25,6 +25,13 @@ references:
 - grp.foundations.distinct-powers
 - grp.foundations.eg-residues-under-addition
 - tech.check-well-definedness
+requires:
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Part 1 gives both equivalences $g^j=g^k \iff n\mid j-k$ and $h^j=h^k \iff n\mid j-k$ for elements of order $n$.
+- atom: tech.check-well-definedness
+  capability: apply
+  reason: The supplied step is the check that naming an element by an exponent gives a value independent of the exponent and that the resulting map is injective.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]]: the map is defined through a choice of exponent, so two exponents of the same

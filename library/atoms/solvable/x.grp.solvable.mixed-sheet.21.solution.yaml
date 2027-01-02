@@ -36,6 +36,34 @@ references:
 - tech.drop-a-hypothesis
 - tech.restrict-and-project-a-series
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: Part (a) takes from the data sheet that $SL_2(\mathbb{F}_3)$ has normal subgroups $1,\lbrace\pm I\rbrace,Q,G$ and that $Q$ and $G$ are not abelian.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The notation $C=C_G(A)$ and the assertion $C_G(A)=G$ for the central subgroup use the centraliser definition.
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: Part (b) starts from the definition of supersolvability as a normal series with cyclic factors.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: The products $G_iA$ and the intersections $\bar G_i\cap\bar C$ are normal by closure of normal subgroups under products and intersections.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $G/A$ and $(G_iA/A)/(G_{i+1}A/A)$ and the group structure of $G/A$ use quotient groups.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The preimage $D$ of $\bar D$ in $G$ is normal and satisfies $A<D\le C$ by the correspondence theorem.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The quotient $(\bar G_i\cap\bar C)/(\bar G_{i+1}\cap\bar C)$ embeds in the factor $\bar G_i/\bar G_{i+1}$ and is therefore cyclic, since subgroups of a cyclic group are cyclic.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: In Step 3, $D=\langle A,x\rangle$ is abelian because its generators $A$ and $x$ commute in pairs.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: Since the factor $G_i/G_{i+1}$ is cyclic, its image $G_iA/G_{i+1}A$ is cyclic by the theorem on quotients of cyclic groups.
 annotations:
   technique_note:
   - '[[tech.restrict-and-project-a-series]] in Steps 1 and 2; [[tech.search-the-small-groups-first]] in

@@ -11,3 +11,13 @@ source:
   first: 421
   last: 434
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The claim is restricted to finite abelian $p$-groups, so the definition of a $p$-group fixes the class of groups under consideration.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The property of lying in no larger cyclic subgroup is stated for cyclic subgroups of the $p$-group, so the definition of a cyclic group is needed.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The assertion is that such a cyclic subgroup is a direct factor, so the meaning of direct factor is part of understanding the claim.

@@ -40,6 +40,46 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.lift-from-a-quotient
 - tech.show-normal-by-uniqueness
+requires:
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: Since $q$ is prime, $\mathbb{Z}/q$ is a field, so the nonzero multipliers $c$ form the group $(\mathbb{Z}/q)^\times$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $\mu$ is described as a surjective homomorphism, so its kernel and image behave multiplicatively.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel $T$ of $\mu$ is therefore a normal subgroup of order $q$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Since $q$ divides $|A|=q(q-1)$ only once, $T$ is a Sylow $q$-subgroup.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A normal Sylow subgroup is the only Sylow $q$-subgroup, so $T$ is the only subgroup of order $q$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem gives a subgroup of order $q$ inside a subgroup $H$ of order $pq$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem gives $\mu(H) \cong H/T$ of order $p$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $H/T$ and $A$ modulo the kernel use coset multiplication, and $H/T$ has order $p$.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The group $(\mathbb{Z}/q)^\times$ is cyclic by the theorem on finite multiplicative subgroups of fields.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has exactly one subgroup of order $p$, here called $R$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem turns the subgroup $R$ of the quotient back into the subgroup $\mu^{-1}(R)$ of $A$ containing the kernel.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The conjugate $g\,\mu^{-1}(R)\,g^{-1}$ is a subgroup of order $pq$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Since every conjugate equals $\mu^{-1}(R)$, the subgroup is normal in $A$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]]; [[tech.compare-sizes-to-force-equality]], where $H \subseteq \mu^{-1}(R)$

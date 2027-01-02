@@ -13,6 +13,13 @@ source:
 refutes: grp.zoo.false-order-of-a-product-divides-lcm
 references:
 - grp.zoo.dn
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The definition of a cycle supplies the displayed permutation notation for the transposition and the $3$-cycle.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Since the cycle lengths are $2$ and $3$, it gives the two permutations orders $2$ and $3$.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B5.lean
   declaration: Arche.Lessons.Sol.L8.B5.productOrderWitness

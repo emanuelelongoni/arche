@@ -24,6 +24,19 @@ references:
 - grp.permutations.count-by-cycle-type
 - grp.permutations.eg-cycles-names-and-inverses
 - tech.count-by-successive-choices
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: A sequence $(a_1, \dots, a_k)$ spells a $k$-cycle and its support is the set of entries, so the counting is grouped by the cycles so obtained.
+- atom: grp.permutations.eg-cycles-names-and-inverses
+  capability: apply
+  reason: Each $k$-cycle has exactly $k$ spellings, one starting at each point of its support, so the sequences fall into piles of size $k$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The product $n(n-1)\cdots(n-k+1)$ selects entries successively, and dividing the sequences into piles of exactly $k$ uses the fibre rule.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The second form $\binom{n}{k}(k-1)!$ counts the choice of the support by $\binom{n}{k}$ and then the ordering from its least point.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

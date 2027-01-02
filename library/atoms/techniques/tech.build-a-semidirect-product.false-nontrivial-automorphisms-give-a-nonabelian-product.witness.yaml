@@ -12,6 +12,19 @@ source:
   last: 234
 refutes: tech.build-a-semidirect-product.false-nontrivial-automorphisms-give-a-nonabelian-product
 references: []
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives $\operatorname{Aut}(\mathbb{Z}/3)=\lbrace\mu_1,\mu_2\rbrace$ of order $2$.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: A homomorphism $C_3\to\operatorname{Aut}(\mathbb{Z}/3)$ sends the generator to an element whose cube is the identity, so the only possibility in a group of order $2$ is the identity.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: With trivial action every $C_3\rtimes C_3$ is the direct product $C_3\times C_3$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The direct product $C_3\times C_3$ is abelian, so no non-abelian semidirect product arises.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B36.lean
   declaration: Arche.Lessons.Sol.L8.B36.nontrivial_automorphisms_not_enough

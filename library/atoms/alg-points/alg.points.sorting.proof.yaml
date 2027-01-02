@@ -27,6 +27,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: grp.order.lattice
+  capability: apply
+  reason: Meets and joins are used throughout, including the identity $\delta(x,z)\le\delta(x,y)\vee\delta(y,z)$.
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: For each $a$ the relation $\delta(x,y)\le a$ must be checked to be an equivalence relation.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: When $L$ has no smallest element, adding $0$ keeps $L$ as a sublattice of the larger lattice.
 proves: alg.points.sorting
 parts:
 - id: argument

@@ -27,7 +27,7 @@ body: |-
 
   *Remarks*
 
-  This proof assumes more than [[grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others]]. Part 1 of [[grp.sylow.counting]], used in Step 3, rests on the conjugacy theorem, and part 3 of [[grp.sylow.normaliser-p-elements]], used in Step 4, is proved with Cauchy's theorem in a quotient group. Part 1 of [[grp.sylow.counting]] is proved in [[grp.sylow.counting.proof-orbit-stabiliser-on-sylows]] without the congruence, so citing it here makes no circle. This proof does not show, as that one does, that $S$ fixes no Sylow $p$-subgroup but itself.
+  This proof assumes more than [[grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others]]. Part 1 of [[grp.sylow.counting]], used in Step 3, rests on the conjugacy theorem, and part 3 of [[grp.sylow.normaliser-p-elements]], used in Step 4, is proved with Cauchy's theorem in a quotient group. Part 1 of [[grp.sylow.counting]] is proved in [[grp.sylow.counting.proof-orbit-stabiliser-on-sylows]] without the congruence, so citing it here makes no circle. The proof with $S$ acting on all the Sylow $p$-subgroups shows also that $S$ fixes no Sylow $p$-subgroup but itself, and this one does not. The quotient group could be avoided: $[N : S]$ divides $[G : S]$, which is prime to $p$ by [[grp.sylow.maximal-has-full-order]].
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 312
@@ -51,7 +51,9 @@ references:
 - grp.cosets.index-multiplicative
 - grp.sylow.counting
 - grp.sylow.counting.proof-orbit-stabiliser-on-sylows
+- grp.sylow.maximal-has-full-order
 - grp.sylow.normaliser-p-elements
+
 - grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others
 annotations:
   uses_note:
@@ -82,8 +84,7 @@ requires:
   capability: apply
   reason: The number of fixed cosets, the index of S in its normaliser, is prime to p.
 title: Proof by the cosets of the Sylow subgroup that it fixes
-gist: S acts on its own cosets, the fixed ones are those inside the normaliser, and the resulting congruence
-  between two indices is divided by the smaller one.
+gist: S acts on its own cosets, the fixed ones are those inside the normaliser, and in the resulting congruence between two indices the index of S in its normaliser, which is prime to p, is cancelled.
 parts:
 - id: idea
   title: The idea
@@ -149,12 +150,14 @@ techniques:
 relations:
 - relation: contrasts-with
   target: grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others
-  reason: That proof acts on the Sylow subgroups and needs neither conjugacy nor a quotient group; this
-    one acts on cosets and needs both.
+  reason: That proof acts on the Sylow subgroups and needs neither conjugacy nor a quotient group; this one acts on cosets, invokes conjugacy in its third step and uses a quotient group for the index of S in its normaliser.
 - relation: uses
   target: grp.sylow.counting.proof-orbit-stabiliser-on-sylows
   reason: Its first step proves part 1 of the counting theorem without the congruence, which is what keeps
     this proof from being circular.
+- relation: uses
+  target: grp.sylow.maximal-has-full-order
+  reason: The remarks name it as a way to the index of S in its normaliser without a quotient group.
 lean:
   path: lean/Arche/Lessons/Sylow/ConjugateAndCounted.lean
   declaration: Arche.Lessons.Sylow.ConjugateAndCounted.byFixedCosets

@@ -14,3 +14,16 @@ refutes: grp.classification.false-every-order-4-element-inverted
 references:
 - grp.classification.nonabelian-order-8
 - grp.classification.order-8.proof-largest-element-order
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The direct product of $C_4$ and $C_2$ supplies the coordinate pair $a = (1, 0)$ and the inverse $(3, 0)$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The witness speaks of elements fixing $a$ under conjugation, so conjugate elements must be understood.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Because the group is abelian, every element commutes with $a$, so the inverse $(3, 0)$ is not $a$ and is never a conjugate of $a$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: In the cyclic factor $C_4$, the element $a = (1, 0)$ has inverse $(3, 0)$.

@@ -16,3 +16,13 @@ source_proof_group:
 - grp.zoo.d4-quotient-by-centre.proof-not-cyclic-so-klein
 references:
 - grp.zoo.q8
+requires:
+- atom: grp.zoo.d4-quotient-by-centre.proof-every-square-is-central
+  capability: read
+  reason: The comparison calls it the square proof, which works inside $D_4$ and shows that the squaring map lands in $Z$.
+- atom: grp.zoo.d4-quotient-by-centre.proof-not-cyclic-so-klein
+  capability: read
+  reason: The comparison calls it the cyclic-quotient proof and notes that its hypothesis extends to every non-abelian group of order $8$ and of order $p^3$.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: state
+  reason: The comparison says that the squaring-map fact also gives part 2, so the exact claim in part 2 must be available.

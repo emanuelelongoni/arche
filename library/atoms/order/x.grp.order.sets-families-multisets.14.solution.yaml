@@ -21,6 +21,13 @@ references:
 - grp.foundations.inverse-in-a-monoid-unique
 - grp.order.false-left-inverse-unique
 - tech.evaluate-a-product-two-ways
+requires:
+- atom: grp.order.one-sided-inverses
+  capability: apply
+  reason: The correction uses that a right inverse makes $f$ surjective, and otherwise the equations $g\circ f$ and $f\circ h$ fix what left and right inverse mean.
+- atom: cat.cancel.surjective
+  capability: apply
+  reason: Since $f$ is surjective, this statement makes it epic, so $g\circ f=g'\circ f$ forces $g=g'$, which is the cancellation used.
 annotations:
   technique_note:
   - '[[tech.evaluate-a-product-two-ways]].'

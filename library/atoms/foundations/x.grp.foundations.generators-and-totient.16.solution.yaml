@@ -36,6 +36,13 @@ references:
 - grp.foundations.totient-multiplicative
 - grp.foundations.totient-sum
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: Part (d) starts from $\varphi(n)=n\prod_{i=1}^{r}(1-1/p_i)$ for the distinct primes dividing $n$, which is part 3 of that entry.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Part (d) uses unique factorisation to see that each squarefree divisor $e_S$ occurs exactly once as $S$ ranges over subsets of the primes.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]]: (a) and (b) tabulate cases, (c) states the pattern and tests it on new values

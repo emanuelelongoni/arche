@@ -21,6 +21,16 @@ techniques: []
 references:
 - grp.foundations.false-kth-power-trivial-means-order-k
 - grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The witnesses for (a) and (d) are the residues $6$ and $3$ modulo $12$ under addition, with $12 \cdot 6 \equiv 0$ and $12 \cdot 3 \equiv 0$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Parts (b), (c) and (d) repeatedly pass from an equation such as $g^{12} = e$ to the statement that $|g|$ divides $12$, which is the exponent criterion.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The answer speaks of $|g|$ being finite, of $|g|$ dividing $12$ and $18$, and of the witnesses having order $2$ and $4$.
 annotations:
   technique_note:
   - None from the registry. Each part applies the divisibility criterion and lists the divisors.

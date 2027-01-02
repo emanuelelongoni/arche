@@ -24,6 +24,31 @@ references:
 - grp.actions.stabilisers-conjugate
 - grp.linear.fixed-points-of-mobius-maps
 - grp.linear.stabilisers-on-the-line
+requires:
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: apply
+  reason: The solution uses the fixed-point test with $\Delta=t^2-4\delta$ and checks the quadratic fixed-point equations and $g(\infty)=0$.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: The identities $A^2=A-I$ and $A^3=A^2-A=-I$ are obtained from $\chi_A(x)=x^2-x+1$ by Cayley–Hamilton.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: To move a fixed point $x$ to $\infty$, the solution chooses an element $h$ with $h\cdot x=\infty$.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: After $h$ sends a fixed point to $\infty$, the conjugate $hgh^{-1}$ still fixes $\infty$.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: The conjugate $hgh^{-1}$ has order $3$ just as $g$ does.
+- atom: grp.linear.stabilisers-on-the-line
+  capability: apply
+  reason: A map fixing $\infty$ has the form $z\mapsto az+b$, which is then divided into the cases $a=1$ and $a\ne1$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The least positive exponent is read from $g^3=1$ with $g\ne1$, and similarly for the orders of $z\mapsto z+b$ and $z\mapsto az$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The order of $a$ in $\mathbb{F}_5^\ast$ divides $4$, so it cannot be $3$.
 annotations:
   technique_note:
   - None from the registry. The witnesses are tested with [[grp.linear.fixed-points-of-mobius-maps]], and the non-existence

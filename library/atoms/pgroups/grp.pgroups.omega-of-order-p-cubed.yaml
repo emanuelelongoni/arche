@@ -20,6 +20,22 @@ references:
 - grp.pgroups.false-elements-of-order-p-form-subgroup
 - grp.pgroups.false-omega-subgroup-beyond-order-p-cubed
 - grp.pgroups.p-th-power-map-class-two
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The set $K$ is claimed to contain $Z(G)$, and $g \mapsto g^p$ takes its values in $Z(G)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: 'The theorem says that $K = \lbrace g : g^p = e \rbrace$ is a normal subgroup of $G$.'
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: '$K$ is described as the kernel of the homomorphism $g \mapsto g^p$.'
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The two cases are told apart by whether $G$ has exponent $p$ or $p^2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: In the second case the theorem says that $K \cong C_p \times C_p$, a direct product.
 relations:
 - relation: uses
   target: grp.pgroups.p-th-power-map-class-two

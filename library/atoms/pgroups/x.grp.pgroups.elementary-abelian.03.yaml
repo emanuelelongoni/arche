@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It makes the factors $C_8$, $C_2$, $C_4$, $C_9$ and $C_3$ in the three direct products meaningful.
+- atom: grp.pgroups.omega-and-p-th-powers
+  capability: read
+  reason: It defines $\Omega_1(A)$ and $pA$ whose elements and orders are requested.
+- atom: grp.products.direct-product
+  capability: read
+  reason: It provides the direct products $C_8\times C_2\times C_2$, $C_4\times C_4$ and $C_9\times C_9\times C_3$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quantity $\lvert A/pA\rvert$ is the order of the quotient by the subgroup $pA$.

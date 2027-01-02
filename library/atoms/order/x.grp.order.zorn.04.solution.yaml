@@ -22,6 +22,13 @@ references:
 - grp.order.eg-maximal-abelian-subgroups
 - grp.order.inductive-properties-of-subgroups.proof-zorn-on-subgroups-with-the-property
 - tech.take-a-maximal-object-by-zorn
+requires:
+- atom: grp.order.union-of-chain-of-subgroups
+  capability: apply
+  reason: The assertion that $U$ is a subgroup containing $A$ and is abelian is justified because two elements lie in one member of the chain and the union of a chain of subgroups is a subgroup.
+- atom: grp.order.eg-maximal-abelian-subgroups
+  capability: apply
+  reason: The assertion that a maximal element contains every abelian subgroup containing $A$ fails for $S_3$ with $A = \lbrace e \rbrace$, whose maximal abelian subgroups do not contain one another.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-object-by-zorn]].'

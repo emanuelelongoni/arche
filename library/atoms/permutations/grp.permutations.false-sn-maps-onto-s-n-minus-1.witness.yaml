@@ -15,3 +15,25 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.normal-subgroups-of-sn
 - grp.permutations.order-from-cycle-type
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: 'The witness applies the first isomorphism theorem to $f : S_5 \to S_4$ to obtain the index of the kernel $K$.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The equality $120/24 = 5$ for the order of $K$ uses Lagrange's theorem with the order $120$ of $S_5$ and the index $24$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Since $K$ has order $5$, this result makes $K$ cyclic and supplies an element of order $5$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The theorem on order from cycle lengths shows that an element of order $5$ in $S_5$ is a $5$-cycle.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: Because $K$ is normal and contains a $5$-cycle, this theorem forces it to contain the whole conjugacy class of that cycle.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The criterion that conjugacy is determined by cycle type makes all $5$-cycles in $S_5$ one class, so the class has $5!/5 = 24$ elements.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The count $5!/5 = 24$ of the $5$-cycles comes from the formula for the number of permutations of a given cycle type.

@@ -1,0 +1,55 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: build-a-kaleidoscope
+  title: A kaleidoscope with three mirrors
+  question: |-
+    Three plane mirrors are put together like the walls of a corner, so that one looks into a room with three walls. A small object lies inside.
+
+    1. Which angles must the three walls form, so that the images of the room fit together without a gap and without an overlap, one for each element of the group, and no image of a mirror cuts the room? Find all possibilities for which they fill a sphere around the corner.
+    2. Choose one of them. How many images of the room are there, the room itself included? How large is each triangle on the sphere?
+    3. The edges of the mirrors have to be cut at certain angles. Calculate the three angles at the common corner of the three mirrors for your choice.
+    4. Take the angles $90^\circ$, $60^\circ$, $45^\circ$. Take a very small ball for a point, and let it lie on the walls and edges too. Where must one put it so that its images are the corners of a cube, the middles of its edges, the middles of its faces? Which other solids can one see by moving the ball?
+    5. If you can, build it from mirror foil or draw it with a program, and compare.
+  good:
+    - "The condition on the angles is derived from the rule that no image of a mirror cuts the room, and not only from the examples that fit."
+    - "The number of images is calculated in two ways, from the area of a triangle and from a description of the group."
+    - "For the ball the walls on which it lies are named, and the number of its images is explained by them."
+  note: |-
+    The area of a triangle on a sphere of radius one is the sum of its angles minus $\pi$.
+  why: |-
+    *A group that one can look into.* Every element of the group is an image of the room, and each defining relation is a wall, or an edge around which the images close up.
+- id: decide-words
+  title: A program that decides
+  question: |-
+    Take a table of orders $m(s,t)$ for a few letters. Each order is a whole number or infinite. Two words are given. Do they have the same value?
+
+    1. Write a procedure that uses only braid moves and the cancelling of equal neighbours. Why does it always come to an end?
+    2. Write a second one that uses the matrices of the letters, which belong to the form with the entries $-\cos\frac{180^\circ}{m}$. How do you deal with numbers that are not exact? For which orders can you calculate exactly?
+    3. Compare the two for words of $10$, $20$ and $40$ letters. Which one becomes slow, and why?
+    4. Use the better one to count the elements of each length for some tables, some with a finite group and some with an infinite one. For an infinite group choose a length at which you stop. Describe what you see.
+    5. Find the longest element for those of your tables that give a finite group.
+  good:
+    - "It is explained for the first procedure why it finds the right answer, and which theorem is used. For infinite groups it is said whether that theorem has been proved in what you have read."
+    - "Errors by rounding are discussed, and there is a test that would show them."
+    - "The numbers of elements of each length are compared with something that is known independently, such as the order of the group."
+  note: |-
+    Instead of two words $u$ and $v$ it is enough to look at one word, $u$ followed by $v$ read backwards. For the matrices one can also follow one single linear function. Take the one that has the value $1$ at every basis vector. It lies inside of the first room, so only the neutral element leaves it as it is. (This is a theorem of Tits.)
+  why: |-
+    *Two ways to the same decision.* One moves letters and the other calculates with numbers, and they are good at different things.
+- id: which-tables-are-finite
+  title: Which tables give finite groups?
+  question: |-
+    A table of orders gives a group with one reflection for each letter. Draw a dot for each letter, join two dots if their order is at least $3$, and write the order on the line if it is larger than $3$.
+
+    1. Settle all pictures with two dots and with three dots. For which is the form with the entries $-\cos\frac{180^\circ}{m}$ positive for all vectors different from zero?
+    2. What do two pictures side by side, without a line between them, mean for the group?
+    3. Can a picture with a closed ring of lines belong to a finite group? Find one vector that decides it.
+    4. Find pictures with four dots that may be finite, and some that are not. For at least one that may be finite describe the group.
+    5. State a conjecture on all pictures with lines without numbers.
+  good:
+    - "The answers for two and three dots are complete, with a reason why no case is missing."
+    - "For the ring there is a proof and not only an example with a few dots."
+    - "It is said clearly what has been proved, that a finite group needs a positive form, and what is only supposed in the other direction."
+  note: |-
+    If the vector $v \neq 0$ has nonnegative coefficients and the form gives $B(v,v) \le 0$, then no larger picture that contains this one can be positive. Why?
+  why: |-
+    *A short list behind very many groups.* Few pictures survive, and they return in places where nobody has thought of mirrors.

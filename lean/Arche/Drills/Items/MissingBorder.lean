@@ -18,7 +18,8 @@ open Arche.Lessons.RealLine
 
 /-! ### The step -/
 
-/-- The step towards the border for the square `a`. For `a = 2` it is `r' = (2r + 2) / (r + 2)`. -/
+/-- The step for the square `a`. For `a > 1` and `r > 0` it goes up if `r² < a`, goes down if `r² > a`, and
+leaves `r` where it is if `r² = a`. For `a = 2` it is `r' = (2r + 2) / (r + 2)`. -/
 def step {K : Type*} [Field K] (a r : K) : K := (a * r + a) / (r + a)
 
 section step
@@ -43,7 +44,7 @@ theorem step_sq (ha : 1 < a) (hr : 0 < r) :
   field_simp
   ring
 
-/-- Below the border the step goes up and stays below. -/
+/-- For `a > 1` and `r > 0` with `r² < a` the step goes up, and its square stays below `a`. -/
 theorem step_below (ha : 1 < a) (hr : 0 < r) (h : r ^ 2 < a) : r < step a r ∧ step a r ^ 2 < a := by
   have h1 : 0 < step a r - r := step_sub ha hr ▸ div_pos (by linarith) (by linarith)
   have h2 : step a r ^ 2 - a < 0 := step_sq ha hr ▸ div_neg_of_neg_of_pos
@@ -51,7 +52,7 @@ theorem step_below (ha : 1 < a) (hr : 0 < r) (h : r ^ 2 < a) : r < step a r ∧ 
     (pow_pos (by linarith) 2)
   exact ⟨by linarith, by linarith⟩
 
-/-- Above the border the step goes down and stays above. -/
+/-- For `a > 1` and `r > 0` with `r² > a` the step goes down, and its square stays above `a`. -/
 theorem step_above (ha : 1 < a) (hr : 0 < r) (h : a < r ^ 2) : step a r < r ∧ a < step a r ^ 2 := by
   have h1 : step a r - r < 0 := step_sub ha hr ▸ div_neg_of_neg_of_pos (by linarith) (by linarith)
   have h2 : 0 < step a r ^ 2 - a := step_sq ha hr ▸ div_pos
@@ -72,7 +73,7 @@ theorem one_two : (1 : K) ∈ lower K 2 ∧ (2 : K) ∈ upperBounds (lower K 2) 
   have h : (2 : K) ≤ 2 ^ 2 := by norm_num
   exact ⟨⟨one_pos, by rw [one_pow]; exact one_lt_two⟩, bound_of_sq two_pos h⟩
 
-/-- A least upper bound of `lower K a` has the square `a`. -/
+/-- For `a > 1` a least upper bound of `lower K a` has the square `a`. -/
 theorem sq_of_isLUB (ha : 1 < a) (h : IsLUB (lower K a) r) : r ^ 2 = a := by
   have hr : 0 < r := one_pos.trans_le (h.1 ⟨one_pos, by simpa using ha⟩)
   rcases lt_trichotomy (r ^ 2) a with h1 | h1 | h1
@@ -94,7 +95,7 @@ theorem sq_ne_prime {p : ℕ} (hp : p.Prime) (x : ℚ) : x ^ 2 ≠ p := by
 /-! ### Where is the border? -/
 
 /-- Drill `dev.ana.line.supremum.the-missing-border/next-fraction`. If the fraction that follows `17/12` is
-`p/q` in lowest terms, then `p = 58`, `q = 41` and `p² - 2q² = 2`; and `58/41` is in lowest terms and is that
+`p/q` in lowest terms with `q > 0`, then `p = 58`, `q = 41` and `p² - 2q² = 2`; and `58/41` is in lowest terms and is that
 fraction. Furthermore `17² - 2 · 12² = 1`, both fractions have a square above `2`, and the second is
 smaller. -/
 theorem next_fraction :
@@ -112,7 +113,7 @@ theorem next_fraction :
 
 /-- Drill `dev.ana.line.supremum.the-missing-border/least-among-fractions`. Among the fractions the first,
 the third and the fourth set have the least upper bounds `2`, `1` and `7/5`, and the second set has none.
-In the fourth set the condition `x < 7/5` alone decides. The second set has the upper bound `2`; no fraction
+In the fourth set the condition `x < 7/5` alone decides among the positive fractions. The second set has the upper bound `2`; no fraction
 has the square `3`; the upper bounds of the second set are exactly the positive fractions whose square is
 more than `3`, and below each of these there is another one. -/
 theorem least_among_fractions :
@@ -159,8 +160,8 @@ theorem least_among_fractions :
 
 /-- Drill `dev.ana.line.supremum.the-missing-border/first-line-that-fails`. `S` is the set of all numbers
 `x > 0` with `x² < 2`. The first line holds among the fractions, and the second fails there: `S` has no
-least upper bound. The other lines hold in every ordered field, so among the fractions and among the real
-numbers: a least upper bound would be at least `1`; for every `s > 0` with `s² < 2` the number
+least upper bound. The calculations of the other lines hold in every ordered field, so among the fractions and among the
+real numbers: a least upper bound would be at least `1`; for every `s > 0` with `s² < 2` the number
 `(2s + 2) / (s + 2)` is in `S` and larger than `s`; for every `s > 0` with `s² > 2` it is an upper bound of
 `S` and smaller than `s`; so in both cases `s` is not the least upper bound, and a least upper bound has the
 square `2`. Among the real numbers the second line holds as well. -/

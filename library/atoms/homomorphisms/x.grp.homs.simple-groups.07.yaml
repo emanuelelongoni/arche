@@ -21,3 +21,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The lines speak of finite order, an element of order $m$, and an element of order $k$, so the order of an element is basic to the question.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The lines use the quotient $A/K$ and the coset multiplication $g^m K = (gK)^m$.
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: Line D uses the identity $g^{mk} = (g^m)^k = e$, which is a law of exponents.

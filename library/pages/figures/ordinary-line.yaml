@@ -1,0 +1,36 @@
+# Two proofs of the theorem of Sylvester and Gallai (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs that some line contains exactly two of finitely many points, drawn as two stems. The left one takes the smallest distance of a
+  point from a line and stands on the order of a line. The right one exchanges points and lines, counts pieces and stands on Euler's formula.
+caption: 'Both proofs need something that the plane modulo three does not have. The left one needs order and length, and the right one needs that lines cut the plane.'
+height: {wide: 560, narrow: 700}
+ground: {wide: 410, narrow: 530}
+rooms:
+  goal:
+    text: '**Sylvester and Gallai**<br>some line has exactly two'
+    wide: [50, 56, 44, 84]
+    narrow: [50, 54, 80, 84]
+    tone: goal
+  small:
+    text: '**The smallest distance**<br>of a point from a line'
+    wide: [23, 232, 38, 92]
+    narrow: [25, 240, 46, 120]
+  three:
+    text: '**At least three**<br>pieces with three sides'
+    wide: [77, 232, 38, 92]
+    narrow: [75, 240, 46, 120]
+  order:
+    text: '**Order and length**<br>two of three points<br>are on one side'
+    wide: [23, 484, 38, 112]
+    narrow: [25, 612, 46, 140]
+    tone: ground
+  euler:
+    text: '**Euler''s formula**<br>and points exchanged<br>with lines'
+    wide: [77, 484, 38, 112]
+    narrow: [75, 612, 46, 140]
+    tone: ground
+struts:
+  - [small, goal, 14, -20]
+  - [three, goal, 14, 20]
+  - [order, small, 13, 0]
+  - [euler, three, 13, 0]

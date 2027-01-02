@@ -18,3 +18,22 @@ references:
 - grp.homs.automorphisms-permute-classes
 - grp.zoo.a4-automorphisms
 - grp.zoo.a4-elements-and-classes
+requires:
+- atom: grp.extensions.outer-action
+  capability: apply
+  reason: Part 5 separates the extensions with middle groups $S_4$ and $A_4 \times C_2$, and also the two $V_4$ extensions with different actions.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It supplies the fact that the $3$-cycles $(1\,2\,3)$ and $(1\,3\,2)$ are not conjugate in $A_4$.
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: The conclusion that $\kappa_{(1\,2)}$ is not inner uses that an inner automorphism carries every conjugacy class onto itself.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The terms inner automorphism $c_a$ and $\kappa_{(1\,2)}$ not inner use the distinction defined there.
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: The outer action is described as a homomorphism $C_2 \to \operatorname{Out}(A_4)$ and later as a class modulo $\operatorname{Inn}(N)$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $K = \lbrace e, r^2, s, r^2 s \rbrace$ is normal because it has index $2$ in $D_4$.

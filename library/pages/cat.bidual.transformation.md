@@ -64,7 +64,7 @@ neighbours:
     items:
       - atom: cat.yoneda.core
         name: One element knows the whole rule
-        says: 'What is shown here for lists holds for every functor to sets whose elements are arrows out of one object.'
+        says: 'Let $F(Y)$ be the set of all arrows from one fixed object $A$ to $Y$, and let $F(f)$ put $f$ behind each of them. What is shown here for lists holds for this functor and for natural rules from it to any functor $G$ to sets: the rule is known from its answer for the identity of $A$, and each element of $G(A)$ occurs as this answer.'
       - atom: cat.bidual.equivalence
         name: Equivalence of categories
         says: 'Two functors, there and back, whose composites are naturally isomorphic to doing nothing.'
@@ -89,7 +89,7 @@ Now sort the list by the alphabet instead (each language has its own words, and 
 
 One would like to say: turning round looks only at the places, and sorting looks at the words. But what does that mean, that a rule *does not look at the words*? One cannot see it in the result. The sorted list is a list like any other, and here it is even the same as the list turned round.
 
-The definition says what it means, and the picture is its square: on the left the lists in English, on the right in Italian; the rule goes down, the translation across. Let $L(X)$ be the set of finite lists of elements of $X$, and let $\alpha_X : L(X) \to L(X)$ be the rule. *Whoever replaces the words, by any map $f$ whatever, may do so before or after the rule.* A rule that looks at the words is found out by some $f$.
+The definition says what it means, and the picture is its square: on the left the lists in English, on the right in Italian; the rule goes down, the translation across. Let $L(X)$ be the set of finite lists of elements of $X$, and let $\alpha_X : L(X) \to L(X)$ be the rule. *Whoever replaces the words, by any map $f$ whatever, may do so before or after the rule.* If the result depends on the words, and not only on the places, some $f$ finds it out. (A rule may also look at the words without any effect: “exchange the first two items if they are equal” gives back the same list each time. There is nothing to find out, and the rule is natural.)
 
 And “any map” includes those that give two words one name. Take the rule *strike out repetitions*. It seems to look at nothing but whether two items are equal. For *sofa, couch* it has nothing to do. But in Italian both are *divano*, and *divano, divano* loses an item. So this rule is not natural either.
 
@@ -129,7 +129,7 @@ one for each map $\sigma$ from $\lbrace 1, \dots, m \rbrace$ to $\lbrace 1, \dot
 *Different $\sigma$ give different rules*, since the answers for $(1, \dots, n)$ are different.
 :::
 
-At first there seemed to be a rule to choose for each of infinitely many sets. In truth there was one choice, for one list. This is what the condition gives: an unmanageable family becomes a single element. For every functor to sets whose elements are the arrows out of one object, the same is [Yoneda’s lemma](/atom/cat.yoneda.core).
+At first there seemed to be a rule to choose for each of infinitely many sets. In truth there was one choice, for one list. This is what the condition gives: an unmanageable family becomes a single element. The same holds if $F(Y)$ is the set of all arrows $h$ from one fixed object $A$ to $Y$, and $F(f)$ sends $h$ to $f \circ h$. Then each $h$ comes from the identity of $A$, as $h = F(h)(1_A)$. If a natural rule from $F$ to a functor $G$ to sets answers $1_A$ with $a$, it answers $h$ with $G(h)(a)$. This is [Yoneda’s lemma](/atom/cat.yoneda.core).
 
 :::pause
 Let $\alpha$ from $F$ to $G$ and $\beta$ from $G$ to $H$ be natural. Is the rule “first $\alpha$, then $\beta$” natural?
@@ -147,12 +147,12 @@ Two squares, one below the other, make one long one. For lists: if $\alpha$ belo
 What do people mean when they call a map between two constructions “natural”, “canonical” or “obvious”? Try to say it in one line.
 :::
 
-Often they say: *it is defined without a choice.* That is a good hint and a bad definition. Whether a choice was made is a question about the author. The square is a question about the maps, and one can decide it.
+Often they say: *it is defined without a choice.* That is a good hint and a bad definition. Whether a choice was made is a question about the author. The square is a question about the maps. For a given rule it has one answer, yes or no, and one can try to prove it or to find an $f$ that refutes it. (There is no general method that always succeeds.)
 
 The two do not even agree.
 
-- *No choice, and not natural.* “If $X$ has an even number of elements, turn the list round; otherwise leave it.” Nothing was chosen. But take $f$ from $\lbrace 1, 2 \rbrace$ to $\lbrace 1, 2, 3 \rbrace$ with $f(1) = 1$, $f(2) = 2$. In the first set $(1, 2)$ becomes $(2, 1)$, in the second it stays.
-- *Natural, and found by a choice.* Let $V$ be a vector space of finite dimension. Choose a basis, take the [dual basis](/atom/cat.bidual.matching) of the dual space $V^*$, and the dual basis of that in $V^{**}$. Sending basis to basis twice gives a map $V \to V^{**}$. Whatever basis was chosen, [this map is $v \mapsto$ “evaluate at $v$”](/atom/cat.bidual.invertible), and it is natural. After the first of the two steps the choice can in general still be seen: another basis may give another map $V \to V^*$.
+- *No choice, and not natural.* Let the objects be the finite sets. “If $X$ has an even number of elements, turn the list round; otherwise leave it.” Nothing was chosen. But take $f$ from $\lbrace 1, 2 \rbrace$ to $\lbrace 1, 2, 3 \rbrace$ with $f(1) = 1$, $f(2) = 2$. In the first set $(1, 2)$ becomes $(2, 1)$, in the second it stays.
+- *Natural, and found by a choice.* Let $V$ be a vector space of finite dimension. Choose a basis, take the [dual basis](/atom/cat.bidual.matching) of the dual space $V^*$, and the dual basis of that in $V^{**}$. Sending basis to basis twice gives a map $V \to V^{**}$. Whatever basis was chosen, [this map is $v \mapsto$ “evaluate at $v$”](/atom/cat.bidual.invertible), and it is natural. So the map itself can be defined without a choice, and only this way to it made one. After the first of the two steps the choice can in general still be seen: another basis may give another map $V \to V^*$.
 
 | What if … | What one gets |
 | --- | --- |

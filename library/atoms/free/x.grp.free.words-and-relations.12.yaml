@@ -19,3 +19,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The problem's argument aims to prove that the operation is associative, so the defining identity of an associative operation must be understood.
+- atom: grp.foundations.closed-subset
+  capability: read
+  reason: The hypothesis on $T$ and the set $L$ in the argument are stated in terms of subsets closed under the operation.

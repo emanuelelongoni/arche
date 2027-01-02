@@ -11,3 +11,13 @@ source:
   first: 362
   last: 370
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The claim is set inside a $p$-group, so you need the definition of a $p$-group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim concerns a normal subgroup and where it can sit relative to the centre.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Containing or lying inside the centre requires the definition of the centre.

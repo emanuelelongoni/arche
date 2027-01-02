@@ -12,3 +12,10 @@ source:
   last: 500
 references:
 - grp.homs.order-of-one-plus-p
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The assertion speaks of the class of $1 + p$ modulo $p^e$ and of its order among the units, so the group of invertible residue classes is used.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim fixes the order of that class modulo $p^e$, so the definition of the order of an element in a group is used.

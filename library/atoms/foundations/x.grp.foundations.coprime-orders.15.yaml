@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The question speaks of cycles of lengths $k$ and $l$ and of the points they move, so the definition of cycles and moved points is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) asks for the order of $\sigma\tau$, so the order of an element must be understood.
+- atom: grp.permutations.order-from-cycle-type
+  capability: recognise
+  reason: It justifies the allowed statement that a cycle of length $k$ has order $k$, which is the case of a single cycle.

@@ -15,6 +15,19 @@ references:
 - grp.classification.simple-up-to-200
 - grp.linear.psl-simple
 - grp.zoo.psl2-f7-classes-and-simplicity
+requires:
+- atom: grp.zoo.psl2-f7-classes-and-simplicity
+  capability: apply
+  reason: It states that $PSL_2$ over the field with seven elements is simple, providing a finite simple group of the required kind.
+- atom: grp.zoo.psl2-f7
+  capability: read
+  reason: The definition gives $PSL_2$ over the field with seven elements its order $168$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The order of $A_n$ is $n!/2$, which is $60$ for $n = 5$ and at least $360$ from $n = 6$ on, so it is never $168$ for $n \ge 5$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion that the group is isomorphic to no group on the list uses the notion of an isomorphism of groups.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B6.lean
   declaration: Arche.Lessons.Sol.L8.B6.psl27

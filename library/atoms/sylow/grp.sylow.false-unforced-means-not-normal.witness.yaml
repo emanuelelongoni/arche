@@ -15,3 +15,34 @@ references:
 - grp.cosets.index-two-normal
 - grp.sylow.false-every-allowed-count-occurs
 - grp.sylow.order-pq
+requires:
+- atom: grp.sylow.arithmetic-condition
+  capability: read
+  reason: The counterexample must show that order $30$ is not forced at $p=5$, so the definition of forced at a prime is used.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It restricts $n_5$ to the values $1$ and $6$ and $n_3$ to $1$ and $10$ for a group of order $30$.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Subgroups of order $5$ hold $6\cdot4=24$ elements of order $5$ and subgroups of order $3$ hold $10\cdot2=20$ elements of order $3$ once distinct subgroups meet only in the identity.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: Subgroups of coprime orders meet only in the identity, which makes $P_3P_5$ have order $15$ when the product is a subgroup.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Since one of $P_3$, $P_5$ is normal, their product $P_3P_5$ is a subgroup, and it has index $2$ in the group of order $30$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index $2$ is normal, so $P_3P_5$ is normal in $G$.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: Because $3\nmid4$, the subgroup of order $15$ is cyclic by the cited classification theorem.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has only one subgroup of order $5$, so all conjugates of $P_5$ inside the normal subgroup of order $15$ coincide.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The proof places the conjugates of $P_5$ inside the normal subgroup $P_3P_5$, so the defining condition of normality is being applied.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The conclusion $n_5=1$ means that the Sylow $5$-subgroup is normal, and therefore no group of this order has a non-normal Sylow $5$-subgroup.

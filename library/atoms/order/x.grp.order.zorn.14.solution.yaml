@@ -41,6 +41,16 @@ references:
 - tech.finitely-many-elements-lie-in-one-member
 - tech.take-a-maximal-object-by-zorn
 - x.grp.order.chains-and-antichains.17
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The proof checks that a union of a chain of chains is itself a chain by comparing any two of its members.
+- atom: grp.order.zorn-for-set-families
+  capability: apply
+  reason: Zorn's lemma for families of sets gives a maximal member of the family of chains containing the original chain.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Part (b) uses that the subgroups of $\mathbb{Z}$ are the $n\mathbb{Z}$, with $m\mathbb{Z}\subseteq n\mathbb{Z}$ exactly when $n\mid m$.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-object-by-zorn]] and [[tech.finitely-many-elements-lie-in-one-member]] in (a).'

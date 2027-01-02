@@ -28,6 +28,19 @@ references:
 - grp.linear.psl-simple
 - grp.linear.psl2-f5-is-a5
 - grp.linear.psl2-f7-is-gl3-f2
+requires:
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: The table and the estimates use $|SL_2(\mathbb{F}_q)| = q(q^2 - 1)$ and $|SL_3(\mathbb{F}_q)| = q^3(q^3 - 1)(q^2 - 1)$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The division by $\gcd(2, q - 1)$ and by $\gcd(3, q - 1)$ to pass to $PSL$ uses the centre orders from this theorem.
+- atom: grp.linear.projective-groups
+  capability: apply
+  reason: The order of $PSL_n$ is the order of $SL_n$ divided by the order of its central scalar subgroup.
+- atom: grp.linear.psl-simple
+  capability: apply
+  reason: Simplicity of all nonexceptional pairs except $(2, 2)$ and $(2, 3)$ is what leaves the listed pairs in part (b).
 annotations:
   technique_note:
   - None from the registry. The solution evaluates the order formula and bounds it from below.

@@ -3,12 +3,12 @@ kind: proof
 cluster: top-most
 status: draft
 title: Balls inside balls
-gist: Choose a small closed ball in the first set, in it a smaller one in the second set, and so on, and completeness
-  gives a point in all of them.
+gist: Choose a closed ball in the first set, in it one in the second set, and so on, with radii that go to $0$,
+  and completeness gives a point in all of them.
 body: |-
   *The idea*
 
-  To stay out of a thin set one needs only a little room. So one keeps a whole ball at each step and never a single point. The balls shrink, and completeness gives the point in which they meet.
+  To stay out of a thin set one needs only a little room. So at each step one keeps a ball with a positive radius and not only a point. The ball contains a nonempty open set, so the next dense open set meets it, also if the ball has no other point than its centre. The radii go to $0$, and completeness gives the point in which the balls meet.
 
   *The argument*
 
@@ -25,6 +25,34 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: The proof builds open balls and closed balls and uses that a ball around a point lies in an open set.
+- atom: top.base.dense
+  capability: read
+  reason: Density is used each time the proof says that an open set meets a dense open set.
+- atom: top.baire.complete
+  capability: read
+  reason: Completeness supplies the limit $x$ of the Cauchy sequence of centres.
+- atom: top.baire.sequences
+  capability: apply
+  reason: The proof establishes that the centres form a Cauchy sequence and then uses its limit.
+- atom: top.baire.closed
+  capability: apply
+  reason: Each ball with $d(y,x_n)$ at most $r_n$ is treated as a closed ball in which the limit can stay.
+- atom: top.baire.closed-limit
+  capability: apply
+  reason: The step saying that all later $x_m$ lie in a closed ball and hence $x$ lies there uses that closed sets contain such limits.
+- atom: top.nearness.touching
+  capability: read
+  reason: 'The proof uses the closure of $U$: an open set not in it meets its complement, and an open set meeting it also meets $U$.'
+- atom: top.sep.closed-set
+  capability: read
+  reason: In defining each dense open set the proof takes complements of closed sets and of the closure of $U$, and uses that these complements are open.
+- atom: top.most.meagre
+  capability: read
+  reason: The final contradiction uses that the closure of a nowhere dense set contains no nonempty open set.
 proves: top.most.baire
 parts:
 - id: idea

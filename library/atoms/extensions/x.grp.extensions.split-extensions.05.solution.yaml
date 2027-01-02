@@ -27,6 +27,31 @@ references:
 - grp.extensions.split-iff-complement
 - grp.products.complements-in-intermediate-and-quotient
 - tech.apply-dedekind-modular-law
+requires:
+- atom: grp.products.complement
+  capability: apply
+  reason: The proof uses that a complement $K$ meets $N$ only in $e$ and has $NK = G$, and the counterexamples check the same conditions.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Part (a) works with $N/M$ and $KM/M$ inside $G/M$, including the identity coset $M$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: It supplies that $KM$ is a subgroup because $M$ is normal.
+- atom: grp.cosets.dedekind-law
+  capability: apply
+  reason: It gives $N \cap KM = N \cap MK = M(N \cap K) = M$ using $M \le N$.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: In part (b) it makes every complement $K'$ isomorphic to the quotient through restriction of the quotient map.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: For part (c), $V_4 = \lbrace e, a, b, ab \rbrace$ is abelian and $\langle b \rangle$ and $\langle ab \rangle$ are complements of $\langle a \rangle$ that are not conjugate.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: For part (d) the counterexample is the product $G = C_4 \times C_2$ with elements written as pairs.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Since $H$ is cyclic, the subgroup $N \cap H$ of order $2$ is its only subgroup of order $2$, so there is no other possible complement in $H$.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]] in (a).'

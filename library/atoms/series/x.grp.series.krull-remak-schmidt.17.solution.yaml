@@ -26,6 +26,13 @@ references:
 - grp.products.cyclic-coprime-splitting
 - grp.series.krull-remak-schmidt-for-finite-abelian-groups
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.products.crt
+  capability: apply
+  reason: It gives the splits $C_6\cong C_2\times C_3$, $C_{12}\cong C_4\times C_3$ and $C_{24}\cong C_8\times C_3$.
+- atom: grp.series.krull-remak-schmidt-for-finite-abelian-groups
+  capability: apply
+  reason: It says two products of cyclic groups of prime power order are isomorphic exactly when their lists agree after rearrangement.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]]: each cyclic factor is split into its parts of prime power order

@@ -19,6 +19,10 @@ source:
 refutes: grp.linear.false-triangular-group-always-non-abelian
 references:
 - grp.linear.gl-non-abelian.proof-two-transvections
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The one counterexample described is $B_2(\mathbb{F}_2) = \lbrace I, u \rbrace$.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B14.lean
   declaration: Arche.Lessons.Sol.L4.B14.triangular_group_abelian_exception

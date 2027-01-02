@@ -21,6 +21,16 @@ references:
 - grp.cosets.product-set
 - grp.products.internal-direct-product
 - grp.products.internal-semidirect-product
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The notation $HK$ in the equations $hk=h'k'$ is the product set of the two subgroups, whose definition determines which elements are being compared.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Since $H$ and $K$ are subgroups, $h'^{-1}h$ lies in $H$ and $k'k^{-1}$ lies in $K$, so their common value lies in $H\cap K$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: The equivalence between unique factorisation and $|HK|=|H|\cdot|K|$ is the finite-set fact that an onto map is bijective exactly when its domain and codomain have the same size.
 annotations:
   technique_note:
   - None from the registry. Part (a) moves the two factorisations to one side, and part (b) compares the

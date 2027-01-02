@@ -18,3 +18,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Step (1) uses that $H$ is normal when it says $k h^{-1} k^{-1} \in H$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Step (1) concludes $c \in H$ from $c = h \cdot (k h^{-1} k^{-1})$ with both factors in $H$.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: Step (3) concludes $hk = kh$, which says that $h$ and $k$ commute.

@@ -24,6 +24,25 @@ references:
 - grp.permutations.count-by-cycle-type
 - grp.permutations.order-from-cycle-type
 - grp.permutations.prime-degree-with-a-transposition
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The hypothesis that $\sigma$ has order $p$ becomes $\operatorname{lcm}(k_1,\dots,k_s)=p$, forcing every $k_i$ to be $1$ or $p$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The fixed points and disjoint $p$-cycles into which $\sigma$ is divided are the objects named by this definition.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: It supplies the disjoint-cycle decomposition whose lengths $k_1,\dots,k_s$, fixed points included, are used throughout.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The exponent notation $1^{n-pr}p^r$ in (d) records exactly the cycle multiplicities defined there.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: For $1\le r\le n/p$ it gives the factorial quotient displayed for the number of permutations of type $1^{n-pr}p^r$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It gives the meaning of order $1$ for the identity and order $p$ in the conclusions of (a) and (d).
 annotations:
   technique_note:
   - None from the registry. Parts (a) to (c) read the cycle type off the order theorem, and (d) applies

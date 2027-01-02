@@ -19,6 +19,13 @@ source:
 references:
 - grp.abelian.false-even-order-product-has-order-two
 - grp.abelian.false-product-of-all-elements-nonabelian
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The assertion that the product of all elements does not depend on the order of the factors uses the commutativity of the finite abelian group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The three cases are distinguished by how many elements of order $2$ the group has, so the order of an element is needed.
 relations:
 - relation: specialises
   target: grp.abelian.product-of-all-elements

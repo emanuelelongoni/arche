@@ -26,3 +26,16 @@ source:
   first: 159
   last: 178
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The six subgroups are written with the permutations that make up $S_3$.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The inclusions among the subgroups are drawn as a Hasse diagram, joining each subgroup to those that cover it.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The theorem says which of the subgroups of $S_3$ are normal.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: The three subgroups of order $2$ are claimed to be conjugate to one another.

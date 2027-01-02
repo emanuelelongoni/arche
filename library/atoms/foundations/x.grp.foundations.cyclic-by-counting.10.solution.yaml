@@ -28,6 +28,19 @@ references:
 - grp.foundations.root-bound-mod-p
 - grp.foundations.wilson-theorem
 - tech.exponent-map
+requires:
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: It supplies a primitive root $g$ modulo $p$, so the classes of $1,\dots,p-1$ are $g^0,\dots,g^{p-2}$ and the order of $g$ is $p-1$.
+- atom: grp.foundations.root-bound-mod-p
+  capability: apply
+  reason: It says a degree-two congruence has at most two roots, so $x^2\equiv1\pmod p$ has only $1$ and $-1$, forcing $h\equiv-1$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The exponent $0<(p-1)/2<p-1$ lies below the order of $g$, so the criterion gives $h\not\equiv1$ and also $g^{p-1}\equiv1$ in $h^2=1$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: They give the product of powers as $g^{0+1+\dots+(p-2)}$ and rewrite it as $h^{p-2}$.
 annotations:
   technique_note:
   - '[[tech.exponent-map]]: the product of all elements of a cyclic group is computed as a sum of exponents.'

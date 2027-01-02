@@ -12,3 +12,13 @@ source:
   last: 433
 references:
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The claim compares the lengths of the cycles of a permutation, so the reader needs what a cycle and its length are.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The claim's set of cycle lengths treats fixed points as cycles of length one, which is the convention of the cycle-type definition.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The claim asks whether permutations with the same set of cycle lengths are conjugate, so the meaning of conjugate elements is needed.

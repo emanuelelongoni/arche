@@ -28,6 +28,22 @@ references:
 - grp.homs.first-isomorphism
 - grp.permutations.a4-no-subgroup-of-order-6
 - tech.orbit-sizes-divide-the-order
+requires:
+- atom: grp.actions.orbit-size-divides-group-order
+  capability: apply
+  reason: The orbit sizes are restricted to divisors of $12$ in part (a) and of $20$ in part (b).
+- atom: grp.actions.orbit-equation
+  capability: apply
+  reason: The orbit sizes add to the size of the set, giving $5=2+3$ in (a) and forcing a size-one orbit in (b).
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: In part (b), an orbit of size $1$ is precisely a point fixed by the group.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The example uses the additive groups $\mathbb{Z}/12$, $\mathbb{Z}/2$ and $\mathbb{Z}/3$ as the acting group and the two pieces of the set.
+- atom: grp.actions.action
+  capability: read
+  reason: To verify that $k\cdot a=a+k$ is an action, one checks the action laws under the reductions from $\mathbb{Z}/12$.
 annotations:
   technique_note:
   - '[[tech.orbit-sizes-divide-the-order]].'

@@ -13,3 +13,10 @@ source:
 refutes: grp.free.false-schreier-transversal-has-shortest-representatives
 references:
 - grp.free.eg-kernel-onto-c3
+requires:
+- atom: grp.free.schreier-transversal
+  capability: recognise
+  reason: One must see that $\lbrace\epsilon,a,a^2\rbrace$, closed under prefixes, is a Schreier transversal of $K$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: '$K$ is the kernel of the homomorphism $F(a,b)\to C_3$, so its cosets are told apart by the exponent sum modulo $3$.'

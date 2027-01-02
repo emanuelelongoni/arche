@@ -15,6 +15,25 @@ source:
   first: 172
   last: 180
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that $[G:H]=2$, and the index $[G:H]$ is what the first part uses.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index $2$ is normal, so $H$ is normal and no element of $G\setminus H$ is conjugate to an element of $H$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The statement speaks of the conjugacy classes of $G$ and of $G\setminus H$ being a single class.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The conditions involve the centralisers $C_G(h)\subseteq H$ for $h\in H$ and $C_G(a)=\{e,a\}$ for $a\in G\setminus H$.
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: It gives $|\mathrm{cl}(a)|=[G:C_G(a)]$, which links the condition $C_G(h)\subseteq H$ for $h\in H\setminus\{e\}$ with the class of an element $a\in G\setminus H$ filling $G\setminus H$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The centraliser $C_G(a)=\{e,a\}$ forces $a$ to be its own inverse, so every element outside $H$ has order $2$.
 relations:
 - relation: illuminates
   target: grp.actions.class-in-normal-subgroup-of-prime-index

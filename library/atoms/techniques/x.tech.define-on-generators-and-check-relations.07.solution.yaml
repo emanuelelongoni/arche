@@ -24,6 +24,16 @@ references:
 - grp.free.presentation-recognition
 - grp.free.von-dyck
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: For $n = 3$ that entry provides the presentation with relators $r^3$, $s^2$ and $srsr$ that the solution assigns to the group of order six.
+- atom: grp.homs.d3-is-s3
+  capability: read
+  reason: The identification of that dihedral presentation with $S_3$ uses that $D_3$ is the symmetric group on three points.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Once the three relators have value $e$, von Dyck gives the homomorphism $\varphi \colon S_3 \to G$ with $\varphi(r) = a$ and $\varphi(s) = b$.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]].'

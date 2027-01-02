@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_4$, $C_2$, $C_8$ and $C_{16}$ are cyclic, so the meaning of a cyclic group is needed to read the question.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_4\times C_4$ and $C_2\times C_8$ are direct products, and their elements must be understood coordinatewise.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The task is to count the elements of each order in the three groups.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The final question asks whether any two of the three groups are isomorphic.

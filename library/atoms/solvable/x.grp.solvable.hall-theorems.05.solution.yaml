@@ -22,6 +22,13 @@ references:
 - grp.solvable.hall-converse.proof-minimal-counterexample-from-burnside
 - grp.solvable.hall-subgroups-from-p-complements.proof-coprime-indices-multiply
 - tech.bound-the-index-of-an-intersection
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The proof uses $xD=yD$ exactly when $x^{-1}y \in D$ to test well-definedness and injectivity of the map.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The injection into pairs shows that the number of cosets of $D$ is at most $[G:H_p][G:H_q] = n_pn_q$.
 annotations:
   technique_note:
   - '[[tech.bound-the-index-of-an-intersection]].'

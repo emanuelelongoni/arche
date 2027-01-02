@@ -19,3 +19,13 @@ references:
 - grp.abelian.properties-of-sums-of-cyclics
 - grp.abelian.q-not-sum-of-cyclics
 - grp.abelian.torsion-need-not-split
+requires:
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: The hypothesis says that no nonzero element is divisible by every positive integer, so the definition of divisibility of an element in an abelian group is needed.
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: read
+  reason: The conclusion of the claim is that the group is a direct sum of cyclic groups, so the defining condition for such a decomposition is needed.
+- atom: grp.abelian.q-not-sum-of-cyclics
+  capability: apply
+  reason: The first witness uses the quoted theorem that the additive subgroup considered, namely $\mathbb{Z}[1/2]$, is not a direct sum of cyclic groups.

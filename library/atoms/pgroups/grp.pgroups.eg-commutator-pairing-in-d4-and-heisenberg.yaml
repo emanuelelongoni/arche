@@ -19,3 +19,22 @@ source:
   first: 359
   last: 371
 references: []
+requires:
+- atom: grp.pgroups.class-two-commutator-pairing
+  capability: apply
+  reason: The example uses this pairing's multiplicativity and alternating property to compute commutators in $D_4$ and $H_p$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The first computation uses $D_4$ with generators $r$ and $s$ and the relation behind $[r, s] = r^2$.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The second computation uses the Heisenberg group $H_p$ and its coordinates $(a, b, c)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Both computations pass to the quotient by the centre and identify the centre with the field of coefficients.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The first computation treats $D_4/Z$ as $V_4$, a plane over $\mathbb{F}_2$, with a basis.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: The example calls the two pairing values the determinant of a two-by-two matrix.

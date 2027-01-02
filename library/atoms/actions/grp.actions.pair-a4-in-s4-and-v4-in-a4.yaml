@@ -33,3 +33,28 @@ source:
   last: 155
 references:
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The list of classes of $S_4$ lying in $A_4$ is read from cycle type, so the theorem that conjugacy in $S_n$ is cycle type is applied.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The comparison uses the group $A_4$, its subgroup $V_4$, and the three double transpositions, so the data sheet of $A_4$ is needed.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The whole comparison counts how one conjugacy class breaks inside each subgroup, so the definition of a conjugacy class is needed.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The centraliser orders such as $24/8=3$ and class sizes $12/3=4$ come from the rule that class size is the group order divided by the centraliser order.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The arguments use $C_{S_4}(y)$ and $C_{A_4}(y)$, so the notion of centraliser is needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Case 2 uses that $V_4$ is abelian so its classes have one element, so the meaning of abelian is needed.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: In the shared explanation, a subgroup strictly larger than the prime-index subgroup $H$ must be all of $G$, which is the prime-index maximality theorem.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: state
+  reason: The facts that $A_4$ is normal in $S_4$ and $V_4$ is normal in $A_4$ are supplied there for the two compared cases.

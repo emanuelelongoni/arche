@@ -17,3 +17,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The question asks for elements of $PGL_2(\mathbb{F}_7)$, $PGL_2(\mathbb{R})$ and $PGL_2(\mathbb{F}_5)$ and their fixed points on the respective projective lines.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Each part asks for an element with no fixed point, or with a fixed point, on $P^1$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (b) and (c) prescribe elements of order $3$ and ask whether such elements can have the required fixed-point behaviour.

@@ -19,6 +19,25 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: apply
+  reason: The maps are defined on words and the empty word, and part (b) encodes a letter as the word $a^ib$.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: The argument multiplies $2\times2$ integer matrices and uses the identity matrix, which are the matrix operations defined there.
+- atom: ring.divisors.rows
+  capability: apply
+  reason: The row descriptions of $AN$ and $BN$ come from the row-by-column rule for a product of two-row matrices.
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: The determinant of each letter matrix is $1$, while two equal rows would make the determinant $0$.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: Multiplicativity keeps the determinant of every word matrix equal to $1$, as used in the opening observation.
+- atom: lin.exterior.adjugate
+  capability: apply
+  reason: The inverse of each letter matrix allows cancellation of the matrix of the first letter in Step 2.
 proves: ring.climb.words-as-matrices
 parts:
 - id: argument

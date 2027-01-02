@@ -1,0 +1,48 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$Dg(a) \ne 0$'
+- id: B
+  says: '$f(a)$ is the largest value on $g = 0$'
+- id: C
+  says: 'both derivatives are continuous'
+- id: D
+  says: 'all points near $a$ are allowed'
+lines:
+- says: 'Suppose that $Df(a)$ is not a multiple of $Dg(a)$. Then the two are linearly independent.'
+  uses: [A]
+- says: 'So there are steps $v$ and $w$ that $(Df(a), Dg(a))$ sends to $(1, 0)$ and $(0, 1)$.'
+  uses: [1]
+- says: 'The map $(s, t) \mapsto (f, g)(a + sv + tw)$ is defined near $(0, 0)$, and its derivative there is invertible.'
+  uses: [2, D]
+- says: 'So it takes all values near $(f(a), 0)$, by the inverse function theorem.'
+  uses: [3, C]
+- says: 'Among them is $(f(a) + \varepsilon, 0)$ with some $\varepsilon > 0$. So there is a point with $g = 0$ and a larger $f$.'
+  uses: [4]
+- says: 'This contradicts the choice of $a$. So $Df(a)$ is a multiple of $Dg(a)$.'
+  uses: [5, B]
+without:
+  A:
+    instead: '$Dg(a)$ may be $0$'
+    stands: []
+    why: 'The very first line falls: $Df(a)$ may be no multiple of $0$, and still the two are not independent.'
+    still: All other lines rest on the first.
+    example: 'On the curve $y^2 - x^3 = 0$ the function $-x$ is largest at $(0, 0)$. Its derivative is $(-1, 0)$, and that of the condition is $(0, 0)$.'
+  B:
+    instead: '$a$ is any point with $g(a) = 0$'
+    stands: [1, 2, 3, 4, 5]
+    why: Line 6 falls. Nothing speaks against a point with a larger value.
+    still: The other lines show how to find a better point. They do not say that this is impossible.
+    example: 'On the circle $x^2 + y^2 = 1$ let $f = x$ and $a = (0, 1)$. The derivatives are $(1, 0)$ and $(0, 2)$.'
+  C:
+    instead: 'the derivatives are only known at $a$'
+    stands: [1, 2, 3]
+    why: 'Line 4 falls. The inverse function theorem needs a derivative that changes little near the point.'
+    still: Lines 1 to 3 speak of the derivatives at $a$ alone.
+    example: 'Let $g(x, y) = y$ if $y \ne 0$, and $g(x, 0) = x^2$. At $(0, 0)$ it has the derivative $(0, 1)$, and it is $0$ at no other point. So every function has its largest value on $g = 0$ there, also $f = x$ with the derivative $(1, 0)$.'
+  D:
+    instead: '$a$ may lie on the border of what is allowed'
+    stands: [1, 2]
+    why: Line 3 falls. Some of the points $a + sv + tw$ may not be allowed.
+    still: The first two lines do not leave the point $a$.
+    example: 'Allow only points with $x \ge 0$, and let $g = y$ and $f = -x$. The largest value is taken at $(0, 0)$. The derivatives are $(-1, 0)$ and $(0, 1)$.'

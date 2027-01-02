@@ -13,3 +13,16 @@ source:
 refutes: grp.order.false-product-of-subgroup-lattices
 references:
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness counts subgroups of $C_2 \times C_2$ and products $A \times B$, so the direct product construction is needed.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: Under the identification of $C_2 \times C_2$ with the Klein four-group, this theorem supplies the complete list of five subgroups counted in the witness.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The witness compares $Sub(C_2 \times C_2)$ with $Sub(C_2) \times Sub(C_2)$, so the subgroup-poset notation is needed.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: Having five elements against four shows that the two posets are not order-isomorphic, since an order isomorphism is a bijection.

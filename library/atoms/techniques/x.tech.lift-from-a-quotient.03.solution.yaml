@@ -23,6 +23,25 @@ references:
 - grp.homs.correspondence
 - tech.lift-from-a-quotient
 - x.grp.abelian.converse-of-lagrange.08
+requires:
+- atom: tech.lift-from-a-quotient
+  capability: apply
+  reason: The missing step brings a subgroup $\overline{L}$ of $K/H$ back as its preimage $L$ under the projection $K\to K/H$.
+- atom: grp.abelian.converse-of-lagrange
+  capability: apply
+  reason: The subgroup $\overline{L}$ of order $d$ exists by the converse of Lagrange's theorem for the finite abelian group $K/H$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem makes the preimage $L$ a subgroup between $H$ and $K$ with $L/H=\overline{L}$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient group $K/H$ and its order $|K/H|=[K:H]$ are the group in which the subgroup of order $d$ is chosen.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The converse is applied to the abelian quotient $K/H$ obtained from the abelian group $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The correspondence theorem is applied to $H$ as a normal subgroup of $K$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'

@@ -31,6 +31,28 @@ references:
 - tech.count-fixed-points-mod-p
 - tech.stabilise-a-flag
 - tech.work-in-a-quotient
+requires:
+- atom: grp.linear.p-subgroups-fix-a-vector
+  capability: apply
+  reason: The step producing $v_1\ne 0$ with $Av_1=v_1$ for every $A\in P$ uses the fixed-vector theorem for finite $p$-subgroups of $GL_n$ in characteristic $p$.
+- atom: lin.spaces.quotient
+  capability: apply
+  reason: The induction passes to the quotient space $V/L$ and defines $\bar A(u+L)=Au+L$.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: The quotient space $V/L$ has dimension $n-1$, which allows the induction hypothesis to be applied.
+- atom: lin.bases.matrix
+  capability: apply
+  reason: By the definition of the matrix of a linear map in a basis, the $j$-th column of the matrix of $A$ in the basis $v_1,\dots,v_n$ is the coordinate vector of $Av_j$ in that basis.
+- atom: lin.bases.change
+  capability: apply
+  reason: The matrix in the new basis is the conjugate $Q^{-1}AQ$ of the original matrix, so triangular form in that basis gives the required form.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: For $n=1$ the order $p-1$ of $GL_1(\mathbb{F}_p)$ forces the $p$-subgroup $P$ to be trivial, and later Lagrange gives that the order of the image divides $|P|$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The image $\bar P$ of the map $P\to GL_{n-1}(\mathbb{F}_p)$ has order dividing $|P|$ by the first isomorphism theorem together with Lagrange's theorem.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]], [[tech.work-in-a-quotient]].'

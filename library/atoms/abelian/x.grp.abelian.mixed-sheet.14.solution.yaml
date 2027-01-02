@@ -45,6 +45,40 @@ references:
 - tech.test-against-infinite-groups
 - tech.work-in-a-quotient
 - x.grp.abelian.generators.15
+requires:
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: In Solution A, each $K_n=\ker(f^n)$ is a subgroup, so the increasing union can be treated as a union of subgroups.
+- atom: grp.foundations.union-of-chain
+  capability: apply
+  reason: The union $U$ of the increasing sequence $K_1\le K_2\le\cdots$ is a subgroup.
+- atom: grp.abelian.subgroups-of-n-generated
+  capability: apply
+  reason: Since $G$ is finitely generated, every subgroup, in particular $U$, is finitely generated in the abelian case.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Both solutions finish by proving $\ker f=0$, which gives injectivity.
+- atom: grp.abelian.finitely-generated-structure
+  capability: apply
+  reason: Solution B recalls that $G/T$ is free abelian of finite rank $s$ with $T=T(G)$ finite, as supplied by the structure theorem.
+- atom: grp.abelian.torsion-subgroup
+  capability: apply
+  reason: The map $f$ preserves the torsion subgroup, so $f(T)\le T$ and $\bar f$ is well defined on $G/T$.
+- atom: grp.abelian.surjection-onto-free-splits
+  capability: apply
+  reason: The surjection $\bar f:F\to F$ onto the free abelian group $F$ splits, giving $F=\ker\bar f\oplus g(F)$.
+- atom: grp.abelian.subgroups-of-free-abelian
+  capability: apply
+  reason: The kernel $\ker\bar f$, being a subgroup of the free abelian group $F$, is free of some finite rank $r$.
+- atom: grp.abelian.rank-well-defined
+  capability: apply
+  reason: The two bases together have $r+s$ elements and a basis of $F$ has $s$ elements, so the rank comparison gives $r+s=s$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: On the finite torsion subgroup $T$, surjectivity of $f|_T$ implies injectivity.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: In (c), $x\mapsto px$ on $\mathbb Z(p^\infty)$ is onto by divisibility and has kernel the layer of order $p$, while the proper subgroups are finite.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]] and [[tech.compare-sizes-to-force-equality]] in Solution B; [[tech.test-against-infinite-groups]]

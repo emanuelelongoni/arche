@@ -14,3 +14,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Both parts assume or conclude nilpotency of a group or of a quotient.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The quotient $G/Z(G)$ and its iterated analogues use the centre of the group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The groups $G/Z(G)$ and $G/Z_i(G)$ are quotient groups.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part (a) asks to prove that every Sylow subgroup of $G$ is normal in $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion in part (a) is normality of each Sylow subgroup.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: Part (b) uses the subgroups $Z_i(G)$ of the upper central series and quotients by them.

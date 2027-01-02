@@ -27,6 +27,16 @@ references:
 - grp.products.crt
 - tech.argue-one-prime-at-a-time
 - tech.bezout-on-exponents
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The answer works with the quotient class $\overline{7/60}$ and with the three summand classes.
+- atom: grp.zoo.q-mod-z-torsion
+  capability: apply
+  reason: It gives that the class $\overline{7/60}$ has order $60$, which the decomposition uses as $60 = 4 \cdot 15$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The uniqueness argument compares an element whose order is a power of $2$ with one killed by a power of $15$, and uses that the only order dividing both is $1$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]] (an element of order $mn$ with $m, n$ coprime is split by writing $1 = um + vn$)

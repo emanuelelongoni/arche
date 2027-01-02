@@ -15,6 +15,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.measure.hilbert
+  capability: read
+  reason: Part (b) works in $H=\ell^2(\mathbb Z)$, the space of families $(x_k)_{k\in\mathbb Z}$ of real numbers with finite $\sum x_k^2$.
+- atom: lin.maps.linear
+  capability: read
+  reason: Part (a) uses the linear map $U$ of $\mathbb R^m$ sending the $k$-th unit vector $e_k$ to $e_{\pi(k)}$.
 exercises:
 - atom: ana.measure.mean-ergodic
   capability: apply

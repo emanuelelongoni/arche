@@ -15,3 +15,16 @@ task:
   marking: judged
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question compares triviality and non-triviality of $Z(SL_n(F))$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The group $SL_n(F)$ whose centre is taken is defined there.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The group $PGL_n(F)$ and the quotient map $\pi$ onto it, both used in the parts, are defined there.
+- atom: grp.linear.psl-inside-pgl
+  capability: read
+  reason: The expression $\pi(SL_n(F))$ and its comparison with $PGL_n(F)$ are set up here.

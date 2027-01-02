@@ -22,6 +22,13 @@ references:
 - grp.foundations.false-cube-law-abelian
 - grp.zoo.heisenberg-p
 - x.grp.foundations.exponents.17
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The witness is the Heisenberg group over the field of three elements, given by the matrices in that definition.
+- atom: grp.zoo.heisenberg-p-exponent
+  capability: apply
+  reason: The power formula for the Heisenberg group shows that at $p=3$ every element cubes to the identity.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B04.lean
   declaration: Arche.Lessons.Sol.L1.B04.exponent_three_witness

@@ -14,3 +14,13 @@ source:
   last: 391
 references:
 - grp.zoo.q8-multiplication
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The example computes $Z(Q_8)$ using the criterion that $z$ is central when $zg=gz$ for every $g$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The elements written as $\pm A,\pm B,\pm C$ and $\pm I$ are the matrices of the quaternion group.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It uses the values $AB=C$, $BA=-C$, $AC=-B$ and $CA=B$ to exclude $A$, $B$ and $C$ from the centre.

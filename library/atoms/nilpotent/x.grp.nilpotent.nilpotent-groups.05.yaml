@@ -18,3 +18,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Parts (a), (c) and (d) concern nilpotent groups, so the definition of a nilpotent group is needed.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The claims refer to elements of $Z(G)$ and to injectivity on $Z(G)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) defines a minimal normal subgroup, and every part works with normal subgroups.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (b) quantifies over a homomorphism $f$ from $G$ to another group.

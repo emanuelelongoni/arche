@@ -13,3 +13,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that $N$ is a normal subgroup of the finite group $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The question concerns subgroups of the quotient $G/N$ and the order $|G/N|$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The orders $|G/N|$ and $k|N|$ appear in the statement.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question compares the number of subgroups of $G/N$ of order $k$ with those of $G$ of order $k|N|$.

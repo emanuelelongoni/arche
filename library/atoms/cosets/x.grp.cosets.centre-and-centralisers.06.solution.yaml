@@ -17,6 +17,10 @@ techniques: []
 references:
 - grp.cosets.centraliser.proof-subgroup-test
 - grp.cosets.centre-from-generators.proof-induction-on-word-length
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: The simplifications of $z^{-1}(zg)$ and of $(z^{-1}gz)z^{-1}$ use associativity and the laws $z^{-1}z=e$ and $zz^{-1}=e$ that hold in every group.
 annotations:
   technique_note:
   - None from the registry. The step multiplies an equation on both sides by an inverse and cancels.

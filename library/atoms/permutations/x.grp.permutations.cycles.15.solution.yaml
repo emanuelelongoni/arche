@@ -33,6 +33,25 @@ references:
 - grp.permutations.symmetric-group.proof-check-the-axioms
 - tech.count-two-ways
 - tech.fibres-are-cosets
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The checks $e(A)=A$, closure under products and inverses, and the same checks for $K_A$, are applications of the subgroup test.
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: The restrictions to $A$ and its complement give symmetric groups on sets of sizes $k$ and $n-k$, whose sizes are $k!$ and $(n-k)!$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The quotient $|S_n|/|H_A|$ is written as $n!/|H_A|$ using $|S_n|=n!$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The number of $k$-element subsets and the index of $K_A$ are computed by Lagrange's theorem, producing the displayed $\frac{|S_n|}{|H_A|}$ and $n!/(n-k)!$.
+- atom: comb.tally.maps
+  capability: apply
+  reason: The alternative count of cosets of $K_A$ is the number $n(n-1)\cdots(n-k+1)$ of ways to send $A$ in order to distinct points.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The criterion for equality of left cosets turns $\sigma H_A = \tau H_A$ into $\tau^{-1}\sigma \in H_A$.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]] (the permutations with the same image of $A$ form one coset) and [[tech.count-two-ways]]

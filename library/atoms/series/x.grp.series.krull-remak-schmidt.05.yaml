@@ -13,3 +13,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It supplies the notion of homomorphism from each listed group to its centre, whose number is requested.
+- atom: grp.cosets.centre
+  capability: read
+  reason: It defines the centre of each listed group, the target of the homomorphisms counted.
+- atom: grp.series.central-automorphism
+  capability: read
+  reason: It defines central automorphisms, the second quantity asked for for each group.
+- atom: grp.zoo.d4
+  capability: read
+  reason: It identifies the group $D_4$ for which the two numbers are requested.
+- atom: grp.zoo.q8
+  capability: read
+  reason: It identifies the group $Q_8$ appearing in the question.
+- atom: grp.products.direct-product
+  capability: read
+  reason: It supplies the direct product notation needed to identify the two product groups in the question.

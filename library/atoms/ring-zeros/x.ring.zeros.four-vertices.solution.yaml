@@ -1,0 +1,65 @@
+id: x.ring.zeros.four-vertices.solution
+kind: solution
+cluster: ring-zeros
+status: draft
+title: Subtract two edges
+gist: Differences of the edge polynomials factor.
+body: '*The idea*
+
+
+  Write $e(a,b)=a^2+ab+b^2$. Two of these with a common variable have a difference that is a product.
+
+
+  *The argument*
+
+
+  *Step 1.* Part (a) holds. $a^3-b^3=(a-b)(a^2+ab+b^2)=0$. If $a\ne b$, the second factor is $0$. If $a=b$, it is
+  $3a^2\ne0$.
+
+
+  *Step 2.* $(b-c)(a-d)\in J$. We have $e(a,b)-e(a,c)=(b-c)(a+b+c)$ and $e(d,b)-e(d,c)=(b-c)(d+b+c)$. Subtract.
+
+
+  *Step 3.* $b-c\in J$. Multiply by $a-d$: $(b-c)(a-d)^2\in J$. And $(a-d)^2=e(a,d)-3ad$. So $3ad(b-c)\in J$. Multiply
+  by $\frac13a^2d^2$. As $a^3d^3-1\in J$, we get $b-c\in J$.
+
+
+  *Step 4.* $1\in J$. Modulo $J$ we have $b=c$, so $0=e(b,c)=3b^2$. Multiply by $\frac13b$: $b^3\in J$. As $b^3-1\in
+  J$, also $1\in J$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+requires:
+- atom: fld.indets.slots
+  capability: read
+  reason: Expressions such as $a^2+ab+b^2$ are manipulated as formal polynomials in the four slots $a,b,c,d$.
+- atom: ring.ideals.linear
+  capability: apply
+  reason: Membership of $J$ is closed under finite sums and multiplication by ring coefficients, which puts $(b-c)(a-d)$, $3ad(b-c)$ and $a^3d^3-1$ into $J$.
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Working modulo $J$ means passing to the quotient ring in which elements of $J$ vanish, so $b-c \in J$ gives $b=c$ and then $0=e(b,c)$ modulo $J$.
+solves: x.ring.zeros.four-vertices
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds. $a^3-b^3=(a-b)(a^2+ab+b^2)=0$.
+  title: Different colours
+- id: s2
+  output: $(b-c)(a-d)\in J$.
+  title: A product of two differences
+- id: s3
+  output: $b-c\in J$.
+  title: Two corners would be equal
+  after:
+  - s2
+- id: s4
+  output: $1\in J$.
+  title: The contradiction
+  after:
+  - s3

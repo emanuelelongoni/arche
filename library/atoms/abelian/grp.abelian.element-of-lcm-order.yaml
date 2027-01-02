@@ -13,3 +13,19 @@ source:
   first: 122
   last: 128
 references: []
+requires:
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The lemma starts with commuting elements $a$ and $b$, so that condition must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statement assigns finite orders $m$ and $n$ to $a$ and $b$ and speaks of the order of $a^{m/m'}b^{n/n'}$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The construction uses the powers $a^{m/m'}$ and $b^{n/n'}$ of group elements.
+- atom: nt.division.exponent
+  capability: read
+  reason: The choice of $m'$ and $n'$ speaks of the power with which a prime $p$ occurs in $m$ or $n$, so the exponent of a prime is needed.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Grouping the full prime powers of $m$ and $n$ into $m'$ and $n'$ relies on unique factorisation of the integers.

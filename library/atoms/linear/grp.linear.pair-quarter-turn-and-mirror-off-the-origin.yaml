@@ -38,3 +38,7 @@ references:
 - grp.linear.eg-rotation-about-another-point
 - grp.linear.euclidean-group-decomposition
 - grp.linear.o2-rotations-and-reflections
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The comparison decomposes two rigid motions of the plane into a rotation or reflection followed by a translation, so those motions and their notation are used.

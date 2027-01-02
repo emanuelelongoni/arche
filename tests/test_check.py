@@ -71,3 +71,20 @@ def test_the_result_stands_once_in_the_description_above_the_signature():
     second = check.with_line(first, f"{check.MARK} `b`; passed: content.")
     assert second == f"What changed.\n\n{check.MARK} `b`; passed: content.\n\n🤖 Generated with x\n\nhttps://example.org\n"
     assert check.with_line(None, "x") == "\n\nx\n"
+
+
+def test_local_evidence_captures_changes_and_failures(tmp_path, monkeypatch):
+    import json
+    from types import SimpleNamespace
+    monkeypatch.setattr(check, "ROOT", tmp_path)
+    monkeypatch.setattr(check, "inputs", lambda _: dict(head="later", dirty=True))
+    report = check.Report()
+    report.add("validator", (False, "output stays local", 1.5))
+    check.evidence(report, {"head": "earlier"}, SimpleNamespace(base="main"), "fork", ["content"])
+    file, = (tmp_path / "build/checks").glob("*.json")
+    result = json.loads(file.read_text())
+    assert result["steps"] == [dict(name="validator", passed=False, seconds=1.5)]
+    assert result["after"]["dirty"] and not result["passed"]
+    assert result["before"]["head"] != result["after"]["head"]
+    assert tmp_path / result["artifact"] == file
+    assert "output stays local" not in file.read_text()

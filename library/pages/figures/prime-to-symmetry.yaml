@@ -1,0 +1,35 @@
+# How the proof hangs together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  That a prime shows a symmetry stands on two rooms. Two maps from the ring of the roots into characteristic p differ by one symmetry, and the p-th power of a map is a map. The first stands on the fact that symmetric expressions have whole values, the second on the additive power in characteristic p.
+caption: 'On the left the complex world: whole coefficients. On the right the world of characteristic $p$. The symmetry is what remains when one compares them twice.'
+height: {wide: 540, narrow: 660}
+ground: {wide: 400, narrow: 504}
+rooms:
+  goal:
+    text: 'A symmetry with the<br>cycles $n_1,\dots,n_r$'
+    wide: [50, 62, 46, 90]
+    narrow: [50, 62, 84, 96]
+    tone: goal
+  torsor:
+    text: '**Two maps differ**<br>by exactly one<br>symmetry'
+    wide: [25, 244, 42, 120]
+    narrow: [24, 276, 46, 150]
+  power:
+    text: '**The $p$th power**<br>of a map is<br>another map'
+    wide: [76, 244, 42, 120]
+    narrow: [76, 276, 46, 150]
+  whole:
+    text: 'What all symmetries<br>fix in the ring is<br>a whole number'
+    wide: [25, 468, 42, 110]
+    narrow: [24, 582, 46, 130]
+    tone: ground
+  additive:
+    text: '$(x+y)^p=x^p+y^p$,<br>and orbits give the<br>irreducible factors'
+    wide: [76, 468, 42, 110]
+    narrow: [76, 582, 46, 130]
+    tone: ground
+struts:
+  - [torsor, goal, 14, -20]
+  - [power, goal, 14, 20]
+  - [whole, torsor, 14, 0]
+  - [additive, power, 14, 0]

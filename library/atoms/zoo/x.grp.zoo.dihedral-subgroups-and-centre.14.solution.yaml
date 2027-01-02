@@ -24,6 +24,19 @@ references:
 - grp.zoo.dn-automorphisms
 - grp.zoo.f20
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.zoo.dn-automorphisms
+  capability: apply
+  reason: The theorem gives $|\mathrm{Aut}(D_n)| = n\varphi(n)$ and identifies $\mathrm{Aut}(D_5)$ with the maps $x \mapsto ax + b$.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: Euler's function is the $\varphi$ in the formula $|\mathrm{Aut}(D_n)| = n\varphi(n)$, and it determines the displayed factors $2$, $4$, $2$, $4$, $4$.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: For prime $5$, $\mathbb{Z}/5$ is a field, so the non-zero difference $u - v$ has the inverse used in $a = (u' - v')(u - v)^{-1}$.
+- atom: grp.actions.action
+  capability: apply
+  reason: The verification that an element carries every ordered pair of distinct residues to every other uses the action of the affine maps on $\mathbb{Z}/5$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]: the count $n\varphi(n)$ is the number of admissible images of

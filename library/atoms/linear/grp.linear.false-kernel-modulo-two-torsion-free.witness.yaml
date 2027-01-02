@@ -9,6 +9,22 @@ source:
   first: 817
   last: 817
 references: []
+requires:
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: read
+  reason: The matrix $-I_n$ is an invertible integer matrix, so it lies in $GL_n(\mathbb{Z})$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Reduction modulo $2$ sends $-I_n$ to the identity matrix in $GL_n(\mathbb{F}_2)$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The matrix $-I_n$ is nonidentity and has order $2$.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: A nonidentity element of finite order shows that the kernel is not torsion-free.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The definition of the kernel says that an element belongs to it exactly when the reduction sends it to the identity matrix.
 refutes: grp.linear.false-kernel-modulo-two-torsion-free
 lean:
   path: lean/Arche/Lessons/Sol/L4/B9.lean

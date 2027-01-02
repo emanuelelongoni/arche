@@ -3,7 +3,8 @@ kind: refuted-claim
 cluster: sylow
 status: draft
 title: A subset need not equal its stabiliser
-gist: A subset of size $p^n$ whose stabiliser has order $p^n$ is a coset of that stabiliser and not always the stabiliser itself.
+gist: A subset of size $p^n$ whose stabiliser under left translation has order $p^n$ is a right coset of that stabiliser
+  and need not be the stabiliser itself.
 body: |-
   *The false claim*
 
@@ -24,6 +25,10 @@ source:
   last: 405
 references:
 - grp.sylow.existence.proof-wielandt-subsets
+requires:
+- atom: grp.actions.stabiliser-of-subset-under-translation
+  capability: read
+  reason: The claim is about the stabiliser of a subset under left translation, so the definition of that stabiliser and its subgroup property must be available.
 relations:
 - relation: contrasts-with
   target: grp.sylow.stabiliser-of-a-subset

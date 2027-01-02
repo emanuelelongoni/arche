@@ -15,3 +15,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: ring.residues.classes
+  capability: read
+  reason: Arithmetic in $\mathbb{F}_3$ is carried out by the residue classes modulo $3$, and that entry gives their addition and multiplication.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The phrase 'over $\mathbb{F}_3$' treats the residues modulo the prime $3$ as a field, as that entry states for prime moduli.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The matrices $A_1, A_2, A_3, A_4$ are elements of the matrix group over $\mathbb{F}_3$ whose underlying set and multiplication that entry describes.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: The determinant requested for each matrix over $\mathbb{F}_3$ is the scalar determinant defined there for square matrices over a field.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The order asked for each matrix is its order as an element under matrix multiplication, as defined there for an element of a group.

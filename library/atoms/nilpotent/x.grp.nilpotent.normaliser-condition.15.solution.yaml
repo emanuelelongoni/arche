@@ -26,6 +26,25 @@ references:
 - grp.sylow.frattini-argument
 - tech.choose-an-extremal-object
 - tech.frattini-argument
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: The order of $P$ being the largest power of $p$ dividing $|G|$ is used to see that $P$ is also a Sylow $p$-subgroup of $M$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The proof passes to $N_G(P)$ and concludes $P\trianglelefteq G$ when $N_G(P)=G$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The hypotheses and conclusion concern normality of $M$ and $P$, and the final line turns $N_G(P)=G$ into $P\trianglelefteq G$.
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: Among the proper subgroups containing $N_G(P)$ the proof chooses a maximal one $M$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange is used when the largest $p$-power dividing $|G|$ is said to be the largest one dividing $|M|$.
+- atom: grp.sylow.frattini-argument
+  capability: apply
+  reason: The Frattini argument gives $G=M\,N_G(P)$, which contradicts $N_G(P)\le M$.
 annotations:
   technique_note:
   - '[[tech.frattini-argument]], [[tech.choose-an-extremal-object]].'

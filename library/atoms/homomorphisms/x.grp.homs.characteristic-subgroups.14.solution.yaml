@@ -39,6 +39,43 @@ references:
 - grp.zoo.false-subgroups-of-abelian-groups-are-characteristic.witness
 - tech.look-at-the-smallest-case
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.homs.false-normal-is-characteristic.witness
+  capability: apply
+  reason: Part (a)'s example $V_4$ with a subgroup of order $2$, and the exclusion of orders at most $3$, is supplied by this witness.
+- atom: grp.homs.pair-rotations-and-cubes
+  capability: apply
+  reason: Part (b) uses that the rotation subgroup $\langle r\rangle$ in $D_4$ is characteristic because no automorphism can move it.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The witness $\langle r\rangle$ and the reflection $s$ are elements of $D_4$, whose generators and notation must be known.
+- atom: grp.zoo.dihedral-presentation-and-images
+  capability: apply
+  reason: The assignment sending $r$ and $s$ to $s$ defines an endomorphism of $D_4$ because the images satisfy the defining relations.
+- atom: grp.classification.order-up-to-15
+  capability: apply
+  reason: The exclusion of groups smaller than $8$ starts from the list showing every such group is cyclic, $V_4$ or $S_3$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: For a cyclic group $C_n$, every subgroup of order $d$ is the unique subgroup of that order.
+- atom: grp.homs.eg-six-small-groups
+  capability: apply
+  reason: The characteristic subgroups of the small groups $V_4$ and $S_3$ used in ruling out smaller orders are read from this example.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The bound on the number of solutions of $x^d=e$ uses that such an element generates a subgroup whose order divides $d$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: An element of the unique subgroup of order $d$ satisfies $x^d=e$ by Lagrange.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The whole comparison concerns characteristic subgroups, so the definition is needed.
+- atom: grp.homs.fully-invariant-subgroup
+  capability: read
+  reason: The conclusion compares characteristic subgroups with fully invariant ones, so that definition is needed.
+- atom: grp.homs.centre-characteristic.proof-push-the-property
+  capability: apply
+  reason: This proof shows, without using bijectivity, that a subgroup of the form $\lbrace x\in G:x^m=e\rbrace$ is carried into itself by every endomorphism, so it is fully invariant.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]], [[tech.look-at-the-smallest-case]].'

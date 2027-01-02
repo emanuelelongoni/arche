@@ -13,3 +13,10 @@ source:
 references:
 - grp.series.abelian-composition-series
 - grp.series.composition-series-of-cyclic-groups
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The claim speaks of a composition series of a finite group, so what such a series is must be known.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: read
+  reason: The phrase the number of prime factors of its order, counted with multiplicity, relies on unique factorisation to make the count well defined.

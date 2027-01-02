@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.s4
+  capability: read
+  reason: The problem starts with the action of $S_4$ on the three pairings and asks for a homomorphism back into $S_4$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The target of the surjection $\pi$ is the symmetric group $S_3$ acting on $\{P_1,P_2,P_3\}$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The kernel of $\pi$ is stated to be $V_4$, whose elements must be understood.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks for a right-inverse homomorphism from $S_3$ to $S_4$ for the given surjection, and uses the notions of kernel and image.

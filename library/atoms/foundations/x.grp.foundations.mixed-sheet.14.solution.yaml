@@ -60,6 +60,34 @@ references:
 - x.grp.foundations.cyclic-by-counting.12
 - x.grp.foundations.exponents.13
 - x.grp.foundations.order-of-power.20
+requires:
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: The proof of the rule uses that $z^k = e$ has exactly $d$ solutions in $G$, and part (a) takes the powers of $3^5$ as the subgroup of order $6$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The proof begins 'Since $G$ is abelian' to rewrite $\pi(x) = \pi(y)$ as $(xy^{-1})^k = e$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: The step $(xy^{-1})^k = e$ uses powers of commuting elements in the abelian group.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The proof computes $a^{n/d} = x^{n \cdot k/d} = e$ and also uses $(a^{13})^7 = a^{91}$.
+- atom: grp.foundations.translations-are-bijections
+  capability: apply
+  reason: The solutions $x_0 z$ are counted as exactly $d$ distinct elements because multiplication by $x_0$ is a bijection.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The proof concludes that $\pi$ takes exactly $n/d$ values from $n$ elements with fibres of size $d$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The proof uses $x^n = e$ for every $x$ in a cyclic group of order $n$ because each element order divides $n$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From the order dividing $n$ the proof obtains $x^n = e$.
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: The applications take $G = (\mathbb{Z}/31)^\times$ cyclic of order $n = 30$ and use $3$ as its generator.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]]: in the proof of the rule, the elements with a given $k$-th power form a coset of

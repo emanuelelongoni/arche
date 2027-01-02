@@ -5,6 +5,8 @@ status: draft
 commission: the reading "averages-need-no-origin" of the inquiry "affine" in docs/proposals/levels, written as one of four sample readings (docs/proposals/courses/README.md)
 checks: dev.grp.actions.torsor.points-without-origin/checks/
 mathematics: dev.grp.actions.torsor.points-without-origin/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -65,6 +67,8 @@ If the weights add up to $0$, one leaves out the first $O$, and everybody finds 
 
 ::drills weights
 
+::live grp-actions/origins
+
 ## The point where the pulls cancel
 
 We defined an average with the help of an origin and then showed that the origin does not matter. It is more satisfying to find a description in which none occurs.
@@ -104,6 +108,8 @@ Each point has exactly one such triple. None of the three corners is special, an
   The signs of $a$, $b$, $c$. Which combination of signs occurs nowhere?
 
 ::drills triples
+
+::live grp-actions/origins show=three
 
 ## Maps that respect averages
 

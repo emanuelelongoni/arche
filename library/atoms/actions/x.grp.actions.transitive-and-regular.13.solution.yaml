@@ -23,6 +23,22 @@ references:
 - grp.linear.iwasawa
 - grp.linear.normal-subgroup-orbits-in-primitive-actions
 - tech.use-orbits-of-a-normal-subgroup-as-blocks
+requires:
+- atom: grp.actions.normal-subgroup-orbits-equal-size
+  capability: apply
+  reason: Normality of $N$ gives that all its orbits have the same size $k$.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: If there are $m$ orbits of size $k$, partitioning $X$ gives $mk=p$.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: When $k=1$, each orbit being a singleton means every element of $N$ fixes its point.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: The case $m=1$ says there is one orbit, so $N$ is transitive on $X$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: For finite $N$, the orbit size $p$ divides $|N|$ by the finite orbit-stabiliser formula.
 annotations:
   technique_note:
   - '[[tech.use-orbits-of-a-normal-subgroup-as-blocks]].'

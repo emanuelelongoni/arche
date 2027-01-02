@@ -42,6 +42,28 @@ references:
 - grp.zoo.dn
 - tech.search-the-small-groups-first
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.pair-sums-mod-12-and-a-product-in-s3
+  capability: apply
+  reason: It supplies the orders $2$ and $3$ of $(1\,2)$ and $(1\,2\,3)$ and that they do not commute, giving the witness in $S_3$.
+- atom: grp.foundations.eg-exponents-of-small-groups
+  capability: apply
+  reason: It lists the element orders $1,2,4$ of $Q_8$ used to show that two coprime orders force one element to be $e$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: It makes the cycle notation $t=(1\,2)(3\,4)$ and $c=(1\,2\,3)$ and the computations $ct$ and $tc$ on the point $1$ follow.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: It explains why every abelian group has (P) and what the commutation condition tested in (b) says.
+- atom: grp.zoo.cn-generators
+  capability: apply
+  reason: It gives the order $n/\gcd(n,c)$ of $\rho_c$ as the order of $c$ in $\mathbb{Z}/n$, so the orders of $\rho_1$ and $\rho_2$ follow.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The computation $\sigma_c\rho_b\sigma_c^{-1}=\rho_{-b}$ and the condition $2b=0$ in $\mathbb{Z}/n$ use addition in the residue group.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: When $n$ is not a power of $2$, it supplies a prime divisor, which must be odd, used for the counterexample.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] in (a) and [[tech.tabulate-and-guess]] in (c). The proof in (d) uses

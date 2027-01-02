@@ -19,6 +19,22 @@ references:
 - grp.foundations.order-of-conjugate
 - tech.count-elements-by-order
 - tech.pair-off-with-an-involution
+requires:
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: The proposition gives $|g^{-1}|=|g|$, so $g$ and $g^{-1}$ both belong to $T_d$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $g=g^{-1}$ one gets $g^2=e$, and the criterion then forces $|g|$ to divide $2$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The case $d=2$ counts involutions, and the residue $1$ modulo $2$ is described as an involution.
+- atom: grp.foundations.even-order-has-involution
+  capability: apply
+  reason: The theorem gives that a finite group has no involutions when its order is odd and an odd number of involutions when its order is even.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The groups of residues modulo $2$ and modulo $4$ under addition are the examples showing that exactly one involution can occur.
 annotations:
   technique_note:
   - '[[tech.pair-off-with-an-involution]].'

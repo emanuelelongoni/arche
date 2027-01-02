@@ -32,6 +32,16 @@ references:
 - grp.order.eg-fractions-sum
 - grp.order.well-defined-operation
 - tech.check-well-definedness
+requires:
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The proof reasons about two pairs $(a,b)$ and $(c,d)$ that name one fraction and compares their images.
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: The assumed relation $(a,b)\sim(c,d)$ with $ad=bc$ is what must imply equal images for the rule to be a map.
+- atom: ring.forced.pairs
+  capability: apply
+  reason: Inequalities of fraction classes such as $1/2\ne1$ are checked by unequal cross products.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

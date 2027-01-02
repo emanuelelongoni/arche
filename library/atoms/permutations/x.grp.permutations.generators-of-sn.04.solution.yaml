@@ -27,6 +27,28 @@ references:
 - grp.permutations.adjacent-length-is-inversions
 - grp.permutations.generators-of-sn.proof-sort-by-adjacent-swaps
 - tech.reduce-to-the-identity-by-generators
+requires:
+- atom: grp.permutations.inversions
+  capability: apply
+  reason: The first and last parts count pairs of entries that are out of order, which is exactly the inversion count.
+- atom: grp.permutations.adjacent-length-is-inversions
+  capability: apply
+  reason: It supplies the least adjacent-transposition numbers $6$ and $10$ used in the two length calculations.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Reversing the displayed product for the given permutation uses the rule for the inverse of a product.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The row is read as a single $5$-cycle and later as two transpositions, so cycle notation is used.
+- atom: grp.permutations.minimal-transposition-length
+  capability: apply
+  reason: It gives that the least number of transpositions for the $5$-cycle is $5 - 1 = 4$.
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: It supplies the displayed product of four transpositions representing the $5$-cycle.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The last part counts all five-pairs as $10$ pairs, using the binomial coefficient.
 annotations:
   technique_note:
   - '[[tech.reduce-to-the-identity-by-generators]], in (b).'

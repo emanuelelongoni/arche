@@ -16,3 +16,16 @@ source:
   last: 135
 references:
 - grp.actions.orbit-stabiliser-finite-count
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: The proof rewrites $g\cdot x=y$ to $g_y^{-1} g\cdot x=x$, so it uses the composition law of an action.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The points $y$ under consideration are exactly those in the orbit $G\cdot x$, and every element of $G$ sends $x$ to some point of that orbit.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: read
+  reason: Writing the elements sending $x$ to $y$ as a coset $g_y G_x$ presupposes that $G_x$ is a subgroup.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: The coset $g_y G_x$ has $|G_x|$ elements, which gives the factor $|G_x|$ in $|G| = |G\cdot x|\cdot |G_x|$.

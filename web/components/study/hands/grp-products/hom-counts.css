@@ -1,0 +1,40 @@
+.homs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px 0;
+  max-width: 34em;
+  margin: 4px 0 18px;
+}
+.homs > i {
+  font-size: 15px;
+  text-align: center;
+  color: var(--ink-3);
+}
+.homs button {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: 38px;
+  padding: 0;
+  font: inherit;
+  text-align: center;
+  color: var(--ink);
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.homs button b {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.homs button[data-differ] span {
+  font-weight: 700;
+}
+.homs button[data-differ] {
+  background: #f3cf9f;
+}
+.homs button[aria-pressed="true"] {
+  outline: 2.5px solid var(--ink);
+}

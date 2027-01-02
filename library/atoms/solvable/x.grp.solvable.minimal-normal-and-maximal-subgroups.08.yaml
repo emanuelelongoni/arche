@@ -19,3 +19,31 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The hypothesis and the induction are about a maximal subgroup $M$ of $G$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The theorem assumes a finite solvable group and later uses that $G/N$ is solvable.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The proof begins with a minimal normal subgroup $N$ of $G$.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The sentence that $N$ is an elementary abelian $p$-group makes $|N|$ a power of $p$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The conclusion and both branches concern $[G:M]$ and $[G/N : M/N]$.'
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The second branch forms $G/N$ and $M/N$ and compares their index with $[G:M]$.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: It is the result that a minimal normal subgroup of a finite solvable group is elementary abelian.
+- atom: grp.solvable.maximal-subgroup-complements-minimal-normal
+  capability: apply
+  reason: When $N \not\le M$, the text uses that $M$ is a complement of $N$ and that $[G:M] = |N|$.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: The text states that $G/N$ is solvable because $G$ is solvable.

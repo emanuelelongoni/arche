@@ -22,6 +22,28 @@ references:
 - grp.cosets.quotient-by-centre-cyclic
 - grp.pgroups.order-p-cubed
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The first step, that $gzg^{-1}$ lies in $N=\lbrace e,z\rbrace$, is the normality of $N$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The centre $Z(G)$ is used as a subgroup containing $N$ and later as all of $G$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of $Z(G)$ divides $6$ and, since it contains $N$, is even.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/Z(G)$ is considered as a group of order $3$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A quotient of order $3$ is cyclic because $3$ is prime.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: The linked theorem says that a group whose quotient by its centre is cyclic is abelian.
+- atom: grp.classification.order-6
+  capability: apply
+  reason: An abelian group of order $6$ is $C_6$ by the classification.
 annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]].'

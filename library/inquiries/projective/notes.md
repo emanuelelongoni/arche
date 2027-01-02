@@ -34,3 +34,7 @@ With the corners of a regular pentagon $v_0, \dots, v_4$, the crossings $w_i$ of
 ## Neighbours
 
 The readings tell rails, the car on the road, the painting, the short ruler and Desargues, Moulton's plane and the deck of cards; they are linked and not told again. `incidence` tells Sylvester and Gallai, Pappus, Melchior's count and at least four triangles by counting; here it is at least $n$, by sending a line away. The assignments of `projective` ask for maps of the globe, lines with exactly two points, and what a ruler cannot do, so the text does not answer them.
+
+## Readings
+
+An Opus 5.6 subagent that had not written the text read it once with doubt, and read the corrected passages again, on 2 January 2027. Its findings are worked in. No independent review has happened yet, and no claim in `mathematics.yaml` has a certificate.

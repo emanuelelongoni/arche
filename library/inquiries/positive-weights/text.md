@@ -103,7 +103,7 @@ Say it with the points $P_i = (x_i, f(x_i))$. What is the set of all points on o
 Let $G$ be the set of points on or above the curve. With two points it contains the segment between them: the segment lies above, or on, the one between the points of the curve below them, and that one lies on or above the curve. So $G$ is convex. Then it contains every mixture of its points with weights that are not negative, by adding one point after the other. The centre of gravity of the $P_i$ is such a mixture. So it lies in $G$, and that is the claim.
 :::
 
-This is [Jensen's inequality](A:ana.ineq.jensen). For the car take $f(x) = x^3$ on the numbers from $0$ on. So for a given distance and a given time an even speed is always best, if one may drive at finitely many speeds, one after the other.
+This is [Jensen's inequality](A:ana.ineq.jensen). For the car take $f(x) = x^3$ on the numbers from $0$ on. So for a given distance and a given time an even speed is at least as good as any drive with finitely many speeds, one after the other.
 
 :::try product
 Show for positive numbers $a_1, \dots, a_n$ that $\sqrt[n]{a_1a_2 \cdots a_n} \le \frac{a_1 + \dots + a_n}n$.
@@ -173,7 +173,7 @@ Do it in two steps. First put the new points on the sides, and remove nothing.
 
 It is worth saying once more, for lists of numbers. The *changes* of a list are the places where the sign changes, when one leaves out all zeros. So $3, 0, -1, -2, 5$ has two changes.
 
-*If one inserts between two neighbours a number that lies between them, or is equal to one of them, the number of changes remains the same. If one leaves out a number, it does not grow.* A zero does no harm here: it is left out in the count, and its neighbours then stand side by side.
+*If one inserts between two neighbours a number that lies between them, or is equal to one of them, the number of changes remains the same. If one leaves out a number, it does not grow.* If one of the two neighbours is zero, the new number is zero or has the sign of the other one. So it adds no change.
 
 Nobody can hide something between two neighbours as long as the weights are not negative. This small remark is strong. Here are the curves with which letters and cars are drawn. To the points $P_0, \dots, P_n$ belongs the curve
 $$C(t) = \sum_{i=0}^n \binom ni t^i(1-t)^{n-i}\,P_i , \qquad 0 \le t \le 1 .$$
@@ -186,7 +186,7 @@ Let $b_0, \dots, b_n$ be real numbers and $p(t) = \sum_{i=0}^n \binom ni t^i(1-t
 For the proof we use the construction of Paul de Casteljau. Write the list $b_0, \dots, b_n$ in a row. Below each pair of neighbours $a, b$ write $(1 - t)a + tb$. So a shorter row comes up. Do the same with it, until a single number is left.
 
 :::try tip
-Show that this last number is $p(t)$. Show that the numbers at the right edge of the triangle, from bottom to top, are the pins for the part of the curve from $t$ to $1$.
+Show that this last number is $p(t)$. Show that the numbers at the right edge of the triangle, from bottom to top, are the pins for the part of the curve from $t$ to $1$: the curve with these pins has at $v$ the value $p(t + (1 - t)v)$.
 +++ A hint
 Let $L$ stand for "take the left neighbour" and $R$ for "take the right one". How often does each $b_i$ come into the last number?
 +++ Another hint
@@ -216,7 +216,7 @@ Begin with $t = t_1$. The right edge is the list for the part of the curve behin
 For the curve let $b_i$ be the height of $P_i$ above the line, negative on the other side. Then $p(t)$ is the height of $C(t)$, for the height of a mixture is the mixture of the heights.
 :::
 
-So whoever pulls the pins knows in advance what the curve can do. If the pins go up all the time, so does the curve, for then a level line meets the polygon at most once. In no direction has it a wave that the pins do not have.
+So whoever pulls the pins knows in advance what the curve can do. If the pins go up all the time, so does the curve, for then a level line meets the polygon at most once, and the curve begins lower than it ends. In no direction has it a wave that the pins do not have.
 
 But it does not go through the pins. Can one have both?
 
@@ -320,7 +320,7 @@ An inner knot is a mean of its neighbours. Can all of them be higher?
 +++ Ours
 Let $v$ be an inner knot. If not all its neighbours have the same height as $v$ in the new drawing, then one is truly higher and one truly lower, as the height of $v$ is their mean with positive weights. If all have the same height, we ask the old drawing. There $v$ lies inside, with triangles all round it, so there too some neighbour is higher and some is lower. So on the walk round $v$ there is a change, and as one comes back to the beginning, there are at least two.
 
-The outer knots are the corners of a convex polygon. From its highest corner one goes down on both sides to the lowest one. So each other corner has on the border one neighbour above it and one below it, and that makes at least one change. (Two outer knots can have the same height only at the ends of a top or a bottom side that is level. Whichever order the old drawing gives them, the sentence remains true.)
+The outer knots are the corners of a convex polygon. From its highest corner one goes down on both sides to the lowest one. So each other corner has on the border one neighbour above it and one below it, and that makes at least one change. (Two neighbouring outer knots can have the same height only if they are the ends of a level side at the top or at the bottom. Whichever order the old drawing gives them, the sentence remains true.)
 :::
 
 Now add. The sum is at least $2i + (a - 2)$. But it is equal to $T$, and that is the same number. *So nowhere is there room for one more.* Each inner knot has exactly two changes. Each outer knot has exactly one, except the highest and the lowest, which have none. And this is true for every direction in the new drawing, and for every choice in the old one.
@@ -363,7 +363,7 @@ So no two triangles have inner points in common, and they fill the polygon.
 It remains to see that no knot lies on a side of a triangle to which it does not belong, and no two knots at one place. Go round an inner knot $v$. By the last task each triangle follows the one before it on the other side of their common thread. So they all go round in the same sense. And they go round only once, for otherwise there would be more than two changes. So the triangles at $v$ alone already cover a small disc round $v$. If $v$ lay in another triangle too, inside or on the border, this one would have inner points in common with one of them. At an outer knot the triangles fill the angle of the polygon in the same way. So two triangles can meet only in a common corner or a common side.
 :::
 
-Look back at where positive weights were used. It was always through the same fact: a free knot is never higher than all its neighbours. Everything else is counting.
+Look back at where positive weights were used. It was always through the same fact: if a free knot has a neighbour above it, then it also has one below it, and the other way round. Everything else is counting.
 
 # Half a person
 @ Can one do without halves?
@@ -499,9 +499,9 @@ For the last time. **What changes when the weights must not be negative?** What 
 :::ours
 **Our answer.** One loses most of what one could reach. With all weights three lamps reach the whole plane. With positive ones they reach a triangle, and no finite number of lamps reaches a region with a curved border.
 
-What one gets is a cage. A mean lies between the smallest and the greatest. So a curve has no wave that its pins do not have, and a bent scale always errs to the same side. In a net no free knot can be higher than all its neighbours, and this alone, with some counting, keeps all threads apart.
+What one gets is a cage. A mean lies between the smallest and the greatest. So a curve has no wave that its pins do not have, and a bent scale always errs to the same side. In a net a free knot with a neighbour above it also has one below it, and this fact, with some counting, keeps all threads apart.
 
-And one gets a wall. If a mixture can be changed without changing the result, one goes on until a weight is zero. So each colour that many lamps can mix needs only three of them, and almost every family gets a whole thing. And with a wall at $1$ and at $-1$ two teams come out that are nearly equal in all groups at once.
+And one gets a wall. If a mixture can be changed without changing the result, one goes on until a weight is zero. So each colour that many lamps can mix needs only three of them, and almost every family gets a whole thing. And with a wall at $1$ and at $-1$ two teams come out that are nearly equal in all groups at once, if nobody belongs to many groups.
 :::
 
 :::found
@@ -509,5 +509,5 @@ And one gets a wall. If a mixture can be changed without changing the result, on
 - Why an even speed is cheapest, and why a guess beyond what one knows errs the other way round
 - Curves that change sides at most as often as their pins, by inserting and leaving out
 - A tangled net that comes to rest without a crossing, and a proof in which there is no room for one turn more
-- Two teams that are nearly equal in every group, however many groups there are
+- Two teams that are nearly equal in every group, however many groups there are, if nobody belongs to many of them
 :::

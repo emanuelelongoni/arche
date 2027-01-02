@@ -260,7 +260,7 @@ Put differently: from four points the ruler makes the fractions, and nothing but
 :::try remainders
 Do the same in the plane in which the coordinates are the remainders $0, 1, \dots, p - 1$ modulo a prime $p$, together with the points at infinity. How many points does one reach?
 +++ Ours
-All. The constructions for sum and product work here too, for one can check them by calculation: the line $x + \frac yu = c$ has the same direction for each $c$, and it goes through $(c, 0)$ and $(0, cu)$. All this one can do with remainders. Already by adding $1$ again and again one gets all remainders. So one reaches all $p^2$ points with coordinates, and the points at infinity: for each of the $p$ slopes one, and the upright one. That makes $p^2 + p + 1$.
+All. The constructions for sum and product work here too, for one can check them by calculation: the line $x + \frac au y = c$ has the same direction for each $c$. For $c = a$ it is $aU$. For $c = a + b$ it goes through $(b, u)$ and $(a + b, 0)$, and for $c = ab$ through $(0, bu)$ and $(ab, 0)$. With $a = 1$ and $c = b$ it leads from $b$ to $(0, bu)$. All this one can do with remainders. Already by adding $1$ again and again one gets all remainders. So one reaches all $p^2$ points with coordinates, and the points at infinity: for each of the $p$ slopes one, and the upright one. That makes $p^2 + p + 1$.
 
 With $p = 2$ it is over very soon. The four points, and the three crossings of the lines through them, are all seven. In this plane the three crossings lie on one line.
 :::
@@ -331,7 +331,7 @@ What could go wrong if some points of the figure fall together?
 +++ Ours
 Write the equation as a list of steps, each a sum or a product of two numbers that one has already, beginning with $0$, $1$ and the unknowns. At the end two results are to be the same. Turn each step into the construction with the ruler. A solution in fractions gives a drawing with fractions, and a drawing with fractions gives a solution.
 
-One has to be careful in two places. The unknowns must be real numbers: so demand in the figure that no unknown lies on the line that plays the horizon. Without this $x = x + 1$ would have a drawing, with $x$ at the point "infinity". And no step may break down if points fall together, for example if an unknown is $0$. Look at the steps: each line joins a point of the first line to $U$ or $R$, or a point to one on the horizon. If $b = 0$ and so $R = 0$, the line from $R$ to the horizon is still a line. So each step gives the right number in all cases.
+One has to be careful in two places. The unknowns must be real numbers: so demand in the figure that no unknown lies on the line that plays the horizon. Without this $x = x + 1$ would have a drawing, with $x$ at the point "infinity". And no step may break down if points fall together, for example if an unknown is $0$. Look at the steps: each line joins a point of the first line to $U$, or a point that is not on the horizon to one on it. These two are always different. So each step gives the right number in all cases. But two names may then stand for the same point.
 :::
 
 That these two questions are equally hard [was shown by Bernd Sturmfels in 1987](https://doi.org/10.1090/S0273-0979-1987-15532-7). So a sheet of paper with points and lines is not a simple thing at all.
@@ -403,7 +403,7 @@ Let a piece from $P$ to $Q$ be a side of two triangles, one on each side. Throug
 So three times the number of triangles is at most $n(n - 2)$.
 :::
 
-Through infinity each line has one piece more, and there can be a few more triangles. There are at most $\frac{n(n-1)}3$. The proof needs one more thought. Three lines alone make four fields through infinity, and two of these share each piece. But a fourth line runs through three of the four, so through at least one of the two. So again each piece belongs to at most one triangle. For six lines this would be $10$ triangles, and each line would have a triangle at each of its five pieces. Is there such a picture?
+Through infinity each line has one piece more, and there can be a few more triangles. There are at most $\frac{n(n-1)}3$. The proof needs one more thought. If two triangles shared a piece, their sides would lie on the same three lines: the line of the piece and the two others through its ends. Three lines alone make four fields through infinity, and two of these share each piece. But a fourth line runs through three of the four, so through at least one of the two. So again each piece belongs to at most one triangle. For six lines this would be $10$ triangles, and each line would have a triangle at each of its five pieces. Is there such a picture?
 
 :::try ten
 Find six lines with ten triangles.
@@ -414,7 +414,7 @@ Which solid has twelve corners, in six opposite pairs?
 +++ Ours
 Take the solid with twenty equal triangles and twelve corners. Each pair of opposite corners gives a direction, and through the centre we put the plane that is at right angles to it. That makes six planes.
 
-They cut a ball round the centre along six great circles. No three circles meet in one point, for no three of the six directions lie in one plane. The five circles that belong to the neighbours of a corner pass round it at the same distance, and the sixth one is far away. So round each of the twelve corners lies a field with five equal sides. Likewise three circles pass round the middle of each of the twenty triangles, and there lies a field with three sides. That is $12 + 20 = 32$ fields.
+They cut a ball round the centre along six great circles. No three circles meet in one point, for no three of the six directions lie in one plane. The five circles that belong to the neighbours of a corner pass round it at the same distance, and the sixth one is far away. So round each of the twelve corners lies a field with five equal sides. Likewise three circles pass round the middle of each of the twenty triangles, at about $11$ degrees from it. The other three pass at about $53$ degrees, and the corners of the field are only about $21$ degrees away. So there lies a field with three sides. That is $12 + 20 = 32$ fields.
 
 Now look from the centre onto a sheet of paper. Each plane is seen as a line, and two opposite fields of the ball are seen as one field through infinity. So six lines are left with $16$ fields: $6$ have five sides, and $10$ are triangles. By the count above $1 + \frac{6 \cdot 5}2 = 16$, so none is missing.
 :::
@@ -495,7 +495,7 @@ For five lines the bound is $\frac{5 \cdot 3}3 = 5$. Extend the sides of a regul
 :::ours
 **Our answer.** Lengths, angles, and ratios on a line are lost. For three points it is even lost which one lies between the others. What is kept is whether points lie on a line, and what follows from that: a ratio of ratios, and which pairs of points on a line separate each other.
 
-But this "only" holds a lot. Three points on a line can say $ab = c$, or that $x$ solves an equation. Two people in a photograph can be compared. From four points the ruler makes all fractions, with sum and product, and so one can write down equations as figures. Then a figure may force a number on us that nobody has put in, such as $\sqrt5$, or it may be impossible.
+But this holds a lot. Three points on a line can say $ab = c$, or that $x$ solves an equation. Two people in a photograph can be compared. From four points the ruler makes all fractions, with sum and product, and so one can write down equations as figures. Then a figure may force a number on us that nobody has put in, such as $\sqrt5$, or it may be impossible.
 
 And what is lost is a freedom. Because nothing but lines counts, one may bring infinity onto the sheet, or send a line away. So the upright scales get an end, the parallels a meeting point, and a question with many cases becomes a rubber band round some points.
 

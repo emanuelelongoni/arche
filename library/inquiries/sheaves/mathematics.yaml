@@ -25,7 +25,7 @@
     scope: To be written.
 - id: ears-suffice
   place: 'The law "Ears"'
-  claim: 'Let $V$ be a finite set, $W$ a set, $S_1,\dots,S_m\subseteq V$, $N\ge1$, and for each $j$ let $u_j:\{1,\dots,N\}\to W^{S_j}$ be a list of $N$ rows, such that for all $i,j$ each element of $W^{S_i\cap S_j}$ occurs equally often among the restrictions of the rows of $u_i$ and of $u_j$. Suppose that for each $j\ge2$ there is $i<j$ with $S_j\cap(S_1\cup\dots\cup S_{j-1})\subseteq S_i$. Then there is a list $w:\{1,\dots,N\}\to W^V$ of $N$ rows such that for each $j$ each element of $W^{S_j}$ occurs equally often among the restrictions of the rows of $w$ and among the rows of $u_j$.'
+  claim: 'Let $V$ be a finite set, $W$ a non-empty set, $S_1,\dots,S_m\subseteq V$, $N\ge1$, and for each $j$ let $u_j:\{1,\dots,N\}\to W^{S_j}$ be a list of $N$ rows, such that for all $i,j$ each element of $W^{S_i\cap S_j}$ occurs equally often among the restrictions of the rows of $u_i$ and of $u_j$. Suppose that for each $j\ge2$ there is $i<j$ with $S_j\cap(S_1\cup\dots\cup S_{j-1})\subseteq S_i$. Then there is a list $w:\{1,\dots,N\}\to W^V$ of $N$ rows such that for each $j$ each element of $W^{S_j}$ occurs equally often among the restrictions of the rows of $w$ and among the rows of $u_j$.'
   lean:
     status: open
     scope: To be written.
@@ -169,7 +169,7 @@
     scope: To be written.
 - id: eight-rounds-reach
   place: 'The text after Try tower'
-  claim: 'For $k\ge1$ and a natural number $x<2^k$ the number that one round of "compare with the next" makes of it is at most $2k-1$. Five such rounds make of numbers below $2^{2^{127}}$ numbers from $0$ to $5$.'
+  claim: 'Let $x_1,\dots,x_n$ be natural numbers in a ring, neighbours different. In one round $x_j$ becomes $2i+b$, where $i\ge0$ is the lowest binary place in which $x_j$ differs from $x_{j+1}$ (with $x_{n+1}=x_1$) and $b$ is the digit of $x_j$ there. If all are below $2^k$, $k\ge1$, then after one round all are at most $2k-1$ and neighbours are different. If all are below $2^{2^{127}}$, then after five rounds all are at most $5$.'
   lean:
     status: open
     scope: To be written.

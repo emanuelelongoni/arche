@@ -112,7 +112,7 @@ With $135$ added, the report $123$ shares the things $1$ and $3$ with the others
 The fourth report has not repaired anything. In the bad example nobody can write it, as it would have to agree with each of the other three. *The contradiction was there before, but no pair could see it. Now one pair can.*
 :::
 
-So more reports can make a pattern safe. What counts is that a single report sees everything that one report shares with all the others.
+So more reports can make a pattern safe. What counts is that a single report sees everything that one report shares with all the others, and that this is so again and again, until one report is left.
 
 :::try chains
 Let things stand in a row, and let each report see a piece of the row without gaps. Show that agreement in pairs is always enough.
@@ -161,7 +161,7 @@ For the circles the ridge is always at a right angle to the direction to the mid
 
 *Loop.* Let the ridges come from below and go back down. Above the end of the loop they run from left to right, and at the two sides up and down. Below the end, inside of the loop, they also run up and down. If we walk from the right side over the top to the left, the direction goes from upright over level to upright, a half turn in the sense of our walk. On the way back below nothing changes. So the number is $1$.
 
-*Triangle.* The picture looks the same after a third of a turn, so each third of the way adds the same. Begin on the right, where a ridge points to the middle, $30$ degrees above level. At the top the ridges run level. So on this way, over $60$ degrees, the direction has turned back by $30$ degrees. The picture is also the same in a mirror, so on the next $60$ degrees it turns back by $30$ more. There again a ridge points to the middle. So in a third of the way it turns back by $60$ degrees. Three times this is a half turn backwards. So the number is $-1$.
+*Triangle.* The picture looks the same after a third of a turn, so each third of the way adds the same. Begin on the right, where a ridge points to the middle, $30$ degrees above level. At the top the ridges run level. On the way they only become flatter and never stand upright. So on this way, over $60$ degrees, the direction has turned back by $30$ degrees. The picture is also the same in a mirror, so on the next $60$ degrees it turns back by $30$ more. There again a ridge points to the middle. So in a third of the way it turns back by $60$ degrees. Three times this is a half turn backwards. So the number is $-1$.
 :::
 
 :::law What the rim knows
@@ -323,7 +323,7 @@ After the first round all numbers are at most $2 \cdot 266 - 1 = 531$, so they h
 So *five* rounds are enough. From here on it does not become better: with three digits one can again get all numbers from $0$ to $5$.
 :::
 
-This is called [deterministic coin tossing](https://doi.org/10.1016/S0019-9958(86)80023-7), by Richard Cole and Uzi Vishkin. Each round makes of a number one that is less than twice the number of its digits. There is hardly anything that shrinks as fast.
+This is called [deterministic coin tossing](https://doi.org/10.1016/S0019-9958(86)80023-7), by Richard Cole and Uzi Vishkin. If all numbers have at most $k$ digits, then after one round all are smaller than $2k$. There is hardly anything that shrinks as fast.
 
 :::try last
 Now there are six colours, $0$ to $5$. Get from them to three, in three more rounds.

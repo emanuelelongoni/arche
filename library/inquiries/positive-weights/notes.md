@@ -36,3 +36,7 @@ The idea to count changes of sign round each knot is known for such drawings. Th
 ## Neighbours
 
 `basis` has the construction with threads and the halves of a curve; here it is used for counting changes. `averages-settle` has the same weights as chances. `derivative-first` has the rule of signs for sums of powers. `spectral` and `walks` have other uses of means of neighbours. The reading of the dog has the definition of "between", the one of the garden has the wall. The assignments ask for a sure win, for convex sets in graphs, and for a machine that finds a wall; the text does not touch them.
+
+## Readings
+
+An Opus 5.6 subagent that had not written the text read it once with doubt, and read the corrected passages again, on 2 January 2027. Its findings are worked in. No independent review has happened yet, and no claim in `mathematics.yaml` has a certificate.

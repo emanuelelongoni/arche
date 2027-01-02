@@ -59,7 +59,7 @@ After one call each phone knows at most two pieces. A phone that knew all four a
 
 What is the "sooner or later" here? Not a number of seconds. It is a *stage*: a set of messages that have arrived. Let us call a stage *later* than another one if it contains all its messages. Of two stages neither need be later. But they always have a common later one, the one at which both sets have arrived. And this is all that one needs in order to say that something settles.
 
-For one phone, $a_i$ is what it shows at the stage $i$.
+Look at one phone, and count a press of its own button as a message too. At each stage $i$ it shows a number $a_i$.
 
 :::law What settles
 Let there be stages, at least one, such that any two have a common later one. Let a number $a_i$ belong to each stage $i$. We say that the numbers *settle at* $L$ if for each $\varepsilon > 0$ there is a stage from which on, at it and at all later ones, the distance from $a_i$ to $L$ is less than $\varepsilon$. They cannot settle at two different numbers.
@@ -169,7 +169,7 @@ In the sum of the weights the number of digits is what counts. Repeat the trick.
 +++ Ours
 Take all numbers for which the *number of digits* begins with $1$. So numbers with $1$ digit belong to it, and those with $10$ to $19$ digits, with $100$ to $199$ digits, and so on. Numbers with $d$ digits weigh about $\ln 10$ together, whatever $d$ is. So the share with these weights, up to the end of the numbers with $d$ digits, is about the share of the numbers up to $d$ that begin with $1$. And that does not settle.
 
-There are weights that become small even faster, and they can deal with this set as well. But they too leave some sets open.
+There are weights that become small a little faster and can deal with this set as well, for example $\frac1{k \ln k}$ for $k \ge 2$. But as long as the sum of the weights grows beyond all bounds, and each weight is small beside the sum of those before it, some set stays open: take numbers in until the share is above $\frac23$, leave numbers out until it is below $\frac13$, and so on.
 :::
 
 :::read R:dev.ana.tauberian.methods.doubling-for-ever | How one gives a value to a sum that does not settle
@@ -515,7 +515,7 @@ In 1987 Andreas Blass, Jeffry Hirst and Stephen Simpson found two bounds. From b
 
 Stages can leave a question open. The share of the numbers that begin with $1$ swings for ever, and each way of averaging that we tried leaves some other question open. A voting rule leaves none open. It costs a good deal: nobody can write one down, and it does not treat all places alike. But in return each statement or its contrary holds for most, and two that hold for most hold together. And one can add votes, because one may say what comes first and what comes second. So a hard theorem on sums gets a short proof.
 
-And sometimes a sequence cannot do it even though there are only countably many points. The light in the field is touched by all the posts together, but every walker misses some region around it for ever. Two limits in the right order arrive there.
+And sometimes a sequence cannot do it even though there are only countably many points. The light in the field is touched by all the posts together, but for every walker there is a region around it that he or she is outside of again and again. Two limits in the right order arrive there.
 
 So what replaces a sequence is an answer to the question what "from now on" means. A place in a line, a stage, a strong set. The sequence is the case in which the demands themselves can be lined up.
 :::

@@ -35,3 +35,7 @@ Each point other than the head of its province lies in exactly one smaller provi
 ## Neighbours
 
 The readings `dev.top.limits.continuity.open-sets-only` and `dev.top.base.construct.countable-lists` tell distances with the same open sets, the squeeze of the line and lists of open sets. "One for all" has the umbrellas; here they occur only as the task `referees`, with a proof of its own.
+
+## Readings
+
+An Opus 5.6 subagent that had not written the text read it once with doubt, and read the corrected passages again, on 2 January 2027. Its findings are worked in. No independent review has happened yet, and no claim in `mathematics.yaml` has a certificate.

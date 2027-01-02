@@ -274,7 +274,7 @@ Let a world have infinitely many points that can be numbered $x_1, x_2, x_3, \do
 
 *Go through the fractions on the line, and watch the partner in the plane.* How are the partners found? Each point gets an address, and the address says everything that finite looks can say.
 
-Begin with the point number $1$, which is called the *head*. Around it lay smaller and smaller balls, such that each region around the head contains all of them from some number on. What lies outside the first ball is the first ring, what lies in the first ball and outside the second one is the next ring, and so on. So the rest of the world falls into rings. Each ring that is not empty becomes a province: the first province, the second, the third, and so on.
+Begin with the point number $1$, which is called the *head*. Around it lay smaller and smaller balls, such that their radii come as near to $0$ as one likes. What lies outside the first ball is the first ring, what lies in the first ball and outside the second one is the next ring, and so on. So the rest of the world falls into rings. Each ring that is not empty becomes a province: the first province, the second, the third, and so on.
 
 :::try rings
 Choose the radii of the balls in such a way that each ring can be told from the rest by finite looks: it is open, and all the rest is open as well. Why is this possible here and not on the full line? And why are infinitely many rings not empty?
@@ -460,7 +460,7 @@ When do two numbers look the same for a long time?
 +++ Ours
 Let $x \neq y$ be two numbers. Let the distance be $1$ if their whole parts are different, where the whole part is the greatest whole number that is not above the number. Otherwise let it be $\frac1{10^n}$, where $n$ is the place of the first decimal in which they differ. (The decimals are those of what remains above the whole part, and never nines only from some place on.) If $x$ and $y$ agree up to the place $n$, and $y$ and $z$ too, then $x$ and $z$ do as well. So it is a distance. All points nearer to $x$ than $\frac1{10^n}$ are those that show the same as $x$ up to the place $n$. That is one look.
 
-Here the display prefers the finite decimals. At $3$ it cuts sharply, and at $\frac13$ it behaves as the usual looks do. There are only as many sharp places as one can number, and a distance can cope with that. With a sharp cut at *every* number, while the numbers to the right still come as near as one likes, no distance can.
+Here the display prefers the finite decimals. At $3$ it cuts sharply, and at $\frac13$ it behaves as the usual looks do. There are only as many sharp places as one can number, and a distance can cope with that. With a sharp cut at *every* number, while each look at $x$ still leaves all numbers from $x$ up to some $x + h$ possible, no distance can.
 :::
 
 So the world of looks is wider than the world of distances. Distances lead to open sets, and one cannot go back: from one list of confirmable claims there may be many ways back to a distance, and from another one there is none.

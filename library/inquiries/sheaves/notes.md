@@ -23,8 +23,12 @@ Everything that the text proves is in mathematics.yaml. The library has no entry
 
 ## Conventions
 
-A table is a list of evenings; the claims speak of probability measures, which is the same up to multiplying the rows. The number of a walk counts half turns, so it is twice the usual index. Books on hands call the triangles triradii or deltas, and circles a whorl.
+A table is a list of evenings; the claims speak of probability measures, which is the same up to multiplying the rows if all shares are fractions. The number of a walk counts half turns, so it is twice the usual index. Books on hands call the triangles triradii or deltas, and circles a whorl.
 
 ## Neighbours
 
 The readings tell whole turns round a lamp, the impossible triangle, averages that give way, and paper rings; they are linked and not told again. `nullstellensatz` tells Bell's bound, so the three lamps are told without physics. `homology` tells heights and rounds; here only the clocks touch it. `gluing-spaces` glues spaces, not choices.
+
+## Readings
+
+An Opus 5.6 subagent that had not written the text read it once with doubt, and read the corrected passages again, on 2 January 2027. Its findings are worked in. No independent review has happened yet, and no claim in `mathematics.yaml` has a certificate.

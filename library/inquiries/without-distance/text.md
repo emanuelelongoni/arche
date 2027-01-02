@@ -84,7 +84,7 @@ Look again at the squares on paper. Besides the squares there are edges and corn
 
 Which cells are near to which? On paper one can say it exactly. Take any point of a corner, an edge or a face and ask what lies all around it. Around a point inside a face there is only this face. Around a point of an edge lie the edge and the two faces beside it. Around a corner inside the picture lie the corner, four edges and four faces.
 
-So we call a set of cells *open* if with each cell it contains all cells that lie around it: with an edge the two faces, with a corner its four edges and its four faces. Then a set of cells is open exactly if the region on paper that it covers is open.
+So we call a set of cells *open* if with each cell it contains all cells that lie around it: with an edge the two faces, with a corner its four edges and its four faces. If the squares cover the whole paper, a set of cells is open exactly if the region on paper that it covers is open.
 
 There is no distance here, and none is missing. There is only this relation: *a cell $x$ lies on the rim of a cell $y$*. We say that $y$ lies *around* $x$. Let us allow that each cell lies on its own rim, and write $x \le y$.
 
@@ -240,7 +240,7 @@ Let $r$ be the map from $X$ to $K$ that comes from stripping, and $s$ the one fr
 By the first step the last map before staying is staying too: it is one leap up or down away from it. So is the one before it, and so on. So $r$ after $s$ leaves each cell of $K$ where it is. In the same way $s$ after $r$ leaves each cell of $L$ where it is. So $s$ from $K$ to $L$ and $r$ from $L$ to $K$ undo each other. Both are continuous, so they carry the relation in both directions. $\square$
 :::
 
-This is a theorem of Robert Stong, also from 1966. It also compares two different spaces. Let us say that two finite spaces *can be moved into each other* if there are continuous maps to and fro such that going there and back is joined with staying by a chain of leaps, on both sides. Each space can be moved into its core in this sense. If two cores can be moved into each other, then the proof of the second step says that the two maps undo each other. So finitely many steps decide the question: strip both and compare.
+This is a theorem of Robert Stong, also from 1966. It also compares two different spaces. Let us say that two finite spaces *can be moved into each other* if there are continuous maps to and fro such that going there and back is joined with staying by a chain of leaps, on both sides. Each space can be moved into its core in this sense. Such moves can be made one after the other, and back. So two spaces can be moved into each other exactly if their cores can. If two cores can be moved into each other, then the proof of the second step says that the two maps undo each other. So finitely many steps decide the question: strip both and compare.
 
 :::try six
 Cut the circle at three places instead of two. So there are six cells, three points and three arcs. Show that none is idle. So the circle of six and the circle of four are different cores, though both come from the same circle. Is there a continuous map from the six to the four that goes round once? And from the four to the six?
@@ -269,7 +269,7 @@ Here is a game that seems to have nothing to do with all this. A guard and a thi
 :::try ring
 Show that a thief in a ring of four or more places always escapes. Show that a guard always wins in a town that hangs together, has finitely many places and has no ring (a tree).
 +++ A hint
-In the ring, let the thief copy each step of the guard. In the tree, how many ways are there from the guard to the thief?
+In the ring, how can the thief keep the distance? In the tree, how many ways are there from the guard to the thief?
 +++ Ours
 In a ring of at least four places the thief begins at a place that is not next to the guard, and such a place exists. Whenever the guard moves one step, the thief moves one step in the same direction round the ring. When the guard stays, the thief stays. So the distances before the guard's turns are always the same, and the guard is never beside the thief when it is the guard's turn.
 
@@ -437,10 +437,10 @@ In a space of cells the following holds: what lies around a cell that lies aroun
 +++ Ours
 It does not hold. A word of the shape $8$ becomes one of the shape $4$ in a quarter of all changes. A word of the shape $4$ becomes one of the shape $2$ in more than a sixth. But no single change leads from $8$ to $2$: of the eight equal letters, one of the two sides of the changed letter keeps at least four. So $4$ lies around $8$, and $2$ lies around $4$, and $2$ does not lie around $8$.
 
-If one adds what is missing, one allows any number of changes. Then "around $P$" means: what can be reached from $P$ at all by easy changes. This is a space of cells. It answers the question where one can get to. But it does not know any longer whether it takes one step or fifty. And it has lost nearly all that was one way. From $4$ one comes to $5$, from $5$ to $6$, from $6$ to $7$ and from $7$ to $8$, each time with a share of at least $\frac1{10}$. So after adding what is missing, $8$ lies around $4$ as well. In the same way each of the shapes from $2$ to $8$ lies around each other one. Only the shape $1$ can be left and not reached.
+If one adds what is missing, one allows any number of changes. Then "around $P$" means: what can be reached from $P$ at all by easy changes. This is a space of cells. It answers the question where one can get to. But it does not know any longer whether it takes one easy change or fifty. And it has lost nearly all that was one way. From $4$ one comes to $5$, from $5$ to $6$, from $6$ to $7$ and from $7$ to $8$, each time with a share of at least $\frac1{10}$. So after adding what is missing, $8$ lies around $4$ as well. In the same way each of the shapes from $2$ to $8$ lies around each other one. Only the shape $1$ can be left and not reached.
 :::
 
-Here the idea of a space comes to an end, and it is good to see where. Open sets know what is around what. If $y$ lies around $x$, they do not say whether one step leads there or fifty. For "can one get there?" that is no loss, it is the point. For "how soon?" one needs more than open sets and less than a distance.
+Here the idea of a space comes to an end, and it is good to see where. Open sets know what is around what. If $y$ lies around $x$, they do not say whether one easy change leads there or fifty. For "can one get there?" that is no loss, it is the point. For "how soon?" one needs more than open sets and less than a distance.
 
 :::read R:dev.top.nearness.axioms.all-around | Four rules for what lies around a point
 :::
@@ -493,7 +493,7 @@ With four cells the circle shows that one can get stuck.
 +++ A hint
 The thick figure does not know on which rim a whisker stands. What does the flat figure know about the numbers?
 +++ Ours
-Take a ring with $2n - 1$ whiskers of which $k$ stand on the inner rim and the others on the outer one, for $k = 0, 1, \dots, n - 1$. In the thick figure one fin after the other can be carried from the inner side to the outer one, as above, each in a short piece of the tyre that contains no other fin. So all are the same as the figure with all fins outside. (In what order the whiskers stand round the rim does not matter: they are all alike, and a rim can be moved along itself so that the places go to any other places in the same order.)
+Take a ring with $2n - 1$ whiskers, no two in the same direction from the centre, of which $k$ stand on the inner rim and the others on the outer one, for $k = 0, 1, \dots, n - 1$. In the thick figure one fin after the other can be carried from the inner side to the outer one, as above, each in a short piece of the tyre that contains no other fin. So all are the same as the figure with all fins outside. (In what order the whiskers stand round the rim does not matter: they are all alike, and a rim can be moved along itself so that the places go to any other places in the same order.)
 
 The flat figures are different. As above, a homeomorphism carries rims to rims and places to places. So the two numbers, $k$ on one rim and $2n - 1 - k$ on the other, are determined, except for the question which rim is called the inner one. Since $k \le n - 1$ is less than half of $2n - 1$, the smaller of the two numbers is $k$.
 :::
@@ -513,7 +513,7 @@ The flat figures are different. As above, a homeomorphism carries rims to rims a
 
 Such a space can be small. Four points make a circle, and nobody can draw a walk around it together. One may strip what is idle, in any order, and always arrives at the same core. The same stripping decides whether a guard catches a thief. So a hole is not something that one sees. It is something round which one can run for ever.
 
-One also pays a price. Shapes become so soft that two different ones can be the same as soon as they are made thick. And if one cell lies around another, the open sets do not say how many steps lie between them. If one only wants to know where one can get to, that is a relief. If one wants to know how soon, one needs more.
+One also pays a price. Shapes become so soft that two different ones can be the same as soon as they are made thick. And if one cell lies around another, the open sets do not say how many small changes lead there. If one only wants to know where one can get to, that is a relief. If one wants to know how soon, one needs more.
 
 And there are worlds in which a distance would be wrong, because near is not mutual. From a rare shape one may come easily to a common one, and hardly ever back.
 :::

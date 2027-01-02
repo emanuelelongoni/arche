@@ -23,12 +23,8 @@ test("the reader's own list goes through the reading", async ({ page }) => {
   await expect(lists.nth(1)).toContainText("After 18 steps both are home");
 });
 
-test("lamps: two switches, three dials, and a network that is cut apart", async ({ page }) => {
+test("lamps: three dials, and a network that is cut apart", async ({ page }) => {
   await open(page, "dev.lin.spaces.span.what-is-reached");
-  const three = page.locator(".plate", { hasText: "Press the switches" });
-  await three.getByRole("button", { name: "Switch between lamps 1 and 2" }).click();
-  await three.getByRole("button", { name: "Switch between lamps 2 and 3" }).click();
-  await expect(three).toContainText("Two switches together do what the third one does alone.");
   const dials = plates(page, "Dial between lamps 1 and 2");
   await step(page, dials, "Dial between lamps 1 and 2", ["ArrowRight"]);
   await step(page, dials, "Dial between lamps 1 and 3", ["ArrowRight"]);

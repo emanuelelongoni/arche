@@ -1,0 +1,145 @@
+.switchboard {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: calc(var(--rows) * 54px);
+}
+.switchboard__row {
+  display: grid;
+  grid-template-columns: 46px repeat(var(--n), minmax(0, 52px)) 64px;
+  gap: 0 8px;
+  align-items: center;
+  justify-items: center;
+  min-height: 46px;
+}
+.switchboard__row--lamps {
+  margin-bottom: 4px;
+}
+.switchboard__lamp {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  font-size: 16px;
+  font-feature-settings: "lnum";
+  color: var(--ink-3);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+.switchboard__lamp[data-on] {
+  color: var(--ink);
+  background: var(--fruit);
+}
+.switchboard__lamp[data-goal] {
+  outline: 2px dashed var(--other);
+  outline-offset: 3px;
+}
+.plate .switchboard button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.plate .switchboard .switchboard__press {
+  width: 44px;
+  height: 44px;
+  font-style: italic;
+  background: var(--air-2);
+  border-radius: var(--r-md);
+}
+.plate .switchboard .switchboard__press[aria-pressed="true"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.switchboard__name {
+  font-size: 1.1em;
+}
+.switchboard__tie {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 46px;
+}
+.switchboard__tie::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  background: var(--ink-5);
+  border-radius: 50%;
+}
+.switchboard__tie[data-on]::after {
+  width: 20px;
+  height: 20px;
+  margin: -10px;
+  background: var(--canopy);
+}
+.switchboard__tie[data-marked] {
+  background: color-mix(in srgb, var(--fruit) 26%, transparent);
+  border-radius: var(--r-md);
+}
+.switchboard__by,
+.switchboard__count {
+  justify-self: start;
+  padding-left: 6px;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink-3);
+}
+.switchboard__count {
+  font-size: 1.15em;
+  font-style: normal;
+  font-weight: 600;
+  font-feature-settings: "lnum";
+  color: var(--canopy-deep);
+}
+.switchboard__count[data-odd] {
+  color: var(--miss);
+}
+.plate .switchboard .switchboard__choose,
+.plate .switchboard .switchboard__mark {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 46px;
+  padding: 0;
+  border-radius: var(--r-md);
+}
+.switchboard__choose::after {
+  content: "";
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border: 2px solid var(--canopy);
+  border-radius: 50%;
+}
+.switchboard__choose[aria-pressed="true"]::after {
+  background: var(--canopy);
+}
+.switchboard__row--new {
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 6px;
+}
+.plate .switchboard .switchboard__build {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-weight: 600;
+  color: var(--air);
+  background: var(--canopy);
+  border-radius: 22px;
+}
+.plate .switchboard .switchboard__mark[aria-pressed="true"] .switchboard__lamp {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--fruit) 55%, transparent);
+  border-width: 3px;
+}
+@media (max-width: 720px) {
+  .switchboard__row {
+    grid-template-columns: 44px repeat(var(--n), minmax(0, 48px)) 62px;
+    gap: 0 4px;
+  }
+}

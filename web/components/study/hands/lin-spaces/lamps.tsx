@@ -10,45 +10,31 @@ import "./lamps.css";
 
 const NAMES = "abc";
 const TRIANGLE = NETS[0].net;
-/** The three lamps of the opening, with switches or with dials. */
-function Three({ dials }: { dials: boolean }) {
+/** Three lamps on a triangle, and a dial between any two of them. */
+function Three() {
   const [x, set] = useState<Q[]>(TRIANGLE.edges.map(() => q(0)));
-  const lit = state(TRIANGLE, x, dials);
-  const n = lit.filter((v) => v[0]).length;
-  const done = n === 1 && lit.some((v) => v[0] === 1 && v[1] === 1);
-  const used = x.filter((v) => v[0]).length;
-  const names = TRIANGLE.edges.map(([a, b]) => `lamps ${a + 1} and ${b + 1}`);
+  const lit = state(TRIANGLE, x, true);
+  const done = lit.filter((v) => v[0]).length === 1 && lit.some((v) => v[0] === 1 && v[1] === 1);
   return (
     <div className="duo">
       <Lamps net={TRIANGLE} lit={lit} />
       <div>
-        <p className="lab">{dials ? "Pull at the dials" : "Press the switches"}</p>
+        <p className="lab">Pull at the dials</p>
         <div className="pulls">
-          {x.map((v, k) => (
-            <div key={k}>
-              {dials ? (
-                <Scrub value={v[0] / v[1]} min={-2} max={2} step={0.5} px={16} label={`Dial between ${names[k]}`} show={(s) => <Mixed v={s} />} on={(s) => set(x.map((o, i) => (i === k ? q(s * 2, 2) : o)))} />
-              ) : (
-                <button type="button" aria-pressed={v[0] === 1} aria-label={`Switch between ${names[k]}`} onClick={() => set(x.map((o, i) => (i === k ? q(1 - o[0]) : o)))}>
-                  {NAMES[k]}
-                </button>
-              )}
-              <span>{names[k]}</span>
-            </div>
-          ))}
+          {x.map((v, k) => {
+            const ends = `lamps ${TRIANGLE.edges[k].map((i) => i + 1).join(" and ")}`;
+            return (
+              <div key={k}>
+                <i>{NAMES[k]}</i>
+                <Scrub value={v[0] / v[1]} min={-2} max={2} step={0.5} px={16} label={`Dial between ${ends}`} show={(s) => <Mixed v={s} />} on={(s) => set(x.map((o, i) => (i === k ? q(s * 2, 2) : o)))} />
+                <span>{ends}</span>
+              </div>
+            );
+          })}
         </div>
         <div className="duo__say" aria-live="polite" style={{ "--say": "7em" } as React.CSSProperties}>
-          {dials ? (
-            <>
-              <p className="big">{done ? "One lamp at 1, and the others at 0." : <>The lamps stand at {and(lit.map((v, i) => <Ratio key={i} v={v} />))}.</>}</p>
-              <p>{done ? "It took halves. With whole steps alone the sum of the three lamps is always even, and so it is never 1." : "Can you bring one lamp to 1 and the others to 0?"}</p>
-            </>
-          ) : (
-            <>
-              <p className="big">{n ? `${n === 2 ? "Two lamps are" : `${n} lamps are`} lit.` : used ? "All three are dark again." : "All lamps are dark."}</p>
-              <p>{used === 3 ? "All three switches together do nothing." : used === 2 ? "Two switches together do what the third one does alone." : used ? "One switch, and the two lamps at its ends." : "Can you light exactly one?"}</p>
-            </>
-          )}
+          <p className="big">{done ? "One lamp at 1, and the others at 0." : <>The lamps stand at {and(lit.map((v, i) => <Ratio key={i} v={v} />))}.</>}</p>
+          <p>{done ? "It took halves. With whole steps alone the sum of the three lamps is always even, and so it is never 1." : "Can you bring one lamp to 1 and the others to 0?"}</p>
         </div>
       </div>
     </div>
@@ -110,7 +96,7 @@ function Network() {
   );
 }
 
-/** Lamps that are changed two at a time: three with `switches`, three with `dials`, and a `network` of the reader's own. */
-export default function LampsLive({ show = "switches" }: { show?: "switches" | "dials" | "network" }) {
-  return show === "network" ? <Network /> : <Three dials={show === "dials"} />;
+/** Lamps that are changed two at a time: three with `dials`, and a `network` of the reader's own. */
+export default function LampsLive({ show = "dials" }: { show?: "dials" | "network" }) {
+  return show === "network" ? <Network /> : <Three />;
 }

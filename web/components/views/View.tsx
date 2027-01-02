@@ -63,7 +63,8 @@ function Shown({ view, data }: { view: SceneName; data: OrderIn }) {
   const way = useMemo(() => wayTo(order, goals, known), [order, goals, known]);
   const scene = useMemo(() => sceneOf(view, data, order, subject, wanted), [view, data, order, subject, wanted]);
 
-  useEffect(() => {
+  // A layout effect, since only its clean-up comes before the canvas and the panel leave the page: the picture hears of that as a new size, and would ask the panel where it is.
+  useLayoutEffect(() => {
     const s = new Space(
       canvas.current!,
       {
@@ -82,13 +83,15 @@ function Shown({ view, data }: { view: SceneName; data: OrderIn }) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     );
     space.current = s;
-    void document.fonts.ready.then(() => s.stir());
+    let here = true;
+    void document.fonts.ready.then(() => here && s.stir());
     // For the tests.
     (window as unknown as { space?: Space }).space = s;
     // On a phone the panel grows and shrinks, and the picture has what is left.
     const grown = new ResizeObserver(() => s.stir());
     grown.observe(side.current!);
     return () => {
+      here = false;
       grown.disconnect();
       s.destroy();
     };

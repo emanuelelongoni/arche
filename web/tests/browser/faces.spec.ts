@@ -17,8 +17,7 @@ async function open(page: Page, id: FaceId) {
 test("every face is there on its day, as wide as a phone, and leads into the library", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const errors: string[] = [];
-  // The folding cards of the page of the day (Solid.tsx) trip when the page changes from the server's date to this one.
-  page.on("pageerror", (e) => e.message.includes("reading 'getBoundingClientRect'") || errors.push(e.message));
+  page.on("pageerror", (e) => errors.push(e.message));
   for (const id of new Set(FACE_PLAN)) {
     const face = await open(page, id);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), id).toBe(390);
@@ -335,4 +334,112 @@ test("where the library has no titles for the hinge, the page is whole", async (
   await page.waitForTimeout(300);
   await expect(page.locator(".face footer").getByRole("link", { name: "Reference" })).toBeVisible();
   await expect(page.locator(".hinge")).toHaveCount(0);
+});
+
+test("a sign opens by hand and by keyboard, nothing is cut off, and the sheet keeps its height", async ({ page }) => {
+  // The places are compared, so the boxes must not be on their way.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const face = await open(page, "signs");
+  const boxes = face.locator(".signs button");
+  const opened = face.locator('.signs button[aria-expanded="true"]');
+  await expect(opened).toHaveAccessibleName("infinity");
+  const height = (await face.locator(".signs").boundingBox())!.height;
+  const all = face.getByRole("button", { name: "for all", exact: true });
+  await all.click();
+  await expect(opened).toHaveCount(1);
+  await expect(opened).toHaveAccessibleName("for all");
+  expect((await face.locator(".signs").boundingBox())!.height).toBe(height);
+  const link = face.locator(".signs li a").first();
+  expect((await page.request.get((await link.getAttribute("href"))!)).status()).toBe(200);
+  // Closed by a second press, and by Escape from one of its entries.
+  await all.click();
+  await expect(opened).toHaveCount(0);
+  await page.keyboard.press("Enter");
+  await expect(opened).toHaveAccessibleName("for all");
+  await page.keyboard.press("Tab");
+  await expect(link).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(opened).toHaveCount(0);
+  await expect(all).toBeFocused();
+  // The arrows go to the neighbour, and down to the box below.
+  const at = (await all.boundingBox())!;
+  await page.keyboard.press("ArrowDown");
+  const below = (await page.locator(":focus").boundingBox())!;
+  expect(below.y).toBeGreaterThan(at.y);
+  expect(below.x).toBeLessThanOrEqual(at.x + at.width / 2);
+  expect(below.x + below.width).toBeGreaterThan(at.x + at.width / 2);
+  await page.keyboard.press("ArrowRight");
+  expect((await page.locator(":focus").boundingBox())!.x).toBeGreaterThan(below.x);
+  expect(await boxes.count()).toBeGreaterThan(60);
+});
+
+test("every sign that opens has room for its entries, on each width", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const face = await open(page, "signs");
+  for (const width of [320, 390, 699, 700, 999, 1000, 1280, 1920, 2560]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(async () => expect((await face.locator(".signs").boundingBox())!.width).toBeLessThanOrEqual(width)).toPass();
+    const short = await face.locator(".signs").evaluate(async (sheet) => {
+      const out: string[] = [];
+      for (const b of sheet.querySelectorAll("button")) {
+        if (b.getAttribute("aria-expanded") === "false") b.click();
+        await new Promise((r) => requestAnimationFrame(r));
+        const box = b.parentElement!.getBoundingClientRect();
+        for (const other of sheet.querySelectorAll("button")) if (other.offsetHeight < 36 || other.offsetWidth < 26) out.push(`${other.ariaLabel} beside ${b.ariaLabel}: ${other.offsetWidth} × ${other.offsetHeight}`);
+        for (const a of b.parentElement!.querySelectorAll("a")) {
+          const r = a.getBoundingClientRect();
+          if (r.top < box.top || r.bottom > box.bottom || r.right > box.right + 1) out.push(`${b.ariaLabel}: ${a.textContent}`);
+        }
+        if (!b.parentElement!.querySelector("a")) out.push(`${b.ariaLabel}: nothing`);
+      }
+      return out;
+    });
+    expect(short, String(width)).toEqual([]);
+  }
+});
+
+test("on a phone two quick taps leave a sign open and in sight, and leaving by an entry trips nothing", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true, timezoneId: "Europe/Rome", reducedMotion: "reduce" });
+  const page = await context.newPage();
+  const errors: string[] = [];
+  // Not of this face: the folding cards of the page of the day, as in the first test.
+  page.on("pageerror", (e) => e.message.includes("reading 'getBoundingClientRect'") || errors.push(e.message));
+  const face = await open(page, "signs");
+  const norm = face.getByRole("button", { name: "norm", exact: true });
+  await norm.evaluate((e) => e.scrollIntoView({ block: "center" }));
+  const at = (await norm.boundingBox())!;
+  const [x, y] = [at.x + at.width / 2, at.y + at.height / 2];
+  await page.touchscreen.tap(x, y);
+  await page.touchscreen.tap(x, y);
+  await expect(norm).toHaveAttribute("aria-expanded", "true");
+  await expect(page).toHaveURL(/\/$/);
+  await expect(async () => {
+    const box = (await norm.locator("..").boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(64);
+    expect(box.y + box.height).toBeLessThanOrEqual(664);
+  }).toPass();
+  // The open row above closes, and the sign that was pressed would leave at the top.
+  await face.getByRole("button", { name: "infinity", exact: true }).tap();
+  const last = face.getByRole("button", { name: "vee", exact: true });
+  await last.evaluate((e) => scrollBy(0, e.getBoundingClientRect().top - 100));
+  await last.tap();
+  await expect(async () => expect((await last.boundingBox())!.y).toBeGreaterThanOrEqual(64)).toPass();
+  await last.tap();
+  await norm.tap();
+  await norm.locator("..").getByRole("link").first().click();
+  await expect(page).toHaveURL(/\/atom\//);
+  await page.waitForTimeout(300);
+  expect(errors).toEqual([]);
+  await context.close();
+});
+
+test("where the library has no signs, the page is whole", async ({ page }) => {
+  await page.route("**/faces/signs.json", (r) => r.fulfill({ json: [] }));
+  await page.clock.setSystemTime(new Date(`${plus(FIRST_FACE, FACE_PLAN.indexOf("signs"))}T12:00:00+01:00`));
+  const answer = page.waitForResponse("**/faces/signs.json");
+  await page.goto("/");
+  await page.locator(".face").scrollIntoViewIfNeeded();
+  await answer;
+  await expect(page.locator(".face footer").getByRole("link", { name: "Reference" })).toBeVisible();
+  await expect(page.locator(".signs")).toHaveCount(0);
 });

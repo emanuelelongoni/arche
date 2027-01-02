@@ -56,3 +56,11 @@ export interface Hinge {
   words: string[];
   titles: [id: string, title: string][];
 }
+/** A sign of mathematics, the font of KaTeX that has it, how it is said, how many entries use it, and some of them. */
+export interface Sign {
+  sign: string;
+  font: "Main" | "Math" | "AMS" | "Size1" | "Size2";
+  name: string;
+  many: number;
+  of: [id: string, title: string][];
+}

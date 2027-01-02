@@ -9,11 +9,12 @@ const search = (p: Page) => p.getByRole("link", { name: "Find anything" });
 
 async function end(page: Page) {
   await expect(bar(page)).toBeAttached();
-  await page.evaluate(async () => {
-    await document.fonts.ready;
-    scrollTo(0, document.documentElement.scrollHeight);
-  });
-  await expect(bar(page)).toBeInViewport({ ratio: 0.99 });
+  await page.evaluate(() => document.fonts.ready);
+  // The end of a long text moves on while one scrolls: see reading-path.spec.ts.
+  await expect(async () => {
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await expect(bar(page)).toBeInViewport({ ratio: 0.99, timeout: 500 });
+  }).toPass({ timeout: 10_000 });
 }
 
 async function start(page: Page, subject: string) {

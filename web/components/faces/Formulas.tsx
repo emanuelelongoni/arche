@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { Formula } from "../../lib/faces/data";
 import { onWidth, useData } from "./parts";
 import "./formulas.css";
@@ -32,7 +32,8 @@ export default function Formulas() {
   const box = useRef<HTMLDivElement>(null);
   const probe = useRef<HTMLDivElement>(null);
   const [rows, setAll] = useState<Row[]>([]);
-  useEffect(() => {
+  // A layout effect, since only its clean-up comes before the elements leave the page.
+  useLayoutEffect(() => {
     if (!all) return;
     let here = true;
     const set = () => {

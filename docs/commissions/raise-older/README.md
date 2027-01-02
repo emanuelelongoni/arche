@@ -77,6 +77,7 @@ A lane changes only what belongs to its own readings: the text and its folder in
 - **A tool folder of another lane** may be used and not changed. If you need it otherwise, build your own in your folder. This concerns above all `grp-foundations`, `grp-cosets`, `grp-permutations`, `geo-affine`, `lin-det`, `ring-quotient` and `nt-division`.
 - **Shared folders and files** (`lin-shared`, `grp-shared`, `ring-shared`, `fld-shared`, `alg-shared`, `ana-plane`, `kit.tsx`, `numbers.ts`, `hands.css`): only add, never change what is there, and keep the addition in a commit of its own.
 - **Programs that draw figures** (`tools/reading_figures_*.py`) serve several readings. Write a new one, `tools/reading_figures_raise_<lane>.py`, and leave the old ones alone.
+- **Figures can be shown elsewhere.** Before you delete or rename one, search for its name and for the ID of the reading in `library/pages/`.
 - **Drills that [the placement](../../../library/placement/README.md) names** keep their ID and their meaning.
 - **Words and signs** stay as the reading and its neighbours have them. If a better one is needed, note it in the pull request: a lane does not see what the others choose.
 
@@ -101,4 +102,4 @@ Six open pull requests hold 55 raised readings that are not merged, and written 
 - It writes no new readings and edits no atoms. Faults in an atom go into the pull request under "Noticed, not changed".
 - It leaves alone every reading outside its list, above all those with an open pull request "January …" or one under an umbrella pull request for a subject. Another reader is at work there.
 - It writes no Lean certificates. A new claim is entered in `mathematics.yaml` with `status: open`.
-- New tests go into files named after the lane, `hands-raise-<lane>`.
+- New tests go into files named after the lane, `hands-raise-<lane>`. If a raised page changes a tool whose test stands in a file with others, take that one test out of the shared file, in a commit of its own, and write it anew in the lane's file. Touch no other test there.

@@ -1,6 +1,6 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: Smaller numbers, the same question
-  ask: 'Two numbers are too large to see what can be reached from them. By which pair may one replace them, and why is nothing gained or lost?'
+  ask: 'Two positive numbers are too large to see what can be reached from them. By which pair may one replace them, and why is nothing gained or lost?'
   say: 'Take the smaller number $b > 0$ away from the larger one $a \ge 0$ as often as it fits, $a = qb + r$. The pair $b, r$ reaches the same
     numbers as $a, b$: a step of $r$ is a step of $a$ and $q$ steps of $b$ back, and a step of $a$ is $q$ steps of $b$ and one of $r$.'
 - part: The last square
@@ -9,13 +9,13 @@
     is reached, so $d = ax + by$ with integers $x$ and $y$, and every common divisor of $a$ and $b$ divides $d$. So $d$ is the greatest common divisor, and also the least positive number that is reached.'
 - part: Keeping the books
   ask: 'Why is it worth while to keep the last line, the one that reaches $0$?'
-  say: 'It is a way back to $0$, and if $a$ and $b$ are at least $1$, none is shorter except not to move at all. One can add it to any solution of $ax + by = c$ and gets another solution. The line before it shows how $\gcd(a, b)$
+  say: 'It is a way back to $0$. One can add it to any solution of $ax + by = c$ and gets another solution. The line before it shows how $\gcd(a, b)$
     is reached. Whoever also checks that this number divides $a$ and $b$ has proved that it is the greatest common divisor.'
 - part: One way, and all the others
-  ask: 'Somebody has one solution of $ax + by = c$ in integers. How do they get all of them, and what do they need for the proof?'
-  say: 'Add all the ways back to $0$. For $a, b \ne 0$ and $d = \gcd(a, b)$ these are the multiples of $\left(\frac bd, -\frac ad\right)$. That
-    there are no others needs Euclid''s lemma: if $c$ divides $ab$ and is coprime to $a$, it divides $b$.'
+  ask: 'Let $a$ and $b$ be integers other than $0$. Somebody has one solution of $ax + by = c$ in integers. How do they get all of them, and what do they need for the proof?'
+  say: 'Add all the ways back to $0$. With $d = \gcd(a, b)$ these are the multiples of $\left(\frac bd, -\frac ad\right)$. That
+    there are no others needs Euclid''s lemma: if $m$ divides $rs$ and is coprime to $r$, it divides $s$.'
 - part: Without change
-  ask: 'There are infinitely many ways to reach $n$ with integers. Why is it enough to look at one of them, if one wants to know whether $n$ can be paid without change? And where does the mirror come from?'
-  say: 'Let the coins have coprime values $a, b \ge 1$. Exchange $b$ coins of $a$ for $a$ coins of $b$ until $0 \le x < b$. There is exactly one such way, and it has the most coins of $b$ among
+  ask: 'Two coins have coprime values. There are infinitely many ways to reach an integer $n$ with integers $x$ and $y$. Why is it enough to look at one of them, if one wants to know whether $n$ can be paid without change? And where does the mirror come from?'
+  say: 'Let the coins have coprime values $a, b \ge 1$. Exchange $b$ coins of $a$ for $a$ coins of $b$, or the other way round, until $0 \le x < b$. There is exactly one such way, and it has the most coins of $b$ among
     the ways with $x \ge 0$. So $n$ can be paid exactly if its $y$ is not negative. The half turn $(x, y) \mapsto (b - 1 - x, -1 - y)$ exchanges the two cases. So of $n$ and $ab - a - b - n$ exactly one can be paid.'

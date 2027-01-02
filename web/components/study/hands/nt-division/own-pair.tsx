@@ -8,7 +8,7 @@ import { books, euclid, gcd } from "./whole";
 import "./division.css";
 
 /** The reader's two numbers, what they want to reach, and how often the way back to 0 is added. */
-const own = kept({ a: 45, b: 33, c: 78, k: 0 });
+const own = kept({ a: 45, b: 33, c: 78, k: 0, laid: false });
 const GIVEN = [
   { name: "45 and 33", a: 45, b: 33 },
   { name: "coprime", a: 34, b: 21 },
@@ -17,9 +17,9 @@ const GIVEN = [
 ];
 const [A, B, S] = [60, 40, 9];
 
-/** Two numbers of the reader's own: the divisions and the last square (`steps`), and the books, from which the reader goes through all the ways to a number (`books`). */
+/** Two numbers of the reader's own: the divisions and the last square (`steps`), and the books, from which the reader goes through the ways to a number (`books`). */
 export default function OwnPair({ show = "steps" }: { show?: "steps" | "books" }) {
-  const { a, b, c, k } = own.use();
+  const { a, b, c, k, laid } = own.use();
   const svg = useRef<SVGSVGElement>(null);
   const d = gcd(a, b);
   const put = (x: number, y: number) => own.set({ a: clamp(Math.round(x), 1, A), b: clamp(Math.round(y), 0, B), k: 0 });
@@ -30,7 +30,7 @@ export default function OwnPair({ show = "steps" }: { show?: "steps" | "books" }
     const lines = books(a, b);
     // The marked line of the books, as often as it takes to reach c, and then k times the way back to 0.
     const line = lines[lines.length - 2];
-    const back = { x: b / d, y: -a / d };
+    const back = lines[lines.length - 1];
     const s = b && c % d === 0 ? { x: (line.x * c) / d + k * back.x, y: (line.y * c) / d + k * back.y } : null;
     return (
       <>
@@ -57,7 +57,7 @@ export default function OwnPair({ show = "steps" }: { show?: "steps" | "books" }
             {!b ? (
               <>
                 <p className="big">{c % a ? `${signed(c)} cannot be reached.` : `${signed(c)} is reached.`}</p>
-                <p>With 0 as the second number there is nothing to divide by. Steps of length 0 lead nowhere, so only the multiples of {a} are reached. And y may be any integer.</p>
+                <p>With 0 as the second number there is nothing to divide by. Steps of length 0 lead nowhere, so only the multiples of {a} are reached.{c % a ? "" : " Then y may be any integer."}</p>
               </>
             ) : s ? (
               <>
@@ -65,7 +65,7 @@ export default function OwnPair({ show = "steps" }: { show?: "steps" | "books" }
                   {signed(c)} = {sum(s.x, a, s.y, b)}.
                 </p>
                 <p>
-                  The marked line reaches {d}, so take it {c === d ? "once" : `${signed(c / d)} times`}. Then add the way back ({signed(back.x)}, {signed(back.y)}) <Scrub value={k} min={-160} max={160} px={6} label="How often the way back is added" on={(v) => own.set({ k: v })} /> {k === 1 ? "time" : "times"}.
+                  The marked line reaches {d}, so take it {c === d ? "once" : `${signed(c / d)} times`}. Then add the way back ({signed(back.x)}, {signed(back.y)}) <Scrub value={k} min={-320} max={320} px={6} label="How often the way back is added" on={(v) => own.set({ k: v })} /> {k === 1 ? "time" : "times"}.
                 </p>
                 <p>{s.x >= 0 && s.y >= 0 ? "Neither number is negative: no change is needed." : s.x < 0 && s.y < 0 ? "Both numbers are negative." : "One number is negative: in this way change is needed."}</p>
               </>
@@ -83,6 +83,8 @@ export default function OwnPair({ show = "steps" }: { show?: "steps" | "books" }
     );
   }
   const steps = euclid(a, b);
+  const room = laid && d > 1 ? ` Along the sides of the rectangle there is room for exactly ${a / d} and ${b / d} of them.` : "";
+  const last = `The last squares have the side ${d}.${room}`;
   return (
     <>
       <p>Pull the corner of the rectangle. Its sides are your two numbers.</p>
@@ -109,13 +111,18 @@ export default function OwnPair({ show = "steps" }: { show?: "steps" | "books" }
             {!b
               ? "One number is 0 already, and there is nothing to divide."
               : a < b
-                ? `The first division only exchanges the two numbers. The last squares have the side ${d}. Along the sides of the rectangle there is room for exactly ${a / d} and ${b / d} of them.`
+                ? `The first division only exchanges the two numbers. ${last}`
                 : steps.length === 1
-                  ? `${b} fits into ${a} exactly ${count(steps[0].q, "time")}, so one division is enough.`
+                  ? `${b} fits into ${a} exactly ${count(steps[0].q, "time")}, so one division is enough.${room}`
                   : d === 1
                     ? "The last squares have the side 1."
-                    : `The last squares have the side ${d}. Along the sides of the rectangle there is room for exactly ${a / d} and ${b / d} of them.`}
+                    : last}
           </p>
+          {b > 0 && d > 1 && (
+            <button type="button" className="drill__link" aria-pressed={laid} onClick={() => own.set({ laid: !laid })}>
+              {laid ? "Hide the count" : "Lay the last square along both sides"}
+            </button>
+          )}
         </div>
       </div>
     </>

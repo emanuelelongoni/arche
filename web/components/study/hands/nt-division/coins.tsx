@@ -38,7 +38,7 @@ export default function Coins() {
             ? `From 0 to ${top} there are ${count(last + 1, "amount")}, and ${gaps.length === 1 ? "1 of them is" : `${gaps.length} of them are`} pale. Everything above ${top} can be paid.`
             : gaps.length
               ? `The row shows the beginning only. However far you go on, pale amounts come again and again.`
-              : "With a coin of 1 nothing is missing, and there is no row to turn round."}
+              : "With a coin of 1 nothing is missing. So there is no last pale amount at which the row could end, and it cannot be turned round."}
         </p>
       </div>
       <div className="hands__acts">

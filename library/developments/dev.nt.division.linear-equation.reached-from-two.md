@@ -31,7 +31,7 @@ A list would be long. So look at smaller coins first.
 ::live nt-division/coins
 
 :::pause
-Take several pairs of coins, and turn the row round each time. What do you notice? And for which coins is there no last amount?
+Take several pairs of coins, and turn the row round where this is possible. What do you notice? And for which coins is there no last amount?
 +++
 Below each amount that cannot be paid stands one that can, and below each amount that can be paid stands one that cannot. So exactly half of the row is missing. There is no last amount if the two values have a common divisor greater than $1$, because then only its multiples can be paid. And with a coin of $1$ there is none, because nothing is missing.
 :::
@@ -40,13 +40,13 @@ Coins of $4$ and $6$ pay only even amounts, so there is no last one. But if the 
 
 Why? Nothing in the missing numbers $1, 2, 4, 7$ looks like a mirror image. And a few small coins prove nothing about $97$ and $101$.
 
-To say that $7$ cannot be paid is to speak of all ways to pay at once. We can survey them better if we first [allow change][^easier]. With coins of $3$ and $5$ one can then pay $1$: give two threes, and get a five back. And whoever can pay $1$ can pay everything.
+To say that $7$ cannot be paid is to speak of all ways to pay at once. We can survey them better if we first [allow change][^easier]. With coins of $3$ and $5$ one can then pay $1$: give two threes, and get a five back. And whoever can pay $1$ can pay everything. Can one reach $1$ from $97$ and $101$ too? And what can one reach from two numbers, if not everything?
 
 [^easier]: *Take a condition away.* If a question is too hard, drop one of the things it asks for. Answer what is left, and then put the condition back.
 
 ## Smaller numbers, the same question
 
-We say that a number is *reached* from $a$ and $b$ if it is $ax + by$ with integers $x$ and $y$, which may be negative. One starts at $0$ and takes steps of length $a$ and of length $b$, forwards or backwards.
+We say that a number is *reached* from $a$ and $b$ if it is $ax + by$ with integers $x$ and $y$, which may be negative. One starts at $0$ and takes steps of $a$ and steps of $b$, forwards or backwards.
 
 What can be reached from $1071$ and $462$? The numbers are too large to see anything. But $462$ fits twice into $1071$, and $1071 - 2 \cdot 462 = 147$. So $147$ is reached.
 
@@ -113,7 +113,15 @@ Changing the sign of $a$ or of $b$, or exchanging the two, changes neither what 
 
 Nobody had to factorise anything. We found what $1071$ and $462$ have in common without knowing a single prime factor of either.
 
-The result can also be checked without doing the divisions again. If a positive number $t$ divides $a$ and $b$, and is reached from them, then it is the greatest common divisor, however it was found. So an answer that took many steps can be checked in two. For $21$ the first check is $1071 = 51 \cdot 21$ and $462 = 22 \cdot 21$. For the second we need the steps that reach $21$.
+The result can also be checked without doing the divisions again.
+
+:::pause yes
+Somebody hands you a positive number $t$ and does not say how it was found. You check that $t$ divides $a$ and $b$, and that $t = ax + by$ for certain integers $x$ and $y$. Is this enough to know that $t$ is the greatest common divisor?
++++
+Every common divisor of $a$ and $b$ divides $ax + by$, which is $t$. So none is greater than $t$, and $t$ is one itself.
+:::
+
+A positive number that divides both and is reached from both is their greatest common divisor, however it was found. So an answer that took many steps can be checked in two. For $21$ the first check is $1071 = 51 \cdot 21$ and $462 = 22 \cdot 21$. For the second we need the steps that reach $21$.
 
 ## Keeping the books
 
@@ -161,7 +169,7 @@ Let $c$, $a$ and $b$ be integers, with $c$ and $a$ coprime. If $c$ divides $ab$,
 
 $$b = c(xb) + (ab)y .$$
 
-Both terms on the right are multiples of $c$, so $b$ is one too. The same line also helps to prove that [a number cannot be factored into primes in two ways](/read/dev.nt.division.exponents.one-factorisation).
+Both terms on the right are multiples of $c$, so $b$ is one too. The same line also helps to prove that [a number cannot be factored into primes in two ways](/read/dev.nt.division.exponents.one-factorisation), apart from the order of the factors.
 
 So from $3u + 5v = 0$ it follows that $u = 5k$ for some integer $k$, and then $v = -3k$. The ways back are the multiples of $(5, -3)$. With $6$ and $10$ in place of $3$ and $5$ they are the same, for one can divide $6u + 10v = 0$ by $2$. This is all that happens in general.
 
@@ -175,7 +183,7 @@ $$\Bigl( x_0 + k\,\frac{b}{d}, \ \ y_0 - k\,\frac{a}{d} \Bigr)$$
 with an integer $k$, and each comes from exactly one $k$.
 :::
 
-The shortest way back, if one moves at all, is $\bigl(\frac bd, -\frac ad\bigr)$ or its opposite, and in the books of $1071$ and $462$ it was the last line: $22 = \frac{462}{21}$ and $51 = \frac{1071}{21}$. In the plane [the solutions lie on a line, equally spaced][^lines]. Equations for which one wants only solutions in integers are called *Diophantine*, and this is the linear one with two unknowns.
+The shortest way back, if one moves at all, is $\bigl(\frac bd, -\frac ad\bigr)$ or its opposite, and in the books of $1071$ and $462$ it was the last line: $22 = \frac{462}{21}$ and $51 = \frac{1071}{21}$. In the plane [the solutions lie on a line, equally spaced][^lines]. Equations between polynomials with integer coefficients, for which one wants only solutions in integers, are called *Diophantine*. This is the linear one with two unknowns.
 
 [^lines]: ![lines]
   The points $(x, y)$ with integer coordinates. The light ones on the line through $0$ solve $3x + 5y = 0$, the dark ones $3x + 5y = 8$. The arrow is the shift by $(5, -3)$. In the shaded part no coordinate is negative.
@@ -198,11 +206,11 @@ The midpoint is $(\tfrac72, -\tfrac12)$. It lies on the line, but not on the gri
 
 Now back to the coins, and to the condition that we dropped: $x$ and $y$ must not be negative. We know all the ways in integers. Is there one among them without a negative number?
 
-Take your two numbers again. Look for a positive number that is reached, but only with change. How can you be sure that you have seen every way that could help?
+Take two numbers again, so that neither divides the other. Look for a positive number that is reached, but only with change. How can you be sure that you have seen every way that could help?
 
 ::live nt-division/own-pair show=books
 
-There are infinitely many ways to a number, and unless it is $0$, none of them was special. But now that nothing may be negative, a single one decides. Take coins of $3$ and $5$. Somebody pays $23$ with six threes and one five. They can exchange five of the threes for three fives, and pay with one three and four fives. Such an exchange does not change the amount: $x$ falls by $5$, and $y$ rises by $3$. Begin with any way in which $x$ is not negative. There is one, since the opposite exchange makes $x$ larger. Then exchange as long as $x$ does not become negative. In the end $x$ is one of $0, 1, 2, 3, 4$. All ways differ by such exchanges, so wherever one begins, one ends at the same way. It is the one with the fewest threes, and so with the most fives. *If even here the number of fives is negative, nobody can pay the amount.* And if it is not negative, we have just paid.
+If a number is reached, there are infinitely many ways to it, and unless it is $0$, none of them was special. But now that nothing may be negative, a single one decides. Take coins of $3$ and $5$. Somebody pays $23$ with six threes and one five. They can exchange five of the threes for three fives, and pay with one three and four fives. Such an exchange does not change the amount: $x$ falls by $5$, and $y$ rises by $3$. Begin with any way in which $x$ is not negative. There is one, since the opposite exchange makes $x$ larger. Then exchange as long as $x$ does not become negative. In the end $x$ is one of $0, 1, 2, 3, 4$. All ways differ by such exchanges, so wherever one begins, one ends at the same way. It is the one with the fewest threes, and so with the most fives. *If even here the number of fives is negative, nobody can pay the amount.* And if it is not negative, we have just paid.
 
 So we need only look at $x$ from $0$ to $4$. Write the numbers $3x + 5y$ into [a table][^table]. The integer $y$ may be anything.
 
@@ -241,7 +249,7 @@ $$\frac{(a - 1)(b - 1)}{2}$$
 cannot be paid.
 :::
 
-For $97$ and $101$ the sum of two partners is $9797 - 198 = 9599$. So this is the largest amount that cannot be paid. The $9600$ amounts from $0$ to $9599$ form $4800$ pairs, and $4800$ amounts cannot be paid. We have counted them without a list.
+The numbers $97$ and $101$ are coprime: the divisions $101 = 1 \cdot 97 + 4$ and $97 = 24 \cdot 4 + 1$ lead to $1$. The sum of two partners is $9797 - 198 = 9599$. So this is the largest amount that cannot be paid. The $9600$ amounts from $0$ to $9599$ form $4800$ pairs, and $4800$ amounts cannot be paid. We have counted them without a list.
 
 :::recall guess
 How did you come to your guess? The last amount is nearly the product of the two values, $9797$, and far from their sum. The count is about half of that.
@@ -257,7 +265,7 @@ No. The number $63$ lies between $0$ and $100$, so this is the way with the fewe
 
 ### A third kind of coin
 
-Add a coin of $7$ to those of $3$ and $5$. Now only $1$, $2$ and $4$ are missing. In the row from $0$ to $4$ two amounts can be paid and three cannot, so the mirror is gone. If two friends divide a bill of $4$ into $2$ and $2$, neither of them can pay. With coins of $4$, $6$ and $7$ the mirror is there again: $1, 2, 3, 5, 9$ are missing, and their partners $8, 7, 6, 4, 0$ can be paid. So with three kinds it may be there or not.
+Add a coin of $7$ to those of $3$ and $5$. Now only $1$, $2$ and $4$ are missing, for one can pay $5$, $6$ and $7$, and then add threes. In the row from $0$ to $4$ two amounts can be paid and three cannot, so the mirror is gone. If two friends divide a bill of $4$ into $2$ and $2$, neither of them can pay. With coins of $4$, $6$ and $7$ the mirror is there again: $1, 2, 3, 5, 9$ are missing, and their partners $8, 7, 6, 4, 0$ can be paid. Nothing else is missing, for one can pay $10$, $11$, $12$ and $13$, and then add fours. So with three kinds it may be there or not.
 
 :::pause
 With $3$, $5$ and $7$ more than half of the row is missing. Are there coins, of any number of kinds, with which there is a last amount that cannot be paid, but fewer than half of the amounts from $0$ to this one are missing? Find some, or a reason why there are none.
@@ -312,15 +320,15 @@ $$1 = 97 - 24 \cdot (101 - 97) = 25 \cdot 97 - 24 \cdot 101 .$$
 
 Here $25$ coins of $97$ are given and $24$ coins of $101$ are returned, $49$ coins in all.
 
-Now all the others. The numbers $97$ and $101$ are coprime, so the solutions of $97x + 101y = 1$ are $(25 + 101k, \ -24 - 97k)$. For $k \ge 1$ the first number is at least $126$. For $k \le -1$ it is at most $-76$. So each other way needs more than $49$ coins of the first kind alone.
+Now all the others. The numbers $97$ and $101$ are coprime, so the solutions of $97x + 101y = 1$ are $(25 + 101k, \ -24 - 97k)$. For $k \ge 1$ the first number is at least $126$. For $k \le -1$ it is at most $-76$. So for each other solution more than $49$ coins of $97$ alone change hands.
 
-To give a coin and get the same coin back only adds to the count. So the least number is $49$.
+Whoever gives coins of one value and gets coins of the same value back only adds to the count. So the least number is $49$.
 :::
 
 :::write twelve-notes proof | Twelve notes
 On a piano the names of the notes repeat after $12$ keys, black ones included. Imagine a keyboard without end, on which each key has one name. Start at some note and go up by $7$ keys, again and again. Show that you meet all twelve names before the first one returns. If you go up by $4$ keys each time, you meet only three. Now let there be $n$ names in place of $12$, and steps of $k$ keys, with $n, k \ge 1$. How many names do you meet, and after how many steps does the first one return?
 +++
-After $x$ steps the first name is back exactly when $kx = ny$ for some integer $y$. These are the ways back to $0$ from $k$ and $n$, and we know them all.
+After $x$ steps the first name is back exactly when $kx = ny$ for some integer $y$. Then $(x, -y)$ is a way back to $0$ from $k$ and $n$, and we know all of these.
 
 Let $d = \gcd(n, k)$. In the ways back to $0$, $x$ is a multiple of $\frac nd$, and every multiple occurs. So the first name returns after $\frac nd$ steps, and not before.
 
@@ -353,7 +361,7 @@ Let $m$ be the largest amount that cannot be paid.
 
 *What is impossible.* There are $100$ different whole amounts from $1$ to $m$ that cannot be paid, so $m \ge 100$. And if $n$ can be paid, $m - n$ cannot. So of the $m + 1$ amounts from $0$ to $m$ at least half cannot be paid. This gives $m + 1 \le 200$, and $m \le 199$.
 
-*What is possible.* Two kinds of coins are not enough. They leave $\frac{(a - 1)(b - 1)}{2} = 100$ amounts, and then the last one is $ab - a - b = (a - 1)(b - 1) - 1$, which is always $199$. So allow many kinds, and choose first which amounts shall be missing. Let $m$ be any number from $100$ to $199$. Besides $m$, the numbers from $1$ to $99$ shall be missing. Take as coins all values from $100$ to $2m + 1$ except $m$.
+*What is possible.* Two kinds of coins give only one of these numbers. They leave $\frac{(a - 1)(b - 1)}{2} = 100$ amounts, and then the last one is $ab - a - b = (a - 1)(b - 1) - 1$, which is always $199$. So allow many kinds, and choose first which amounts shall be missing. Let $m$ be any number from $100$ to $199$. Besides $m$, the numbers from $1$ to $99$ shall be missing. Take as coins all values from $100$ to $2m + 1$ except $m$.
 
 - No amount from $1$ to $99$ can be paid, because each coin is worth at least $100$.
 - The amount $m$ cannot be paid. There is no coin of this value, and two coins are worth at least $200$.
@@ -365,7 +373,7 @@ So exactly $100$ amounts are missing, and $m$ is the last of them. All numbers f
 :::write one-floor-up proof | Two very long numbers
 The number $2^{1000} - 1$ has $302$ digits, and $2^{360} - 1$ has $109$. Find their greatest common divisor, and prove that your answer is right.
 +++
-*How one may come to it.* To look for prime factors is hopeless, and a division with remainder in decimal digits takes long and shows no pattern. So try small exponents: $2^6 - 1 = 63$ and $2^4 - 1 = 15$ have the greatest common divisor $3 = 2^2 - 1$, and $2^6 - 1 = 63$ and $2^3 - 1 = 7$ have $7 = 2^3 - 1$. It looks as if the same thing happened one floor higher, in the exponents. Then a division of the exponents must also be a division of the numbers.
+*How one may come to it.* A few common prime factors are found soon, such as $3$, but nobody tells us when we have them all. And a division with remainder takes long in decimal digits, and one does not see what the remainder is. So try small exponents: $2^6 - 1 = 63$ and $2^4 - 1 = 15$ have the greatest common divisor $3 = 2^2 - 1$, and $2^6 - 1 = 63$ and $2^3 - 1 = 7$ have $7 = 2^3 - 1$. It looks as if the same thing happened one floor higher, in the exponents. Then a division of the exponents must also be a division of the numbers.
 
 *The step.* Let $m, n \ge 1$ and $m = qn + r$ with $0 \le r < n$. Then
 

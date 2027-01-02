@@ -184,8 +184,8 @@ piles:
     question: Stamps of value $6$ and of value $10$ are to give exact amounts. Odd amounts are impossible. Among the *even*
       amounts from $0$ on,
     rows:
-    - which is the largest that cannot be reached?
-    - how many cannot be reached?
+    - which is the largest that cannot be made?
+    - how many cannot be made?
     answer:
     - 14
     - 4
@@ -195,8 +195,8 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/ReachedFromTwo.lean
       declaration: Arche.Drills.Items.ReachedFromTwo.common_divisor
-      scope: With stamps of 6 and 10 no odd amount can be reached, and the even amounts from 0 on that cannot be reached
-        are exactly 2, 4, 8, 14, so the largest is 14 and there are four. An amount 2n can be reached with 6 and 10 if and
+      scope: With stamps of 6 and 10 no odd amount can be made, and the even amounts from 0 on that cannot be made
+        are exactly 2, 4, 8, 14, so the largest is 14 and there are four. An amount 2n can be made with 6 and 10 if and
         only if n can be paid with 3 and 5, where exactly 1, 2, 4, 7 cannot be paid.
   - id: dev.nt.division.linear-equation.reached-from-two/third-coin
     marks: {purpose: symmetry-of-the-gaps, capability: explain, about: [nt.division.coins], needs: [], world: integers,
@@ -206,9 +206,9 @@ piles:
       $1$ and $-1$. Not all whole amounts can be paid. Is it always so that exactly half of the amounts from $0$ to the
       largest one that cannot be paid are impossible?
     answer: false
-    explanation: Take $3$, $4$ and $5$. Only $1$ and $2$ cannot be paid, and of the three amounts $0, 1, 2$ this is more
+    explanation: Take $3$, $4$ and $5$. Only $1$ and $2$ cannot be paid, since one can add threes to $3$, $4$ and $5$, and of the three amounts $0, 1, 2$ this is more
       than half. With three kinds of coins one half is still possible, as for $4$, $5$ and $6$, where $1, 2, 3, 7$ are missing
-      up to $7$. But for two kinds with coprime values larger than $1$ it is certain.
+      up to $7$, and nothing after it, since one can add fours to $8$, $9$, $10$ and $11$. But for two kinds with coprime values larger than $1$ it is certain.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/ReachedFromTwo.lean

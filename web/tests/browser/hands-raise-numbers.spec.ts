@@ -17,6 +17,8 @@ test("two numbers of one's own: the row of amounts turned round, the last square
   await expect(coins).toContainText("There is no last pale amount.");
   await press(coins, "a coin of 1");
   await expect(coins).toContainText("Every amount can be paid.");
+  await expect(steps).not.toContainText("there is room for");
+  await press(steps, "Lay the last square along both sides");
   await expect(steps).toContainText("there is room for exactly 15 and 11 of them.");
   await key(steps, "The corner of the rectangle", "ArrowRight");
   await expect(steps).toContainText("46 = 1 · 33 + 13");
@@ -24,7 +26,7 @@ test("two numbers of one's own: the row of amounts turned round, the last square
   await expect(books).toContainText("times 46");
   await press(books, "45 and 33");
   await expect(books).toContainText("78 = 78 · 45 − 104 · 33.");
-  for (let i = 0; i < 7; i++) await key(books, "How often the way back is added", "ArrowLeft");
+  for (let i = 0; i < 7; i++) await key(books, "How often the way back is added", "ArrowRight");
   await expect(books).toContainText("78 = 1 · 45 + 1 · 33.");
   await expect(books).toContainText("no change is needed");
   await press(books, "one is 0");

@@ -2,18 +2,17 @@ id: grp.homs.extension-closed-class.proof-quotient-of-semidirect-product.compari
 kind: comparison
 cluster: homomorphisms
 status: draft
-body: '**Comparing the two proofs.** Each uses all three conditions; Proof A uses each once, while Proof
-  B uses (i) three times, for $\hat N$, for $P/\hat N$ and for $HN$. Proof A applies condition (ii) to
+body: '**Comparing the two proofs.** Each uses all three conditions; the extension proof uses each once, while the quotient proof uses (i) three times, for $\hat N$, for $P/\hat N$ and for $HN$. The extension proof applies condition (ii) to
   $H$ and condition (iii) to $HN$ itself, and needs the second isomorphism theorem to see $HN/N$ as a
-  quotient of $H$. Proof B applies (iii) to the bigger group $N \rtimes H$ and (ii) to it, and needs only
-  the first isomorphism theorem and the construction of a semidirect product. Proof B shows where $HN$
+  quotient of $H$. The quotient proof applies (iii) to the bigger group $N \rtimes H$ and (ii) to it, and needs only
+  the first isomorphism theorem and the construction of a semidirect product. The quotient proof shows where $HN$
   comes from: it is always a quotient of this semidirect product $P$, the extension of $N$ by $H$ in which
   the copies $\hat N$ of $N$ and $\hat H = \lbrace (e, h) : h \in H \rbrace$ of $H$ meet only in the identity.
   Since $\mu(n, h) = e$ exactly when $n = h^{-1}$, which forces $h \in H \cap N$, the kernel of $\mu$
   is $\lbrace (h^{-1}, h) : h \in H \cap N \rbrace$, a copy of $H \cap N$; dividing by it identifies the
   two copies of $H \cap N$ that $P$ contains, $(h, e)$ in $\hat N$ with $(e, h)$ in $\hat H$. Both proofs
   use the normality of $N$ in $G$ only through $hNh^{-1} = N$ for $h \in H$, so both prove the theorem
-  for a subgroup $N$ normalised by $H$ (for Proof A, by part 5 of the second isomorphism theorem).'
+  for a subgroup $N$ normalised by $H$ (for the extension proof, by part 5 of the second isomorphism theorem).'
 source:
   path: lessons/groups/homomorphisms/12-simple-groups.md
   first: 387
@@ -22,3 +21,22 @@ source_proof_group:
 - grp.homs.extension-closed-class.proof-second-isomorphism
 - grp.homs.extension-closed-class.proof-quotient-of-semidirect-product
 references: []
+requires:
+- atom: grp.homs.extension-closed-class.proof-second-isomorphism
+  capability: read
+  reason: The comparison describes this extension proof as using each of the three conditions once and applying the second isomorphism theorem to see $HN/N$ as a quotient of $H$.
+- atom: grp.homs.extension-closed-class.proof-quotient-of-semidirect-product
+  capability: read
+  reason: The comparison contrasts this proof, which builds the semidirect product $P$ and applies the first isomorphism theorem to identify $HN$ with $P/\ker\mu$.
+- atom: grp.homs.extension-closed-class
+  capability: state
+  reason: The comparison repeatedly refers to conditions (i), (ii) and (iii), so the exact statement of the closed-class theorem matters.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The extension proof needs the second isomorphism theorem to see $HN/N$ as a quotient of $H$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient proof uses the first isomorphism theorem to reach $HN$ from the semidirect product $P$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The quotient proof's group $P$ is the semidirect product of $N$ by $H$, and the comparison describes its copies of $N$ and $H$.

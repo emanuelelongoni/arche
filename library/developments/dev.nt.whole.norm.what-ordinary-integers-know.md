@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-norm-and-trace-tell" of the inquiry "whole-numbers" in docs/proposals/levels (lane numbers of docs/commissions/first-readings)
 checks: dev.nt.whole.norm.what-ordinary-integers-know/checks/
 mathematics: dev.nt.whole.norm.what-ordinary-integers-know/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: nt.whole.number-field, capability: apply}
   - {atom: nt.whole.minimal, capability: apply}
@@ -24,7 +26,7 @@ There is a rule. For $a + b\theta + c\theta^2$ with integers $a, b, c$ calculate
 
 $$a^3 + 2b^3 + 4c^3 - 6abc .$$
 
-For the first number it is $1 + 2 + 4 - 6 = 1$, and for the second $1 + 2 = 3$. This page is about where such an integer comes from, and what it knows.
+For the first number it is $1 + 2 + 4 - 6 = 1$, and for the second $1 + 2 = 3$. Where does such an integer come from, and what does it know?
 
 :::write guess line
 For $1 + \sqrt2$ one multiplies by $1 - \sqrt2$. What should one multiply $1 + \theta$ by, and how would you find it?
@@ -133,6 +135,8 @@ The norm helps with other divisions too. If $\alpha$ divides $\beta$, that is, i
 
 ::drills units
 
+::live nt-whole/moved-grid
+
 ## Where the others are
 
 At school one multiplies by $1 - \sqrt2$. What is this number? It is what becomes of $1 + \sqrt2$ if we exchange $\sqrt2$ with $-\sqrt2$. No equation with rational coefficients can tell the two apart. The cube root $\theta$ has two such partners. They are [the other complex roots][^three] of $X^3 - 2$, namely $\omega\theta$ and $\omega^2\theta$ with
@@ -183,6 +187,8 @@ Is this what you proposed for $1 + \theta$?
 :::
 
 ::drills images
+
+::live nt-whole/cube-root
 
 ## One integer with three faces
 

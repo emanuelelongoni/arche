@@ -144,3 +144,21 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: >-
+    The sentence on Cauchy in "One for all"
+  claim: >-
+    The partial sums of x + (x^2 - x) + (x^3 - x^2) + ... are x, x^2, x^3, ... Each is continuous for 0 <= x <= 1.
+    They converge at each such x, to 0 for x < 1 and to 1 for x = 1, and this limit is not continuous.
+  lean:
+    path: lean/Arche/Developments/AlwaysAwake/Claim10.lean
+    declaration: Arche.Developments.AlwaysAwake.Claim10.certificate
+    scope: >-
+      The whole claim, for real x. What Cauchy wrote, and that uniform convergence makes the sentence true, is
+      not covered.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

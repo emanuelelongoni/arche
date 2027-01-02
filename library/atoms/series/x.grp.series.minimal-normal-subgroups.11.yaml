@@ -20,3 +20,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The question turns on the definition of a minimal normal subgroup when it asserts $N \ne 1$ and when it invokes minimality to force $K = N$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The final assertion that $N$ is simple requires the definition that its only normal subgroups are $1$ and $N$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality has to be unfolded as the condition $g K g^{-1} = K$, which is exactly where the displayed inference goes wrong.

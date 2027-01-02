@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The problem asks about the component functions of a family $(G_i)_{i \in I}$, so the construction of the product of a family of groups is being used.
+- atom: grp.products.support
+  capability: read
+  reason: The requirement that the component functions have finite support is exactly what restricts which elements of the product are taken.
+- atom: grp.foundations.group
+  capability: read
+  reason: The task is to show that those finite-support component functions form a group under componentwise multiplication.

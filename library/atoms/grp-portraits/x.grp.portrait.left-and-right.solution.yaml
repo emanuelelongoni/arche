@@ -1,0 +1,44 @@
+id: x.grp.portrait.left-and-right.solution
+kind: solution
+cluster: grp-portraits
+status: draft
+title: All twenty-four names are possible
+gist: Every permutation of the names preserves the list, so the group knows the corners and does not know which
+  way round they are.
+body: |-
+  *Part (a)*
+
+  All twenty-four. For a permutation $\pi$ of the names and an even permutation $g$ the permutation $\pi g\pi^{-1}$ is even again.
+
+  *Part (b)*
+
+  All of them. By [[grp.zoo.a4-automorphisms]] every automorphism of $A_4$ is conjugation by an element of $S_4$, and this element is a relabelling by (a).
+
+  *Part (c)*
+
+  No. The transposition of the names $1$ and $2$ leaves the list unchanged and exchanges the two possibilities. So the list fits the tetrahedron and its mirror image equally well. The corners themselves are not lost, because every automorphism carries stabilisers of corners to stabilisers of corners. What is lost is the orientation. For the triangle the six motions already include the reflections, and every relabelling is one of the motions. So for the triangle there is nothing that the motions keep and a relabelling changes.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.portrait.left-and-right
+requires:
+- atom: grp.zoo.a4-automorphisms
+  capability: apply
+  reason: Every automorphism of $A_4$ is conjugation by an element of $S_4$.
+parts:
+- id: part-a
+  title: Part (a)
+- id: part-b
+  title: Part (b)
+- id: part-c
+  title: Part (c)
+lean:
+  path: lean/Arche/Lessons/Next/N11Portraits/LeftAndRight.lean
+  declaration: Arche.Lessons.Next.N11Portraits.LeftAndRight.solution
+  scope: Parts (a), (b) and (c), with the names 0, 1, 2, 3. For (b) the cited theorem that every automorphism of
+    A_4 is conjugation by an element of S_4 is proved in the file from the images of two generators. For (c) the
+    tetrahedron has integer coordinates, the sense of the first three corners is the sign of a determinant, and
+    it is shown that this sense is no function of the list, that corners go to corners, that even permutations keep
+    the sense, and that for S_3 whatever the motions keep every relabelling keeps. That the turns of the tetrahedron
+    give exactly the even permutations is taken from the problem and not proved.

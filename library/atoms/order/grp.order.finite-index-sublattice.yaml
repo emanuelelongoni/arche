@@ -21,6 +21,22 @@ references:
 - grp.order.false-normal-subgroup-of-same-index
 - grp.order.interval-and-down-set
 - grp.order.sublattice-and-homomorphism
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Statements 1, 2 and 4 are about the indices $[G:H]$, $[G:K]$ and $[G:H\cap K]$, so the definition of index is needed.
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: Statement 1 concludes that $\mathcal{F}$ is an up-set of $\operatorname{Sub}(G)$, so the definition of an up-set is needed.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The phrase 'sublattice of $\operatorname{Sub}(G)$' relies on the order on the subgroup lattice.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: Statement 3 says that $\mathcal{F}$ is a sublattice, which uses the condition for being closed under meet and join.
+- atom: grp.cosets.core
+  capability: read
+  reason: Statement 4 speaks of $\operatorname{core}_G(H)$ and its index, so the definition of the core is needed.
 relations:
 - relation: contrasts-with
   target: grp.order.false-finite-index-intersections

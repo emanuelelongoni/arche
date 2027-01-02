@@ -13,3 +13,10 @@ source:
 refutes: grp.classification.false-s3-times-c2-is-new
 references:
 - grp.classification.eg-s3-times-c2-is-d6
+requires:
+- atom: grp.classification.eg-s3-times-c2-is-d6
+  capability: apply
+  reason: The witness is the isomorphism $S_3 \times C_2 \cong D_6$ proved in this example.
+- atom: grp.classification.order-12-five-distinct
+  capability: apply
+  reason: To see that $D_6$ is not a new sixth group, the reader needs that it is already one of the five distinct groups of order twelve.

@@ -15,3 +15,13 @@ task:
   marking: judged
   form: compute
 references: []
+requires:
+- atom: grp.linear.sl2-over-the-integers
+  capability: read
+  reason: Part (a) asks for a matrix in $SL_2(\mathbb Z)$ whose reduction modulo $5$ is specified.
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: read
+  reason: Part (b) concerns $GL_2(\mathbb Z)$ and $GL_2(\mathbb Z/5)$.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: It defines the determinant of the $2\times2$ matrices over $\mathbb Z$ and $\mathbb Z/5$ whose conditions occur in both parts.

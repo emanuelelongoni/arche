@@ -9,7 +9,7 @@ body: |-
 
   *$k = 1$.* $m_1 = 1/q = b/a \le b$.
 
-  *From $k - 1$ to $k$, for $k \ge 2$.* Let $m$ be the least of the $m_i$. As in Proof A of [[grp.actions.unit-fraction-equation-finite]], $m \le k/q = kb/a \le kb$, and $kb \le (kb)^{2^{k-1}}$ because $kb \ge 1$. The other $k - 1$ entries satisfy
+  *From $k - 1$ to $k$, for $k \ge 2$.* Let $m$ be the least of the $m_i$. As in the smallest-denominator proof of [[grp.actions.unit-fraction-equation-finite]], $m \le k/q = kb/a \le kb$, and $kb \le (kb)^{2^{k-1}}$ because $kb \ge 1$. The other $k - 1$ entries satisfy
 
   $$q - \frac{1}{m} = \frac{am - b}{bm} ,$$
 
@@ -43,12 +43,19 @@ references:
 - grp.linear.finite-subgroups-of-so3
 - tech.choose-an-extremal-object
 - tech.strengthen-the-statement-to-induct
+requires:
+- atom: grp.actions.unit-fraction-equation-finite.proof-bound-the-smallest-denominator
+  capability: apply
+  reason: The smallest-denominator argument supplies the inequality $m\le k/q=kb/a\le kb$ for the least denominator.
+- atom: grp.actions.finitely-many-groups-with-k-classes.proof-bounded-denominators
+  capability: apply
+  reason: Its proof gives the solution $1=1/m_1+\cdots+1/m_k$ formed by the centraliser orders and containing $|G|$.
 annotations:
   technique_note:
   - '[[tech.strengthen-the-statement-to-induct]]: the claim is made for every positive rational with a
     named denominator, because removing a term changes both; [[tech.choose-an-extremal-object]]: the least
     denominator is bounded first.'
   related_uses:
-  - Proof A of [[grp.actions.unit-fraction-equation-finite]] is the same induction without the bookkeeping.
+  - The smallest-denominator proof of [[grp.actions.unit-fraction-equation-finite]] is the same induction without the bookkeeping.
     The equation $1 = \sum 1/m_i$ with a bound on its terms also classifies the finite rotation groups
     ([[grp.linear.finite-subgroups-of-so3]]).

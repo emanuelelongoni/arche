@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { drawer, reader } from "./reader";
 import { blank, load, save, useAll } from "./store";
-import { DOOR } from "./trail";
+import { DOOR, usual } from "./trail";
 
 export const DOORS = { day: "The page of the day", work: "My own work first", only: "Only my own work" } as const;
 export type Door = keyof typeof DOORS;
@@ -14,7 +14,7 @@ const isDoor = (x: unknown): x is Door => typeof x === "string" && x in DOORS;
 const here = (): Door => {
   try {
     const d = localStorage.getItem(drawer(DOOR, reader));
-    return isDoor(d) ? d : "day";
+    return isDoor(d) ? d : usual(localStorage, drawer("", reader));
   } catch {
     return "day";
   }
@@ -51,7 +51,7 @@ export function useDoor(): [Door | null, (d: Door) => void] {
   const papers = useAll();
   useEffect(() => {
     const d = here();
-    hang(d);
+    document.documentElement.dataset.door = d;
     set(d);
     void settleDoor();
   }, []);

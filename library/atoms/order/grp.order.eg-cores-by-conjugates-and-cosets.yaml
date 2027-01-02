@@ -11,3 +11,19 @@ source:
   first: 318
   last: 322
 references: []
+requires:
+- atom: grp.cosets.core
+  capability: read
+  reason: The identification of $core(H)$ with the intersection of the conjugates of $H$ uses the definition of the core.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The indices of the normalisers of $\langle(1 2)\rangle$ and $\langle s\rangle$ are used to count their conjugates.
+- atom: grp.cosets.conjugates-of-subgroup-count
+  capability: apply
+  reason: The numbers of conjugates, three in $S_3$ and two in $D_4$, come from this bijection between conjugates and cosets of the normaliser.
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: The index calculations $6=3!$ and the statement that $8$ divides $4!=24$, together with the faithful coset action, use this theorem on the core and the factorial bound.
+- atom: grp.cosets.eg-conjugate-subgroups-s3-d4
+  capability: apply
+  reason: The explicit conjugates in $S_3$ and $D_4$, including that $\langle s\rangle$ has conjugate $\langle r^2s\rangle$, are those listed in this example.

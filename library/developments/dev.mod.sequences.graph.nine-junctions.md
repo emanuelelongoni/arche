@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-is-left-over" of the inquiry "sequences" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.mod.sequences.graph.nine-junctions/checks/
 mathematics: dev.mod.sequences.graph.nine-junctions/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -45,12 +47,14 @@ We write $\{\text{currents}\}$ for the vector space with the wires as basis, and
 [^exact]: A sequence of linear maps is *exact* at a place if what arrives there is exactly what the next map sends to $0$. [More about exactness](/read/dev.mod.sequences.ends.twice-on-four-hours).
 
 :::atom mod.sequences.complex | Complexes and homology
-A *complex* is a sequence of modules and linear maps
+A *complex* is a sequence of [modules][^module] and linear maps
 $$\dots \to C_2 \xrightarrow{d_2} C_1 \xrightarrow{d_1} C_0 \to \dots$$
 in which any two maps in a row give $0$. So at each place the image lies in the kernel.
 
 The *homology* at $C_n$ is the quotient $H_n = \ker d_n / d_{n+1}(C_{n+1})$.
 :::
+
+[^module]: Here one may think of vector spaces. A module is the same with coefficients from a ring. [More about modules](/read/dev.mod.first.action.what-a-ring-does)
 
 The homology has only the element $0$ exactly if the sequence is exact at this place. Otherwise it is a module of its own, and one can ask which. *Homology is what dies, where two elements count as the same if they differ by something that has arrived.*
 
@@ -92,12 +96,16 @@ For the window $12 - 9 + 1 = 4$. One can choose four currents.
 
 Four, and there are four panes. This is no accident. For each pane let a current $1$ [go round it][^round], for all four in the same sense. These four currents are independent, for each contains a wire at the border that belongs to no other pane. So they form a basis: *every current that piles up nowhere is a combination of four whirls.* And the walk round the whole window? It is the sum of all four. In each wire inside, two whirls flow against each other and cancel.
 
+::live mod-seq/whirls
+
 [^round]: ![round]
   The four whirls. The red arrows show the sense, the same for all. In the four wires inside, neighbours flow against each other.
 
 But no pane is needed for the formula. It holds for networks that cannot be drawn in the plane.
 
 ::drills count
+
+::live mod-seq/network
 
 ## Which wires may one choose?
 
@@ -111,9 +119,11 @@ Why do the removed wires decide everything else? Suppose that two currents witho
 The difference also piles up nowhere, and it is $0$ in the removed wires. So it is a current in the tree alone. A tree has no loop, so by the theorem its $H_1$ has only the element $0$. So the difference is $0$. This shows that a current is known from its four values. And the map that reads these four values goes from a space of dimension $4$ to a space of dimension $4$ and kills only $0$. So it is surjective: all values occur.
 :::
 
-Kirchhoff calculated electric networks in this way in 1847. That nothing piles up is one of his two rules. The other one, on voltages, then determines the free currents. He counted loops before anybody had a word for homology.
+Kirchhoff [calculated electric networks in this way](https://doi.org/10.1002/andp.18471481202) in 1847. That nothing piles up is one of his two rules. The other one, on voltages, then determines the free currents, if one knows the batteries and the resistances of the wires, and no resistance is $0$. He counted independent loops long before topologists spoke of homology.
 
 ::drills tree
+
+::live mod-seq/choose-wires
 
 ## What to take with you
 

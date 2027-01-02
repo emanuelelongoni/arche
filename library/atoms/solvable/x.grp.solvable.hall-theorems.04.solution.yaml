@@ -24,6 +24,25 @@ references:
 - grp.solvable.schur-zassenhaus
 - grp.solvable.schur-zassenhaus-conjugacy
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: apply
+  reason: It gives the orders $|H|$ and $|K|$ as a $\pi$-number and a $\pi'$-number in part (a).
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It is the cited reason that $|H \cap K|$ dividing two coprime orders forces $H \cap K = 1$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It gives $|HK| = |H||K| = n_\pi n_{\pi'} = n$ and the corresponding count for $KH$.
+- atom: grp.solvable.p-complement
+  capability: apply
+  reason: It is the order criterion applied to $N$ in part (b).
+- atom: grp.products.complement
+  capability: apply
+  reason: It gives the conditions $N \cap K = 1$ and $NK = G$ by which a complement is recognised.
+- atom: grp.solvable.hall-existence
+  capability: apply
+  reason: It is the cited theorem giving a Hall $\sigma'$-subgroup and conjugacy of any two in part (c).
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]]: the order of $H \cap K$ divides two coprime numbers.'

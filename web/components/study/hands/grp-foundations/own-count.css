@@ -1,0 +1,54 @@
+/* One line for each possible order: blocks of elements, and two numbers. */
+.census {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr) 8.5em;
+  gap: 0 16px;
+  font-feature-settings: "lnum";
+}
+.census > * {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  min-height: 42px;
+  padding: 5px 0;
+  border-top: 1px solid var(--rule);
+}
+.census > :nth-child(-n + 3) {
+  border-top: 0;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--ink-3);
+}
+.census [data-no] {
+  font-weight: 600;
+  color: var(--other);
+}
+.census__block {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px 7px;
+  border: 1.3px solid var(--canopy);
+  border-radius: 14px;
+}
+.census__block[data-empty] {
+  border-color: var(--ink-5);
+  border-style: dashed;
+}
+.census__block span {
+  min-width: 1.1em;
+  text-align: center;
+}
+.census__block[data-empty] span::before {
+  content: "○";
+  color: var(--ink-5);
+}
+@media (max-width: 720px) {
+  .census {
+    grid-template-columns: 2em minmax(0, 1fr) 5.4em;
+    gap: 0 10px;
+    font-size: 16px;
+  }
+}

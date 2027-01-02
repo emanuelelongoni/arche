@@ -11,3 +11,13 @@ source:
   first: 424
   last: 432
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The condition places $Q$ in the centre of $N_G(Q)$, so the normaliser of a subgroup is used.
+- atom: grp.cosets.centre
+  capability: read
+  reason: To interpret the condition that $Q$ lies in the centre of $N_G(Q)$, the reader needs the notion of the centre of a group.
+- atom: grp.products.complement
+  capability: read
+  reason: The claimed conclusion asks for a normal $K$ with $K\cap Q = \lbrace e \rbrace$ and $KQ = G$, which is exactly the complement relation described there.

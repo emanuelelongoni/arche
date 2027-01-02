@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof A: lift one generator of the quotient.**
+  **Proof: lift one generator of the quotient.**
 
   *Idea.* If $G/\Phi(G)$ is cyclic, one element spans it, and by the basis theorem that one element generates $G$. The other conditions all say that $G/\Phi(G)$ has dimension at most $1$.
 
@@ -47,5 +47,14 @@ requires:
   reason: The Frattini quotient is elementary abelian and is a quotient of the abelianisation.
 - atom: grp.pgroups.maximal-subgroup-count
   capability: apply
-  reason: The number of maximal subgroups is at most one precisely when the Frattini quotient has dimension
-    at most one.
+  reason: The number of maximal subgroups is at most one precisely when the Frattini quotient has dimension at most
+    one.
+lean:
+  path: lean/Arche/Lessons/PGroups/CyclicByMaximalSubgroups.lean
+  declaration: Arche.Lessons.PGroups.CyclicByMaximalSubgroups.lift_one_generator
+  scope: 'The equivalence of the five conditions for every finite p-group, along the implications of the prose,
+    with d(G) the least number of generators; the cited count (p^d - 1)/(p - 1) of the maximal subgroups is proved
+    in the file through homomorphisms to a cyclic group of order p. The remarks of the statement, which this proof
+    in the prose does not treat, are proved as well: exactly one maximal subgroup when G is not trivial, the implications
+    that hold in every group or every finite group, and the two that fail, by the cyclic group of order 6 and the
+    alternating group on five letters.'

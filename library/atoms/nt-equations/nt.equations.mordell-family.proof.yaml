@@ -1,0 +1,93 @@
+id: nt.equations.mordell-family.proof
+kind: proof
+cluster: nt-equations
+status: draft
+title: The factor is the cube of an ideal
+gist: The two factors have no prime ideal in common, so each is the cube of an ideal, and the condition turns the
+  ideal into a number.
+body: |-
+  *The argument*
+
+  Let $R=\mathbb Z[\sqrt{-d}]$. By [[nt.ideals.integers]] this is the ring of integers of $\mathbb Q(\sqrt{-d})$, because $-d\equiv3$ or $2\pmod4$. So every nonzero ideal of $R$ is a product of prime ideals in exactly one way [[nt.ideals.factorisation]]. Let $y^2+d=x^3$.
+
+  *Step 1.* The number $x$ is odd. If $x$ is even, then $y^2\equiv-d\pmod4$, so $y^2\equiv3$ or $2\pmod4$. This is impossible.
+
+  *Step 2.* No prime ideal contains both $y+\sqrt{-d}$ and $y-\sqrt{-d}$. Let $P$ be one. Then $P$ contains $x^3$, so it contains $x$. It also contains $2\sqrt{-d}$. As $x$ is odd, $2\notin P$, since otherwise $1\in P$. So $\sqrt{-d}\in P$ and $d\in P$. Let $p$ be the prime number in $P$. Then $p$ divides $d$ and $x$, and so also $y^2$. Therefore $p^2$ divides $x^3-y^2=d$, which is excluded.
+
+  *Step 3.* There are integers $u,v$ with $y+\sqrt{-d}=(u+v\sqrt{-d})^3$. The product of the two ideals $(y+\sqrt{-d})$ and $(y-\sqrt{-d})$ is $(x)^3$, and $x\ne0$. By the second step each prime ideal occurs in only one of them, so its exponent there is divisible by $3$. So $(y+\sqrt{-d})=I^3$ with an ideal $I$. By hypothesis $I=(w)$ is principal, and $y+\sqrt{-d}=\varepsilon w^3$ with a unit $\varepsilon$. The units have the norm $1$. They are $\pm1$, and for $d=1$ also $\pm\sqrt{-1}$. All of them are cubes.
+
+  *Step 4.* We have $d=3a^2\pm1$ with $a=|u|$, and $x,y$ are given by the formula. The coefficients are
+  $$1=v(3u^2-dv^2),\qquad y=u^3-3duv^2.$$
+  So $v=\pm1$ and $3u^2-d=v$. So $d=3a^2-1$ or $d=3a^2+1$, and $y=\pm(a^3-3ad)$. The norm gives $x^3=(u^2+dv^2)^3$, so $x=a^2+d$. The number $a\ge0$ is determined by $d$. For $3a^2+1=3c^2-1$ would give $3(c^2-a^2)=2$, and for equal signs $a^2$ is determined.
+
+  *Step 5.* If $d=3a^2\pm1$, then $x=a^2+d$ and $y=\pm(a^3-3ad)$ satisfy the equation. For
+  $$(a^2+d)^3=(a^3-3ad)^2+d\,(3a^2-d)^2,$$
+  and $(3a^2-d)^2=1$. This step does not use the condition on ideals. $\blacksquare$
+
+  *Remarks*
+
+  For $d=5$ the condition holds, since there are two classes [[nt.ideals.five]], and $5$ is not of the form $3a^2\pm1$. So there is no solution. For $d=13=3\cdot2^2+1$ and $d=74=3\cdot5^2-1$ the formula gives $70^2+13=17^3$ and $985^2+74=99^3$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.equations.mordell-family
+requires:
+- atom: nt.ideals.factorisation
+  capability: apply
+  reason: Every nonzero ideal is a product of prime ideals in one way.
+- atom: nt.ideals.integers
+  capability: apply
+  reason: The ring is the full ring of integers of its field.
+relations:
+- relation: uses
+  target: nt.ideals.five
+  reason: It gives the condition for the number five.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The number $x$ is odd.
+  title: The number x is odd
+- id: s2
+  output: No prime ideal contains both $y+\sqrt{-d}$ and $y-\sqrt{-d}$.
+  title: No prime ideal divides both factors
+  after:
+  - s1
+- id: s3
+  output: There are integers $u,v$ with $y+\sqrt{-d}=(u+v\sqrt{-d})^3$.
+  title: The factor is the cube of a number
+  after:
+  - s2
+- id: s4
+  output: We have $d=3a^2\pm1$ with $a=|u|$, and $x,y$ are given by the formula.
+  title: Compare the coefficients
+  after:
+  - s3
+- id: s5
+  output: If $d=3a^2\pm1$, then $x=a^2+d$ and $y=\pm(a^3-3ad)$ satisfy the equation.
+  title: The formula gives solutions
+hypotheses:
+- hypothesis: no square divides d
+  used_in:
+  - s2
+  - s3
+- hypothesis: d is one or two modulo four
+  used_in:
+  - s1
+  - s3
+- hypothesis: an ideal with a principal cube is principal
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N5Equations/MordellFamily.lean
+  declaration: Arche.Lessons.Next.N5Equations.MordellFamily.mordellFamily
+  scope: 'All of (a) and (b) for every squarefree d ≥ 1 with the remainder 1 or 2 modulo 4 under the condition on
+    ideals, and that the formula gives solutions without it. The proof has the five steps of the prose, with ℤ[√-d]
+    as pairs of integers. That the third power passes from (x)³ to the factor is Mathlib''s lemma on coprime factors
+    in place of a comparison of exponents. Included: d = 26 has a solution outside the formula; for d = 5 the condition
+    is derived from the certified two classes, and there is no solution; the values of the formula for d = 13 and
+    d = 74. Whether 13 and 74 satisfy the condition is not claimed in the prose and not treated.'

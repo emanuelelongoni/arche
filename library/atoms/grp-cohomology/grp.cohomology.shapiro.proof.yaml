@@ -23,6 +23,19 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: grp.cohomology.complex
+  capability: read
+  reason: The proof uses $\widetilde d$ on the symmetric cochains and checks the cancellation that makes $\widetilde dKF+K\widetilde dF=F_\varrho-F$.
+- atom: grp.cohomology.cochains
+  capability: read
+  reason: The final step reads the differentials for the trivial group from the ordinary cochain groups $C^n(1,A)$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The proof chooses one element in each coset $Hg$ to define $\varrho$ with $\varrho(hg)=h\varrho(g)$.
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: For arbitrary $G$ the choice of one element in each coset $Hg$ uses the axiom of choice.
 proves: grp.cohomology.shapiro
 parts:
 - id: idea

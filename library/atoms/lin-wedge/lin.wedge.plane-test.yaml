@@ -1,0 +1,30 @@
+id: lin.wedge.plane-test
+kind: statement
+cluster: lin-wedge
+status: draft
+title: When is it a single product?
+gist: One equation for each four indices tells whether a sum of products of two vectors is itself such a product.
+body: 'Let $V$ be a vector space of dimension $n$ over a field $K$ with a basis $e_1,\ldots,e_n$, and let $\omega=\sum_{i<j}p_{ij}\,e_i\wedge
+  e_j$.
+
+
+  (a) There are $v,w\in V$ with $\omega=v\wedge w$ if and only if
+
+  $$p_{ij}\,p_{kl}-p_{ik}\,p_{jl}+p_{il}\,p_{jk}=0\qquad\text{for all }i<j<k<l.$$
+
+
+  (b) If $1+1\ne0$ in $K$, this is so if and only if $\omega\wedge\omega=0$.
+
+
+  For $n\le3$ there is no equation, and every element of $\Lambda^2V$ is a product. For $n=4$ there is one.'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+requires:
+- atom: lin.exterior.power
+  capability: apply
+  reason: Know the coordinates of a product.
+- atom: lin.wedge.algebra
+  capability: read
+  reason: Know the product of two elements of the second exterior power.

@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.cn
+  capability: read
+  reason: The map $t(x)=3x$ acts on $\mathbb{Z}/12$ by addition modulo $12$, so the residue group and its operation are needed.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Each part asks for an image or a preimage of a subset under one of the maps.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Part (c) uses the sign map $S_3 \to \lbrace 1,-1 \rbrace$ and the even or odd parity of permutations.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (c) asks for the image of $A_3$, the alternating group of even permutations.

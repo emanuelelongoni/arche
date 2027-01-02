@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Parts (a) and (b) concern the size of the conjugacy class of an element $z$, so conjugacy classes are needed.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (b) assumes that $G$ is non-abelian and simple.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (c) checks the statement on $S_4$ as a permutation group.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The question on $A_5$ requires its description as the even permutations inside $S_5$.

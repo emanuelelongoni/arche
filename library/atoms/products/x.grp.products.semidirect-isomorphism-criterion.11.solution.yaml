@@ -27,6 +27,22 @@ references:
 - grp.zoo.smallest-equal-order-statistics
 - tech.count-elements-by-order
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The calculation $(x, 1)^2 = ((1 + t)x, 0)$ gives the square of every element whose second coordinate is $1$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The orders of $(x, 0)$ and $(x, 1)$ are read from the least positive powers equal to the identity.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Since the square has order equal to that of $(1 + t)x$, the order of $(x, 1)$ is twice this order.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Differing numbers of elements of order $2$ or $4$ tell the corresponding groups apart.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: The pair $t = 1$ and $t = 5$ is separated because $C_8 \rtimes_1 C_2$ is abelian while $C_8 \rtimes_5 C_2$ is not.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'

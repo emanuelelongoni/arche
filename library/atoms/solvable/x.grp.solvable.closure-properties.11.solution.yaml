@@ -23,6 +23,22 @@ references:
 - grp.solvable.solvable-radical
 - grp.sylow.normal-iff-unique
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: The normality of $R(G)\cap N$ in $N$ comes from the theorem that intersections of normal subgroups are normal.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: The subgroup $R(G)\cap N$ is solvable as a subgroup of $R(G)$ by part 1 of the closure theorem.
+- atom: grp.solvable.solvable-radical
+  capability: apply
+  reason: The inclusions into $R(N)$ and $R(G)$ and the characteristic nature of $R(N)$ use parts 1 and 2 of the radical theorem.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: Because $R(N)$ is characteristic in $N$ and conjugation by $g\in G$ restricts to an automorphism of $N$, its invariance gives normality of $R(N)$ in $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The restriction of conjugation to $N$ is an automorphism because $N$ is normal, so the normality condition on $N$ is used.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]].'

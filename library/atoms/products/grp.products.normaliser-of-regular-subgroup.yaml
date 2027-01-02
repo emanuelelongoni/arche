@@ -21,6 +21,34 @@ references:
 - grp.actions.regular-action
 - grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate
 - grp.products.false-normaliser-of-any-copy-is-the-holomorph
+requires:
+- atom: grp.actions.regular-action
+  capability: read
+  reason: The hypothesis that $T \le Sym(X)$ is regular is used throughout the four parts and is recalled in parentheses.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Parts 2 and 4 use the normaliser $N_{Sym(X)}(T)$ of $T$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part 2 identifies the centraliser $C_{Sym(X)}(T)$ with a copy of $T$.
+- atom: grp.products.holomorph
+  capability: read
+  reason: Part 2 asserts $N_{Sym(X)}(T) \cong Hol(T)$.
+- atom: grp.products.complement
+  capability: read
+  reason: Part 2 says that the permutations fixing $x_0$ form a complement of $T$ in its normaliser.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Parts 2 and 4 use $Aut(T)$ as the group complementary to $T$ and in the order formula.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part 3 characterises when two regular subgroups of $Sym(X)$ are conjugate.
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: Part 1 uses the left translation $\lambda(t)$ of the group $T$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Parts 1 and 3 identify the described bijections and the relation between the regular subgroups as group isomorphisms.
 relations:
 - relation: generalises
   target: grp.products.holomorph-as-normaliser

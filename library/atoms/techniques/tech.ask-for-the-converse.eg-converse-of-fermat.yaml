@@ -22,3 +22,22 @@ references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.cosets.false-converse-of-fermat
 - grp.cosets.fermat-euler
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It yields $a^{n-1}\equiv1 (mod n)$ from the size of the unit group and gives $n-1\le\varphi(n)$ in the repaired converse.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: It supplies $\varphi(n)=n-1$ for prime $n$ and the inequality $\varphi(n)\le n-1$ used when the unit group is large.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: It makes the residues coprime to $n$ into the group $(\mathbb{Z}/n)^\times$ of size $\varphi(n)$ in which orders are taken.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: It turns $a^{n-1}\equiv1$ into an order dividing $n-1$ and turns the stated non-divisibilities into order $n-1$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: If $a$ has order $n-1$, it supplies the subgroup of order $n-1$ that Lagrange's inequality needs.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: For prime $n$ it makes $(\mathbb{Z}/n)^\times$ cyclic, so an element of order $n-1$ exists.

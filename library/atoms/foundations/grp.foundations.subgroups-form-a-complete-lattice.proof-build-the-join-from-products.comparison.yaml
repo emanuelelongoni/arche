@@ -3,14 +3,14 @@ kind: comparison
 cluster: foundations
 status: draft
 body: '**Comparing the two proofs.** They reach the join from opposite sides, and they are different ideas.
-  Proof A works from above: the join is the intersection of everything that could contain it. That needs
+  The closure-system proof works from above: the join is the intersection of everything that could contain it. That needs
   nothing about groups beyond closure under intersections, so it works word for word for subspaces, subrings,
   normal subgroups or any other family closed under intersections; but it says nothing about which elements
-  the join contains. Proof B works from below: it names the elements, and it needs the group operations
+  the join contains. The join proof works from below: it names the elements, and it needs the group operations
   to do so, in particular that the inverse of an element of $U$ is again in $U$. Its description changes
   with the kind of structure: for subspaces the elements of a join are finite sums of vectors from the
   subspaces ([[grp.foundations.eg-subspaces-of-r3]]); for subgroups they are finite products; for a family
-  of sets with no operations there is no such description at all. Proof A generalises; Proof B computes.'
+  of sets with no operations there is no such description at all. The closure-system proof generalises; the join proof computes.'
 source:
   path: lessons/groups/foundations/09-subgroup-lattice.md
   first: 315
@@ -20,3 +20,16 @@ source_proof_group:
 - grp.foundations.subgroups-form-a-complete-lattice.proof-build-the-join-from-products
 references:
 - grp.foundations.eg-subspaces-of-r3
+requires:
+- atom: grp.foundations.subgroups-form-a-complete-lattice.proof-apply-the-intersection-theorem
+  capability: apply
+  reason: The comparison describes this as the closure-system proof, which reaches the join from above as the intersection of everything that could contain it.
+- atom: grp.foundations.subgroups-form-a-complete-lattice.proof-build-the-join-from-products
+  capability: apply
+  reason: This is the proof from below whose elements are finite products from the union, and the comparison sets its need for group operations against the closure-system proof.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The comparison speaks of the join of subgroups and of which elements it contains, so the reader needs the definition of that join.
+- atom: grp.foundations.closed-under-intersections
+  capability: read
+  reason: The claim that the closure-system proof works for any family closed under intersections uses the meaning of that property.

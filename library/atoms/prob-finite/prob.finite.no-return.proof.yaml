@@ -20,6 +20,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: The proof uses independent steps of probability $\frac12$, so the first probability is $N_{2n}(0)/4^n$.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The number of paths from $0$ to $0$ with $2n$ steps is $N_{2n}(0)=\binom{2n}n$.
 proves: prob.finite.no-return
 parts:
 - id: idea
@@ -35,6 +42,13 @@ steps:
   title: The number of all such paths
   after:
   - s1
+techniques:
+- atom: tech.telescope
+  citation: By reflection the number of positive paths to $b$ is $N(b-1)-N(b+1)$, where $N$ counts all paths of
+    $2n-1$ steps. Added over $b=2,4,\ldots,2n$, these differences leave only $N(1)$.
+  distance: 1
+  span:
+  - s2
 lean:
   path: lean/Arche/Lessons/FiniteChance/NoReturn.lean
   declaration: Arche.Lessons.FiniteChance.NoReturn.probabilities

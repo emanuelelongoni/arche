@@ -38,6 +38,34 @@ references:
 - grp.pgroups.pair-aut-d4-and-aut-q8
 - tech.act-freely-and-divide
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.pgroups.eg-frattini-of-small-p-groups
+  capability: apply
+  reason: The values of $d(G)$ for $C_8$, $C_4\times C_2$, $C_2^3$ and $D_4$ are quoted from the Frattini example.
+- atom: grp.pgroups.order-of-aut-divides
+  capability: apply
+  reason: Part 1 gives the generating-tuple count $2^{d(3-d)}\lvert GL_d(\mathbb{F}_2)\rvert$, and part 2 gives the number of orbits as the quotient.
+- atom: grp.pgroups.aut-of-small-p-groups
+  capability: apply
+  reason: The automorphism counts for $C_8$, $C_4 \times C_2$, $D_4$ and $Q_8$ are quoted from this theorem.
+- atom: grp.pgroups.eg-aut-of-c2-cubed
+  capability: apply
+  reason: The value $168$ for the automorphisms of $C_2^3$ is quoted from the example.
+- atom: grp.pgroups.pair-aut-d4-and-aut-q8
+  capability: apply
+  reason: The orders $2$ and $6$ of the images for $D_4$ and $Q_8$ are read from the comparison of their automorphisms on three cosets.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: An automorphism preserves the orders of the two entries, which is why an orbit cannot mix the patterns $(4,2)$, $(2,4)$ and $(2,2)$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The final step identifies each pattern as one orbit, so it uses the definition of an orbit of $\operatorname{Aut}(G)$.
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The symbol $d(G)$ in the question is the rank defined there, so once $\Phi=\lbrace\pm1\rbrace$ for $Q_8$ the quotient gives $d=2$.
+- atom: grp.pgroups.aut-of-small-p-groups.proof-c4-times-c2-acts-on-a-square
+  capability: apply
+  reason: The proof of part 3 shows that an automorphism sends $x$ to any of the four elements of order $4$ and $y$ to $y$ or $2x+y$, so on the cosets of $\Phi$ it has only the two stated actions.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], [[tech.act-freely-and-divide]].'

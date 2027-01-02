@@ -19,3 +19,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The claimed argument assumes that $H$ is a complement of $N$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The conclusion $G\cong N\times H$ uses the direct product.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Steps 3 and 4 assert that maps are homomorphisms with a kernel, and step 5 uses that a map is a homomorphism.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion $G\cong N\times H$ is an isomorphism of groups.

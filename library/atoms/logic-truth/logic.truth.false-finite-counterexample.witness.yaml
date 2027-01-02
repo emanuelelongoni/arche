@@ -1,0 +1,46 @@
+id: logic.truth.false-finite-counterexample.witness
+kind: witness
+cluster: logic-truth
+status: draft
+title: Everybody has somebody taller
+gist: Among finitely many people somebody is tallest, and among infinitely many this need not be so.
+body: |-
+  *The example*
+
+  *Step 1.* The claim fails for the sentence "if nobody is taller than themselves, and if $x$ taller than $y$ and $y$ taller than $z$ always implies $x$ taller than $z$, then there is somebody such that nobody is taller". In $\mathbb N$, with $x$ taller than $y$ if $x>y$, the two assumptions are true and the conclusion is false. So the sentence is false there. In a finite structure it is true. Suppose that the assumptions hold and the conclusion does not. Begin with somebody and go again and again to somebody taller. As there are finitely many people, somebody occurs twice. By the second assumption this person is taller than themselves, against the first.
+
+  *Where the argument stops*
+
+  *Step 2.* A machine that looks for a proof of this sentence never stops, because it is not true everywhere. A machine that looks through all finite structures for a counterexample never stops either.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: logic.truth.false-finite-counterexample
+requires:
+- atom: logic.sentences.truth
+  capability: read
+  reason: Truth in a structure.
+relations:
+- relation: same-idea-as
+  target: logic.truth.false-finite-truth
+  reason: There the sentence speaks of groups.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-stops
+  title: Where the argument stops
+steps:
+- id: s1
+  output: The claim fails for the sentence "if nobody is taller than themselves, and if $x$ taller than $y$ and
+    $y$ taller than $z$ always implies $x$ taller than $z$, then there is somebody such that nobody is taller".
+  title: Nobody is tallest
+- id: s2
+  output: A machine that looks for a proof of this sentence never stops, because it is not true everywhere.
+  title: What goes wrong
+lean:
+  path: lean/Arche/Lessons/Next/N8Truth/NobodyTallest.lean
+  declaration: Arche.Lessons.Next.N8Truth.NobodyTallest.nobody_tallest
+  scope: 'Both steps. The sentence is written as a formula with one relation symbol; it is false in ℕ with >, and
+    true in every finite non-empty structure by the walk to somebody taller. Step 2 is stated without machines:
+    the sentence has no derivation (by the certified soundness theorem), and no finite structure is a counterexample.'

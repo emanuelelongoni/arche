@@ -3,7 +3,7 @@ kind: proof
 cluster: classification
 status: draft
 body: |-
-  **Proof A of distinctness: one table of order statistics.**
+  **Proof of distinctness: one table of order statistics.**
 
   *Idea.* Isomorphic groups have the same number of elements of each order. Count, and find that the five counts differ.
 
@@ -22,23 +22,23 @@ source:
   last: 305
 cited_uses:
 - atom: grp.classification.dic3-two-presentations
-  citation: '[[grp.classification.standard-invariants]], [[grp.classification.dic3-two-presentations]],
-    [[grp.foundations.order-of-power]], [[grp.products.direct-product]], [[grp.zoo.a4]], [[grp.zoo.dn]].'
+  citation: '[[grp.classification.standard-invariants]], [[grp.classification.dic3-two-presentations]], [[grp.foundations.order-of-power]],
+    [[grp.products.direct-product]], [[grp.zoo.a4]], [[grp.zoo.dn]].'
 - atom: grp.classification.standard-invariants
-  citation: '[[grp.classification.standard-invariants]], [[grp.classification.dic3-two-presentations]],
-    [[grp.foundations.order-of-power]], [[grp.products.direct-product]], [[grp.zoo.a4]], [[grp.zoo.dn]].'
+  citation: '[[grp.classification.standard-invariants]], [[grp.classification.dic3-two-presentations]], [[grp.foundations.order-of-power]],
+    [[grp.products.direct-product]], [[grp.zoo.a4]], [[grp.zoo.dn]].'
 - atom: grp.foundations.order-of-power
-  citation: '[[grp.classification.standard-invariants]], [[grp.classification.dic3-two-presentations]],
-    [[grp.foundations.order-of-power]], [[grp.products.direct-product]], [[grp.zoo.a4]], [[grp.zoo.dn]].'
+  citation: '[[grp.classification.standard-invariants]], [[grp.classification.dic3-two-presentations]], [[grp.foundations.order-of-power]],
+    [[grp.products.direct-product]], [[grp.zoo.a4]], [[grp.zoo.dn]].'
 - atom: grp.products.direct-product
-  citation: '[[grp.classification.standard-invariants]], [[grp.classification.dic3-two-presentations]],
-    [[grp.foundations.order-of-power]], [[grp.products.direct-product]], [[grp.zoo.a4]], [[grp.zoo.dn]].'
+  citation: '[[grp.classification.standard-invariants]], [[grp.classification.dic3-two-presentations]], [[grp.foundations.order-of-power]],
+    [[grp.products.direct-product]], [[grp.zoo.a4]], [[grp.zoo.dn]].'
 - atom: grp.zoo.a4
-  citation: '[[grp.classification.standard-invariants]], [[grp.classification.dic3-two-presentations]],
-    [[grp.foundations.order-of-power]], [[grp.products.direct-product]], [[grp.zoo.a4]], [[grp.zoo.dn]].'
+  citation: '[[grp.classification.standard-invariants]], [[grp.classification.dic3-two-presentations]], [[grp.foundations.order-of-power]],
+    [[grp.products.direct-product]], [[grp.zoo.a4]], [[grp.zoo.dn]].'
 - atom: grp.zoo.dn
-  citation: '[[grp.classification.standard-invariants]], [[grp.classification.dic3-two-presentations]],
-    [[grp.foundations.order-of-power]], [[grp.products.direct-product]], [[grp.zoo.a4]], [[grp.zoo.dn]].'
+  citation: '[[grp.classification.standard-invariants]], [[grp.classification.dic3-two-presentations]], [[grp.foundations.order-of-power]],
+    [[grp.products.direct-product]], [[grp.zoo.a4]], [[grp.zoo.dn]].'
 proves: grp.classification.order-12-five-distinct
 scope_review: reconciled
 references:
@@ -73,8 +73,13 @@ requires:
   reason: Separate the rotations and reflections used to count element orders in D_6.
 - atom: grp.classification.dic3-two-presentations
   capability: apply
-  reason: Use the dicyclic normal forms and inversion relation to count the elements of order four and the
-    powers of a.
+  reason: Use the dicyclic normal forms and inversion relation to count the elements of order four and the powers
+    of a.
 - atom: grp.classification.standard-invariants
   capability: apply
   reason: Use inequality of element-order counts to distinguish the five models.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationFiveGroupsOfOrder1/Statistics.lean
+  declaration: Arche.Lessons.Astra.ClassificationFiveGroupsOfOrder1.Statistics.certificate
+  scope: All five group sizes, complete counts of elements of every order and ten pairwise distinctions by those
+    counts. Dic₃ is QuaternionGroup 3.

@@ -1,0 +1,22 @@
+id: x.geo.shapes.excentres
+kind: problem
+cluster: geo-shapes
+status: draft
+title: The triangle of the three excentres
+gist: One asks for the centres and the circles of the triangle formed by the three excentres of a given one.
+body: A triangle has the circumcentre $O$, the circumradius $R$ and the incentre $I$. Its three excentres form a
+  new triangle. Find the orthocentre, the circumcentre, the circumradius and the nine-point circle of the new triangle.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.shapes.arcs
+  capability: apply
+  reason: The midpoints of the arcs lie between the incentre and the excentres.
+exercises:
+- atom: geo.shapes.arcs
+  capability: apply
+cue: named
+difficulty:
+- idea

@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The problem asks to count and describe homomorphisms between the listed groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The domains include $C_4\times C_2$, $S_3\times C_2$ and $C_2\times C_2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The cyclic groups used are $C_4$ in (a) and $C_2$ in every part.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The groups $S_3$ and the target $S_3$ in the third case are symmetric groups.

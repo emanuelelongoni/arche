@@ -1,0 +1,61 @@
+id: fld.finite.divisors.proof-without-closure
+kind: proof
+cluster: fld-power
+status: draft
+title: Every subfield is the solution set of one equation
+gist: A subfield with p to the d elements consists of the solutions of one equation, so there is at most one, and
+  counting solutions shows that there is one.
+body: |-
+  *The idea*
+
+  The first proof places $E$ in an algebraic closure. This one stays inside $E$ and uses only the map $x\mapsto x^p$.
+
+  *The argument*
+
+  Let $E$ have $p^n$ elements. For each positive divisor $d$ of $n$ let $E_d=\{x\in E:x^{p^d}=x\}$.
+
+  *Step 1.* Let $S$ be a subfield of $E$. Then $|S|=p^d$ with a positive divisor $d$ of $n$, and $S=E_d$. By [[fld.finite.prime-base]] $|S|=p^d$ with $d\ge1$. The field $E$ is a vector space over $S$. If its dimension is $k$, then $p^n=(p^d)^k$, so $d$ divides $n$. Each element of $S$ satisfies $x^{p^d}=x$ [[fld.finite.quoted-power-identity]], so $S\subseteq E_d$. By [[fld.power.returning]], with $q=p$ and $m=d$, the set $E_d$ has $p^d$ elements. So $S=E_d$.
+
+  *Step 2.* For every positive divisor $d$ of $n$ the set $E_d$ is a subfield with $p^d$ elements. This is [[fld.power.returning]] again. So $S\mapsto|S|$ is a bijection from the subfields to the powers $p^d$ with $d$ dividing $n$.
+
+  *Step 3.* For divisors $a,b$ of $n$ we have $E_a\subseteq E_b$ exactly if $a$ divides $b$. If $a$ divides $b$, then an element with $x^{p^a}=x$ also satisfies $x^{p^b}=x$, by repeating the first equation. If $E_a\subseteq E_b$, apply the first step to the subfield $E_a$ of $E_b$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.finite.divisors
+requires:
+- atom: fld.power.returning
+  capability: apply
+  reason: The number of solutions of the equation of a subfield.
+- atom: fld.finite.prime-base
+  capability: apply
+  reason: The size of a subfield is a power of p, and all contain the prime field.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: The equation for all elements of a finite field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $S$ be a subfield of $E$.
+  title: The size decides
+- id: s2
+  output: For every positive divisor $d$ of $n$ the set $E_d$ is a subfield with $p^d$ elements.
+  title: Each divisor occurs
+- id: s3
+  output: For divisors $a,b$ of $n$ we have $E_a\subseteq E_b$ exactly if $a$ divides $b$.
+  title: One in another
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/DivisorsInside.lean
+  declaration: Arche.Lessons.Next.N3Finite.DivisorsInside.divisors
+  scope: 'The full statement for every field E with p^n elements, p prime and n positive: the size is a bijection
+    from the subfields to the powers p^d with d a positive divisor of n, different d give different powers, and
+    inclusion is divisibility. Also that each subfield is the solution set of x^(p^d)=x. The three steps of the
+    prose inside E, without an algebraic closure, with the certified fld.power.returning over the prime field.'

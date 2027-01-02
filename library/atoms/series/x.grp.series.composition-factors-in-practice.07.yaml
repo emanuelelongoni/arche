@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The hypothesis and both parts concern a group with exactly one composition series.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: Parts (a) and (b) require the definition of a maximal normal subgroup of $G$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Parts (a) and (b) ask about the minimal normal subgroups of $G$.

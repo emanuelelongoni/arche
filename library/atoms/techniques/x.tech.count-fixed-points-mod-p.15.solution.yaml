@@ -32,6 +32,31 @@ references:
 - tech.build-a-set-to-act-on
 - tech.count-fixed-points-mod-p
 - x.grp.actions.fixed-point-congruence.06
+requires:
+- atom: ring.divisors.matrices
+  capability: read
+  reason: The expansion of $\operatorname{tr}(A^p)$ uses the definition of multiplication of the matrix $A$.
+- atom: grp.extensions.elementary-trace-identities
+  capability: read
+  reason: Both $\operatorname{tr}(A^p)$ and $\operatorname{tr}(A)$ are read as sums of diagonal entries from the matrix expansion.
+- atom: comb.tally.rules
+  capability: apply
+  reason: For fixed $i$ there are $a_{i_1 i_2} a_{i_2 i_3} \cdots a_{i_{p-1} i_p} a_{i_p i_1}$ choices of $c$, and these counts are added to give $|X|$.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The acting group is $\mathbb{Z}/p$, a group of order $p$.
+- atom: grp.actions.action
+  capability: read
+  reason: The verification that rotating both tuples gives an action of $\mathbb{Z}/p$ on $X$ uses the action axioms.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: A pair is fixed exactly when $i_1 = \dots = i_p = i$ and $c_1 = \dots = c_p$.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Because $\mathbb{Z}/p$ has order $p$, the number of fixed pairs is congruent to $|X|$ modulo $p$.
+- atom: nt.division.congruence
+  capability: apply
+  reason: Part 2 uses that $A^p \equiv B^p$ and hence $\operatorname{tr}(A^p)\equiv\operatorname{tr}(B^p)$ follow from congruence under addition and multiplication.
 annotations:
   technique_note:
   - '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'

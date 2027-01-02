@@ -31,6 +31,31 @@ references:
 - grp.series.false-normal-subgroup-of-a-product-is-a-product
 - tech.bezout-on-exponents
 - tech.project-onto-a-factor
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Writing $n = hk$ with $h \in H$ and $k \in K$, and using that these components commute, are the operations in $G = H \times K$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof introduces the orders $u = |h|$ and $v = |k|$ of the two components.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Since $u$ divides $|H|$ and $v$ divides $|K|$, they divide coprime numbers and are therefore coprime.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: Coprimality of $u$ and $v$ gives an integer $w$ with $vw \equiv 1 \pmod u$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The congruence $vw \equiv 1 \pmod u$ gives $h^{vw} = h$, while $k^v = e$ removes the second coordinate.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The groups $N \cap H$ and $N \cap K$ are subgroups because intersections of subgroups are subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Saying that $N \cap H$ and $N \cap K$ are normalised by each other and by themselves, hence normal in $N$, uses the conjugation criterion for a normal subgroup.
+- atom: grp.products.internal-direct-product-equivalents
+  capability: apply
+  reason: Elementwise commuting and meeting only in $e$ are the conditions used to conclude $N = (N \cap H) \times (N \cap K)$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]]; [[tech.project-onto-a-factor]], since the statement says that a subgroup

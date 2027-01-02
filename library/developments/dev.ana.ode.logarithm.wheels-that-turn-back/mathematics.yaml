@@ -1,0 +1,43 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Without complex numbers"'
+  claim: A real 2 by 2 matrix M is e^B with a real B if and only if det M > 0 and either M has no negative eigenvalue or M = -r with a real r > 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeLogarithmWheelsThatTurnBack1/RealLog.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeLogarithmWheelsThatTurnBack1.RealLog.criterion
+    scope: "Real exponential iff positive determinant and either no negative spectral root or negative scalar matrix"
+- id: m2
+  place: '"Without complex numbers"'
+  claim: The matrices (-1 0; 0 -2) and (-1 1; 0 -1) have no real square root.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeLogarithmWheelsThatTurnBack1/RealLog.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeLogarithmWheelsThatTurnBack1.RealLog.noRoots
+    scope: "Neither displayed real two by two matrix admits a real square root"
+- id: m3
+  place: '"A law that comes round"'
+  claim: In Floquet's situation all solutions tend to 0 as t tends to infinity if and only if all eigenvalues of X(T) have absolute value less than 1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeLogarithmWheelsThatTurnBack1/Floquet.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeLogarithmWheelsThatTurnBack1.Floquet.certificate
+    scope: "All vector solutions of the periodic complex system decay exactly when every monodromy eigenvalue has norm less than one"
+- id: m4
+  place: The problem "How to pump a swing"
+  claim: For x'' + q(t)x = 0 with q real, continuous and of period T > 0, X(T) has determinant 1. If its trace has absolute value < 2, all solutions are
+    bounded on the real line. If it is > 2, some solution x is not bounded.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeLogarithmWheelsThatTurnBack1/Swing.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeLogarithmWheelsThatTurnBack1.Swing.certificate
+    scope: "Normalized fundamental matrix, determinant one, bounded x and velocity for absolute trace below two, unbounded x above two by scalar recurrence"
+- id: m5
+  place: The problem "How many ways to stand still"
+  claim: e^B = 1 for a complex matrix B if and only if B is diagonalisable with all eigenvalues in 2 pi i Z. A real matrix of size two has no, exactly one
+    or infinitely many real logarithms.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeLogarithmWheelsThatTurnBack1/Multiplicity.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeLogarithmWheelsThatTurnBack1.Multiplicity.certificate
+    scope: "Complex identity exponentials in every dimension via diagonalisation, and zero, unique or infinitely many real two by two logs via conjugation and commuting differences"

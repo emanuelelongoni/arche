@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The sets $H=10\mathbb{Z}$ and $N=15\mathbb{Z}$ are subgroups of $\mathbb{Z}$ written as multiples of an integer.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The expression $H+N$ denotes the product, or sum, of two subgroups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The question asks for the orders of the quotients $(H+N)/N$ and $H/(H\cap N)$ and refers to their cosets.
+- atom: grp.homs.second-isomorphism
+  capability: read
+  reason: The final request uses the isomorphism $H/(H\cap N)\to(H+N)/N$ and asks where it sends each element.

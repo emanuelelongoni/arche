@@ -1,0 +1,62 @@
+id: prob.averages.many-from-one.proof
+kind: proof
+cluster: prob-averages
+status: draft
+title: Split the tosses into infinitely many rows
+gist: Each row of tosses gives the binary digits of a random number between zero and one, and a monotone function
+  turns it into the wanted law.
+body: |-
+  *The idea*
+
+  There are as many places in one sequence as in infinitely many sequences.
+
+  *The argument*
+
+  *Step 1.* There are independent random variables $U_1,U_2,\ldots$, one for each row of tosses. The tosses $x_1,x_2,\ldots$ are independent, each $0$ or $1$ with the chance $\frac12$, because every word of length $n$ has the chance $2^{-n}$ by [[prob.chance.endless]]. Choose a bijection $(i,j)\mapsto\pi(i,j)$ from the pairs of positive integers to the positive integers. Let $U_i=\sum_{j\ge1}x_{\pi(i,j)}2^{-j}$. These are functions of disjoint groups of the tosses, so they are independent, by [[ana.measure.probability]].
+
+  *Step 2.* For $0\le u\le1$ we have $P(U_i\le u)=u$. Let first $u=\frac a{2^r}$ with integers $r\ge0$ and $0\le a\le2^r$. The first $r$ tosses of row $i$ form an integer $A$ with $0\le A<2^r$ in binary form, and each value has the chance $2^{-r}$. We have $\frac A{2^r}\le U_i\le\frac{A+1}{2^r}$. So $A<a$ implies $U_i\le u$, and $U_i\le u$ implies $A<a$ or $U_i=u$. At most two sequences of zeros and ones have the value $u$. For each of them the chance that row $i$ is this sequence is at most $2^{-t}$ for every $t$, so it is $0$. Hence $P(U_i\le u)=P(A<a)=u$. For other $u$ choose such fractions $v\le u\le w$ with $w-v$ as small as one likes, and use $P(U_i\le v)\le P(U_i\le u)\le P(U_i\le w)$.
+
+  *Step 3.* Let $F_i(t)=\mu_i((-\infty,t])$, and for $0<u<1$ let $q_i(u)$ be the smallest $t$ with $F_i(t)\ge u$. Then $X_i=q_i(U_i)$ has the law $\mu_i$. Here let $X_i=0$ if $U_i$ is $0$ or $1$, which has the chance $0$. The smallest $t$ exists, because $F_i$ is monotone and continuous from the right, tends to $0$ for $t\to-\infty$ and to $1$ for $t\to\infty$. By this definition $q_i(u)\le t$ if and only if $u\le F_i(t)$. So $P(X_i\le t)=P(U_i\le F_i(t))=F_i(t)$. The function $q_i$ is monotone, so $X_i$ is a random variable. The half-lines $(-\infty,t]$ together with $\mathbb R$ are closed under intersections and generate the Borel sets, so by [[ana.measure.generator]] the law of $X_i$ is $\mu_i$. As functions of the independent $U_i$ the $X_i$ are independent. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.averages.many-from-one
+requires:
+- atom: prob.chance.endless
+  capability: apply
+  reason: The chance of a beginning of length n is one divided by the n-th power of two.
+- atom: ana.measure.probability
+  capability: apply
+  reason: Functions of disjoint groups of independent variables are independent.
+- atom: ana.measure.generator
+  capability: apply
+  reason: A law on the line is known from the chances of the half-lines.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are independent random variables $U_1,U_2,\ldots$, one for each row of tosses.
+  title: Independent rows
+- id: s2
+  output: For $0\le u\le1$ we have $P(U_i\le u)=u$.
+  title: Each number is uniform
+  after:
+  - s1
+- id: s3
+  output: Let $F_i(t)=\mu_i((-\infty,t])$, and for $0<u<1$ let $q_i(u)$ be the smallest $t$ with $F_i(t)\ge u$.
+  title: The wanted laws
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Averages/ManyFromOne.lean
+  declaration: Arche.Lessons.Next.N12Averages.ManyFromOne.many_from_one
+  scope: 'For the probability of endless tosses, given as the one that no turning over of a toss changes, and for
+    every sequence of probability measures on the Borel sets of the line, with the three steps of the prose: rows
+    of tosses through a bijection of pairs, dyadic fractions with at most two digit sequences for each value and
+    then the squeeze, and the smallest t with F(t) ≥ u together with the certificate of ana.measure.generator. Tosses
+    and variables are numbered from 0. That disjoint rows of independent tosses are independent is taken from Mathlib''s
+    product measures, and the limits and the continuity of F from Mathlib''s distribution function.'

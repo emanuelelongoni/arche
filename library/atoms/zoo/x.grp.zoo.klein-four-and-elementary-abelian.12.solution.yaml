@@ -2,16 +2,15 @@ id: x.grp.zoo.klein-four-and-elementary-abelian.12.solution
 kind: solution
 cluster: zoo
 status: draft
-body: 'Every element satisfies $g^2 = e$, so $G$ is abelian by [[grp.foundations.exponent-two-abelian]].
-  Write it additively. Define scalar multiplication by $\mathbb{F}_2$ by $0 \cdot g = 0$ and $1 \cdot
-  g = g$. The vector space axioms hold: $(\lambda \mu) g = \lambda (\mu g)$ and $\lambda (g + h) = \lambda
-  g + \lambda h$ are checked by trying $\lambda, \mu \in \lbrace 0, 1 \rbrace$; and $(\lambda + \mu) g
-  = \lambda g + \mu g$ holds for $\lambda = \mu = 1$ because $1 + 1 = 0$ in $\mathbb{F}_2$ and $g + g
-  = 0$ in $G$, and for the other choices directly. So $G$ is a vector space over $\mathbb{F}_2$, finite
-  and therefore of finite dimension $n$. Choose a basis $g_1, \dots, g_n$. The map $\mathbb{F}_2^n \to
-  G$, $(\lambda_1, \dots, \lambda_n) \mapsto \lambda_1 g_1 + \cdots + \lambda_n g_n$, is a bijection because
-  the $g_i$ form a basis, and it respects addition. So $G \cong \mathbb{F}_2^n = C_2^n$ and $|G| = 2^n$.
-  $\blacksquare$'
+body: 'Every element satisfies $g^2 = e$, so $G$ is abelian by [[grp.foundations.exponent-two-abelian]]. Write it
+  additively. Define scalar multiplication by $\mathbb{F}_2$ by $0 \cdot g = 0$ and $1 \cdot g = g$. The vector
+  space axioms hold: $(\lambda \mu) g = \lambda (\mu g)$ and $\lambda (g + h) = \lambda g + \lambda h$ are checked
+  by trying $\lambda, \mu \in \lbrace 0, 1 \rbrace$; and $(\lambda + \mu) g = \lambda g + \mu g$ holds for $\lambda
+  = \mu = 1$ because $1 + 1 = 0$ in $\mathbb{F}_2$ and $g + g = 0$ in $G$, and for the other choices directly. So
+  $G$ is a vector space over $\mathbb{F}_2$, finite and therefore of finite dimension $n$. Choose a basis $g_1,
+  \dots, g_n$. The map $\mathbb{F}_2^n \to G$, $(\lambda_1, \dots, \lambda_n) \mapsto \lambda_1 g_1 + \cdots + \lambda_n
+  g_n$, is a bijection because the $g_i$ form a basis, and it respects addition. So $G \cong \mathbb{F}_2^n = C_2^n$
+  and $|G| = 2^n$. $\blacksquare$'
 source:
   path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
   first: 758
@@ -26,9 +25,30 @@ references:
 - grp.pgroups.elementary-abelian
 - grp.solvable.minimal-normal-elementary-abelian
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: The first step that $G$ is abelian because every element satisfies $g^2=e$ is exactly the theorem that exponent two forces commutativity.
+- atom: lin.bases.finite-selection
+  capability: apply
+  reason: Since $G$ is finite, the choice of a basis $g_1,\dots,g_n$ uses the selection of a basis from a finite list.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The bijection from $\mathbb{F}_2^n$ to $G$ sending $(\lambda_1,\dots,\lambda_n)$ to $\lambda_1 g_1+\cdots+\lambda_n g_n$ depends on $g_1,\dots,g_n$ being a basis.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The final conclusion $G \cong C_2^n$ rests on the map being a bijection that respects addition, which is a group isomorphism.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The equality $\mathbb{F}_2^n=C_2^n$ in the conclusion uses the description of $C_2^n$ as an elementary abelian $2$-group.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]].'
   related_uses:
   - The same argument for any prime $p$ is [[grp.pgroups.elementary-abelian]]; it is used in [[grp.solvable.minimal-normal-elementary-abelian]]
     and [[grp.pgroups.burnside-basis]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B22.lean
+  declaration: Arche.Lessons.Sol.L8.B22.ex12
+  scope: Every finite group whose non-identity elements have order 2 is isomorphic to C2^n for some n and has order
+    2^n.

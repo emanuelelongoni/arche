@@ -23,6 +23,31 @@ references:
 - grp.sylow.sylow-count-factorial
 - tech.compare-the-order-with-n-factorial
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Here $n_3$ divides $4$ and is $1\bmod 3$, so $n_3$ is $1$ or $4$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: If $n_3=1$, the Sylow $3$-subgroup is normal.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The Sylow $3$-subgroup in question has order $9$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: A normal subgroup different from $\lbrace e\rbrace$ and $G$ shows that $G$ is not simple.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: When $n_3=4$, the four Sylow $3$-subgroups form one orbit under conjugation.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The action on the four Sylow $3$-subgroups is the homomorphism $G\to S_4$ on which the rest of the argument rests.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: If the kernel were $\lbrace e\rbrace$, then $G$ would embed in $S_4$, contradicting that $|G|=36$ does not divide $|S_4|=24$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of $G\to S_4$ is normal, so once it is neither $G$ nor $\lbrace e\rbrace$ it witnesses nonsimplicity.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], then [[tech.compare-the-order-with-n-factorial]].'

@@ -16,6 +16,16 @@ source:
   last: 195
 references:
 - grp.extensions.h2-of-cyclic
+requires:
+- atom: grp.extensions.derivation
+  capability: read
+  reason: The theorem describes $Z^1(Q, A)$, $B^1(Q, A)$ and $H^1(Q, A)$ through the value $d(t)$ of a derivation $d$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $Q$ is cyclic with generator $t$ of order $n$, so a derivation is determined by $d(t)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The answer is the quotient group $\ker N / (1 - t)A$.
 relations:
 - relation: same-idea-as
   target: grp.extensions.h2-of-cyclic

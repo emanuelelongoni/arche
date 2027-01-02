@@ -3,7 +3,7 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof A of the criterion: commutators die in the quotient.**
+  **Proof of the criterion: commutators die in the quotient.**
 
   *Idea.* In $G/N$ the commutator of $aN$ and $bN$ is $[a,b]N$. Two cosets commute exactly when their commutator is the identity coset, that is, when $[a,b] \in N$.
 
@@ -28,17 +28,17 @@ source:
   last: 205
 cited_uses:
 - atom: grp.cosets.normal-subgroup
-  citation: '[[grp.solvable.commutator]] (the identity $ab = [a,b]\,ba$ and the behaviour of commutators
-    under homomorphisms), [[grp.foundations.generated-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
+  citation: '[[grp.solvable.commutator]] (the identity $ab = [a,b]\,ba$ and the behaviour of commutators under homomorphisms),
+    [[grp.foundations.generated-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
 - atom: grp.cosets.quotient-group
-  citation: '[[grp.solvable.commutator]] (the identity $ab = [a,b]\,ba$ and the behaviour of commutators
-    under homomorphisms), [[grp.foundations.generated-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
+  citation: '[[grp.solvable.commutator]] (the identity $ab = [a,b]\,ba$ and the behaviour of commutators under homomorphisms),
+    [[grp.foundations.generated-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
 - atom: grp.foundations.generated-subgroup
-  citation: '[[grp.solvable.commutator]] (the identity $ab = [a,b]\,ba$ and the behaviour of commutators
-    under homomorphisms), [[grp.foundations.generated-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
+  citation: '[[grp.solvable.commutator]] (the identity $ab = [a,b]\,ba$ and the behaviour of commutators under homomorphisms),
+    [[grp.foundations.generated-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
 - atom: grp.solvable.commutator
-  citation: '[[grp.solvable.commutator]] (the identity $ab = [a,b]\,ba$ and the behaviour of commutators
-    under homomorphisms), [[grp.foundations.generated-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
+  citation: '[[grp.solvable.commutator]] (the identity $ab = [a,b]\,ba$ and the behaviour of commutators under homomorphisms),
+    [[grp.foundations.generated-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
 proves: grp.solvable.abelian-quotient-criterion
 scope_review: reconciled
 references:
@@ -48,8 +48,8 @@ references:
 - grp.solvable.commutator
 annotations:
   uses_note:
-  - '[[grp.solvable.commutator]] (the identity $ab = [a,b]\,ba$ and the behaviour of commutators under
-    homomorphisms), [[grp.foundations.generated-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
+  - '[[grp.solvable.commutator]] (the identity $ab = [a,b]\,ba$ and the behaviour of commutators under homomorphisms),
+    [[grp.foundations.generated-subgroup]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
   packaging:
   - Direct; statement 2 is a chain of equivalences.
 requires:
@@ -72,3 +72,9 @@ requires:
   capability: apply
   reason: Compare commuting cosets with vanishing commutators and use the exchange relation for subgroups containing
     the derived subgroup.
+lean:
+  path: lean/Arche/Lessons/Solvable/AbelianQuotientCriterion.lean
+  declaration: Arche.Lessons.Solvable.AbelianQuotientCriterion.criterion_by_commutators
+  scope: 'All four statements for an arbitrary group, including that G'' is the least normal subgroup with abelian
+    quotient. The steps are those of the text: conjugation permutes the commutators, two cosets commute exactly
+    when the commutator lies in N, and ghg^-1 = [g,h]h.'

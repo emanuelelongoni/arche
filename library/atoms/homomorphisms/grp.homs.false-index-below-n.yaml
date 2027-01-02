@@ -11,3 +11,13 @@ source:
   first: 465
   last: 473
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The formula compares $[G:H]$ with $[G/N:HN/N]$, so the meaning of index must be known.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Only the right-hand side is an index in the quotient group $G/N$ involving its subgroup $HN/N$, so the construction of quotient groups from the normal subgroup $N$ is needed.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The subgroup $HN$ is the product of $H$ and $N$, so the product of subgroups appearing in $HN/N$ must be known.

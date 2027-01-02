@@ -1,0 +1,21 @@
+id: cat.sides.false-lower-sets
+kind: refuted-claim
+cluster: cat-sides
+status: draft
+title: Fill the gaps with all lower sets
+gist: It is claimed that the lower sets of an ordered set form the smallest complete lattice that contains it.
+body: |-
+  Let $P$ be a partially ordered set, and let $D(P)$ be the set of all lower sets of $P$, that is, of all $A\subseteq P$ that contain with an element all smaller ones, ordered by inclusion. If $j$ is an embedding of $P$ in a complete lattice $L$, then there is an embedding of $D(P)$ in $L$.
+
+  *Why it is tempting.* The lower sets are closed under all unions and intersections, and $x\mapsto{\downarrow}x$ embeds $P$ among them. For the four numbers $2,3,12,18$ with divisibility the lower sets are the seven sets of the right lattice.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.complete-lattice
+  capability: read
+  reason: The claim is about embeddings in complete lattices.
+- atom: cat.sides.completion
+  capability: compare
+  reason: The right lattice consists of fewer sets.

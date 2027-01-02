@@ -19,3 +19,19 @@ source:
 references:
 - grp.order.eg-divisors-as-exponent-vectors
 - grp.order.subgroups-of-cyclic-as-divisors
+requires:
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: The shapes, subgroup counts and maximal subgroups in the table for $C_8$, $C_{12}$ and $C_{30}$ come from this description of the subgroups of a cyclic group by divisors.
+- atom: grp.order.eg-divisors-as-exponent-vectors
+  capability: apply
+  reason: Writing the subgroup lattice as a product of chains, one for each prime exponent, uses the exponent-vector description in this example.
+- atom: grp.order.boolean-subgroup-lattice
+  capability: apply
+  reason: The distinction in the column 'lattice of subsets' rests on this criterion for a subgroup lattice to be a lattice of subsets, in particular why $C_{12}$ with its $6$ subgroups fails.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The computations of $H\vee K$ and of obtaining orders $2$ or $6$ rather than $12$ use the join of subgroups.
+- atom: grp.products.complement
+  capability: read
+  reason: The assertion that the subgroups of orders $2$ and $6$ have no complement, while those of orders $3$ and $4$ are complements, uses the definition of a complement of a normal subgroup.

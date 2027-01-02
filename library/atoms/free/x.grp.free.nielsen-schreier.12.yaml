@@ -22,3 +22,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The set $T$ contains one word from each right coset, which is what lines (R) and (S) concern.
+- atom: grp.cosets.coset-equality
+  capability: read
+  reason: Line (U) places $u'y$ in the coset $Hu'y=Huy$ by comparing the cosets of $u'$ and $u$.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The argument uses words of the form $t=u\,y$, their length, their letters, and the last letter $y$.
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: Choosing the least word in each coset and deriving $u'<u$ depend on the fixed well-ordering used to define $T$.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: Line (P) speaks of the reduced form $\rho(u'y)$; this theorem defines $\rho(w)$ as the unique reduced word to which $w$ reduces.

@@ -1,0 +1,29 @@
+id: x.logic.compact.involution
+kind: problem
+cluster: logic-compact
+status: draft
+title: A map that undoes itself
+gist: A polynomial map of the complex space into itself that is its own inverse leaves some point where it is.
+body: |-
+  Let $n\ge1$, and let $f:\mathbb C^n\to\mathbb C^n$ be a map whose components are polynomials in $n$ variables. Suppose that $f(f(z))=z$ for all $z\in\mathbb C^n$.
+
+  (a) Show that $f(z)=z$ for some $z\in\mathbb C^n$.
+
+  (b) Let $n=1$, and suppose moreover that $f$ takes the set $\mathbb C\setminus\{0\}$ to itself. Must there be a fixed point in this set? Where does the proof of (a) stop?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.types.ax
+  capability: reconstruct
+  reason: Its proof by finite fields.
+- atom: logic.compact.complex-vote
+  capability: apply
+  reason: From almost all primes to the complex numbers.
+exercises:
+- atom: logic.types.ax
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

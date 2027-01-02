@@ -18,3 +18,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The group $A=(\mathbb{Z}/2^k)^\times$ consists of the odd classes modulo $2^k$ under multiplication.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (b) and (d) ask for the order of $5$ and the largest order of an element of $A$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Part (c) asserts the internal direct decomposition $A=\langle5\rangle\times\langle-1\rangle$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (c) asserts that this product is isomorphic to $C_{2^{k-2}}\times C_2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_{2^{k-2}}\times C_2$ in part (c) is an external direct product.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The subgroups $\langle5\rangle$ and $\langle-1\rangle$ and the groups $C_{2^{k-2}}$ and $C_2$ are cyclic.

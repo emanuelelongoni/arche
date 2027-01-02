@@ -12,3 +12,14 @@ source:
   last: 383
 refutes: grp.foundations.false-a-finite-set-is-a-group
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The set with elements $0$ and $1$ and no chosen operation is seen not to be a group from the requirement that a group is a set together with an operation.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B01.lean
+  declaration: Arche.Lessons.Sol.L1.B01.finite_set_not_group
+  scope: On a two-element set there are 16 binary operations, exactly 2 are group operations (one for each identity),
+    multiplication of 0 and 1 gives a monoid with no inverse of 0, integer 0 has no multiplicative inverse, and
+    every non-empty finite type carries a group operation. The remark that in general many operations work is left
+    out.

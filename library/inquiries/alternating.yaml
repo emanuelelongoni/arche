@@ -1,0 +1,65 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: two-rings
+  title: Two rings that cross
+  question: |-
+    Beads lie in a ring of $m$ places and in another ring of $n$ places. The rings cross, and the place where they cross belongs to both. You may turn each ring by one place, as often as you like, and carry the bead at the crossing along.
+
+    1. Let the rings have exactly one place in common. How many places are there? Take $m = n = 3$ and make a list of all arrangements that can be reached. Then let one ring have three places and the other four.
+    2. Turn one ring, then the other, then the first one back, then the second one back. What has happened? Do this for any $m$ and $n$.
+    3. Describe all arrangements that can be reached, for all $m, n \ge 2$. For which $m$ and $n$ are there arrangements that cannot be reached?
+    4. Now let the rings cross in two places, as rings on a table do. Turn and turn back as before. What is different? Choose small rings, and find out what can be reached. A computer may help with the counting. The places of the two crossings on the rings are yours to choose.
+    5. Build your own puzzle from two or three moves, so that somebody can solve it with the idea of the second part and hardly without it. Write the instructions for solving it.
+  good:
+    - "The second part is a statement about all sizes, with a proof."
+    - "For the third part it is shown that everything claimed can be reached, and also that nothing else can."
+    - "The fourth part says clearly what is proved, what a computer has counted, and what is a guess."
+    - "The puzzle comes with the reason why its solution works."
+  note: |-
+    For the first part: with two rings of three there are $60$ arrangements, and with a ring of three and a ring of four there are $720$.
+
+    Two rings of four places each that cross in two places have six places together. There are ways to place the crossings for which only $120$ of the $720$ arrangements can be reached. If you find one, you have found something remarkable.
+  why: |-
+    *The commutator as a tool.* On paper it is a formula with four letters. Here it is what the hand does.
+- id: ratio
+  title: Four points on a line
+  question: |-
+    For four different numbers $a, b, c, d$ let
+    $$r = \frac{(a - c)(b - d)}{(a - d)(b - c)} .$$
+
+    1. Put in $0, 1, 2, 5$ in a few orders. Then write $a, b, c, d$ in all orders. How many different formulas appear? Which permutations leave the formula alone?
+    2. Express each of the other values by $r$ alone. The permutations now act on expressions in one letter. What does this action forget?
+    3. For some numbers $a, b, c, d$ two of the formulas give the same number. Find all $r$ for which this happens. What do the four points look like then? Allow complex numbers too, and draw the four points in the plane.
+    4. Replace every number $x$ by $\frac{px + q}{sx + t}$ with $pt - qs \ne 0$, where $sx + t$ is not $0$ for any of the four numbers. What happens to $r$? What does this say about photographs of four points on a line?
+    5. Can one invent a quantity for *five* points on a line that takes only few values, and that respects the same replacements? Say what "few" can mean, and prove it.
+  good:
+    - "The number of values is found by a group, and not only by a list."
+    - "The special values of $r$ come with their pictures."
+    - "In the last part a theorem of the inquiry excludes something, and an example shows that the rest happens."
+    - "It says where the numbers must be different and why."
+  note: |-
+    For the first part: there are six formulas.
+  why: |-
+    *Algebra looks at a picture.* The number $r$ is the oldest invariant of projective geometry. That four points give only six formulas, and so at most six values, and not twenty-four, is the exceptional normal subgroup of $S_4$ at work.
+- id: forgetful
+  title: What can be forgotten?
+  question: |-
+    A rule gives every element of a group a note, and the note of a product can be calculated from the notes of the factors. For the group of all permutations of $n$ points, where $n$ is a finite number and at least five, you know all such rules, up to other names for the notes. Here are other groups.
+
+    - The symmetries of a regular polygon with $n$ corners.
+    - The invertible $2 \times 2$ matrices over the field with $2$ elements, and over the field with $3$ elements.
+    - The maps $x \mapsto px + q$ of the real line, with $p \ne 0$.
+    - The rearrangements of the hotel with infinitely many rooms that move only finitely many guests.
+    - A group of your own choice, from any subject.
+
+    1. For each group find as many rules as you can. Say that one rule tells *at least as much* as another if one can calculate the other note from its note. Which rules tell as little as possible without always giving the same note? Which tell as much as possible without telling the whole element? There may be several, or none.
+    2. For at least two of the groups show that you have found all.
+    3. For which of them can one forget in finitely many steps until nothing is left, so that no step can be divided into two smaller ones? Draw the steps. What is forgotten in each step is again a group. Which groups occur?
+    4. Which property of a group decides whether *something* can be forgotten without forgetting all? Collect conditions that are sufficient and conditions that are necessary, and give an example for each where it fails.
+  good:
+    - "Every rule is tested: it is said how the note of a product is found."
+    - "At least one completeness proof uses what a single element forces, and not only a list."
+    - "The steps of the third part are compared between different groups."
+  note: |-
+    For the second group: over the field with two elements there are six matrices, and you know the group already under another name.
+  why: |-
+    *One question for every group.* What a group can forget says more about it than its size.

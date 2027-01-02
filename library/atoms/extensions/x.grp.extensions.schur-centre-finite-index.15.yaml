@@ -14,3 +14,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The group $G$ is assumed to be finitely generated.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The hypothesis speaks of every conjugacy class of $G$ being finite.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The first conclusion is that $Z(G)$ has finite index.
+- atom: grp.cosets.index
+  capability: read
+  reason: The phrase finite index for $Z(G)$ uses the notion of the index of a subgroup.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The second conclusion is that $G'$ is finite.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The last conclusion concerns the elements of $G$ that have finite order.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The last conclusion asks for those elements to form a finite normal subgroup.

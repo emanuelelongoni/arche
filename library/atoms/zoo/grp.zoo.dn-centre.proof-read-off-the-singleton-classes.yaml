@@ -14,11 +14,11 @@ source:
   last: 219
 cited_uses:
 - atom: grp.actions.class-equation
-  citation: '[[grp.zoo.dn-conjugacy-classes]], [[grp.actions.class-equation]] (the centre is the union
-    of the classes of size $1$).'
+  citation: '[[grp.zoo.dn-conjugacy-classes]], [[grp.actions.class-equation]] (the centre is the union of the classes
+    of size $1$).'
 - atom: grp.zoo.dn-conjugacy-classes
-  citation: '[[grp.zoo.dn-conjugacy-classes]], [[grp.actions.class-equation]] (the centre is the union
-    of the classes of size $1$).'
+  citation: '[[grp.zoo.dn-conjugacy-classes]], [[grp.actions.class-equation]] (the centre is the union of the classes
+    of size $1$).'
 proves: grp.zoo.dihedral-centre-polygon-case
 scope_review: reconciled
 references:
@@ -26,11 +26,16 @@ references:
 - grp.zoo.dn-conjugacy-classes
 annotations:
   uses_note:
-  - '[[grp.zoo.dn-conjugacy-classes]], [[grp.actions.class-equation]] (the centre is the union of the
-    classes of size $1$).'
+  - '[[grp.zoo.dn-conjugacy-classes]], [[grp.actions.class-equation]] (the centre is the union of the classes of
+    size $1$).'
   packaging:
   - Direct.
 requires:
 - atom: grp.zoo.dn-conjugacy-classes
   capability: apply
   reason: Singleton conjugacy classes give the central elements for n ≥ 3.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooDihedralSubgroupsAndCentre2/Centre.lean
+  declaration: Arche.Lessons.Astra.ZooDihedralSubgroupsAndCentre2.Centre.certificate
+  scope: Polygon case for n at least three via singleton conjugacy classes, including the distinct half turn for
+    even n.

@@ -1,0 +1,287 @@
+owner: dev.set.choice.climb.four-numbers-at-most
+piles:
+- name: orders
+  title: Well-ordered or not?
+  show: 2
+  place: after the part on all of these steps
+  note: >-
+    *Look for a non-empty part without a first element.* One such part is enough, and an endless way down is one. An order
+    may have elements without a direct predecessor and still be a well-ordering.
+  items:
+  - id: dev.set.choice.climb.four-numbers-at-most/which-well
+    marks:
+      purpose: recognise-well-order
+      capability: recognise
+      about:
+      - set.choice.well-order
+      needs: []
+      world: sets of numbers
+      load: 2
+      belief: A well-ordered set looks like the natural numbers.
+    form: choice
+    many: true
+    question: Which of these sets of real numbers are well-ordered by the usual order?
+    options:
+    - the numbers $1-\frac1n$ with $n=1,2,3,\dots$
+    - the numbers $\frac1n$ with $n=1,2,3,\dots$
+    - the numbers $1-\frac1n$ and $2-\frac1n$ with $n=1,2,3,\dots$
+    - all real numbers from $0$ to $1$
+    notes:
+    - ''
+    - Which is the smallest?
+    - ''
+    - Take the part of all numbers larger than $0$.
+    answer:
+    - 0
+    - 2
+    explanation: >-
+      In the second, the numbers $\frac1n$ go down without end, and there is no least one. In the fourth, the part
+      of all numbers larger than $0$ has no least element, although the whole set has one. The first is the row
+      of the natural numbers once more. In the third two such rows stand one behind the other: a non-empty part
+      has a least element in the first row, or, if it has nothing there, in the second.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.climb.four-numbers-at-most/no-predecessor
+    marks:
+      purpose: limits
+      capability: apply
+      about:
+      - set.choice.well-order
+      needs: []
+      world: rows of natural numbers
+      load: 2
+      belief: In a well-ordering only the first element has no direct predecessor.
+    form: numbers
+    question: >-
+      Put the natural numbers $0,1,2,\dots$ in a new order: first all multiples of $3$, then all numbers that leave
+      the remainder $1$, then all that leave the remainder $2$, each group in the usual order. Which elements have
+      no direct predecessor? Give them in the order of the row.
+    rows:
+    - first
+    - second
+    - third
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: >-
+      These are the first elements of the three groups, $0$, $1$ and $2$. Before $1$ stand all multiples of $3$,
+      and among them there is no last one. The same holds for $2$. Every other number comes directly after another
+      one of its group.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.climb.four-numbers-at-most/least-enough
+    marks:
+      purpose: subsets-matter
+      capability: explain
+      about:
+      - set.choice.well-order
+      needs: []
+      world: orders with a first element
+      load: 2
+      belief: An order with a least element is a well-ordering.
+    form: yesno
+    question: >-
+      A set with a total order has a least element, and so has the set that remains when this element is taken away,
+      and so on, after any finite number of steps. Must the order be a well-ordering?
+    answer: false
+    explanation: >-
+      No, it need not be one. Let first come $0,1,2,\dots$ and after them all negative integers in the usual order. Each time the next
+      natural number is the least one, and after any finite number of steps there is still a least element. But
+      the part of the negative integers has none. *Every* non-empty part has to have a first element, also those
+      to which one does not come in finitely many steps.
+    lean:
+      status: open
+      scope: To be written.
+- name: climbs
+  title: Climb by a rule
+  show: 2
+  place: after the note on the only climb
+  note: >-
+    *What does the rule say to everything so far?* This one question leads from step to step and also past infinitely
+    many steps. The climb ends when the answer is there already.
+  items:
+  - id: dev.set.choice.climb.four-numbers-at-most/climb-four
+    marks:
+      purpose: climb-finite
+      capability: apply
+      about:
+      - set.choice.climb
+      needs: []
+      world: a rule for finite sets
+      load: 1
+      belief: The climb uses all elements.
+    form: numbers
+    question: >-
+      For a subset $A$ of $\lbrace1,2,\dots,10\rbrace$ let $f(A)$ be the sum of the elements of $A$, plus $1$, as
+      long as this is at most $10$. Otherwise let $f(A)=1$. The empty set has the sum $0$. How many elements does
+      the climb have, and what is its last one?
+    rows:
+    - number of elements
+    - last element
+    answer:
+    - 4
+    - 8
+    explanation: >-
+      It begins with $f(\varnothing)=1$. Then $f(\lbrace1\rbrace)=2$, $f(\lbrace1,2\rbrace)=4$ and $f(\lbrace1,2,4\rbrace)=8$.
+      Now the sum is $15$, and so the rule names $1$, which is there already. The climb is $1,2,4,8$. The sets $\varnothing$
+      and $\lbrace1,2,4,8\rbrace$ have the same name.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.climb.four-numbers-at-most/where-ends
+    marks:
+      purpose: climb-past-limit
+      capability: apply
+      about:
+      - set.choice.climb
+      needs: []
+      world: a rule for sets of integers
+      load: 2
+      belief: The climb ends when it has used the steps 0, 1, 2, ….
+    form: choice
+    question: >-
+      For a set $A$ of integers let $f(A)$ be the least natural number that is not in $A$. If all natural numbers
+      are in $A$, let $f(A)=-1$. Which set $W$ does the climb reach?
+    options:
+    - $\mathbb N$
+    - $\mathbb N\cup\lbrace-1\rbrace$
+    - all integers
+    notes:
+    - What does the rule say to $\mathbb N$?
+    - ''
+    - What does it say to $\mathbb N\cup\lbrace-1\rbrace$?
+    answer: 1
+    explanation: >-
+      First come $0,1,2,\dots$ The set of all of them is then asked, and the rule names $-1$. This is new. Then
+      the set $\mathbb N\cup\lbrace-1\rbrace$ is asked, and the answer is again $-1$. Now it is there already. So
+      $W=\mathbb N\cup\lbrace-1\rbrace$, and $-1$ is its *last* element.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.climb.four-numbers-at-most/fault-union
+    marks:
+      purpose: union-well-ordered
+      capability: explain
+      about:
+      - grp.order.false-union-of-well-orders
+      needs: []
+      world: unions of ordered sets
+      load: 3
+      belief: The union of a chain of well-ordered sets is well-ordered.
+    form: fault
+    question: >-
+      Let $A_0\subseteq A_1\subseteq A_2\subseteq\dots$ be well-ordered sets, each with the order that it has in
+      the next one. Let $S$ be a non-empty part of the union. Which is the first line that does not follow?
+    lines:
+    - The set $S$ has an element in some $A_n$.
+    - The set $S\cap A_n$ is a non-empty part of the well-ordered set $A_n$.
+    - So it has a least element $m$.
+    - So $m$ is the least element of $S$.
+    answer: 3
+    explanation: >-
+      It may be that in $A_{n+1}$ new elements came in *below* $m$, and that some of them lie in $S$. This happens
+      with $A_n=\lbrace-n,\dots,0\rbrace$. If each $A_n$ is an initial part of the next one, the line is right,
+      and this is so for climbs.
+    lean:
+      status: open
+      scope: To be written.
+- name: left
+  title: Names and rows
+  show: 2
+  place: after the recall on the next set
+  note: >-
+    *What may the rule use?* The climb itself needs no choice. The axiom comes in at one place only, where somebody
+    has to give the rule. One choice function for the non-empty subsets of the set is enough for the whole row.
+  items:
+  - id: dev.set.choice.climb.four-numbers-at-most/which-two
+    marks:
+      purpose: two-sets-named
+      capability: apply
+      about:
+      - set.choice.two-sets
+      needs: []
+      world: names for subsets
+      load: 2
+      belief: The two sets with the same name are found by chance.
+    form: choice
+    question: >-
+      Beside the subsets of $\lbrace1,2,3,4\rbrace$ stand names. Beside $\varnothing$ stands $3$, beside $\lbrace3\rbrace$
+      stands $1$, beside $\lbrace1,3\rbrace$ stands $4$, and beside $\lbrace1,3,4\rbrace$ stands $1$. Which two
+      sets does the climb show?
+    options:
+    - $\varnothing$ and $\lbrace1,3,4\rbrace$
+    - $\lbrace3\rbrace$ and $\lbrace1,3,4\rbrace$
+    - $\lbrace3\rbrace$ and $\lbrace1,3\rbrace$
+    notes:
+    - Have they the same name?
+    - ''
+    - Have they the same name?
+    answer: 1
+    explanation: >-
+      The name $1$ comes for the second time. The first time it stood beside $\lbrace3\rbrace$, and the second time
+      beside $\lbrace1,3,4\rbrace$. It lies in the larger set and not in the smaller one. The set $\lbrace1,3\rbrace$
+      has the name $4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.climb.four-numbers-at-most/need-choice
+    marks:
+      purpose: where-choice
+      capability: select
+      about:
+      - set.choice.what-is-left
+      needs: []
+      world: sets with and without a rule
+      load: 2
+      belief: Every well-ordering needs the axiom of choice.
+    form: choice
+    many: true
+    question: For which of these sets can one prove without any axiom of choice that it can be well-ordered?
+    options:
+    - the set of all fractions
+    - the set of all finite subsets of $\mathbb N$
+    - the set of all real numbers
+    - a set with a thousand elements
+    notes:
+    - ''
+    - ''
+    - What did we quote about them?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: >-
+      The fractions fit into a list, and the order of the list is a well-ordering. So do the finite subsets of $\mathbb
+      N$, for they have finite names. For a finite set one takes any order, and one such choice is no axiom. For
+      the real numbers it is quoted that the usual axioms without choice, if they are free of contradictions, do not
+      prove that there is a well-ordering. That the real numbers do not fit into a list is no reason for this. We quote
+      [Hartogs' theorem](/atom/set.size.hartogs): without any choice it gives a well-ordered set that has no injective map to $\mathbb N$, and so no list.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.climb.four-numbers-at-most/from-order-to-choice
+    marks:
+      purpose: converse
+      capability: explain
+      about:
+      - set.choice.what-is-left
+      needs: []
+      world: choice from well-orderings
+      load: 2
+      belief: Well-orderings are weaker than choice functions.
+    form: yesno
+    question: >-
+      Suppose that every set can be well-ordered. Can one prove from this, without the axiom of choice, that every
+      family of non-empty sets has a choice function?
+    answer: true
+    explanation: >-
+      Yes. Put all the sets of the family together into one set, their union, and take *one* well-ordering of it.
+      From each set choose its least element. This is a rule. So the axiom of choice and the well-ordering theorem
+      say the same.
+    lean:
+      status: open
+      scope: To be written.

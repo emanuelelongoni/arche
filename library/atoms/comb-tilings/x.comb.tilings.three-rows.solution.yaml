@@ -18,6 +18,10 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.tally.rules
+  capability: apply
+  reason: The recurrences $t_n=t_{n-1}+2u_n$ and $u_n=t_{n-1}+u_{n-1}$ add disjoint first-column cases and count the two positions above and below.
 solves: x.comb.tilings.three-rows
 parts:
 - id: answer

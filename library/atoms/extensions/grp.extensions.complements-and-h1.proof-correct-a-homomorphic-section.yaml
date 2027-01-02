@@ -30,17 +30,17 @@ source:
   last: 269
 cited_uses:
 - atom: grp.extensions.derivation
-  citation: '[[grp.extensions.outer-action]] (for $(\dagger)$), [[grp.extensions.split-iff-complement]],
-    [[grp.extensions.derivation]], [[grp.products.complement]].'
+  citation: '[[grp.extensions.outer-action]] (for $(\dagger)$), [[grp.extensions.split-iff-complement]], [[grp.extensions.derivation]],
+    [[grp.products.complement]].'
 - atom: grp.extensions.outer-action
-  citation: '[[grp.extensions.outer-action]] (for $(\dagger)$), [[grp.extensions.split-iff-complement]],
-    [[grp.extensions.derivation]], [[grp.products.complement]].'
+  citation: '[[grp.extensions.outer-action]] (for $(\dagger)$), [[grp.extensions.split-iff-complement]], [[grp.extensions.derivation]],
+    [[grp.products.complement]].'
 - atom: grp.extensions.split-iff-complement
-  citation: '[[grp.extensions.outer-action]] (for $(\dagger)$), [[grp.extensions.split-iff-complement]],
-    [[grp.extensions.derivation]], [[grp.products.complement]].'
+  citation: '[[grp.extensions.outer-action]] (for $(\dagger)$), [[grp.extensions.split-iff-complement]], [[grp.extensions.derivation]],
+    [[grp.products.complement]].'
 - atom: grp.products.complement
-  citation: '[[grp.extensions.outer-action]] (for $(\dagger)$), [[grp.extensions.split-iff-complement]],
-    [[grp.extensions.derivation]], [[grp.products.complement]].'
+  citation: '[[grp.extensions.outer-action]] (for $(\dagger)$), [[grp.extensions.split-iff-complement]], [[grp.extensions.derivation]],
+    [[grp.products.complement]].'
 proves: grp.extensions.complements-and-h1
 scope_review: reconciled
 references:
@@ -66,11 +66,17 @@ requires:
   reason: Read the corrected section's multiplicativity condition and the principal term produced by conjugation.
 - atom: grp.extensions.first-cohomology-from-derivations
   capability: apply
-  reason: Use closure under addition of derivations and identify equivalence modulo principal derivations with
-    first cohomology.
+  reason: Use closure under addition of derivations and identify equivalence modulo principal derivations with first
+    cohomology.
 - atom: grp.extensions.split-iff-complement
   capability: apply
   reason: Identify homomorphic sections with complements so conjugating the sections accounts for all complements.
 - atom: grp.products.complement
   capability: interpret
   reason: Factor a conjugating element into a kernel element and a member of the complement.
+lean:
+  path: lean/Arche/Lessons/Astra/ExtensionsDerivationsAndSchurZassenhaus1/Complements.lean
+  declaration: Arche.Lessons.Astra.ExtensionsDerivationsAndSchurZassenhaus1.Complements.certificate
+  scope: All five parts for arbitrary split extensions, including the graph under splitting coordinates. The action
+    is specified by conjugation and both cardinalities are given by explicit equivalences, including for infinite
+    groups.

@@ -14,3 +14,19 @@ refutes: grp.homs.false-maximal-subgroup-is-normal
 references:
 - grp.cosets.prime-index-maximal
 - grp.order.false-maximal-normal-is-maximal
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The group $S_3$ used in the witness is the symmetric group on three points.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The notation $(1\,2)$, $(1\,3)$ and $(2\,3)$ in the conjugation calculation is cycle notation for permutations.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: Since $H$ has index $3$, a prime, the theorem on prime index makes $H$ a maximal subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conjugate $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3) \notin H$ shows by the definition that $H$ is not normal in $S_3$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: A quotient group $S_3/H$ exists only when $H$ is normal, so the failure of normality gives no quotient group $S_3/H$.

@@ -1,0 +1,66 @@
+id: x.ana.orbit-means.any-partner.solution
+kind: solution
+cluster: ana-orbit-means
+status: draft
+title: One factor settles, the other is averaged
+gist: The overlaps for the first motion are nearly constant at most times, so in the average of the products they
+  can be replaced by the constant.
+body: |-
+  *The answer*
+
+  (c) No. For the exchange of two points $T\times T$ is not ergodic.
+
+  *The argument*
+
+  *Step 1.* For measurable $A,B\subseteq X$ and $C,D\subseteq Y$ let $a_i=\mu(T^{-i}(A)\cap B)$ and $c_i=\nu(S^{-i}(C)\cap D)$. Then $\frac1n\sum_{i<n}a_ic_i\to\mu(A)\mu(B)\nu(C)\nu(D)$. With $p=\mu(A)\mu(B)$ we have $\bigl|\frac1n\sum a_ic_i-p\,\frac1n\sum c_i\bigr|\le\frac1n\sum|a_i-p|$, because $0\le c_i\le1$. The right side tends to $0$ by [[ana.orbit-means.two-copies]], and $\frac1n\sum c_i\to\nu(C)\nu(D)$ by [[ana.ergodic.ergodic]].
+
+  *Step 2.* Part (a) holds. The first step says that the condition (c) of [[ana.ergodic.ergodic]] holds for $T\times S$ and the rectangles $A\times C$ and $B\times D$. It is additive, so it holds for finite disjoint unions of rectangles. Every measurable $E\subseteq X\times Y$ is up to a set of measure less than $\varepsilon$ such a union, and then all averages change by at most $2\varepsilon$ and the product of the measures too. So the condition holds for all measurable sets.
+
+  *Step 3.* Part (b) holds. Let $Y=\{0,1\}$ with the weight $\frac12$ for each point, and let $S$ exchange them. This map is ergodic. Let $T^{-2}(A)=A$, and let $E$ consist of the pairs $(x,0)$ with $x\in A$ and the pairs $(x,1)$ with $T(x)\in A$. The map $T\times S$ sends $(x,0)$ to $(T(x),1)$, which belongs to $E$ exactly if $T^2(x)\in A$, that is, if $x\in A$. It sends $(x,1)$ to $(T(x),0)$, which belongs to $E$ exactly if $T(x)\in A$. So $E$ is equal to its preimage. Its measure is $\frac12\mu(A)+\frac12\mu(T^{-1}(A))=\mu(A)$. By (a) this is $0$ or $1$.
+
+  *Step 4.* For part (c) let $T$ be the exchange of two points. It is ergodic, and the pairs of equal points form a set of the measure $\frac12$ that $T\times T$ does not change. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.orbit-means.any-partner
+requires:
+- atom: ana.orbit-means.two-copies
+  capability: apply
+  reason: The overlaps differ from the product of the measures by numbers whose averages tend to zero.
+- atom: ana.ergodic.ergodic
+  capability: apply
+  reason: Ergodic maps are recognised by the averages of overlaps.
+- atom: ana.ergodic.false-power
+  capability: read
+  reason: The exchange of two points is ergodic, and its square is not.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For measurable $A,B\subseteq X$ and $C,D\subseteq Y$ let $a_i=\mu(T^{-i}(A)\cap B)$ and $c_i=\nu(S^{-i}(C)\cap
+    D)$.
+  title: Rectangles
+- id: s2
+  output: Part (a) holds.
+  title: All sets
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The double step
+  after:
+  - s2
+- id: s4
+  output: For part (c) let $T$ be the exchange of two points.
+  title: An ergodic map is not enough
+lean:
+  path: lean/Arche/Lessons/Next/N14Ergodic/AnyPartner.lean
+  declaration: Arche.Lessons.Next.N14Ergodic.AnyPartner.any_partner
+  scope: 'All three parts, by the four steps of the prose: (a) for all probability spaces, by rectangles, finite
+    disjoint unions of rectangles and approximation, with (b) of ana.orbit-means.two-copies from its certificate;
+    (b) by the exchange of two points and the set E of the prose; (c) by the exchange of two points with the weights
+    1/2, which is proved to be ergodic, and the pairs of equal points of measure 1/2.'

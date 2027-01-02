@@ -7,6 +7,8 @@ checks: dev.grp.products.complements.count-and-conjugacy/checks/
 purpose: >-
   For a reader who can multiply in a semidirect product: how the complements of a normal subgroup are found by
   comparing them with one of them, which of them are conjugate, and which subgroups and quotients inherit a complement.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.complement-is-transversal-subgroup, capability: apply}
   - {atom: grp.products.semidirect-unique-factorisation, capability: apply}
@@ -142,6 +144,8 @@ In $S_4$ let $V$ consist of $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3
 
 Only $e$ in $V$ fixes a point, and $4 \cdot 6 = 24$, so each stabiliser is a complement. They are conjugate, because for each point $i$ some element of $V$ carries $4$ to $i$. That there are no other complements takes [a little more work](/atom/grp.products.eg-complements-of-klein-in-s4).
 
+::live grp-products/candidates show=classes
+
 ::drills one-class
 
 ## What passes to subgroups and quotients
@@ -172,7 +176,7 @@ One might expect a complement also for a smaller normal subgroup.
 :::atom grp.products.false-complement-passes-to-smaller-normal | A smaller normal subgroup
 *"If $N$ has a complement in $G$, then so does every normal subgroup of $G$ that is contained in $N$."*
 
-In $D_4$ the rotations have four complements. The subgroup $\lbrace e, r^2 \rbrace$ has none. A complement would have order four, and every subgroup of order four contains at least two rotations, and so it contains $r^2$.
+In $D_4$ the rotations have four complements. The subgroup $\lbrace e, r^2 \rbrace$ is normal too, because $r^2$ commutes with every element of $D_4$, but it has none. A complement would have order four, and every subgroup of order four contains at least two rotations, and so it contains $r^2$.
 :::
 
 ## What to take with you

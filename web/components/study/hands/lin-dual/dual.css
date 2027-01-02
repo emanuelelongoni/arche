@@ -1,0 +1,91 @@
+.page .plate .given {
+  font-size: 1.15em;
+}
+.page .plate .given p {
+  margin: 0;
+  padding: 8px 0;
+}
+.page .plate .given .scrub {
+  min-width: 1.6em;
+  text-align: center;
+}
+.page .plate .given .given__asked {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--ink-4);
+}
+.areas .areas__in {
+  fill: var(--moss);
+  fill-opacity: 0.3;
+}
+.sheet2 .level {
+  fill: none;
+  stroke: var(--moss);
+  stroke-width: 1.6;
+}
+.sheet2 .level--0 {
+  stroke: var(--canopy);
+  stroke-width: 4;
+  stroke-opacity: 0.55;
+}
+.copies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 40px;
+  margin: 18px 0 22px;
+}
+.page .plate .copies .big {
+  margin-bottom: 8px;
+}
+.page .plate .copies dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 14px;
+  margin: 0;
+}
+.page .plate .copies :is(dt, dd) {
+  margin: 0;
+  padding: 7px 0;
+  border-top: 1px solid var(--ink-5);
+}
+.page .plate .copies dt {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.copies dd {
+  text-align: right;
+  font-feature-settings: "tnum", "lnum";
+}
+.copies dd[data-key] {
+  font-weight: 600;
+}
+.bakery {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  gap: 12px 22px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  text-align: center;
+  font-size: 1.15em;
+  font-feature-settings: "tnum", "lnum";
+}
+.bakery__row {
+  display: contents;
+}
+.bakery .scrub {
+  min-width: 2em;
+  padding-block: 7px;
+}
+.bakery b {
+  color: var(--canopy-deep);
+}
+@media (max-width: 720px) {
+  .copies {
+    grid-template-columns: 1fr;
+  }
+  .bakery {
+    gap: 12px 12px;
+    font-size: 1em;
+  }
+}

@@ -21,16 +21,41 @@ source:
 solves: x.grp.foundations.exponents.05
 techniques:
 - atom: tech.check-on-generators
-  citation: '[[tech.check-on-generators]]: the elements commuting with $a$ are shown to be closed under
-    products and inverses, and so they contain everything built from $b$.'
+  citation: '[[tech.check-on-generators]]: the elements commuting with $a$ are shown to be closed under products
+    and inverses, and so they contain everything built from $b$.'
 references:
 - grp.cosets.centraliser
 - grp.foundations.commuting-powers
 - grp.foundations.commuting-powers.proof-conjugation-fixes-powers
 - tech.check-on-generators
+requires:
+- atom: grp.foundations.associativity
+  capability: apply
+  reason: The product calculation $a(xy) = (ax)y = (xa)y = x(ay) = x(ya) = (xy)a$ and the inverse calculation use reassociation of products.
+- atom: grp.foundations.neutral-element
+  capability: apply
+  reason: The identity step $ae = a = ea$ and the start $b^0 = e$ use the neutral element properties.
+- atom: grp.foundations.invertible-element
+  capability: apply
+  reason: The inverse step multiplies by $x^{-1}$ and cancels $x$ and $x^{-1}$ to obtain $x^{-1}a = a x^{-1}$.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: The induction for powers starts from $b^0 = e$ and uses $b^{n+1} = b^n b$, while negative $n$ uses $b^n = (b^{-n})^{-1}$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The equality $b^n = (b^{-n})^{-1}$ for negative $n$ is taken from the laws of exponents.
+- atom: grp.foundations.closed-subset
+  capability: apply
+  reason: The induction and the product-of-several-factors step use closure under products and inverses.
 annotations:
   technique_note:
-  - '[[tech.check-on-generators]]: the elements commuting with $a$ are shown to be closed under products
-    and inverses, and so they contain everything built from $b$.'
+  - '[[tech.check-on-generators]]: the elements commuting with $a$ are shown to be closed under products and inverses,
+    and so they contain everything built from $b$.'
   related_uses:
   - '[[grp.foundations.commuting-powers.proof-conjugation-fixes-powers]]; [[grp.cosets.centraliser]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B16.lean
+  declaration: Arche.Lessons.Sol.L1.B16.commuting_elements
+  scope: In every group, the set of elements commuting with a contains 1, is closed under products, inverses and
+    integer powers, contains every finite product of its elements and their inverses, and is the centraliser of
+    a.

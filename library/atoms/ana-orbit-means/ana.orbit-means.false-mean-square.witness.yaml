@@ -1,0 +1,36 @@
+id: ana.orbit-means.false-mean-square.witness
+kind: witness
+cluster: ana-orbit-means
+status: draft
+title: A lamp that never stops going round
+gist: Arcs of the lengths one, one half, one third and so on are laid one behind the other round a circle, and they
+  cover every point infinitely often.
+body: |-
+  Let $h_0=0$ and $h_n=1+\frac12+\cdots+\frac1n$. Let $f_n$ be $1$ on the arc of the points $x+\mathbb Z$ with $h_{n-1}\le x<h_n$ and $0$ elsewhere. This arc has the length $\frac1n$. So $\int f_n^2\,dx=\frac1n\to0$.
+
+  The numbers $h_n$ grow beyond all bounds. So the intervals $[h_{n-1},h_n)$ cover all real numbers $\ge0$ without gaps. Let $x\in[0,1)$. Each of the numbers $x,x+1,x+2,\ldots$ lies in one of the intervals. For $n\ge2$ an interval is shorter than $1$, so different members of this list lie in different intervals. So $f_n(x)=1$ for infinitely many $n$, and $f_n(x)$ does not tend to $0$. This holds for every $x$.
+
+  The lamp is slow. After a million arcs it has gone round only fourteen times, since $h_{1000000}=14.39\ldots$
+
+  *What is true*
+
+  If $\int f_n^2\,dx\to0$, some subsequence tends to $0$ at almost every point, by [[ana.measure.lp]]. Here one may take the $n$ among the powers of two, up to finitely many for almost every $x$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ana.orbit-means.false-mean-square
+requires:
+- atom: ana.measure.lp
+  capability: read
+  reason: What is true for a subsequence.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N14Ergodic/Lamp.lean
+  declaration: Arche.Lessons.Next.N14Ergodic.Lamp.lamp
+  scope: The functions of the prose on ℝ/ℤ are measurable, their mean squares are 1/n, and at every point they are
+    1 for infinitely many n, so the claim is false, also for functions with integrable squares. The numbers 14.39
+    < h_{1000000} < 14.40 are the theorem slow, the subsequence that converges almost everywhere is some_subsequence
+    (from Mathlib), and the powers of two are powers_of_two (Borel and Cantelli), all in the same file.

@@ -1,37 +1,47 @@
 # The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
 - id: m1
-  place: '"There is no room"'
+  place: '"There is no room", the pause of "All differences at once" (the only line is the coast), and the lines that cross, before the table of "Take one
+    thing away"'
   claim: >-
-    In the real plane let A = {y <= 0} and B = {x > 0, y >= 1/x}. Both are closed and convex and have no common point. A line that is not horizontal meets A; a horizontal
-    line y = c with c <= 0 lies in A; for c > 0 the point (2/c, c/2) of B is below the line y = c and the point (1/c, c) of B is on it. So no line touches neither
-    of the sets. The line y = 0 is a wall. A point and a circle around it (the border only) have no wall.
+    In the real plane let A = {y <= 0} and B = {x > 0, y >= 1/x}. Both are closed and convex and have no common point. A line that is not horizontal meets
+    A; a horizontal line y = c with c <= 0 lies in A; for c > 0 the point (2/c, c/2) of B is below the line y = c and the point (1/c, c) of B is on it.
+    So no line touches neither of the sets. The line y = 0 is a wall. A point and a circle around it (the border only) have no wall. Two different lines
+    that cross in a point are convex and have no wall. The coast y = 0 is the only wall between A and B.
   lean:
     path: lean/Arche/Developments/SeaAndGarden/Claim1.lean
     declaration: Arche.Developments.SeaAndGarden.Claim1.certificate
-    scope: All parts of the claim, in the real plane. It is shown that every line, given by a point and a direction, has a point in one of the two sets, and that
-      the zeros of an affine function that is not constant are always such a line. For the circle the statement is proved for every centre and every positive radius,
-      with the point on either side of the wall.
+    scope: 'All parts of the claim, in the real plane. It is shown that every line, given by a point and a direction, has a point in one of the two sets,
+      and that the zeros of an affine function that is not constant are always such a line. For the circle the statement is proved for every centre and
+      every positive radius, with the point on either side of the wall. For the lines it is proved for every two different lines with a common point, with
+      either line on either side of the wall. That the coast is the only wall is proved for every affine function that is not constant and has the signs
+      of a wall, with either set on either side: its zeros are the line y = 0.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"Paint every point", Zorn and the reason after the join'
   claim: >-
-    In an affine space over an ordered field, for A convex and B any set with A and B disjoint: the union of a non-empty chain of convex sets that contain A and avoid
-    B is such a set, so there is a maximal one C. If C is maximal and not empty and B arbitrary, then for each P not in C there is D in C such that [P, D] meets B.
+    In an affine space over an ordered field, for A convex and B any set with A and B disjoint: the union of a non-empty chain of convex sets that contain
+    A and avoid B is such a set, so there is a maximal one C. If C is maximal and not empty and B arbitrary, then for each P not in C there is D in C such
+    that [P, D] meets B. If the space is countable and A is convex and disjoint from B, one can take one point after the other, in any list in which every
+    point occurs: begin with A, and add a point together with everything that this makes necessary, that is, take the convex hull, unless that would touch
+    B. The union of all steps is a maximal set.
   lean:
     path: lean/Arche/Developments/SeaAndGarden/Claim2.lean
     declaration: Arche.Developments.SeaAndGarden.Claim2.certificate
-    scope: All parts of the claim, over every ordered field and for affine spaces of every dimension. Maximal means that the set is convex, contains A, avoids B and
-      lies in no larger set of this kind. The second part holds for any sets A and B, convex or not.
+    scope: All parts of the claim, over every ordered field and for affine spaces of every dimension. Maximal means that the set is convex, contains A,
+      avoids B and lies in no larger set of this kind. The second part holds for any sets A and B, convex or not. For a countable space it is proved that
+      such a list exists, that each step is a convex set that contains A, avoids B and contains the step before, and that for every such list the union
+      is maximal. The list may name a point more than once. The argument for this part does not use Zorn's lemma. The decision in each step, whether the
+      hull touches B, is made by classical logic; no method of computing it is claimed.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: The exercise "The rest is convex, too"
@@ -53,37 +63,43 @@
 - id: m4
   place: '"A border that is not there"'
   claim: >-
-    The painting of the rational numbers (red: x < 0 or x^2 < 2) has both colours convex and there is no rational c with all red numbers <= c and all blue ones >=
-    c; for each rational r there is a red number > r or a blue number < r. On the real line, if two non-empty convex sets are complementary, with red on the left,
-    then for c the least upper bound of red every number < c is red and every number > c is blue.
+    The painting of the rational numbers (red: x < 0 or x^2 < 2) has both colours convex and there is no rational c with all red numbers <= c and all blue
+    ones >= c; for each rational r there is a red number > r or a blue number < r. On the real line, if two non-empty convex sets are complementary, with
+    red on the left, then for c the least upper bound of red every number < c is red and every number > c is blue. In R^n, if a convex set has a convex
+    complement and neither is empty, there is an affine function f, not constant, with f <= 0 on the set and f >= 0 on the complement, and the border of
+    the set is exactly the hyperplane f = 0.
   lean:
     path: lean/Arche/Developments/SeaAndGarden/Claim4.lean
     declaration: Arche.Developments.SeaAndGarden.Claim4.certificate
-    scope: All parts of the claim. On the real line it is also proved that one of the two colours is always on the left, and that the least upper bound exists. Red
-      on the left means that every red number is smaller than every blue one.
+    scope: All parts of the claim. On the real line it is also proved that one of the two colours is always on the left, and that the least upper bound
+      exists. Red on the left means that every red number is smaller than every blue one. The statement in R^n is proved for every n, for the space of n
+      real coordinates; the border is the topological boundary of the convex set.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
-  place: '"All differences at once", first part and the pause'
+  place: '"All differences at once", first part and the pause, with the sentence that a single line might still fit between two such sets'
   claim: >-
-    For A, B convex, non-empty and disjoint in R^n: M = {b - a} is convex and 0 is not in M; if u . a <= u . b for all a, b, then with c = sup u . a we have u . a
-    <= c <= u . b. For the sea and the garden M is exactly {(x, y) : y > 0}; the vectors u not 0 with u . m >= 0 for all m in M are exactly the positive multiples
-    of (0, 1); M is not closed and has elements as near to 0 as one likes.
+    For A, B convex, non-empty and disjoint in R^n: M = {b - a} is convex and 0 is not in M; if u . a <= u . b for all a, b, then with c = sup u . a we
+    have u . a <= c <= u . b. For the sea and the garden M is exactly {(x, y) : y > 0}; the vectors u not 0 with u . m >= 0 for all m in M are exactly the
+    positive multiples of (0, 1); M is not closed and has elements as near to 0 as one likes. The garden {x > 0, y >= 1/x} and its mirror image {x > 0,
+    y <= -1/x} are closed and convex, have no common point and come as near to each other as one likes, and yet the line y = 0 lies between them and touches
+    neither.
   lean:
     path: lean/Arche/Developments/SeaAndGarden/Claim5.lean
     declaration: Arche.Developments.SeaAndGarden.Claim5.certificate
-    scope: All parts of the claim, in the space of n real coordinates with its usual dot product and length, for every n. Beyond the claim it is proved that the condition
-      u . a <= u . b for all a and b is the same as u . m >= 0 for all differences m, and that c is the least upper bound of the numbers u . a. For the sea and the
-      garden all statements about M are proved for the sets of the page.
+    scope: All parts of the claim, in the space of n real coordinates with its usual dot product and length, for every n. Beyond the claim it is proved
+      that the condition u . a <= u . b for all a and b is the same as u . m >= 0 for all differences m, and that c is the least upper bound of the numbers
+      u . a. For the sea and the garden all statements about M are proved for the sets of the page. The mirror image of the garden is an example that the
+      page does not name; it shows that a line can still fit between two closed convex sets that have no gap between them.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '"All differences at once", the nearest point and the step to all differences'
@@ -108,38 +124,44 @@
   place: '"Take one thing away": the pause and the last line of the table, with part (b) of the problem on half-spaces'
   claim: >-
     No affine function on the real vector space of polynomials that is not constant has f(0) <= 0 and f >= 0 on the polynomials with positive leading coefficient,
-    nor f(0) >= 0 and f <= 0 on them. That set is convex and does not contain 0. The hull of the line y = 0 and the point (0,1) is {0 <= y < 1} together with (0,1)
-    and is not closed; the hull of finitely many points of R^n is compact. (Reuse the certificates of geo.between.false-every-dimension and false-closed-hull.) The
-    space of polynomials can be divided into two convex parts, one containing 0 and one containing that set.
+    nor f(0) >= 0 and f <= 0 on them. That set is convex and does not contain 0. The hull of the line y = 0 and the point (0,1) is {0 <= y < 1} together
+    with (0,1) and is not closed; the hull of finitely many points of R^n is compact. (Reuse the certificates of geo.between.false-every-dimension and false-closed-hull.)
+    The space of polynomials can be divided into two convex parts, one containing 0 and one containing that set. The line y = 2 together with the point
+    (1,1) is a closed set whose hull is not closed and has no point that is nearest to 0.
   lean:
     path: lean/Arche/Developments/SeaAndGarden/Claim7.lean
     declaration: Arche.Developments.SeaAndGarden.Claim7.certificate
-    scope: 'All parts of the claim. The signs are excluded for every affine function on the space of polynomials that is not constant, by the certificate of geo.between.false-every-dimension,
-      and the hulls are those of the certificate of geo.between.false-closed-hull. In addition: for every division of the space into a part with 0 and a rest that
-      contains the polynomials with a positive leading coefficient, no wall separates the two parts.'
+    scope: 'All parts of the claim. The signs are excluded for every affine function on the space of polynomials that is not constant, by the certificate
+      of geo.between.false-every-dimension, and the hulls are those of the certificate of geo.between.false-closed-hull. In addition: for every division
+      of the space into a part with 0 and a rest that contains the polynomials with a positive leading coefficient, no wall separates the two parts. The
+      example without a nearest point is proved in the plane with its usual length: every point of the hull is farther from 0 than 1, and for each point
+      of the hull another one is nearer to 0. It is the example of the page, reflected and shifted.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem "A machine that knows only one line"
   claim: >-
-    As in the solution, in R^n. 1: finite non-empty sets R, B: there is an affine f with f < 0 on R and f > 0 on B iff the hulls are disjoint. 2: the four points
-    of the square cannot be divided. 3: for n+1 affinely independent points and every marking with both colours there is such an f, namely the sum of the blue barycentric
-    coordinates minus the red ones, with values 1 and -1. 4: for any n+2 different points of R^n (n >= 1) there is a marking with both colours for which the hulls
-    have a common point.
+    As in the solution, in R^n. 1: finite non-empty sets R, B: there is an affine f with f < 0 on R and f > 0 on B iff the hulls are disjoint. 2: the four
+    points of the square cannot be divided. 3: for n+1 affinely independent points and every marking with both colours there is such an f, namely the sum
+    of the blue barycentric coordinates minus the red ones, with values 1 and -1. 4: for any n+2 different points of R^n (n >= 1) there is a marking with
+    both colours for which the hulls have a common point. n + 1 is the largest number of points for which there is a list of so many points where the machine
+    can succeed for every marking with both colours: such a list of n + 1 points exists, and for every list of n + 2 or more points some marking with both
+    colours fails.
   lean:
     path: lean/Arche/Developments/SeaAndGarden/Claim8.lean
     declaration: Arche.Developments.SeaAndGarden.Claim8.certificate
-    scope: All four parts of the claim, in the space of n real coordinates for every n. A list of points is marked by marking its places. In part 3 it is also proved
-      that n + 1 points lie in no smaller flat exactly if they are affinely independent, and that the list of weights is unique. Part 4 is proved for any list of
-      n + 2 points, different or not, with the relation and the common point of the solution. The closing remark of the page, that n + 1 is the largest number of
-      points for which every marking can be learned, is not part of the theorem.
+    scope: 'All four parts of the claim, in the space of n real coordinates for every n. A list of points is marked by marking its places. In part 3 it
+      is also proved that n + 1 points lie in no smaller flat exactly if they are affinely independent, and that the list of weights is unique. Part 4 is
+      proved for any list of n + 2 points, different or not, with the relation and the common point of the solution. The closing remark is proved for every
+      n: there are n + 1 different points for which the machine can succeed for every marking with both colours, and for every list of at least n + 2 points,
+      different or not, there is a marking with both colours for which it cannot succeed. The remark about other machines is not part of the theorem.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

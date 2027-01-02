@@ -35,10 +35,40 @@ references:
 - grp.order.chains-and-antichains
 - grp.permutations.an-simple
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The subgroups of $\mathbb{Z}/n$ are the $\langle d\rangle$ with $d$ a positive divisor of $n$, of order $n/d$.
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: apply
+  reason: The inclusion $\langle a\rangle\subseteq\langle b\rangle$ is equivalent to $b\mid a$, which translates chains into divisor chains.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The applications of the cyclic subgroup theorem to $\mathbb{Z}/n$ use that $\mathbb{Z}/n$ is cyclic of order $n$.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Each quotient $q_i=d_{i-1}/d_i\ge2$ has at least one prime factor, so its $\Omega$ is at least $1$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The equality $\Omega(q_1\cdots q_\ell)=\Omega(q_1)+\cdots+\Omega(q_\ell)$ follows because prime exponents add under multiplication.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The absence of two proper non-trivial subgroups of $S_3$ one inside the other rules out a chain of length $3$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The only subgroup orders in $D_4$ are $1,2,4,8$, which limits a chain to four members.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In part (c), Lagrange's theorem gives $\lvert H_{i-1}\rvert\mid\lvert H_i\rvert$ along any chain.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'
   related_uses:
-  - Chains and chain conditions in general are [[grp.order.chains-and-antichains]]; the chains of subgroups
-    of a cyclic group are [[grp.foundations.subgroup-lattice-of-cyclic]]; Exercise 18(b) uses the chain
-    for $n = p^k$.
+  - Chains and chain conditions in general are [[grp.order.chains-and-antichains]]; the chains of subgroups of a
+    cyclic group are [[grp.foundations.subgroup-lattice-of-cyclic]]; Exercise 18(b) uses the chain for $n = p^k$.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B27.lean
+  declaration: Arche.Lessons.Sol.L1.B27.lattice_19
+  scope: The greatest chain length is the number Omega(n) of prime factors in Z/n for every n, with the tabulated
+    values, 2 for S3 and 3 for D4, and Omega(n) bounds chains in every group of order n and is attained. The closing
+    remark that chains in A6 have length at most 5 is left out.

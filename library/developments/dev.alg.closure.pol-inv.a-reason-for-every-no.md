@@ -5,6 +5,8 @@ status: draft
 commission: the reading "operations-and-relations" of the inquiry "two-orders" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.closure.pol-inv.a-reason-for-every-no/checks/
 mathematics: dev.alg.closure.pol-inv.a-reason-for-every-no/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -66,7 +68,7 @@ These four rows are our relation $\varrho$. It has four rows and four places.
 :::pause
 Which operations with two places preserve this $\varrho$? First, why do $\wedge$ and $\vee$ preserve it? And then let $f$ with two places preserve it. Apply $f$ to the rows of $x$ and of $y$. What do you get?
 +++
-If one applies $\wedge$ to the rows of two operations $g$ and $h$, place by place, one gets the row of $g \wedge h$. This can be built if $g$ and $h$ can. So it is one of the rows.
+If one applies $\wedge$ to the rows of two operations $g$ and $h$, place by place, one gets the row of $g \wedge h$. This can be built if $g$ and $h$ can. So it is one of the rows. In the same way $\vee$ gives the row of $g \vee h$. The operations $x$ and $y$ preserve $\varrho$ too: each returns one of the rows it was given.
 
 In the four columns the rows of $x$ and $y$ have the entries $00$, $01$, $10$, $11$. So if one applies $f$ to them, one gets $f(0,0), f(0,1), f(1,0), f(1,1)$. *This is the row of $f$ itself.* If $f$ preserves $\varrho$, this row belongs to $\varrho$. So $f$ is one of the four operations.
 :::
@@ -83,11 +85,13 @@ Here $|A|$ is the number of elements of $A$, and a *projection* returns one of i
 What had you counted as a reason? Is the order among them, or something with more places?
 :::
 
-So [operations and relations][^table] are in the same position as people and languages, or as laws and algebras. An operation fits a relation if it preserves it. On a finite set that is not empty, the sets of operations that contain the projections and are closed under composing are answered by sets of relations. The theorem goes back to Geiger and to Bodnarčuk, Kalužnin, Kotov and Romov, around 1969.
+So [operations and relations][^table] are in the same position as people and languages, or as laws and algebras. An operation fits a relation if it preserves it. On a finite set that is not empty, the sets of operations that contain the projections and are closed under composing are answered by sets of relations. The theorem is due to [Geiger](https://doi.org/10.2140/pjm.1968.27.95) (1968) and to [Bodnarčuk, Kalužnin, Kotov and Romov](https://doi.org/10.1007/BF01070906) (1969).
 
 [^table]: From a table of what fits what one gets two maps, and going there and back is a closure. [More about such tables](/read/dev.alg.closure.from-relation.who-speaks-what).
 
 ::drills reason
+
+::live alg-closure/own-gates
 
 ## On an infinite set one can be deceived
 
@@ -107,7 +111,9 @@ If two maps move only finitely many numbers, then so does one after the other. B
 Let $g$ send each of the numbers $a_1, \dots, a_k$ to the next one, and leave all others where they are. It moves only finitely many numbers. So it preserves the relation, and $(g(a_1), \dots, g(a_k)) = (a_1 + 1, \dots, a_k + 1)$ belongs to it.
 :::
 
-A relation looks through a window with $k$ places. Through each such window the map $a \mapsto a + 1$ looks like one that can be built. Only all windows together show that it cannot.
+A relation looks through a [window with $k$ places][^elsewhere]. Through each such window the map $a \mapsto a + 1$ looks like one that can be built. For any finite list of numbers there is one map that can be built and agrees with it there. But no single one agrees with it on all numbers, and no relation can say so.
+
+[^elsewhere]: Open sets of an infinite product look through such windows too: around each of its points, such a set contains a smaller open set that restricts only finitely many coordinates. In that topology $a \mapsto a + 1$ is a limit of maps that move finitely many numbers. [How many coordinates may an open set restrict?](/read/dev.top.built.product-map.all-coordinates)
 
 ::drills infinite
 

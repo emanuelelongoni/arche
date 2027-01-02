@@ -20,3 +20,22 @@ references:
 - grp.abelian.finitely-generated-structure
 - grp.order.abelian-maximal-subgroup-criterion
 - grp.order.maximal-subgroup-exists
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The false statement asserts that a divisible group can be finitely generated, so the notion of a finite generating set is needed.
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: The claim is about a non-zero divisible group, so the reader needs the definition of divisibility in an abelian group.
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: Part 5 of the proposition supplies the refutation, since it says that the only finitely generated divisible abelian group is $0$.
+- atom: grp.abelian.finitely-generated-structure
+  capability: apply
+  reason: The first argument writes a finitely generated abelian group as $\mathbb{Z}^s \times C$ with $C$ finite, using the structure theorem.
+- atom: grp.order.maximal-subgroup-exists
+  capability: apply
+  reason: The second argument needs a maximal subgroup of a non-zero finitely generated group, which is the existence result invoked here.
+- atom: grp.order.abelian-maximal-subgroup-criterion
+  capability: apply
+  reason: The second argument uses that a maximal subgroup $M$ of the abelian group contains $pG$ with prime index $p$, so $pG \ne G$ contradicts divisibility.

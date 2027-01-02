@@ -32,6 +32,13 @@ references:
 - grp.series.false-semidirect-decompositions-are-unique
 - grp.series.sum-of-several-normal-endomorphisms
 - grp.series.unique-decomposition-without-central-automorphisms
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The theorem is about Remak decompositions, which write $G$ as a direct product of indecomposable subgroups.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Existence and uniqueness are claimed for groups that satisfy Max-n and Min-n.
 relations:
 - relation: uses
   target: grp.series.direct-decomposition-exists

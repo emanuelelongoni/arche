@@ -19,11 +19,28 @@ references:
 - grp.zoo.q8
 - grp.zoo.s3
 - grp.zoo.v4
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The product of two different elements $x, y$ of $\lbrace a, b, ab \rbrace$ is the third by item 3, which forces $H = V$.
+- atom: grp.foundations.hasse-diagram
+  capability: apply
+  reason: The covering relation defined for a Hasse diagram decides which of the six drawn lines are exactly the coverings.
+- atom: grp.foundations.one-step-subgroup-test
+  capability: apply
+  reason: The sets $\lbrace e, x \rbrace$ are shown to be subgroups by containing $e$, being closed under products and containing inverses.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: Since $x^2 = e$ and $x^{-1} = x$, the powers of $x$ are just $e$ and $x$, so $\lbrace e, x \rbrace = \langle x \rangle$.
 annotations:
   technique_note:
-  - 'None from the registry. The solution uses closure under products: a subgroup containing two involutions
-    contains their product.'
+  - 'None from the registry. The solution uses closure under products: a subgroup containing two involutions contains
+    their product.'
   related_uses:
-  - The same closure argument shows that a subgroup of $S_3$ containing two different transpositions is
-    all of $S_3$ ([[grp.zoo.s3]]); the subgroup lattices of $D_4$ and $Q_8$ are drawn in [[grp.zoo.d4]]
-    and [[grp.zoo.q8]].
+  - The same closure argument shows that a subgroup of $S_3$ containing two different transpositions is all of $S_3$
+    ([[grp.zoo.s3]]); the subgroup lattices of $D_4$ and $Q_8$ are drawn in [[grp.zoo.d4]] and [[grp.zoo.q8]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B21.lean
+  declaration: Arche.Lessons.Sol.L8.B21.klein_lattice
+  scope: For every Klein four-group, the five sets are distinct subgroups, there are no others, and the covering
+    relations are exactly the six lines of the diagram, proved without Lagrange's theorem.

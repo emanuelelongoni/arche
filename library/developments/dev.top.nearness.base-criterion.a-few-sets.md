@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-few-sets-suffice" of the inquiry "without-distance" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.nearness.base-criterion.a-few-sets/checks/
 mathematics: dev.top.nearness.base-criterion.a-few-sets/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -70,6 +72,8 @@ Let $\mathcal B$ be a family of subsets of a set $X$. The unions of members of $
 
 That the conditions are needed is quickly seen. The whole $X$ has to be a union of members, and so has $B \cap B'$, since $B$ and $B'$ are open. Now let the conditions hold. Unions of unions are unions, the empty set is the union of no members, and by the first condition $X$ is a union of members. Let $U$ and $V$ be unions of members, and $x$ a point in both. Then $x \in B \subseteq U$ and $x \in B' \subseteq V$ for some members $B$ and $B'$. By the second condition some member $C$ around $x$ lies in $B \cap B'$, so in $U \cap V$. This holds for each $x$ in $U \cap V$, so $U \cap V$ is a union of members.
 
+::live top-nearness/own-family
+
 ::drills bases
 
 ## What the primes have to do with it
@@ -94,7 +98,11 @@ Each $P(0, p)$ is closed. A union of *finitely many* closed sets is closed, beca
 There are infinitely many primes.
 :::
 
-This proof is due to Hillel Fürstenberg, who found it as a student. Is it a trick, or does it say something? Let us unfold it. Suppose that $2$, $3$ and $5$ were all the primes. The complement of $P(0, 2)$ contains $P(1, 2)$, and in the same way for $3$ and $5$. So the intersection of the three complements contains a progression around $1$. Which one? The proof that intersections are open tells us: $P(1, 2 \cdot 3 \cdot 5)$. So $31$ is in it, and $61$, and $-29$. None of these numbers is a multiple of $2$, $3$ or $5$. That is [Euclid's old argument][^euclid]. Multiply all the primes and add $1$. The topology has kept it for us in the words "the intersection of two open sets is open".
+This proof is due to [Hillel Fürstenberg](https://doi.org/10.2307/2307043), who found it as a student. Is it a trick, or does it say something? Let us unfold it. Suppose that $2$, $3$ and $5$ were all the primes. The complement of $P(0, 2)$ contains $P(1, 2)$, and in the same way for $3$ and $5$. So the intersection of the three complements contains a progression around $1$. Which one? The proof that intersections are open tells us: $P(1, 2 \cdot 3 \cdot 5)$. So $31$ is in it, and $61$, and $-29$. None of these numbers is a multiple of $2$, $3$ or $5$. That is [Euclid's old argument][^euclid]. Multiply all the primes and add $1$. The topology has kept it for us in the words "the intersection of two open sets is open".
+
+::proofs two-proofs
+
+::live top-nearness/all-primes
 
 [^euclid]: The number $2 \cdot 3 \cdot 5 + 1 = 31$ is not a multiple of $2$, $3$ or $5$. Every number greater than $1$ has a prime divisor, so there must be a prime besides these three. The same can be done with any finite list of primes.
 
@@ -115,6 +123,8 @@ Let $\mathcal S$ be any family of subsets of $X$. The intersections of finitely 
 :::
 
 The intersection of two finite intersections is again one, so there is room. And if the members of $\mathcal S$ are to be open, then so must be their finite intersections, and the unions of these. The family $\mathcal S$ is then called a *subbase*. In the small example one adds $\lbrace 2 \rbrace$, and all is well.
+
+::live top-nearness/own-family show=generated
 
 On the line one may begin with the rays: all $x > a$, and all $x < b$. The intersections of two of them [give the intervals][^rays]. So the rays alone tell which sets are open.
 

@@ -27,5 +27,13 @@ annotations:
 requires:
 - atom: grp.abelian.finite-structure
   capability: apply
-  reason: The group's cyclic prime-power factors give a partition of three, and different partitions give
-    distinct cyclic-factor orders.
+  reason: The group's cyclic prime-power factors give a partition of three, and different partitions give distinct
+    cyclic-factor orders.
+lean:
+  path: lean/Arche/Lessons/PGroups/AbelianOrderPCubed.lean
+  declaration: Arche.Lessons.PGroups.AbelianOrderPCubed.partitions_of_three
+  scope: 'For every prime p and every abelian group of order p^3: it is isomorphic to one of the three groups, no
+    two of the three are isomorphic, and their exponents are p^3, p^2 and p. As in the prose, Mathlib''s structure
+    theorem gives a product of cyclic groups whose exponents sum to 3, and the partitions of 3 are run through.
+    Mathlib has no uniqueness theorem for the orders, so the part needed here is proved: the number of cyclic factors
+    is read off from the number of solutions of x^p = 1, and that number separates the three partitions of 3.'

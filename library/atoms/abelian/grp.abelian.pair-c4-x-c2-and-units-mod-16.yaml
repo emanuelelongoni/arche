@@ -37,3 +37,19 @@ source:
   first: 111
   last: 141
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The first case and the notation $\langle x \rangle \times \langle y \rangle$ use the external direct product and its coordinatewise law.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The second case needs the group of invertible classes modulo $16$ and multiplication of residue classes.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Both cases sort elements by order, including elements of order $4$ and order $2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The comparison asks which cyclic subgroups, such as $\langle x^2 \rangle$ and $\langle 9 \rangle$, have complements.
+- atom: grp.products.complement
+  capability: read
+  reason: The question of which cyclic subgroup has a complement and which has none is stated in terms of complements of subgroups.

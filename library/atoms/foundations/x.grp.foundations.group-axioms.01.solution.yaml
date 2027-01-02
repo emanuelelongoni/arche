@@ -29,11 +29,29 @@ techniques: []
 references:
 - grp.foundations.eg-circle-operation
 - grp.zoo.cn
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: 'The solution checks each candidate against the group laws: associativity, a two-sided identity and two-sided inverses.'
+- atom: grp.foundations.associativity
+  capability: read
+  reason: Parts (b), (f) and (h) decide whether the two bracketings agree, as in the check $(1-2)-3=-4$ but $1-(2-3)=2$.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: Parts (e) and (h) distinguish an element neutral on one side from one neutral on both, as in $a/1=a$ yet $1/a\ne a$ when $a=2$.
+- atom: grp.foundations.eg-number-systems
+  capability: apply
+  reason: Part (g) works with the non-zero complex numbers under multiplication, which this example shows to be a group, so multiplication is associative with identity 1.
 annotations:
   technique_note:
-  - None from the registry. Each answer comes from running the five steps of the procedure and stopping
-    at the first that fails.
+  - None from the registry. Each answer comes from running the five steps of the procedure and stopping at the first
+    that fails.
   related_uses:
-  - Case (f) is an operation of the same kind as $a + b - 5$ in Exercise 6(a), and the same kind of check
-    is made at length in [[grp.foundations.eg-circle-operation]]. Case (g) reappears as the cyclic group
-    of order $4$ in [[grp.zoo.cn]].
+  - Case (f) is an operation of the same kind as $a + b - 5$ in Exercise 6(a), and the same kind of check is made
+    at length in [[grp.foundations.eg-circle-operation]]. Case (g) reappears as the cyclic group of order $4$ in
+    [[grp.zoo.cn]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B21.lean
+  declaration: Arche.Lessons.Sol.L1.B21.ex_axioms01
+  scope: All eight verdicts, stated as the closure, associativity, identity and inverse properties of the four groups
+    and the failing witnesses of the other four, including the further failures noted in (e) and (h).

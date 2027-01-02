@@ -28,6 +28,25 @@ references:
 - grp.free.homs-from-a-free-group
 - grp.free.sanov-subgroup
 - tech.extend-from-a-free-basis
+requires:
+- atom: grp.free.sanov-subgroup
+  capability: apply
+  reason: By Sanov's theorem the subgroup $\Gamma=\langle a,b\rangle$ is free on $\{a,b\}$.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: The theorem identifies a homomorphism from a free group with an arbitrary choice of images for its generators, giving $|K|^2$ maps and later $2^2$ maps to $C_2$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The group $S_3$ has order $6$, so $|S_3|^2=36$ is the answer to the first count.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index $2$ is normal and can therefore be a kernel.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: For a normal subgroup the cosets form a quotient group, here of order $2$, and the natural map has that subgroup as kernel.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of prime order $2$ is cyclic, which identifies the quotient with $C_2$.
 annotations:
   technique_note:
   - '[[tech.extend-from-a-free-basis]].'

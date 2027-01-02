@@ -35,11 +35,11 @@ annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'
   related_uses:
-  - 'Maximal abelian subgroups of the same order are not all conjugate in general: in $D_4$, $R$ and $V_1$
-    have order $4$ and are not isomorphic ([[grp.cosets.eg-maximal-abelian-subgroups-of-d4]]). Over the
-    field with $3$ elements, the three centralisers found in Exercise 5 are maximal abelian subgroups
-    of $GL_2$ of orders $4$, $6$ and $8$; compare [[grp.linear.centraliser-orders-in-gl2]],
-    and for the two of orders $4$ and $8$ [[grp.linear.split-torus-of-gl2]] and [[grp.linear.nonsplit-torus-of-gl2]].'
+  - 'Maximal abelian subgroups of the same order are not all conjugate in general: in $D_4$, $R$ and $V_1$ have
+    order $4$ and are not isomorphic ([[grp.cosets.eg-maximal-abelian-subgroups-of-d4]]). Over the field with $3$
+    elements, the three centralisers found in Exercise 5 are maximal abelian subgroups of $GL_2$ of orders $4$,
+    $6$ and $8$; compare [[grp.linear.centraliser-orders-in-gl2]], and for the two of orders $4$ and $8$ [[grp.linear.split-torus-of-gl2]]
+    and [[grp.linear.nonsplit-torus-of-gl2]].'
 requires:
 - atom: grp.cosets.eg-centres-of-small-groups
   capability: apply
@@ -53,3 +53,8 @@ requires:
 - atom: grp.cosets.eg-centralisers-in-s3-d4-q8
   capability: apply
   reason: The centralisers of the elements of Q_8.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B51.lean
+  declaration: Arche.Lessons.Sol.L1.B51.maximalAbelian
+  scope: Proves the S3 example, that groups of order below 6 cannot do it, the three maximal abelian subgroups of
+    Q8, and the S4 remark.

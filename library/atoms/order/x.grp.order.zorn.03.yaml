@@ -25,3 +25,10 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.order.zorn
+  capability: read
+  reason: The displayed proof invokes Zorn's lemma on the reversed-inclusion family $\mathcal{F}$.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The proof considers a chain $\mathcal{C}$ in $\mathcal{F}$ and its intersection $D$.

@@ -1,0 +1,73 @@
+id: ana.duality.freedom.proof
+kind: proof
+cluster: ana-duality
+status: draft
+title: Read the one step in both directions
+gist: The two bounds that allow one more step are also forced on every extension.
+body: |-
+  *The idea*
+
+  The proof of [[ana.measure.hahn-banach]] finds a number between lower and upper bounds. No extension can do without these bounds.
+
+  *The argument*
+
+  *Step 1.* We have $-\infty<m(v)\le M(v)<\infty$. For $u,w\in U$
+  $$f(u)+f(w)=f(u+w)\le p\bigl((u-v)+(w+v)\bigr)\le p(u-v)+p(w+v),$$
+  so $f(u)-p(u-v)\le p(w+v)-f(w)$. Each number on the left is a lower bound for all numbers on the right.
+
+  *Step 2.* If $F$ is an extension with $F\le p$, then $m(v)\le F(v)\le M(v)$. For $u\in U$ we have $F(v)=F(u+v)-f(u)\le p(u+v)-f(u)$ and $F(v)=f(u)-F(u-v)\ge f(u)-p(u-v)$.
+
+  *Step 3.* Every $c$ with $m(v)\le c\le M(v)$ is a value $F(v)$. If $v\in U$, put $u=-v$ in the infimum and $u=v$ in the supremum. As $p(0)=0$, this gives $M(v)\le f(v)\le m(v)$, so $c=f(v)$, and any extension does. Let $v\notin U$. Then $g(u+tv)=f(u)+tc$ is linear on $U+\mathbb Rv$. For $t>0$ we have $g(u+tv)=t\bigl(f(\frac ut)+c\bigr)\le t\,p(\frac ut+v)=p(u+tv)$, and for $t=-s<0$ we have $g(u-sv)=s\bigl(f(\frac us)-c\bigr)\le s\,p(\frac us-v)=p(u-sv)$. By [[ana.measure.hahn-banach]] $g$ has an extension $F\le p$ to $X$.
+
+  *Step 4.* Parts (b) and (c) hold. By (a) two extensions that differ at $v$ exist if and only if $m(v)<M(v)$. For $U=\{0\}$ we have $f=0$, $m(v)=-p(-v)$ and $M(v)=p(v)$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+proves: ana.duality.freedom
+requires:
+- atom: ana.measure.hahn-banach
+  capability: apply
+  reason: Extend from one more direction to the whole space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The bounds
+  output: m(v) and M(v) are finite, and m(v) ≤ M(v).
+- id: s2
+  title: They are forced
+  output: Every extension has its value at v between them.
+- id: s3
+  title: They are enough
+  output: Every number between them is a value.
+  after:
+  - s1
+- id: s4
+  title: Uniqueness
+  output: Parts (b) and (c) hold.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $p(x+y)\le p(x)+p(y)$
+  used_in:
+  - s1
+  - s3
+- hypothesis: $p(tx)=tp(x)$ for $t\ge0$
+  used_in:
+  - s3
+- hypothesis: $f\le p$ on $U$
+  used_in:
+  - s1
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: The conditions on the value at $v$ are read off from an extension that is supposed to exist. Then each number
+    that satisfies them is shown to work.
+  distance: 2
+  span:
+  - s2
+  - s3

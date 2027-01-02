@@ -15,3 +15,19 @@ source:
   first: 580
   last: 582
 references: []
+requires:
+- atom: grp.pgroups.central-product
+  capability: read
+  reason: The products $H_3 \circ H_3$, $H_3 \circ M_{27}$ and $M_{27} \circ M_{27}$ are read with the central product as defined there.
+- atom: grp.pgroups.extraspecial-classification
+  capability: apply
+  reason: For $p = 3$ and $n = 2$ the two groups being $H_3 \circ H_3$ and $H_3 \circ M_{27}$ is the classification result used here.
+- atom: grp.pgroups.extraspecial-power-form
+  capability: apply
+  reason: The counts $242$, $80$ and $162$, read off from the solutions of $x^3 = e$, use the description of the $p$-th power map on the extraspecial group.
+- atom: grp.pgroups.extraspecial-class-count
+  capability: apply
+  reason: The count $3^4 + 3 - 1 = 83$ of conjugacy classes is this theorem's class-count formula for an extraspecial group.
+- atom: grp.pgroups.extraspecial-order-and-maximal-abelian-size
+  capability: apply
+  reason: That every maximal abelian subgroup has order $27$ follows from this size formula for maximal abelian subgroups of an extraspecial group.

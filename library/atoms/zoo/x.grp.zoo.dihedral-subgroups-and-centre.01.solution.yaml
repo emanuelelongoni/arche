@@ -13,17 +13,34 @@ source:
 solves: x.grp.zoo.dihedral-subgroups-and-centre.01
 techniques:
 - atom: tech.count-elements-by-order
-  citation: '[[tech.count-elements-by-order]]: the rotations are sorted by order using that a cyclic group
-    of order $12$ has $\varphi(m)$ elements of each order $m \mid 12$.'
+  citation: '[[tech.count-elements-by-order]]: the rotations are sorted by order using that a cyclic group of order
+    $12$ has $\varphi(m)$ elements of each order $m \mid 12$.'
 references:
 - grp.foundations.totient-sum
 - grp.zoo.dn-involutions
 - grp.zoo.q8
 - tech.count-elements-by-order
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The multiplication rule gives $(s r^k)^2 = r^{k - k} = e$, and the normal form distinguishes the $12$ reflections from the rotations.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The order of the rotation $r^k$ is read off as $12/\gcd(k,12)$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic-count
+  capability: apply
+  reason: The count of rotations of order $m$ is $\varphi(m)$, giving the listed numbers $1, 1, 2, 2, 2, 4$.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The symbol $\varphi(m)$ stands for Euler's function, whose values are being tabulated.
 annotations:
   technique_note:
-  - '[[tech.count-elements-by-order]]: the rotations are sorted by order using that a cyclic group of
-    order $12$ has $\varphi(m)$ elements of each order $m \mid 12$.'
+  - '[[tech.count-elements-by-order]]: the rotations are sorted by order using that a cyclic group of order $12$
+    has $\varphi(m)$ elements of each order $m \mid 12$.'
   related_uses:
   - '[[grp.zoo.dn-involutions]]; telling $D_4$ from $Q_8$ by the number of elements of order $2$ ([[grp.zoo.q8]]);
     [[grp.foundations.totient-sum]], which is the count $\sum_{m \mid n} \varphi(m) = n$ of the rotations.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B19.lean
+  declaration: Arche.Lessons.Sol.L8.B19.orders_in_d12
+  scope: The number of elements of D_12 of every order m, which elements have each order, and the total 24.

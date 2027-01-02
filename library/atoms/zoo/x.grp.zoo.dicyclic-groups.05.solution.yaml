@@ -20,9 +20,37 @@ references:
 - grp.zoo.dn
 - grp.zoo.heisenberg-p
 - tech.check-on-generators
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The reductions modulo $2n$ and the conditions $(-1)^j\equiv 1$ modulo $2n$ and $a^{2i}=e$ are read with the order $|a|=2n$.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: For $n=1$ the relation makes $a$ and $b$ commute, and the theorem on commuting generators gives that $K$ is abelian.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: The subgroup $\langle a\rangle$ is normalised by both $a$ and $b$, and testing normality on generators turns this into normality in $K$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Since $\langle a\rangle$ is normal and $\langle b\rangle$ is a subgroup, the product $\langle a\rangle\langle b\rangle$ is a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product $\langle a\rangle\langle b\rangle$ has $2n\cdot 4$ elements because the intersection is $\{e\}$, which yields the unique expressions $a^ib^j$.
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: An element is central exactly when it commutes with $a$ and with $b$, since centrality can be tested on generators.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion identifies the centre of $K$ as the set $\{e,a^n,b^2,a^nb^2\}$ of elements commuting with all of $K$.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]].'
   related_uses:
-  - The centre of a dihedral group is found by the same two tests, and there too the smallest cases behave
-    differently ([[grp.zoo.dn]]); the test on generators also gives the centre of the groups in [[grp.zoo.heisenberg-p]].
+  - The centre of a dihedral group is found by the same two tests, and there too the smallest cases behave differently
+    ([[grp.zoo.dn]]); the test on generators also gives the centre of the groups in [[grp.zoo.heisenberg-p]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B14.lean
+  declaration: Arche.Lessons.Sol.L8.B14.cert05
+  scope: 'False, proved in full: for every n at least 2 and every K as stated, the normal forms a^i b^j are unique
+    and exhaust K and the centre is the four listed elements. For n = 1, K is commutative, isomorphic to C2 x C4,
+    with centre of order 8, and C2 x C4 satisfies all the hypotheses.'

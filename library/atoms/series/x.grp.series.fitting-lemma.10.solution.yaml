@@ -27,6 +27,31 @@ references:
 - grp.series.indecomposable-cyclic-groups
 - grp.series.sum-of-endomorphisms
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.series.sum-of-endomorphisms
+  capability: apply
+  reason: Part (a) uses that in an abelian group every sum of two endomorphisms is defined, and part (b) uses $(\mu_m+\mu_{m'})(x)=x^m x^{m'}$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Part (a) uses $(f(x)f(y))^{-1}=f(x)^{-1}f(y)^{-1}$ to show that $-f$ is an endomorphism.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Part (b) uses $f(g^i)=f(g)^i$ when every endomorphism is reduced to its value on $g$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The uniqueness of $m$ uses that $g$ has order $p^k$ and its powers repeat modulo that order.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Combining $x^m x^{m'}=x^{m+m'}$ and evaluating powers of powers uses the laws of exponents.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Part (c) uses that $g^m$ has order $p^k$ when $\gcd(m,p^k)=1$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Once $\mu_m$ is surjective, bijectivity follows from the finite injective-surjective criterion.
+- atom: grp.series.eg-power-maps-on-cyclic-groups
+  capability: apply
+  reason: The calculations identify power maps such as $\mu_m$ as endomorphisms of a cyclic group.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]] in (b).'

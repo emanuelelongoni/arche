@@ -12,3 +12,10 @@ source:
   last: 673
 refutes: grp.series.false-every-central-endomorphism-is-an-automorphism
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The map $z$ must take values in the centre, which for the abelian group $C_2$ is the whole group.
+- atom: grp.homs.automorphism-group
+  capability: recognise
+  reason: You must see that $x \mapsto x\,z(x) = x^2$ sends both elements of $C_2$ to $e$, so it is not an automorphism.

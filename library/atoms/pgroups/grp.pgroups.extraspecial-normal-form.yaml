@@ -21,6 +21,13 @@ source:
   first: 221
   last: 235
 references: []
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The normal form is for elements of an extraspecial group, where $x^p$ always lies in the centre.
+- atom: grp.pgroups.extraspecial-central-product-decomposition
+  capability: state
+  reason: It defines a symplectic family for $z$, the elements $x_i, y_i$ in which every element is written.
 relations:
 - relation: generalises
   target: grp.pgroups.heisenberg-recognition

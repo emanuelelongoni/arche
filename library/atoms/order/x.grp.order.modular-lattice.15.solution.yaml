@@ -28,6 +28,28 @@ references:
 - grp.order.false-every-lattice-is-a-subgroup-lattice
 - grp.order.generated-equivalence
 - grp.order.pair-gcd-lcm-and-subgroups-of-s3
+requires:
+- atom: grp.products.subgroups-of-cp-squared
+  capability: apply
+  reason: The four subgroups of order $3$ in $C_3 \times C_3$, their trivial intersections and their full product supply the $M_3$ of part (a).
+- atom: grp.order.pair-gcd-lcm-and-subgroups-of-s3
+  capability: apply
+  reason: The three subgroups of order $2$ in $S_3$ meet trivially in pairs and generate the whole group, giving the $M_3$ of part (b).
+- atom: grp.order.eg-partitions-of-a-three-set
+  capability: apply
+  reason: The example lists the three middle partitions whose pairwise incomparability gives the $M_3$ of part (c).
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: Statement 4 identifies refinement with inclusion of equivalence relations, which justifies the block-intersection meet and generated join described in part (d).
+- atom: grp.order.generated-equivalence
+  capability: apply
+  reason: The join of two partitions is the least equivalence relation containing both, which shows that $a \vee b = 1$ and $c \vee b = 1$.
+- atom: grp.order.m3-n5-criterion
+  capability: read
+  reason: The diamond pattern $M_3$ is what the five-element sublattices in parts (a) to (c) are checked against.
+- atom: grp.order.pentagon-criterion
+  capability: read
+  reason: The pentagon pattern $N_5$ is what the five-element sublattice in part (d) is seen to match.
 annotations:
   technique_note:
   - None from the registry. Each part exhibits five elements and checks their meets and joins; the move

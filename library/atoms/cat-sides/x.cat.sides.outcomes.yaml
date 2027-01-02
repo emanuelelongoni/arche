@@ -1,0 +1,25 @@
+id: x.cat.sides.outcomes
+kind: problem
+cluster: cat-sides
+status: draft
+title: States and outcomes
+gist: Compute sure and possible sets, put two steps one after the other, and recognise functions once more.
+body: |-
+  Use the notation of [[cat.sides.surely]].
+
+  (a) Let $X=\{1,2,3\}$ and $Y=\{a,b,c\}$. From $1$ only $a$ can come out, from $2$ both $a$ and $b$, and from $3$ nothing. Compute $\Box B$ and $\Diamond B$ for $B=\{a\}$ and for $B=\varnothing$. Find sets $B,C$ with $\Box(B\cup C)\ne\Box B\cup\Box C$.
+
+  (b) Let $S\subseteq Y\times Z$ be a second relation, and let $T\subseteq X\times Z$ consist of the pairs $(x,z)$ for which there is a $y$ with $x\mathrel Ry$ and $y\mathrel Sz$. Express $\Box_TC$ by $\Box_R$ and $\Box_S$ for $C\subseteq Z$.
+
+  (c) Show that $R$ is a function if and only if $\Diamond Y=X$ and $\Diamond(B\cap C)=\Diamond B\cap\Diamond C$ for all $B,C\subseteq Y$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.sides.surely
+  capability: apply
+  reason: The notation and the theorem are used.
+cue: named
+difficulty:
+- coordination

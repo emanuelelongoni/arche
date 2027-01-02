@@ -17,3 +17,25 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The group $U_3(\mathbb{F}_p)$ in the first statement is the upper unitriangular group defined there.
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The group $H(\mathbb{F}_p)$ in the second and third statements is defined with its triples and multiplication here.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factor $C_p$ in $C_p \times C_p \times C_p$ denotes the cyclic group of prime order as defined there.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_p \times C_p \times C_p$ is read with the coordinatewise product operation defined there.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The second statement asks whether every subgroup of order $p^2$ contains the centre, using the centre notion defined there.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The second statement asks whether such subgroups are normal, which uses the definition of a normal subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparisons of elements of each order and of elements of order $p^2$ use the definition of the order of an element.

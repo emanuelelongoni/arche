@@ -29,11 +29,41 @@ references:
 - grp.linear.unitriangular-normal-in-triangular
 - grp.permutations.alternating-group
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: They give $|\det(AB)|=|\det A|\,|\det B|$, the determinant of $\mathrm{diag}(-1,1,\dots,1)$, and the determinant values occurring in the maps.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The maps sending $A$ to $|\det A|$ and to the sign of $\det A$ are checked to be homomorphisms by the condition on products.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The determinant-conditioned sets are kernels of these homomorphisms, hence normal subgroups.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: In part (b) the quotient by the kernel is isomorphic to the image of size $2$, giving the stated index.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The quotient size $2$ means that the kernel has index $2$ in $GL_n(\mathbb{R})$.
+- atom: grp.linear.unitriangular-normal-in-triangular
+  capability: apply
+  reason: Its conjugation formula gives $hE_{12}(1)h^{-1}=E_{12}(1/4)$ for $h=\mathrm{diag}(1/2,2)$.
+- atom: grp.linear.transvection
+  capability: apply
+  reason: The element $E_{12}(1)$ and its conjugate are identified as elementary transvections.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Since a conjugate of an element of $SL_2(\mathbb{Z})$ is not an integer matrix, $SL_2(\mathbb{Z})$ fails the normality condition in $SL_2(\mathbb{R})$.
 annotations:
   technique_note:
   - '[[tech.show-normal-as-a-kernel]].'
   related_uses:
-  - The same move proves [[grp.linear.sl-normal-in-gl]] and, with the sign of a permutation in place of
-    the determinant, that $A_n$ is normal in $S_n$ ([[grp.permutations.alternating-group]]). Part (c),
-    like [[grp.linear.false-triangular-normal-in-gl]], refutes normality with a single conjugate that
-    leaves the subgroup.
+  - The same move proves [[grp.linear.sl-normal-in-gl]] and, with the sign of a permutation in place of the determinant,
+    that $A_n$ is normal in $S_n$ ([[grp.permutations.alternating-group]]). Part (c), like [[grp.linear.false-triangular-normal-in-gl]],
+    refutes normality with a single conjugate that leaves the subgroup.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B23.lean
+  declaration: Arche.Lessons.Sol.L4.B23.solution05
+  scope: 'For every n at least 1: the real matrices of determinant 1 or -1 form a normal subgroup, those of positive
+    determinant form a normal subgroup of index 2, and the image of SL_2(Z) in SL_2(R) is not normal. The explicit
+    value of the conjugate in (c), E12(1/4), is not stated.'

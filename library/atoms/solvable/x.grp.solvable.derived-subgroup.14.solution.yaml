@@ -44,6 +44,55 @@ references:
 - grp.solvable.abelian-quotient-criterion
 - grp.solvable.eg-derived-subgroup-of-symmetric-groups
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Statement 3 is the cited reason that $H$ is normal once $G' \le N \le H$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It turns (P) into the condition that every subgroup of $G/N$ is normal in $G/N$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The reformulation and the tests read normality as invariance under conjugation in the ambient group.
+- atom: grp.zoo.q8-hamiltonian
+  capability: apply
+  reason: It states that every subgroup of $Q_8$ is normal and that $Q_8$ is not abelian, settling both assertions in part (b).
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: It gives $gxg^{-1}=\pm x$ and explains why $gxg^{-1}=x$ when $x=\pm 1$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: It gives the squaring relations in $Q_8$ from which $-x=x^{-1}$ for $x\ne\pm 1$ follows.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: It is the classification entry behind the appearance of $S_3$ before the order-$8$ groups.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: It identifies $D_4$ and $Q_8$ among the non-abelian groups of order $8$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: It gives the elements of $S_3$ needed to see that $\langle (1\,2) \rangle$ is not normal.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It gives the multiplication relation used in $rsr^{-1}=r^2s$ and the inequality $r^2\ne e$ against $D_4$ and the other $D_n$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The quick reformulation writes a subgroup as a union of cyclic subgroups $\langle h \rangle$ and uses $g\langle h \rangle g^{-1}=\langle h \rangle$.
+- atom: grp.classification.order-12
+  capability: apply
+  reason: It supplies the three non-abelian groups of order $12$ tested after the conjecture.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It is the cited reason that none of the order-$12$ candidates has a subgroup of order $8$.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: It is the cited computation that conjugating $(1\,2)(3\,4)$ by $(1\,2\,3)$ gives $(1\,4)(2\,3)$ in $A_4$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It explains why conjugating $(1\,2)(4\,5\,6\,7)$ by $(1\,2\,3)$ relabels the entries and gives $(2\,3)(4\,5\,6\,7)$.
+- atom: x.grp.solvable.derived-subgroup.05.solution
+  capability: apply
+  reason: It supplies the group of order $12$ of Exercise 5 in which the displayed $a$ and $b$ lie.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

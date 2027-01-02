@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group $G$ is defined by the presentation with generators $a,b$ and the three given relators.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) asks for elements of order $2$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part (c) compares $G$ with the dihedral group of the same order $4n$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (c) asks whether $G$ can be isomorphic to that dihedral group.

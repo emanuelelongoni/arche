@@ -25,3 +25,31 @@ source:
   last: 136
 references:
 - grp.pgroups.false-shape-determines-group
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The first case lists the classes, commutators and squares of $D_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The second case lists the same data for $Q_8$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Both groups are organised by the centre $Z$ and its cosets.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Each case identifies the quotient $G/Z$ with $V_4$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The conjugacy classes of the two groups are listed and compared.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: The two groups share the class equation $8 = 1+1+2+2+2$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The rule giving $[x,y]$ from the cosets of $x$ and $y$ is one of the shared data.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Both cases state that the derived subgroup equals the centre.
+- atom: grp.pgroups.maximal-subgroups
+  capability: read
+  reason: Each case lists the maximal subgroups and how they sit over $G/Z$.

@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A: the eight elements close up under multiplication.**
+  **Proof: the eight elements close up under multiplication.**
 
   *Idea.* The elements $a$ and $b$ satisfy the defining relations of $Q_8$, and the subgroup they generate has eight elements, so it is the set of all elements of order dividing $4$.
 
@@ -40,11 +40,15 @@ references:
 - grp.zoo.sl2-f3-data-sheet
 annotations:
   uses_note:
-  - '[[grp.zoo.sl2-f3-data-sheet]] (the element counts only), [[grp.zoo.q8]], [[grp.zoo.q8-generators]],
-    [[grp.cosets.lagrange]].'
+  - '[[grp.zoo.sl2-f3-data-sheet]] (the element counts only), [[grp.zoo.q8]], [[grp.zoo.q8-generators]], [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: check relations, then compare sizes.'
 requires:
 - atom: grp.zoo.q8-generators
   capability: apply
   reason: The explicitly listed matrices satisfy the quaternion multiplication rules.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooMatrixGroupsOverSmallFields2/Quaternion.lean
+  declaration: Arche.Lessons.Astra.ZooMatrixGroupsOverSmallFields2.Quaternion.direct
+  scope: Explicit matrices and quaternion relations give the subgroup of orders dividing four, its order eight,
+    uniqueness, normality and quaternion isomorphism.

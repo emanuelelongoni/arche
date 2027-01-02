@@ -13,3 +13,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The group $G$ has order $24$ and the subgroup $N$ has order $4$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ of order $4$ is assumed normal in the group $G$ of order $24$, so that $G/N$ is a group and can be isomorphic to $S_3$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The question refers to the quotient group $G/N$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The quotient $G/N$ is assumed isomorphic to $S_3$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The group $S_3$ is the quotient appearing in the hypothesis.

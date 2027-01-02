@@ -27,5 +27,9 @@ relations:
     instead of by splitting off cyclic factors.
 - relation: same-idea-as
   target: grp.abelian.subgroups-of-n-generated
-  reason: Proof A of the Smith normal form and Proof A of the theorem of lesson 02 both take a least positive
+  reason: The smallest-entry proof of the Smith normal form and the last-generator proof of the theorem of lesson 02 both take a least positive
     value (an entry, an exponent), divide every other value by it, and use minimality to kill the remainder.
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: It defines the normal form and the elementary operations.

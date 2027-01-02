@@ -1,0 +1,290 @@
+owner: dev.lin.wedge.sums.two-ropes
+piles:
+- name: products
+  title: Product or sum?
+  show: 2
+  place: before "One equation"
+  note: '*In three dimensions always. In four one has to look.*'
+  items:
+  - id: dev.lin.wedge.sums.two-ropes/plane-in-space
+    marks:
+      purpose: always-in-three
+      capability: apply
+      about:
+      - lin.wedge.last-but-one
+      needs: []
+      world: space
+      load: 2
+      belief: A sum of two products needs two planes.
+    form: choice
+    question: Which product is $e_1\wedge e_2+e_2\wedge e_3$ in $\Lambda^2\mathbb R^3$?
+    options:
+    - $(e_1+e_3)\wedge e_2$
+    - $(e_1-e_3)\wedge e_2$
+    - It is no product.
+    notes:
+    - $e_3\wedge e_2=-e_2\wedge e_3$.
+    - ''
+    - In three dimensions every element is one.
+    answer: 1
+    explanation: $(e_1-e_3)\wedge e_2=e_1\wedge e_2-e_3\wedge e_2$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.sums.two-ropes/where-products-fill
+    marks:
+      purpose: which-powers-are-products
+      capability: recognise
+      about:
+      - lin.wedge.last-but-one
+      - lin.wedge.false-sum
+      needs: []
+      world: any field
+      load: 2
+      belief: Only in the plane is every element a product.
+    form: choice
+    many: true
+    question: In which spaces is every element a product of vectors?
+    options:
+    - $\Lambda^2K^3$
+    - $\Lambda^3K^4$
+    - $\Lambda^2K^5$
+    - $\Lambda^5K^5$
+    notes:
+    - ''
+    - ''
+    - It contains $\Lambda^2K^4$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: $\Lambda^{n-1}K^n$ is covered by the theorem, and $\Lambda^nK^n$ has dimension one. In $\Lambda^2K^5$ the sum $e_1\wedge e_2+e_3\wedge e_4$ is still no product. If it were $v\wedge w$, one could drop the last coordinate of $v$ and of $w$. This changes none of the numbers $p_{ij}$ with $i,j\le4$, and so the sum would be a product in $\Lambda^2K^4$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.sums.two-ropes/count-planes-three
+    marks:
+      purpose: count-subspaces
+      capability: apply
+      about:
+      - lin.wedge.eg-thirty-five
+      needs: []
+      world: the field with two elements
+      load: 3
+      belief: There are as many planes as vectors.
+    form: numbers
+    question: Over the field with two elements, how many elements of the space are not $0$, and how many planes does $K^n$
+      have?
+    rows:
+    - elements of $\Lambda^2K^3$
+    - planes in $K^3$
+    - elements of $\Lambda^2K^5$
+    - planes in $K^5$
+    answer:
+    - 7
+    - 7
+    - 1023
+    - 155
+    explanation: $\Lambda^2K^3$ has $2^3-1=7$, and $K^3$ has $\frac{7\cdot6}6=7$ planes. $\Lambda^2K^5$ has $2^{10}-1=1023$,
+      and $K^5$ has $\frac{31\cdot30}6=155$ planes.
+    lean:
+      scope: To be written.
+      status: open
+- name: equation
+  title: Use the equation
+  show: 2
+  place: before "Lines as points"
+  note: '*Three products of two numbers.* The middle one has the minus sign.'
+  items:
+  - id: dev.lin.wedge.sums.two-ropes/last-number
+    marks:
+      purpose: solve-the-relation
+      capability: apply
+      about:
+      - lin.wedge.plane-test
+      needs: []
+      world: four dimensions
+      load: 2
+      belief: Six numbers can be chosen freely.
+    form: numbers
+    question: Which real value of $p_{34}$ makes the numbers belong to a plane in $\mathbb R^4$? The row gives $p_{12},p_{13},p_{14},p_{23},p_{24}$.
+    rows:
+    - $1,2,3,3,5$
+    - $2,0,1,4,7$
+    - $1,1,1,1,1$
+    answer:
+    - 1
+    - -2
+    - 0
+    explanation: '$p_{12}p_{34}=p_{13}p_{24}-p_{14}p_{23}$. First: $5\cdot2-3\cdot3=1$. Second: $2p_{34}=0-4$. Third: $1\cdot1-1\cdot1=0$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.sums.two-ropes/is-it-a-plane
+    marks:
+      purpose: test-six-numbers
+      capability: apply
+      about:
+      - lin.wedge.plane-test
+      needs: []
+      world: four dimensions
+      load: 2
+      belief: A sum of two products is never a product.
+    form: choice
+    many: true
+    question: Which elements of $\Lambda^2\mathbb R^4$ are products?
+    options:
+    - $e_1\wedge e_2+e_3\wedge e_4$
+    - $e_1\wedge e_2+e_1\wedge e_3+e_1\wedge e_4$
+    - $e_1\wedge e_2+e_3\wedge e_4+e_1\wedge e_3+e_2\wedge e_4$
+    - $e_1\wedge e_2+e_3\wedge e_4+e_1\wedge e_4+e_2\wedge e_3$
+    notes:
+    - Two planes that have only $0$ in common.
+    - ''
+    - ''
+    - The three summands of the equation are $1$, $0$ and $1$.
+    answer:
+    - 1
+    - 2
+    explanation: The equation $p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23}=0$ gives $1$ for the first, $0$ for the second, which
+      is $e_1\wedge(e_2+e_3+e_4)$, and $1-1=0$ for the third. The fourth has $1+1=2$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.sums.two-ropes/one-rope
+    marks:
+      purpose: force-and-moment
+      capability: apply
+      about:
+      - lin.wedge.plane-test
+      needs: []
+      world: forces
+      load: 3
+      belief: A moment always needs a second force.
+    form: yesno
+    question: A system of forces has the total force $(1,2,0)$ and the total moment $(4,-2,5)$. Can one force replace it?
+    answer: true
+    explanation: $F\cdot M=4-4+0=0$ and $F\ne0$.
+    lean:
+      scope: To be written.
+      status: open
+- name: lines
+  title: Lines with numbers
+  show: 1
+  place: before "How many forces are enough?"
+  note: '*Two planes with a common vector that is not $0$.*'
+  items:
+  - id: dev.lin.wedge.sums.two-ropes/do-they-meet
+    marks:
+      purpose: lines-meet
+      capability: apply
+      about:
+      - lin.wedge.plane-test
+      - lin.wedge.algebra
+      needs: []
+      world: lines in space
+      load: 3
+      belief: Lines that do not meet in the drawing are skew.
+    form: choice
+    many: true
+    question: The line $\alpha$ is the $x$-axis, through $(0,0,0)$ and $(1,0,0)$. Which lines $\beta$ satisfy $\alpha\wedge\beta=0$?
+    options:
+    - the $y$-axis
+    - the line through $(0,1,0)$ in the direction $(1,0,0)$
+    - the line through $(0,0,1)$ in the direction $(0,1,0)$
+    notes:
+    - ''
+    - They are parallel, and meet at infinity.
+    - The four vectors are independent.
+    answer:
+    - 0
+    - 1
+    explanation: Parallel lines meet at infinity. The third line runs through $(0,0,1)$ in the direction $(0,1,0)$. It is
+      skew to $\alpha$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.sums.two-ropes/how-many-numbers
+    marks:
+      purpose: dimension-of-lines
+      capability: explain
+      about:
+      - lin.wedge.plane-test
+      needs: []
+      world: lines in space
+      load: 2
+      belief: A line in space needs six numbers.
+    form: choice
+    question: On how many free parameters does a line in space depend?
+    options:
+    - three
+    - four
+    - five
+    notes:
+    - This is enough for a point.
+    - ''
+    - The equation takes one away.
+    answer: 1
+    explanation: 'Six numbers, minus one for the common factor, minus one for the equation. In another way: a direction has
+      two parameters, and a point of a plane across it has two.'
+    lean:
+      scope: To be written.
+      status: open
+- name: shortest
+  title: Shorten a sum
+  show: 2
+  place: before "What to take with you"
+  note: '*Take away one plane at a time.*'
+  items:
+  - id: dev.lin.wedge.sums.two-ropes/number-of-planes
+    marks:
+      purpose: shortest-form
+      capability: apply
+      about:
+      - lin.wedge.shortest
+      needs: []
+      world: any field
+      load: 2
+      belief: The number of summands cannot be made smaller.
+    form: numbers
+    question: How many products does one need at least?
+    rows:
+    - $e_1\wedge e_2+e_1\wedge e_3+e_1\wedge e_4$
+    - $e_1\wedge e_2+e_3\wedge e_2+e_3\wedge e_4+e_5\wedge e_4$
+    - $e_1\wedge e_2+e_3\wedge e_4+e_5\wedge e_6$
+    - $e_1\wedge e_2+e_2\wedge e_3$
+    answer:
+    - 1
+    - 2
+    - 3
+    - 1
+    explanation: The first sum is $e_1\wedge(e_2+e_3+e_4)$. The second one is $(e_1+e_3)\wedge e_2+(e_3+e_5)\wedge e_4$, and
+      these four vectors are independent, so by the rank of the table no shorter sum exists. The third one consists of six independent vectors. The fourth one is $(e_1-e_3)\wedge
+      e_2$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.sums.two-ropes/unique-planes
+    marks:
+      purpose: planes-not-determined
+      capability: explain
+      about:
+      - lin.wedge.shortest
+      needs: []
+      world: four dimensions
+      load: 3
+      belief: The shortest form is unique.
+    form: fault
+    question: Let $\omega=v_1\wedge v_2+v_3\wedge v_4$ with independent vectors. Which is the first line that is wrong?
+    lines:
+    - The number $2$ of the summands depends only on $\omega$.
+    - The space spanned by $v_1,\dots,v_4$ depends only on $\omega$.
+    - The plane of $v_1$ and $v_2$ depends only on $\omega$, up to the order of the two planes.
+    - If $\omega$ is a sum of forces, at least two forces are needed.
+    answer: 2
+    explanation: '$(v_1+v_3)\wedge v_2+v_3\wedge(v_4-v_2)$ is the same element: $v_3\wedge v_2-v_3\wedge v_2=0$. The planes
+      have changed.'
+    lean:
+      scope: To be written.
+      status: open

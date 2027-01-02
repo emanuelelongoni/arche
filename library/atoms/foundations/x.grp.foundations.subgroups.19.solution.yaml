@@ -19,20 +19,48 @@ source:
 solves: x.grp.foundations.subgroups.19
 techniques:
 - atom: tech.test-against-infinite-groups
-  citation: '[[tech.test-against-infinite-groups]]: the finite subgroup test is a statement proved by
-    counting, and (a) to (d) test which form of it survives in four infinite groups. Its general form
-    survives exactly where every element of the subset has finite order.'
+  citation: '[[tech.test-against-infinite-groups]]: the finite subgroup test is a statement proved by counting,
+    and (a) to (d) test which form of it survives in four infinite groups. Its general form survives exactly where
+    every element of the subset has finite order.'
 references:
 - grp.foundations.false-torsion-group-is-finite
 - grp.foundations.finite-subgroup-test
 - grp.zoo.circle
 - grp.zoo.q-and-q-mod-z
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: apply
+  reason: It identifies $R$ as a group with identity $0$, so the closed subsets in part (a) are tested inside a group.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: The general form of the test says that a non-empty subset closed under the operation is a subgroup when every element has finite order, as used in parts (a) and (c).
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: It supplies the finite order of $x$ obtained by adding $x$ to itself $q$ times and of a root of unity satisfying $z^n=1$.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The positive rationals fail to be a subgroup because $0$ is missing, and the shifts fail because $t_0$ and $t_{-1}$ are missing.
+- atom: grp.foundations.translations-are-bijections
+  capability: apply
+  reason: It shows that the shifts $t_k(x)=x+k$ are bijections of $\mathbb{Z}$.
+- atom: grp.foundations.eg-bijections-of-a-set
+  capability: apply
+  reason: It identifies the ambient group of all bijections of $\mathbb{Z}$ under composition in which the shifts are tested for being a subgroup.
+- atom: grp.zoo.circle
+  capability: apply
+  reason: It defines the $n$-th roots of unity by $w^n=1$, so a root of unity has a positive power equal to $1$ and hence finite order in $\mathbb{C}^{\ast}$.
 annotations:
   technique_note:
-  - '[[tech.test-against-infinite-groups]]: the finite subgroup test is a statement proved by counting,
-    and (a) to (d) test which form of it survives in four infinite groups. Its general form survives exactly
-    where every element of the subset has finite order.'
+  - '[[tech.test-against-infinite-groups]]: the finite subgroup test is a statement proved by counting, and (a)
+    to (d) test which form of it survives in four infinite groups. Its general form survives exactly where every
+    element of the subset has finite order.'
   related_uses:
   - The same distinction between finite groups and groups in which every element has finite order is [[grp.foundations.false-torsion-group-is-finite]];
     the infinite groups used here are in [[grp.zoo.q-and-q-mod-z]] and [[grp.zoo.circle]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B29.lean
+  declaration: Arche.Lessons.Sol.L1.B29.subgroups19
+  scope: The four verdicts with proof or witness, (a) on rationals in [0,1) under addition modulo 1, with finite
+    order of each element and the infinite closed set of dyadic rationals; the positive rationals for (b) and the
+    positive shifts of Z for (d).

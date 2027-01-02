@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Part (c) asks for a minimal normal subgroup $A$ of $G$, so that notion must be known.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (a) and (b) ask when every non-identity element has order $p$, so order of an element is required.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part (b) assumes a set $\Gamma$ of automorphisms of $A$, so automorphisms and their group must be understood.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part (b) asks which property of the maps $a \mapsto gag^{-1}$ was used, so conjugation of elements must be known.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) assumes $A$ is an abelian normal subgroup and speaks of normal subgroups contained in $A$.

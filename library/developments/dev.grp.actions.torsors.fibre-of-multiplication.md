@@ -8,6 +8,8 @@ purpose: >-
   For a reader who knows that the ways of writing one element of HK are matched with H ∩ K once one of them is
   chosen, and was left uneasy by the choice: the set without a chosen point, what one can and cannot do in it, where
   such sets have appeared before, and what it means to choose a point in every fibre at once.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.product-fibre-inverse, capability: apply}
   - {atom: grp.actions.transporter-is-coset, capability: apply}
@@ -98,11 +100,13 @@ Let $X$ be a $G$-torsor.
 - If $x_1 = a \cdot x_0$, then the point with the coordinate $g$ from $x_1$ has the coordinate $ga$ from $x_0$.
 :::
 
+::live grp-actions/orders
+
 So with an origin a torsor is the group again. Two people with different origins disagree about every coordinate, but always by the same factor $a$ on the right, which is the difference of their origins.
 
 Could a torsor have a point that is better than the others, if one looked closely enough? The action does not show one. After an origin is chosen, take any $b$ in $G$ and send the point with the coordinate $g$ to the point with the coordinate $gb$. This map [respects all the moves][^respects], since $(g'g)b = g'(gb)$. And with a suitable $b$ it carries the origin wherever we like. What the action says of one point, it says of all.
 
-[^respects]: One may first move a point by $g'$ and then apply the map, or the other way round. The maps that respect the moves in this way form [a group too](/atom/grp.actions.equivariant-automorphisms-act-regularly), if one does them one after another. It acts on $X$, and exactly one of its maps carries any given point to any other. So $X$ is a torsor in a second way.
+[^respects]: One may first move a point by $g'$ and then apply the map, or the other way round. The maps that respect the moves in this way form [a group too](/atom/grp.actions.equivariant-automorphisms-act-regularly), if one does them one after another. It acts on $X$, and exactly one of its maps carries any given point to any other. So $X$ is a torsor for this group as well. If $G$ is abelian, these maps are the moves of $G$ themselves, and nothing new appears.
 
 ## Where you have met them
 

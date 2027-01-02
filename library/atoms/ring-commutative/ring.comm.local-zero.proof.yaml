@@ -3,24 +3,31 @@ kind: proof
 cluster: ring-commutative
 status: draft
 title: The numbers that kill an element
-gist: If an element vanishes at every maximal ideal, the ideal of numbers that kill it lies in no maximal ideal.
+gist: If an element becomes 0 in the localizations at all maximal ideals, the ideal of numbers that kill it lies in no maximal ideal.
 body: |-
   *The idea*
 
-  The numbers $r$ with $rx=0$ form an ideal. If it is not the whole ring, it lies in a maximal ideal $P$, and $x$ does not disappear there.
+  The numbers $r$ with $rx=0$ form an ideal, since $0x=0$, $(r-r')x=rx-r'x$ and $(tr)x=t(rx)$. If it is not the whole ring, it lies in a maximal ideal $P$, and the image of $x$ in $M_P$ is not $0$.
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Let $\frac x1=0$ in all $M_P$, and let $I=\{r\in R:rx=0\}$. For every maximal ideal $P$ there is $u\notin P$ with $ux=0$, so $I\not\subseteq P$. By [[ring.maximal.above]] every proper ideal lies in a maximal ideal, so $I=R$ and $x=1x=0$. If $M_P=0$ for all $P$, this holds for all $x\in M$.
+  *Step 1.* Part (a) holds. If $x=0$, then $\frac x1=0$ in every $M_P$, and if $M=0$, then every $M_P=0$. Conversely let $\frac x1=0$ in all $M_P$, and let $I=\{r\in R:rx=0\}$. For every maximal ideal $P$ there is $u\notin P$ with $ux=0$, so $I\not\subseteq P$. By [[ring.maximal.above]] every proper ideal lies in a maximal ideal, so $I=R$ and $x=1x=0$. If $M_P=0$ for all $P$, this applies to all $x\in M$.
 
-  *Step 2.* Part (b) holds. By [[ring.comm.fractions-exact]] the kernel and the cokernel $N_P/f_P(M_P)$ of $f_P$ are the modules of fractions of the kernel and the cokernel $N/f(M)$ of $f$. Apply part (a) to these.
+  *Step 2.* Part (b) holds. By [[ring.comm.fractions-exact]] the kernel of $f_P$ is isomorphic to $(\ker f)_P$, and the cokernel $N_P/f_P(M_P)$ is isomorphic to $(N/f(M))_P$. Apply part (a) to the modules $\ker f$ and $N/f(M)$, one after the other.
 
-  *Step 3.* Part (c) holds. If $N_P=N_P'$ for all $P$, then $((N+N')/N)_P=0$ for all $P$, so $N'\subseteq N$. The other inclusion is proved in the same way. $\blacksquare$
+  *Step 3.* Part (c) holds. Equal submodules have equal images. Conversely let $N_P=N_P'$ for all $P$. We have $(N+N')_P=N_P+N_P'=N_P$, since a fraction with the numerator $n+n'$ is a sum of two fractions, and two fractions have a common denominator. By [[ring.comm.fractions-exact]] $((N+N')/N)_P$ is isomorphic to $(N+N')_P/N_P=0$ for all $P$. By part (a) $N+N'=N$, so $N'\subseteq N$. The other inclusion is proved in the same way. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
 proves: ring.comm.local-zero
+techniques:
+- atom: tech.look-through-every-map
+  citation: A single map $M\to M_P$ can lose elements, as $2$ in $\mathbb Z/6$ becomes $0$ at $P=(2)$. But if $x$ becomes $0$ in $M_P$ for every maximal ideal
+    $P$, the numbers that kill $x$ lie in no maximal ideal, so $1$ kills $x$ and $x=0$.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: ring.maximal.above
   capability: apply

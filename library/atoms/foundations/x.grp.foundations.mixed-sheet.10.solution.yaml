@@ -31,9 +31,33 @@ references:
 - tech.exponent-map
 - x.grp.foundations.cyclic-groups.07
 - x.grp.foundations.generators-and-totient.02
+requires:
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: Part (a) uses that the cyclic group $G$ of order $n$ has exactly $\varphi(d)$ elements of order $d$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The formula $n \varphi(d)$ and the numerical counts use Euler's function, so the definition is needed to know what $\varphi(d)$ counts.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The count of pairs in (a) assigns exactly one $y = x^{-1}z$ to each $x$ and each $z$, so the product count is needed.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Part (b) uses that the generators of $G = \langle g \rangle$ are the $g^u$ with $\gcd(u, n) = 1$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Part (b) multiplies generators by the rule $g^u g^v = g^{u+v}$ before counting residue pairs.
+- atom: grp.products.crt
+  capability: apply
+  reason: For $n = 15$ the solution identifies a residue mod $15$ by its residues mod $3$ and mod $5$, using the Chinese remainder theorem.
 annotations:
   technique_note:
   - '[[tech.exponent-map]]: the count of pairs of generators becomes a count of pairs of residues.'
   related_uses:
   - '[[x.grp.foundations.cyclic-groups.07]]; [[x.grp.foundations.generators-and-totient.02]]; [[grp.foundations.totient-multiplicative.proof-residue-pairs]],
     which splits residues mod $mn$ into residues mod $m$ and mod $n$ as the case $n = 15$ does.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B23.lean
+  declaration: Arche.Lessons.Sol.L1.B23.sheet10
+  scope: 'All three parts: n times phi(d) pairs in a cyclic group of order n (24 for n = 12, d = 4), the finite-group
+    version, 30, 0 and 24 pairs of generators for n = 7, 12, 15, and existence of such a pair exactly for odd n.'

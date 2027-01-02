@@ -2,12 +2,12 @@ id: grp.products.diagonal-subgroup.proof-goursat-data-of-an-overgroup.comparison
 kind: comparison
 cluster: products
 status: draft
-body: '**Comparing the two proofs.** Proof A is self-contained and works by a change of coordinates, $(g,
+body: '**Comparing the two proofs.** The shearing proof is self-contained and works by a change of coordinates, $(g,
   h) \mapsto (g, g^{-1} h)$, which is a bijection of $G \times G$ (in general not a homomorphism; it is
-  one when $G$ is abelian) carrying $L_N$ onto $G \times N$. Proof B needs Goursat''s lemma but explains
+  one when $G$ is abelian) carrying $L_N$ onto $G \times N$. The Goursat proof needs Goursat''s lemma but explains
   the answer: a subgroup containing the diagonal is the graph of the identity of a quotient $G/N$, blown
-  up by $N \times N$. Proof B adapts at once to subgroups containing the graph of an isomorphism $G \to
-  H$; Proof A would need a different shear for each.'
+  up by $N \times N$. The Goursat proof adapts at once to subgroups containing the graph of an isomorphism $G \to
+  H$; the shearing proof would need a different shear for each.'
 source:
   path: lessons/groups/products/05-goursat.md
   first: 364
@@ -16,3 +16,16 @@ source_proof_group:
 - grp.products.diagonal-subgroup.proof-shear-to-a-product
 - grp.products.diagonal-subgroup.proof-goursat-data-of-an-overgroup
 references: []
+requires:
+- atom: grp.products.diagonal-subgroup.proof-shear-to-a-product
+  capability: reconstruct
+  reason: The comparison calls this the shearing proof, whose change of coordinates is $(g, h) \mapsto (g, g^{-1} h)$.
+- atom: grp.products.diagonal-subgroup.proof-goursat-data-of-an-overgroup
+  capability: reconstruct
+  reason: The comparison calls this the Goursat proof, which describes the subgroup by the quotient $G/N$ and its identity graph.
+- atom: grp.products.goursat
+  capability: read
+  reason: The comparison says the second proof needs Goursat's lemma and explains the answer through it.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The comparison's description of this subgroup as blown up from the identity of $G/N$ uses quotient groups.

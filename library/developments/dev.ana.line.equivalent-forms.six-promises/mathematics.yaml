@@ -64,7 +64,7 @@
     path: lean/Arche/Developments/SixPromises/Claim4.lean
     declaration: Arche.Developments.SixPromises.Claim4.certificate
     scope: 'The claim, for every ordered field, by the argument of the text. Also stated for every ordered field: a sequence
-      that settles stays between two bounds, and if a subsequence of it converges, all its terms converge to the same place.'
+      that settles stays between two bounds, and if a subsequence of it converges, the whole sequence converges to the same limit.'
     status: certified
     axioms:
     - propext
@@ -142,8 +142,7 @@
 - id: m9
   place: 'The margin note: elsewhere they part'
   claim: >
-    In the real line every Cauchy sequence converges, and the sequence 1, 2, 3, ... has no convergent subsequence. In the
-    plane R^2 every sequence in a bounded set has a convergent subsequence.
+    In the real line every Cauchy sequence converges, and the sequence 1, 2, 3, ... has no convergent subsequence. In the plane R^2 every sequence in a bounded set has a subsequence that converges to a point of the plane.
   lean:
     path: lean/Arche/Developments/SixPromises/Claim9.lean
     declaration: Arche.Developments.SixPromises.Claim9.certificate
@@ -166,7 +165,7 @@
     declaration: Arche.Developments.SixPromises.Claim10.certificate
     scope: All parts of the claim, for every list of the fractions from 0 to 1, with repetitions allowed, and that there
       are such lists. The closed interval of the length 2/1000 may lie anywhere on the line. The umbrellas are counted from
-      0 instead of from 1. That short intervals cannot cover a long one is taken from the certificate of ana.line.length-cover.
+      0 instead of from 1. That the lengths of open intervals that cover a closed interval from a to b, a < b, have a sum greater than b - a (or an infinite one) is taken from the certificate of ana.line.length-cover.
     status: certified
     axioms:
     - propext
@@ -253,3 +252,47 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m16
+  place: '''Six promises'', the companion of Nest and Settle, and its note'
+  claim: >-
+    There is an ordered field, the hyperreal numbers, that keeps Nest and Settle and has infinitely large elements, so that the companion fails, and that
+    does not keep Border. So without the companion neither Nest nor Settle, nor both together, give Border.
+  lean:
+    path: lean/Arche/Developments/SixPromises/Claim16.lean
+    declaration: Arche.Developments.SixPromises.Claim16.certificate
+    scope: All parts of the claim, for the hyperreal numbers of Mathlib (sequences of real numbers modulo an ultrafilter on the natural numbers that contains no finite set), with limits
+      meant with e in this field. Nest is proved by a diagonal argument. For Settle it is proved that every sequence that settles is constant from some
+      place on. It is also stated that Rise, Select and Cover fail there; this and the failure of Border follow from the equivalence of the six promises
+      (m8), because the companion fails.
+    status: certified
+    axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m17
+  place: >-
+    The four sequences that are halved (web/components/study/hands/ana-line/halving-row.ts)
+  claim: >-
+    Let x_n = 1/3 + 1/(3n) for odd n >= 1 and x_n = 2/3 - 1/(3n) for even n >= 2. An interval [u, v] with 0 <= u < v <= 1
+    whose ends are multiples of a power 1/2^m contains x_n for infinitely many n if and only if it contains 1/3 or
+    2/3. For x_n = 1/n this is so if and only if u = 0. For the sequence 1, 1/2, 0, 1, 1/2, 0, ... it is so if and
+    only if the interval contains 0, 1/2 or 1. For a list of all fractions strictly between 0 and 1 it is so for
+    every such interval.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLineEquivalentFormsSixPromises1/Sequences.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLineEquivalentFormsSixPromises1.Sequences.certificate
+    scope: "All four tests for infinitely many indices, with dyadic endpoints expressed over a common power of two. The rational list may repeat entries and may include additional values. Index zero does not affect any tail."
+- id: m18
+  place: >-
+    The creeping along finitely many open intervals (web/components/study/hands/ana-line/creep.ts)
+  claim: >-
+    Let finitely many open intervals be given. Begin with s = 0, and as long as s <= 1 and some of the intervals
+    contain s, replace s by the largest right end of those that do. This ends. If it ends with s <= 1, then s is
+    the smallest number in [0, 1] that lies in none of the intervals. If it ends with s > 1, the intervals that were used cover [0, 1]. (The program multiplies everything by 20. So the way goes from 0 to 20, and the ends of the intervals are whole numbers from -4 to 24.)
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLineEquivalentFormsSixPromises1/Creep.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLineEquivalentFormsSixPromises1.Creep.certificate
+    scope: "All finite indexed families of real open intervals, including the empty family. A run exists and every run stops within the number of intervals. The first gap is least, or the selected intervals cover [0,1] for every tie choice."

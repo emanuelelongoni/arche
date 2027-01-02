@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof A that $V$ is a normal subgroup: a whole class, closed under products.**
+  **Proof that $V$ is a normal subgroup: a whole class, closed under products.**
 
   *Idea.* $d_1, d_2, d_3$ are all the permutations of cycle type $2, 2$, so they form one class; with $e$ they are closed under products; a subgroup that is a union of classes is normal.
 
@@ -20,14 +20,11 @@ source:
   last: 259
 cited_uses:
 - atom: grp.permutations.alternating-group
-  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.normal-iff-union-of-classes]],
-    [[grp.permutations.alternating-group]].'
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.alternating-group]].'
 - atom: grp.permutations.conjugacy-is-cycle-type
-  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.normal-iff-union-of-classes]],
-    [[grp.permutations.alternating-group]].'
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.alternating-group]].'
 - atom: grp.permutations.normal-iff-union-of-classes
-  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.normal-iff-union-of-classes]],
-    [[grp.permutations.alternating-group]].'
+  citation: '[[grp.permutations.conjugacy-is-cycle-type]], [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.alternating-group]].'
 proves: grp.permutations.klein-four-in-s4
 scope_review: reconciled
 references:
@@ -55,3 +52,14 @@ requires:
 - atom: grp.permutations.sign
   capability: apply
   reason: Make each double transposition even by multiplying the two signs.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSmall/KleinFour.lean
+  declaration: Arche.Lessons.CertFour.PermSmall.KleinFour.byWholeClass
+  scope: 'The set {e, d1, d2, d3} is a subgroup W of S4 with four elements; it is abelian, its elements other than
+    e have order 2, the product of two different ones of them is the third (it lies in W and is not e and neither
+    factor), W is normal in S4 and contained in A4, its elements other than e move every point, and for points i,
+    j exactly one element of W sends i to j. Points 1..n are 0..n-1 of Fin n. The Lean proof follows the atom: d1
+    d2 = d3 and the squares are computed, the other products are derived algebraically (products), d1, d2, d3 are
+    exactly the elements of type 2,2, so W is a union of classes and normal, and the statement on points comes from
+    injectivity of v -> v(i) on four elements. That an involution without fixed points is one of the d_i is checked
+    by finite computation.'

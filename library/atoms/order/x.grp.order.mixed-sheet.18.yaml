@@ -18,3 +18,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The sets $\Omega_H$, $\Omega_K$ and $\Omega$ in the displayed steps are sets of left cosets.
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim concerns finite index and the comparison between $[G:H\cap K]$ and $[G:H][G:K]$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The cosets in $\Omega$ are those of the subgroup $H\cap K$.

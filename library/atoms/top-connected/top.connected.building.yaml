@@ -1,0 +1,30 @@
+id: top.connected.building
+kind: statement
+cluster: top-connected
+status: draft
+title: Three ways to build spaces in one piece
+gist: Connected sets with a common point have a connected union, points that a connected set touches may be added,
+  and products of two connected spaces are connected.
+body: |-
+  As always, a connected space is not empty.
+
+  (a) Let $(A_i)_{i\in I}$ be a nonempty family of connected subsets of a space, and let $p$ be a point that belongs to all of them. Then $\bigcup_{i\in I}A_i$ is connected.
+
+  (b) Let $A$ be a connected subset of a space $X$ and $A\subseteq B\subseteq\overline A$. Then $B$ is connected. So one may add any points each of whose neighbourhoods meets $A$.
+
+  (c) If $X$ and $Y$ are connected, then $X\times Y$ is connected.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.connected.in-one-piece
+  capability: read
+  reason: The statement gives connected spaces from connected spaces.
+relations:
+- relation: illuminates
+  target: top.trace.overlap
+  reason: Part (a) is the same for any number of sets.
+- relation: illuminates
+  target: top.trace.whole
+  reason: By part (b) the curve together with the wall that it touches is connected.

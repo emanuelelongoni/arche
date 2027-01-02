@@ -1,0 +1,52 @@
+id: fld.galois.artin.proof-by-rings
+kind: proof
+cluster: fld-layers
+status: draft
+title: The ring that a group generates
+gist: The combinations of the automorphisms in a finite group form a ring whose dimension is the order of the group,
+  and its subfield is the fixed field.
+body: |-
+  *The argument*
+
+  *Step 1.* The set $A$ of all sums $\sum_{\sigma\in G}c_\sigma\sigma$ with $c_\sigma\in L$ is a subring of $\operatorname{End}(L)$ that contains all multiplications, and its dimension over $L$ is $|G|$. It contains the identity, so all multiplications. It is closed under composition, because $(c\,\sigma)\circ(d\,\tau)=c\,\sigma(d)\,\sigma\tau$. The dimension is $|G|$ by [[fld.galois.independence]].
+
+  *Step 2.* We have $[L:K]=|G|$ for $K=L^G$. An element $m\in L$ satisfies $T(my)=m\,T(y)$ for all $T\in A$ and all $y$ exactly if $\sigma(m)=m$ for all $\sigma\in G$. So the field that belongs to $A$ in [[fld.layers.rings-of-maps]] is $K$, and $[L:K]=|G|$.
+
+  *Step 3.* We have $\operatorname{Aut}(L/K)=G$. An automorphism $\tau$ that fixes $K$ is linear over $K$, so $\tau\in A$ by [[fld.layers.rings-of-maps]]. So $\tau$ is a combination of the $\sigma\in G$. By [[fld.galois.independence]] $\tau$ is one of them. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.galois.artin
+requires:
+- atom: fld.layers.rings-of-maps
+  capability: apply
+  reason: The degree below the field is the dimension of the ring.
+- atom: fld.galois.independence
+  capability: apply
+  reason: Different automorphisms are linearly independent over the field.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $A$ of all sums $\sum_{\sigma\in G}c_\sigma\sigma$ with $c_\sigma\in L$ is a subring of $\operatorname{End}(L)$
+    that contains all multiplications, and its dimension over $L$ is $|G|$.
+  title: A ring of maps
+- id: s2
+  output: We have $[L:K]=|G|$ for $K=L^G$.
+  title: Its field
+  after:
+  - s1
+- id: s3
+  output: We have $\operatorname{Aut}(L/K)=G$.
+  title: No further automorphism
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N3Layers/Artin.lean
+  declaration: Arche.Lessons.Next.N3Layers.Artin.artin
+  scope: 'For a finite group G of automorphisms of a field L with fixed field K: [L:K] is finite and equals |G|,
+    and an automorphism of L fixes all elements of K exactly if it is in G. The ring of the sums ∑c_σσ, its field
+    and the last step are those of the prose, with the ring correspondence and the independence of automorphisms
+    taken from our certificates.'

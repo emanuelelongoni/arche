@@ -5,6 +5,8 @@ status: draft
 commission: the reading "words-with-values" of the inquiry "laws" in docs/proposals/levels (lane algebra of docs/commissions/first-readings)
 checks: dev.alg.laws.unique-reading.open-places/checks/
 mathematics: dev.alg.laws.unique-reading.open-places/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -63,7 +65,9 @@ The same cuts show the converse. Let a word have the numbers that the theorem de
 
 ::drills open
 
-A small consequence: *no term is the beginning of another one.* For at the end of the first no place is open, and in a longer term there would still be an open place before the next symbol. This is why the machine needs no key "$=$". Telephone numbers must obey the same rule, or one call would begin while you are still dialling another number. In $2 + 3$ it does not hold. Already $2$ is a formula, and one never knows whether more will come.
+::live alg-laws/calculator
+
+A small consequence: *no term is the beginning of another one.* For at the end of the first no place is open, and in a longer term there would still be an open place before the next symbol. This is why the machine needs no key "$=$". Telephone numbers need the same rule if a call is to begin at the last digit. Where they do not obey it, the exchange has to wait a little, to see whether another digit comes. In $2 + 3$ it does not hold. Already $2$ is a formula, and one never knows whether more will come.
 
 ## One value
 
@@ -93,6 +97,8 @@ A homomorphism $h$ with $h(x) = a(x)$ for all variables must satisfy $h(s t_1 \c
 You need not evaluate in numbers. The algebra $A$ is yours to choose, and this is a good trick. Suppose all keys have two places, and you want to know how long a term is as a word. Let $A$ be the numbers $1, 2, 3, \dots$, let each key be $(a, b) \mapsto a + b + 1$, and give every variable the value $1$. Then the value of a term is its length. With $\max(a, b) + 1$ instead, the value is the number of levels of the tree. *Whatever can be found out about a term from the first symbol and the results for its arguments is a value in some algebra.*
 
 ::drills value
+
+::live alg-laws/calculator show=values
 
 ## What given elements can reach
 

@@ -1,0 +1,262 @@
+owner: grp.homs.first-isomorphism
+piles:
+- name: name-it
+  title: What is left?
+  show: 3
+  note: '*Look for the map.* What do all elements of a coset have in common? If you have a guess, write it as a map on the
+    group. Then ask what it sends to the identity: just the subgroup, or more?'
+  items:
+  - id: grp.homs.first-isomorphism/leads-that-count-double
+    marks:
+      purpose: name-the-quotient
+      capability: apply
+      about:
+      - grp.homs.first-isomorphism
+      needs: []
+      world: Z^2
+      load: 2
+    form: choice
+    question: In $\mathbb{Z}^2$, the pairs of whole numbers under addition, let $N$ consist of the multiples of $(1, 2)$.
+      Which group is $\mathbb{Z}^2/N$ isomorphic to?
+    options:
+    - $\mathbb{Z}$
+    - $\mathbb{Z}^2$
+    - a group with two elements
+    - the product of $\mathbb{Z}$ with a group with two elements
+    answer: 0
+    explanation: The map $(a, b) \mapsto 2a - b$ is a homomorphism to $\mathbb{Z}$. It has all whole numbers as values,
+      since $(0, -1)$ goes to $1$. It sends $(a, b)$ to $0$ exactly when $b = 2a$, that is, for $(a, 2a) = a \cdot (1, 2)$.
+      So its kernel is $N$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FirstIsomorphism.lean
+      declaration: Arche.Drills.Items.FirstIsomorphism.leads_that_count_double
+      scope: The quotient is isomorphic to ℤ, and not to ℤ², not to any group with two elements, and not to the product
+        of ℤ with such a group. The map (a, b) ↦ 2a - b is a homomorphism onto ℤ with exactly the multiples of (1, 2) as
+        its kernel.
+  - id: grp.homs.first-isomorphism/directions-of-numbers
+    marks:
+      purpose: name-the-quotient
+      capability: apply
+      about:
+      - grp.homs.first-isomorphism
+      needs:
+      - complex-numbers
+      world: C*
+      load: 2
+      belief: The quotient by $N$ looks like $N$.
+    form: choice
+    question: Take the complex numbers except $0$ under multiplication, and let $N$ consist of the positive real numbers.
+      Which group is the quotient by $N$ isomorphic to?
+    options:
+    - the circle of the numbers with absolute value $1$
+    - the positive real numbers under multiplication
+    - the real numbers except $0$ under multiplication
+    answer: 0
+    explanation: What the elements of a coset share is their direction. The map $z \mapsto z/|z|$ is a homomorphism. It
+      sends just the positive numbers to $1$, and its values are the circle. The circle contains $i$, whose fourth power
+      is $1$ but whose square is not. Neither of the other groups has such an element.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FirstIsomorphism.lean
+      declaration: Arche.Drills.Items.FirstIsomorphism.directions_of_numbers
+      scope: The quotient by the positive real numbers is isomorphic to the circle, and neither to the positive real numbers
+        nor to the real numbers except 0. The map z ↦ z/|z| is a homomorphism with exactly the positive numbers as kernel
+        and the whole circle as values, and two numbers lie in the same coset exactly when it gives them the same value.
+        The number i lies in the circle and has fourth power 1 and square -1; in the other two groups every element with
+        fourth power 1 has square 1.
+  - id: grp.homs.first-isomorphism/which-map-shows-it
+    marks:
+      purpose: name-the-quotient
+      capability: apply
+      about:
+      - grp.homs.first-isomorphism
+      needs:
+      - real-numbers
+      world: R*
+      load: 2
+      belief: Only one map can show what a quotient is.
+    form: choice
+    many: true
+    question: Take the real numbers except $0$ under multiplication, and $N = \lbrace 1, -1 \rbrace$. Which maps are homomorphisms
+      from this group to itself with kernel $N$, so that they tell what the quotient is?
+    options:
+    - $x \mapsto |x|$
+    - $x \mapsto x^2$
+    - $x \mapsto x^3$
+    - $x \mapsto |x| + 1$
+    answer:
+    - 0
+    - 1
+    explanation: 'The first two are homomorphisms, and each sends only $1$ and $-1$ to $1$. Both have the positive numbers
+      as values. The third is a homomorphism, but its kernel is $\lbrace 1 \rbrace$. The fourth is not a homomorphism: it
+      sends $1$ to $2$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FirstIsomorphism.lean
+      declaration: Arche.Drills.Items.FirstIsomorphism.which_map_shows_it
+      scope: The maps are read as maps from the real numbers except 0 to the same group. |x| and x² are homomorphisms with
+        kernel {1, -1} and the positive numbers as values, x³ is one with kernel {1}, and |x| + 1 is none. So the quotient
+        is isomorphic to the positive numbers.
+- name: sizes
+  title: How large can it be?
+  show: 3
+  note: '*Look from both sides.* For a homomorphism from $G$ to $H$ the group of values is a copy of a quotient of $G$,
+    and it is a subgroup of $H$. Each of the two facts says something about its size.'
+  items:
+  - id: grp.homs.first-isomorphism/common-divisors
+    marks:
+      purpose: sizes-of-kernel-and-image
+      capability: apply
+      about:
+      - grp.homs.first-isomorphism
+      needs: []
+      world: any
+      load: 2
+    form: choice
+    many: true
+    question: Let $f$ be a homomorphism from a group with $24$ elements to a group with $36$ elements. Which numbers can
+      *not* be the number of its values?
+    options:
+    - $4$
+    - $8$
+    - $12$
+    - $18$
+    answer:
+    - 1
+    - 3
+    explanation: The number of values divides $24$, as a quotient of $24$ and the size of the kernel. It divides $36$, as
+      the size of a subgroup. So it divides $12$. The number $8$ does not divide $36$, and $18$ does not divide $24$. Both
+      $4$ and $12$ do occur, for instance between cyclic groups.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FirstIsomorphism.lean
+      declaration: Arche.Drills.Items.FirstIsomorphism.common_divisors
+      scope: 'Proved for every homomorphism from a group with 24 to a group with 36 elements: the number of values divides
+        12, so it is neither 8 nor 18. The numbers 4 and 12 occur for homomorphisms from ℤ/24 to ℤ/36.'
+  - id: grp.homs.first-isomorphism/nothing-in-common
+    marks:
+      purpose: sizes-of-kernel-and-image
+      capability: apply
+      about:
+      - grp.homs.first-isomorphism
+      needs: []
+      world: any
+      load: 1
+    form: yesno
+    question: A group $G$ has $15$ elements and a group $H$ has $14$. Must every homomorphism from $G$ to $H$ send everything
+      to $e$?
+    answer: true
+    explanation: The number of values divides $15$ and $14$. So it is $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FirstIsomorphism.lean
+      declaration: Arche.Drills.Items.FirstIsomorphism.nothing_in_common
+      scope: 'Proved for every group with 15 and every group with 14 elements: the number of values divides both, so it
+        is 1, and everything goes to the identity.'
+  - id: grp.homs.first-isomorphism/infinite-to-finite
+    marks:
+      purpose: sizes-of-kernel-and-image
+      capability: apply
+      about:
+      - grp.homs.first-isomorphism
+      needs: []
+      world: any
+      load: 2
+    form: yesno
+    question: Let $f$ be a homomorphism from an infinite group to a finite group. Must its kernel be infinite?
+    answer: true
+    explanation: There are as many cosets of the kernel as values, so finitely many. Each has as many elements as the kernel.
+      If the kernel were finite, the whole group would be.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FirstIsomorphism.lean
+      declaration: Arche.Drills.Items.FirstIsomorphism.infinite_to_finite
+      scope: 'Proved for every homomorphism from an infinite group to a finite one. The steps of the explanation are proved
+        too: the cosets of the kernel correspond to the values, each coset corresponds to the kernel, and a finite kernel
+        would make the whole group finite.'
+- name: limits
+  title: Does it follow?
+  show: 3
+  note: '*Read the theorem again.* What exactly is isomorphic to what, and for which map? Then try the statement on a small
+    group, and on a map that sends very much or very little to the identity.'
+  items:
+  - id: grp.homs.first-isomorphism/too-small-a-subgroup
+    marks:
+      purpose: what-the-theorem-does-not-say
+      capability: explain
+      about:
+      - grp.homs.first-isomorphism
+      needs: []
+      world: any
+      load: 2
+      belief: Any normal subgroup inside the kernel gives the group of values.
+    form: fault
+    question: 'Let $f : G \to H$ be a homomorphism, and let $N$ be a normal subgroup of $G$ that is contained in the kernel
+      of $f$. Someone wants to show that $G/N$ is isomorphic to the group of values of $f$. Find the first line that does
+      not follow.'
+    lines:
+    - If $aN = bN$, then $a = bn$ with $n \in N$, and $f(a) = f(b)f(n) = f(b)$. So $g(aN) = f(a)$ is a map on $G/N$.
+    - $g(aN \cdot bN) = f(ab) = f(a)f(b)$, so $g$ is a homomorphism.
+    - Each value $f(a)$ is $g(aN)$. So $g$ reaches all values of $f$.
+    - If $g(aN) = e$, then $f(a) = e$, and so $aN = N$.
+    - So $g$ is injective, and $G/N$ is isomorphic to the group of values.
+    answer: 3
+    explanation: 'From $f(a) = e$ one only gets that $a$ lies in the kernel. The kernel may be larger than $N$. If $G$ has
+      more than one element, $N = \lbrace e \rbrace$ and $f$ sends everything to $e$, then $G/N$ is a copy of $G$, and there
+      is only one value. The lines before it are right: there is a homomorphism from $G/N$ onto the group of values.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FirstIsomorphism.lean
+      declaration: Arche.Drills.Items.FirstIsomorphism.too_small_a_subgroup
+      scope: For all groups the first three lines are proved, and the last follows from the fourth. The fourth line fails,
+        and so does the result, for the trivial subgroup and the constant homomorphism on any group with more than one element.
+        The homomorphism on G/N is injective exactly when N is the whole kernel.
+  - id: grp.homs.first-isomorphism/put-together-again
+    marks:
+      purpose: what-the-theorem-does-not-say
+      capability: recognise
+      about:
+      - grp.homs.first-isomorphism
+      needs:
+      - complex-numbers
+      world: C4
+      load: 2
+      belief: A group is the product of kernel and image.
+    form: yesno
+    question: A homomorphism on a finite group $G$ has the kernel $K$ and the group of values $I$. Must $G$ be isomorphic
+      to the product $K \times I$?
+    answer: false
+    explanation: It has the right number of elements, but not always the right multiplication. Take the numbers $1, -1,
+      i, -i$ under multiplication, and $z \mapsto z^2$. Kernel and values are both $\lbrace 1, -1 \rbrace$. In the product
+      of $\lbrace 1, -1 \rbrace$ with itself every element is its own inverse, but $i \cdot i = -1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FirstIsomorphism.lean
+      declaration: Arche.Drills.Items.FirstIsomorphism.put_together_again
+      scope: The group 1, -1, i, -i with z ↦ z² is proved to be a counterexample, by the argument of the explanation. For
+        every finite group the product of kernel and values has the right number of elements.
+  - id: grp.homs.first-isomorphism/same-kernel
+    marks:
+      purpose: what-the-theorem-does-not-say
+      capability: recognise
+      about:
+      - grp.homs.first-isomorphism
+      needs: []
+      world: any
+      load: 2
+      belief: Isomorphic subgroups are equal.
+    form: yesno
+    question: Two homomorphisms $f$ and $g$ from $G$ to $H$ have the same kernel. Must their groups of values be isomorphic?
+    answer: true
+    explanation: Both are copies of $G$ divided by the common kernel. But they may lie at different places in $H$. From
+      a group with two elements $e$, $a$ to its product with itself there are the maps that send $a$ to $(a, e)$ and to
+      $(e, a)$. Both have the kernel $\lbrace e \rbrace$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/FirstIsomorphism.lean
+      declaration: Arche.Drills.Items.FirstIsomorphism.same_kernel
+      scope: For all groups, two homomorphisms from G to H with the same kernel have isomorphic groups of values, since
+        both are isomorphic to G divided by the kernel. For every group with two elements the two maps to its product with
+        itself are homomorphisms with trivial kernel and different values, so the groups of values need not be the same
+        subgroup of H.

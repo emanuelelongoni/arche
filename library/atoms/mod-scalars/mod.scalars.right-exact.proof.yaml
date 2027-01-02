@@ -1,0 +1,50 @@
+id: mod.scalars.right-exact.proof
+kind: proof
+cluster: mod-scalars
+status: draft
+title: Balanced maps into the right place
+gist: In each part the inverse map is written down as a balanced map of two arguments.
+body: |-
+  *The argument*
+
+  An additive map out of a tensor product may be given by a balanced map, and it is determined by its values at the pure tensors.
+
+  *Step 1.* The rules in (a) hold. The map $(p,a)\mapsto p\otimes f(a)$ is balanced, since $pr\otimes f(a)=p\otimes rf(a)=p\otimes f(ra)$. So $1\otimes f$ exists. The three rules are true at the pure tensors.
+
+  *Step 2.* The sequence in (b) is exact. Every $p\otimes c$ is $p\otimes g(b)$ for some $b$, so $1\otimes g$ is surjective. It vanishes on the image $J$ of $1\otimes f$, because $gf=0$. So it gives a map $\bar g:(P\otimes_RB)/J\to P\otimes_RC$. For $c\in C$ choose $b$ with $g(b)=c$, and let $h(p,c)$ be the class of $p\otimes b$ modulo $J$. If also $g(b_1)=c$, then $b_1-b=f(a)$ for some $a\in A$, and $p\otimes b_1-p\otimes b=p\otimes f(a)\in J$. So $h$ does not depend on the choice. If $b$ is a choice for $c$, then $rb$ is one for $rc$, and $pr\otimes b=p\otimes rb$. If $b$ and $b_1$ are choices for $c$ and $c_1$, then $b+b_1$ is one for $c+c_1$. So $h$ is additive in both arguments and balanced. It gives a map $P\otimes_RC\to(P\otimes_RB)/J$ that sends $\bar g(p\otimes b+J)$ back to $p\otimes b+J$. So $\bar g$ is injective, and the kernel of $1\otimes g$ is $J$.
+
+  *Step 3.* The map in (c) is an isomorphism. The map $P\times\bigoplus_iM_i\to\bigoplus_i(P\otimes_RM_i)$, $(p,(m_i))\mapsto(p\otimes m_i)$, has only finitely many entries different from $0$ and is balanced. The map that it gives is inverse to the one in (c), since both composites are the identity at pure tensors, where on the left an element $(m_i)$ is the finite sum of its parts.
+
+  *Step 4.* The map in (d) is an isomorphism. The map $(p,r)\mapsto pr$ is balanced, since $(pr')r=p(r'r)$. The additive map $p\mapsto p\otimes1$ is inverse to it, because $p\otimes r=pr\otimes1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.scalars.right-exact
+requires:
+- atom: mod.tensor.product
+  capability: apply
+  reason: A balanced map gives an additive map on the tensor product, which the pure tensors generate.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The rules in (a) hold.
+  title: The rules for maps
+- id: s2
+  output: The sequence in (b) is exact.
+  title: Cokernels
+- id: s3
+  output: The map in (c) is an isomorphism.
+  title: Direct sums
+- id: s4
+  output: The map in (d) is an isomorphism.
+  title: The ring itself
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/RightExact.lean
+  declaration: Arche.Lessons.Next.N9Scalars.RightExact.right_exact
+  scope: 'Parts (a) to (d) for a ring with 1 that need not commute and a right module P, together with the existence
+    and uniqueness of 1⊗f. The tensor product is the free abelian group modulo the relations, and all maps are given
+    by balanced maps as in the prose: the map h of Step 2 by a choice of preimages, the map of Step 3 by the entries
+    p⊗m_i, the inverse of Step 4 by p↦p⊗1.'

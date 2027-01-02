@@ -26,6 +26,31 @@ references:
 - grp.series.false-every-composition-series-is-a-chief-series
 - grp.zoo.dn-normal-subgroups
 - grp.zoo.s4-normal-series
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: Each part is decided by the definition of a chief series, including strictness and the absence of normal refinements.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Part (a) distinguishes failure to be a normal series from failure to be a chief series.
+- atom: grp.zoo.dn-normal-form
+  capability: read
+  reason: Part (a) computes $r s r^{-1} = r^2 s \notin \langle s \rangle$ from the multiplication rules of $D_4$.
+- atom: grp.zoo.s4-normal-series
+  capability: apply
+  reason: Parts (b) and (c) use that the normal subgroups of $S_4$ are exactly $1$, $V_4$, $A_4$, $S_4$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Part (d) uses the subgroup of order $2$ in the subgroup $C_4$ of order $4$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Part (d) uses that this order-$2$ subgroup is normal because the group is abelian.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: Part (e) checks that the displayed terms $\langle r \rangle$ and $\langle r^3 \rangle$ are normal subgroups of $D_6$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Part (e) uses that the prime indices leave no room for an intermediate subgroup.
 annotations:
   technique_note:
   - None from the registry. Each part reads the definition against a known list of normal subgroups.

@@ -22,3 +22,10 @@ relations:
   reason: Statement 2 of the recognition theorem is statement 1 of that theorem read for the presented
     group; both pair an upper bound by normal forms with a model in which the normal forms have different
     values.
+requires:
+- atom: grp.free.von-dyck
+  capability: state
+  reason: It gives the homomorphism from the presented group onto the target.
+- atom: grp.free.normal-form-set
+  capability: read
+  reason: Normal forms bound the size of the presented group.

@@ -1,0 +1,33 @@
+id: x.logic.ordinals.rank
+kind: problem
+cluster: logic-ordinals
+status: draft
+title: How far is it to the end?
+gist: Every game that always ends gives each position an ordinal, and moves go down.
+body: |-
+  Let $X$ be the set of the positions of a game. From some positions one can move to others. Suppose that there is no endless sequence of moves $x_0\to x_1\to x_2\to\cdots$
+
+  (a) Show that there is exactly one map $\rho$ from $X$ to the ordinals such that $\rho(x)$ is always the least ordinal that is larger than $\rho(y)$ for every $y$ to which one can move from $x$.
+
+  (b) Let $\sigma$ be a map from $X$ to the ordinals with $\sigma(y)<\sigma(x)$ for every move from $x$ to $y$. Show that $\rho(x)\le\sigma(x)$ for all $x$.
+
+  (c) In the *naming game* the first move is to name a natural number. After that each move replaces the number by a smaller natural number. Which value has the first position?
+
+  (d) Two copies of the naming game stand side by side. Each move is a move in one of them. Which value has the first position?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.ordinals
+  capability: read
+  reason: Ordinals and least upper bounds.
+- atom: logic.ordinals.recursion
+  capability: compare
+  reason: There the values are found along a line.
+exercises:
+- atom: logic.ordinals.recursion
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-much-must-one-know" of the inquiry "projective" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.infinity.frames.boat-in-the-painting/checks/
 mathematics: dev.geo.infinity.frames.boat-in-the-painting/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -73,6 +75,8 @@ From $80u = 20(1 + u)$ we get $u = \frac13$, and then $20u + 60v = 20(1 + u)$ gi
 So you can tell your friend where to look without having measured anything at the wall. If you want it in centimetres, you need the width *and* the height of the frame. The photograph gives you neither, and not even their ratio. Whatever rectangle you take for the painting, there is a projective map that sends its corners to $A', B', C', D'$. Is there also a place for a camera? This is the last problem below.
 
 ::drills weights
+
+::live geo-infinity/own-frame
 
 ## How many points in general?
 
@@ -202,7 +206,7 @@ In the second part, multiply the vector of $(s, t)$ by $\frac pt$.
 
 2. [Multiply by $\frac pt$][^lens]:
    $$\begin{aligned} \frac pt \Bigl( s\,e + t\,m + \frac qp\, m' \Bigr) &= \frac{ps}{t}\, e + \frac qt\, m' + p\, m \\ &= s'\, e + t'\, m' + p\, m . \end{aligned}$$
-   So put the point $(s', t')$ of $E'$ to $s'\,e + t'\,m' + p\,m$. The vectors $e, m$ and also $e, m'$ have length $1$ and are at right angles, so nothing is stretched. Neither plane contains zero, because $m$ and $m'$ are not multiples of each other. The point and its image lie on one line through zero. This is a central projection. There is one other place, namely $-(s'\,e + t'\,m' + p\,m)$. There the film is behind the lens, as in a real camera. Any other factor would stretch the plane.
+   So put the point $(s', t')$ of $E'$ to $s'\,e + t'\,m' + p\,m$. The vectors $e, m$ and also $e, m'$ have length $1$ and are at right angles, so nothing is stretched. Neither plane contains zero, because $m$ and $m'$ are not multiples of each other. The point and its image lie on one line through zero. This is a central projection. There is one other place, namely $-(s'\,e + t'\,m' + p\,m)$. Choose the direction of the $t$ axis so that the painting lies where $t > 0$. Then in this other place the film is behind the lens, as in a real camera. Any other factor would stretch the plane.
 
 3. Infinitely many. The angle between the painting and the photograph was free. For each angle strictly between $0$ and $180$ degrees there is a place for the lens, and all of them give the same picture. So the photograph alone does not show where the camera stood. And every rectangle has a map $f$ to our four corners $A', B', C', D'$. It is not affine, for they are not the corners of a parallelogram. So the photograph does not show the shape of the frame. Somebody who also knows how the lens stands in front of the film may know more.
 :::

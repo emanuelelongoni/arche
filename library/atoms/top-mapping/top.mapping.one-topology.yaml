@@ -1,0 +1,32 @@
+id: top.mapping.one-topology
+kind: statement
+cluster: top-mapping
+status: draft
+title: At most one topology on a set of maps is right for all parameters
+gist: If one topology lets every film pass and another one lets only films pass, the first has no open set that
+  the second does not have.
+body: |-
+  Let $X$ and $Y$ be topological spaces and let $C(X,Y)$ be the set of all continuous maps $X\to Y$. A *film* with the parameter space $Z$ is a continuous map $g:X\times Z\to Y$. For each $z\in Z$ it has the picture $g_z\in C(X,Y)$ with $g_z(x)=g(x,z)$.
+
+  We say that a topology on $C(X,Y)$ *lets every film pass* if for every space $Z$ and every film $g:X\times Z\to Y$ the map $Z\to C(X,Y)$, $z\mapsto g_z$, is continuous. We say that it *lets only films pass* if for every space $Z$ and every continuous map $a:Z\to C(X,Y)$ the map $(x,z)\mapsto a(z)(x)$ is a film.
+
+  (a) A topology lets only films pass if and only if the evaluation $X\times C(X,Y)\to Y$, $(x,f)\mapsto f(x)$, is continuous.
+
+  (b) If the topology $\mathcal S$ lets every film pass and the topology $\mathcal T$ lets only films pass, then $\mathcal S\subseteq\mathcal T$.
+
+  (c) There is at most one topology on $C(X,Y)$ for which the continuous maps $Z\to C(X,Y)$ are exactly the maps $z\mapsto g_z$ of films $g$, for all spaces $Z$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.built.product-map
+  capability: read
+  reason: The product topology on place and parameter.
+relations:
+- relation: illuminates
+  target: top.family.directions
+  reason: The two conditions are called splitting and conjoining there.
+- relation: illuminates
+  target: top.exponential.identity
+  reason: Part (a) is this statement.

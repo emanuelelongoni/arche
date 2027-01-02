@@ -29,6 +29,37 @@ references:
 - grp.cosets.lagrange
 - tech.act-on-cosets
 - tech.work-in-a-quotient
+requires:
+- atom: grp.actions.index-three
+  capability: apply
+  reason: A non-normal subgroup $H$ of index $3$ produces in $G$ a normal subgroup $K$ of index $2$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The proof works with the index $2$ of $K$ and the index $5$ of the subgroup of $A_5$ fixing $5$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The argument works in the quotient $G/K$ and uses that $x^2K=(xK)^2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In the quotient of order $2$ Lagrange forces every element to have square equal to the identity.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: For odd $|G|$ the order $m$ of $g$ divides $|G|$ and is therefore odd.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The meaning of the order $m$ of $g$ is used when forming $x=g^{(m+1)/2}$ with $x^2=g$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The counterexample uses that the even permutations fixing $5$ form a subgroup of order $12$ and index $5$ in $A_5$.
+- atom: grp.permutations.small-index-in-an
+  capability: apply
+  reason: It rules out subgroups of index $2$, $3$ and $4$ in $A_5$, as required by the hypothesis of part (b).
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: To show that the subgroup $H$ is not normal, the proof displays a conjugate of an element of $H$ that lies outside $H$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The conjugate of $(1\,2\,3)$ by $(1\,2\,5)$ is computed as $(2\,5\,3)$, which moves $5$ and hence lies outside $H$.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]] in (a): that every square lies in $K$ is read off in the group $G/K$

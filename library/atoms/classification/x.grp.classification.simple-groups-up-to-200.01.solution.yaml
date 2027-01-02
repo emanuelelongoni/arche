@@ -31,6 +31,22 @@ references:
 - grp.sylow.forced-means-normal
 - grp.sylow.normal-iff-unique
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.arithmetic-condition
+  capability: apply
+  reason: For each prime $p$ the solution checks precisely the divisors of $m$ congruent to $1$ modulo $p$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It limits the allowed number of Sylow subgroups to divisors of $m$ congruent to $1$ modulo $p$, which are the divisors listed for each order.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: At each listed prime the presence of only one Sylow subgroup makes that subgroup normal.
+- atom: grp.classification.simple-order-filters
+  capability: apply
+  reason: Part 3 excludes a non-abelian simple group at each of the six orders once a normal Sylow subgroup is present.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: It rules out an abelian simple group of any of these orders, because $88$, $126$, $140$, $156$, $175$ and $200$ are not prime.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]].'

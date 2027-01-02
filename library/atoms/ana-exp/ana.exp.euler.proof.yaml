@@ -1,0 +1,59 @@
+id: ana.exp.euler.proof
+kind: proof
+cluster: ana-exp
+status: draft
+title: Compare the series, and follow the payments
+gist: The series of the cosine and the sine are the two parts of one series, and compound interest shows the turn.
+body: |-
+  *The argument*
+
+  *Step 1.* The formulas in (a) hold. We have $i^2=-1$, $i^3=-i$, $i^4=1$. So the even powers of $iy$ are real, and the odd ones have the real part $0$. So the real part of the series for $e^{iy}$ is the series of $\cos y$, and the imaginary part is that of $\sin y$. By [[ana.exp.series]] $e^{x+iy}=e^xe^{iy}$. As $|e^{iy}|=1$ and $e^x>0$, the length is $e^x$.
+
+  *Step 2.* Part (b) holds. If $e^{x+iy}=1$, then $e^x=1$, so $x=0$, and $\cos y+i\sin y=1$. By [[ana.exp.circle]] the point $\cos y+i\sin y$ with $0\le y<2\pi$ is $1$ only for $y=0$, and it repeats after $2\pi$. So $y=2\pi k$. The converse is clear. And $e^z=e^{z'}$ says $e^{z-z'}=1$.
+
+  *Step 3.* Part (c) holds. The number $z_0=\log|w|+i\varphi$ has $e^{z_0}=|w|(\cos\varphi+i\sin\varphi)=w$. By (b) the other solutions are $z_0+2\pi ik$.
+
+  *Step 4.* Part (d) holds. The length of $1+\frac{it}n$ is $\bigl(1+\frac{t^2}{n^2}\bigr)^{1/2}$. Since $1\le1+u\le e^u$ for $u\ge0$, the $n$-th power of the length lies between $1$ and $e^{t^2/2n}$. Let $\theta_n$ be the angle of $1+\frac{it}n$ between $-\frac\pi2$ and $\frac\pi2$. Then $\frac{\sin\theta_n}{\cos\theta_n}=\frac tn$. So $|\sin\theta_n|\le\frac{|t|}n$ and $\theta_n\to0$. For $t\ne0$
+  $$n\theta_n=t\cdot\frac{\theta_n}{\sin\theta_n}\cdot\cos\theta_n\to t,$$
+  because the slope of the sine at $0$ is $1$. And $n\theta_n$ is an angle of the $n$-th power. The length tends to $1$, so the number tends to $\cos t+i\sin t$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+proves: ana.exp.euler
+requires:
+- atom: ana.exp.series
+  capability: apply
+  reason: The series turns sums into products.
+- atom: ana.exp.circle
+  capability: apply
+  reason: Know the series and the values of the cosine and the sine.
+- atom: set.complex.turn
+  capability: apply
+  reason: Lengths are multiplied and angles are added.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Bound $1+u$ by $e^u$.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two parts of one series
+  output: The formulas in (a) hold.
+- id: s2
+  title: When the value is one
+  output: Part (b) holds.
+  after:
+  - s1
+- id: s3
+  title: All logarithms
+  output: Part (c) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Interest at a right angle
+  output: Part (d) holds.
+  after:
+  - s1

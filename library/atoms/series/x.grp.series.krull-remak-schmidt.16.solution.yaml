@@ -36,6 +36,31 @@ references:
 - tech.abelianise
 - tech.homomorphisms-to-the-centre
 - x.grp.series.fitting-lemma.15
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Since $Z(G)$ is abelian and lies in $G'$, the values $w(x)\in Z(G)$ are killed once $z$ vanishes on $G'$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: It gives $G'\le\ker z$ from the fact that $z$ sends every commutator to $e$.
+- atom: grp.series.central-automorphism
+  capability: apply
+  reason: It identifies the central automorphisms with the maps $\mathrm{id}+z$ for a unique $z:G\to Z(G)$, giving the image and injectivity claimed.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: It gives that in $D_4$ the centre $\langle r^2\rangle$ is the derived subgroup and that $G/G'$ is a Klein four-group.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: It says that in $Q_8$ the centre $\lbrace\pm 1\rbrace$ is the derived subgroup, so $G/G'$ is again a Klein four-group.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: It justifies that every homomorphism $G\to Z(G)$ corresponds to a homomorphism $G/G'\to C_2$.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: It makes a homomorphism from $V_4$ to $C_2$ depend on its restrictions to the two coordinates, which accounts for the four maps.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: It turns a group of order $4$ whose elements all have order at most $2$ into a Klein four-group.
 annotations:
   technique_note:
   - '[[tech.abelianise]]: a homomorphism into the centre is trivial on $G''$, and this is what makes it

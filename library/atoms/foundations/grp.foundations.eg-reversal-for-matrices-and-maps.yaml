@@ -20,3 +20,10 @@ source:
   last: 441
 references:
 - grp.foundations.inverse-of-product
+requires:
+- atom: grp.foundations.eg-invertible-matrices
+  capability: read
+  reason: It supplies the group of invertible real matrices in which $A$, $B$ and $AB$ are multiplied and inverted.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It supplies the group of bijections of the real line under composition containing $f(x)=2x$ and $g(x)=x+1$.

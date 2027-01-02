@@ -34,8 +34,8 @@ annotations:
 requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
-  reason: Test normality after transport by an automorphism and use it to identify candidates below a given
-    normal subgroup.
+  reason: Test normality after transport by an automorphism and use it to identify candidates below a given normal
+    subgroup.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Move conjugation through an automorphism when transporting the order of the normal subgroup candidates.
@@ -44,5 +44,10 @@ requires:
   reason: Restrict ambient conjugation to the given normal subgroup when applying the transport argument there.
 - atom: grp.cosets.normal-closure
   capability: apply
-  reason: Recognise that the conjugates of a nonidentity element generate a nontrivial normal subgroup inside
-    the given minimal one.
+  reason: Recognise that the conjugates of a nonidentity element generate a nontrivial normal subgroup inside the
+    given minimal one.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesMinimalNormalSubgroups1/Find.lean
+  declaration: Arche.Lessons.Astra.SeriesMinimalNormalSubgroups1.Find.certificate
+  scope: Least cardinality among the nontrivial normal subgroups in L, automorphism and conjugation transport with
+    unrestricted ambient group, and generation by the conjugates of any nonidentity element.

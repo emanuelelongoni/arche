@@ -20,3 +20,10 @@ source:
   last: 466
 references:
 - grp.pgroups.non-abelian-order-p-cubed-shape
+requires:
+- atom: grp.pgroups.order-p-cubed-invariants
+  capability: state
+  reason: The rows of the table for exponent, centre, elements of orders $3$, $9$ and $27$, and subgroup counts are the invariants listed for $p = 3$.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: The class numbers $p^2 + p - 1 = 11$ for the two non-abelian groups come from this theorem.

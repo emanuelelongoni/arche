@@ -40,6 +40,31 @@ references:
 - tech.count-elements-by-order
 - tech.define-on-generators-and-check-relations
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: It replaces homomorphisms out of a presented group by the solutions of its relators.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: It gives the presentation $C_6=\langle a \mid a^6 \rangle$ used in part (a).
+- atom: grp.free.quaternion-presentation
+  capability: apply
+  reason: It gives $Q_8=\langle a, b \mid a^4, a^2 b^{-2}, b a b^{-1} a \rangle$ used in parts (b) and (c).
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: In part (a) the condition $g^6=e$ is equivalent to the order of $g$ dividing $6$.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: It supplies the numbers of elements of $S_4$ of cycle types with orders $1,2,3,4$, giving $1+6+3+8=18$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The elements and products in $S_3$ show that the solutions of the three relator conditions total $4+3+3=10$.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: Part (c) uses the elements of $D_4$ and the rule for products involving $\rho$ and the reflections.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It lists which elements of $D_4$ have square $e$, the central elements $e$ and $\rho^2$, and the orders needed in part (c).
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]], [[tech.pin-down-a-map-by-generator-images]], [[tech.count-elements-by-order]].'

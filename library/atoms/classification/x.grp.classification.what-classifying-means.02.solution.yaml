@@ -25,6 +25,16 @@ references:
 - grp.classification.order-8
 - grp.classification.standard-invariants
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: The count of five elements of order $2$ in $D_4$, namely $r^2$ and the four reflections, is taken from the element orders in $D_4$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The squares $\pm i$, $\pm j$ and $\pm k$ all equal $-1$, so $Q_8$ has exactly one element of order $2$ and these elements have order $4$.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: An isomorphism preserves the number of elements of order $2$, and five is not one.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

@@ -17,3 +17,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The numbering uses the elements $a$ and $b$ of $S_3$ and their arithmetic as given in the data sheet.
+- atom: grp.foundations.translations-are-bijections
+  capability: read
+  reason: Left multiplication $x\mapsto gx$ is a bijection and hence gives the permutation $\lambda_g$ of the six elements.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Part (a) asks for $\lambda_a$ and $\lambda_b$ written in cycle notation.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: Part (b) asks for the cycle type of $\lambda_g$ for every $g\in S_3$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (c) asks whether the image of $g\mapsto\lambda_g$ lies in the alternating group $A_6$.

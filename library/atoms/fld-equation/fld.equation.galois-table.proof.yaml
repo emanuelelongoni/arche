@@ -1,0 +1,69 @@
+id: fld.equation.galois-table.proof
+kind: proof
+cluster: fld-equation
+status: draft
+title: Only the identity keeps the number
+gist: The number moves under every symmetry except the identity, so it has as many conjugates as there are symmetries.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $\pi\ne\rho$ consider the set of all $(c_1,\ldots,c_n)\in K^n$ with $\sum_ic_i(\alpha_{\pi(i)}-\alpha_{\rho(i)})=0$. It is a subspace of $K^n$. It is not all of $K^n$: there is an $i$ with $\pi(i)\ne\rho(i)$, and then the $i$th unit vector does not belong to it. A vector space over an infinite field is not the union of finitely many proper subspaces. So there is a $(c_1,\ldots,c_n)$ outside all of them.
+
+  *Step 2.* The number $V$ generates $L$, and its minimal polynomial is as stated. We have $\sigma(V)=V_\sigma$ for $\sigma\in G$. So only the identity in $G$ fixes $V$, and by [[fld.galois.correspondence]] $K(V)=L$. The numbers $V_\sigma$ are the different conjugates of $V$, so the minimal polynomial is the product of the factors $y-V_\sigma$.
+
+  *Step 3.* The rest of (b) holds. Let $P=c_1x_1+\cdots+c_nx_n$. The values $V_\pi$ are different, so the $n!$ polynomials $\pi P$ are different as well. By [[fld.equation.resolvent]] the product of all $y-V_\pi$ has coefficients in $K$, and the degrees of its irreducible factors are the sizes of the orbits of $G$ on the $\pi P$. If $\sigma(\pi P)=\pi P$, then $\sigma\pi=\pi$ and $\sigma=1$. So each orbit has $|G|$ elements.
+
+  *Step 4.* Part (c) holds. By the second step the roots $V'$ are the numbers $V_\sigma=\sigma(V)$, and different $\sigma$ give different ones. Since $\sigma$ fixes the coefficients of $A_i$, $A_i(\sigma(V))=\sigma(A_i(V))=\sigma(\alpha_i)=\alpha_{\sigma(i)}$. $\blacksquare$
+
+  *Remarks*
+
+  The polynomial of degree $n!$ in (b) can be calculated from the coefficients of $f$ without knowing the roots, because each of its coefficients is a symmetric polynomial in the roots and the proof of the theorem on symmetric polynomials is a calculation [[fld.equation.symmetric.proof]]. So over the rational numbers the order of $G$ is found by factoring one polynomial of degree $n!$. For $n=5$ this degree is $120$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.equation.galois-table
+requires:
+- atom: fld.equation.resolvent
+  capability: apply
+  reason: The factors of the polynomial of the values.
+- atom: fld.galois.correspondence
+  capability: apply
+  reason: A field in between is determined by the symmetries that fix it.
+- atom: fld.equation.symmetric.proof
+  capability: read
+  reason: Symmetric polynomials are calculated step by step.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The coefficients
+- id: s2
+  output: The number $V$ generates $L$, and its minimal polynomial is as stated.
+  title: The generator
+  after:
+  - s1
+- id: s3
+  output: The rest of (b) holds.
+  title: All factors
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The table
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/GaloisTable.lean
+  declaration: Arche.Lessons.Next.N3Equation.GaloisTable.main
+  scope: 'Parts (a), (b) and (c) for an infinite field K, a polynomial f without multiple roots, any splitting field
+    L and any numbering of the roots; the leading coefficient need not be 1, and L = K(V) also gives the polynomials
+    A_i. The steps are those of the prose: proper subspaces of K^n, only the identity fixes V, conjugates of V,
+    the table; that finitely many proper subspaces do not cover K^n is taken from Mathlib. In Step 3 the degree
+    |G| of each factor is read off the conjugates of V_π, not from fld.equation.resolvent. The remark on calculating
+    the polynomial of degree n! from the coefficients of f is not formalised.'

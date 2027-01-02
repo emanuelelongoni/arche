@@ -1,0 +1,21 @@
+id: prob.averages.bounded
+kind: statement
+cluster: prob-averages
+status: draft
+title: Averages of bounded variables settle
+gist: Independence in pairs and a common bound are enough for the averages to converge to the mean almost surely.
+body: |-
+  Let $X_1,X_2,\ldots$ be random variables on a probability space, any two of them independent, all with the same expectation $m$. Let $c\ge0$ be a number with $|X_i|\le c$ for all $i$. Then almost surely
+  $$\frac{X_1+\cdots+X_n}n\to m.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: Random variables, expectations and almost sure events on a general probability space.
+relations:
+- relation: contrasts-with
+  target: ana.measure.strong-law
+  reason: There all variables are independent, and bounded fourth moments replace the common bound.

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-rules" of the inquiry "derivative-first" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.deriv.mean-value.two-cameras/checks/
 mathematics: dev.ana.deriv.mean-value.two-cameras/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -54,6 +56,8 @@ Divided by $h$ it is $\frac h{x^2(x + h)}$, and this goes to $0$. So the slope i
 :::
 
 Not every function has a slope everywhere. $|x|$ goes up by $|h|$ on both sides of $0$. No line $c\,h$ follows both, however much one magnifies.
+
+::live ana-deriv/magnify
 
 ## Calculating with errors
 
@@ -152,7 +156,7 @@ Let $a < b$, let $f$ be continuous for $a \le x \le b$, with a slope at every po
 :::pause
 The highest point may be at an end. Finish the proof.
 +++
-If a highest *or* a lowest point lies inside, we have seen that the slope is $0$ there. Otherwise both the largest and the smallest value are taken only at the ends. But the two ends have the same value. So the largest value is the smallest, $f$ is constant, and the slope is $0$ everywhere inside.
+If a highest point lies inside, we have seen that the slope is $0$ there. For a lowest point the same argument works with the signs exchanged. Now suppose that a highest and a lowest point are both at an end. The two ends have the same value. So the largest value is the smallest, $f$ is constant, and the slope is $0$ everywhere inside.
 :::
 
 And now the driver. Let us suppose that the car has a speed at every moment between the cameras. Imagine a second car that passes both cameras together with the first, and drives at a constant $150$. [Watch the distance][^road] from the second car to the first, positive if the first is ahead. At the first camera it is $0$, and at the second it is $0$ again. So at some moment its slope was $0$. At this moment both cars had the same speed. The needle stood at $150$, exactly.
@@ -171,6 +175,8 @@ The proof is the story of the two cars. Subtract from $f$ the straight line that
 And if the needle really jumps from $140$ to $160$? Then at the moment of the jump the car has no speed. Its way has a kink there, like $|x|$, and our theorem says nothing. But a car with a speed at every moment cannot do this. Note that we never asked that the speed is continuous. Still, [it skips no value][^darboux]. That is a theorem of its own.
 
 [^darboux]: [Darboux's theorem](/atom/ana.deriv.darboux).
+
+::live ana-deriv/drive
 
 :::recall guess
 Yes, if the car has a speed at every moment between the cameras, as real cars do. Nobody has to have looked.

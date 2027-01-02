@@ -22,6 +22,22 @@ references:
 - grp.homs.eg-extension-closed-classes
 - grp.solvable.closure-properties
 - tech.assemble-from-normal-subgroup-and-quotient
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Line A uses $g^m K = (gK)^m$, and line B uses that $g^m K = K$ means $g^m \in K$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The rearrangement argument needs the finite orders supplied by the hypotheses on $K$ and $A/K$ in order to conclude that the chosen element has finite order.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Line D finishes the proof by combining the two finite orders into a positive exponent that kills the chosen element, which relies on the laws of exponents.
+- atom: grp.products.infinite-direct-product
+  capability: apply
+  reason: Line F is refuted by the group of all sequences $(x_1, x_2, \dots)$ of elements of $C_2$, which is infinite and torsion.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The counterexamples need the elements and orders of $C_2$ and $C_3$, especially that $C_3$ has elements of order $3$.
 annotations:
   technique_note:
   - '[[tech.assemble-from-normal-subgroup-and-quotient]]: the property "finite order" is found first for

@@ -15,17 +15,46 @@ source:
 solves: x.grp.cosets.index-two.22
 techniques:
 - atom: tech.test-against-infinite-groups
-  citation: '[[tech.test-against-infinite-groups]]: a theorem whose finite form counts elements is checked
-    in $\mathbb{Z}$ and $\mathbb{Z}^2$, where only the index form makes sense.'
+  citation: '[[tech.test-against-infinite-groups]]: a theorem whose finite form counts elements is checked in $\mathbb{Z}$
+    and $\mathbb{Z}^2$, where only the index form makes sense.'
 references:
 - grp.cosets.eg-cut-in-half-without-counting
 - grp.cosets.eg-lcm-and-gcd-in-z
 - grp.cosets.index-two-meets-subgroup
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: It defines $n\mathbb{Z}$ and shows that every $n\mathbb{Z}$ is a subgroup of $(\mathbb{Z},+)$, which supplies the subgroups $2\mathbb{Z},3\mathbb{Z},\dots$ and the notation used for their subgroups such as $6\mathbb{Z}$.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: It is used to list the cosets $6\mathbb{Z}$ and $3+6\mathbb{Z}$ in $3\mathbb{Z}$ and to determine the stated indices.
+- atom: grp.cosets.index
+  capability: read
+  reason: Parts (a) and (b) ask for the indices $[K:K\cap H]$, including the infinite groups occurring here.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (b) works in $\mathbb{Z}\times\mathbb{Z}$ under componentwise addition.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The subgroup $H$ is identified as the kernel of the homomorphism $(a,b)\mapsto(-1)^{a+b}$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: It makes $H$ a subgroup because $H$ is the kernel of a homomorphism, so its index can be considered.
+- atom: grp.homs.order-of-image-index
+  capability: apply
+  reason: That homomorphism has image $\{1,-1\}$ of size $2$, so the index of its kernel $H$ is $2$.
+- atom: grp.cosets.index-two-meets-subgroup
+  capability: apply
+  reason: It says that for a subgroup of index $2$ a subgroup $K$ either lies in $H$ or has $[K:K\cap H]=2$, which is the pattern in both parts.
 annotations:
   technique_note:
-  - '[[tech.test-against-infinite-groups]]: a theorem whose finite form counts elements is checked in
-    $\mathbb{Z}$ and $\mathbb{Z}^2$, where only the index form makes sense.'
+  - '[[tech.test-against-infinite-groups]]: a theorem whose finite form counts elements is checked in $\mathbb{Z}$
+    and $\mathbb{Z}^2$, where only the index form makes sense.'
   related_uses:
-  - '[[grp.cosets.eg-cut-in-half-without-counting]]; [[grp.cosets.eg-lcm-and-gcd-in-z]] computes the same
-    intersections in general.'
+  - '[[grp.cosets.eg-cut-in-half-without-counting]]; [[grp.cosets.eg-lcm-and-gcd-in-z]] computes the same intersections
+    in general.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B39.lean
+  declaration: Arche.Lessons.Sol.L1.B39.ex22
+  scope: Every intersection and relative index in the integers and in pairs of integers.

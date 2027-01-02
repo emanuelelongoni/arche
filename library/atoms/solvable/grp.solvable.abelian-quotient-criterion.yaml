@@ -17,3 +17,10 @@ source:
   last: 149
 references:
 - grp.solvable.derived-subgroup
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The theorem describes this subgroup by abelian quotients.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The criterion is about quotient groups.

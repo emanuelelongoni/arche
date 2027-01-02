@@ -13,3 +13,16 @@ source:
 refutes: grp.foundations.false-order-of-power-is-quotient
 references:
 - grp.foundations.order-of-power
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The witness is computed in the residue class $1$ modulo $4$ under addition, so it needs the additive residue group.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The identity $2 + 2 \equiv 0$ together with the stated order $4$ shows that the multiple $2$ has order $2$, applying the definition of element order.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B07.lean
+  declaration: Arche.Lessons.Sol.L1.B07.power_same_order_witness
+  scope: The Z/4 example, the equivalence of the divisibility implication with n = 1 or n prime, the equivalence
+    of the statement for a given positive n with every 0 < k < n being coprime to n and with n = 1 or prime, and
+    the falsity of the claim.

@@ -16,6 +16,25 @@ references:
 - grp.homs.correspondence
 - grp.homs.false-correspondence-all-subgroups
 - grp.homs.maximal-normal-subgroup
+requires:
+- atom: grp.cosets.coset
+  capability: apply
+  reason: The proof uses that $x\in xN$, that $xN=hN$ places $x$ in $hN$, and that $eN$ contains $e$ and $r^2$.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The containment $hN\subseteq H$ uses that $N\subseteq H$ and that $H$ is closed under products.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The products $HN$ and $KN$ are computed with the rotation $r$ and reflection $s$ of $D_4$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The subgroup $\langle r^2\rangle$ is normal because $r^2$ commutes with every element.
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: The equality $HN=KN$ and its elements such as $r^2 s$ are computed as products of subsets.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: 'The sets $HN/N$ and the expression $HN/N=\lbrace hN : h \in H \rbrace$ are read as sets of cosets of $N$.'
 annotations:
   technique_note:
   - None from the registry. Part (a) passes between an element and its coset and uses that a subgroup

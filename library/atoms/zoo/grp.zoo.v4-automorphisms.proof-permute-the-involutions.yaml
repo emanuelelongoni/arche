@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A of $\operatorname{Aut}(V_4) \cong S_3$: permute the three involutions.**
+  **Proof of $\operatorname{Aut}(V_4) \cong S_3$: permute the three involutions.**
 
   *Idea.* The multiplication of $V_4$ can be described without naming any of $a, b, ab$, so any relabelling of them preserves it.
 
@@ -37,3 +37,8 @@ requires:
 - atom: grp.zoo.v4
   capability: apply
   reason: The product of two distinct nonidentity elements is the remaining one.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooKleinFourAndElementaryAbelian1/Automorphisms.lean
+  declaration: Arche.Lessons.Astra.ZooKleinFourAndElementaryAbelian1.Automorphisms.involutions
+  scope: Restriction and unique extension via the multiplication table for every Klein four-group, with both group
+    identifications and orders.

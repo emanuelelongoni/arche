@@ -35,7 +35,7 @@ body: |-
   - the trivial group: $H = 1$;
   - $\langle (i\,j) \rangle$: its preimage is $\lbrace \pm I, \pm x \rbrace$ with $x$ in the class of $d$, and the subgroups of order $2$ not containing $-I$ are $\langle x \rangle$ and $\langle -x \rangle$: $2$ each, $12$ in all;
   - $\langle (i\,j\,k) \rangle$: its preimage is $\lbrace \pm I, \pm v, \pm v^{-1} \rbrace$ with $v$ of order $3$, cyclic of order $6$, with one subgroup of order $3$: $4$ in all;
-  - an $S_3$: its preimage has order $12$. It contains the preimage of the $3$-cycles of $S_3$, which is cyclic of order $6$ by the previous case, with a single subgroup $\langle v \rangle$ of order $3$; and over the three transpositions it contains six elements $\pm x_1, \pm x_2, \pm x_3$ of the class of $d$. A subgroup $H$ with $\pi(H) = S_3$ and $-I \notin H$ has order $6$. It contains a subgroup of order $3$, which lies over the $3$-cycles and so must be $\langle v \rangle$; and it contains an element over the transposition $\pi(x_1)$, whose preimage is $\lbrace x_1, -x_1 \rbrace$. Then $H = \langle v, \pm x_1 \rangle$ is determined by the sign. Both signs work. The element $y = \pm x_1$ satisfies $y^2 = I$, and $y v y^{-1}$ is an element of order $3$ over $\pi(x_1)\pi(v)\pi(x_1)^{-1} = \pi(v)^{-1}$, so it is $v^{-1}$ (the element of order $3$ in $\langle v \rangle$ over $\pi(v)^{-1}$). So every element of $\langle v, y \rangle$ can be written $v^i y^j$ with $0 \le i < 3$, $0 \le j < 2$, and $\langle v, y \rangle$ has at most $6$ elements; $\pi$ maps it onto $S_3$, which has $6$, so it has exactly $6$ and $\pi$ is injective on it, and $-I \notin \langle v, y \rangle$ because $\pi(-I) = e$. So $2$ for each $S_3$, $8$ in all.
+  - an $S_3$: its preimage has order $12$. It contains the preimage of the subgroup of order $3$ in $S_3$, which is cyclic of order $6$ by the previous case, with a single subgroup $\langle v \rangle$ of order $3$; and over the three transpositions it contains six elements $\pm x_1, \pm x_2, \pm x_3$ of the class of $d$. A subgroup $H$ with $\pi(H) = S_3$ and $-I \notin H$ has order $6$. It contains a subgroup of order $3$, which $\pi$ maps injectively onto the subgroup of order $3$ in $S_3$, and so must be $\langle v \rangle$; and it contains an element over the transposition $\pi(x_1)$, whose preimage is $\lbrace x_1, -x_1 \rbrace$. Then $H = \langle v, \pm x_1 \rangle$ is determined by the sign. Both signs work. The element $y = \pm x_1$ satisfies $y^2 = I$, and $y v y^{-1}$ is an element of order $3$ over $\pi(x_1)\pi(v)\pi(x_1)^{-1} = \pi(v)^{-1}$, so it is $v^{-1}$ (the element of order $3$ in $\langle v \rangle$ over $\pi(v)^{-1}$). So every element of $\langle v, y \rangle$ can be written $v^i y^j$ with $0 \le i < 3$, $0 \le j < 2$, and $\langle v, y \rangle$ has at most $6$ elements; $\pi$ maps it onto $S_3$, which has $6$, so it has exactly $6$ and $\pi$ is injective on it, and $-I \notin \langle v, y \rangle$ because $\pi(-I) = e$. So $2$ for each $S_3$, $8$ in all.
 
   That is $1 + 12 + 4 + 8 = 25$ subgroups not containing $-I$, and $30 + 25 = 55$ subgroups in all. Adding the two lists by order gives the numbers in the table. $\blacksquare$
 source:
@@ -89,9 +89,8 @@ references:
 - grp.zoo.two-by-two-normal-form
 annotations:
   uses_note:
-  - '[[grp.zoo.two-by-two-normal-form]], [[grp.zoo.gl2-f3-acts-on-four-lines]], [[grp.homs.correspondence]],
-    [[grp.zoo.s4-subgroups]], [[grp.zoo.s4-normal-series]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.sl2-f3-no-subgroup-of-order-12]],
-    [[grp.solvable.derived-subgroup]].'
+  - '[[grp.zoo.two-by-two-normal-form]], [[grp.zoo.gl2-f3-acts-on-four-lines]], [[grp.homs.correspondence]], [[grp.zoo.s4-subgroups]],
+    [[grp.zoo.s4-normal-series]], [[grp.zoo.s4-cycle-types]], [[grp.zoo.sl2-f3-no-subgroup-of-order-12]], [[grp.solvable.derived-subgroup]].'
   packaging:
   - Direct, case by case.
 requires:
@@ -101,3 +100,9 @@ requires:
 - atom: grp.zoo.gl2-f3-acts-on-four-lines
   capability: apply
   reason: The four-line action controls subgroups containing the scalar kernel.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooMatrixGroupsOverSmallFields1/General.lean
+  declaration: Arche.Lessons.Astra.ZooMatrixGroupsOverSmallFields1.General.certificate
+  scope: All eight class rows, centre, derived group and determinant quotient, five normal subgroups, and all 55
+    subgroups by order and containment of minus I. Uses the four-line map, the S4 census and signed lifts of generators.
+    General.preimage checks the corrected cyclic preimage.

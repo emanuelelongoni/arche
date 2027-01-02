@@ -13,3 +13,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question asks for presentations of the trivial group and therefore uses the notion of the order of a group.
+- atom: grp.free.presentation
+  capability: read
+  reason: The requirement concerns one-generator presentations with $k$ relators, none a consequence of the others.

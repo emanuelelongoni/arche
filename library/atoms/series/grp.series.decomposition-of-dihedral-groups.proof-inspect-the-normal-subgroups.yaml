@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof A of parts 1 and 2: inspect the normal subgroups.**
+  **Proof of parts 1 and 2: inspect the normal subgroups.**
 
   *Idea.* The factors of a decomposition are normal. The list of normal subgroups of $D_n$ is short, and only one kind of pair on it can work.
 
@@ -50,3 +50,8 @@ requires:
 - atom: grp.products.internal-direct-product
   capability: apply
   reason: Recognise the two decompositions as direct products and identify the factors in each.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesIndecomposableGroups1/Dihedral.lean
+  declaration: Arche.Lessons.Astra.SeriesIndecomposableGroups1.Dihedral.normalSubgroups
+  scope: Criterion and both unordered Remak decompositions with exact subgroups, centre, factor types and uniqueness.
+    Derives the needed normal subgroup list directly by conjugating a reflection.

@@ -17,3 +17,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The question concerns three equivalence relations $\sim$, $\approx$ and $\equiv$ on $X$, $Y$ and $Z$.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The maps in the question are induced between quotient sets such as $X/{\sim}$.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: Saying that $f$ and $g$ induce maps on the quotients uses the criterion for a rule on representatives to define a map on classes.

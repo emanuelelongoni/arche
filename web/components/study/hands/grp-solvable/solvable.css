@@ -1,0 +1,144 @@
+.gs-shelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  width: fit-content;
+  margin: 10px 0;
+  padding: 0 14px;
+  border-bottom: 6px solid var(--rule-strong);
+}
+.gs-shelf > span {
+  display: grid;
+  place-items: end center;
+  width: 34px;
+  padding-bottom: 6px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--moss-soft);
+  border: 2px solid var(--canopy);
+  border-radius: 5px 5px 0 0;
+}
+.gs-shelf > [data-off] {
+  border-color: var(--other);
+}
+.gs-shelf--small {
+  gap: 3px;
+  margin: 0;
+  padding: 0 6px;
+  border-bottom-width: 4px;
+}
+.gs-shelf--small > span {
+  width: 23px;
+  padding-bottom: 2px;
+  font-size: 0.85em;
+}
+.gs-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 8px 0 14px;
+}
+.gs-list > :is(span, button) {
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 40px;
+  padding: 5px 12px;
+  line-height: 1.5;
+  font: inherit;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--air-2);
+  border: 2px solid transparent;
+  border-radius: 20px;
+}
+.gs-list > button {
+  cursor: pointer;
+  border-color: var(--rule-strong);
+}
+.gs-list > button:disabled {
+  cursor: default;
+  color: var(--ink-3);
+  border-style: dashed;
+}
+.gs-list > [data-in] {
+  background: var(--moss-soft);
+}
+.gs-list > button[aria-pressed="true"] {
+  border-color: var(--canopy);
+  background: var(--moss-soft);
+}
+.gs-list > [data-miss] {
+  color: var(--ink-3);
+  background: none;
+  border: 2px dashed var(--other);
+}
+.gs-row {
+  display: grid;
+  grid-template-columns: 6.2em 1fr;
+  gap: 4px 12px;
+  align-items: center;
+  margin: 0 0 8px;
+}
+.gs-row > .gs-list {
+  margin: 0;
+}
+.gs-row > input[type="range"] {
+  accent-color: var(--canopy);
+}
+.gs-dots {
+  max-width: 640px;
+}
+.gs-dots rect {
+  fill: var(--rule);
+}
+.gs-dots [data-on] {
+  fill: var(--canopy);
+}
+.gs-dots .gs-here {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 3;
+}
+.gs-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 430px;
+  text-align: center;
+}
+.gs-grid > * {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  font: inherit;
+}
+.gs-grid button {
+  color: var(--ink);
+  background: var(--air-2);
+  border: 2px solid var(--rule-strong);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.gs-grid [data-on] {
+  background: var(--moss-soft);
+  border-color: var(--canopy);
+}
+.gs-grid [aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--other);
+}
+.gs-steps {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.gs-steps li {
+  margin: 0;
+  padding: 3px 12px;
+  border-radius: 10px;
+}
+.gs-steps [data-on] {
+  background: var(--moss-soft);
+}

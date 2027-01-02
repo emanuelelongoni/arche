@@ -21,6 +21,13 @@ source:
   first: 194
   last: 208
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The theorem describes and counts all composition series of $C_n$ together with their factors.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: state
+  reason: The chains are built from the single subgroup $U_d$ of $C_n$ that exists for each divisor $d$ of $n$.
 relations:
 - relation: illuminates
   target: grp.series.arithmetic-from-jordan-holder

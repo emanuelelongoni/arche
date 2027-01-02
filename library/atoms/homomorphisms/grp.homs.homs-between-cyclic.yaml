@@ -12,3 +12,10 @@ source:
   first: 147
   last: 152
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Both $C_m = \langle a \rangle$ and $C_n = \langle c \rangle$ are cyclic groups with a chosen generator.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The theorem counts and describes the maps $C_m \to C_n$ that preserve products.

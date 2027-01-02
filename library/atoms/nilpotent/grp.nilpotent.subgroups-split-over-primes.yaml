@@ -19,6 +19,46 @@ source:
 references:
 - grp.nilpotent.false-subgroup-of-product-is-product
 - grp.nilpotent.finite-characterisation
+requires:
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: The equality $G = P_1 \times \cdots \times P_k$ that starts the theorem is quoted from this characterisation.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The subgroups $P_i$ are the Sylow $p_i$-subgroups, and part 2 also identifies the only Sylow subgroup of $H$.
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: Parts 1 and 2 express $H$ and the factors $H\cap P_i$ as an internal direct product.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The product $G = P_1 \times \cdots \times P_k$ and the product of quotient groups in part 3 use the direct product of groups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 1 uses the order $|x|$ and the formula $|x| = |x_1| \, |x_2| \cdots |x_k|$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts 2 and 3 speak of $H$ normal in $G$ and of a normal subgroup $N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 3 uses the quotient groups $G/N$ and $P_i/(N \cap P_i)$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The isomorphism symbol in the formula $G/N \cong P_1/(N \cap P_1) \times \cdots \times P_k/(N \cap P_k)$ is the group isomorphism notion defined there.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 4 begins with $Z(G) = Z(P_1) \times \cdots \times Z(P_k)$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The next formula $G' = P_1' \times \cdots \times P_k'$ uses derived subgroups.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The term $\gamma_j(G)$ and the corresponding terms for $P_1,\dots,P_k$ in part 4 are lower central series terms.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The term $Z_j(G)$ and the corresponding terms for $P_1,\dots,P_k$ in part 4 are upper central series terms.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The final assertion about the class of $G$ uses the nilpotency class defined there.
 relations:
 - relation: same-idea-as
   target: grp.products.aut-of-coprime-product

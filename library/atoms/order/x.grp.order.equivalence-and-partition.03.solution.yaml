@@ -19,6 +19,16 @@ techniques: []
 references:
 - grp.order.congruence-on-group
 - grp.order.false-class-of-identity-is-subgroup
+requires:
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: The proof reads the class of $e$ as $\lbrace z:e\sim z\rbrace$ and checks what the equivalence relation does and does not force.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: The witness and the repaired argument speak of the left coset $xH$ and use that $x^{-1}y=h\in H$ gives $y=xh$.
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: The witness defines an equivalence relation by a partition of $C_3$, and the conclusion speaks of the classes lying in left cosets.
 annotations:
   technique_note:
   - 'None from the registry. Each step is tested against what the hypotheses provide: the definition of

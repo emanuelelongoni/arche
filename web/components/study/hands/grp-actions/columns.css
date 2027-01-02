@@ -1,0 +1,22 @@
+.cols {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 62px));
+  gap: 7px;
+  justify-content: center;
+}
+.cols button {
+  aspect-ratio: 1;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 2px solid color-mix(in srgb, var(--canopy) 45%, transparent);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.cols button[aria-pressed="true"] {
+  background: var(--canopy);
+  border-color: var(--canopy);
+}
+.cols button:hover {
+  box-shadow: 0 0 0 3px var(--moss);
+}

@@ -18,3 +18,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question singles out a Sylow subgroup for each prime.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: It asks whether $N_G(P)=C_G(P)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: It compares the normaliser with the centraliser of $P$.
+- atom: grp.products.complement
+  capability: read
+  reason: Where equality holds the question asks for the normal complement.

@@ -1,0 +1,28 @@
+id: logic.procedures.reduction
+kind: statement
+cluster: logic-procedures
+status: draft
+title: What a translation carries
+gist: An answer for the second question becomes an answer for the first, and so an impossibility for the first becomes
+  one for the second.
+body: |-
+  Let $S,R\subseteq\mathbb N$, and let $S$ be reducible to $R$ by the function $h$.
+
+  (a) If $R$ is decidable, then $S$ is decidable.
+
+  (b) If $R$ is listable, then $S$ is listable.
+
+  (c) $\mathbb N\setminus S$ is reducible to $\mathbb N\setminus R$ by the same $h$.
+
+  (d) Let $K$ be the set of all $e$ for which $\varphi_e(e)$ is defined. A subset of $\mathbb N$ is listable if and only if it is reducible to $K$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.procedures.reducible
+  capability: read
+  reason: Know when one set is reducible to another.
+- atom: logic.diagonal.halting-listable
+  capability: read
+  reason: Know the set K of the programs that stop on their own number.

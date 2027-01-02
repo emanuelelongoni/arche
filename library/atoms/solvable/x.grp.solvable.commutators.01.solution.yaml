@@ -20,6 +20,19 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.solvable.sn-not-solvable
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The solution rewrites $[\sigma,\tau]$ as $(\sigma\tau\sigma^{-1})\tau^{-1}$, so the meaning of the commutator bracket is needed at the start.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It identifies the conjugate $\sigma\tau\sigma^{-1}$ by applying $\sigma$ to every entry of $\tau$, which yields $(3 1 4)$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The computation has to read cycles such as $(3 1 4)=(1 4 3)$ and $(2 4 3)$ and compose them point by point.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The final sentence uses the inverse identity $[\tau,\sigma]=[\sigma,\tau]^{-1}$, with $(1 4)(2 3)$ equal to its own inverse.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]].'

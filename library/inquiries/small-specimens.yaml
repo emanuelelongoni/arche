@@ -1,0 +1,54 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: bells
+  title: Ringing the changes
+  question: |-
+    Four bells hang in a tower. They are rung in some order, then in another order, and so on. A bell is heavy, so from one row to the next each bell may only stay where it is or change places with its neighbour. No row may come twice, except that at the end the first row returns.
+
+    1. Exchange first and second, and at the same time third and fourth. Then exchange only second and third. Go on in turn. How many rows come before the first row returns? Write them down and draw the path of one bell.
+    2. Do the same with five bells, and with $n \ge 3$ bells: exchange first and second, third and fourth, and so on, all at once, and then second and third, fourth and fifth, and so on. A bell without a partner stays. Go on in turn. How long does it take? Prove it. Which regular polygon is hidden here, and what are its corners?
+    3. The ringers want to ring all $24$ rows of four bells. Whenever your pattern would return, they make another exchange in place of the usual one. Find a way to ring all $24$ rows and return to the beginning. Explain it with cosets.
+    4. Which of the $24$ rows can one tell apart if one hears only at which place the heaviest bell comes? And if one is told only which bells are neighbours, all pairs of them, but not in which order?
+    5. How far do you get with five bells and $120$ rows?
+  good:
+    - "The number of rows in the second part is proved for every $n$, odd and even."
+    - "The renaming that turns the row of bells into the corners of a polygon is written down."
+    - "The way through all $24$ rows can be rung from your description by somebody who does not know group theory."
+  note: |-
+    For the first part: eight rows, and the first row is then due again.
+  why: |-
+    *A polygon that nobody sees.* English ringers knew these patterns in the seventeenth century, long before there were groups.
+- id: few-points
+  title: As few points as possible
+  question: |-
+    A group is to be shown by permutations of points, so that every element except $e$ moves something. How few points are enough?
+
+    1. Find the smallest number for the cyclic groups with $5$, $6$, $8$, $12$ and $30$ elements. State a rule for all cyclic groups and prove it.
+    2. Do the same for the groups of the regular polygons. For the hexagon fewer than six points are enough. For which $n$ does one need $n$ points?
+    3. Which groups need as many points as they have elements? Collect examples. What do they have in common?
+    4. Put two groups side by side. Is the smallest number for the product the sum of the two numbers? Try pairs of small groups, and look for a pair where you can prove it.
+  good:
+    - "Every number comes with two proofs: that so many points are enough, and that fewer are not."
+    - "The actions are described by orbits and stabilisers."
+    - "What is a guess is called a guess."
+  note: |-
+    For the second part: five points are enough for the hexagon.
+  why: |-
+    *The converse of the usual question.* One usually has the points and asks for the group.
+- id: networks
+  title: A network for every group
+  question: |-
+    A network consists of points and of lines between some of them. Its symmetries are the permutations of the points that carry lines to lines and gaps to gaps.
+
+    1. Draw a network with exactly two symmetries, and one with only one symmetry and more than one point. How few points are enough for the second?
+    2. Draw a network with exactly three symmetries. A triangle has six. How can one take away its reflections?
+    3. Do the same for the cyclic group with four elements and for the group of the rectangle.
+    4. Now for the quaternion group. Begin with its eight elements and draw an arrow from $x$ to $xi$ and an arrow of another colour from $x$ to $xj$. Which permutations keep all arrows and their colours? Then replace every arrow by a small piece of network that shows its direction and its colour.
+    5. Does your method work for every finite group? What does it need?
+  good:
+    - "For each network it is shown that there are no other symmetries."
+    - "The pieces that replace the arrows cannot be mixed up, and it is said why."
+    - "The last part is a theorem with a proof, or it says exactly what is still missing."
+  note: |-
+    In the plane and in space there is no figure whose motions form the quaternion group $\{\pm1, \pm i, \pm j, \pm k\}$. For a finite group of motions leaves some point alone. Measure from this point. The motion $-1$ is not "nothing" and is its own inverse, so it turns some vector $v \ne 0$ into $-v$. Let $c$ be any of $\pm i, \pm j, \pm k$. Then $c^2v = -v$. As $c$ keeps lengths and angles, $v \cdot cv = cv \cdot c^2v = -(cv \cdot v)$, and this is $0$. The motion $-1$ also turns $iv$, $jv$ and $kv$ into their opposites, because it commutes with $i$, $j$ and $k$. So the same holds with each of these in place of $v$. And from each of the four vectors $v, iv, jv, kv$ to each other one leads such a $c$. So they stand at right angles to one another in pairs. That needs four dimensions. A network is not bound to a space.
+  why: |-
+    *Every group is the group of something.* The readings asked what a figure tells about its group. Here the figure is made to order.

@@ -1,0 +1,69 @@
+id: ana.quantum.search-bound.proof
+kind: proof
+cluster: ana-quantum
+status: draft
+title: Watch the run in which nothing is there
+gist: A question gives each place only a small share of the state, and the squares of the shares have a sum of at
+  most one.
+body: |-
+  *The idea*
+
+  Compare the run for each table with the run for the empty table. One changed place is noticed only as far as the empty run asks for it, and it cannot ask for all places strongly.
+
+  *The argument*
+
+  *Step 1.* Let $\varphi_1,\ldots,\varphi_T$ be the states just before the questions in the run for the empty table $0$, let $\varphi'$ be its state at the end, and let $\psi^x$ be the state at the end for the table with a $1$ only at $x$. Then $|\psi^x-\varphi'|\le2\sum_{t=1}^T|P_x\varphi_t|$, where $P_x$ is the projection to the span of the $e_{x,j}$. The empty table gives $O_0=1$. Replace in $U_TO_xU_{T-1}\cdots O_xU_0\varphi$ the factors $O_x$ by $1$ one after the other, beginning with the one that is applied first. In the $t$-th replacement the state changes by $(O_x-1)\varphi_t=-2P_x\varphi_t$, and the unitary operators that follow keep the length of this difference. Add the $T$ differences.
+
+  *Step 2.* We have $\sum_x|\psi^x-\varphi'|^2\le4T^2$. By the inequality of Cauchy and Schwarz the square of the sum in the first step is at most $T\sum_t|P_x\varphi_t|^2$. The projections $P_1,\ldots,P_N$ belong to orthogonal subspaces, so $\sum_x|P_x\varphi_t|^2\le|\varphi_t|^2=1$. Hence $\sum_x|\psi^x-\varphi'|^2\le4T\sum_{t=1}^T1=4T^2$.
+
+  *Step 3.* The bound holds. Let $(E_a)$ be the measurement. Then $p_x=|\sqrt{E_x}\psi^x|^2$. As $E_x\le1$, we have $\sqrt{p_x}\le|\sqrt{E_x}\varphi'|+|\psi^x-\varphi'|$. By the triangle inequality in $\mathbb R^N$
+  $$\sqrt{\sum_xp_x}\le\sqrt{\sum_x|\sqrt{E_x}\varphi'|^2}+\sqrt{\sum_x|\psi^x-\varphi'|^2}\le1+2T,$$
+  since $\sum_x\langle\varphi',E_x\varphi'\rangle\le1$. $\blacksquare$
+
+  *Remarks*
+
+  To find the place among a million with a chance of $\frac12$ one needs $(2T+1)^2\ge500\,000$, so at least $354$ questions. The method of [[ana.quantum.grover]] reaches this chance with $393$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.quantum.search-bound
+requires:
+- atom: ana.quantum.questions
+  capability: apply
+  reason: The state at the end is $U_TO_x\cdots O_xU_0\varphi$.
+relations:
+- relation: illuminates
+  target: ana.quantum.grover
+  reason: The remark compares the bound with the number of questions of the method there.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $\varphi_1,\ldots,\varphi_T$ be the states just before the questions in the run for the empty table
+    $0$, let $\varphi'$ be its state at the end, and let $\psi^x$ be the state at the end for the table with a $1$
+    only at $x$.
+  title: One table and the empty table
+- id: s2
+  output: We have $\sum_x|\psi^x-\varphi'|^2\le4T^2$.
+  title: All tables together
+  after:
+  - s1
+- id: s3
+  output: The bound holds.
+  title: The measurement
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13QuantumA/SearchBound.lean
+  declaration: Arche.Lessons.Next.N13QuantumA.SearchBound.search_bound
+  scope: 'Both bounds, for every method in the sense of ana.quantum.questions whose outcomes contain the N places
+    by an injection, and the first remark (at least 354 questions for a chance of 1/2 among a million places). The
+    proof follows the three steps: the comparison with the run for the empty table question by question, the inequality
+    of Cauchy and Schwarz with the orthogonal projections, and the triangle inequality with a square root of each
+    E_x. The remark that Grover''s method reaches this chance with 393 questions is not formalised.'

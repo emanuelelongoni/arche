@@ -12,6 +12,22 @@ source:
   first: 267
   last: 269
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: It identifies $A_5$ as the even permutations in $S_5$ and gives its normality of index $2$ in $S_5$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: For each $s\in S_5$ the map $g\mapsto sgs^{-1}$ is an automorphism, and $s\mapsto c_s$ is a homomorphism.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The statement distinguishes inner automorphisms, those equal to a conjugation $c_s$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The target of $s\mapsto c_s$ is the automorphism group $\operatorname{Aut}(A_5)$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion is that $s\mapsto c_s$ is an isomorphism from $S_5$ onto $\operatorname{Aut}(A_5)$.
 relations:
 - relation: same-idea-as
   target: grp.zoo.a4-automorphisms

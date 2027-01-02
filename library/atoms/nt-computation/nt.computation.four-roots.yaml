@@ -1,0 +1,30 @@
+id: nt.computation.four-roots
+kind: statement
+cluster: nt-computation
+status: draft
+title: Two square roots that do not belong together
+gist: Modulo a product of two different odd primes a square unit has four roots, and a rule that gives one of them for every
+  square finds the two primes with probability one half in each trial.
+body: |-
+  Let $p\ne q$ be odd primes and $N=pq$. A *unit* modulo $N$ is a residue that is divisible neither by $p$ nor by $q$.
+
+  (a) If $y$ is a unit modulo $N$, then exactly four residues $x$ satisfy $x^2\equiv y^2\pmod N$. Two of them are $y$ and $-y$. For each of the other two $\gcd(x-y,N)$ is $p$ or $q$.
+
+  (b) Let $w$ be any rule that gives for each square $s$ of a unit modulo $N$ a residue $w(s)$ with $w(s)^2\equiv s$. Choose a unit $x$ uniformly at random. Then $\gcd\bigl(x-w(x^2),N\bigr)$ is $p$ or $q$ with probability exactly $\frac12$.
+
+  So $k$ independent trials all fail with probability $2^{-k}$. The method is due to Rabin. It says that taking square roots modulo $N$ is not easier than finding $p$ and $q$, up to a few multiplications and one greatest common divisor in each trial.
+
+  For $N=91$ the roots of $1$ are $1,27,64,90$. Here $\gcd(27-1,91)=13$ and $\gcd(64-1,91)=7$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: nt.computation.square-roots
+  capability: compare
+  reason: Modulo a single prime a square that is not zero has two roots, which differ only in the sign.
+relations:
+- relation: contrasts-with
+  target: nt.computation.rsa
+  reason: There the exponent is prime to $(p-1)(q-1)$, so the power can be undone in exactly one way. Squares have
+    four roots.

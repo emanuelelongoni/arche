@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof B of statement 2 on normal subgroups: $NG_x$ lies above a maximal subgroup.**
+  **Proof of statement 2 on normal subgroups: $NG_x$ lies above a maximal subgroup.**
 
   *Idea.* The product $NG_x$ is a subgroup containing the maximal subgroup $G_x$, so it is $G_x$ or $G$ ([[tech.supplement-a-maximal-subgroup]]). The first case puts $N$ inside every stabiliser; the second makes $N$ transitive.
 
@@ -80,3 +80,11 @@ steps:
   output: X = G·x = N·(Gₓ·x) = N·x, so N is transitive.
   after:
   - supplement
+lean:
+  path: lean/Arche/Lessons/CertFour/LinIwasawa/NormalSubgroups.lean
+  declaration: Arche.Lessons.CertFour.LinIwasawa.NormalSubgroups.byMaximalStabiliser
+  scope: 'For a primitive action and N normal in G, N lies in the kernel or is transitive. Primitive (own structure
+    in Shared.lean: at least two points, transitive, and the blocks are exactly the singletons and the full set,
+    a block being a nonempty B with each gB equal to B or disjoint from it). As in the atom: G_x is maximal (imported
+    from Blocks.lean), the subgroup N G_x is G_x or G, and the two cases follow by conjugating N and by writing
+    g = ns. Mathlib supplies that the join with a normal subgroup is the product.'

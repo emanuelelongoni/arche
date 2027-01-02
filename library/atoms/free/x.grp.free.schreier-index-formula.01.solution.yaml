@@ -19,6 +19,13 @@ references:
 - grp.free.false-subgroup-rank-at-most-ambient-rank
 - grp.free.rank
 - grp.free.schreier-index-formula
+requires:
+- atom: grp.free.schreier-index-formula
+  capability: apply
+  reason: Every numerical answer substitutes into $k(n-1)+1$ and solves $k(2-1)+1=10$, or observes that $2k+1$ is odd.
+- atom: grp.free.rank
+  capability: apply
+  reason: Part (c) uses that a free group has only one rank, so rank $8$ cannot equal $2k+1$.
 annotations:
   technique_note:
   - None from the registry. The solution applies the index formula directly.

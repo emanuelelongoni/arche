@@ -1,0 +1,23 @@
+id: ana.plane.two-parts
+kind: statement
+cluster: ana-plane
+status: draft
+title: A real linear map of the plane has two parts
+gist: Separate what turns and stretches from what also reflects; the second part measures how far a map is from being
+  complex linear.
+body: |-
+  Let $A:\mathbb C\to\mathbb C$ be linear over the real numbers.
+
+  (a) There are exactly one $a$ and exactly one $b$ in $\mathbb C$ with $A(h)=ah+b\bar h$ for all $h$. They are $a=\frac12\bigl(A(1)-iA(i)\bigr)$ and $b=\frac12\bigl(A(1)+iA(i)\bigr)$.
+
+  (b) The following are equivalent: $A$ is linear over the complex numbers; $A(ih)=iA(h)$ for all $h$; $b=0$.
+
+  (c) $A$ maps the circle $|h|=1$ onto the set of all $c\bigl((|a|+|b|)\cos s+i\,(|a|-|b|)\sin s\bigr)$ with real $s$, for some $c$ with $|c|=1$. So the greatest value of $|A(h)|$ on this circle is $|a|+|b|$, and the least is $\bigl||a|-|b|\bigr|$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.operators.exponential
+  capability: read
+  reason: Multiplication by $e^{it}$ is a turn by $t$.

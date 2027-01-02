@@ -1,0 +1,43 @@
+id: set.complex.modulus.proof
+kind: proof
+cluster: set-complex
+status: draft
+title: Calculate with the mirror image
+gist: The square of a length is a product, and products may be rearranged.
+body: |-
+  *The argument*
+
+  *Step 1.* The rules in (a) hold. For sums and for $z\bar z=(a+bi)(a-bi)=a^2+b^2$ this is seen at once. For the product put $-b$ for $b$ and $-d$ for $d$ in $(ac-bd)+(ad+bc)i$. The first part stays and the second changes its sign.
+
+  *Step 2.* Lengths are multiplied. We have $|zw|^2=zw\,\bar z\,\bar w=z\bar z\,w\bar w=|z|^2|w|^2$, and lengths are not negative.
+
+  *Step 3.* A detour is not shorter. For $u=s+ti$ we have $u+\bar u=2s\le2\sqrt{s^2+t^2}=2|u|$, with equality exactly if $t=0$ and $s\ge0$. Take $u=z\bar w$. Then $\bar u=\bar zw$ and $|u|=|z||w|$ by Step 2, so
+  $$|z+w|^2=(z+w)(\bar z+\bar w)=|z|^2+z\bar w+\bar zw+|w|^2\le(|z|+|w|)^2 .$$
+  Equality holds exactly if $z\bar w$ is a real number $s\ge0$. If $w\ne0$, this says $z=\frac s{|w|^2}w$. If $w=0$, then $w=0\cdot z$, and equality holds. Conversely, if $z=tw$ with $t\ge0$, then $z\bar w=t|w|^2\ge0$, and in the same way for $w=tz$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/quarter-turns.yaml
+  original: true
+references: []
+proves: set.complex.modulus
+requires:
+- atom: set.complex.field
+  capability: apply
+  reason: The factors of $zw\bar z\bar w$ may be put in another order.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Mirror images
+  output: The rules in (a) hold.
+- id: s2
+  title: The length of a product
+  output: Lengths are multiplied.
+  after:
+  - s1
+- id: s3
+  title: The length of a sum
+  output: A detour is not shorter.
+  after:
+  - s1
+  - s2

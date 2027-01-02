@@ -26,6 +26,19 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.partitions.exp-log
+  capability: apply
+  reason: The identities $e^{\ln(1+u)}=1+u$ and the rewriting of $\Delta(e^X)$ as $e^{X\otimes1+1\otimes X}$ use the formal exponential and logarithm.
+- atom: ana.operators.exponential
+  capability: read
+  reason: The matrix exponential is what gives meaning to $e^Xe^Y$ for the complex matrices in part (b).
+- atom: ana.near.absolute-series
+  capability: apply
+  reason: The bound $-\ln(2-e^s)$ makes the series for $Z$ absolutely convergent, so it may be ordered by degree.
+- atom: ana.near.norm
+  capability: read
+  reason: The hypothesis $\|X\|+\|Y\|<\ln 2$ and the condition $\|u\|<1$ are read in the norm on matrices.
 proves: grp.lie.bch
 parts:
 - id: idea

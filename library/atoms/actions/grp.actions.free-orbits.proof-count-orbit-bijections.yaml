@@ -2,9 +2,9 @@ id: grp.actions.free-orbits.proof-count-orbit-bijections
 kind: proof
 cluster: actions
 status: draft
-body: For x in X the map g ↦ gx is onto its orbit by definition. If gx=hx then h⁻¹g fixes x, so g=h by
-  freeness. Thus every orbit has |G| elements. The orbits partition X, so |X| is |G| times the number
-  of orbits, also when X is empty.
+body: For x in X the map g ↦ gx is onto its orbit by definition. If gx=hx then h⁻¹g fixes x, so g=h by freeness.
+  Thus every orbit has |G| elements. The orbits partition X, so |X| is |G| times the number of orbits, also when
+  X is empty.
 source:
   path: migration/source/blueprint/grp.actions.yaml
 references: []
@@ -17,3 +17,9 @@ requires:
   capability: apply
 proves: grp.actions.free-orbits
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/FreeOrbits.lean
+  declaration: Arche.Lessons.Catalogue.Actions.FreeOrbits.free_orbits
+  scope: If a finite group acts on a finite set, possibly empty, and only the identity fixes a point, then every
+    orbit has as many points as the group and the order divides the size of the set. The proof shows that g ↦ gx
+    is a bijection onto the orbit and adds up the orbits, as in the prose.

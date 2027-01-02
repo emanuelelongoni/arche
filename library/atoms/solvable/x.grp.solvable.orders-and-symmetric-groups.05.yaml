@@ -20,3 +20,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The claim to be assessed is that every group of order $p^a q^b$ is solvable.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: Step 2 quotes the Sylow condition that $n_p$ is $1$ modulo $p$ and divides $q^b$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Step 4 treats $P$ and $G/P$ as $p$-groups and a $q$-group.
+- atom: grp.solvable.p-groups-solvable
+  capability: apply
+  reason: Step 4 concludes that the $p$-group $P$ and the $q$-group $G/P$ are solvable.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Step 4 forms the quotient $G/P$.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Step 5 concludes that $G$ is solvable from $P$ and $G/P$ by closure under extensions.

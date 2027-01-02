@@ -1,0 +1,27 @@
+id: top.turns.take-out
+kind: statement
+cluster: top-turns
+status: draft
+title: What has to be taken out of space to stop a loop
+gist: Without a subspace of one dimension less, space falls apart, with two dimensions less it holds loops, and
+  with three or more it does neither.
+body: |-
+  Let $V$ be a linear subspace of $\mathbb R^n$ of dimension $k<n$, and let $U=\mathbb R^n\setminus V$.
+
+  (a) If $k=n-1$, then $U$ is not connected.
+
+  (b) If $k=n-2$, then $U$ is path connected and $\pi_1(U,a)\cong\mathbb Z$ for each $a\in U$.
+
+  (c) If $k\le n-3$, then $U$ is simply connected.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.loops.group
+  capability: read
+  reason: Simply connected spaces.
+relations:
+- relation: illuminates
+  target: top.loops.plane-and-space
+  reason: A point taken out of the plane is the case of two dimensions less.

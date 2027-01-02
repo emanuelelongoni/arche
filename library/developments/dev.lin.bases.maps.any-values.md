@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-may-map-on-basis" of the inquiry "basis" in docs/proposals/levels (issue 1297)
 checks: dev.lin.bases.maps.any-values/checks/
 mathematics: dev.lin.bases.maps.any-values/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -14,7 +16,13 @@ $$f(x + y) = f(x) + f(y) \quad \text{for all } x \text{ and } y .$$
 
 Every $f(x) = cx$ is one. Are there others? Let us ask for something that no $cx$ can do: $f(1) = 1$ and $f(\sqrt2) = 0$.
 
-Then many values are already decided. For whole numbers $m$ and $n$, negative ones too, we get $f(m + n\sqrt2) = m \cdot 1 + n \cdot 0 = m$. So $f(7 - 5\sqrt2) = 7$. But $7 - 5\sqrt2$ is about $-0.07$. And $99 - 70\sqrt2$ is about $0.005$, and has the value $99$. [As near to $0$ as you like, there are numbers with values as large as you like][^wild].
+Then many values are already decided. For whole numbers $m$ and $n$, negative ones too, we get $f(m + n\sqrt2) = m \cdot 1 + n \cdot 0 = m$.
+
+:::live lin-bases/strange-said
+So $f(7 - 5\sqrt2) = 7$. But $7 - 5\sqrt2$ is about $-0.071$.
+:::
+
+And $99 - 70\sqrt2$ is about $0.005$, and has the value $99$. [As near to $0$ as you like, there are numbers with values as large as you like][^wild].
 
 [^wild]: ![wild]
   Some points of the graph, for numbers $m + n\sqrt2$ between $-2$ and $2$. The height is $m$, drawn on a much smaller scale. The dark points belong to $0$, $1$ and $\sqrt2$.
@@ -52,6 +60,8 @@ Let $(b_i)$ be a basis of $V$. For every choice of vectors $w_i$ in $Y$, one for
 [^grid]: ![grid]
   Send the two basis vectors anywhere you like. The rest of the net follows.
 
+::live lin-bases/own-net
+
 So on a basis a linear map may do *anything*. No choice is forbidden, and no choice leaves anything open.
 
 Now the strange function is there. The numbers $1$ and $\sqrt2$ are independent over the rational numbers. [So they can be completed to a basis of $\mathbb{R}$](/read/dev.lin.bases.existence.always-a-basis). On this basis choose the value $1$ at $1$, the value $0$ at $\sqrt2$, and at all other members whatever you like, for example $0$.
@@ -62,7 +72,7 @@ There is a map $f : \mathbb{R} \to \mathbb{R}$ with $f(x + y) = f(x) + f(y)$ for
 
 What is $f(\pi)$? [The two demands do not decide it][^pi]. We could choose this value too, and many more. But whatever we fix in this way, we know only that there is a function, and we have none in our hands.
 
-[^pi]: It depends on how the basis is completed, and on the values chosen at its other members. If one demands that the function be continuous, the strange functions disappear. A function that respects sums and is *continuous* has the form $cx$: it is $f(1) \cdot r$ at every rational $r$, and the rational numbers come near to every real number.
+[^pi]: The number $\pi$ is not of the form $r + s\sqrt2$ with rational $r$ and $s$. This is known, but not easy to prove. So its value depends on how the basis is completed, and on the values chosen at its other members. If one demands that the function be continuous, the strange functions disappear. A function that respects sums and is *continuous* has the form $cx$: it is $f(1) \cdot r$ at every rational $r$, and the rational numbers come near to every real number.
 
 ::drills values
 
@@ -84,6 +94,8 @@ So there are two different ways to fail. Let $Y$ contain more than the vector $0
 
 - If the family is not independent, then *some choices of values are impossible*.
 - If it does not span, then *some choices leave the map open*. For example let only the value at $(1, 0)$ be given, in the plane. Then the value at $(0, 1)$ can still be anything.
+
+::live lin-bases/three-values
 
 A basis is a family for which neither happens. This is so exact that one can recognise a basis by it, without looking at names at all.
 
@@ -116,6 +128,8 @@ Let $T : V \to Y$ be linear, and let $(b_i)$ be a basis of $V$.
 :::
 
 The reason is one line, $T(\sum a_i b_i) = \sum a_i T(b_i)$. The left side runs through all values of $T$, and the right side through all combinations of the $T(b_i)$. So $T$ is surjective exactly when they span. And $T$ is injective exactly when $T(v) = 0$ only for $v = 0$, that is, when the right side is $0$ only if all $a_i$ are.
+
+::live lin-bases/own-net show=tells
 
 For example let $T$ be the derivative, on the space of all polynomials with rational coefficients. It sends $1, x, x^2, x^3, \dots$ to $0, 1, 2x, 3x^2, \dots$. This family spans, but it is dependent, since it contains $0$. So every polynomial is a derivative, and the derivative does not decide the polynomial.
 
@@ -179,5 +193,5 @@ Now let the rectangle be cut into squares in any way. Prolong all sides of the s
 
 *The contradiction.* A square with side $s$ has $F = f(s)^2 \ge 0$. So the sum over the squares is at least $0$. But the whole rectangle has $F = f(1)\,f(\sqrt2) = -1$.
 
-Nothing in the question speaks of a function that respects sums, and yet it answers the question. The theorem is due to Max Dehn, who proved in 1903 which rectangles can be cut into squares: exactly those whose sides have a rational ratio. His own proof was another one. This one is younger.
+Nothing in the question speaks of a function that respects sums, and yet it answers the question. The theorem is due to Max Dehn, who [proved in 1903](https://doi.org/10.1007/BF01444289) which rectangles can be cut into squares: exactly those whose sides have a rational ratio. His own proof was another one. This one is younger.
 :::

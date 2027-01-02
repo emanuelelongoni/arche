@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof A of the theorem on the lattice of $\mathbb{Z}$: containment is divisibility.**
+  **Proof of the theorem on the lattice of $\mathbb{Z}$: containment is divisibility.**
 
   *Idea.* $m\mathbb{Z} \subseteq n\mathbb{Z}$ says that $m$ is a multiple of $n$. The meet and the join of $m\mathbb{Z}$ and $n\mathbb{Z}$ are subgroups of $\mathbb{Z}$, so each is $d\mathbb{Z}$ for one $d$, and reading off what $d$ divides and is divided by shows it is the lcm or the gcd. Bézout's identity comes out as a by-product.
 
@@ -41,8 +41,7 @@ annotations:
 requires:
 - atom: grp.foundations.subgroups-of-z-classification
   capability: apply
-  reason: Give the intersection and the sum unique generators and establish that the divisibility map
-    is bijective.
+  reason: Give the intersection and the sum unique generators and establish that the divisibility map is bijective.
 - atom: grp.foundations.intersection-of-subgroups
   capability: apply
   reason: Apply the classification to the intersection of the subgroups.
@@ -52,3 +51,11 @@ requires:
 - atom: grp.foundations.meet-and-join
   capability: apply
   reason: Identify the sum as the smallest subgroup containing both original subgroups.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/IntegerLattice.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.IntegerLattice.latticeOfZ
+  scope: 'All five parts for all non-negative integers m and n, with gcd and lcm shown to be the numbers described
+    in the statement, the zero conventions included; the order isomorphism is stated as a bijection that turns divisibility
+    into reverse inclusion. The Lean follows the prose: the generators of the intersection and of the sum are identified
+    as lcm and gcd, and Bezout''s identity is read off. That a subgroup of the integers is cyclic is taken from
+    Mathlib, as the prose cites it.'

@@ -17,16 +17,26 @@ source:
 solves: x.grp.foundations.cyclic-by-counting.06
 techniques:
 - atom: tech.polynomial-root-bound
-  citation: '[[tech.polynomial-root-bound]], here by its failure: the step that is wrong is the one step
-    of the bound that uses a prime modulus.'
+  citation: '[[tech.polynomial-root-bound]], here by its failure: the step that is wrong is the one step of the
+    bound that uses a prime modulus.'
 references:
 - grp.abelian.false-finite-unit-group-of-ring-cyclic
 - grp.foundations.false-units-mod-n-cyclic
 - tech.polynomial-root-bound
+requires:
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The modulus test identifies the valid rule as Euclid's lemma for prime moduli, and the argument for $9$ uses it first for $3$ and then for $9$ when the other factor is not divisible by $3$.
 annotations:
   technique_note:
-  - '[[tech.polynomial-root-bound]], here by its failure: the step that is wrong is the one step of the
-    bound that uses a prime modulus.'
+  - '[[tech.polynomial-root-bound]], here by its failure: the step that is wrong is the one step of the bound that
+    uses a prime modulus.'
   related_uses:
-  - '[[grp.foundations.false-units-mod-n-cyclic]]; [[grp.abelian.false-finite-unit-group-of-ring-cyclic]];
-    Exercise 18, where the argument for $9$ is made for every odd prime power.'
+  - '[[grp.foundations.false-units-mod-n-cyclic]]; [[grp.abelian.false-finite-unit-group-of-ring-cyclic]]; Exercise
+    18, where the argument for $9$ is made for every odd prime power.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B13.lean
+  declaration: Arche.Lessons.Sol.L1.B13.sol06
+  scope: Step (3) fails at x=3 and x=5 with all four solutions mod 8, steps (1), (2), (4) as implications, the product
+    rule holds exactly for prime moduli m greater than 1 with the factorisation witness, and the argument and two
+    solutions for modulus 9, with 2 dividing both factors for odd x.

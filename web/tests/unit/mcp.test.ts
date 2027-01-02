@@ -63,6 +63,32 @@ test("an exercise is given without its answer, and the key with it", async () =>
   assert.match((await ask(open, "read", { id: "x.grp.cosets.lagrange.01.solution" })).text, /^This is the solution of/);
 });
 
+test("a reading is told in words, and says where its answers are", async () => {
+  const id = "dev.grp.cosets.product-formula.size";
+  const text = (await ask(open, "read", { id })).text;
+  assert.doesNotMatch(text, /^:::?\w|^\+\+\+|\[\^|!\[[^\]]*\](?!\()/m);
+  assert.match(text, /QUESTION TO STOP AT/);
+  assert.match(text, /Note in the margin, at “/);
+  // Every exercise is named, and what stands behind the name can be fetched.
+  const named = [...text.matchAll(/call answer_key with (\S+?)\.(?=\s|\))/g)].map((m) => m[1]);
+  assert.ok(named.includes(`${id}#all-products`) && named.some((n) => n.startsWith(`${id}/`)), String(named));
+  for (const exercise of new Set(named)) {
+    const key = await ask(open, "answer_key", { exercise });
+    assert.ok(!key.failed && /Answer|answer|right order|blanks/.test(key.text), exercise);
+  }
+});
+
+test("no answer to a written exercise stands in the reading", async () => {
+  const id = "dev.grp.cosets.product-formula.size";
+  const text = (await ask(open, "read", { id })).text.replace(/\s+/g, " ");
+  const written = [...text.matchAll(/EXERCISE (\S+), to be/g)].map((m) => m[1]);
+  assert.ok(written.length);
+  for (const exercise of written) {
+    const answer = (await ask(open, "answer_key", { exercise })).text.split("Any other correct route is as good.\n")[1]?.split("\n\nWhat any")[0].replace(/\s+/g, " ").trim();
+    if (answer) assert.ok(!text.includes(answer.slice(0, 80)), exercise);
+  }
+});
+
 test("what is not there is said, also for names that lead out of the library", async () => {
   for (const id of ["no.such.atom", "../../package", ""]) for (const [tool, key] of [["read", "id"], ["connections", "id"], ["answer_key", "exercise"]]) assert.ok((await ask(open, tool, { [key]: id })).failed, `${tool} ${id}`);
 });

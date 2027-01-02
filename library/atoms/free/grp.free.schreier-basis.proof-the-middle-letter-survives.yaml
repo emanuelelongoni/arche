@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof A of the theorem on the Schreier basis: the middle letter survives.**
+  **Proof of the theorem on the Schreier basis: the middle letter survives.**
 
   *Idea.* Each generator is a reduced word $t\,y\,s^{-1}$ with a distinguished letter $y$ in the middle. When two generators are multiplied, cancellation happens between $s^{-1}$ and the next $t'$, which are both made of members of $T$; because $T$ is closed under prefixes, the cancellation stops before it reaches either middle letter, unless the second generator is the inverse of the first. So in a product of $n$ generators all $n$ middle letters survive.
 
@@ -49,20 +49,20 @@ source:
   last: 420
 cited_uses:
 - atom: grp.cosets.coset
-  citation: '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation
-    of a common prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
+  citation: '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation of a common
+    prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
 - atom: grp.free.basis-criterion
-  citation: '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation
-    of a common prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
+  citation: '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation of a common
+    prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
 - atom: grp.free.reduced-product-length
-  citation: '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation
-    of a common prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
+  citation: '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation of a common
+    prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
 - atom: grp.free.reduced-words
-  citation: '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation
-    of a common prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
+  citation: '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation of a common
+    prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
 - atom: grp.free.schreier-lemma
-  citation: '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation
-    of a common prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
+  citation: '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation of a common
+    prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
 proves: grp.free.schreier-basis
 scope_review: reconciled
 references:
@@ -73,11 +73,11 @@ references:
 - grp.free.schreier-lemma
 annotations:
   uses_note:
-  - '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation of a
-    common prefix); [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
+  - '[[grp.free.schreier-lemma]] (generation); [[grp.free.reduced-product-length]] (cancellation of a common prefix);
+    [[grp.free.reduced-words]]; [[grp.free.basis-criterion]]; [[grp.cosets.coset]].'
   packaging:
-  - Direct; the product of $n$ generators is handled by looking at each pair of neighbouring factors,
-    which is an induction on $n$ written out all at once.
+  - Direct; the product of $n$ generators is handled by looking at each pair of neighbouring factors, which is an
+    induction on $n$ written out all at once.
 requires:
 - atom: grp.free.schreier-transversal
   capability: apply
@@ -87,11 +87,15 @@ requires:
   reason: Identify when shifting two right cosets by a letter still gives the same coset.
 - atom: grp.free.reduced-product-length
   capability: apply
-  reason: Cancel the longest common prefix when multiplying a transversal word inverse by another transversal
-    word.
+  reason: Cancel the longest common prefix when multiplying a transversal word inverse by another transversal word.
 - atom: grp.free.schreier-lemma
   capability: apply
   reason: Obtain generation of the subgroup by the indicated coset generators.
 - atom: grp.free.basis-criterion
   capability: apply
   reason: Use survival of middle letters to make the generating set a free basis.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeNielsenSchreier1/Middle.lean
+  declaration: Arche.Lessons.Astra.FreeNielsenSchreier1.Middle.certificate
+  scope: All four parts by survival of middle letters as an ordered sublist. Decidable equality for toWord can be
+    supplied classically. The separate linked warning about arbitrary transversals is outside this proof.

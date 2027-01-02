@@ -5,6 +5,8 @@ status: draft
 commission: the reading "every-or-none" of the inquiry "places-for-a-field" in docs/proposals/levels, for issue 1294 (docs/commissions/first-readings/README.md)
 checks: dev.fld.embeddings.normal.all-or-none/checks/
 mathematics: dev.fld.embeddings.normal.all-or-none/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: fld.embeddings.one-root, capability: apply}
   - {atom: fld.embeddings.extend, capability: apply}
@@ -28,6 +30,8 @@ What does the field of $\sqrt2$ have that the field of $\sqrt[3]2$ lacks? Guess 
 ## Maps and places
 
 Let $L/K$ be a finite extension, and let $\Omega$ be a field that contains $K$. An [embedding][^embedding] of $L$ into $\Omega$ over $K$ is a map. Its image is a field inside $\Omega$, a copy of $L$, and we call it a *place* of $L$ in $\Omega$ over $K$. These are two things. The field $\mathbb{Q}(\sqrt2)$ has two embeddings into $\mathbb{C}$, and they have the same image. So it has one place there. The field $\mathbb{Q}(\sqrt[3]2)$ has three embeddings and three places.
+
+::live fld-embeddings/places
 
 [^embedding]: A map between fields that respects $1$, sums and products. It is *over* $K$ if it fixes each element of $K$. To embed $K(a)$ over $K$ is to choose a root of the minimal polynomial of $a$. [Why is there no preferred square root of minus one?](/read/dev.fld.embeddings.splitting-unique.no-preferred-root)
 
@@ -121,7 +125,7 @@ Let $L/K$ be finite and normal, and let $M$ be a field in between, $K\subseteq M
 Look at $L=\mathbb{Q}(c,\omega)$ over $\mathbb{Q}$, and at [four fields][^between] inside it. The field $\mathbb{Q}(\omega)$ has degree $2$ over $\mathbb{Q}$. With one root of a polynomial of degree $2$ it also contains the other, and so it is normal. The three fields of the cube roots are not.
 
 [^between]: ![between]
-  Fields between $\mathbb{Q}$ and $L=\mathbb{Q}(c,\omega)$, with the degrees of the steps; for the two fields without numbers they are as for $\mathbb{Q}(c)$. The light point is the one that is normal over $\mathbb{Q}$.
+  Fields between $\mathbb{Q}$ and $L=\mathbb{Q}(c,\omega)$, with the degrees of the steps; for the two fields without numbers they are as for $\mathbb{Q}(c)$. Of the four points in the middle, only the light one is normal over $\mathbb{Q}$.
 
 :::atom fld.embeddings.normal-between | Fields in between
 Let $L/K$ be finite and normal, and $K\subseteq M\subseteq L$.
@@ -175,7 +179,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Distinguish a map from its image. Many embeddings may have one place.
 - To show that all have the same image, describe the image without mentioning the map.
 - A condition on infinitely many polynomials may follow from one polynomial.
-- To make something that a family of maps preserves, take everything to which they carry it.
+- To make something that a group of symmetries preserves, take everything to which they carry it, and what this generates.
 - In a normal extension $L/K$, every embedding over $K$ of a middle field *into $L$* comes from an automorphism of $L$.
 :::
 

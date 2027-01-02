@@ -5,10 +5,17 @@ status: draft
 body: |-
   **False: "a finite group all of whose minimal normal subgroups have prime order is supersolvable."**
 
-  *Why it is tempting.* It is the converse of the "in particular" of [[grp.solvable.supersolvable-chief-factors]], and Proof A of that theorem treats each chief factor as a minimal normal subgroup.
+  *Why it is tempting.* It is the converse of the "in particular" of [[grp.solvable.supersolvable-chief-factors]], and the cyclic-factor proof of that theorem treats each chief factor as a minimal normal subgroup.
 source:
   path: lessons/groups/solvable/09-supersolvable-groups.md
   first: 516
   last: 524
 references:
 - grp.solvable.supersolvable-chief-factors
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The hypothesis says that every minimal normal subgroup has prime order, so the defining minimality condition on normal subgroups is needed.
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The conclusion asserts supersolvability of the finite group, so the definition of a supersolvable group is what the claim uses.

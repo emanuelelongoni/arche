@@ -1,0 +1,60 @@
+id: x.logic.compact.four-kinds.solution
+kind: solution
+cluster: logic-compact
+status: draft
+title: Primes that grow, and an element that nobody ordered
+gist: Fields with p elements refute one sentence, cyclic groups of prime order refute a list, and a larger relative
+  of a torsion group refutes both.
+body: |-
+  *The answer*
+
+  (a) is of kind (1), (b) of kind (2), (c) of kind (3) and (d) of kind (4).
+
+  *The argument*
+
+  *Step 1.* The class (a) is described by the conjunction of the finitely many group axioms and of $\forall x\;x\cdot x=1$.
+
+  *Step 2.* The class (b) is of kind (2). A list consists of the field axioms and of the sentences $\neg(1+\cdots+1=0)$ with $p$ summands, one for each prime $p$. Suppose that a single sentence $\varphi$ describes the class. Then $\varphi$ follows from the list, so by [[logic.models.compactness]] from the field axioms and finitely many of the other sentences. So it is true in the field $\mathbb F_p$ for every sufficiently large prime $p$. But $\mathbb F_p$ is not of characteristic $0$.
+
+  *Step 3.* The class (c) is of kind (3). Let $\gamma$ be the conjunction of the group axioms, and for $n\ge2$ let $\tau_n$ be the sentence "if $x^n=1$, then $x=1$, for all $x$". The complement of the class is described by the sentences $\gamma\to\tau_n$. Suppose that some list $T$ describes the class itself. For each prime $p$ the cyclic group of order $p$ is a model of $T$, and $\tau_2,\ldots,\tau_{p-1}$ are true in it. So every finite part of $T\cup\{\tau_2,\tau_3,\ldots\}$ has a model. By [[logic.models.compactness]] the whole has one. In this group only the neutral element has finite order, a contradiction. By [[logic.compact.one-sentence]] no single sentence describes the complement either.
+
+  *Step 4.* The class (d) is of kind (4). Let $Q$ be the group $\mathbb Q/\mathbb Z$. Every element of $Q$ has finite order, and $\frac1m+\mathbb Z$ has the order $m$. Take all sentences that are true in $Q$, a constant $c$ and the sentences $\neg(c^n=1)$ for $n\ge1$. In a finite part only finitely many $n$ occur, and it is true in $Q$ if $c$ is an element of large order. So there is a model $N$. In $N$ the same sentences are true as in $Q$, and $c$ has infinite order. So $Q$ is in the class and $N$ is not. But a list that has one of them as a model has the other one too. So neither the class nor its complement is described by a list. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.logic.compact.four-kinds
+requires:
+- atom: logic.models.compactness
+  capability: apply
+  reason: New constants and finite parts.
+- atom: logic.compact.one-sentence
+  capability: read
+  reason: No class is of two kinds.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The class (a) is described by the conjunction of the finitely many group axioms and of $\forall x\;x\cdot
+    x=1$.
+  title: One sentence
+- id: s2
+  output: The class (b) is of kind (2).
+  title: A list
+- id: s3
+  output: The class (c) is of kind (3).
+  title: A list for the opposite
+- id: s4
+  output: The class (d) is of kind (4).
+  title: Neither
+lean:
+  path: lean/Arche/Lessons/Next/N8Compact/FourKinds.lean
+  declaration: Arche.Lessons.Next.N8Compact.FourKinds.four_kinds
+  scope: 'All four answers, for classes of structures whose underlying set lies in Lean''s lowest universe `Type`,
+    with Mathlib''s first-order languages and theory of fields and TauCeti''s language and axioms of groups. The
+    steps are those of the prose: the sentence for (a); compactness and 𝔽_p for (b); the list γ → τ_n, the cyclic
+    groups of prime order and compactness for (c); ℚ/ℤ, a constant c with ¬(c^n = 1) and compactness for (d). The
+    introductory remark that each class is of exactly one of the four kinds is not formalised.'

@@ -1,0 +1,33 @@
+id: lin.wedge.four-lines
+kind: statement
+cluster: lin-wedge
+status: draft
+title: Lines that meet four lines
+gist: To meet four lines in space is to be an eigenvector of a two by two matrix.
+body: 'Let $K$ be a field, and let $L_1,L_2,L_3$ be subspaces of dimension $2$ in a vector space of dimension $4$
+  over $K$, any two of them with intersection $0$. In the projective space these are three lines, any two of them
+  without a common point.
+
+
+  (a) In a suitable basis the space is $K^2\oplus K^2$, and $L_1=\{(v,0)\}$, $L_2=\{(0,v)\}$, $L_3=\{(v,v)\}$, where
+  $v$ runs through $K^2$.
+
+
+  (b) The subspaces of dimension $2$ that meet each of $L_1,L_2,L_3$ in more than $0$ are the $P_\ell=\{(x,y):x,y\in\ell\}$,
+  one for each subspace $\ell\subset K^2$ of dimension $1$.
+
+
+  (c) Let $L_4$ be a subspace of dimension $2$ with $L_4\cap L_1=L_4\cap L_2=0$. Then $L_4=\{(v,Mv)\}$ for an invertible
+  matrix $M$, and $P_\ell$ meets $L_4$ in more than $0$ if and only if $M\ell=\ell$.
+
+
+  So the number of lines that meet all four is the number of one-dimensional subspaces that $M$ keeps. It is $0$,
+  $1$ or $2$, or $M$ is a multiple of the identity, and then all $P_\ell$ meet $L_4$.'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+requires:
+- atom: lin.invariant.roots
+  capability: apply
+  reason: Know eigenvectors.

@@ -26,10 +26,38 @@ references:
 - grp.linear.false-centre-of-sl-has-order-n
 - grp.linear.psl-simple
 - grp.linear.sl-perfect
+requires:
+- atom: grp.linear.sl-perfect
+  capability: apply
+  reason: For $(n,F)$ not exceptional it makes $SL_n(F)$ perfect, the first requirement on the examples.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: It gives the centre $\lbrace aI:a^n=1\rbrace$, whose number of elements must be $m$ or $5$.
+- atom: grp.linear.psl-simple
+  capability: apply
+  reason: It makes the quotient by the centre, $PSL_n(F)$, simple, the second requirement.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: It supplies the displayed orders $120$, $60480$ and $29\,016\,000\,000$ of the finite groups constructed.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Over $\mathbb{F}_q$ the multiplicative group is cyclic of order $q-1$, so counting solutions of $a^n=1$ becomes a cyclic-group count.
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: Among the powers of a generator of order $q-1$, the equation $x^n=1$ has $\gcd(n,q-1)$ solutions, giving the counts $2,3,4$.
+- atom: grp.zoo.complex-nth-roots-form-cyclic-group
+  capability: apply
+  reason: In $\mathbb{C}$ the equation $a^5=1$ has five solutions, so the centre of $SL_5(\mathbb{C})$ has exactly $5$ elements.
 annotations:
   technique_note:
-  - None from the registry. The solution reads the centre and the quotient off three theorems and solves
-    $\gcd(n, q - 1) = m$.
+  - None from the registry. The solution reads the centre and the quotient off three theorems and solves $\gcd(n,
+    q - 1) = m$.
   related_uses:
-  - '[[grp.linear.eg-centres-of-small-special-linear-groups]]; [[grp.linear.false-centre-of-sl-has-order-n]];
-    Exercise 18 shows that in such a group every normal subgroup other than the group itself is central.'
+  - '[[grp.linear.eg-centres-of-small-special-linear-groups]]; [[grp.linear.false-centre-of-sl-has-order-n]]; Exercise
+    18 shows that in such a group every normal subgroup other than the group itself is central.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B37.lean
+  declaration: Arche.Lessons.Sol.L4.B37.psl15
+  scope: SL_2(F_5), SL_3(F_4), SL_4(F_5) with orders, perfectness, centre of order 2, 3, 4 and simple central quotient
+    (any field of that order, and fields of order 4 and 5 exist), the other listed examples, and SL_5(C), infinite
+    with centre of order 5. The general count gcd(n,q-1) appears only through these examples.

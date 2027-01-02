@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The phrase integer Heisenberg group with the third coordinate modulo $2$ refers to $H_2$, so the coordinates and multiplication of the Heisenberg group are needed to test the map.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The map $g \mapsto g^k$ in the question is considered for every integer $k$, so integer powers in a group are part of what is asked.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Asking whether $g \mapsto g^k$ is a homomorphism from $H_2$ to itself means checking the product-preserving condition for that map.

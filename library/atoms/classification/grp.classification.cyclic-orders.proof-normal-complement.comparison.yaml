@@ -2,16 +2,9 @@ id: grp.classification.cyclic-orders.proof-normal-complement.comparison
 kind: comparison
 cluster: classification
 status: draft
-body: '**Comparing the two proofs.** Both end in the same move: a cyclic normal subgroup of order $m$
-  and a cyclic complement of coprime order $k$ commute, because $\gcd(k, \varphi(m)) = 1$; that is Step
-  2 of Proof A and the last step of Proof B. They differ in how the normal subgroup is found. Proof B
-  gets it in one stroke from a deep theorem, proved with the transfer. Proof A does without it: it lets
-  the minimal counterexample have no normal subgroup at all and then counts, using only that its maximal
-  subgroups are abelian. So Proof A is elementary and self-contained in this library, and Proof B shows
-  the structure: a group of order $n$ is built one prime at a time, and the condition forbids every non-trivial
-  action at every step. Proof B generalises further: run with $p$ the smallest prime dividing $|G|$ and
-  any cyclic Sylow $p$-subgroup, it shows that such a group has a normal $p$-complement, without the condition
-  on $n$.'
+body: '**Comparing the two proofs.** Both use the same move: a cyclic normal subgroup of order $m$ and a cyclic complement of coprime order $k$ commute, because $\gcd(k, \varphi(m)) = 1$. In the normal-complement proof it is the last step, applied to a normal subgroup that has been constructed. In the minimal-counterexample proof it is Step 2, applied to a normal subgroup that is only supposed, in order to exclude it; that proof ends with a count of conjugates. So they differ in the part that the normal subgroup plays. The normal-complement proof
+  gets it in one stroke from a deep theorem, proved with the transfer. The minimal-counterexample proof does without it: it shows that a minimal counterexample has no proper nontrivial normal subgroup, so that its centre is trivial and its maximal subgroups are self-normalising. As the maximal subgroups are abelian, any two of them meet trivially, and the group is finite and not cyclic, so that the count applies. So the minimal-counterexample proof is elementary and self-contained in this library, and the normal-complement proof shows
+  the structure: a group of order $n$ is built one prime at a time, and at every step the condition forces the conjugation action of the one factor on the other to be trivial. The use of Burnside''s theorem generalises further. Let $p$ be the smallest prime dividing the order of a finite group $G$, and let a Sylow $p$-subgroup $P$ be cyclic, of order $p^a$. Then $|N_G(P)/C_G(P)|$ divides $|\mathrm{Aut}(P)| = p^{a-1}(p - 1)$. It is prime to $p$, since $P \le C_G(P)$, and no prime smaller than $p$ divides $|G|$, so it is $1$. So $G$ has a normal $p$-complement, without the condition on $n$. This complement need not be cyclic.'
 source:
   path: lessons/groups/classification/10-orders-16-to-31-and-counting.md
   first: 314
@@ -20,3 +13,16 @@ source_proof_group:
 - grp.classification.cyclic-orders.proof-minimal-counterexample
 - grp.classification.cyclic-orders.proof-normal-complement
 references: []
+requires:
+- atom: grp.classification.cyclic-orders.proof-minimal-counterexample
+  capability: read
+  reason: The comparison attributes to this proof the elementary counting argument that avoids a normal-complement theorem and uses abelian maximal subgroups.
+- atom: grp.classification.cyclic-orders.proof-normal-complement
+  capability: read
+  reason: The comparison attributes to this proof the one-stroke use of a deep theorem proved with transfer to find the normal subgroup.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The common move is explained by $\gcd(k, \varphi(m)) = 1$, so the reader needs Euler's function $\varphi(m)$.
+- atom: grp.products.complement
+  capability: read
+  reason: The sentence speaks of a cyclic complement of coprime order $k$ to a cyclic normal subgroup of order $m$.

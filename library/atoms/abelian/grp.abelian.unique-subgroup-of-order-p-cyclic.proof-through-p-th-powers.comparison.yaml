@@ -2,16 +2,16 @@ id: grp.abelian.unique-subgroup-of-order-p-cyclic.proof-through-p-th-powers.comp
 kind: comparison
 cluster: abelian
 status: draft
-body: '**Comparing the two proofs.** Proof A rests on the lemma on roots, that is, on the machinery of
-  elements of largest order, and is a one-step contradiction. Proof B uses no element of largest order,
+body: '**Comparing the two proofs.** The outside-element proof rests on the lemma on roots, that is, on the machinery of
+  elements of largest order, and is a one-step contradiction. The p-th-power proof uses no element of largest order,
   only that $x \mapsto x^p$ is a homomorphism whose kernel and image have sizes multiplying to $|A|$ ([[tech.study-the-nth-power-map]]);
   it shows a little more, that $A^p$ is cyclic of index $p$. A third route goes through the splitting
   theorem: in $A = \langle u \rangle \times X$, a non-trivial $X$ would contain a subgroup of order $p$
-  meeting $\langle u \rangle$ only in $e$. That is Proof A''s idea again, since part 3 of the lemma is
-  how Proof B of the splitting theorem finds such an element. The two proofs break at different places
-  for $Q_8$, which has one subgroup of order $2$ and is not cyclic: Proof A at part 3 of the lemma, through
-  part 2, which needs commutativity, and Proof B at the count $|A| = |A[p]| \cdot |A^p|$, which in $Q_8$
-  reads $8 \ne 2 \cdot 2$ because squaring is not a homomorphism there. The counting idea of Proof B extends:
+  meeting $\langle u \rangle$ only in $e$. That is the outside-element proof''s idea again, since part 3 of the lemma is
+  how the largest-complement proof of the splitting theorem finds such an element. The two proofs break at different places
+  for $Q_8$, which has one subgroup of order $2$ and is not cyclic: the outside-element proof at part 3 of the lemma, through
+  part 2, which needs commutativity, and the p-th-power proof at the count $|A| = |A[p]| \cdot |A^p|$, which in $Q_8$
+  reads $8 \ne 2 \cdot 2$ because squaring is not a homomorphism there. The counting idea of the p-th-power proof extends:
   Exercise 12 shows that $|A[p]| = p^m$ when $A$ is a product of $m$ non-trivial cyclic groups.'
 source:
   path: lessons/groups/abelian/05-p-groups.md
@@ -22,3 +22,25 @@ source_proof_group:
 - grp.abelian.unique-subgroup-of-order-p-cyclic.proof-through-p-th-powers
 references:
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.abelian.unique-subgroup-of-order-p-cyclic.proof-element-of-order-p-outside
+  capability: recognise
+  reason: The outside-element proof compared rests on the lemma on roots and the machinery of elements of largest order.
+- atom: grp.abelian.unique-subgroup-of-order-p-cyclic.proof-through-p-th-powers
+  capability: recognise
+  reason: The $p$-th-power proof compared uses that $x \mapsto x^p$ is a homomorphism whose kernel and image sizes multiply to $|A|$.
+- atom: grp.abelian.unique-subgroup-of-order-p-cyclic
+  capability: state
+  reason: The comparison is between proofs of the criterion for a finite abelian $p$-group to be cyclic, with $Q_8$ as the failure case.
+- atom: tech.study-the-nth-power-map
+  capability: recognise
+  reason: The comparison identifies the idea of the $p$-th-power proof with the kernel-and-image study of the $n$-th power map.
+- atom: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+  capability: read
+  reason: The outside-element proof and its failure for $Q_8$ are discussed through part $3$ of the lemma on roots in a cyclic subgroup of largest order.
+- atom: grp.abelian.cyclic-of-maximal-order-is-direct-factor
+  capability: apply
+  reason: The third route uses the splitting $A = \langle u \rangle \times X$ and looks for a subgroup of order $p$ inside a non-trivial $X$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The count $|A| = |A[p]| \cdot |A^p|$ uses the notions of $p$-torsion and $p$-th powers.

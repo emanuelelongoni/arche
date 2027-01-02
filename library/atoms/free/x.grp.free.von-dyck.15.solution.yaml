@@ -40,6 +40,22 @@ references:
 - grp.free.normal-subgroups-by-quotient
 - tech.pin-down-a-map-by-generator-images
 - tech.tabulate-and-guess
+requires:
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: The presentation $D_n = \langle r, s \mid r^n, s^2, srsr \rangle$ turns the homomorphism count into pairs $(x,y)$ in $S_3$ with $x^n = e$, $y^2 = e$ and $(yx)^2 = e$.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: This theorem matches such pairs with homomorphisms and says that the homomorphism is onto exactly when $x$ and $y$ generate $S_3$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Sorting by $x$ uses the elements $e$, the three transpositions and the two $3$-cycles of $S_3$, together with their products and squares.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The tests $x^n = e$, which hold for a transposition exactly when $n$ is even and for a $3$-cycle exactly when $3$ divides $n$, use the criterion that the order of $x$ divides $n$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The claim that a $3$-cycle together with a transposition generates $S_3$ uses that the generated subgroup has order divisible by both element orders, and hence by $6$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.pin-down-a-map-by-generator-images]].'

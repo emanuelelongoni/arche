@@ -13,3 +13,22 @@ source:
 refutes: grp.homs.false-hom-count-symmetric
 references:
 - grp.permutations.sign
+requires:
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The count of homomorphisms $C_2\to S_3$ is obtained by sending the generator $a$ to a solution of $x^2=e$, exactly the criterion supplied.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Because $C_2$ has two elements, the image of a $3$-cycle has order dividing $2$, and there are at most two choices for $\psi((1\,2))$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The elements of $S_3$ are needed to count the solutions of $x^2=e$ and to use that $(1\,2)$ and $(1\,2\,3)$ generate $S_3$.
+- atom: grp.homs.finite-order-of-image-element-divides
+  capability: apply
+  reason: A $3$-cycle has order $3$, so its image in $C_2$ has order dividing both $3$ and $2$ and must be $e$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Once $\psi$ kills $(1\,2\,3)$, its value is fixed by $\psi((1\,2))\in C_2$, so there are at most two choices.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The trivial homomorphism and the sign are the two homomorphisms $S_3\to C_2$ needed to reach the count $2$.

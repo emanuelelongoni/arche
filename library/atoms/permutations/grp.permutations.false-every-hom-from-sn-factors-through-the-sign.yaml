@@ -12,3 +12,10 @@ source:
   last: 532
 references:
 - grp.permutations.sign-is-unique
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim is about homomorphisms out of $S_n$, so the definition of a homomorphism is needed.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The phrase 'factors through the sign' uses the sign of a permutation, which this definition supplies.

@@ -15,6 +15,19 @@ source:
   first: 230
   last: 238
 references: []
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The statement is about $H$ being transitive on $X$, so transitivity must be defined.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup $G_x$ in the condition $G=HG_x$ is a point stabiliser, so its definition is needed.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: Part 3 reads the result on the coset space $G/K$, which needs the left action on cosets.
+- atom: grp.cosets.index
+  capability: read
+  reason: The finite case compares $|H|/|H\cap K|$ with $[G:K]$, so the index notation must be understood.
 relations:
 - relation: generalises
   target: grp.sylow.frattini-argument

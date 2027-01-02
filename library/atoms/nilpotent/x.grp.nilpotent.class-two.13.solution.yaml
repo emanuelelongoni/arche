@@ -22,6 +22,31 @@ references:
 - grp.cosets.dedekind-group
 - grp.nilpotent.dedekind-groups
 - tech.check-on-generators
+requires:
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: It reduces normality of a subgroup to checking $x^g \in \langle x \rangle$ for its elements, which is the first reduction in the proof.
+- atom: grp.nilpotent.dedekind-groups
+  capability: apply
+  reason: It gives that every subgroup of $Q_8$ is normal, so the conjugate $q^h$ lies in $\langle q \rangle$.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: Conjugation preserves order, so $q^h$ has the same order as $q$ and hence is $q$ or $q^{-1}$ in the quaternion group.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The group $Q_8$ and its elements of orders $2$ and $4$, including $i$ and $j$, are those in which the calculation takes place.
+- atom: grp.zoo.q8-multiplication
+  capability: read
+  reason: It supplies the relation $j^{-1} i j = -i$ used in part (b) to see that $(j^{-1} i j, c) = (-i, c)$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: In a direct product the conjugate is coordinatewise, giving $(q, t)^{(h, t')} = (q^h, t)$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_2$, $C_3$ and $C_4$ are cyclic groups of orders $2$, $3$ and $4$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The equalities $t^2 = e$ in $C_2$, $t^3 = e$ in $C_3$ and the order $4$ of $c$ are the order relations used to test the exponents $m$.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]].'

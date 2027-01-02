@@ -35,8 +35,12 @@ requires:
   reason: The rows of the inverse coordinate-change matrix form an integer basis.
 - atom: grp.abelian.relation-matrix
   capability: apply
-  reason: Row operations preserve the subgroup of relations, and column operations change coordinates
-    in that subgroup.
+  reason: Row operations preserve the subgroup of relations, and column operations change coordinates in that subgroup.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Reducing the indicated coordinates gives a surjection whose kernel is the row subgroup.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianSmithNormalForm1/Diagonal.lean
+  declaration: Arche.Lessons.Astra.AbelianSmithNormalForm1.Diagonal.coordinates
+  scope: Both numbered claims for arbitrary signed diagonal entries, allowing gaps. The product uses ZMod 0 for
+    each free coordinate. Excludes the subsequent alignment remark.

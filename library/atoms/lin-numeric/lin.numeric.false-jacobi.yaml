@@ -1,0 +1,16 @@
+id: lin.numeric.false-jacobi
+kind: refuted-claim
+cluster: lin-numeric
+status: draft
+title: Does Jacobi's method converge for every positive definite matrix?
+gist: The method of Gauss and Seidel does, and Jacobi's method corrects the same unknowns with the same equations.
+body: Let $A$ be a real symmetric matrix with $\langle x,Ax\rangle>0$ for every $x\ne0$. Then Jacobi's method for
+  $Ax=b$ converges from every start.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.numeric.gauss-seidel
+  capability: read
+  reason: What is true for the method of Gauss and Seidel.

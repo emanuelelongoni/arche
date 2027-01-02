@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The black-and-white colourings of the beads are the objects on which the rotations act by permuting positions.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Two colourings give the same necklace exactly when they lie in the same orbit of the rotation action.

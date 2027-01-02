@@ -1,0 +1,48 @@
+id: geo.table.eg-nails
+kind: example
+cluster: geo-table
+status: draft
+title: Four nails and a fifth
+gist: The conics through the four ends of the axes of an ellipse form one family, and a fifth nail picks one of
+  them, which can be an ellipse or a hyperbola.
+body: |-
+  *Four nails*
+
+  Drive nails in at $(4,0)$, $(-4,0)$, $(0,3)$ and $(0,-3)$. By [[x.geo.projective.pencil]] the equations of degree two for the conics through them are the combinations of any two different ones. So the conics are
+  $$\frac{x^2}{16}+\frac{y^2}9+\lambda xy=1\quad(\lambda\in\mathbb R)\qquad\text{and}\qquad xy=0 .$$
+  The last one is the pair of the axes.
+
+  *Which kinds occur*
+
+  The part of degree two is positive for all $(x,y)\ne0$ exactly if $\lambda^2<4\cdot\frac1{16}\cdot\frac19=\frac1{36}$. So for $|\lambda|<\frac16$ the conic is an ellipse, and for $|\lambda|>\frac16$ it is a hyperbola. For $\lambda=\pm\frac16$ the equation is $\left(\frac x4\pm\frac y3\right)^2=1$, and the conic is a pair of parallel lines. So three members of the family are pairs of lines.
+
+  *The fifth nail*
+
+  A fifth nail at $(3,1)$ gives $\frac9{16}+\frac19+3\lambda=1$, so $\lambda=\frac{47}{432}<\frac{72}{432}$, an ellipse. If this nail is moved to $(1,2)$, then $\frac1{16}+\frac49+2\lambda=1$, so $\lambda=\frac{71}{288}>\frac{48}{288}$, a hyperbola.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: x.geo.projective.pencil
+  capability: apply
+  reason: It describes all conics through four points.
+relations:
+- relation: illuminates
+  target: geo.projective.five-points
+  reason: One sees how the fifth point decides.
+parts:
+- id: four-nails
+  title: Four nails
+- id: which-kinds-occur
+  title: Which kinds occur
+- id: the-fifth-nail
+  title: The fifth nail
+lean:
+  path: lean/Arche/Lessons/Next/N10Table/Nails.lean
+  declaration: Arche.Lessons.Next.N10Table.Nails.eg_nails
+  scope: 'All claims: the equations through the four points and the conics of the family, the condition for a positive
+    part of degree two, the kinds for |λ| < 1/6, |λ| > 1/6 and λ = ±1/6, exactly three pairs of lines, and both
+    positions of the fifth nail. Ellipse and hyperbola are meant up to a map that keeps distances, by the steps
+    of geo.table.by-motion.proof. The equations are solved directly from the four conditions and not taken from
+    the general exercise x.geo.projective.pencil.'

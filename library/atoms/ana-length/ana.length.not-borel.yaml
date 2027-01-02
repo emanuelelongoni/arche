@@ -1,0 +1,19 @@
+id: ana.length.not-borel
+kind: statement
+cluster: ana-length
+status: draft
+title: A measurable set that is not a Borel set
+gist: The Lebesgue measure can measure more sets than the operations on open sets produce.
+body: There is a subset of $\mathbb R$ that is measurable for the outer Lebesgue measure and is not a Borel set. It can
+  be found inside the Cantor set.
+source:
+  path: docs/proposals/levels/units/10-analysis.yaml
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.existence
+  capability: read
+  reason: Know that all Borel sets are measurable.
+- atom: ana.measure.cantor-set
+  capability: read
+  reason: Know the Cantor set.

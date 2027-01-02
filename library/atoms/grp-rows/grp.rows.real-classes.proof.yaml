@@ -1,0 +1,62 @@
+id: grp.rows.real-classes.proof
+kind: proof
+cluster: grp-rows
+status: draft
+title: Two permutation matrices with the same trace
+gist: Complex conjugation permutes the rows and also the columns of the table, and since the table is an invertible
+  matrix the two permutations have the same number of fixed points.
+body: |-
+  *The argument*
+
+  Let $X$ be the character table as a matrix, with a row for each irreducible character and a column for each class. By [[x.grp.extensions.characters.14]] it is square and its rows are linearly independent. So it is invertible.
+
+  *Step 1.* If $\chi$ is the character of a representation by matrices $\rho(g)$, then $\overline\chi$ is the character of the representation by the matrices $\overline{\rho(g)}$. It has the norm $\langle\overline\chi,\overline\chi\rangle=\langle\chi,\chi\rangle=1$, so it is irreducible too. So $\overline X$ arises from $X$ by a permutation of the rows, and $\overline X=PX$ with a permutation matrix $P$. On the other hand $\overline{\chi(g)}=\chi(g^{-1})$, so $\overline X$ also arises by exchanging each class $C$ with the class of the inverses. So $\overline X=XQ$ with a permutation matrix $Q$.
+
+  *Step 2.* From $PX=XQ$ we get $P=XQX^{-1}$, so $\operatorname{tr}P=\operatorname{tr}Q$. The trace of a permutation matrix is the number of fixed points. For $P$ these are the characters with $\overline\chi=\chi$, and for $Q$ the classes that contain the inverses of their elements. If a class contains the inverse of one element, it contains the inverses of all, since $(hxh^{-1})^{-1}=hx^{-1}h^{-1}$. $\blacksquare$
+
+  *Remarks*
+
+  The proof compares two numbers and gives no way to match the real rows with the real columns.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.rows.real-classes
+requires:
+- atom: x.grp.extensions.characters.14
+  capability: apply
+  reason: There are as many irreducible characters as classes, and they are linearly independent.
+- atom: grp.extensions.character-values
+  capability: apply
+  reason: The value at the inverse is the complex conjugate.
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: Conjugate matrices have the same trace.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $\chi$ is the character of a representation by matrices $\rho(g)$, then $\overline\chi$ is the character
+    of the representation by the matrices $\overline{\rho(g)}$.
+  title: Rows and columns
+- id: s2
+  output: From $PX=XQ$ we get $P=XQX^{-1}$, so $\operatorname{tr}P=\operatorname{tr}Q$.
+  title: Traces
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  note: The table is a finite square matrix.
+lean:
+  path: lean/Arche/Lessons/Next/N11Rows/RealClasses.lean
+  declaration: Arche.Lessons.Next.N11Rows.RealClasses.realClasses
+  scope: 'For a finite group, the number of irreducible complex characters with only real values is the number of
+    conjugacy classes that contain the inverse of each of their elements. The proof follows Steps 1 and 2: the conjugate
+    matrices give the conjugate character, which has norm 1; X̄ = PX = XQ with permutation matrices P and Q; the
+    traces of P and Q are equal and count the fixed points. The columns are numbered by the rows through a bijection,
+    so that X is a square matrix. That the table is square with independent rows is derived in CharacterTable.lean
+    from the certified theorem on the group algebra. The remark that the proof gives no way to match the rows with
+    the columns is not formalised.'

@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof A of the theorem on point stabilisers: a normal subgroup of order $n$.**
+  **Proof of the theorem on point stabilisers: a normal subgroup of order $n$.**
 
   *Idea.* A normal complement has order $n!/(n-1)! = n$. For $n \le 4$ one can construct the complement and check uniqueness at that order.
 
@@ -63,3 +63,8 @@ requires:
 - atom: grp.permutations.normal-subgroups-of-s4
   capability: apply
   reason: Use the normal subgroup list to get uniqueness in degree four.
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsSemidirectFamilies1/Symmetric.lean
+  declaration: Arche.Lessons.Astra.ProductsSemidirectFamilies1.Symmetric.small
+  scope: Existence, order and uniqueness with the named subgroups in all four degrees, indexed by the predecessor
+    of the degree.

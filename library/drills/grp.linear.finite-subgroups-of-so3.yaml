@@ -1,0 +1,108 @@
+owner: grp.linear.finite-subgroups-of-so3
+piles:
+- name: which-group
+  title: Two numbers
+  show: 2
+  place: after the body with quarter turns
+  note: '*Count, and look for the highest order.* Then read the table.'
+  items:
+  - id: grp.linear.finite-subgroups-of-so3/antiprism
+    marks:
+      purpose: recognise-prism-group
+      capability: recognise
+      about:
+      - grp.linear.finite-subgroups-of-so3
+      needs: []
+      world: drum
+      load: 2
+      belief: A solid without a prism in its name has none of the first two groups.
+    form: choice
+    question: A drum has a regular pentagon as its top and another one as its bottom, turned by $36°$ against the first, and ten equal triangles around. They are no equilateral triangles. Which rotations does it have?
+    options:
+    - the five turns about its axis only
+    - those of a prism over a pentagon
+    - those of the icosahedron
+    answer: 1
+    notes:
+    - A half turn about a level axis through the middle of a slanted edge exchanges top and bottom.
+    - ''
+    - The icosahedron has six axes for turns of order five. The drum has only one.
+    explanation: There are ten rotations, and the highest order is five.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.linear.finite-subgroups-of-so3/from-count
+    marks:
+      purpose: order-and-type-from-poles
+      capability: apply
+      about:
+      - grp.linear.finite-subgroups-of-so3
+      needs: []
+      world: given poles
+      load: 2
+      belief: The number of poles does not help to find the group.
+    form: numbers
+    question: A finite group of rotations has $26$ poles, and one of its elements has order $12$.
+    rows:
+    - How many elements has it?
+    - How many half turns does it contain?
+    answer:
+    - 24
+    - 13
+    explanation: There are $N + 2 = 26$ poles. With an element of order $12$ it is the group of a prism over a polygon with $12$ corners. It has $12$ half turns about level axes and one about the axis of the prism.
+    lean:
+      status: open
+      scope: To be written.
+- name: conditions
+  title: With and without
+  show: 2
+  place: after the three conditions
+  note: '*What falls if one condition is missing?*'
+  items:
+  - id: grp.linear.finite-subgroups-of-so3/quaternion-as-rotations
+    marks:
+      purpose: group-not-in-list
+      capability: apply
+      about:
+      - grp.linear.finite-subgroups-of-so3
+      needs: []
+      world: quaternion group
+      load: 2
+      belief: Every small group can be shown by rotations of a solid.
+    form: yesno
+    question: Is there a finite group of rotations about a point that is a copy of the quaternion group with eight elements?
+    answer: false
+    explanation: The groups with eight elements in the list are $C_8$ and the one of the square prism. The first is commutative, and the second has five elements of order two. The quaternion group is not commutative and has only one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: grp.linear.finite-subgroups-of-so3/c2-times-c4
+    marks:
+      purpose: abelian-groups-in-list
+      capability: select
+      about:
+      - grp.linear.finite-subgroups-of-so3
+      needs: []
+      world: commutative groups
+      load: 2
+      belief: A commutative group of rotations has one axis.
+    form: choice
+    many: true
+    question: Which commutative groups occur as finite groups of rotations?
+    options:
+    - all cyclic ones
+    - $C_2 \times C_2$
+    - $C_2 \times C_4$
+    - $C_3 \times C_3$
+    answer:
+    - 0
+    - 1
+    notes:
+    - ''
+    - The brick.
+    - It has eight elements and the highest order $4$, as the group of the square prism, but that one is not commutative.
+    - With nine elements there is only $C_9$.
+    explanation: In the list only the first row and the prism with $n = 2$ are commutative.
+    lean:
+      status: open
+      scope: To be written.

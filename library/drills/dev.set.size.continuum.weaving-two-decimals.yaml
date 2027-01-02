@@ -1,0 +1,402 @@
+owner: dev.set.size.continuum.weaving-two-decimals
+piles:
+- name: weaving
+  title: Weave and unweave
+  show: 2
+  place: after the part on two maps instead of one
+  note: >-
+    *Read the odd places, then the even ones.* Write the number with the decimals that the question allows. It comes from a pair exactly
+    if neither of the two rows ends in the way that is forbidden, in nines for ever or in zeros for ever.
+  items:
+  - id: dev.set.size.continuum.weaving-two-decimals/weave-two
+    marks:
+      purpose: weave
+      capability: apply
+      about:
+      - set.size.continuum
+      needs: []
+      world: decimals
+      load: 1
+      belief: One writes one number after the other.
+    form: numbers
+    question: >-
+      Weave the numbers $x=\frac14$ and $y=\frac7{10}$, the first digit from $x$. What are the first four digits
+      after the point?
+    rows:
+    - first
+    - second
+    - third
+    - fourth
+    answer:
+    - 2
+    - 7
+    - 5
+    - 0
+    explanation: >-
+      The decimals are $0.2500\dots$ and $0.7000\dots$ One takes $2$ from $x$, $7$ from $y$, $5$ from $x$ and $0$
+      from $y$. All later digits are $0$. So $t=0.2750$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.continuum.weaving-two-decimals/not-woven
+    marks:
+      purpose: weave
+      capability: recognise
+      about:
+      - set.size.continuum
+      needs: []
+      world: decimals
+      load: 2
+      belief: Only numbers that end in nines are missed.
+    form: choice
+    many: true
+    question: >-
+      Pairs of numbers $x,y$ with $0\le x,y<1$ are woven, and decimals that end in nines for ever are forbidden.
+      Which of these numbers do *not* come from a pair?
+    options:
+    - $0.191919\dots$
+    - $0.123123123\dots$
+    - $0.12090909\dots$
+    - $0.989898\dots$
+    notes:
+    - ''
+    - Write down the digits at the odd places.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: >-
+      Look at the odd and the even places. $0.191919\dots$ gives $0.111\dots$ and $0.999\dots$, and $0.120909\dots$
+      gives $0.1000\dots$ and $0.2999\dots$ These ends are forbidden. $0.989898\dots$ gives $0.999\dots$ and $0.888\dots$,
+      forbidden again. Only $0.123123\dots$ is good: its odd places read $1,3,2,1,3,2,\dots$ and its even places
+      $2,1,3,\dots$
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.continuum.weaving-two-decimals/zeros-forbidden
+    marks:
+      purpose: weave
+      capability: explain
+      about:
+      - set.size.continuum
+      needs: []
+      world: decimals
+      load: 3
+      belief: The gaps come from the choice of the forbidden decimals, and the other choice has none.
+    form: yesno
+    question: >-
+      Somebody wants to repair the weaving of digits. They take the numbers $x$ and $y$ with $0<x,y\le1$, and forbid
+      the decimals that end in *zeros* for ever, so that $1=0.999\dots$ and $\frac12=0.4999\dots$ Does now every number
+      $t$ with $0<t\le1$ come from a pair?
+    answer: false
+    explanation: >-
+      The gap has only moved. The number $0.101010\dots$ would need $x=0.111\dots$ and $y=0.000\dots$, and this decimal
+      is now forbidden. It is tempting to blame the nines. But whichever tail one forbids, a good decimal can hide
+      a forbidden one at its even places. So one has to weave something other than single digits.
+    lean:
+      status: open
+      scope: To be written.
+- name: codes
+  title: What is known from a list?
+  show: 2
+  place: after the pause on sequences
+  note: >-
+    *Count answers, not things.* Ask how many yes-or-no answers fix one of the things completely. If one fixed rule
+    gives each thing a list of answers, and different things different lists, the set is not larger than the line.
+  items:
+  - id: dev.set.size.continuum.weaving-two-decimals/size-of-line
+    marks:
+      purpose: countable-information
+      capability: recognise
+      about:
+      - set.size.continuum
+      needs: []
+      world: sets of all kinds
+      load: 2
+      belief: Sets of sets are always larger than the line.
+    form: choice
+    many: true
+    question: Which of these sets have the same size as $\mathbb R$?
+    options:
+    - the set of the finite subsets of $\mathbb R$
+    - the set of all subsets of $\mathbb R$
+    - the set of the sequences of fractions
+    - the set of the straight lines in the plane
+    notes:
+    - ''
+    - How many answers does one need for such a set?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: >-
+      A finite set of real numbers is known from the sequence of its elements in order of size, followed by its
+      last element again and again. (The empty set gets a code of its own.) A sequence of fractions is a sequence
+      of real numbers, and there are at least as many as rows of zeros and ones. For a straight line
+      that is not vertical take its heights at $x=0$ and $x=1$, and for a vertical line the one number $x$ at which
+      it stands. Say by one more answer which of the two it is. The finite sets are not fewer than the numbers, because of the sets $\lbrace x\rbrace$, and the lines are not, because of those parallel to one axis. The subsets of $\mathbb R$ are more than the real numbers, since every set is smaller than the set of its subsets.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.continuum.weaving-two-decimals/fault-table
+    marks:
+      purpose: countable-information
+      capability: explain
+      about:
+      - set.size.continuum
+      needs: []
+      world: sequences
+      load: 2
+      belief: A table is read row by row.
+    form: fault
+    question: Which is the first line that is wrong?
+    lines:
+    - >-
+      Let $x_0,x_1,x_2,\dots$ be a sequence of real numbers. Each is known from an endless row of yes and no.
+    - Write these rows under each other as a table.
+    - >-
+      Write down the first row, after it the second row, after it the third row, and so on. This is one endless
+      row.
+    - So the sequence is known from one endless row of yes and no.
+    answer: 2
+    explanation: >-
+      The first row is endless. If one writes it down first, one never comes to the second row, and the answers
+      about $x_1$ have no place in the list. One can walk through the table along slanting lines, a short one first and then longer and longer ones. Then the conclusion
+      is right.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.continuum.weaving-two-decimals/fewer-answers
+    marks:
+      purpose: countable-information
+      capability: select
+      about:
+      - set.size.continuum
+      - ana.line.dense
+      needs: []
+      world: real numbers
+      load: 3
+      belief: All fractions must be asked.
+    form: choice
+    many: true
+    question: >-
+      Somebody wants to know a real number $x$, and may ask questions of the form "Is $q<x$?". For which sets of
+      numbers $q$ do the answers always fix $x$?
+    options:
+    - the finite decimals
+    - the whole numbers
+    - the fractions with odd denominators
+    - the fractions between $0$ and $1$
+    notes:
+    - ''
+    - Can $\frac13$ and $\frac12$ be told apart?
+    - ''
+    - Can $5$ and $6$ be told apart?
+    answer:
+    - 0
+    - 2
+    explanation: >-
+      Two numbers are told apart only by a $q$ that is the smaller one or lies between the two. So in every interval
+      there must be some $q$. Let $x<y$, and choose $d$ so large that $d(y-x)>1$. Then $\frac{\lfloor dx\rfloor+1}d$ lies
+      between $x$ and $y$. For $d$ one can take a power of ten, and then this is a finite decimal. Or one takes an
+      odd $d$, and then the denominator is odd, also in lowest terms. Whole numbers do not tell $\frac13$ from $\frac12$. The fractions between $0$ and $1$ do
+      not tell $5$ from $6$.
+    lean:
+      status: open
+      scope: To be written.
+- name: functions
+  title: How many functions?
+  show: 2
+  place: after the note on the continuum hypothesis
+  note: >-
+    *What fixes a function?* Look for a list of places at which the values say everything. If there is no such list,
+    look for a subset of the line that hides in the function.
+  items:
+  - id: dev.set.size.continuum.weaving-two-decimals/how-many-maps
+    marks:
+      purpose: count-functions
+      capability: recognise
+      about:
+      - set.size.continuum
+      needs: []
+      world: functions
+      load: 2
+      belief: Functions with more values are more.
+    form: choice
+    many: true
+    question: Which of these sets of functions are *larger* than $\mathbb R$?
+    options:
+    - all functions $\mathbb N\to\mathbb R$
+    - all functions $\mathbb R\to\lbrace0,1\rbrace$
+    - all polynomials with real coefficients
+    - all functions $\mathbb R\to\mathbb R$ that are $0$ outside of the interval from $0$ to $1$
+    notes:
+    - Such a function is a sequence.
+    - ''
+    - How many numbers fix a polynomial?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: >-
+      A function $\mathbb N\to\mathbb R$ is a sequence, and there are as many as real numbers. A function on $\mathbb
+      R$ with the values $0$ and $1$ is a subset of $\mathbb R$, so there are more. The functions that are $0$ outside of the interval from $0$ to $1$ are more as well. Those with the values $0$ and $1$ alone are as many as the subsets of the interval, and the interval is as large as the line. Polynomials are known from finitely many coefficients. So two possible values at each real number already
+      give more functions than all real values at the natural numbers.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.continuum.weaving-two-decimals/one-jump
+    marks:
+      purpose: count-functions
+      capability: explain
+      about:
+      - set.size.continuum
+      needs: []
+      world: functions
+      load: 3
+      belief: One exception makes the set of functions larger.
+    form: yesno
+    question: >-
+      Consider the functions $f:\mathbb R\to\mathbb R$ that are continuous except perhaps at *one* point, which
+      may be a different one for each function. Are there more of them than real numbers?
+    answer: false
+    explanation: >-
+      If $f$ has a point at which it is not continuous, let $a$ be this point, and otherwise let $a=0$. The function
+      is known from the number $a$, the value $f(a)$, and the values at all fractions, since every other point is
+      a limit of fractions, and $f$ is continuous there. This is a sequence of real numbers. So there are not more
+      such functions than real numbers. There are not fewer either, because of the constants.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.continuum.weaving-two-decimals/fault-agree
+    marks:
+      purpose: count-functions
+      capability: explain
+      about:
+      - set.size.continuum
+      needs: []
+      world: functions
+      load: 2
+      belief: Any function is known from its values at the fractions.
+    form: fault
+    question: Which is the first line that does not follow?
+    lines:
+    - >-
+      Let $f$ and $g$ be functions $\mathbb R\to\mathbb R$ that agree at all fractions, and let $x$ be a real number.
+      There are fractions $q_n$ with $q_n\to x$.
+    - Then $f(q_n)\to f(x)$ and $g(q_n)\to g(x)$.
+    - Since $f(q_n)=g(q_n)$ for all $n$ and a sequence has at most one limit, $f(x)=g(x)$.
+    - So $f=g$.
+    answer: 1
+    explanation: >-
+      If $f$ is not continuous at $x$, the numbers $f(q_n)$ need not tend to $f(x)$. For example the function that
+      is $1$ at the fractions and $0$ elsewhere agrees at all fractions with the constant $1$. The mistake is in
+      line 2, where the word *continuous* has been forgotten.
+    lean:
+      status: open
+      scope: To be written.
+- name: places
+  title: Can they change places?
+  show: 2
+  place: after the part on the square and the line
+  note: >-
+    *Look for a siding.* If two points can change places without meeting, no continuous function tells all points
+    apart. On an interval nobody can pass.
+  items:
+  - id: dev.set.size.continuum.weaving-two-decimals/which-figures
+    marks:
+      purpose: change-places
+      capability: recognise
+      about:
+      - ana.cont.changing-places
+      needs: []
+      world: figures
+      load: 2
+      belief: Every thin figure can be drawn on a line.
+    form: choice
+    many: true
+    question: >-
+      On which of these figures is there a continuous function with real values that gives different values to different
+      points?
+    options:
+    - the letter C, drawn as a thin curve
+    - a circle
+    - the letter Y, made of three thin segments
+    - two separate segments
+    notes:
+    - ''
+    - Let two opposite points turn.
+    - Let one point wait in the third arm.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: >-
+      A segment can be measured along itself, also if it is bent, as in the letter C. Two separate segments can
+      be laid side by side on the line. On a circle two opposite points change places by half a turn. In the letter
+      Y the third arm is a siding: one point waits there while the other passes.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.continuum.weaving-two-decimals/tripod
+    marks:
+      purpose: change-places
+      capability: apply
+      about:
+      - ana.cont.changing-places
+      needs: []
+      world: the letter Y
+      load: 2
+      belief: Two points need room beside each other to pass.
+    form: choice
+    question: >-
+      Three arms with the ends $A$, $B$ and $C$ meet in a point $O$, like the letter Y. One walker stands at $A$
+      and one at $B$. They are to change places without meeting. What is the smallest number of walks, if they walk
+      in turn and each walk goes from one end to another?
+    options:
+    - $2$
+    - $3$
+    - $4$
+    - It is impossible.
+    notes:
+    - Who would walk first, and to which end?
+    - ''
+    - It can be done faster.
+    - Use the third arm.
+    answer: 1
+    explanation: >-
+      The first walks from $A$ to $C$. Then the second walks from $B$ to $A$, and the first from $C$ to $B$. With
+      two walks each would walk once, and the first of them would arrive where the other still stands. So a thin
+      figure is enough, if it has a siding.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.continuum.weaving-two-decimals/fault-gap
+    marks:
+      purpose: change-places
+      capability: explain
+      about:
+      - ana.cont.changing-places
+      needs: []
+      world: bijections
+      load: 2
+      belief: Equal size means equal shape.
+    form: fault
+    question: Which is the first line that does not follow?
+    lines:
+    - There is a bijection $f$ from the square to the segment.
+    - So $f$ is a continuous function on the square that takes no value twice.
+    - Two points of the square can change places without meeting.
+    - So the values of these two points are equal at some moment, which contradicts line 2.
+    answer: 1
+    explanation: >-
+      A bijection need not be continuous, and weaving is not. Line 1 is true, and it is a statement on size only.
+      Line 3 is true in any case, and line 4 would follow if the bijection were continuous. So the existence of the bijection and the theorem
+      on two points that change places do not contradict each other.
+    lean:
+      status: open
+      scope: To be written.

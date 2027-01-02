@@ -15,3 +15,16 @@ source:
 references:
 - grp.permutations.count-by-cycle-type
 - grp.permutations.sign-of-a-cycle
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The counted even permutations make up $A_5$ as the even part of $S_5$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The list identity, two disjoint transpositions, a $3$-cycle and a $5$-cycle gives the cycle types being counted.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The test selecting the cycle types with an even number of cycles of even length uses the sign of a cycle.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The values $1 + 15 + 20 + 24 = 60$ and the odd totals are obtained by counting permutations of each cycle type.

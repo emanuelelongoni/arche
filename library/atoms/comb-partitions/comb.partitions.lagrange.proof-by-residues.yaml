@@ -23,6 +23,14 @@ source:
   original: true
 references: []
 proves: comb.partitions.lagrange
+techniques:
+- atom: tech.kill-all-but-one
+  citation: In $kX^{k-1}=\sum_mmc_mg^{m-1}g'$ only $c_n$ is wanted. After multiplication by $g^{-n}$ all other terms
+    are derivatives and have no term $X^{-1}$, so the coefficient of $X^{-1}$ is $nc_n$.
+  distance: 1
+  span:
+  - s2
+  - s3
 requires:
 - atom: comb.partitions.substitution
   capability: apply

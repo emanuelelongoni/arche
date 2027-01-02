@@ -27,6 +27,19 @@ references:
 - grp.pgroups.non-abelian-order-p-cubed-shape
 - tech.do-linear-algebra-over-fp
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: Part 2 makes $d(G)$ the least number of generators, so two generators and non-cyclicity give $d(G)=2$ and $[G:\Phi(G)]=p^2$.
+- atom: grp.pgroups.cyclic-iff-one-maximal
+  capability: apply
+  reason: Because $G$ is not cyclic, it cannot have $d(G)<2$, so $d(G)=2$.
+- atom: grp.pgroups.maximal-subgroup-count
+  capability: apply
+  reason: It identifies maximal subgroups with lines of $V=G/\Phi(G)$ and gives their number $(p^2-1)/(p-1)=p+1$.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: Part 1 puts the proper subgroup $\langle x\rangle$ inside a maximal subgroup, so every $x\in G$ lies in one of them.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]].'

@@ -1,0 +1,29 @@
+id: x.logic.truth.dense-ends
+kind: problem
+cluster: logic-truth
+status: draft
+title: Two questions that decide all others
+gist: For dense orders all sentences are decided by whether there is a first and whether there is a last element.
+body: |-
+  Let $T$ say that $<$ is a total order with at least two elements, and that between any two different elements there is a third.
+
+  (a) Let $T_1$ consist of $T$ and one answer to each of the questions "Is there a least element?" and "Is there a greatest element?" Show that $T_1$ decides every sentence about $<$.
+
+  (b) Show that every model of $T$ has the same true sentences as exactly one of the four intervals $[0,1]$, $[0,1)$, $(0,1]$, $(0,1)$ of rational numbers.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.truth.one-countable
+  capability: apply
+  reason: One countable model decides every sentence.
+- atom: logic.models.dense-orders
+  capability: apply
+  reason: Cantor's theorem for orders without ends.
+exercises:
+- atom: logic.truth.one-countable
+  capability: apply
+cue: named
+difficulty:
+- idea

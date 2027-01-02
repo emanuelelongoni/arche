@@ -9,7 +9,7 @@ body: |-
 
   The other order of factors does not work: writing $a^{-1} b = k' h'$ with $k' \in K$ and $h' \in H$ (also possible, since $KH = G$ as well) and putting $g = ak'$ gives $g \in bK$ only if $ak' \in bK$, which there is no reason to expect, and $g \in aH$ only if $k' \in H$. The factor of $a^{-1} b$ that is multiplied onto $a$ must be the one from $H$.
 
-  Together with Proof B of [[grp.cosets.index-of-intersection-equality]], the statement shows that $G = HK$ makes the map $g(H \cap K) \mapsto (gH, gK)$ onto, and hence, when the indices are finite, $[G : H \cap K] = [G:H][G:K]$.
+  Together with the coset-pair proof of [[grp.cosets.index-of-intersection-equality]], the statement shows that $G = HK$ makes the map $g(H \cap K) \mapsto (gH, gK)$ onto, and hence, when the indices are finite, $[G : H \cap K] = [G:H][G:K]$.
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 600
@@ -17,17 +17,33 @@ source:
 solves: x.grp.cosets.poincare.08
 techniques:
 - atom: tech.turn-coset-equality-into-membership
-  citation: '[[tech.turn-coset-equality-into-membership]]: a question about two cosets meeting becomes
-    the membership $a^{-1} b \in HK$.'
+  citation: '[[tech.turn-coset-equality-into-membership]]: a question about two cosets meeting becomes the membership
+    $a^{-1} b \in HK$.'
 references:
 - grp.cosets.eg-simultaneous-congruences
 - grp.cosets.index-of-intersection-equality
 - grp.cosets.intersection-of-cosets
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The conclusion that $g = ah$ lies in $aH$ and that $g = b k^{-1}$ lies in $bK$ uses the definition of the left cosets $aH$ and $bK$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The membership $k^{-1} \in K$ used for $g \in bK$ follows because $K$ is a subgroup and closed under inverses.
+- atom: grp.foundations.cancellation-solve-right
+  capability: apply
+  reason: From $a^{-1} b = hk$ the proof obtains $h = a^{-1} b k^{-1}$ by solving on the right for $h$, which is the right-solution rule.
 annotations:
   technique_note:
-  - '[[tech.turn-coset-equality-into-membership]]: a question about two cosets meeting becomes the membership
-    $a^{-1} b \in HK$.'
+  - '[[tech.turn-coset-equality-into-membership]]: a question about two cosets meeting becomes the membership $a^{-1}
+    b \in HK$.'
   related_uses:
   - Part 3 of [[grp.cosets.intersection-of-cosets]]; the solution of simultaneous congruences in [[grp.cosets.eg-simultaneous-congruences]]
     and Exercise 9.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B44.lean
+  declaration: Arche.Lessons.Sol.L1.B44.poincare08
+  scope: The missing line g equals ah and the resulting lines, that every two cosets meet, and the closing remarks
+    on the product KH, the onto map and the index equality. The informal comment that the other order of factors
+    has no reason to work is only reflected by the fact that ak lies in aH only if k lies in H.

@@ -3,7 +3,7 @@ kind: proof
 cluster: coordinates
 status: draft
 title: Finitely many vectors lie in one set of the chain
-gist: A relation involves finitely many vectors, and the largest of the sets that contain them contains them all.
+gist: A relation involves finitely many vectors. If there are none, there is nothing to show. Otherwise choose a member of the chain for each. The largest of these finitely many members contains them all.
 body: Let $s_1,\ldots,s_n$ be distinct vectors in the union, and let $a_1s_1+\cdots+a_ns_n=0$. If $n=0$, there is
   nothing to show. Otherwise choose for each $s_i$ a member of $C$ that contains it. Of any two members of $C$ one
   contains the other. So among these finitely many members there is one that contains all the others, and it contains
@@ -14,6 +14,11 @@ source:
 references:
 - arche.coords.chain
 proves: lin.coords.gather
+techniques:
+- atom: tech.finitely-many-choices-suffice
+  citation: Choose for each vector of a relation a set of the chain that contains it. The relation has only finitely many vectors, so if there is one at all, the largest of the finitely many chosen sets contains them all.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.order.chains-and-antichains
   capability: apply

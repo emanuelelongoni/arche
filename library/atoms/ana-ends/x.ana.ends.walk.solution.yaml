@@ -1,0 +1,49 @@
+id: x.ana.ends.walk.solution
+kind: solution
+cluster: ana-ends
+status: draft
+title: One step of the walk is a mean of two neighbours
+gist: The number of visits bends only at the place that is counted.
+body: |-
+  *The answer*
+
+  In (b) the two numbers are equal. In (c) $g(x,s)=2N\,G\bigl(\frac xN,\frac sN\bigr)$, where $G$ is the kernel of the loaded string in [[ana.ode.boundary]].
+
+  *The argument*
+
+  *Step 1.* Fix $s$ and let $h(x)=g(x,s)$ for $0<x<N$ and $h(0)=h(N)=0$. For $0<x<N$ we have $h(x)=\frac{h(x-1)+h(x+1)}2+e(x)$ with $e(s)=1$ and $e(x)=0$ for $x\ne s$. This is what the first step gives: the start is counted if $x=s$, and afterwards the walker starts anew from a neighbour.
+
+  *Step 2.* These equations have only one solution. The difference $d$ of two solutions satisfies $d(x+1)-d(x)=d(x)-d(x-1)$ for $0<x<N$. So it grows by the same amount at each step, and as $d(0)=d(N)=0$, it is $0$.
+
+  *Step 3.* The stated function is a solution. It is $0$ at $0$ and $N$, and both formulas give $\frac{2s(N-s)}N$ at $s$. Left of $s$ it grows by $\frac{2(N-s)}N$ at each step, right of $s$ by $-\frac{2s}N$. So for $x\ne s$ it is the mean of its neighbours. At $s$ the mean of the neighbours is less than $h(s)$ by $\frac12\bigl(\frac{2(N-s)}N+\frac{2s}N\bigr)=1$. The formulas are symmetric, which is (b), and (c) is a comparison with $G(x,s)=x(1-s)$ for $x\le s$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+solves: x.ana.ends.walk
+requires:
+- atom: x.ana.ends.walk
+  capability: read
+  reason: Know the question.
+- atom: ana.ode.boundary
+  capability: apply
+  reason: Recognise the kernel.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Fix $s$ and let $h(x)=g(x,s)$ for $0<x<N$ and $h(0)=h(N)=0$.
+  title: One step ahead
+- id: s2
+  output: These equations have only one solution.
+  title: Only one solution
+  after:
+  - s1
+- id: s3
+  output: The stated function is a solution.
+  title: Check the formula
+  after:
+  - s2

@@ -2,11 +2,11 @@ id: grp.foundations.generated-by-commuting.proof-centralise-twice.comparison
 kind: comparison
 cluster: foundations
 status: draft
-body: '**Comparing the two proofs.** Proof A works with words throughout: it proves part 2 first, by sorting,
-  and reads part 1 off it. Proof B proves part 1 first without ever writing a word, by using twice the
+body: '**Comparing the two proofs.** The letter-sorting proof works with words throughout: it proves part 2 first, by sorting,
+  and reads part 1 off it. The generator-checking proof proves part 1 first without ever writing a word, by using twice the
   fact that the elements commuting with a given one form a subgroup, and only then describes the elements.
-  Proof A shows what the elements look like and why: the relations $st = ts$ are exactly what sorting
-  needs. Proof B shows why commuting passes from generators to the whole subgroup, and generalises without
+  The letter-sorting proof shows what the elements look like and why: the relations $st = ts$ are exactly what sorting
+  needs. The generator-checking proof shows why commuting passes from generators to the whole subgroup, and generalises without
   change: if every element of $S$ normalises a subgroup $N$, so does every element of $\langle S \rangle$
   ([[grp.cosets.normal-subgroup]]); if two homomorphisms agree on $S$, they agree on $\langle S \rangle$
   ([[grp.homs.homomorphism]]). These are two ideas: rewriting words, and minimality.'
@@ -20,3 +20,16 @@ source_proof_group:
 references:
 - grp.cosets.normal-subgroup
 - grp.homs.homomorphism
+requires:
+- atom: grp.foundations.generated-by-commuting
+  capability: read
+  reason: The comparison refers to parts 1 and 2 of this theorem on commuting generators.
+- atom: grp.foundations.generated-by-commuting.proof-sort-the-word
+  capability: read
+  reason: This is the letter-sorting proof whose rewriting of words is compared.
+- atom: grp.foundations.generated-by-commuting.proof-centralise-twice
+  capability: read
+  reason: This is the generator-checking proof whose two uses of centralisers are compared.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: The generator-checking proof uses the fact that the elements commuting with a fixed element form a subgroup, which that entry states.

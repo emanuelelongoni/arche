@@ -1,0 +1,32 @@
+id: x.fld.equation.table
+kind: problem
+cluster: fld-equation
+status: draft
+title: A table with three rows
+gist: For a cubic with a square discriminant the table of the group is written down with the polynomials that give
+  one root from another.
+body: |-
+  Let $a,b,c$ be the roots of $x^3-7x+7$, and let $V=a-b$.
+
+  (a) Show that the six differences of two different roots are the roots of $(y^3-21y)^2-49$, and that they are different.
+
+  (b) How many rows has the table of the group over $\mathbb Q$ that belongs to $V$? Which arrangements of $a,b,c$ stand in it?
+
+  (c) The sums of two different roots have only three different values. Show that the polynomials in $a+b$ give the right table here all the same. What goes wrong with the sum of two roots of $x^3-2$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.equation.galois-table
+  capability: apply
+  reason: The table of the group.
+- atom: fld.equation.other-roots
+  capability: apply
+  reason: The other roots from the first one.
+exercises:
+- atom: fld.equation.galois-table
+  capability: apply
+cue: named
+difficulty:
+- idea

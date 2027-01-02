@@ -36,6 +36,31 @@ references:
 - tech.use-the-smallest-prime-divisor
 - x.grp.actions.n-factorial.15
 - x.grp.actions.n-factorial.16
+requires:
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The action on the $p$ cosets is viewed as the homomorphism $G\to S_p$ used in part (a).
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The action on the cosets of $H$ is transitive on those $p$ cosets, so the image $I$ has an orbit of size $p$.
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: The $n!$ theorem puts the kernel $N$ inside $H$ and makes the image order divide $p!$.
+- atom: grp.actions.orbit-size-divides-group-order
+  capability: apply
+  reason: Since $I$ is transitive on the $p$ cosets, the orbit size $p$ divides $|I|$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem produces an element of order $q$ in $I$ when a prime $q<p$ divides $|I|$.
+- atom: grp.homs.finite-order-of-image-element-divides
+  capability: apply
+  reason: If $\varphi(g)$ has order $q$ while $g$ has finite order $m$, then $q$ divides $m$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: From $N\le H$ and $[G:N]=p=[G:H]$, the tower law forces $N=H$.
+- atom: x.grp.actions.n-factorial.16.solution
+  capability: apply
+  reason: Its construction proves the existence of the torsion-free group with a non-normal subgroup of index 3 used in part (b).
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]], generalised; [[tech.act-on-cosets]]; [[tech.test-against-infinite-groups]]

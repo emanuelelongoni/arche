@@ -16,3 +16,19 @@ source:
   first: 287
   last: 298
 references: []
+requires:
+- atom: grp.homs.characteristic-transitive.proof-restrict-to-the-middle
+  capability: read
+  reason: The comparison calls this proof of transitivity and applies its restriction idea to automorphisms of $G$ that carry $K$ onto itself.
+- atom: grp.homs.characteristic-in-normal.proof-restrict-a-conjugation
+  capability: read
+  reason: The comparison contrasts it with the proof for a normal subgroup, where conjugations carry $K$ onto itself.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Both proofs use what it means for a subgroup of $K$ to be carried onto itself by every automorphism of $K$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conjugation proof uses that $K$ is normal so that every conjugation carries it onto itself.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: The comparison invokes conjugations as automorphisms of $G$ in the second application.

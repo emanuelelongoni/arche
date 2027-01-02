@@ -18,3 +18,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The group $P$ is the direct product $\prod_{k \in \mathbb{N}} C_2$.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The subgroup $W$ is the direct sum $\bigoplus_{k \in \mathbb{N}} C_2$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The group $Q$ is the quotient $P / W$, whose elements are cosets of $W$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part (c) asks whether two cosets of $W$ are equal.
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: Part (a) asks for the least $m \ge 1$ with $mx = 0$ for all $x \in Q$, which is the exponent of $Q$.
+- atom: set.size.same-size
+  capability: read
+  reason: Part (b) asks whether $Q$ is countable.

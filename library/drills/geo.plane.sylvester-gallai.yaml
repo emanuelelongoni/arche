@@ -1,0 +1,135 @@
+owner: geo.plane.sylvester-gallai
+piles:
+- name: rows
+  title: Rows of trees
+  show: 2
+  note: '*Count the pairs.* A row of three trees takes three pairs, and a row of four takes six.'
+  items:
+  - id: geo.plane.sylvester-gallai/pairs-left
+    marks: {purpose: count-pairs, capability: apply, about: [geo.plane.sylvester-gallai], needs: [], world: trees in a garden, load: 1}
+    form: numbers
+    question: Ten trees stand in a garden. Five rows have exactly four trees, and no row has exactly three or more than four.
+    rows:
+    - How many pairs of trees are there?
+    - How many lines have exactly two trees?
+    answer:
+    - 45
+    - 15
+    explanation: '$\frac{10 \cdot 9}2 = 45$. The five rows take $5 \cdot 6 = 30$ pairs, and each of the others has its own line. (Such a garden exists:
+      the ten corners of a five-pointed star.)'
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.plane.sylvester-gallai/which-lists
+    marks: {purpose: test-with-the-theorem, capability: recognise, about: [geo.plane.sylvester-gallai], needs: [], world: lists of points and lines, load: 2,
+      belief: 'If the numbers of pairs fit, the garden exists.'}
+    form: choice
+    many: true
+    question: Which gardens are impossible by the theorem?
+    options:
+    - $7$ trees in $7$ rows of three
+    - $9$ trees in $12$ rows of three
+    - $9$ trees in $10$ rows of three
+    - $13$ trees, and each pair in a row of exactly four
+    notes:
+    - ''
+    - ''
+    - How many pairs are left?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: In the first two cases all pairs are used up, $21 = 7 \cdot 3$ and $36 = 12 \cdot 3$, so no line would have exactly two trees. In the last
+      case it is said directly. With ten rows six pairs are left, and this garden exists.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.plane.sylvester-gallai/complex-garden
+    marks: {purpose: where-order-enters, capability: explain, about: [geo.plane.false-sylvester], needs: [], world: planes over other fields, load: 2, belief: The
+        theorem holds in every plane in which two points have one line.}
+    form: choice
+    question: In which plane is there a finite set of points, not all on one line, such that no line contains exactly two of them?
+    options:
+    - in the plane of pairs of complex numbers
+    - in the plane of pairs of rational numbers
+    - in the plane of pairs of numbers $a + b\sqrt2$ with rational $a, b$
+    - in none
+    notes:
+    - ''
+    - These points also lie in the real plane.
+    - These points also lie in the real plane.
+    - Think of the nine points of inflection of a smooth cubic curve.
+    answer: 0
+    explanation: Rational points and points with coordinates $a + b\sqrt2$ are points of the real plane, and there the theorem holds. In the complex plane
+      there are nine points with the same lines as the nine points modulo three.
+    lean:
+      status: open
+      scope: To be written.
+- name: proofs
+  title: Distance or pieces
+  show: 2
+  note: '*What gets smaller, and what is counted?* The first proof needs one smallest thing. The second one needs to know that every piece has three sides.'
+  items:
+  - id: geo.plane.sylvester-gallai/three-lines-pieces
+    marks: {purpose: count-pieces, capability: apply, about: [geo.plane.sylvester-gallai], needs: [], world: lines in the projective plane, load: 2}
+    form: numbers
+    question: Four lines of the projective plane, no three through one point.
+    rows:
+    - How many corners are there?
+    - How many edges?
+    - How many pieces, by $V - E + F = 1$?
+    answer:
+    - 6
+    - 12
+    - 7
+    explanation: 'Each pair of lines gives a corner. Each line has three corners on it and is closed, so it has three edges. $F = 1 + 12 - 6 = 7$: four
+      triangles and three pieces with four sides, $4 \cdot 3 + 3 \cdot 4 = 24 = 2 \cdot 12$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.plane.sylvester-gallai/use-the-inequality
+    marks: {purpose: use-the-bound, capability: apply, about: [geo.plane.sylvester-gallai], needs: [], world: points in the real plane, load: 2}
+    form: choice
+    question: Twenty points, not all on one line, have exactly one line with ten of them, one with five, and otherwise only lines with two or three. How
+      many lines with exactly two are there at least, by $t_2 \ge 3 + t_4 + 2t_5 + 3t_6 + \cdots$?
+    options:
+    - $12$
+    - $3$
+    - $18$
+    - $10$
+    notes:
+    - ''
+    - What do the rich lines add?
+    - Which factor belongs to a line with $k$ points?
+    - Which factor belongs to ten points, and which to five?
+    answer: 0
+    explanation: The factor for a line with $k$ points is $k - 3$. So $t_2 \ge 3 + 7 + 2 = 12$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.plane.sylvester-gallai/exact-smallest
+    marks: {purpose: make-something-smaller, capability: explain, about: [geo.plane.sylvester-gallai.proof], needs: [], world: the smallest distance, load: 2,
+      belief: The line with the smallest distance is the only one with two points.}
+    form: choice
+    many: true
+    question: Let $\ell$ and $P$ be a line and a point with the smallest distance, as in the first proof. What is true?
+    options:
+    - $\ell$ contains exactly two of the points.
+    - $P$ lies on some line with exactly two of the points.
+    - Every other line contains three of the points or more.
+    - There may be several pairs with the same smallest distance.
+    notes:
+    - ''
+    - Take eight points on a line and look at the picture with the smallest distance. Does the proof say anything about lines through $P$?
+    - In the nine trees there are six lines with two.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'The proof speaks only about $\ell$. Whether $P$ lies on a line with exactly two points is not said, and in general it is false: the middle
+      of the seven trees, where the medians meet, has only rows of three, and with three equal sides it is at the smallest distance from the line through
+      two middles.'
+    lean:
+      status: open
+      scope: To be written.

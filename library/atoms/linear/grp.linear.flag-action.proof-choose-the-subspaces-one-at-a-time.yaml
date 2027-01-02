@@ -18,8 +18,7 @@ source:
   last: 374
 cited_uses:
 - atom: grp.linear.counting-subspaces
-  citation: Nothing beyond the number $q^k$ of vectors in a $k$-dimensional space over $\mathbb{F}_q$;
-    compare [[grp.linear.counting-subspaces]].
+  citation: Nothing beyond the number $q^k$ of vectors in a $k$-dimensional space over $\mathbb{F}_q$; compare [[grp.linear.counting-subspaces]].
 proves: grp.linear.complete-flag-count-by-dimension
 scope_review: reconciled
 references:
@@ -27,12 +26,16 @@ references:
 - grp.linear.counting-subspaces
 annotations:
   uses_note:
-  - Nothing beyond the number $q^k$ of vectors in a $k$-dimensional space over $\mathbb{F}_q$; compare
-    [[grp.linear.counting-subspaces]].
+  - Nothing beyond the number $q^k$ of vectors in a $k$-dimensional space over $\mathbb{F}_q$; compare [[grp.linear.counting-subspaces]].
   packaging:
   - Direct count by successive choices.
 requires:
 - atom: grp.order.basis-exists
   capability: apply
-  reason: Use basis coordinates to count vectors in each dimension and observe how adjoining a vector raises
-    the dimension by one.
+  reason: Use basis coordinates to count vectors in each dimension and observe how adjoining a vector raises the
+    dimension by one.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearBorelAndBruhat2/Flag.lean
+  declaration: Arche.Lessons.Astra.LinearBorelAndBruhat2.Flag.certificate
+  scope: Count successive extensions by outside vectors, then append one subspace at a time and obtain both formulas
+    for the full flag count.

@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.operator-group
+  capability: read
+  reason: The question asks for the $W$-subgroups in each of the three operator groups.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (a) uses the elements of $V_4$ and the operator exchanging $a$ and $b$ while fixing $c$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (b) lists the subgroups of $D_4$ fixed by conjugation by $r$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) writes $C_4 \times C_2$ as pairs $(u, v)$ and uses componentwise addition.

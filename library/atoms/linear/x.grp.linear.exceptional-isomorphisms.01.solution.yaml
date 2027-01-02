@@ -18,10 +18,33 @@ references:
 - grp.linear.eg-generators-for-q-2-3-4
 - grp.linear.eg-lines-over-f2-and-f3
 - grp.linear.pgl2-sharply-three-transitive
+requires:
+- atom: grp.linear.transvection
+  capability: apply
+  reason: The maps $E_{12}(1)$ and $E_{21}(1)$ and their matrices are read from the elementary transvections.
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: The formulas $z\mapsto z+1$, $z\mapsto z/(z+1)$ and $z\mapsto (az+b)/(cz+d)$ are the Möbius action on $P^1$.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The product has rows $(2,1),(1,1)=(0,1),(1,1)$, computed with the row rule for a product of matrices.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The permutations $(0\ 1)$, $(\infty\ 1)$ and the $3$-cycle $(\infty\ 0\ 1)$ are read and composed as cycles.
+- atom: grp.linear.stabilisers-on-the-line
+  capability: apply
+  reason: A Möbius map fixing $\infty$ has the form $z\mapsto az+b$ by the description of the stabiliser of $\infty$.
+- atom: ring.residues.classes
+  capability: apply
+  reason: Both the reduction $(2,1),(1,1)=(0,1),(1,1)$ and the equalities $2\mapsto -1=2$, $1/2=2$ use residue classes modulo $2$ and modulo $3$.
 annotations:
   technique_note:
-  - None from the registry. The solution evaluates Möbius maps and solves for coefficients from three
-    values.
+  - None from the registry. The solution evaluates Möbius maps and solves for coefficients from three values.
   related_uses:
-  - '[[grp.linear.eg-generators-for-q-2-3-4]]; [[grp.linear.pgl2-sharply-three-transitive]], which says
-    three values always determine the map; [[grp.linear.eg-lines-over-f2-and-f3]].'
+  - '[[grp.linear.eg-generators-for-q-2-3-4]]; [[grp.linear.pgl2-sharply-three-transitive]], which says three values
+    always determine the map; [[grp.linear.eg-lines-over-f2-and-f3]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B19.lean
+  declaration: Arche.Lessons.Sol.L4.B19.iso01
+  scope: The values of the three matrices on all points over F_2, the two Moebius maps over F_3 with their values
+    and their uniqueness in PGL_2, and that the 4-cycle map has non-square determinant -1 and odd sign.

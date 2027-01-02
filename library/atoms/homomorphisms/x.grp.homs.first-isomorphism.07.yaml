@@ -18,3 +18,22 @@ task:
   form: compute
 references:
 - grp.zoo.a4
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks for the numbers of homomorphisms between the displayed groups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The targets $C_6$ and $C_4$ are the cyclic groups whose notion is given there.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The sentence following the question explicitly names the normal subgroups of $A_4$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The group $S_3$ occurring in the first count is defined in this data sheet.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The group $D_4$ occurring in the second count is defined in this data sheet.
+- atom: grp.zoo.a4
+  capability: read
+  reason: This data sheet defines $A_4$ and carries the list of its normal subgroups given in the question.

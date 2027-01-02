@@ -1,0 +1,22 @@
+id: geo.helly.farthest
+kind: statement
+cluster: geo-helly
+status: draft
+title: A farthest point has a wall of its own
+gist: The points of a set that are farthest from some place are corners, and a wall touches the set only there.
+body: |-
+  Let $C\subseteq\mathbb R^n$ be convex, let $z\in\mathbb R^n$, and let $e\in C$ be a point with $|y-z|\le|e-z|$ for all $y\in C$. Put $u=e-z$. Then $u\cdot y<u\cdot e$ for all $y\in C$ with $y\ne e$, and $e$ is an extreme point of $C$.
+
+  If $C$ is compact and not empty, there is such an $e$ for every $z$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.extreme
+  capability: read
+  reason: It defines extreme points.
+relations:
+- relation: contrasts-with
+  target: geo.helly.false-corner-alone
+  reason: There a corner has no wall of its own, so it is farthest from no place.

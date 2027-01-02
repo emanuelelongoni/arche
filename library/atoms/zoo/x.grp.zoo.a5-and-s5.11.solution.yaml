@@ -23,9 +23,33 @@ references:
 - grp.zoo.a5-normal-subgroups
 - tech.compare-the-order-with-n-factorial
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: It turns an action of $A_5$ on $X$ into a homomorphism $\theta:A_5\to\mathrm{Sym}(X)$ whose kernel consists of the elements acting trivially.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It gives the order $60$ of $A_5$, which exceeds $k!\le24$ for $k\le4$ and forces $\theta$ not to be injective.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: It makes the kernel of $\theta$ a normal subgroup of $A_5$.
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: The only normal subgroups of $A_5$ are $\lbrace e\rbrace$ and $A_5$, so a non-trivial kernel must be all of $A_5$.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: It supplies the action of $A_5$ on the $k$ left cosets of $H$ by $g\cdot aH=gaH$ used in the second part.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It tells that $gH\ne H$ when $g\notin H$, so an element outside $H$ moves the coset $H$.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]], [[tech.compare-the-order-with-n-factorial]].'
   related_uses:
-  - Proof A of [[grp.zoo.a5-missing-subgroup-orders]], the same argument for indices $4$, $3$, $2$; [[grp.actions.n-factorial]];
-    [[grp.permutations.homomorphic-images-of-sn]], for every $n \ge 5$.
+  - The coset-action proof of [[grp.zoo.a5-missing-subgroup-orders]], the same argument for indices $4$, $3$, $2$;
+    [[grp.actions.n-factorial]]; [[grp.permutations.homomorphic-images-of-sn]], for every $n \ge 5$.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B9.lean
+  declaration: Arche.Lessons.Sol.L8.B9.a5_small_actions
+  scope: Every action of A5 on a finite set of at most four elements is trivial, and A5 has no subgroup of index
+    2, 3 or 4.

@@ -3,11 +3,11 @@ kind: proof
 cluster: ana-exchange
 status: draft
 title: One bound for all remainders
-gist: What is missing after n terms is at most what is missing from the series of numbers.
+gist: The norm of what is missing after n terms is at most what is missing from the series of numbers.
 body: |-
   *The idea*
 
-  The remainder of the series at the point $s$ is bounded by the remainder of $\sum M_k$, in which $s$ does not occur.
+  The norm of the remainder of the series at the point $s$ is at most the remainder of $\sum M_k$, in which $s$ does not occur.
 
   *The argument*
 
@@ -21,10 +21,16 @@ source:
   original: true
 references: []
 proves: ana.exchange.majorant
+techniques:
+- atom: tech.compare-with-a-known-one
+  citation: What is missing from $\sum f_k(s)$ after $n$ terms has at most the length of what is missing from the series of numbers
+    $\sum M_k$. This bound does not contain $s$, so it serves for all $s$ at once.
+  distance: 1
+  span: whole
 requires:
 - atom: ana.near.absolute-series
   capability: apply
-  reason: Absolutely convergent series in a Banach space converge, and the sum is at most the sum of the lengths.
+  reason: Absolutely convergent series in a Banach space converge, and the length of the sum is at most the sum of the lengths.
 - atom: ana.series.comparison-test
   capability: apply
   reason: Compare the series of the lengths with the series of the bounds.
@@ -51,9 +57,13 @@ steps:
   after:
   - s2
 hypotheses:
-- hypothesis: The bounds $M_k$ do not depend on $s$
+- hypothesis: $\|f_k(s)\|\le M_k$ for all $s$, with bounds that do not depend on $s$
   used_in:
+  - s1
   - s2
+- hypothesis: $S$ is a metric space and the $f_k$ are continuous, in (c)
+  used_in:
+  - s3
 - hypothesis: $\sum M_k$ is finite
   used_in:
   - s1
@@ -64,7 +74,7 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/First/W5Exchange/Majorant.lean
   declaration: Arche.Lessons.First.W5Exchange.Majorant.majorant
-  scope: 'All three parts, for maps from an arbitrary set into a complete normed group, by the three steps of the
+  scope: 'All three parts, for maps from an arbitrary set into a complete normed abelian group, by the three steps of the
     prose: comparison of the lengths with the bounds, the remainder as an absolutely convergent series of its own,
     and the uniform limit of continuous partial sums (Mathlib''s theorem, for the cited atom on continuity). Terms
     are numbered from 0, and the scalars play no role; that the bounds are at least 0 is not needed as a hypothesis.'

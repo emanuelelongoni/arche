@@ -14,3 +14,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.products.affine-group
+  capability: read
+  reason: The group $G_p$ is the affine group of maps $x \mapsto ax + b$ over $\mathbb{F}_p$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The question asks for all maximal subgroups of $G_p$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The table and conjecture record the indices $p$ and $q$.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The group is built over the field $\mathbb{F}_p$ for a prime $p$.

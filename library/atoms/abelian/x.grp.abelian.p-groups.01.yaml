@@ -17,3 +17,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group is given as the direct product $A = C_8 \times C_2 = \langle x \rangle \times \langle y \rangle$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The data $|x| = 8$ and $|y| = 2$ and the question about the largest order use element orders.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_8$ and $C_2$ and the subgroups needed in parts (b) and (c) are cyclic.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Parts (b) and (c) concern the subgroups $\langle xy \rangle$ and $\langle x^2 \rangle$.
+- atom: grp.products.complement
+  capability: read
+  reason: The question asks for all complements of $\langle xy \rangle$ and whether $\langle x^2 \rangle$ has one.

@@ -15,3 +15,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The quantities to compute are orders of $PSL_2(\mathbb{F}_q)$ and $PSL_3(\mathbb{F}_q)$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (b) selects the pairs for which $PSL_n(\mathbb{F}_q)$ is a simple group.
+- atom: ring.multiple.field-size
+  capability: read
+  reason: The pairs $(n, q)$ range over prime powers $q$, and the size $q$ is the cardinality of the finite field $\mathbb{F}_q$.

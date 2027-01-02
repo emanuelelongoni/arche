@@ -21,3 +21,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The lines speak of infinite order and of the only exponent of $g$, so the definition of order and exponent must be understood.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Expressions such as $g^k$, $(g^k)^m$ and $g^{km-1}$ use integer powers.
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: Line E invokes the laws of exponents to replace $(g^k)^m$ by $g^{km}$ and to reduce $g^{km}=g$ to $g^{km-1}=e$.
+- atom: grp.foundations.powers-of-a-power
+  capability: read
+  reason: Line F appeals to the finite-order case about equal powers of $g$ and $g^k$, so that theorem must be available for comparison.

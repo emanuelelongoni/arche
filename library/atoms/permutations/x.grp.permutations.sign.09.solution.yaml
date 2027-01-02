@@ -28,6 +28,16 @@ references:
 - grp.permutations.order-from-cycle-type
 - grp.permutations.sign-formulas
 - tech.work-cycle-by-cycle
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The answers compute orders as least common multiples of cycle lengths, as in the calculation $lcm(3, 2) = 6$.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The solution decides parity by counting cycles of even length, which is the rule for the sign stated for cycles.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The answer writes permutations such as $(1 2 3)(4 5)(6 7)$ and speaks of cycles of length $2$, $3$ and $4$.
 annotations:
   technique_note:
   - '[[tech.work-cycle-by-cycle]].'

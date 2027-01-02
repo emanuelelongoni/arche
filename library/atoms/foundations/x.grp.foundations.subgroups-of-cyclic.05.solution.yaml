@@ -22,9 +22,22 @@ references:
 - grp.foundations.order-divides-group-order
 - grp.foundations.subgroups-of-cyclic.proof-uniqueness-by-solutions
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It shows that the divisibility claim is true without Lagrange's theorem, since $h$ has order $d$ in the group $G$ of order $n$.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: The remark that closure under products alone does not make $S_d$ a subgroup, but closure together with $e\in S_d$ and finiteness does, is exactly the finite subgroup test.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'
   related_uses:
-  - '[[grp.foundations.subgroups-of-cyclic.proof-uniqueness-by-solutions]], of which this is the core;
-    [[grp.foundations.cyclic-by-counting]], where the same count runs the other way; [[grp.foundations.finite-subgroup-test]].'
+  - '[[grp.foundations.subgroups-of-cyclic.proof-uniqueness-by-solutions]], of which this is the core; [[grp.foundations.cyclic-by-counting]],
+    where the same count runs the other way; [[grp.foundations.finite-subgroup-test]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B27.lean
+  declaration: Arche.Lessons.Sol.L1.B27.cyclic_05
+  scope: In a finite cyclic group, every subgroup H of order d lies in the set of solutions of x^d = e, d divides
+    the group order, that set has gcd(d, n) = d elements and equals H and is closed under products, so H is the
+    only subgroup of order d. The ordering of the lines and which lines are unused are not formalised.

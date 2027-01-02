@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof A of the order formula: multiply the indices down the chain.**
+  **Proof of the order formula: multiply the indices down the chain.**
 
   *Idea.* The index is multiplicative for one step, $K \le H \le G$; a chain is many steps.
 
@@ -40,3 +40,11 @@ requires:
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: Identify the order of each quotient factor with the corresponding index.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/OrderFromFactors.lean
+  declaration: Arche.Lessons.GroupSeries.OrderFromFactors.order_from_factors
+  scope: 'Both parts, for an arbitrary group: part 1 for any finite descending chain of subgroups starting at G,
+    without normality and with any last term, and part 2 for subnormal series, including the product over the non-trivial
+    factors only. It follows the prose: induction on the number of steps with the multiplicativity of the index
+    (taken from Mathlib), then the chain that ends at the trivial subgroup. Finiteness is stated for the sets of
+    cosets themselves, and orders and indices are natural numbers.'

@@ -1,0 +1,17 @@
+id: top.most.false-one-limit
+kind: refuted-claim
+cluster: top-most
+status: draft
+title: Can two limits be replaced by one?
+gist: A limit of limits of continuous functions need not be a limit of continuous functions.
+body: For $m,n\ge1$ let $f_{m,n}:\mathbb R\to\mathbb R$ be continuous, let $g_m(x)=\lim_nf_{m,n}(x)$ and $g(x)=\lim_mg_m(x)$
+  exist for all $x\in\mathbb R$. Then there are continuous functions $h_1,h_2,\dots:\mathbb R\to\mathbb R$ with
+  $h_k(x)\to g(x)$ for all $x$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.most.pointwise-limit
+  capability: read
+  reason: Limits of continuous functions are continuous at most points.

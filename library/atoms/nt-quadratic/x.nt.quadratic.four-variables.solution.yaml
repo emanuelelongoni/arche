@@ -18,6 +18,22 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: nt.padic.numbers
+  capability: read
+  reason: The solution works in $\mathbb{Q}_p$ and $\mathbb{Q}_2$, so the reader needs the construction of the $p$-adic numbers in which the equation has only the zero solution.
+- atom: ring.residues.tower
+  capability: read
+  reason: Moving from a solution in $\mathbb{Q}_2$ to one in $\mathbb{Z}_2$ with an odd variable uses the description of the p-adic integers as compatible remainders.
+- atom: nt.padic.absolute-value
+  capability: read
+  reason: The phrase highest power of $p$ and the exponents in $x^2-uy^2$ use the size of a number at $p$, measured by divisibility by powers of $p$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: Comparing the exponent $2k$ in $x^2-uy^2$ with the odd exponent in $p(z^2-uw^2)$ uses that exponents add in products and cannot fall below the smaller one in a sum.
+- atom: nt.division.euclid
+  capability: apply
+  reason: When one of $x,y$ is a unit, showing that $x^2-uy^2$ is not divisible by $p$ uses that a number coprime to $p$ has an inverse modulo $p$, supplied by Bézout's identity.
 solves: x.nt.quadratic.four-variables
 parts:
 - id: answer

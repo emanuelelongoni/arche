@@ -13,3 +13,13 @@ source:
 refutes: grp.zoo.false-hamming-weight-is-a-homomorphism
 references:
 - grp.zoo.binary-words-hamming-weight
+requires:
+- atom: grp.zoo.binary-words-hamming-weight
+  capability: read
+  reason: It defines the binary words of length $1$, their sum and their weight, so the displayed values show additivity fails.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B2.lean
+  declaration: Arche.Lessons.Sol.L8.B2.hamming_weight_witness
+  scope: For words of length 1, 1+1 = 0 has weight 0 against 2; every additive map from binary words of length n
+    to the integers is zero; wt(u+v) = wt u + wt v - 2 wt(u and v), so the weight is additive exactly when u and
+    v share no position with a 1, and its parity is always additive; the refuted claim is false.

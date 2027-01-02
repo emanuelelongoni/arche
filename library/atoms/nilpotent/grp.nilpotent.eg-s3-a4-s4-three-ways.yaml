@@ -16,3 +16,40 @@ references:
 - grp.nilpotent.finite-characterisation
 - grp.nilpotent.normal-meets-centre
 - grp.nilpotent.pair-q8-and-s3
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The opening assertion that $S_3$, $A_4$ and $S_4$ are solvable uses the definition of solvability.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The displayed derived series $S_3>A_3>1$, $A_4>V_4>1$ and $S_4>A_4>V_4>1$ are written using the derived series.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The example concludes that none of the three groups is nilpotent.
+- atom: grp.nilpotent.normal-meets-centre
+  capability: apply
+  reason: A nontrivial nilpotent group has nontrivial centre by this theorem, so the trivial centres rule out nilpotency.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The first argument turns on the centres of $S_3$, $A_4$ and $S_4$ being trivial.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: For $n=3$ and $n=4$ this theorem gives trivial centres for $S_3$ and $S_4$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The same data sheet records that the centre of $A_4$ is trivial.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The terms $\gamma_2$ and $\gamma_3$ computed in the second argument are the first terms of the lower central series.
+- atom: grp.nilpotent.pair-q8-and-s3
+  capability: state
+  reason: For $S_3$ the equality $\gamma_2=\gamma_3=A_3$ is the computation recorded in this comparison.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $A_4/V_4$ used to conclude that its order $3$ makes it abelian is a quotient group.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: This computation gives $A_4$ as the derived subgroup of $S_4$ and $A_3$ as that of $S_3$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The step that a normal subgroup of $A_4$ containing one of the three involutions contains all their conjugates uses the definition of normality.

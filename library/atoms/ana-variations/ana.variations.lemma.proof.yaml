@@ -37,3 +37,14 @@ lean:
   declaration: Arche.Lessons.Variations.Lemma.both
   scope: For a < b, the quartic bump detects either sign and the primitive of the mean-centred function gives the
     constant conclusion by a zero square integral. Both tests use derivatives within the closed interval.
+requires:
+- atom: ana.integral.rules
+  capability: apply
+  reason: A continuous function that is not negative and somewhere positive has a positive integral, and integrals of sums
+    are split.
+- atom: ana.integral.fundamental-one
+  capability: apply
+  reason: It gives the derivative of the test function that is defined by an integral.
+- atom: ana.integral.parts
+  capability: apply
+  reason: It shows that the integral of the function times a derivative is zero when the test function vanishes at the ends.

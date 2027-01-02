@@ -13,3 +13,10 @@ source:
 refutes: grp.classification.false-order-20-element-of-order-10
 references:
 - grp.classification.eg-order-20
+requires:
+- atom: grp.classification.eg-order-20
+  capability: apply
+  reason: The example gives that $F_{20}$ has elements of orders $1$, $2$, $4$ and $5$ only, so order $10$ is missing.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The definition of element order is what allows the quoted list $1$, $2$, $4$, $5$ to show that no element has order $10$.

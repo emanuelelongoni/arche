@@ -1,0 +1,18 @@
+id: prob.walks.tree
+kind: statement
+cluster: prob-walks
+status: draft
+title: Lost in a tree
+gist: In an infinite tree with d streets at every corner a walker comes home with the chance one divided by d minus
+  one.
+body: Let $d\ge2$, and let $G$ be an infinite tree in which every vertex has exactly $d$ neighbours. A walker starts
+  at a vertex $a$ and goes in each step to one of the $d$ neighbours, each with the same chance, independently of
+  the past. The chance that the walker ever returns to $a$ is $\frac1{d-1}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.walks.tilted
+  capability: read
+  reason: A walk on the line with an unfair coin.

@@ -5,10 +5,26 @@ status: draft
 body: |-
   Let $S$ have two elements $p, q$, with $x \ast y = y$ for all $x, y$. It is associative: $(x \ast y) \ast z = z$ and $x \ast (y \ast z) = y \ast z = z$. Every element is a left identity, since $e \ast y = y$. Take $e = p$; for every $a$, $a \ast p = p$, so $p$ is a right inverse of every element with respect to $p$. But $S$ is not a group: an identity $f$ would need $x \ast f = x$, that is $f = x$, for both $x = p$ and $x = q$.
 
-  *Where the argument fails.* The right-hand version of the theorem came from the left-hand version through the operation $a \circ b = ba$, which turns a left identity into a right identity and left inverses into right inverses at the same time. A mixed hypothesis goes to a mixed hypothesis, so it is never reached that way. Directly: Proof A needs to compute $(cb)(ab) = c\,((ba)\,b)$ and replace $ba$ by $e$; with right inverses the known equation is $ab = e$, and the product that would collapse needs $e$ to act on the right. Exercise 7 shows exactly where a "proof" goes wrong.
+  *Where the argument fails.* The right-hand version of the theorem came from the left-hand version through the operation $a \circ b = ba$, which turns a left identity into a right identity and left inverses into right inverses at the same time. A mixed hypothesis goes to a mixed hypothesis, so it is never reached that way. Directly: the double-inverse proof needs to compute $(cb)(ab) = c\,((ba)\,b)$ and replace $ba$ by $e$; with right inverses the known equation is $ab = e$, and the product that would collapse needs $e$ to act on the right. Exercise 7 shows exactly where a "proof" goes wrong.
 source:
   path: lessons/groups/foundations/03-first-consequences.md
   first: 483
   last: 491
 refutes: grp.foundations.false-left-identity-with-right-inverses
 references: []
+requires:
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: The witness checks $(x \ast y) \ast z = z$ and $x \ast (y \ast z) = y \ast z = z$, so the operation is associative and forms a semigroup.
+- atom: grp.foundations.one-sided-axioms
+  capability: read
+  reason: It uses that every element is a left identity and that the equation $a \ast p = p$ makes $p$ a right inverse of every element with respect to $p$.
+- atom: grp.foundations.group
+  capability: read
+  reason: To show the semigroup is not a group, the witness notes that an identity $f$ would have to satisfy $x \ast f = x$ for both $x = p$ and $x = q$.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B06.lean
+  declaration: Arche.Lessons.Sol.L1.B06.left_identity_right_inverses_false
+  scope: The two-element semigroup with x*y = y is associative, every element is a left identity, p is a right inverse
+    of every element, it is not a group, so the claim is false. The discussion of where the proof of the one-sided
+    theorem breaks is left out.

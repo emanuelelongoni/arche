@@ -12,3 +12,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: It defines $\operatorname{Aut}(G)$, whose order is requested for each group.
+- atom: grp.pgroups.cyclic-maximal-subgroup
+  capability: read
+  reason: It names the four groups of order $2^n$ whose automorphism groups are to be counted.

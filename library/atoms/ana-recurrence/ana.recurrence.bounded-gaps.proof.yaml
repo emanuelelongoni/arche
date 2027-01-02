@@ -1,0 +1,58 @@
+id: ana.recurrence.bounded-gaps.proof
+kind: proof
+cluster: ana-recurrence
+status: draft
+title: A bound lets one pass to the limit
+gist: If the wait is bounded, then along a convergent sequence of moments the same wait occurs infinitely often.
+body: |-
+  *The argument*
+
+  The set $M$ is closed and invariant, and so compact.
+
+  *Step 1.* (a) implies (b). Let $\varepsilon>0$, and let $U$ be the set of the $y\in M$ with $d(y,x)<\varepsilon$. It is open in $M$. By [[top.dynamics.minimal]] the orbit of every point of $M$ meets $U$. So the open sets $M\cap T^{-j}(U)$ with $j\ge0$ cover $M$. By compactness those with $0\le j<g$ cover $M$ for some $g$. Let $m\ge0$. The point $T^m(x)$ lies in one of them, so $T^{m+j}(x)\in U$ for some $j$ with $0\le j<g$.
+
+  *Step 2.* (b) implies (a). By [[top.dynamics.minimal]] it is enough to show that the orbit of every $y\in M$ is dense in $M$. There are $m_i\ge0$ with $T^{m_i}(x)\to y$. Let $\varepsilon>0$, and let $g$ be as in (b). For each $i$ there is $j_i$ with $0\le j_i<g$ and $d(T^{m_i+j_i}(x),x)<\varepsilon$. One number $j$ occurs infinitely often among the $j_i$. As $T^j$ is continuous, along these $i$ the points $T^{m_i+j}(x)$ tend to $T^j(y)$. So $d(T^j(y),x)\le\varepsilon$. As $\varepsilon$ was arbitrary, $x$ lies in the closure of the orbit of $y$. This closure is closed and invariant, so it contains the orbit of $x$ and its closure $M$.
+
+  *Step 3.* If $X$ is not empty, a point with the property (b) exists. By [[top.dynamics.minimal]] $X$ contains a minimal set $M'$. Let $x\in M'$. The closure of its orbit is $M'$. Use the first step. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.recurrence.bounded-gaps
+requires:
+- atom: top.dynamics.minimal
+  capability: apply
+  reason: In a minimal set every orbit is dense, and minimal sets exist.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: In a minimal set the waits are bounded
+- id: s2
+  output: (b) implies (a).
+  title: Bounded waits make the set minimal
+- id: s3
+  output: If $X$ is not empty, a point with the property (b) exists.
+  title: Such a point exists
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ is compact
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $T$ is continuous
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/BoundedGaps.lean
+  declaration: Arche.Lessons.Next.N14Return.BoundedGaps.boundedGaps
+  scope: 'The equivalence for every point x of a compact metric space, and the existence of a point with the property
+    (b) if the space is not empty. The three steps follow the prose: a finite subcover by the sets T^{-j}(U), one
+    wait j that occurs infinitely often along T^{m_i}(x) → y, and a minimal set. Existence of minimal sets and their
+    description by dense orbits come from Archē''s certificate of top.dynamics.minimal.'

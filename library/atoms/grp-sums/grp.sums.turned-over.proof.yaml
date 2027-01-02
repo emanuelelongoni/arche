@@ -1,0 +1,72 @@
+id: grp.sums.turned-over.proof
+kind: proof
+cluster: grp-sums
+status: draft
+title: Transpose a factorisation
+gist: A subgroup of Z^k modulo the columns of a diagonal matrix C is a factorisation C = AB, and transposing exchanges
+  the two factors.
+body: |-
+  *The argument*
+
+  *Step 1.* By [[grp.abelian.invariant-factors]] we may take $G=\mathbb Z^k/C\mathbb Z^k$ with a diagonal matrix $C$ with positive entries, where vectors are columns. Let $H$ be a subgroup of $G$. It is $L/C\mathbb Z^k$ for a subgroup $L$ with $C\mathbb Z^k\le L\le\mathbb Z^k$. By [[grp.abelian.subgroups-of-free-abelian]] $L$ is free, and its rank is $k$, because it contains $C\mathbb Z^k$. So $L=A\mathbb Z^k$ for a whole-numbered $k\times k$ matrix $A$ with $\det A\ne0$. The columns of $C$ lie in $L$, so $C=AB$ with a whole-numbered matrix $B$. Now $G/H\cong\mathbb Z^k/A\mathbb Z^k$. Multiplication by $A$ is injective, so $H=A\mathbb Z^k/AB\mathbb Z^k\cong\mathbb Z^k/B\mathbb Z^k$.
+
+  *Step 2.* As $C$ is diagonal, $C=C^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$. So $C\mathbb Z^k\le B^{\mathsf T}\mathbb Z^k$, and we put
+  $$\sigma(H)=B^{\mathsf T}\mathbb Z^k/C\mathbb Z^k .$$
+  This does not depend on the basis of $L$. Another basis replaces $A$ by $AU$ with $U$ invertible over $\mathbb Z$, so $B$ by $U^{-1}B$ and $B^{\mathsf T}$ by $B^{\mathsf T}(U^{-1})^{\mathsf T}$, and $B^{\mathsf T}\mathbb Z^k$ stays the same. By Step 1, applied to $C=B^{\mathsf T}A^{\mathsf T}$, we have $G/\sigma(H)\cong\mathbb Z^k/B^{\mathsf T}\mathbb Z^k$ and $\sigma(H)\cong\mathbb Z^k/A^{\mathsf T}\mathbb Z^k$. If $PBQ=D$ is a diagonal form of $B$ as in [[grp.abelian.smith-normal-form]], then $Q^{\mathsf T}B^{\mathsf T}P^{\mathsf T}=D$ is one of $B^{\mathsf T}$. So $\mathbb Z^k/B^{\mathsf T}\mathbb Z^k\cong\mathbb Z^k/B\mathbb Z^k\cong H$, and in the same way $\mathbb Z^k/A^{\mathsf T}\mathbb Z^k\cong G/H$. This is (c).
+
+  *Step 3.* The subgroup $\sigma(H)$ belongs to the factorisation $C=B^{\mathsf T}\cdot A^{\mathsf T}$, so $\sigma(\sigma(H))=(A^{\mathsf T})^{\mathsf T}\mathbb Z^k/C\mathbb Z^k=H$. This is (a). Let $H\le H'$, with $C=AB=A'B'$ and $A\mathbb Z^k\le A'\mathbb Z^k$. Then $A=A'X$ with a whole-numbered matrix $X$. So $A'B'=A'XB$ and $B'=XB$, that is, $B'^{\mathsf T}=B^{\mathsf T}X^{\mathsf T}$. So $B'^{\mathsf T}\mathbb Z^k\le B^{\mathsf T}\mathbb Z^k$, which is (b).
+
+  *Step 4.* By (c) $\sigma$ carries the subgroups $H$ with $H\cong A$ and $G/H\cong B$ to subgroups with the two types exchanged, and by (a) it is a bijection between the two sets. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.sums.turned-over
+requires:
+- atom: grp.abelian.subgroups-of-free-abelian
+  capability: apply
+  reason: The subgroup of Z^k that belongs to H has a basis.
+- atom: grp.abelian.smith-normal-form
+  capability: apply
+  reason: A matrix and its transpose have the same diagonal form, so their quotients are isomorphic.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: The group is a product of cyclic groups.
+relations:
+- relation: uses
+  target: grp.abelian.quotient-from-the-diagonal
+  reason: The quotient is read from the diagonal form.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: By [[grp.abelian.invariant-factors]] we may take $G=\mathbb Z^k/C\mathbb Z^k$ with a diagonal matrix $C$
+    with positive entries, where vectors are columns.
+  title: Subgroups are factorisations
+- id: s2
+  output: As $C$ is diagonal, $C=C^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$.
+  title: Transposing
+- id: s3
+  output: The subgroup $\sigma(H)$ belongs to the factorisation $C=B^{\mathsf T}\cdot A^{\mathsf T}$, so $\sigma(\sigma(H))=(A^{\mathsf
+    T})^{\mathsf T}\mathbb Z^k/C\mathbb Z^k=H$.
+  title: Two reflections and inclusions
+- id: s4
+  output: By (c) $\sigma$ carries the subgroups $H$ with $H\cong A$ and $G/H\cong B$ to subgroups with the two types
+    exchanged, and by (a) it is a bijection between the two sets.
+  title: The numbers
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  note: So that the diagonal matrix has no zero on its diagonal.
+lean:
+  path: lean/Arche/Lessons/Next/N2Sums/TurnedOver.lean
+  declaration: Arche.Lessons.Next.N2Sums.TurnedOver.turned_over
+  scope: 'For every finite abelian group G, written additively: the map with (a), (b) and (c), the equality of the
+    numbers of subgroups with exchanged types for all groups A and B, and the equality for d elements and index
+    d. The four steps are those of the prose: C = AB with C diagonal, the transposed factorisation, its independence
+    of the basis, the Smith form of B and of its transpose, and the exchange of the two sets. The prose cites the
+    invariant factors; here the diagonal form comes from Mathlib''s decomposition into cyclic groups of prime power
+    order, since only a diagonal with positive entries is used. The Smith form is the certified theorem on matrices
+    over principal ideal domains.'

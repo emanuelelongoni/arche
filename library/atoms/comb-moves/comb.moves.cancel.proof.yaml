@@ -1,0 +1,52 @@
+id: comb.moves.cancel.proof
+kind: proof
+cluster: comb-moves
+status: draft
+title: Two by two
+gist: The points that are moved form pairs, and each pair adds two to the number and nothing to the sum.
+body: |-
+  *The idea*
+
+  A map that undoes itself divides the set into pairs and single points. Look at one pair at a time.
+
+  *The argument*
+
+  *Step 1.* The sets $\{x,\tau(x)\}$ with $x\in X$ form a partition of $X$. Every $x$ lies in such a set. If $z$ lies in $\{x,\tau(x)\}$, then $\tau(z)$ is the other element or the same one, because $\tau(\tau(x))=x$. So $\{z,\tau(z)\}=\{x,\tau(x)\}$, and two of these sets that have a common element are equal. The set has one element if $x\in F$ and two otherwise.
+
+  *Step 2.* Part (a) holds. If there are $p$ sets with two elements, then $|X|=|F|+2p$.
+
+  *Step 3.* Part (b) holds. A set with two elements contributes $w(x)+w(\tau(x))=w(x)-w(x)=0$ to the sum over $X$. The sets with one element contribute the sum over $F$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.moves.cancel
+requires:
+- atom: comb.tally.rules
+  capability: apply
+  reason: The sizes of disjoint parts are added.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sets $\{x,\tau(x)\}$ with $x\in X$ form a partition of $X$.
+  title: Pairs
+- id: s2
+  output: Part (a) holds.
+  title: The number
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The sum
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Moves/Pairs.lean
+  declaration: Arche.Lessons.Next.N7Moves.Pairs.cancel
+  scope: Parts (a) and (b) for every finite set and every map that undoes itself, with values in any abelian group,
+    and the count |X| = |F| + 2p of the proof. The sets {x, tau(x)} are shown to be a partition into sets with one
+    and with two elements, and the sum is taken set by set, as in the prose.

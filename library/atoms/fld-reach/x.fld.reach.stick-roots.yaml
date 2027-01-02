@@ -1,0 +1,31 @@
+id: x.fld.reach.stick-roots
+kind: problem
+cluster: fld-reach
+status: draft
+title: Which roots can a stick find?
+gist: Sums of two squares are what the stick can take roots of, and with them the regular pentagon is found.
+body: |-
+  Let $F$ be the set of all numbers $x$ for which $(x,0)$ can be found with ruler and stick.
+
+  (a) Show that $F$ is a field, and that $\sqrt{a^2+b^2}\in F$ for all $a,b\in F$.
+
+  (b) Do the numbers $\sqrt{1+\sqrt2}$ and $\sqrt{2+\sqrt2}$ lie in $F$?
+
+  (c) Show that the vertex $(\cos72°,\sin72°)$ of the regular pentagon can be found with ruler and stick.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.reach.totally-real
+  capability: apply
+  reason: Only totally real numbers can be found.
+- atom: geo.constructions.coordinates
+  capability: apply
+  reason: Calculating with a ruler.
+exercises:
+- atom: fld.reach.totally-real
+  capability: apply
+cue: named
+difficulty:
+- idea

@@ -29,3 +29,19 @@ references:
 - grp.actions.action
 - grp.extensions.kernel-and-image-invariant
 - grp.permutations.cayley
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: A representation is a homomorphism to a group of linear maps.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: After the choice of a basis the values are matrices of this group.
+- atom: grp.actions.action
+  capability: recognise
+  reason: A representation is an action in which every element acts by a linear map.
+- atom: lin.maps.linear
+  capability: read
+  reason: The elements act by linear maps, and so do the homomorphisms of representations.
+- atom: grp.permutations.cayley
+  capability: recognise
+  reason: On basis vectors the regular representation is the action of this theorem.

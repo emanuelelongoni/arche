@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-many-coordinates-at-once" of the inquiry "gluing-spaces" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.built.product-map.all-coordinates/checks/
 mathematics: dev.top.built.product-map.all-coordinates/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -24,7 +26,7 @@ So with infinitely many coordinates we have to be careful. How many of them may 
 Begin with the plane. A point $(x, y)$ consists of two numbers, and near to it are the points whose first number is near $x$ and whose second is near $y$. So [open rectangles][^rectangles] should be open: all $(x, y)$ with $x$ in $U$ and $y$ in $V$, for open sets $U$ and $V$. We write $U \times V$ for this set.
 
 [^rectangles]: ![rectangles]
-  A disc is a union of open rectangles, although it is not a rectangle itself. Seven are drawn, but it takes infinitely many. The set $U \times V$ is the part that the strip over $U$ and the strip beside $V$ have in common.
+  A disc is a union of open rectangles, although it is not a rectangle itself. Four are drawn, but it takes infinitely many. The set $U \times V$ is the part that the strip over $U$ and the strip beside $V$ have in common.
 
 They are a [base][^base] of a topology, because they cover the plane and the intersection of two of them is one again. It is the usual topology of the plane. Around each point of an open rectangle there is room for a small disc, and around each point of an open disc there is room for a small rectangle.
 
@@ -36,7 +38,7 @@ $$f^{-1}(U \times V) = f_1^{-1}(U) \cap f_2^{-1}(V) .$$
 
 If $f_1$ and $f_2$ are continuous, this is the intersection of two open sets, so it is open. Hence $f$ is continuous [as soon as both coordinates are][^wasreason]. We use this all the time. The walk $t \mapsto (\cos t, \sin t)$ is continuous because $\cos$ and $\sin$ are.
 
-[^wasreason]: To see that a map is continuous, it is enough to test it on the members of a base. For $f$ sends a point into a union of sets if it sends it into one of them.
+[^wasreason]: To see that a map is continuous, it is enough to test it on the members of a base. For $f$ sends a point into a union of sets exactly if it sends it into at least one of them.
 
 ## Infinitely many
 
@@ -53,6 +55,8 @@ Let $(X_i)$ be a family of spaces. The *product topology* on the set $\prod_i X_
 :::
 
 They are a base, because the whole product is one of these sets, and the intersection of two of them is one again: two finite sets of restricted coordinates make a finite set.
+
+::live top-built/own-gates
 
 The map $p_i$ that sends each $x$ to its coordinate $x_i$ is called the $i$-th *projection*. It is continuous: $p_i^{-1}(U)$ is the set of all $x$ with $x_i$ in $U$, and this is a member of the base that restricts one coordinate. In fact we have allowed no more than necessary. If all projections are to be continuous, then all the sets $p_i^{-1}(U)$ have to be open, and with them their finite intersections, and these are the members of the base.
 

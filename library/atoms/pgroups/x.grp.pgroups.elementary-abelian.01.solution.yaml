@@ -23,6 +23,10 @@ references:
 - grp.linear.counting-subspaces
 - grp.pgroups.counting-subgroups
 - grp.pgroups.elementary-abelian-subgroup-count
+requires:
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  capability: apply
+  reason: Its formula produces the counts for orders $p^k$ in $C_2^3$, $C_2^4$, $C_3^2$ and $C_3^3$.
 annotations:
   technique_note:
   - None from the registry. The solution substitutes in the formula.

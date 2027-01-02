@@ -31,10 +31,36 @@ references:
 - grp.foundations.powers-of-a-power
 - grp.foundations.primitive-root-mod-p
 - grp.foundations.roots-of-identity-among-powers
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The solution works in the group of units modulo $17$, whose members are the $16$ non-zero classes, and it uses their multiplication.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $3^{16}\equiv1$ the criterion shows that $|3|$ divides $16$, and from $3^8\not\equiv1$ that the order does not divide $8$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: All $16$ powers of $3$ are distinct because $|3|=16$, as stated in this proposition.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The formula $|3^k|=16/\gcd(16,k)$ sorts the units by their orders.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The list of powers uses the congruence $3^{k+8}\equiv -3^k$, whose justification here is the exponent law for multiplying powers of $3$.
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: With $d=\gcd(12,16)=4$ this theorem gives the solutions of $x^{12}=1$ as the powers of $3^{16/4}$.
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: Part 3 gives $\langle3^k\rangle=\langle3^2\rangle$ exactly when $\gcd(16,k)=2$, listing the units with the same set of powers as $9$.
 annotations:
   technique_note:
-  - None from the registry. The solution writes every unit as a power of one element and reads everything
-    off the exponent.
+  - None from the registry. The solution writes every unit as a power of one element and reads everything off the
+    exponent.
   related_uses:
-  - The pair of this lesson does the same modulo $13$; that such an element exists modulo every prime
-    is [[grp.foundations.primitive-root-mod-p]].
+  - The pair of this lesson does the same modulo $13$; that such an element exists modulo every prime is [[grp.foundations.primitive-root-mod-p]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B25.lean
+  declaration: Arche.Lessons.Sol.L1.B25.units_mod_seventeen
+  scope: The order of 3, that it generates the units, the list of its powers, the units of each order, the solutions
+    of x^12 = 1, and the units generating the same powers as 9, as residues modulo 17.

@@ -18,3 +18,16 @@ source:
   first: 387
   last: 398
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The group $Q=B/N$ and the cosets $\bar g=gN$ are formed with the quotient group construction.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claims that $\bar x$ has order $8$, $\bar y$ has order $4$, and $w$ has order $2$ use the definition of element order in $Q$.
+- atom: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+  capability: apply
+  reason: Part 1 of the lemma supplies the root $c=\bar x^2$ because $\bar y^2=\bar x^4=(\bar x^2)^2$, and then $w=\bar y\bar x^{-2}$ satisfies $w^2=\bar e$.
+- atom: grp.products.internal-direct-product
+  capability: recognise
+  reason: The intersection $\langle\bar x\rangle\cap\langle w\rangle=\lbrace\bar e\rbrace$ and $8\cdot 2=16=|Q|$ show that $Q=\langle\bar x\rangle\times\langle w\rangle$.

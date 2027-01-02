@@ -7,7 +7,7 @@ gist: Rotate from the normal variable to the sum, and the speed of every smooth 
 body: |-
   *The idea*
 
-  Let $Z$ be normal and independent of the sum $S$. The variable $\sqrt\tau\,S+\sqrt{1-\tau}\,Z$ is $Z$ for $\tau=0$ and $S$ for $\tau=1$, and it always has the variance $1$. Compute the derivative of a smooth mean along this path. The normal variable and the sum pull in opposite directions, The pull of the normal variable is half the mean of $g''$ at the point of the path. The pull of the sum is half a weighted mean of $g''$ at points close by. So the two almost cancel.
+  Let $Z$ be normal and independent of the sum $S$. The variable $\sqrt\tau\,S+\sqrt{1-\tau}\,Z$ is $Z$ for $\tau=0$ and $S$ for $\tau=1$, and it always has the variance $1$. Compute the derivative of a smooth mean along this path. The normal variable and the sum pull in opposite directions. The pull of the normal variable is half the mean of $g''$ at the point of the path. The pull of the sum is half a weighted mean of $g''$ at points close by. So the two almost cancel.
 
   *The argument*
 
@@ -36,6 +36,13 @@ source:
   original: true
 references: []
 proves: prob.limits.clt
+techniques:
+- atom: tech.deform-and-watch
+  citation: The variable $\sqrt\tau S+\sqrt{1-\tau}Z$ goes from the normal $Z$ to the sum $S$. The mean of a smooth
+    bounded function of it has a derivative of size at most $r_n$, and $r_n\to0$. So the means at the ends come
+    together.
+  distance: 2
+  span: whole
 requires:
 - atom: prob.limits.weak
   capability: apply

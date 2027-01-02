@@ -17,6 +17,22 @@ references:
 - grp.nilpotent.false-elements-of-order-p-form-subgroup
 - grp.nilpotent.power-map-in-class-two
 - grp.pgroups.false-p-th-power-map-homomorphism
+requires:
+- atom: grp.nilpotent.class-two-identities
+  capability: apply
+  reason: It identifies step (2) as identity 3, so that step is not the wrong one.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The counterexample uses the elements $r$, $s$, $rs$ and the products $(rs)^2$ and $r^2s^2$ in $D_4$.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: It gives the derived subgroup of $D_4$, which is what makes its exponent $2$ in the counterexample.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The statement that the derived subgroup of $D_4$ has exponent $2$ uses the definition of exponent.
+- atom: grp.nilpotent.class-two-inner-automorphisms
+  capability: apply
+  reason: It shows that the counterexample group $D_4$ satisfies the class at most $2$ hypothesis.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against its stated reason, and the one that depends on

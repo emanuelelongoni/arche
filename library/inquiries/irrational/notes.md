@@ -58,7 +58,7 @@ Nothing.
 
 Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `nt.units.half-square`, `nt.approx.convergents`, `nt.continued-fractions.e`, `nt.transc.lindemann-weierstrass`, `nt.approx.zeta-three-integrals`, `nt.analytic.prime-number-theorem`, `nt.elementary-primes.equivalents`.
 
-New in the text on 28 December 2026: $|e-\frac pq|>\frac1{4q^3}$, from `nt.continued-fractions.e`, `nt.approx.convergents` and `nt.units.half-square`. For $\zeta(3)$ the text gives the bound $27^{-n}$ of the entry.
+New in the text on 28 December 2026: $|e-\frac pq|>\frac1{4q^3}$, from `nt.continued-fractions.e`, `nt.approx.convergents` and `nt.units.half-square`. Since 2 January 2027 it is an entry with a certificate too, `nt.continued-fractions.e-distance` (a), and linked. For $\zeta(3)$ the text gives the bound $27^{-n}$ of the entry.
 
 Quoted besides: Erdős's theorem and Euler's sum.
 

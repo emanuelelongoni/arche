@@ -23,6 +23,34 @@ references:
 - grp.pgroups.order-p-cubed
 - grp.solvable.eg-derived-subgroup-of-dihedral-groups
 - grp.solvable.eg-derived-subgroup-of-q8
+requires:
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: It gives that in an abelian group all commutators are $e$, and it also supports the commutator computations used for the derived subgroups.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: It interprets the values $G' = \lbrace e \rbrace$, $D_4' = \lbrace e, r^2 \rbrace$ and $Q_8' = \lbrace \pm 1 \rbrace$ found in the answer.
+- atom: grp.solvable.abelianisation
+  capability: apply
+  reason: It explains the quotients $G^{\mathrm{ab}} = G / \lbrace e \rbrace \cong G$ and the two Klein four-group abelianisations.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: It is the notion behind $Z(G) = G$ for the abelian groups and the calculations of $Z(D_4)$ and $Z(Q_8)$.
+- atom: grp.solvable.eg-derived-subgroup-of-dihedral-groups
+  capability: apply
+  reason: The quoted dihedral example gives $D_4' = \langle r^2 \rangle = \lbrace e, r^2 \rbrace$ and says its abelianisation is a Klein four-group.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: It supplies the normal forms $r^k$ and $r^k s$ used to list all the non-identity elements of $D_4$ in the centre calculation.
+- atom: grp.foundations.commuting-with-generators
+  capability: apply
+  reason: It justifies the step that $r^2$ commutes with both generators and is therefore central.
+- atom: grp.solvable.eg-derived-subgroup-of-q8
+  capability: apply
+  reason: The quoted quaternion example gives $Q_8' = \lbrace \pm 1 \rbrace$ and its Klein four-group abelianisation.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The failure of $\pm i, \pm j, \pm k$ to commute with one of $i, j$ comes from the multiplication rules of $Q_8$.
 annotations:
   technique_note:
   - None from the registry. The derived subgroups are read off from the worked examples, and the centres

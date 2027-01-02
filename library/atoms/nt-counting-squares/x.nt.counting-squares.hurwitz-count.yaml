@@ -1,0 +1,26 @@
+id: x.nt.counting-squares.hurwitz-count
+kind: problem
+cluster: nt-counting-squares
+status: draft
+title: How many Hurwitz quaternions have a given norm
+gist: Doubling turns the count into one of sums of four squares.
+body: |-
+  Let $\mathcal H$ be the ring of all quaternions whose four coordinates are all integers or all halves of odd integers. Let $n\ge1$, and let $u$ be the largest odd divisor of $n$.
+
+  (a) Show that $\mathcal H$ has exactly $24\,\sigma(u)$ elements $q$ with $N(q)=n$, where $\sigma(u)$ is the sum of the divisors of $u$.
+
+  (b) Two elements $\delta,\delta'\in\mathcal H$ are called left associated if $\delta'=\varepsilon\delta$ with $N(\varepsilon)=1$ and $\varepsilon\in\mathcal H$. How many classes of left associated elements have the norm $p$, if $p$ is an odd prime?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.squares.four-squares.proof-by-hurwitz-quaternions
+  capability: read
+  reason: It introduces these quaternions.
+exercises:
+- atom: nt.modforms.four-squares
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

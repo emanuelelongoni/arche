@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The set $H$ is assumed to be a subgroup of $\mathbb{Z}^n$, so the notion of subgroup is part of the question.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The requested unique expression of every element as an integer combination of $v_1,\dots,v_k$ is the basis description of a finite-rank free abelian group.

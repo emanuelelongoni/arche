@@ -18,3 +18,28 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Parts (a) and (b) concern elements and subgroups of $GL_2(\mathbb{F}_p)$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: Part (a) asks when an element is conjugate to a diagonal matrix, so diagonal matrices must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question singles out elements of order $q$ and subgroups of order $q$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part (a) concerns matrices that are conjugate inside $GL_2(\mathbb{F}_p)$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (b) asks for conjugacy classes of subgroups of order $q$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) studies groups with normal factor $C_p\times C_p$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The groups in (c) and (d) are semidirect products $(C_p\times C_p)\rtimes C_q$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (c) asks for the number of such groups up to isomorphism.

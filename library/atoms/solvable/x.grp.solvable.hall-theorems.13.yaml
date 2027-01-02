@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.p-complement
+  capability: read
+  reason: Hall's converse as stated in the question speaks of a $p$-complement for every prime $p$, so that notion is needed.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The question asks to deduce that every group of order $p^aq^b$ is solvable, so the meaning of solvable must be known.

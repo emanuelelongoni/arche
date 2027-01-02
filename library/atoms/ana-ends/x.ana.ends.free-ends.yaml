@@ -1,0 +1,28 @@
+id: x.ana.ends.free-ends
+kind: problem
+cluster: ana-ends
+status: draft
+title: A rope that nobody holds
+gist: Find which loads leave a rope with two free ends at rest.
+body: |-
+  Let $f:[0,1]\to\mathbb R$ be continuous. Consider $-u''=f$ with $u'(0)=u'(1)=0$.
+
+  (a) For which $f$ is there a solution, and how many are there?
+
+  (b) Let $f(x)=1$ for $x\le\frac12$ and suppose that $f$ is continued continuously to $[0,1]$ such that there is a solution. What is $\int_{1/2}^1f\,dx$?
+
+  (c) A rope is stretched between two rings, and each ring slides without friction on a rail across the rope. Say in words what (a) means for it, if $f$ is a sideways force on the rope.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ends.alternative
+  capability: read
+  reason: Know the case in which a shape stands by itself.
+exercises:
+- atom: ana.ends.alternative
+  capability: apply
+cue: hinted
+difficulty:
+- notation

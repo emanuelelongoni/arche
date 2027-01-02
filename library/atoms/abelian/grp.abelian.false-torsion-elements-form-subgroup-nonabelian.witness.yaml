@@ -13,3 +13,10 @@ source:
 refutes: grp.abelian.false-torsion-elements-form-subgroup-nonabelian
 references:
 - grp.zoo.infinite-dihedral
+requires:
+- atom: grp.zoo.infinite-dihedral
+  capability: read
+  reason: The witness takes the maps $s(x)=-x$ and $t(x)=1-x$ as generators of the infinite dihedral group, so its definition is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness computes that $s$ and $t$ have order $2$ while their composite has infinite order, so the definition of order of an element is needed.

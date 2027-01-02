@@ -22,17 +22,13 @@ source:
   last: 352
 cited_uses:
 - atom: grp.cosets.quotient-group
-  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]], [[grp.products.direct-product]],
-    [[grp.cosets.quotient-group]].'
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]], [[grp.products.direct-product]], [[grp.cosets.quotient-group]].'
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]], [[grp.products.direct-product]],
-    [[grp.cosets.quotient-group]].'
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]], [[grp.products.direct-product]], [[grp.cosets.quotient-group]].'
 - atom: grp.homs.kernel-normal
-  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]], [[grp.products.direct-product]],
-    [[grp.cosets.quotient-group]].'
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]], [[grp.products.direct-product]], [[grp.cosets.quotient-group]].'
 - atom: grp.products.direct-product
-  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]], [[grp.products.direct-product]],
-    [[grp.cosets.quotient-group]].'
+  citation: '[[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]], [[grp.products.direct-product]], [[grp.cosets.quotient-group]].'
 proves: grp.homs.quotient-of-product
 scope_review: reconciled
 references:
@@ -54,11 +50,17 @@ requires:
   reason: Check multiplicativity of the pair of projections by doing each operation coordinatewise.
 - atom: grp.homs.canonical-projection
   capability: apply
-  reason: Read each coordinate's identity condition as membership in the corresponding normal subgroup and
-    choose a representative of every coordinate coset.
+  reason: Read each coordinate's identity condition as membership in the corresponding normal subgroup and choose
+    a representative of every coordinate coset.
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: Infer that the coordinatewise product subgroup is normal because it is a kernel.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Use the surjection and its computed kernel to obtain the specified map on quotient cosets.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/ProductsAndExactSequences.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.ProductsAndExactSequences.quotient_of_product_by_surjection
+  scope: The same claim as for the proof on cosets. As in the prose, the map from the product of the groups to the
+    product of the quotients is a surjective homomorphism, its kernel is the product subgroup, which is therefore
+    normal, and the first isomorphism theorem, taken from Mathlib, gives the isomorphism with the stated rule.

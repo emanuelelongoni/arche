@@ -2,13 +2,12 @@ id: grp.nilpotent.frattini-of-nilpotent.proof-split-over-the-sylow-subgroups
 kind: proof
 cluster: nilpotent
 status: draft
-body: By [[grp.nilpotent.direct-product-of-sylows]], $G$ is the direct product of its Sylow subgroups
-  $P_p$. Apply [[grp.nilpotent.frattini-of-product]] inductively to get $\Phi(G)=\prod_p\Phi(P_p)$. The
-  product of the quotient maps on the factors is onto with that kernel, so $G/\Phi(G)\cong\prod_p P_p/\Phi(P_p)$.
-  Each factor is elementary abelian by [[grp.pgroups.frattini-of-p-group]]. The Frattini subgroup is trivial
-  precisely when all the $P_p$ are elementary abelian. That is equivalent to $G$ being abelian and each
-  Sylow subgroup having exponent dividing $p$, which is the squarefree exponent condition. The empty product
-  covers the trivial group.
+body: By [[grp.nilpotent.direct-product-of-sylows]], $G$ is the direct product of its Sylow subgroups $P_p$. Apply
+  [[grp.nilpotent.frattini-of-product]] inductively to get $\Phi(G)=\prod_p\Phi(P_p)$. The product of the quotient
+  maps on the factors is onto with that kernel, so $G/\Phi(G)\cong\prod_p P_p/\Phi(P_p)$. Each factor is elementary
+  abelian by [[grp.pgroups.frattini-of-p-group]]. The Frattini subgroup is trivial precisely when all the $P_p$
+  are elementary abelian. That is equivalent to $G$ being abelian and each Sylow subgroup having exponent dividing
+  $p$, which is the squarefree exponent condition. The empty product covers the trivial group.
 source:
   path: migration/source/blueprint/grp.nilpotent.yaml
 references:
@@ -31,3 +30,11 @@ requires:
 - atom: grp.pgroups.frattini-of-p-group
   capability: apply
   reason: The quotient of a finite p-group by its Frattini subgroup is elementary abelian.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FrattiniOfFiniteGroups.lean
+  declaration: Arche.Lessons.Nilpotent.FrattiniOfFiniteGroups.splitOverTheSylowSubgroups
+  scope: 'For a finite nilpotent group with Sylow subgroups P_i, one for each prime dividing the order: the multiplication
+    isomorphism carries the product of the Φ(P_i) onto Φ(G), G/Φ(G) is isomorphic to the product of the groups P_i/Φ(P_i),
+    each abelian with p_i-th powers trivial, and Φ(G) = 1 exactly if G is abelian of squarefree exponent. The route
+    is that of the prose, except that the Frattini subgroup of a direct product is computed for all factors at once,
+    from the theorem on Frattini subgroups of normal subgroups, and not by induction from two factors.'

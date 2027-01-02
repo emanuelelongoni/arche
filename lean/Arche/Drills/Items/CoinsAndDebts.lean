@@ -243,7 +243,9 @@ theorem sums_fail : ∃ σ, ¬ ∃ s, ValueAlong sums σ s := by
     ((hasValue_iff fun n _ => abs_nonneg _).2 h1)
 
 /-- `one-total-or-not`: for the first and the third table every order gives one and the same value,
-for the second and the fourth this is false. The reasons of the explanation and the notes follow. -/
+for the second and the fourth this is false. The reasons of the explanation and the notes follow, but for
+one: the order that the explanation builds for the last table is not used. That there is an order without
+a value follows here from the sizes in the first row, by a theorem on rearrangements. -/
 theorem one_total_or_not :
     OneTotal halves ∧ ¬ OneTotal signs ∧ OneTotal squares ∧ ¬ OneTotal sums ∧
     -- first table: the row j is worth 1/2^j, and all rows, all columns and every order give 1
@@ -417,7 +419,8 @@ def LimitInside (a : ℕ → ℕ → ℝ) : Prop :=
   ∃ (r l : ℕ → ℝ) (t : ℝ), (∀ n ≥ 1, ValueIs (a n) (r n)) ∧
     (∀ k ≥ 1, Tendsto (fun n => a n k) atTop (𝓝 (l k))) ∧ ValueIs l t ∧ Tendsto r atTop (𝓝 t)
 
-/-- A ceiling with a finite sum over all rows. -/
+/-- A ceiling for all rows: the numbers `M k` have a finite sum over `k`, and bound the
+absolute values of the entries of every row. -/
 def CeilingOver (a : ℕ → ℕ → ℝ) (M : ℕ → ℝ) : Prop :=
   HasValue M ∧ ∀ n ≥ 1, ∀ k ≥ 1, |a n k| ≤ M k
 
@@ -457,7 +460,7 @@ theorem limit_inside :
     -- the ceilings 2/2^k and 1/3^k
     CeilingOver (fun n k => (1 + 1 / (n : ℝ)) * (1 / 2 ^ k)) (fun k => 2 / 2 ^ k) ∧
     CeilingOver (fun n k => (n : ℝ) / (n + k) * (1 / 3 ^ k)) (fun k => 1 / 3 ^ k) ∧
-    -- such a ceiling is enough
+    -- such a ceiling is enough if every term has a limit
     (∀ (a : ℕ → ℕ → ℝ) (M l : ℕ → ℝ), CeilingOver a M →
       (∀ k ≥ 1, Tendsto (fun n => a n k) atTop (𝓝 (l k))) → LimitInside a) := by
   have enough : ∀ (a : ℕ → ℕ → ℝ) (M l : ℕ → ℝ), CeilingOver a M →

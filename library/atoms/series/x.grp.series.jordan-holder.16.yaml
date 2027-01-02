@@ -14,3 +14,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: The subgroups $M_1,\dots,M_k$ are distinct maximal normal subgroups of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The assertion compares the quotients $G/D$ and $G/M_{j_1},\dots,G/M_{j_r}$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The claimed group is the direct product $G/M_{j_1}\times\cdots\times G/M_{j_r}$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim is that $G/D$ is isomorphic to that direct product.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: recognise
+  reason: Since each $M_i$ is a normal subgroup of $G$, this theorem makes their intersection $D$ a normal subgroup of $G$, so that the quotient $G/D$ is defined.

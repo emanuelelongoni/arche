@@ -1,0 +1,26 @@
+id: ana.orbit-means.bounded-sums
+kind: statement
+cluster: ana-orbit-means
+status: draft
+title: When the sums stay bounded
+gist: Let a linear map of a Hilbert space keep lengths. The sums of the images of a vector stay bounded exactly
+  if the vector is the difference of some vector and its image.
+body: |-
+  Let $H$ be a Hilbert space and $U:H\to H$ linear with $\|Uz\|=\|z\|$ for all $z$. For $x\in H$ let $s_n=x+Ux+\cdots+U^{n-1}x$ for $n\ge1$. The following are equivalent.
+
+  (a) There is a number $B$ with $\|s_n\|\le B$ for all $n$.
+
+  (b) There is $y\in H$ with $x=y-Uy$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.hilbert
+  capability: read
+  reason: It defines the spaces, and their completeness is used.
+relations:
+- relation: illuminates
+  target: ana.measure.mean-ergodic
+  reason: There the averages of a limit of differences tend to zero. Here the differences themselves are recognised
+    by their sums.

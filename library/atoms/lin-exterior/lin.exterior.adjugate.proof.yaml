@@ -11,23 +11,33 @@ body: |-
 
   *The argument*
 
-  *Step 1.* We have $\det A=\sum_ja_{kj}\operatorname{adj}(A)_{jk}$ for each $k$. The determinant is linear in row $k$. So it is $\sum_ja_{kj}\det A_{kj}$, where $A_{kj}$ arises from $A$ when row $k$ is replaced by the unit row with $1$ at place $j$. Move this row to the top and column $j$ to the left. This takes $(k-1)+(j-1)$ exchanges of neighbours. The matrix is then block triangular with the blocks $(1)$ and $A$ without row $k$ and column $j$. By [[lin.exterior.block-triangular]] $\det A_{kj}=\operatorname{adj}(A)_{jk}$.
+  *Step 1.* We have $\det A=\sum_ja_{kj}\operatorname{adj}(A)_{jk}$ for each $k$. The determinant is linear in each column, by [[lin.exterior.characterised]], and does not change when the matrix is transposed, by [[lin.exterior.determinant]]. So it is also linear in row $k$, it is $0$ if two rows are equal, and it changes its sign if two rows are exchanged. By linearity it is $\sum_ja_{kj}\det A_{kj}$, where $A_{kj}$ arises from $A$ when row $k$ is replaced by the unit row with $1$ at place $j$. Move this row to the top and column $j$ to the left. This takes $(k-1)+(j-1)$ exchanges of neighbours. The matrix is then block triangular with the blocks $(1)$ and $A$ without row $k$ and column $j$. By [[lin.exterior.block-triangular]] $\det A_{kj}=\operatorname{adj}(A)_{jk}$.
 
   *Step 2.* We have $A\operatorname{adj}(A)=(\det A)I$. The entry in row $i$ and column $k$ is $\sum_ja_{ij}\operatorname{adj}(A)_{jk}$. For $i=k$ this is $\det A$ by the first step. For $i\ne k$ it is the expansion along row $k$ of the matrix that arises from $A$ when row $k$ is replaced by row $i$. This matrix has two equal rows, so its determinant is $0$.
 
-  *Step 3.* We have $\operatorname{adj}(A)A=(\det A)I$, and entry $i$ of $\operatorname{adj}(A)b$ is the determinant of $A$ with column $i$ replaced by $b$. For the first claim apply the second step to $A^{\mathsf T}$, whose adjugate is the transpose of $\operatorname{adj}(A)$. For the second, row $i$ of $\operatorname{adj}(A)$ does not depend on column $i$ of $A$. So entry $i$ of $\operatorname{adj}(A)b$ is entry $(i,i)$ of $\operatorname{adj}(A')A'$ for the changed matrix $A'$. $\blacksquare$
+  *Step 3.* We have $\operatorname{adj}(A)A=(\det A)I$, and entry $i$ of $\operatorname{adj}(A)b$ is the determinant of $A$ with column $i$ replaced by $b$. For the first claim apply the second step to $A^{\mathsf T}$. Its adjugate is the transpose of $\operatorname{adj}(A)$, because the smaller determinants do not change under transposing. So $A^{\mathsf T}\operatorname{adj}(A)^{\mathsf T}=(\det A)I$. Transpose this equation, using that $R$ is commutative. For the second, row $i$ of $\operatorname{adj}(A)$ does not depend on column $i$ of $A$. So entry $i$ of $\operatorname{adj}(A)b$ is entry $(i,i)$ of $\operatorname{adj}(A')A'$ for the changed matrix $A'$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/a-linear-algebra.md
   original: true
 references: []
 proves: lin.exterior.adjugate
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: For $i\ne k$ the sum $\sum_ja_{ij}\operatorname{adj}(A)_{jk}$ is an entry of the product. It is also
+    the expansion of the determinant of a matrix with two equal rows, so it is 0.
+  distance: 3
+  span:
+  - s2
 requires:
 - atom: lin.exterior.block-triangular
   capability: apply
   reason: Evaluate a determinant with a unit row.
 - atom: lin.exterior.characterised
   capability: apply
-  reason: Use linearity in one row.
+  reason: Use linearity in one column.
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: Pass from columns to rows by transposing.
 parts:
 - id: idea
   title: The idea
@@ -53,6 +63,7 @@ hypotheses:
   used_in:
   - s1
   - s2
+  - s3
 lean:
   path: lean/Arche/Lessons/Exterior/Adjugate.lean
   declaration: Arche.Lessons.Exterior.Adjugate.identities

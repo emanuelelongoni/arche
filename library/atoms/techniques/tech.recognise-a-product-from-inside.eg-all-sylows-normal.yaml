@@ -23,3 +23,25 @@ references:
 - grp.nilpotent.p-groups-nilpotent
 - grp.products.false-pairwise-trivial-suffices
 - grp.products.internal-product-of-many
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis gives the Sylow $p_i$-subgroups $P_i$ whose orders make $|G|=|P_1|\cdots|P_m|$.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Each partial product $M_k=P_1P_2\cdots P_k$ is a product of normal subgroups and so is normal.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula gives that $|AB|$ divides $|A||B|$ and then that the order of $M_k$ is the product of the orders of $M_{k-1}$ and $P_k$ when the intersection is trivial.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: Since the order of $M_{k-1}$ is built from primes other than $p_k$, it is coprime to $|P_k|$, so $M_{k-1}$ and $P_k$ meet only in the identity.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Once $M_m=G$ and each $P_k$ meets the product of all earlier factors trivially, this theorem recognises $G$ as the internal direct product of the $P_i$.
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: Each $P_i$ is a finite group of prime-power order and therefore nilpotent.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: The last step uses that a finite direct product of nilpotent groups is nilpotent.

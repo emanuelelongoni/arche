@@ -1,0 +1,54 @@
+id: x.nt.irrational.no-prime.solution
+kind: solution
+cluster: nt-irrational
+status: draft
+title: Coprime is enough
+gist: All terms but one are divisible by m, and the remaining one is coprime to m.
+body: |-
+  *The answer*
+
+  All steps stay true. One can take $m=t\cdot n!\,|a_0|+1$ for $t=1,2,3,\ldots$
+
+  *The argument*
+
+  Let $F=f+f'+f''+\cdots$ and $J=-\sum_{k=0}^na_kF(k)$.
+
+  *Step 1.* All numbers $f^{(j)}(k)$ with $j\ge0$ and $0\le k\le n$ are integers that $m$ divides, except for $f^{(m-1)}(0)=\bigl((-1)^nn!\bigr)^m$. In powers of $x-k$ the polynomial $(m-1)!\,f$ has integer coefficients and begins with the exponent $m$ for $k\ge1$ and with $m-1$ for $k=0$. So $f^{(j)}(k)$ is an integer multiple of $\frac{j!}{(m-1)!}$, and for $j\ge m$ this is a multiple of $m$. For $j=m-1$ and $k=0$ one gets the coefficient of $x^{m-1}$.
+
+  *Step 2.* The integer $J$ is not $0$. By the first step $J\equiv-a_0\bigl((-1)^nn!\bigr)^m\pmod m$. This number has no common divisor with $m$ greater than $1$, and $m>1$. So $m$ does not divide it. The estimate $|J|<1$ for large $m$ is the third step of [[nt.transc.e.proof]], in which it does not matter whether $p$ is a prime.
+
+  *Step 3.* The numbers $m=t\cdot n!\,|a_0|+1$ with $t\ge1$ are possible. A common divisor of $m$ and $n!\,a_0$ divides $1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.irrational.no-prime
+requires:
+- atom: nt.transc.e.proof
+  capability: apply
+  reason: The integral and its estimate are the same.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: All numbers $f^{(j)}(k)$ with $j\ge0$ and $0\le k\le n$ are integers that $m$ divides, except for $f^{(m-1)}(0)=\bigl((-1)^nn!\bigr)^m$.
+  title: The derivatives
+- id: s2
+  output: The integer $J$ is not $0$.
+  title: The integer is not zero
+  after:
+  - s1
+- id: s3
+  output: The numbers $m=t\cdot n!\,|a_0|+1$ with $t\ge1$ are possible.
+  title: Infinitely many choices
+lean:
+  path: lean/Arche/Lessons/Next/N5Irrational/NoPrime.lean
+  declaration: Arche.Lessons.Next.N5Irrational.NoPrime.no_prime
+  scope: 'For n ≥ 1 and integers with a₀ ≠ 0: the derivatives of step 1 for every m > 1; for m > 1 coprime to n!a₀
+    the integer J with its remainder modulo m, not divisible by m and not 0; |J| < 1 for all large m if the relation
+    holds; the choices m = t·n!|a₀| + 1, which increase with t; and the conclusion that the relation is impossible.
+    The proof reads the derivatives from the powers of x − k as in the prose. The estimate of J with the integral,
+    which the prose cites from nt.transc.e.proof, is proved here for all m.'

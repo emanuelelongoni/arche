@@ -17,7 +17,7 @@ body: |-
 
   The extreme cases: if $G$ is elementary abelian then $\Phi$ is trivial, $K$ is trivial and $\rho$ is the isomorphism of [[grp.pgroups.elementary-abelian-automorphisms]]; if $G$ is trivial, every group in sight is trivial; if $G$ is cyclic of order $p^n$ with $n \ge 1$ then $d = 1$ and the bound $p^{n-1}$ is attained (Exercise 8). The kernel $K$ is trivial only when $\Phi$ is ([[grp.pgroups.central-shear-automorphisms]]), and the image of $\rho$ can be far smaller than $GL_d(\mathbb{F}_p)$ ([[grp.pgroups.false-aut-maps-onto-gl]]).
 
-  This theorem, with the next two, is the theorem [[grp.nilpotent.action-on-frattini-quotient]] of the cluster on nilpotent groups, stated there in three parts. It is restated here because this cluster's plan gives it these ids, and because Proof B below is not in that lesson.
+  This theorem, with the next two, is the theorem [[grp.nilpotent.action-on-frattini-quotient]] of the cluster on nilpotent groups, stated there in three parts. It is restated here because this cluster's plan gives it these ids, and because the central-layer proof below is not in that lesson.
 source:
   path: lessons/groups/pgroups/14-automorphisms.md
   first: 157
@@ -27,6 +27,25 @@ references:
 - grp.pgroups.central-shear-automorphisms
 - grp.pgroups.elementary-abelian-automorphisms
 - grp.pgroups.false-aut-maps-onto-gl
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The theorem compares $\operatorname{Aut}(G)$ with $\operatorname{Aut}(V)$ through the homomorphism $\rho$.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: state
+  reason: It describes $\Phi(G)$ and says that $V = G/\Phi(G)$ is elementary abelian, so that automorphisms of $V$ are linear maps.
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The bound $p^{d(n-d)}$ on the kernel uses the rank $d = d(G)$, not the size of an arbitrary generating set.
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  capability: read
+  reason: It gives the identification of $\operatorname{Aut}(V)$ with $GL_d(\mathbb{F}_p)$ used in parts 1 and 3.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Part 2 says that the kernel of $\rho$ contains the group $\operatorname{Inn}(G)$ of inner automorphisms.
+- atom: grp.actions.action
+  capability: read
+  reason: The theorem states that $\operatorname{Aut}(G)$ acts on $V$ by linear maps.
 relations:
 - relation: uses
   target: grp.pgroups.burnside-basis
@@ -35,8 +54,8 @@ relations:
 - relation: equivalent-to
   target: grp.nilpotent.action-on-frattini-quotient
   reason: Part 2 here is part 1 there, the theorem on the order of Aut(G) here is part 3 there, and the
-    theorem on automorphisms of order prime to p here is part 2 there; Proof A here is the argument of
-    Proof A there.
+    theorem on automorphisms of order prime to p here is part 2 there; the free-action proof here is the argument of
+    the lifted-basis proof there.
 - relation: uses
   target: grp.pgroups.burnside-basis
   reason: Every tuple of lifts of a basis of G/Phi(G) generates G, which is what makes the action of the

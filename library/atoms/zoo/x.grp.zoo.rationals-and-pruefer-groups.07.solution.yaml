@@ -17,10 +17,25 @@ techniques: []
 references:
 - grp.zoo.pruefer-group-subgroups
 - grp.zoo.q-ascending-union
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The proof uses that $\langle1/d_k\rangle$ contains the integer multiples $(d_{k+1}/d_k)\cdot1/d_{k+1}$ and $a(d_k/b)\cdot1/d_k$.
+- atom: nt.primes.infinite
+  capability: apply
+  reason: The alternative sequence $d_k=(p_1p_2\cdots p_k)^k$ requires an infinite list $p_1<p_2<\cdots$ of primes.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Unique factorisation lets $n$ divide $(p_1\cdots p_k)^k$ once $k$ is at least its largest prime exponent and $p_k$ is at least its largest prime factor.
 annotations:
   technique_note:
   - None from the registry. The solution checks the definition of a generated subgroup three times.
   related_uses:
-  - '[[grp.zoo.q-ascending-union]] is the case $d_k = k!$; with $d_k = p^k$ the same argument, without
-    the hypothesis that every integer divides some $d_k$, gives the chain with union $\mathbb{Z}[1/p]$
-    behind [[grp.zoo.pruefer-group-subgroups]].'
+  - '[[grp.zoo.q-ascending-union]] is the case $d_k = k!$; with $d_k = p^k$ the same argument, without the hypothesis
+    that every integer divides some $d_k$, gives the chain with union $\mathbb{Z}[1/p]$ behind [[grp.zoo.pruefer-group-subgroups]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B28.lean
+  declaration: Arche.Lessons.Sol.L8.B28.ascending_chain
+  scope: Strict chain of cyclic subgroups with union Q for every such sequence (indexed from 0), the sequence of
+    powers of products of primes with all its properties and differing from the factorials, and lcm(1..k) with its
+    two divisibility properties, the repeat at 5 and 6, and the sequence left after deleting repetitions.

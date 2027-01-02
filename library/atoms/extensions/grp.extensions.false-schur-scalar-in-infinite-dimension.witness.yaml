@@ -13,3 +13,16 @@ source:
 refutes: grp.extensions.false-schur-scalar-in-infinite-dimension
 references:
 - grp.extensions.irreducibles-of-abelian-groups
+requires:
+- atom: grp.foundations.eg-number-systems
+  capability: read
+  reason: The field of complex numbers used for the coefficients and scalars is introduced among the number systems.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The action by multiplication must be recognized as a linear representation, and irreducibility is tested through invariant subspaces as defined there.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: The field of rational functions is regarded as a vector space over the complex numbers, which uses the field-extension-as-vector-space description given there.
+- atom: ring.fractions.polynomials
+  capability: read
+  reason: The witness forms the field $k(t)$ of rational functions over an arbitrary field and then takes its non-zero elements.

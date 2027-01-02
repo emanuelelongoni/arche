@@ -21,6 +21,28 @@ techniques: []
 references:
 - grp.linear.conjugacy-classes-of-gl2
 - grp.linear.order-of-gl
+requires:
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: The solution reads the trace as the sum of the diagonal entries and uses that taking negatives changes the trace to its negative.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: The computation that a trace-zero matrix has determinant $-a^2-bc$, and that it is singular exactly when this vanishes, uses the two-by-two determinant formula.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The solution counts the invertible matrices in $GL_2$, using that invertibility is the non-vanishing of the determinant.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The total $48$ and hence the remaining $48-18=30$ matrices come from the order of the general linear group.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The enumeration of the $27$ trace-zero matrices by the entries $a$, $b$ and $c$ uses arithmetic in the three-element prime field.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Counting the $27$ trace-zero matrices by independent choices of entries uses the product rule for finite counts.
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: The count $3+3-1=5$ for the solutions of $bc=0$ uses inclusion and exclusion for the two overlapping cases.
 annotations:
   technique_note:
   - None from the registry. The solution counts the singular matrices of trace $0$ by splitting into cases

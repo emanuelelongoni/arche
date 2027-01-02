@@ -15,3 +15,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part (a) concerns $D_6$ of order $12$, so the dihedral group $D_n$ and its rotation and reflection generators must be known.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) specifies that $a$ has order $6$ and uses the orders of generators in the dicyclic group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both parts ask for the proper non-trivial normal subgroups.
+- atom: grp.products.complement
+  capability: read
+  reason: For each normal subgroup the question asks for all its complements.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The complements are to be sorted into conjugacy classes of subgroups.

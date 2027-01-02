@@ -11,7 +11,7 @@ open Arche.Developments.OpenPlaces.Claim1
 
 /-!
 Certificate for the claim `m6` of `dev.alg.laws.unique-reading.open-places`, stated in the problem "A
-calculator that knows the derivative".
+calculator with pairs".
 
 The keys are `+`, `·` and every real number as a symbol without places. A term in one variable is a
 term over a set with one element.

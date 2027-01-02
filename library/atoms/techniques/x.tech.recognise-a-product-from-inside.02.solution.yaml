@@ -33,6 +33,22 @@ references:
 - grp.products.sn-indecomposable
 - tech.distinguish-by-an-invariant
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The argument tests a subgroup of order $2$ for normality by requiring $g x g^{-1} \in \lbrace e, x \rbrace$ for every $g$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: It concludes that $x$ is central from $g x g^{-1} = x$ for every $g$, and later uses that $S_4$ has trivial centre.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The calculations take place in $S_4$ and use permutations such as $\sigma$ and $\tau = (j\,k)$ acting on points.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The recognition theorem says that the factor $\theta(\lbrace e \rbrace \times C_2)$ would have to be a normal subgroup of order $2$ of $S_4$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism carries a subgroup onto a subgroup of the same order and preserves normality, so the image under $\theta$ would give the excluded normal subgroup.
 annotations:
   technique_note:
   - 'For (a), [[tech.recognise-a-product-from-inside]] only frames the question: it supplies the complement

@@ -16,3 +16,28 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: top.dyadic.floor
+  capability: read
+  reason: It fixes $m = \lfloor n/p \rfloor$ in part (a).
+- atom: grp.permutations.cycle
+  capability: read
+  reason: It fixes what a $p$-cycle in $S_n$ is and what it means for cycles to be disjoint.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: It fixes what it means for $m$ disjoint $p$-cycles to generate a subgroup.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: It fixes the Sylow $p$-subgroups of $S_n$ occurring in both parts.
+- atom: grp.products.direct-product
+  capability: read
+  reason: It fixes the direct product of $m$ cyclic groups of order $p$ named in part (a).
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It fixes what a cyclic group of order $p$ is.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: It fixes the claim that the generated subgroup is isomorphic to that direct product.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: It fixes what it means for a Sylow $p$-subgroup of $S_n$ to be abelian in part (b).

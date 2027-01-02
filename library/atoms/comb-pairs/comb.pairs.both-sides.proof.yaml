@@ -1,0 +1,58 @@
+id: comb.pairs.both-sides.proof
+kind: proof
+cluster: comb-pairs
+status: draft
+title: Decide for each piece of the overlay
+gist: Lay the two matchings over each other, and take in each piece the one that covers everything wanted there.
+body: |-
+  *The argument*
+
+  Let $F$ be a matching in $E$ that covers $A_0$ and $G$ one that covers $B_0$. Remove from $F$ all pairs whose element in $A$ is not in $A_0$, and from $G$ all pairs whose element in $B$ is not in $B_0$.
+
+  *Step 1.* The elements of $A\cup B$, joined by the pairs in $F\cup G$, fall into pieces, where two elements belong to the same piece if one can get from one to the other by finitely many pairs. Each element is an end of at most one pair in $F$ and at most one in $G$.
+
+  *Step 2.* In each piece $K$ the pairs of $F$ or the pairs of $G$ cover all elements of $A_0\cup B_0$ that lie in $K$. If $G$ covers all elements of $A_0$ in $K$, then $G$ is good enough. Otherwise some $a\in A_0\cap K$ is not covered by $G$. Go from $a$ to any $b\in K\cap B$ on a shortest way. The first pair is in $F$, since $a$ is in no pair of $G$. On a shortest way two pairs that follow each other are different and have a common element, so they do not belong to the same matching, and $F$ and $G$ alternate. The way goes from $A$ to $B$ by the first pair, back by the second, and so on. So it always goes from $A$ to $B$ by pairs in $F$, and the last pair is in $F$. So $F$ covers all elements of $B$ in $K$. It also covers all elements of $A_0$.
+
+  *Step 3.* Take in each piece the pairs of $G$ if $G$ covers all elements of $A_0$ in it, and the pairs of $F$ otherwise. Together these pairs form a matching in $E$, because pairs in different pieces have no common element. It covers $A_0\cup B_0$ by the second step.
+
+  *Step 4.* The last claim holds. Let $E$ consist of the pairs $(a,f(a))$ and $(g(b),b)$. The first ones form a matching that covers $A$, the second ones a matching that covers $B$. So some matching in $E$ covers $A\cup B$, and this is a bijection. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.pairs.both-sides
+requires:
+- atom: comb.matchings.matching
+  capability: compare
+  reason: Here a matching consists of pairs with one element on each side, and it may be infinite.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The elements of $A\cup B$, joined by the pairs in $F\cup G$, fall into pieces, where two elements belong
+    to the same piece if one can get from one to the other by finitely many pairs.
+  title: Pieces
+- id: s2
+  output: In each piece $K$ the pairs of $F$ or the pairs of $G$ cover all elements of $A_0\cup B_0$ that lie in
+    $K$.
+  title: One of the two is good enough
+  after:
+  - s1
+- id: s3
+  output: Take in each piece the pairs of $G$ if $G$ covers all elements of $A_0$ in it, and the pairs of $F$ otherwise.
+  title: Put together
+  after:
+  - s2
+- id: s4
+  output: The last claim holds.
+  title: Two injective maps
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Infinite.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Infinite.bothSides
+  scope: Both claims for any two sets, which are two types here and so disjoint. The pieces are the connected components
+    of the overlay, the alternation is proved along shortest ways by induction on the distance, and each piece takes
+    the pairs of G or those of F, as in the prose. The bijection from two injective maps is derived from the first
+    claim; the theorem of Schroeder and Bernstein in the library is not used.

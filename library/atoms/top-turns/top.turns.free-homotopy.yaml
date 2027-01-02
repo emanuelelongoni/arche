@@ -1,0 +1,26 @@
+id: top.turns.free-homotopy
+kind: statement
+cluster: top-turns
+status: draft
+title: Loops whose beginning may move
+gist: Two loops can be deformed into each other with a moving base point exactly if one is the other, carried along
+  a path, and at one point this means that they are conjugate.
+body: |-
+  Let $\alpha$ be a loop at $a$ and $\beta$ a loop at $b$ in a space $X$. Let $\alpha',\beta':S^1\to X$ be the maps with $\alpha'(e(s))=\alpha(s)$ and $\beta'(e(s))=\beta(s)$. The following are equivalent.
+
+  (i) The maps $\alpha'$ and $\beta'$ are homotopic.
+
+  (ii) There is a path $\gamma$ in $X$ from $a$ to $b$ with $[\beta]=[\overline\gamma\cdot\alpha\cdot\gamma]$ in $\pi_1(X,b)$.
+
+  So for $a=b$ the maps are homotopic if and only if $[\alpha]$ and $[\beta]$ are conjugate in $\pi_1(X,b)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.loops.group
+  capability: read
+  reason: Loops with a fixed base point, and their classes.
+- atom: top.homotopy.equivalence
+  capability: read
+  reason: Homotopies of maps.

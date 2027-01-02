@@ -1,0 +1,27 @@
+id: logic.compact.countable
+kind: statement
+cluster: logic-compact
+status: draft
+title: What never clashes in finite number does not clash
+gist: A list of sentences has a model as soon as every finite part has one, because a proof of a contradiction uses
+  only finitely many of them.
+body: |-
+  Let $L$ be a language with countably many symbols, and let $T$ be a set of sentences of $L$.
+
+  (a) If every finite subset of $T$ has a model, then $T$ has a model that is finite or countable.
+
+  (b) If a sentence $\varphi$ is true in every model of $T$, then it is true in every model of some finite subset of $T$.
+
+  *What it does not say.* If the finite parts of $T$ are true in one structure $M$, with different values for a new constant each time, then $T$ has a model. It need not be $M$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.truth.consistent
+  capability: read
+  reason: Consistent sets of sentences.
+relations:
+- relation: specialises
+  target: logic.models.compactness
+  reason: There the language may have any size.

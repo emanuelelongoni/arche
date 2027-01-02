@@ -11,6 +11,13 @@ source:
   first: 127
   last: 131
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The theorem says that a group of order $p^a m$ with $m < p$ has only one Sylow $p$-subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It also says that this single Sylow subgroup is normal.
 relations:
 - relation: specialises
   target: grp.sylow.forced-means-normal

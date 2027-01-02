@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The task asks for the intersection of all maximal subgroups of each group.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The group $\mathbb{Z}/12$ in (b) is the additive group of residues modulo $12$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Group (c) is the dihedral group $D_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Group (d) is the quaternion group $Q_8$.

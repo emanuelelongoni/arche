@@ -15,3 +15,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It defines the groups $GL_2(\mathbb F_7)$, $GL_2(\mathbb F_4)$, $GL_2(\mathbb F_3)$ and $GL_2(\mathbb F_2)$ in part (a), and the general linear groups in part (b).
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: It defines the groups $SL_2(\mathbb F_7)$ and $SL_3(\mathbb F_2)$ between which subgroups are counted in part (b).
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (a) asks to count homomorphisms from the general linear groups to cyclic groups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The target groups $C_4$ and $C_6$ in part (a) are cyclic groups.

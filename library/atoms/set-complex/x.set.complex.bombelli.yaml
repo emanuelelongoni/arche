@@ -1,0 +1,28 @@
+id: x.set.complex.bombelli
+kind: problem
+cluster: set-complex
+status: draft
+title: A real solution by an imaginary way
+gist: A cubic equation with three real solutions is solved with the cube roots of a number off the line.
+body: |-
+  The equation $x^3=15x+4$ is to be solved.
+
+  (a) Put $x=u+v$ and ask for $uv=5$. Which numbers must $u^3$ and $v^3$ be?
+
+  (b) Show that $(2+i)^3=2+11i$.
+
+  (c) Find all solutions of $x^3=15x+4$. Why are they real, although $u$ and $v$ are not?
+source:
+  path: docs/proposals/levels/designs/quarter-turns.yaml
+  original: true
+references: []
+requires:
+- atom: set.complex.roots
+  capability: read
+  reason: Every number other than $0$ has three cube roots, and quadratic equations can be solved.
+exercises:
+- atom: set.complex.roots
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

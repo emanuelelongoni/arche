@@ -1,0 +1,38 @@
+id: mod.grid.eg-half
+kind: example
+cluster: mod-grid
+status: draft
+title: Two equations that hide a half
+gist: A system with rational solutions and with solutions modulo every prime has no solution in whole numbers, because
+  a quarter of the sum of its equations says that a whole number is one half.
+body: |-
+  Consider the system
+  $$x+2y+3z=1,\qquad3x+2y+z=1$$
+  in whole numbers.
+
+  It has rational solutions, for example $(\frac14,0,\frac14)$. It has solutions modulo every prime number. Modulo $2$ take $(1,0,0)$. Modulo an odd prime $4$ has an inverse $e$, and $(e,0,e)$ is a solution.
+
+  It has no solution in whole numbers. A quarter of the sum of the equations is
+  $$x+y+z=\tfrac12 .$$
+  In [[mod.grid.certificate]] this is $u=(\frac14,\frac14)$, with $uA=(1,1,1)$ and $ub=\frac12$.
+
+  The $2\times2$ minors of the matrix are $-4,-8,-4$ and its entries have no common divisor, so its diagonal form has the entries $1$ and $4$. The points $(p,q)$ for which $x+2y+3z=p$, $3x+2y+z=q$ has a solution in whole numbers are those in which $4$ divides $p+q$. The condition is necessary, because $p+q=4(x+y+z)$. It is sufficient, because the group of these points and the group of all $(p,q)$ with $4\mid p+q$ both have the index $4$ in $\mathbb Z^2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.grid.certificate
+  capability: apply
+  reason: A combination with fractions is the only obstacle.
+relations:
+- relation: contrasts-with
+  target: mod.pid.false-primes
+  reason: The single equation there is hidden here in a system.
+lean:
+  path: lean/Arche/Lessons/Next/N9Grid/EgHalf.lean
+  declaration: Arche.Lessons.Next.N9Grid.EgHalf.half
+  scope: 'Every claim of the example: the rational solution, the solutions modulo 2 and modulo each odd prime, the
+    quarter of the sum, u with uA and ub, no solution in whole numbers (by condition 2 of the certificate), the
+    minors, the entries 1 and 4 of every diagonal form up to sign, and the right sides (p,q) with 4 | p+q. The last
+    claim is proved by the two indices 4, and the index of the reached points is read off from the diagonal form.'

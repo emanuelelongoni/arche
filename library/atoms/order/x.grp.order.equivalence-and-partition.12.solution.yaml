@@ -28,6 +28,22 @@ references:
 - grp.cosets.product-is-subgroup
 - grp.order.equivalence-from-subset
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.order.binary-relation
+  capability: read
+  reason: The proof rewrites membership in composites and converses in terms of ordered pairs, which uses the definition of an arbitrary relation.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The proof uses symmetry and transitivity of equivalence relations, checks reflexivity, symmetry and transitivity for a composite, and compares relations by inclusion.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Parts (b) and (c) work with subgroups $H$ and $K$ and with what the definition requires of $HK$ to be a subgroup.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: In part (b) the computation $y^{-1} z = h^{-1} x^{-1} z$ applies the reversed-product formula for inverses to $y=xh$.
+- atom: grp.order.equivalence-from-subset
+  capability: apply
+  reason: Part (c) applies the theorem on relations defined by a subset to say that $\sim_{HK}$ is an equivalence relation exactly when $HK$ is a subgroup.
 annotations:
   technique_note:
   - '[[tech.turn-coset-equality-into-membership]].'

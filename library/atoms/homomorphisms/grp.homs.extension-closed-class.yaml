@@ -20,10 +20,17 @@ references:
 - grp.homs.eg-extension-closed-classes
 - grp.homs.false-closed-class-without-extensions
 - grp.homs.false-closed-class-without-quotients
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Conditions (ii) and (iii) use quotient groups such as $A/K$ and $G/N$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: read
+  reason: The group $HN$ in the conclusion is a subgroup because $N$ is normal, as in the theorem on a subgroup times a normal subgroup.
 relations:
 - relation: uses
   target: grp.homs.second-isomorphism
-  reason: Proof A presents HN as an extension of N by HN/N, which the second isomorphism theorem identifies
+  reason: The extension proof presents HN as an extension of N by HN/N, which the second isomorphism theorem identifies
     with the quotient H/(H cap N) of H.
 - relation: generalises
   target: grp.solvable.products-of-solvable-groups

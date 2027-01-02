@@ -5,6 +5,8 @@ status: draft
 commission: the reading "why-there-always-basis" of the inquiry "basis" in docs/proposals/levels (issue 1297)
 checks: dev.lin.bases.existence.always-a-basis/checks/
 mathematics: dev.lin.bases.existence.always-a-basis/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -25,6 +27,8 @@ If all sequences together have a basis, could somebody write it down? Guess, and
 Begin with something easy. Somebody gives you finitely many vectors $v_1, \dots, v_n$ that [span a space](/read/dev.lin.spaces.span.what-is-reached), and perhaps there are too many of them. Go through the list from the left. If a vector can already be reached from the ones before it, that is, if it is a combination of them, leave it out. If it is new, keep it. (From no vectors at all one reaches only $0$.)
 
 For example, in the space of all triples of rational numbers take the list $(1, 0, 1)$, $(2, 0, 2)$, $(0, 1, 1)$, $(1, 1, 2)$, $(0, 0, 1)$. The second vector is twice the first. The fourth is the sum of the first and the third. So [the first, the third and the fifth are kept][^kept].
+
+::live lin-bases/keep-new
 
 [^kept]: ![kept]
   Read from the left. Dark: new, and kept. Hollow: reached already, and left out.
@@ -91,7 +95,7 @@ A collection of sets, of any two of which one contains the other, is called a *c
 
 That there is a top is now the content of a principle about sets. It is called *Zorn's lemma*, and we use it without a proof. Let a non-empty collection of sets be given, such that the union of every non-empty chain in the collection belongs to the collection too. Then [the collection has a member that is contained in no larger one][^zorn].
 
-[^zorn]: Zorn's lemma is equivalent to the axiom of choice: from every set of a collection of non-empty sets one can choose a member, all at once. Most mathematicians accept it. One cannot do without it here: Andreas Blass proved in 1984 that the axiom of choice follows, if every vector space has a basis.
+[^zorn]: Zorn's lemma is equivalent to the axiom of choice: from every set of a collection of non-empty sets one can choose a member, all at once. Most mathematicians accept it. One cannot do without it here: [Andreas Blass proved in 1984](https://doi.org/10.1090/conm/031/763890) that the axiom of choice follows, if every vector space has a basis.
 
 :::atom lin.coords.between | There is a basis between an independent and a spanning set
 Let $J \subseteq A \subseteq V$, where $J$ is independent and $A$ spans $V$. Then there is a basis $B$ of $V$ with $J \subseteq B \subseteq A$.

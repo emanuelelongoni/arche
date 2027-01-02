@@ -1,0 +1,42 @@
+# How the two proofs of [H : H ∩ K] ≤ [G : K] hang together. The format is that of web/lib/proofmap.ts.
+alt: >-
+  Two proofs of [H : H ∩ K] ≤ [G : K], drawn as two stems that rise from one ground and meet again before the top. Ground: an element
+  of H lies in K exactly when it lies in H ∩ K. Left stem, one chain: hK = h′K exactly when h⁻¹h′ lies in K. Right stem, an action:
+  H moves the cosets of K, and what leaves K where it is are the elements of H ∩ K. Both arrive at one map, h(H ∩ K) to hK, which is well
+  defined and one to one. It gives the bound.
+caption: 'Both proofs find the same map. On the left the ground is used for $h^{-1}h''$, on the right for an $h$ that leaves $K$ where it is.'
+height: {wide: 690, narrow: 740}
+ground: {wide: 536, narrow: 580}
+rooms:
+  goal:
+    text: '$[H : H \cap K] \le [G : K]$'
+    wide: [50, 50, 38, 78]
+    narrow: [50, 46, 72, 70]
+    tone: goal
+  map:
+    text: '$h(H \cap K) \mapsto hK$<br>is well defined and one to one'
+    wide: [50, 208, 44, 92]
+    narrow: [50, 190, 84, 92]
+    tone: shared
+  chain:
+    text: '$hK = h''K$<br>exactly when<br>$h^{-1}h'' \in K$'
+    wide: [22, 390, 30, 112]
+    narrow: [23, 394, 42, 112]
+  orbit:
+    text: 'The $hK$ form the orbit of $K$,<br>with stabiliser $H \cap K$'
+    wide: [76, 390, 40, 104]
+    narrow: [74, 394, 50, 136]
+  ground:
+    text: 'An element of $H$ lies in $K$<br>exactly when it lies in $H \cap K$'
+    wide: [50, 592, 48, 92]
+    narrow: [50, 640, 84, 96]
+    tone: ground
+struts:
+  - [map, goal, 15]
+  - [chain, map, 14, -20]
+  - [orbit, map, 14, 20]
+  - [ground, chain, 14, -20]
+  - [ground, orbit, 14, 20]
+routes:
+  - {text: one chain, wide: [20, 294], narrow: [13, 296]}
+  - {text: '$H$ moves<br> the cosets', wide: [81, 288], narrow: [87, 284]}

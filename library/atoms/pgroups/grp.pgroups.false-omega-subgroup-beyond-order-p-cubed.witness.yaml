@@ -14,3 +14,16 @@ refutes: grp.pgroups.false-omega-subgroup-beyond-order-p-cubed
 references:
 - grp.pgroups.omega-and-p-th-powers
 - grp.pgroups.omega-of-order-p-cubed
+requires:
+- atom: grp.products.wreath-product
+  capability: read
+  reason: The witness works in the stated wreath product of order $81$, so its construction is needed to see what group the generators $s$ and $t$ generate.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations $s$ and $t$ are written in cycle notation and composed, so the meaning of a cycle is needed.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The calculation reads $s$ and $t$ as order $3$ and $st$ as a $9$-cycle of order $9$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion separates elements with $g^3=e$ from a product of order $9$, so element order is used.

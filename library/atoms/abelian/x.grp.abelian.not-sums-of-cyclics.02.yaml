@@ -16,3 +16,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The question starts with the direct product $G=\mathbb{Z}/12\times\mathbb{Z}/18\times\mathbb{Z}/20$.
+- atom: grp.abelian.indecomposable-group
+  capability: read
+  reason: Part (a) asks for decompositions into indecomposable groups and whether their number can change.
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: read
+  reason: Part (b) asks about decompositions into cyclic groups, which is the notion of a direct sum of cyclic groups.

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-newton-s-method-find" of the inquiry "contraction" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.deriv.newton.what-was-dropped/checks/
 mathematics: dev.ana.deriv.newton.what-was-dropped/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -87,13 +89,15 @@ There is no whole number whose square is $2$. But there are whole numbers whose 
 
 ::drills seven
 
+::live ana-deriv/two-senses
+
 ## Follow the tangent
 
 Was $x^2 = 2$ special? Take any polynomial $f$ and look for a zero. Put $x + h$ in the place of $x$ and expand. There are terms without $h$, terms with $h$ to the first power, and all others contain $h^2$:
 
 $$f(x + h) = f(x) + f'(x)\,h + r\,h^2 .$$
 
-The number that multiplies $h$ is [the derivative $f'(x)$][^expand]. The $r$ is some polynomial in $x$ and $h$. If the coefficients of $f$ are whole numbers, so are those of $r$. Everything on this page comes from this one line.
+The number that multiplies $h$ is [the derivative $f'(x)$][^expand]. The $r$ is some polynomial in $x$ and $h$. If the coefficients of $f$ are whole numbers, so are those of $r$. Everything below comes from this one line.
 
 [^expand]: For $f(x) = x^3$: $(x + h)^3 = x^3 + 3x^2\,h + (3x + h)\,h^2$. For every power, $(x + h)^n = x^n + nx^{n-1}\,h + \cdots$, where the dots all contain $h^2$. Among the real numbers, divide by a small $h$, and you see that $f'(x)$ is the slope.
 
@@ -118,6 +122,8 @@ Let $f(x) = x^3 - 2x + 2$. Start at $0$ and make two steps.
 $f(0) = 2$ and $f'(0) = -2$, so $0$ goes to $1$. And $f(1) = 1$ and $f'(1) = 1$, so $1$ goes to $0$. The walk goes to and fro for ever. There is a zero, near $-1.77$, and the walk never hears of it.
 :::
 
+::live ana-deriv/tangents
+
 ## Near enough
 
 So among the real numbers one must start near enough. How near? Suppose that $f'(z) \ne 0$. Then close to $z$ the slope $f'(x)$ stays away from $0$ and $r$ stays bounded. So there are a distance $\delta > 0$ and a number $K > 0$ such that, whenever $|x - z| \le \delta$,
@@ -136,7 +142,7 @@ $$|x_{k+1} - z| \le K\,|x_k - z|^2 .$$
 
 ::drills tangent
 
-And modulo powers of a prime $p$? Let the coefficients of $f$ be whole numbers, and suppose that $f(c)$ is divisible by $p^n$. Then for whole $h$ the $r$ is a whole number, and it cannot do any harm: if $h$ is divisible by $p^n$, then $r\,h^2$ is divisible by $p^{2n}$. No constant $K$ is needed. But we must divide by $f'(c)$, so let us suppose that $p$ does not divide it.
+And modulo powers of a prime $p$? Let the coefficients of $f$ be whole numbers, let $n \ge 1$, and suppose that $f(c)$ is divisible by $p^n$. Then for whole $h$ the $r$ is a whole number, and it cannot do any harm: if $h$ is divisible by $p^n$, then $r\,h^2$ is divisible by $p^{2n}$. No constant $K$ is needed. But we must divide by $f'(c)$, so let us suppose that $p$ does not divide it.
 
 Let $u$ be a whole number with $u\,f'(c) \equiv 1 \pmod{p^{2n}}$, and take $h = -u\,f(c)$. This is divisible by $p^n$, and
 
@@ -196,6 +202,8 @@ On the line in the middle $|w| = 1$, and squaring $w$ doubles its angle. Such a 
 
 ::drills which
 
+::live ana-deriv/nearer
+
 ## Three proofs from one line
 
 ::proofs one-line
@@ -226,7 +234,7 @@ Since $p$ does not divide $f'(c)$, there is $u$ with $u\,f'(c) \equiv 1 \pmod{p^
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If an equation is too hard, drop the part that is hard, and solve the rest.
-- Then look at what you dropped. It is the error, and if it contains a square and you begin near enough, repeating helps enormously.
+- Then look at what you dropped. It is the error. If it contains a square, the slope at the zero is not $0$ and you begin near enough, then repeating helps enormously.
 - You may choose what *small* means. A calculation can be right in several senses at once.
 - If a formula holds for two things, divide one by the other, and see what disappears.
 :::

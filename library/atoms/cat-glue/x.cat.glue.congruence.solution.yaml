@@ -1,0 +1,51 @@
+id: x.cat.glue.congruence.solution
+kind: solution
+cluster: cat-glue
+status: draft
+title: The way back is missing
+gist: In the natural numbers one can go from 2 to 5 and not back, and in the integers the subtraction gives the
+  way back.
+body: |-
+  *The argument*
+
+  *Step 1.* The set $R$ is the image of $\mathbb N\times\mathbb N$ under $(a,c)\mapsto(2a+c,5a+c)$. Both entries are homomorphisms, so $R$ is a submonoid. The homomorphism $n\mapsto(0,n)$ is a common section, and $a=0$ gives the pairs $(n,n)$.
+
+  *Step 2.* Only $(2,5)$ lies in $R$, with $a=1$ and $c=0$. In a pair of $R$ the second entry is at least the first, so $(5,2)$ is not in $R$. For $(2,8)$ the difference is $3a=6$, so $a=2$ and $c=-2$, which is not allowed. The chain is $2,5,8$, since $(5,8)$ is in $R$ with $a=1$ and $c=3$.
+
+  *Step 3.* The set $S$ consists of all pairs whose difference is divisible by $3$. The difference is $3a$. Conversely, if $n-m=3a$, take $c=m-2a$. This is a congruence. By [[cat.glue.reflexive]] (a) this had to be so, because $\mathbb Z\times\mathbb Z$ and $\mathbb Z$ are groups and $n\mapsto(0,n)$ is a common section.
+
+  *Step 4.* For a congruence $\sim$ the set $T=\{(m,n):m\sim n\}$ is a submonoid of $M\times M$. Take its two projections to $M$. The homomorphism $m\mapsto(m,m)$ is a common section, and the pairs are the elements of $T$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.glue.congruence
+requires:
+- atom: cat.glue.reflexive
+  capability: apply
+  reason: For groups the pairs already form a congruence.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $R$ is the image of $\mathbb N\times\mathbb N$ under $(a,c)\mapsto(2a+c,5a+c)$.
+  title: The submonoid
+- id: s2
+  output: Only $(2,5)$ lies in $R$, with $a=1$ and $c=0$.
+  title: Three pairs
+  after:
+  - s1
+- id: s3
+  output: The set $S$ consists of all pairs whose difference is divisible by $3$.
+  title: The integers
+- id: s4
+  output: For a congruence $\sim$ the set $T=\{(m,n):m\sim n\}$ is a submonoid of $M\times M$.
+  title: Any congruence
+lean:
+  path: lean/Arche/Lessons/Next/N6Glue/Congruence.lean
+  declaration: Arche.Lessons.Next.N6Glue.Congruence.congruence
+  scope: Parts (a) to (d), by the steps of the prose. The chain 2, 5, 8 in (b) is given by the pairs (2,5) and (5,8).
+    In (c) the pairs are those whose difference is divisible by 3, and that they form a congruence is taken from
+    the certified step 2 of cat.glue.reflexive, as the prose does. In (d) the submonoid of related pairs, its two
+    projections and the diagonal section are constructed for any congruence on any monoid.

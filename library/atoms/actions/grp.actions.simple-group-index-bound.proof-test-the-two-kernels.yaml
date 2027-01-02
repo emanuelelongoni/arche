@@ -2,13 +2,24 @@ id: grp.actions.simple-group-index-bound.proof-test-the-two-kernels
 kind: proof
 cluster: actions
 status: draft
-body: The kernel of the coset action is normal in G and contained in the proper subgroup, so simplicity
-  forces it to be trivial. Lagrange gives the divisibility. Composing the embedding with sign gives a
-  homomorphism from G to a group of order two. Its kernel is normal; it cannot be trivial if |G| > 2.
-  Thus the sign homomorphism on G is trivial.
+body: The kernel of the coset action is normal in G and contained in the proper subgroup, so simplicity forces it
+  to be trivial. Lagrange gives the divisibility. Composing the embedding with sign gives a homomorphism from G
+  to a group of order two. Its kernel is normal; it cannot be trivial if |G| > 2. Thus the sign homomorphism on
+  G is trivial.
 source:
   path: migration/source/blueprint/grp.actions.yaml
 references: []
+techniques:
+- atom: tech.act-on-cosets
+  citation: The simple group $G$ acts on the $n$ cosets of a proper subgroup $H$. The kernel is normal and lies
+    in $H$, so it is trivial and $G$ sits inside $S_n$.
+  distance: 1
+  span: whole
+- atom: tech.list-the-possible-kernels
+  citation: A simple group has only two possible kernels. The kernel of the coset action is not $G$, so it is trivial,
+    and the kernel of the sign map is not trivial when $|G|>2$, so it is $G$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.actions.n-factorial
   reason: The core is the kernel of the coset action and lies in the proper subgroup.
@@ -24,3 +35,10 @@ requires:
   reason: Each of the two kernels is a normal subgroup of the simple domain.
 proves: grp.actions.simple-group-index-bound
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/SimpleGroupIndex.lean
+  declaration: Arche.Lessons.Catalogue.Actions.SimpleGroupIndex.testTheTwoKernels
+  scope: 'For a simple group and a subgroup of finite index n > 1: the action on the cosets is injective, and for
+    every numbering of the cosets it is an embedding in the symmetric group on n labels; the group is finite and
+    its order divides n!; if it has more than two elements, every such image consists of even permutations. The
+    two kernels are tested as in the prose.'

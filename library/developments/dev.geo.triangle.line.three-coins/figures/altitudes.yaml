@@ -1,0 +1,31 @@
+# How the two proofs that the altitudes meet hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs that the three altitudes of a triangle meet in one point. The left one adds the corners and tests a scalar product.
+  The right one shrinks the triangle to the triangle of the middles. Both use that the circumcentre is equally far from all corners.
+caption: 'The left proof finds the point by adding, and tests it. The right one carries the altitudes to lines that are known to meet. Both need the circumcentre, a point that has the same distance from all three corners.'
+height: {wide: 600, narrow: 690}
+ground: {wide: 440, narrow: 520}
+rooms:
+  goal:
+    text: 'The three altitudes<br>meet in one point'
+    wide: [50, 50, 40, 84]
+    narrow: [50, 50, 72, 84]
+    tone: goal
+  add:
+    text: '**Add**<br>$h = a + b + c$, and<br>$\langle h - a, b - c\rangle = |b|^2 - |c|^2 = 0$'
+    wide: [24, 240, 42, 120]
+    narrow: [25, 250, 48, 176]
+  shrink:
+    text: '**Shrink**<br>the map with the factor $-\frac12$<br>from the centroid carries altitudes<br>to perpendiculars in the middles'
+    wide: [76, 240, 42, 140]
+    narrow: [76, 250, 46, 196]
+  ground:
+    text: 'the circumcentre is equally<br>far from all three corners'
+    wide: [50, 512, 46, 90]
+    narrow: [50, 598, 76, 92]
+    tone: ground
+struts:
+  - [add, goal, 14, -20]
+  - [shrink, goal, 14, 20]
+  - [ground, add, 14, -20]
+  - [ground, shrink, 14, 20]

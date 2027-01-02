@@ -16,3 +16,10 @@ references:
 - grp.solvable.minimal-normal-elementary-abelian
 - grp.solvable.minimal-normal-irreducible-action
 - grp.solvable.supersolvable-chief-factors
+requires:
+- atom: grp.solvable.solvable-group
+  capability: apply
+  reason: The witness verifies that $A_4$ is solvable from the displayed series $A_4 > V_4 > 1$ with abelian factors.
+- atom: grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
+  capability: apply
+  reason: The witness uses the fact that $V_4$ is the only minimal normal subgroup of $A_4$, which this example establishes.

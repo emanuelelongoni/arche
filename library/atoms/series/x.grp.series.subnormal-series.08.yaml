@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: All three parts concern a subnormal subgroup, and part (c) concerns its defect.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) assumes $N \trianglelefteq G$, so the definition of a normal subgroup must be understood.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The expressions $HN$ and $HK$ are products of subsets, whose meaning is needed in parts (a) and (b).
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (c) compares $[G:H]$ with $2^d$.

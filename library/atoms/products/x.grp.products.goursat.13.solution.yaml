@@ -25,6 +25,28 @@ references:
 - grp.products.goursat
 - grp.zoo.q8
 - tech.project-onto-a-factor
+requires:
+- atom: grp.products.fibre-product
+  capability: apply
+  reason: The fibre product of the reduction with itself is subdirect of order $16/2 = 8$, and the diagonal is the fibre product of the identity with itself.
+- atom: grp.products.subdirect-product
+  capability: apply
+  reason: A subdirect product $L$ has first projection $A = \mathbb{Z}/4$, which is used to rule out order $2$.
+- atom: grp.products.goursat
+  capability: apply
+  reason: Part 4 of Goursat's lemma gives $|L| = |A| \cdot |B_0| \ge 4$ for a subdirect product of $C_4 \times C_4$.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: It supplies the centre $Z = \lbrace \pm 1 \rbrace$ of $Q_8$ and the order $4$ of $Q_8/Z$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The quotient map $Q_8 \to Q_8/Z$ used to form the fibre product is a surjective homomorphism.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The condition $xZ = yZ$ in the fibre product is converted into $y = \pm x$.
+- atom: grp.zoo.cn-quotients
+  capability: apply
+  reason: For $n=4$ and $d=2$ it gives reduction modulo $2$ as a surjection onto the quotient of order $2$, with kernel the subgroup of order $2$.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]]: the bound $|L| \ge 4$ in (a) comes from the projection onto the first

@@ -1,0 +1,60 @@
+id: geo.shapes.well.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: Turn two of the arrows
+gist: If the three arrows from a point are turned by the three cube roots of one before they are added, the point
+  itself disappears from the sum.
+body: |-
+  *The argument*
+
+  *Step 1.* For every $p$ we have $|p-a|+|p-b|+|p-c|\ge3|Q|$. Turning does not change a length, so the left side is $|a-p|+|\omega^2(b-p)|+|\omega(c-p)|$. This is at least the length of the sum
+  $$(a-p)+\omega^2(b-p)+\omega(c-p)=a+\omega^2b+\omega c-(1+\omega+\omega^2)\,p=3Q .$$
+  Equality holds exactly if the three numbers $a-p$, $\omega^2(b-p)$, $\omega(c-p)$ are multiples of one number with factors at least $0$.
+
+  *Step 2.* If all angles are smaller than $120^\circ$, there is exactly one point with equality. By [[geo.plane.fermat]] the sum has its smallest value at exactly one point $f$. This point is not a corner, and the unit vectors $u_a,u_b,u_c$ from $f$ towards the corners make angles of $120^\circ$. So $u_b$ and $u_c$ are $\omega u_a$ and $\omega^2u_a$ in one order or the other. If $u_b=\omega^2u_a$ and $u_c=\omega u_a$, then seen from $f$ the corners $a,b,c$ would follow each other clockwise, each a third of a full turn from the last, and the triangle would be in clockwise order. So $u_b=\omega u_a$ and $u_c=\omega^2u_a$, and the three numbers of the first step are $|a-f|u_a$, $|b-f|u_a$, $|c-f|u_a$. So equality holds at $f$. At any other point the sum is larger than at $f$.
+
+  *Step 3.* The formula for $S^2$ holds. By [[geo.shapes.parts]] the sum of the squares of the sides is $9(|Q|^2+|P|^2)$, and $F=\frac{3\sqrt3}4(|Q|^2-|P|^2)$, so $2\sqrt3\,F=\frac92(|Q|^2-|P|^2)$. Half the first number and the second add up to $9|Q|^2$.
+
+  *Step 4.* Part (c) holds. By [[geo.plane.fermat]] the smallest sum is taken at $a$ and nowhere else. By the first step it is equal to $3|Q|$ exactly if $\omega^2(b-a)$ and $\omega(c-a)$ have the same direction. This says that the direction of $c-a$ arises from that of $b-a$ by multiplication by $\omega$, the counterclockwise turn by $120^\circ$. As the triangle is in counterclockwise order, this means that its angle at $a$ is $120^\circ$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.well
+requires:
+- atom: geo.plane.fermat
+  capability: apply
+  reason: At the best point the three directions make equal angles, and there is only one such point.
+- atom: geo.shapes.parts
+  capability: apply
+  reason: The squares of the sides and the area are known from the two parts.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $p$ we have $|p-a|+|p-b|+|p-c|\ge3|Q|$.
+  title: The bound
+- id: s2
+  output: If all angles are smaller than $120^\circ$, there is exactly one point with equality.
+  title: The bound is reached
+  after:
+  - s1
+- id: s3
+  output: The formula for $S^2$ holds.
+  title: The value
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: A large angle
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N10Shapes/Well.lean
+  declaration: Arche.Lessons.Next.N10Shapes.Well.well
+  scope: 'Parts (a), (b) and (c), along the four steps: two arrows are turned, the case of equality is that of multiples
+    of one number with factors at least 0, and the clockwise order at the point f is excluded by the sign of the
+    area. The theorem geo.plane.fermat is imported from its certificate and carried to the complex numbers by an
+    isometry. Counterclockwise order means that the signed area of Parts.lean is positive.'

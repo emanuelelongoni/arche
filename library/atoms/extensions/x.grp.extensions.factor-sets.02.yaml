@@ -15,3 +15,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: Each cohomology class is to be realised by an extension of $A$ by $Q$, whose middle group must then be named.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The question asks for $H^2(Q,A)$ for four $Q$-modules, so the definitions of a module and of second cohomology are needed.
+- atom: grp.extensions.factor-set
+  capability: read
+  reason: The middle group attached to a class is the group obtained from the corresponding factor-set extension.

@@ -12,3 +12,10 @@ source:
   last: 706
 references:
 - grp.extensions.character-values
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The statement speaks of a faithful representation, so faithfulness of the linear representation is part of the hypothesis.
+- atom: grp.extensions.character
+  capability: read
+  reason: The value $\chi(g)$ and the degree $\chi(e)$ are those of the character of the representation.

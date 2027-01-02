@@ -1,0 +1,59 @@
+id: x.mod.lost.snake.solution
+kind: solution
+cluster: mod-lost
+status: draft
+title: An isomorphism, eight, two, yes
+gist: The connecting map sends the class of k/n to k, the quotient has 8 elements, the rank is 2, and two isomorphisms
+  force the third.
+body: |-
+  *The answer*
+
+  (a) The class of $\frac kn$ goes to the class of $k$. (b) $8$. (c) $2$. (d) Yes.
+
+  *The argument*
+
+  *Step 1.* The elements of $\mathbb Q/\mathbb Z$ that $n$ kills are the classes of $\frac kn$. A lift is $\frac kn$, and $n\cdot\frac kn=k$. So $\delta$ sends the class of $\frac kn$ to the class of $k$. Multiplication by $n$ is bijective on $\mathbb Q$. So the terms for $\mathbb Q$ are $0$, and by [[mod.exact.snake]] the map $\delta$ is injective and surjective.
+
+  *Step 2.* Here $r=1$, and $4(a,b)=0$ says $a=0$ and $4b=0$ in $\mathbb Z/6$. The solutions are $b=0$ and $b=3$. So $|A/4A|=4\cdot2=8$ by [[mod.lost.index-count]].
+
+  *Step 3.* We have $16=2^r\cdot4$, so $r=2$.
+
+  *Step 4.* In the exact sequence of the six terms, which begins and ends with $0$, the four terms of two isomorphisms are $0$. Each of the two others stands between two zeros. So kernel and cokernel of the third map are $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.lost.snake
+requires:
+- atom: mod.exact.snake
+  capability: apply
+  reason: The six terms.
+- atom: mod.lost.index-count
+  capability: apply
+  reason: Part (c).
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The elements of $\mathbb Q/\mathbb Z$ that $n$ kills are the classes of $\frac kn$.
+  title: The connecting map
+- id: s2
+  output: Here $r=1$, and $4(a,b)=0$ says $a=0$ and $4b=0$ in $\mathbb Z/6$.
+  title: Eight elements
+- id: s3
+  output: We have $16=2^r\cdot4$, so $r=2$.
+  title: The rank
+- id: s4
+  output: In the exact sequence of the six terms, which begins and ends with $0$, the four terms of two isomorphisms
+    are $0$.
+  title: Two of three
+lean:
+  path: lean/Arche/Lessons/Next/N9Lost/SnakeSolution.lean
+  declaration: Arche.Lessons.Next.N9Lost.SnakeSolution.solution
+  scope: Parts (a) to (d), by the four steps of the prose. In (a) the connecting map is the unique one that obeys
+    the rule of the snake lemma, and it is bijective because the kernel and the cokernel on Q are 0. Parts (b) and
+    (c) use the certified mod.lost.index-count, and (d) is proved for modules over any ring with 1 from the six
+    terms.

@@ -24,6 +24,22 @@ references:
 - grp.extensions.false-cyclic-derived-and-quotient-suffice
 - grp.sylow.order-pq-relation
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness $G = C_3 \times S_3$ is built as a direct product, so its multiplication and subgroups come from the product construction.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The assertions $G' \cong C_3$ and $G/G' \cong C_6$ for $G = C_3 \times S_3$ use the derived subgroup of $S_3$ and its quotient by it.
+- atom: grp.products.product-of-cyclics-cyclic-iff
+  capability: apply
+  reason: The claim that $G/G' \cong C_6$ is cyclic rests on the criterion for a product of cyclic groups of coprime orders.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The values $2^6 \equiv 1 \pmod 3$ and $d = 2$ are read as assertions about the order of $2$ modulo $3$.
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: Taking the order $d = 2$ of $2$ modulo $3$ uses the group of invertible residue classes modulo $3$.
 annotations:
   technique_note:
   - '[[tech.take-an-outside-element-and-find-its-relations]].'

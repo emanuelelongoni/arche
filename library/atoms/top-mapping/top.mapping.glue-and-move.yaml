@@ -1,0 +1,31 @@
+id: top.mapping.glue-and-move
+kind: statement
+cluster: top-mapping
+status: draft
+title: Gluing first and moving afterwards
+gist: A quotient map stays a quotient map if one multiplies it by a locally compact Hausdorff space, for example by an interval
+  of time.
+body: |-
+  Let $q:X\to S$ be a quotient map, and let $T$ be a locally compact Hausdorff space.
+
+  (a) Let $Y$ be a topological space and $F:S\times T\to Y$ a function such that $(x,t)\mapsto F(q(x),t)$ is continuous on $X\times T$. Then $F$ is continuous.
+
+  (b) The map $q\times\mathrm{id}:X\times T\to S\times T$, $(x,t)\mapsto(q(x),t)$, is a quotient map.
+source:
+  path: docs/proposals/levels/designs/function-spaces.yaml
+  original: true
+references: []
+requires:
+- atom: top.built.quotient
+  capability: read
+  reason: What a quotient map is.
+- atom: top.built.product-map
+  capability: read
+  reason: The product topology on $X\times T$ and on $S\times T$.
+- atom: top.mapping.wishes
+  capability: read
+  reason: What a locally compact Hausdorff space gives for sets of maps.
+relations:
+- relation: illuminates
+  target: top.built.quotient-map
+  reason: There a map on the old space passes to the glued one. Here a whole film does.

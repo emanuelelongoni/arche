@@ -30,3 +30,16 @@ source:
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.classification.twist-congruence
+requires:
+- atom: grp.classification.eg-order-20
+  capability: read
+  reason: The comparison takes the group of affine maps on five points as its order-$20$ case.
+- atom: grp.classification.eg-order-28
+  capability: read
+  reason: The comparison takes a group of order $28$ with an element $a$ of order $7$ and an element $b$ of order $4$ as its second case.
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: The comparison uses this to force the fourth power of the twist to be $1$ modulo $7$.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: state
+  reason: The comparison uses that the units modulo $p$ form a cyclic group of order $p-1$, so an element of order $4$ exists exactly when $4$ divides $p-1$.

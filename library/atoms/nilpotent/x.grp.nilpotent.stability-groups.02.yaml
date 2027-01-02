@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The question takes $H$ to be the Heisenberg group of order $27$, the upper unitriangular $3\times3$ matrices over $\mathbb{F}_3$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The question asks which automorphisms induce the identity on $H/H'$, so the derived subgroup is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expressions $H/H'$ and the identity induced on it use the quotient group.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The last question asks how many of these automorphisms are inner.

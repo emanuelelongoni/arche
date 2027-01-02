@@ -19,9 +19,25 @@ references:
 - grp.zoo.q8-multiplication
 - grp.zoo.q8-versus-d4
 - tech.count-elements-by-order
+requires:
+- atom: grp.zoo.q8
+  capability: apply
+  reason: The elements $I,-I$ and $\pm A,\pm B,\pm C$ are the eight elements of $Q_8$ whose powers are being counted.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The identities $I^2=(-I)^2=I$ and $(\pm X)^2=-I$ for $X\in\lbrace A,B,C\rbrace$ are read from the multiplication theorem for $Q_8$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The conclusions that $-I$ has order $2$ and the six others have order $4$ use the criterion that their square is not $I$ while their fourth power is.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'
   related_uses:
-  - The count $1, 1, 6$ is the invariant that separates $Q_8$ from $D_4$ ([[grp.zoo.q8-versus-d4]]); compare
-    the counts for $C_8$, $C_4 \times C_2$ and $C_2^3$ in [[grp.classification.order-8]].
+  - The count $1, 1, 6$ is the invariant that separates $Q_8$ from $D_4$ ([[grp.zoo.q8-versus-d4]]); compare the
+    counts for $C_8$, $C_4 \times C_2$ and $C_2^3$ in [[grp.classification.order-8]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B25.lean
+  declaration: Arche.Lessons.Sol.L8.B25.q8_orders
+  scope: Q_8 is Mathlib's QuaternionGroup 2, identified by an injective homomorphism with the complex matrices ±I,
+    ±A, ±B, ±C; the solutions of x^2 = I and x^2 = -I are listed, and the counts for x^2 = I, x^2 = -I, x^4 = I
+    and for elements of orders 1, 2, 4 are proved.

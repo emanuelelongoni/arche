@@ -1,0 +1,180 @@
+owner: dev.prob.chains.forget.six-starts
+piles:
+- name: row
+  title: One row, many paths
+  show: 2
+  note: '*Look at the distance only.* In an endless row of independent dice of the same kind, let the one who is behind always move. Then the chances for the next distance depend only on
+    the distance now.'
+  items:
+  - id: dev.prob.chains.forget.six-starts/coins
+    marks: {purpose: find-the-chance, capability: apply, about: [prob.mixing.dice-row], needs: [], world: a row of coins, load: 1}
+    form: numbers
+    question: Fair coins, tossed independently, lie in an endless row. A walker goes on by $1$ place if the coin shows heads and by $2$ places if it shows tails. Two walkers begin on neighbouring
+      coins, and the one who is behind always moves. What is the chance that they are together after one move? After at most three moves?
+    rows:
+    - one move
+    - three moves
+    answer:
+    - 0.5
+    - 0.875
+    explanation: The distance is $1$. For heads the walker behind hits the other one. For tails they jump ahead by one, and the distance is $1$ again. So
+      each move succeeds with the chance $\frac12$, and three moves fail with the chance $\frac18$. One may think that tails is a step backwards. But the
+      situation is the same as before, only with the roles exchanged.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.forget.six-starts/new-die
+    marks: {purpose: find-the-reason, capability: explain, about: [prob.mixing.dice-row.proof], needs: [], world: a row of dice, load: 2}
+    form: choice
+    question: Two walkers move along a row of dice, and the one who is behind always moves. Why is the number that is read next, as long as they are apart, independent of all numbers read before?
+    options:
+    - The walker reads a die from which nobody has moved before.
+    - The dice are thrown anew for each move.
+    - The two walkers begin at different places.
+    - The distance is the same after each move.
+    notes:
+    - ''
+    - They are thrown once and then lie still.
+    - This is true, but two walkers at different places could still read the same die, one after the other.
+    - The distance changes in most moves. Only the chance of a hit stays the same.
+    answer: 0
+    explanation: The places from which moves are made become larger all the time, because the one behind stands at the smallest of the two places and the
+      next one behind stands further on. So the number on the die is news. If one let the walker in front move first, the other one could later come
+      to a die that has been read already, and the calculation would be much harder. The rule changes nothing about the paths, it only chooses the order in which we look.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.forget.six-starts/big-steps
+    marks: {purpose: test-a-claim, capability: recognise, about: [prob.mixing.dice-row], needs: [], world: dice with other numbers, load: 2}
+    form: yesno
+    question: All dice in an endless row show only $2$, $4$ or $6$, each with the same chance. Two walkers begin on the first and on the second die. Will
+      they meet some day?
+    answer: false
+    explanation: All steps are even. So one walker always stands on odd places and the other one on even places. It is tempting to say that each die gives
+      a new chance to meet. But the distance is always odd, and no die can show an odd number. The argument of the row needs that every distance that can
+      occur is also on the die.
+    lean:
+      status: open
+      scope: To be written.
+- name: knights
+  title: At the same time
+  show: 2
+  note: '*Ask for the same place at the same time.* That one can get everywhere says nothing about when.'
+  items:
+  - id: dev.prob.chains.forget.six-starts/which
+    marks: {purpose: decide-from-arrows, capability: recognise, about: [prob.mixing.forgets], needs: [], world: small nets, load: 2}
+    form: choice
+    many: true
+    question: A walker takes one of the arrows at their place, each with the same chance. Which of these chains forget their start?
+    options:
+    - $1 \to 2$, $2 \to 1$, $2 \to 3$, $3 \to 1$
+    - $1 \to 2$, $2 \to 3$, $3 \to 1$
+    - $1 \to 1$, $2 \to 1$, $3 \to 2$
+    - $1 \to 1$, $2 \to 2$, $3 \to 1$, $3 \to 2$
+    notes:
+    - ''
+    - Everything goes round. The three starts stay apart for ever.
+    - ''
+    - There are two traps. From $1$ and from $2$ one never comes to one place.
+    answer:
+    - 0
+    - 2
+    explanation: In the first net there are round trips with $2$ and with $3$ steps, so from every start one can be at $1$ after any large number of steps.
+      In the third net everybody ends in the place $1$, and nobody can see from where they came. Two walkers who go round in step never meet, and two traps
+      keep what they have.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.forget.six-starts/king
+    marks: {purpose: find-the-odd-round, capability: explain, about: [x.prob.mixing.odd-circle], needs: [], world: a chessboard, load: 1}
+    form: choice
+    question: A king moves at random on an empty chessboard. Why does this walk forget its start, in contrast to that of the knight?
+    options:
+    - A king can come back to its square in $2$ moves and also in $3$ moves.
+    - A king can reach every square from every square.
+    - A king has more moves than a knight on every square.
+    - A king moves more slowly, so it stays near its start.
+    notes:
+    - ''
+    - A knight can do this as well.
+    - In a corner it is $3$ against $2$ and in the middle $8$ against $8$. But the number of moves does not matter here.
+    - Short moves alone decide nothing. What counts is whether two kings can be on one square at the same time.
+    answer: 0
+    explanation: With round trips of $2$ and of $3$ moves two kings can make up for any difference between even and odd. One of them goes to and fro, and
+      the other one round a triangle. The knight changes colour with each move, so all its round trips are even. That one can get everywhere is true for
+      both, and so it cannot be the reason.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.forget.six-starts/rest
+    marks: {purpose: change-one-thing, capability: recognise, about: [prob.mixing.forgets], needs: [], world: a chessboard, load: 2}
+    form: yesno
+    question: A knight tosses a fair coin before each move. For heads it stays where it is, for tails it moves at random. Does this walk forget its start?
+    answer: true
+    explanation: 'Now the number of moves in a given time is not fixed any more. Take any two squares $x$ and $y$. One knight can go on some way from $x$ to
+      $y$, while the other one rests on $y$ all the time. Both have a positive chance. So from any two starts two knights can be on one square at the same
+      time, and by the theorem the start is forgotten. It is not enough to say that nobody knows how often the knight has rested.'
+    lean:
+      status: open
+      scope: To be written.
+- name: meeting
+  title: Until they meet
+  show: 2
+  note: '*Bound the chance that they are still apart.* You may choose how the two walkers are connected.'
+  items:
+  - id: dev.prob.chains.forget.six-starts/bound
+    marks: {purpose: use-a-meeting, capability: apply, about: [prob.mixing.forgets.proof], needs: [], world: a chain with a favourite place, load: 1}
+    form: numbers
+    question: From each state of a chain one goes to the state $a$ in the next step with a chance of at least $\frac12$, and nothing else is known. By how much
+      can the chance of an event after $5$ steps depend on the start, at most? After how many steps is this bound less than one thousandth for the first time?
+    rows:
+    - after 5 steps
+    - steps
+    answer:
+    - 1/32
+    - 10
+    explanation: Let both walkers toss a common fair coin and go to $a$ for heads. For tails a walker at $x$ goes to $y \ne a$ with the chance $2p_{xy}$, and to $a$ with
+      the chance $2p_{xa} - 1$. So each one alone follows the chain. Once they have met, they stay together. They are still apart after $t$ steps only if tails came each time, so with
+      the chance $2^{-t}$ at most. This is $\frac1{32}$ for $t = 5$, and $2^{-10} = \frac1{1024}$. The number of states does not matter. And the bound can be reached. Let there be two states, let nobody leave $a$, and let one stay at $b$ or go to $a$ with equal chances. Then the chances to be at $b$ after $t$ steps are $2^{-t}$ and $0$. If the
+      two moved independently, we would only know that both go to $a$ at the same time with a chance of at least $\frac14$, and the bound would be worse.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.forget.six-starts/hand
+    marks: {purpose: know-the-rule, capability: explain, about: [prob.mixing.forgets.proof], needs: [], world: two walkers, load: 2}
+    form: choice
+    question: In the proof two walkers go on together after they have met. Why is this allowed?
+    options:
+    - Each of them, seen alone, still moves with the chances of the chain.
+    - After the meeting they are independent.
+    - They have forgotten their starts at that moment.
+    - It is not allowed exactly, but the error tends to $0$.
+    notes:
+    - ''
+    - After the meeting they are as dependent as possible.
+    - That they have met by a certain time can even tell something about their starts. It guarantees only that these two walks agree from now on. The chances at a fixed time can still be different for the two starts.
+    - The argument has no error. The bound holds for every $t$.
+    answer: 0
+    explanation: We only want to compare two numbers, the chances for one start and for the other one. For this each walker must be a true copy of the chain.
+      How the two are connected is our own choice. If they stayed independent after the meeting, they could part again, and the sentence "they are at the
+      same place from then on" would be false. The connection is a tool of the proof and not a part of the question.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.forget.six-starts/fault
+    marks: {purpose: find-the-gap, capability: recognise, about: [prob.mixing.forgets], needs: [], world: a wrong proof, load: 2}
+    form: fault
+    question: 'Somebody proves: "Every chain on finitely many states in which one can get from every state to every state forgets its start." Which is the
+      first line that does not follow?'
+    lines:
+    - Let two walkers begin at $x$ and $y$ and move independently until they meet.
+    - From $x$ one can get to $y$, so there is a time at which the first walker is at $y$ with a positive chance.
+    - So there is a positive chance that they meet within some number of steps.
+    - So the chance that they have not met tends to $0$, and the start is forgotten.
+    answer: 2
+    explanation: The first walker can get to $y$, but at this time the second one is perhaps not there any more. For a meeting both must be at one place
+      *at the same time*. Two knights on squares of different colours show that the line is false. The last line would be right if the chance were positive
+      for all pairs of places.
+    lean:
+      status: open
+      scope: To be written.

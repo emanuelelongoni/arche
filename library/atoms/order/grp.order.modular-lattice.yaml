@@ -22,6 +22,25 @@ references:
 - grp.cosets.modular-identity-for-permuting-subgroups
 - grp.order.false-modular-means-permutable
 - grp.order.false-subgroup-lattice-modular
+requires:
+- atom: grp.order.lattice
+  capability: read
+  reason: Modularity is an identity between meets and joins in a lattice.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: Statements 2 and 3 are about sublattices of a modular lattice and of $\operatorname{Sub}(G)$.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: Statement 3 works in the lattice $\operatorname{Sub}(G)$, whose join is $H \vee K$.
+- atom: grp.cosets.permutable-subgroups
+  capability: read
+  reason: The hypothesis of statement 3 is that any two members of the sublattice permute.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Statement 3 says that the join of two members is the product set $HK$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The two special cases are the lattice of normal subgroups and groups in which every subgroup is normal.
 relations:
 - relation: uses
   target: grp.order.lattice-inequalities
@@ -30,5 +49,5 @@ relations:
     be shown.
 - relation: uses
   target: grp.cosets.dedekind-law
-  reason: In Proof A of statement 3 the modular law for permuting subgroups is Dedekind's law H(K ∩ L)
+  reason: In the Dedekind proof of statement 3 the modular law for permuting subgroups is Dedekind's law H(K ∩ L)
     = HK ∩ L with each product read as a join.

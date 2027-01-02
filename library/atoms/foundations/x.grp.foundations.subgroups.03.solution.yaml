@@ -24,9 +24,30 @@ references:
 - grp.cosets.coset
 - grp.foundations.false-union-of-subgroups
 - grp.foundations.subgroup-identity
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The failure of closure $1+1=2\notin\lbrace1,-1\rbrace$ shows that the set in (a) is not a subgroup.
+- atom: grp.foundations.subgroup-identity
+  capability: apply
+  reason: It says every subgroup contains $e$ and the inverse of each of its elements, which rules out the complement in (b) and gives $h^{-1}\in H$ in (c).
+- atom: grp.cosets.coset
+  capability: apply
+  reason: The definition of $gH$ turns $e\in gH$ into $e=gh$ for some $h\in H$ in (c).
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: A subgroup containing $1$ or $2$ in $\mathbb{Z}/3$ contains all its multiples, so it is the whole group.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: It supplies the group $\mathbb{Z}/3$ and its multiples used as the counterexample in (e).
 annotations:
   technique_note:
   - None from the registry. Each part reads off the definition, or tests it on one small group.
   related_uses:
   - Part (c) says that a left coset of $H$ other than $H$ itself is never a subgroup; cosets are [[grp.cosets.coset]].
     The groups with exactly two subgroups are found in Exercise 18.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B28.lean
+  declaration: Arche.Lessons.Sol.L1.B28.true_or_false
+  scope: All five verdicts are proved, with the witnesses in Z and Z/3, and also that groups of odd prime order
+    are witnesses for (e) while a group of order 2 is not.

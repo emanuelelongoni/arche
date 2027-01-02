@@ -1,0 +1,34 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$F(x) = Ax + R(x)$ with $\frac{|R(x)|}{|x|} \to 0$ for $x \to 0$'
+- id: B
+  says: 'all eigenvalues of $A$ are smaller than $s < 1$ in absolute value'
+lines:
+- says: 'Choose a positive $s_0 < s$ that is still larger than all these absolute values.'
+  uses: [B]
+- says: 'There is a norm with $|Ax|'' \le s_0|x|''$ for all $x$.'
+  uses: [1]
+- says: 'The quotient of $R(x)$ and $x$ tends to $0$ in this norm too, since any two norms bound each other.'
+  uses: [A]
+- says: 'So there is $r > 0$ with $|R(x)|'' \le (s - s_0)|x|''$ for $|x|'' < r$.'
+  uses: [1, 3]
+- says: 'For such $x$ we get $|F(x)|'' \le s|x|'' < r$.'
+  uses: [2, 4]
+- says: 'So one may repeat it: $|F^k(x)|'' \le s^k|x|''$ for all $k$.'
+  uses: [5]
+- says: 'Back in the old norm this costs a constant factor: $|F^k(x)| \le C\,s^k|x|$.'
+  uses: [2, 6]
+without:
+  A:
+    instead: '$F$ is only continuous with $F(0) = 0$, and $A$ is any matrix with small eigenvalues'
+    stands: [1, 2]
+    why: 'Line 3 falls. The rest is not small compared with $x$.'
+    still: 'Lines 1 and 2 speak only about the matrix.'
+    example: 'On the line let $F(x) = 3x$ and $A = \frac12$. The rest is $\frac52x$, and every orbit goes away.'
+  B:
+    instead: 'an eigenvalue may have the absolute value $1$'
+    stands: [3]
+    why: 'Line 1 falls. No $s$ is left below $1$, and so nothing pays for the rest.'
+    still: 'Line 3 speaks only about the rest $R$ and holds in each norm.'
+    example: 'On the line let $F(x) = x + x^3$ with $A = 1$. The rest is as small as one could wish, and every orbit except that of $0$ goes away.'

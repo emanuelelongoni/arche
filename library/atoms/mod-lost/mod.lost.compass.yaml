@@ -1,0 +1,29 @@
+id: mod.lost.compass
+kind: statement
+cluster: mod-lost
+status: draft
+title: The turns of a needle
+gist: A continuous choice of a direction at each point of a circle comes from a continuous real angle exactly if
+  its number of turns is 0, and every number of turns occurs.
+body: |-
+  Let $S$ be the unit circle in $\mathbb C$ and $T=\mathbb R/\mathbb Z$, the group of the directions of a needle, with one full turn as the unit. For a topological group $G$ let $C(S,G)$ be the group of the continuous maps $S\to G$. For $f\in C(S,T)$ there is a continuous function $h:[0,1]\to\mathbb R$ such that $f(e^{2\pi is})$ is the class of $h(s)$ for all $s$. The number $w(f)=h(1)-h(0)$ is a whole number and does not depend on the choice of $h$. It is called the *number of turns* of $f$. The sequence
+  $$0\to\mathbb Z\to C(S,\mathbb R)\to C(S,T)\xrightarrow{w}\mathbb Z\to0$$
+  is exact, where whole numbers are regarded as constant functions.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.snake
+  capability: read
+  reason: The connecting map.
+relations:
+- relation: illuminates
+  target: mod.exact.snake
+  reason: The number of turns is the value of the connecting map.
+- relation: same-idea-as
+  target: top.gear.winding
+  reason: There loops are taken up to deformation, and here every continuous function is kept.
+- relation: same-idea-as
+  target: mod.lost.two-networks
+  reason: Two pieces with a common part, and one use of the snake lemma.

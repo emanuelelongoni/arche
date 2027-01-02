@@ -12,3 +12,16 @@ source:
   last: 422
 references:
 - grp.pgroups.non-abelian-order-p-cubed-shape
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The quoted statement names the centres of the groups as one of the data compared.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Its central quotients are quotients of the groups by their centres.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The derived subgroups are one of the three data claimed to be isomorphic.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim speaks of isomorphic centres, central quotients and derived subgroups and concludes that the groups are isomorphic.

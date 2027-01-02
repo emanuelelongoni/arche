@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The condition $H'\ne H$ is stated with the derived subgroup $H'$, so that subgroup must be understood.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The equivalence is about finite solvable groups, so the definition of solvable must be understood.

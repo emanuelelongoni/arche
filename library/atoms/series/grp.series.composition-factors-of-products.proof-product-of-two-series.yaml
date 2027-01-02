@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof A of the theorem on direct products: put one series on top of the other.**
+  **Proof of the theorem on direct products: put one series on top of the other.**
 
   *Idea.* A composition series of $G$ times $H$, followed by $1$ times a composition series of $H$, is a composition series of $G \times H$.
 
@@ -39,8 +39,7 @@ annotations:
 requires:
 - atom: grp.products.direct-product
   capability: apply
-  reason: Use coordinatewise conjugation and projection to check normality and compute each product step's
-    kernel.
+  reason: Use coordinatewise conjugation and projection to check normality and compute each product step's kernel.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Identify the factor groups of the concatenated series with factors in each individual series.
@@ -49,5 +48,9 @@ requires:
   reason: Recover existence of series on each factor group from the normal subgroup and quotient of the product.
 - atom: grp.series.jordan-holder
   capability: apply
-  reason: Read the composition factors of the constructed product series as the multiplicities of the product
-    group.
+  reason: Read the composition factors of the constructed product series as the multiplicities of the product group.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesJordanHolder1/Products.lean
+  declaration: Arche.Lessons.Astra.SeriesJordanHolder1.Products.byStacking
+  scope: Composition series existence in both directions and both counts, displaying the stacked series term by
+    term and using additivity for the converse.

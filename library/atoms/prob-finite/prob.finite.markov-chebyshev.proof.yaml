@@ -21,6 +21,13 @@ source:
   original: true
 references: []
 proves: prob.finite.markov-chebyshev
+techniques:
+- atom: tech.compare-with-a-known-one
+  citation: The variable $X\ge0$ is at least the simple function that is $a$ where $X\ge a$ and $0$ elsewhere. The
+    mean of this function is $a\,P(X\ge a)$, so this is at most $E(X)$.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: prob.finite.expectation
   capability: apply

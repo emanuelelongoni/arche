@@ -12,3 +12,13 @@ source:
   last: 732
 references:
 - grp.order.modular-chain-lengths
+requires:
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The conclusion says that the lattice is modular, so the modular law defining that property must be known.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The hypothesis speaks of maximal chains and their length, so the definitions of a chain and its length are needed.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The phrase 'from the least to the greatest element' uses the definitions of least and greatest elements of a poset.

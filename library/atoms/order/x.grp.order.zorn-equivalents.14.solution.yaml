@@ -15,7 +15,7 @@ body: |-
 
   - *Reflexive*: it contains $R$.
   - *Antisymmetric*: let $(x, y), (y, x) \in R'$. If both lie in $R$, then $x = y$. If $(x, y) \in R$ and $(y, x)$ is new, then $(y, a) \in R$ and $(b, x) \in R$, so $b \le_R x \le_R y \le_R a$ and $(b, a) \in R$, against incomparability. The case with $(x, y)$ new and $(y, x) \in R$ is the same with the names exchanged. If both are new, then $(b, y) \in R$ and $(y, a) \in R$, so again $(b, a) \in R$, impossible.
-  - *Transitive*: let $(x, y), (y, z) \in R'$. If both lie in $R$, so does $(x, z)$. If $(x, y) \in R$ and $(y, z)$ is new, then $(x, a) \in R$ by transitivity from $(y, a)$, and $(b, z) \in R$, so $(x, z)$ is new and in $R'$. If $(x, y)$ is new and $(y, z) \in R$, then $(x, a) \in R$ and $(b, z) \in R$ by transitivity from $(b, y)$, so $(x, z) \in R'$. Both new is impossible, as it gives $(b, y), (y, a) \in R$ and so $(b, a) \in R$.
+  - *Transitive*: let $(x, y), (y, z) \in R'$. If both lie in $R$, so does $(x, z)$. If $(x, y) \in R$ and $(y, z)$ is new, then $(x, a) \in R$ by transitivity from $(y, a)$, and $(b, z) \in R$, so $(x, z)$ lies in $R'$ (it may already have been in $R$). If $(x, y)$ is new and $(y, z) \in R$, then $(x, a) \in R$ and $(b, z) \in R$ by transitivity from $(b, y)$, so $(x, z) \in R'$. Both new is impossible, as it gives $(b, y), (y, a) \in R$ and so $(b, a) \in R$.
 
   So $R' \in \mathcal{O}$ and $R \subsetneq R'$, against maximality. Hence $R$ is total.
 source:
@@ -36,6 +36,16 @@ references:
 - grp.order.zorn
 - tech.finitely-many-elements-lie-in-one-member
 - tech.take-a-maximal-object-by-zorn
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: Zorn's lemma supplies the maximal partial order $R \in \mathcal{O}$ from the chain-bound verification.
+- atom: grp.foundations.poset
+  capability: read
+  reason: The proof checks reflexivity, antisymmetry and transitivity for $U$ and $R'$, and concludes that $R$ is total.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: For a chain $\mathcal{K}$ of $\mathcal{O}$ it is used that any two of its members are comparable, so both relevant pairs lie in one partial order.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]] (two pairs

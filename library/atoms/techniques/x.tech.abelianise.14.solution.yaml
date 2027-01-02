@@ -34,6 +34,34 @@ references:
 - tech.abelianise
 - tech.abelianise.eg-order-twice-odd
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Cayley's theorem supplies the left regular representation $\lambda$ of $G$ on its $4m$ elements, used to inspect $\lambda(u)$.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The formula for the sign of a cycle shows that a $4$-cycle is odd.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign is a homomorphism, so a product of $m$ odd $4$-cycles is odd because $m$ is odd.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The surjection $\operatorname{sgn}\circ\lambda$ onto $\lbrace 1,-1\rbrace$ makes its kernel $K$ normal of order $2m$.
+- atom: tech.abelianise.eg-order-twice-odd
+  capability: apply
+  reason: The example gives a subgroup $L$ of index $2$ in $K$, normal in $K$, with $|L|=m$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index $2$ is normal, which makes both $L_1$ and $L_2$ normal in $K$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Because $L_1$ and $L_2$ are normal in $K$, their product $L_1L_2$ is a subgroup and, when $L_1\ne L_2$, it is $K$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula gives $|L_1\cap L_2|=m^2/(2m)=m/2$, contradicting that $m$ is odd.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: Conjugation by $g\in G$ carries $K$ to itself and $L$ to the unique index-$2$ subgroup of $K$, so $L$ is characteristic in $K$ and normal in $G$.
 annotations:
   technique_note:
   - '[[tech.abelianise]], twice, through the sign of the regular representation; [[tech.pass-through-a-characteristic-subgroup]]

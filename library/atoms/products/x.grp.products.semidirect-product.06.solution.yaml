@@ -33,6 +33,34 @@ references:
 - grp.products.count-semidirect-products
 - tech.classify-actions-up-to-equivalence
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: Every homomorphism from $C_m$ is determined by the image of a generator, which may be any $x$ with $x^m=e$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It identifies the automorphism group of $C_n$ with the units modulo $n$, turning the equation into a congruence for those units.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Part (c) uses that an element of a group of order $4$ has fourth power the identity, as in the statement about $u^4$.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: Part (d) uses the identification of the automorphism group of $V_4$ with $S_3$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (d) counts the elements of $S_3$ with cube equal to the identity, namely the identity and the two $3$-cycles.
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: Part (e) uses that automorphisms of the two-dimensional space over the three-element field are the invertible linear maps.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: Part (e) treats residues modulo $3$ as the field over which its two-dimensional space and its lines are taken.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Part (e) concludes that each non-zero factor $x-I$ or $x+I$ has a kernel that is a line.
+- atom: grp.linear.counting-subspaces
+  capability: apply
+  reason: Part (e) uses that the plane over the three-element field has $(9 - 1)/2 = 4$ one-dimensional subspaces.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'

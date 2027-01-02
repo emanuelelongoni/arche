@@ -1,0 +1,28 @@
+id: ana.rates.swing
+kind: statement
+cluster: ana-rates
+status: draft
+title: The motion that is pulled back in proportion
+gist: If the pull back is in proportion to the distance, the motion is the shadow of a uniform motion on a circle, and
+  its period does not depend on its width.
+body: |-
+  Let $\omega>0$ and $p,v\in\mathbb R$.
+
+  (a) There is exactly one twice differentiable function $x:\mathbb R\to\mathbb R$ with $x''=-\omega^2x$, $x(0)=p$ and $x'(0)=v$, namely
+  $$x(t)=p\cos\omega t+\frac v\omega\sin\omega t.$$
+
+  (b) With $R=\sqrt{p^2+\frac{v^2}{\omega^2}}$ and an angle $\varphi$ with $p=R\cos\varphi$ and $\frac v\omega=R\sin\varphi$ this is $x(t)=R\cos(\omega t-\varphi)$.
+
+  (c) If $p$ and $v$ are not both $0$, then $\frac{2\pi}\omega$ is the smallest positive period of $x$, and neighbouring zeros of $x$ are $\frac\pi\omega$ apart.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.derivative
+  capability: apply
+  reason: Differentiate sine and cosine twice.
+relations:
+- relation: illuminates
+  target: ana.ode.constant-coefficients
+  reason: The case of an equation of second order with purely imaginary roots.

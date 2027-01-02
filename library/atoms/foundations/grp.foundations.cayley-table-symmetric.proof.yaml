@@ -5,8 +5,8 @@ source:
   first: 287
   last: 300
 references: []
-body: The entries in positions (i,j) and (j,i) are equal exactly when the corresponding two elements commute.
-  Symmetry says this for every pair.
+body: The entries in positions (i,j) and (j,i) are equal exactly when the corresponding two elements commute. Symmetry
+  says this for every pair.
 kind: proof
 status: draft
 proves: grp.foundations.cayley-table-symmetric
@@ -14,3 +14,9 @@ requires:
 - atom: grp.foundations.abelian-group
   capability: apply
   reason: Translate equality in transposed cells into commutation of every pair.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CayleyTables.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CayleyTables.symmetric_iff_abelian
+  scope: For every list of the elements of a finite group, the same on both axes, the table is symmetric exactly
+    when the group is abelian; a second part says that some list gives a symmetric table exactly when the group
+    is abelian. The cells (i,j) and (j,i) are compared as in the prose.

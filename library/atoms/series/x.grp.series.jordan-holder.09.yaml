@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The hypothesis is a composition series $G>M>1$ of length $2$, and every other composition series is to be compared with it.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The conclusion identifies the factors $G/M$ and $M$ of both series.

@@ -1,0 +1,32 @@
+id: mod.lost.index-count
+kind: statement
+cluster: mod-lost
+status: draft
+title: Kernels and cokernels are counted together
+gist: For an endomorphism of a short exact sequence the quotient of the number of elements of the cokernel by that
+  of the kernel is multiplicative.
+body: |-
+  For an endomorphism $\varphi$ of an abelian group with finite kernel and finite cokernel let
+  $$q(\varphi)=\frac{|\operatorname{coker}\varphi|}{|\ker\varphi|}.$$
+
+  (a) Let $0\to A\to B\to C\to0$ be an exact sequence of abelian groups with endomorphisms $\alpha,\beta,\gamma$ of $A,B,C$ that commute with the maps. If two of the three have finite kernel and cokernel, so has the third, and $q(\beta)=q(\alpha)\,q(\gamma)$.
+
+  (b) If $A$ is finite, then $q(\alpha)=1$ for every endomorphism $\alpha$.
+
+  (c) Let $A$ be a finitely generated abelian group, $T$ the subgroup of its elements of finite order, and $r$ the number of elements of a basis of $A/T$. For $n\ge1$ let $A[n]=\{a\in A:na=0\}$. Then
+  $$|A/nA|=n^r\cdot|A[n]| .$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.snake
+  capability: read
+  reason: Kernels and cokernels stand in one exact sequence.
+relations:
+- relation: illuminates
+  target: mod.exact.snake
+  reason: A use of all six terms at once.
+- relation: same-idea-as
+  target: mod.exact.euler
+  reason: There dimensions are added with signs, and here numbers of elements are multiplied and divided.

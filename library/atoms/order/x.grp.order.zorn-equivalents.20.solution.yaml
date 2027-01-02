@@ -36,6 +36,34 @@ references:
 - grp.order.zorn
 - grp.order.zorn.proof-transfinite-climb
 - tech.ask-what-the-proof-used
+requires:
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: The assertion that an infinite strictly ascending sequence contradicts the ascending chain condition uses the definition of that condition.
+- atom: grp.order.finite-poset-has-maximal.proof-climb-until-stuck
+  capability: explain
+  reason: The climb-until-stuck proof shows that the finite poset argument makes only finitely many choices and hence uses no choice.
+- atom: grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator
+  capability: apply
+  reason: This proof enlarges $H$ to a proper subgroup $H'$ and an element $x \notin H'$ with $G = \langle H' \cup \lbrace x \rbrace \rangle$, with no choice.
+- atom: grp.order.maximal-subgroup-exists.proof-enumerate-a-countable-group
+  capability: explain
+  reason: Its enumeration of a finitely generated group by listing the words in the generators supplies the no-choice construction of the required maximal subgroup.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The construction starts from a basis $B$ of $\mathbb{R}$ over $\mathbb{Q}$ and checks that replacing one element by $1$ leaves a basis.
+- atom: grp.order.eg-transversals-of-q-in-r
+  capability: apply
+  reason: Once the replacement gives a basis containing $1$, the example's statement about a transversal of $\mathbb{Q}$ in $\mathbb{R}$ applies.
+- atom: grp.order.choice-formulations
+  capability: apply
+  reason: 'It supplies the choice function $c$ on non-empty subsets of $X$ used to define $x_{n+1} = c(\lbrace y : x_n \mathrel{R} y \rbrace)$, and also the equivalence with right inverses.'
+- atom: grp.order.false-countable-chains-suffice.witness
+  capability: explain
+  reason: The solution classifies its use of choice by noting that countable choice is used to show a countable union of countable sets is countable.
+- atom: set.numbers.recursion
+  capability: apply
+  reason: 'The sequence $x_{n+1} = c(\lbrace y : x_n \mathrel{R} y \rbrace)$ is defined by recursion on $n$ from the fixed $x_0 \in X$.'
 annotations:
   technique_note:
   - '[[tech.ask-what-the-proof-used]]: each argument is reread to mark where a choice is made and how

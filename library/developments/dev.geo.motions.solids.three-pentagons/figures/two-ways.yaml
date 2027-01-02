@@ -1,0 +1,45 @@
+# How the two proofs hang together. Grown by web/lib/proofmap.ts.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two ways that join before the end. Left: from flat, regular faces and a convex corner it follows that a gap is left at the corner. Right: from an even division with V - E + F = 2 it follows that 1/p + 1/q equals 1/2 + 1/E. Both give the inequality 1/p + 1/q > 1/2, which stands in one room. From it alone follows what stands at the top: there are only five pairs (p, q).
+caption: 'Read it from the bottom: what stands lower is used by what stands higher.'
+height: {wide: 620, narrow: 650}
+ground: {wide: 470, narrow: 494}
+rooms:
+  goal:
+    text: 'Only five pairs $(p, q)$'
+    wide: [50, 46, 38, 68]
+    narrow: [50, 46, 66, 68]
+    tone: goal
+  ineq:
+    text: '$\dfrac1p + \dfrac1q > \dfrac12$'
+    wide: [50, 190, 32, 94]
+    narrow: [50, 190, 54, 94]
+    tone: shared
+  gap:
+    text: 'The faces leave a gap<br>at the corner'
+    wide: [21, 360, 34, 92]
+    narrow: [24, 366, 46, 112]
+  count:
+    text: '$\dfrac1p + \dfrac1q = \dfrac12 + \dfrac1E$'
+    wide: [79, 360, 34, 96]
+    narrow: [76, 366, 46, 104]
+  flat:
+    text: 'Flat, regular faces<br>and a convex corner'
+    wide: [21, 544, 34, 94]
+    narrow: [22, 574, 41, 116]
+    tone: ground
+  even:
+    text: 'An even division<br>with $V - E + F = 2$'
+    wide: [79, 544, 34, 94]
+    narrow: [78, 574, 41, 116]
+    tone: ground
+struts:
+  - [ineq, goal, 17, 0]
+  - [gap, ineq, 14, -16]
+  - [count, ineq, 14, 16]
+  - [flat, gap, 14, 0]
+  - [even, count, 14, 0]
+routes:
+  - {text: angles, wide: [18, 262], narrow: [14, 264]}
+  - {text: counting, wide: [83, 262], narrow: [86, 264]}

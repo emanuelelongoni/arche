@@ -1,0 +1,18 @@
+id: ana.waves.localisation
+kind: statement
+cluster: ana-waves
+status: draft
+title: Only the values near the point matter
+gist: Whether the partial sums converge at a point, and to what, depends only on the function close to the point.
+body: |-
+  Let $f$ and $g$ be continuous with period $1$, let $x$ be a real number and $\delta>0$, and let $f(y)=g(y)$ for all $y$ with $|y-x|<\delta$. Then $S_Nf(x)-S_Ng(x)\to0$ for $N\to\infty$.
+
+  So if one of the sequences $S_Nf(x)$ and $S_Ng(x)$ converges, both do, with the same limit.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Partial sums of a Fourier series.

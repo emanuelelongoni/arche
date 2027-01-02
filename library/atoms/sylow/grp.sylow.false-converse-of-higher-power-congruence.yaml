@@ -12,3 +12,10 @@ source:
   last: 538
 references:
 - grp.sylow.counting-mod-higher-power
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The statement is about intersections of two different Sylow $p$-subgroups, so the Sylow notion is required.
+- atom: grp.cosets.index
+  capability: read
+  reason: The intersection is measured by its index in each Sylow subgroup, so the notion of index is used.

@@ -22,3 +22,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.free.labelled-graph
+  capability: read
+  reason: The question is about a connected folded $X$-graph, reading words from $v_0$, and the subgroup $H = L(\Delta, v_0)$.
+- atom: grp.free.walks-in-folded-graphs
+  capability: read
+  reason: The lines use how words can be read in a folded graph and how the endpoint changes under cancellation.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The condition $Hp = Hq$ compares right cosets.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: Several lines work with the reduced forms of $p$, $q$ and $pq^{-1}$.
+- atom: grp.free.free-group
+  capability: read
+  reason: One line compares the values of two words in the free group.

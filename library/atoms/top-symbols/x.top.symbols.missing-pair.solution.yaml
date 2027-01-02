@@ -1,0 +1,49 @@
+id: x.top.symbols.missing-pair.solution
+kind: solution
+cluster: top-symbols
+status: draft
+title: Three words of length two
+gist: Three of the four pairs occur, and the frequency of the ones decides which pair is missing.
+body: |-
+  *Answer*
+
+  (a) $11$ is missing if $\alpha<\frac12$, and $00$ is missing if $\alpha>\frac12$. (c) By as much as $n$, since the words $0^n$ and $1^n$ occur. In $x$ the numbers differ by at most $1$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[top.symbolic.sturmian]] $|s(k,2)-2\alpha|<1$ for the number $s(k,2)$ of the ones in $x_kx_{k+1}$. For $\alpha<\frac12$ this excludes $s(k,2)=2$, since $2-2\alpha>1$. For $\alpha>\frac12$ it excludes $s(k,2)=0$. As $x$ contains $3$ different words of length $2$, no other one is missing.
+
+  *Step 2.* The distances in (b) are $q$ or $q+1$. We have $x_n=1$ if and only if there is an integer $j$ with $n\alpha+\beta<j\le(n+1)\alpha+\beta$, that is, $n+1=\lceil\frac{j-\beta}\alpha\rceil$. Each $j$ with $j>\beta$ gives one such $n\ge0$, and different $j$ give different $n$, because $\frac1\alpha>1$. So the successive ones belong to successive $j$, and their distance is $\lceil t+\frac1\alpha\rceil-\lceil t\rceil$ with $t=\frac{j-\beta}\alpha$. This integer differs from $\frac1\alpha$ by less than $1$, and $\frac1\alpha$ is not an integer. So it is $q$ or $q+1$.
+
+  *Step 3.* Both distances occur infinitely often. Otherwise the distances would be equal from some place on, and $x$ would be periodic from this place on. This contradicts [[top.symbolic.sturmian]] (c).
+
+  *Step 4.* Part (c) holds. In $\ldots000111\ldots$ the words of length $n$ contain any number of ones from $0$ to $n$. For $n\ge2$ two of these numbers differ by more than $1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.symbols.missing-pair
+requires:
+- atom: top.symbolic.sturmian
+  capability: apply
+  reason: There are three words of length two, and each block has nearly the expected number of ones.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+- id: s2
+  output: The distances in (b) are $q$ or $q+1$.
+- id: s3
+  output: Both distances occur infinitely often.
+- id: s4
+  output: Part (c) holds.
+lean:
+  path: lean/Arche/Lessons/Astra/TopSymbols2/MissingPair.lean
+  declaration: Arche.Lessons.Astra.TopSymbols2.MissingPair.missing_pair
+  scope: For every irrational slope in (0,1) and real intercept there are three pairs. 00 occurs exactly below half
+    and 11 exactly above. Both possible gaps occur arbitrarily late by density of phases. The two-sided step fails
+    balance at each length ≥ 2.

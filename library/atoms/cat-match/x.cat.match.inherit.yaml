@@ -1,0 +1,30 @@
+id: x.cat.match.inherit
+kind: problem
+cluster: cat-match
+status: draft
+title: What is passed on?
+gist: Decide for four properties of a map of sets whether they pass to its pullback, and prove one of them with
+  arrows only.
+body: |-
+  Let $f:X\to Z$ and $g:Y\to Z$ be functions and $p:P\to X$ the pullback of $g$ along $f$. Which of these properties does $p$ have whenever $g$ has it? Prove it or give an example.
+
+  (a) Every fibre is finite.
+
+  (b) The map is constant.
+
+  (c) The map is not surjective.
+
+  (d) The map has a section, that is, a map in the other direction such that one gets the identity if one applies first this map and then the given one.
+
+  (e) Show that (d) passes on in every category in which the pullback exists.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.match.fibres
+  capability: apply
+  reason: Properties of all fibres pass on.
+cue: named
+difficulty:
+- idea

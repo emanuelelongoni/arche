@@ -1,0 +1,53 @@
+id: x.comb.pairs.fixed-start.solution
+kind: solution
+cluster: comb-pairs
+status: draft
+title: Exchange along the way of the coin
+gist: If the opponent reached a missed vertex, a maximum matching could be changed along the way so that it misses
+  the start.
+body: |-
+  *The answer*
+
+  (a) The second player.
+
+  *The argument*
+
+  *Step 1.* In (a) the second player can always win. Divide the board into eight rectangles with two rows and four columns. In each of them number the squares $(i,j)$ with $i\in\{0,1\}$ and $j\in\{0,1,2,3\}$. A knight can go from $(0,j)$ to $(1,j+2)$ for $j=0,1$ and to $(1,j-2)$ for $j=2,3$. These four pairs cover the rectangle. So there is a perfect matching, and [[comb.pairs.coin-game]] applies.
+
+  *Step 2.* If every maximum matching covers $v$, then $P$ can always win. Let $M$ be a maximum matching. $P$ always moves to the partner in $M$. Let the way be $v=v_0,v_1,\ldots,v_k$ with the last move by the opponent, or $k=0$. Then $k$ is even, and $v_0v_1,v_2v_3,\ldots,v_{k-2}v_{k-1}$ are edges of $M$. If $M$ missed $v_k$, replace these $\frac k2$ edges by $v_1v_2,v_3v_4,\ldots,v_{k-1}v_k$. This gives a matching with as many edges that misses $v_0$, a contradiction. So $v_k$ has a partner. It has not been visited, because the vertices visited before $v_k$ are partners of each other. So $P$ always has a move.
+
+  *Step 3.* If some maximum matching $M$ misses $v$, then the opponent can always win. The opponent always moves to the partner in $M$. Let the way be $v=v_0,v_1,\ldots,v_k$ with the last move by $P$. As in the second step of the proof of [[comb.pairs.coin-game]], the vertex $v_k$ has a partner, because otherwise the way would be an augmenting path, which is impossible by [[comb.matchings.berge]]. And this partner has not been visited. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.pairs.fixed-start
+requires:
+- atom: comb.matchings.berge
+  capability: apply
+  reason: A maximum matching has no augmenting path.
+- atom: comb.pairs.coin-game
+  capability: apply
+  reason: The player who can answer with the partner wins.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) the second player can always win.
+  title: The knight
+- id: s2
+  output: If every maximum matching covers $v$, then $P$ can always win.
+  title: Every maximum matching covers the start
+- id: s3
+  output: If some maximum matching $M$ misses $v$, then the opponent can always win.
+  title: Some maximum matching misses the start
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Coin.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Coin.fixedStart
+  scope: (a) With the moves of a knight on the 8 x 8 board the second player can always win and the first cannot,
+    by the perfect matching from the eight rectangles. (b) For every finite graph and every vertex v, the player
+    to move from v can always win exactly if every maximum matching covers v, and otherwise the opponent can. The
+    exchange of the k/2 edges along the way is made one edge after the other from the present end of the way.

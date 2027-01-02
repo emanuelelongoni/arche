@@ -23,6 +23,25 @@ references:
 - grp.nilpotent.stability-group-of-two-steps
 - grp.zoo.dn
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The computation uses the presentation and normal form of $D_4$ to check that $r^k s$ has order $2$ and conjugates $r$ to $r^{-1}$.
+- atom: grp.nilpotent.stability-group-of-two-steps
+  capability: apply
+  reason: The proof identifies the listed automorphisms with $\mathrm{Cr}(D_4/N,N)$ and explains why $D_4/N$ acts by inversion.
+- atom: grp.products.crossed-homomorphism
+  capability: apply
+  reason: The condition on a crossed homomorphism is tested on the non-trivial coset $sN$ and produces the four values $d$.
+- atom: grp.homs.homs-from-finite-cyclic
+  capability: apply
+  reason: Part (b) counts $\mathrm{Hom}(C_2,C_4)$ by sending the generator of $C_2$ to an element whose square is the identity.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Part (b) uses that $N$ is abelian, so $Z(N)=N\cong C_4$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $D_4/N\cong C_2$ is used in the identification with crossed homomorphisms.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]].'

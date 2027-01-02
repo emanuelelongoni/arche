@@ -19,6 +19,19 @@ references:
 - grp.permutations.eg-cayley-quaternion
 - grp.permutations.order-twice-odd
 - grp.permutations.sign-of-a-cycle
+requires:
+- atom: grp.permutations.cycle-type-of-a-translation
+  capability: apply
+  reason: In (a) it makes $\lambda(g)$ a product of $n/m$ cycles of length $m$, and in (b) it makes $\lambda(a)$ a single cycle of length $8$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The step since $m$ divides $n$ is the theorem that the order of $g$ divides the order of the group.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: It is what makes the cycle-length sign computation apply to the permutations $\lambda(g)$ and $\lambda(a)$ of the finite set $G$.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The sign of a cycle is $(-1)^{k-1}$, so each odd-length cycle in (a) is even and the $8$-cycle in (b) is odd.
 annotations:
   technique_note:
   - None from the registry. Both parts read the sign off the cycle type given by [[grp.permutations.cycle-type-of-a-translation]].

@@ -11,3 +11,10 @@ source:
   first: 223
   last: 231
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The claim speaks of the upper and lower unitriangular matrices in $GL_2(F)$, so those matrix subgroups must be known.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The claim asserts that the subgroup generated there is solvable, which requires the definition by an abelian series.

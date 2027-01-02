@@ -13,3 +13,13 @@ source:
 refutes: grp.order.false-monotone-bijection-is-isomorphism
 references:
 - grp.order.finite-monotone-bijection-equal-relation-sizes
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: recognise
+  reason: The witness orders $X = \lbrace p, q \rbrace$ first as an antichain, where the only relations are $p \le p$ and $q \le q$, and then as a chain with $p < q$, so the reader must see both orders as cases of the definitions of antichain and chain.
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: The identity map is said to preserve the order because the relations $p \le p$ and $q \le q$ of the antichain hold in the chain, which is exactly the condition for an order-preserving map.
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: The refutation is that the inverse does not preserve the order, since $p \le q$ holds in the chain and not in the antichain, so the reader needs the definition of an order isomorphism to see that the identity map is not one.

@@ -5,7 +5,7 @@ status: draft
 body: |-
   *How the choice could be made.* One inclusion, $B \subseteq N_G(U)$, is free, and orders are available from the formula for $|GL_2(\mathbb{F}_p)|$ and from Sylow's theorems. So the plan is to pin down $|N_G(U)|$ and let the count give the reverse inclusion.
 
-  **Answer.** (d), (f), (i), (a), (g), (b), (e). Lines (c) and (h) do not belong. Other orders are also correct. Line (i) needs $|G|$, from (d); line (a) needs $[G : B]$, from (d), and $B \subseteq N_G(U)$, from (f); line (g) needs $n_p$, from (i), and that $n_p$ divides $p + 1$, from (a) and (i); then (b) and (e) come last, in that order. So an order is correct exactly when (d) comes before (i), (d) and (f) come before (a), (a) and (i) come before (g), and the order ends with (g), (b), (e). There are five such orders: the one above, and (d), (f), (a), (i), …; (d), (i), (f), (a), …; (f), (d), (i), (a), …; (f), (d), (a), (i), …, each ending (g), (b), (e).
+  **Answer.** (d), (f), (i), (a), (g), (b), (e). Lines (c) and (h) do not belong. Other orders are also correct. Line (i) needs $|G|$, from (d); line (a) needs $[G : B]$, from (d), and $B \subseteq N_G(U)$, from (f); line (g) needs $n_p$, from (i); line (b) needs (a), (g) and (i), since $n_p = p + 1$ follows only once $n_p$ is known to divide $p + 1$; and (e) comes last. So an order is correct exactly when (d) comes before (i), (i) before (g), (d) and (f) before (a), and the order ends with (b), (e). There are nine such orders. Before (b) and (e), the other five lines can stand as dfiag, dfiga, dfaig, difag, difga, digfa, fdiag, fdiga or fdaig.
 
   The chain: (d) gives $|G|$ and $[G : B]$ ([[grp.linear.order-of-gl]]); (f) gives $B \subseteq N_G(U)$, because $U$ is the kernel of the map from $B$ to its diagonal ([[grp.linear.unitriangular-normal-in-triangular]]); (i) uses $|G|$ to see that $U$ is a Sylow $p$-subgroup, and identifies $n_p$ with an index ([[grp.sylow.counting]]); (a) is the tower law ([[grp.cosets.index-multiplicative]]); (g) uses $n_p \equiv 1 \pmod p$, and a number congruent to $1$ modulo $p$ between $1$ and $p + 1$ is $1$ or $p + 1$; (b) rules out $1$; (e) is the move.
 
@@ -29,6 +29,34 @@ references:
 - grp.sylow.normaliser-self-normalising
 - grp.sylow.sylow-of-gl
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The order formula gives $|G| = p(p-1)^2(p+1)$ and shows that $p$ is the full power of $p$ dividing $|G|$, as used in (d) and (i).
+- atom: grp.linear.unitriangular-normal-in-triangular
+  capability: apply
+  reason: Normality of $U$ in $B$ gives $B \subseteq N_G(U)$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Line (i) treats $U$ as a Sylow $p$-subgroup because of its order.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: 'The number $n_p$ is $[G : N_G(U)]$ and satisfies $n_p \equiv 1 \pmod p$.'
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The solution compares the indices $[G : N_G(U)]$ and $[G : B]$.'
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: 'The inclusion $B \le N_G(U) \le G$ makes $[G : N_G(U)]$ divide $[G : B]$.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Equal indices in the finite group $G$ give $|N_G(U)| = |B|$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The subgroup $N_G(U)$ is the normaliser whose equality with $B$ is being proved.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The definition of $C_G(U)$ explains why line (c) is about the centraliser rather than the normaliser and why line (h) fails.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]]. The direct route uses no technique from the registry: it

@@ -14,3 +14,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Parts (a) and (b) ask for abelian $p$-groups, so the definition of a $p$-group is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) requires the group not to be cyclic, so the meaning of a cyclic group is needed.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Both parts concern characteristic subgroups of order $p$, so the reader needs the definition of a characteristic subgroup.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Part (b) excludes elementary abelian groups, so the defining property of an elementary abelian group is needed.

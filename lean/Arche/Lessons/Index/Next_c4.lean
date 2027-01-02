@@ -1,0 +1,29 @@
+import Arche.Lessons.Next.C4Numeric.BauerFike
+import Arche.Lessons.Next.C4Numeric.Cancellation
+import Arche.Lessons.Next.C4Numeric.Distance
+import Arche.Lessons.Next.C4Numeric.Dominant
+import Arche.Lessons.Next.C4Numeric.EachStep
+import Arche.Lessons.Next.C4Numeric.Elimination
+import Arche.Lessons.Next.C4Numeric.FalseEigenvalues
+import Arche.Lessons.Next.C4Numeric.FalseJacobi
+import Arche.Lessons.Next.C4Numeric.FalsePivoting
+import Arche.Lessons.Next.C4Numeric.FewEigenvalues
+import Arche.Lessons.Next.C4Numeric.GaussSeidel
+import Arche.Lessons.Next.C4Numeric.InverseIteration
+import Arche.Lessons.Next.C4Numeric.Iteration
+import Arche.Lessons.Next.C4Numeric.ManyRoundings
+import Arche.Lessons.Next.C4Numeric.Nearby
+import Arche.Lessons.Next.C4Numeric.PivotGrowth
+import Arche.Lessons.Next.C4Numeric.QRSolve
+import Arche.Lessons.Next.C4Numeric.RankOne
+import Arche.Lessons.Next.C4Numeric.Refuted
+import Arche.Lessons.Next.C4Numeric.Rotation
+import Arche.Lessons.Next.C4Numeric.Rounding
+import Arche.Lessons.Next.C4Numeric.SeidelRate
+import Arche.Lessons.Next.C4Numeric.SelfCorrection
+import Arche.Lessons.Next.C4Numeric.SmallPivot
+import Arche.Lessons.Next.C4Numeric.Summation
+import Arche.Lessons.Next.C4Numeric.Triangular
+import Arche.Lessons.Next.C4Numeric.TwoLines
+
+

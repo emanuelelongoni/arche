@@ -21,6 +21,22 @@ references:
 - grp.free.cyclic-and-abelian-presentations
 - grp.free.false-remove-all-redundant-relators-at-once
 - tech.change-the-presentation
+requires:
+- atom: grp.free.tietze-transformations
+  capability: apply
+  reason: Removing both relators in step 3 would require a move (T2) justified by the relators remaining at that moment.
+- atom: grp.free.generator-elimination
+  capability: apply
+  reason: Running step 4 after removing only $a^4$ uses the substitution $a = cb$ to eliminate the generator $a$.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: Statement 3 identifies $\langle b, c \mid b^4,\ c^2,\ cbc^{-1}b^{-1} \rangle$ with $C_4 \times C_2$, of order $8$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The map of step 5 exists because the relators of $\langle b, c \mid c^2,\ cbc^{-1}b^{-1} \rangle$ vanish under $b \mapsto 1$ and $c \mapsto 0$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: If $b^4$ were a consequence it would map to the identity, but $b$ maps to $1$ and $c$ to $0$ under the map of step 5.
 annotations:
   technique_note:
   - '[[tech.change-the-presentation]] (steps 4 and 5 and the correction). The flaw itself is found by

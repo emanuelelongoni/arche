@@ -19,3 +19,28 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.classification.order-8
+  capability: read
+  reason: The five groups of order $8$ and the symbols $C_4 \times C_2$, $C_2^3$ and $D_4$ come from the classification.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The statements use the direct products $C_4 \times C_2$, $C_2^3$ and $H \times K$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The group $D_4$ appears in the comparisons and needs its definition.
+- atom: grp.foundations.involution
+  capability: read
+  reason: Counting involutions requires the meaning of an element of order two.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The assertion about elements of order $4$ uses the order of an element directly.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertions about normal subgroups isomorphic to $C_4$ or of order $4$ require the definition of a normal subgroup.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question asks whether groups are isomorphic to a direct product or to $C_4$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_4$ and $C_2$ appearing in the statements are cyclic groups whose meaning is needed.

@@ -8,7 +8,7 @@ namespace Arche.Developments.NothingEqual.Claim5
 
 /-!
 Certificate for the claim `m5` of `dev.alg.laws.free-unique.nothing-equal-without-reason`, stated in
-the problem "A law for all square matrices".
+the problem "A law for all 2 × 2 matrices".
 
 The proof does not use that the determinant is multiplicative. What is proved is that the equation
 for the two matrices of variables, or for all integer matrices, gives the equation over every

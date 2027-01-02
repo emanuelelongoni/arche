@@ -21,3 +21,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality is used in the statement for $N$ and in several of the lines for $N\cap L$ and $L$ inside $X$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The letter $P$ names a Sylow $p$-subgroup of $N$, so the definition of Sylow subgroup is needed to understand the hypotheses and line 4.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The groups $N_G(P)$, $N_G(L)$ and $N_X(P)$ occurring in the lines are normalisers, whose definition is needed to read them.
+- atom: grp.sylow.frattini-argument
+  capability: read
+  reason: The lines quote the Frattini argument to assert $G=N\,N_G(P)$ and $X=(N\cap L)\,N_X(P)$.

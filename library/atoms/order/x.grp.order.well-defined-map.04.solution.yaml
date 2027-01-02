@@ -14,10 +14,16 @@ solves: x.grp.order.well-defined-map.04
 techniques: []
 references:
 - grp.order.well-defined-operation.proof-change-one-argument-at-a-time
+requires:
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: The final step uses transitivity to pass from $xy\sim x'y$ and $x'y\sim x'y'$ to $xy\sim x'y'$.
+- atom: grp.order.well-defined-operation
+  capability: apply
+  reason: The first two steps use compatibility on the right and on the left to multiply $x\sim x'$ by $y$ and $y\sim y'$ by $x'$.
 annotations:
   technique_note:
-  - None from the registry. The step changes one factor of a product at a time and joins the two steps
-    by transitivity, a move proposed for the registry in the section on techniques below.
+  - None from the registry. The step changes one factor of a product at a time and joins the two steps by transitivity.
   related_uses:
   - The same middle term appears in [[grp.order.well-defined-operation.proof-change-one-argument-at-a-time]],
     in the proof that congruence modulo $n$ respects addition, where $a + b \equiv a' + b'$ is reached

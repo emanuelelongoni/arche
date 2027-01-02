@@ -1,0 +1,65 @@
+# One definition, and the proof that two products agree, said in five settings. What changes stands in bold.
+steps:
+- There
+- Back
+- Together
+worlds:
+- name: In any category
+  says: 'Let $X$ and $Y$ be **objects**. A product is **an object $P$ with arrows $p : P \to X$ and $q : P \to Y$**, such
+    that:
+
+
+    > for every object $S$ and all arrows $a : S \to X$ and $b : S \to Y$ **there is exactly one arrow $u : S \to P$ with
+    $p \circ u = a$ and $q \circ u = b$**.'
+  proof:
+  - '$P$ has arrows to $X$ and $Y$. Since $Q$ is a product, there is **an arrow $f : P \to Q$ that keeps the projections**.'
+  - 'With the roles exchanged there is **an arrow $g : Q \to P$ that keeps them too**.'
+  - 'There and back is **an arrow $P \to P$ that keeps the projections. So is $1_P$, and there is only one. The same holds
+    at $Q$. So $P$ and $Q$ are isomorphic**.'
+- name: Sets
+  says: 'Let $X$ and $Y$ be **sets**. A product is **a set $P$ with maps $p : P \to X$ and $q : P \to Y$**, such that:
+
+
+    > for every set $S$ and all maps $a : S \to X$ and $b : S \to Y$ **there is exactly one map $u : S \to P$ with $p(u(s))
+    = a(s)$ and $q(u(s)) = b(s)$ for all $s$**.'
+  so: 'The set of pairs is one. So is every set whose elements answer each pair $(x, y)$ exactly once.'
+  proof:
+  - 'Each element of $P$ gives two answers. Since $Q$ is a product, **exactly one element of $Q$ gives the same two. Send
+    it there**.'
+  - 'With the roles exchanged, **send each element of $Q$ to the one of $P$ with the same answers**.'
+  - 'There and back **leads to an element with the same two answers, and there is only one. So the elements of $P$ and $Q$
+    are matched one to one**.'
+- name: Whole numbers, by division
+  says: 'Let $X$ and $Y$ be **positive whole numbers**. A product is **a positive whole number $P$ that divides $X$ and
+    divides $Y$**, such that:
+
+
+    > for every positive whole number $S$ that divides $X$ and divides $Y$ **$S$ divides $P$**.'
+  so: 'It is the greatest common divisor. Between two numbers there is at most one arrow, so "exactly one" asks only that
+    there is one.'
+  proof:
+  - '$P$ divides $X$ and $Y$. Since $Q$ is a product, **$P$ divides $Q$**.'
+  - 'With the roles exchanged, **$Q$ divides $P$**.'
+  - 'There and back: **two positive whole numbers that divide each other are equal. So $P = Q$, and there is only one greatest
+    common divisor**.'
+- name: Real numbers, by size
+  says: 'Let $X$ and $Y$ be **real numbers**. A product is **a real number $P$ with $P \le X$ and $P \le Y$**, such that:
+
+
+    > for every real number $S$ with $S \le X$ and $S \le Y$ **$S \le P$**.'
+  so: It is the smaller of the two.
+  proof:
+  - '$P \le X$ and $P \le Y$. Since $Q$ is a product, **$P \le Q$**.'
+  - 'With the roles exchanged, **$Q \le P$**.'
+  - 'There and back: **$P \le Q$ and $Q \le P$ give $P = Q$**.'
+- name: Subsets, by inclusion
+  says: 'Let $X$ and $Y$ be **subsets of one set**. A product is **a subset $P$ with $P \subseteq X$ and $P \subseteq Y$**,
+    such that:
+
+
+    > for every subset $S$ with $S \subseteq X$ and $S \subseteq Y$ **$S \subseteq P$**.'
+  so: 'It is the intersection $X \cap Y$.'
+  proof:
+  - '$P \subseteq X$ and $P \subseteq Y$. Since $Q$ is a product, **$P \subseteq Q$**.'
+  - 'With the roles exchanged, **$Q \subseteq P$**.'
+  - 'There and back: **two sets that contain each other are equal. So $P = Q$**.'

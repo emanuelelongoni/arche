@@ -14,3 +14,13 @@ refutes: grp.foundations.false-square-of-product
 references:
 - grp.foundations.cancellation-left
 - grp.foundations.cancellation-right
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The witness calculates $(ab)^2$ for $a = (1\,2)$ and $b = (2\,3)$ as permutations of three points, so the multiplication of those permutations is needed.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B08.lean
+  declaration: Arche.Lessons.Sol.L1.B08.squareOfProduct
+  scope: 'For the two transpositions of S3: the values of ab (the 3-cycle 0 to 1 to 2) and of (ab)^2 (the inverse
+    3-cycle), a^2 = b^2 = 1 and (ab)^2 different from a^2 b^2; in any group the two sides are equal exactly when
+    a and b commute, and the claim is false.'

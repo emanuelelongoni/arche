@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The first question counts elements of cycle type $(3,3)$ in $S_6$, so the definition of cycle type is directly involved.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The description as a product of two disjoint three-cycles uses the definition of a cycle and of disjoint support.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The second question asks for the order of the centraliser of $(1\,2\,3)(4\,5\,6)$, the subgroup of elements commuting with it.

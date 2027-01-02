@@ -20,12 +20,41 @@ references:
 - grp.products.direct-product
 - grp.zoo.pruefer-group-subgroups
 - grp.zoo.v4
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The four answers repeatedly use an element being of order $2$ or of infinite order, so the order of an element is needed.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Part (a) compares the order of $\overline{1/2}$ under an isomorphism, and part (d) excludes a subgroup isomorphic to $\mathbb{Z}$ because $\mathbb{Z}$ has an element of infinite order.
+- atom: grp.zoo.pruefer-group-subgroups
+  capability: apply
+  reason: Parts (a), (c) and (d) use its statements on orders, the layers $L_n$, and $\mathbb{Z}(p^\infty)/L_n \cong \mathbb{Z}(p^\infty)$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The elements $(-1, 1)$ and $(1, -1)$ and the subgroup lists $A$ and $B$ live in the direct product, so its componentwise product is used.
+- atom: grp.products.eg-roots-of-unity
+  capability: read
+  reason: The entries $(-1, 1)$ and $(1, -1)$ belong to the multiplication factors of the product, so the identification of those factors is needed.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The class $\overline{1/2}$ in $\mathbb{Z}(2^\infty)$ and the quotient groups in the other parts need the definition of these fraction groups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (c) treats the quotient by $L_n$ and uses the displayed isomorphism $\mathbb{Z}(p^\infty)/L_n \cong \mathbb{Z}(p^\infty)$.
 annotations:
   technique_note:
-  - None from the registry. Each part compares a property that isomorphisms preserve (orders of elements,
-    the shape of the subgroup lattice) or quotes the list of subgroups.
+  - None from the registry. Each part compares a property that isomorphisms preserve (orders of elements, the shape
+    of the subgroup lattice) or quotes the list of subgroups.
   related_uses:
-  - Exercise 10 separates $\mathbb{Q}$ from $\mathbb{Q} \times \mathbb{Q}$ by a preserved property in
-    the same way; the failure in (b) is the failure in [[grp.zoo.v4]], a product of two cyclic groups
-    of order $2$ with three subgroups of order $2$. (A group whose subgroups form a chain is a cyclic
-    group of prime-power order or a Prüfer group; that is not proved here.)
+  - Exercise 10 separates $\mathbb{Q}$ from $\mathbb{Q} \times \mathbb{Q}$ by a preserved property in the same way;
+    the failure in (b) is the failure in [[grp.zoo.v4]], a product of two cyclic groups of order $2$ with three
+    subgroups of order $2$. (A group whose subgroups form a chain is a cyclic group of prime-power order or a Prüfer
+    group; that is not proved here.)
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B29.lean
+  declaration: Arche.Lessons.Sol.L8.B29.pruefer_true_false
+  scope: 'All four verdicts, with the Prüfer group taken as the p-primary part of Q/Z and, in (b), as the p-power
+    roots of unity: the two subgroups of order 2 in the product are not comparable while each factor has its subgroups
+    in a chain. In (c) infinitude of the quotient by a proper subgroup is proved from divisibility, not from the
+    list of layers, and the isomorphism of the quotient by a layer with the whole group is left out.'

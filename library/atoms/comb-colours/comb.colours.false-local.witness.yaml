@@ -1,0 +1,39 @@
+id: comb.colours.false-local.witness
+kind: witness
+cluster: comb-colours
+status: draft
+title: A forest wherever one looks
+gist: In a graph without cycles of length at most a hundred every small part is a forest, but the whole can need
+  more than three colours.
+body: |-
+  *The example*
+
+  By [[comb.graphs.girth]] with $k=3$ and $l=100$ there is a graph without cycles of length at most $100$ that cannot be coloured with three colours. A part with at most $100$ vertices has no cycle at all, because a cycle in it would have a length of at most $100$. By [[comb.graphs.bipartite]] it can be coloured with two colours.
+
+  *Where the argument breaks*
+
+  The colourings of the small parts do not fit together. In every connected piece of a small part the two colours can be exchanged, and still no choice of the colourings agrees everywhere. The numbers $100$ and $3$ can be replaced by any others.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.colours.false-local
+requires:
+- atom: comb.graphs.girth
+  capability: apply
+  reason: It gives the graph.
+- atom: comb.graphs.bipartite
+  capability: apply
+  reason: A graph without odd cycles can be coloured with two colours.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Dice.lean
+  declaration: Arche.Lessons.Next.N7Colours.Dice.wherever_one_looks
+  scope: 'The claim is refuted by the graph from the theorem on girth: each part with at most 100 vertices has no
+    cycle, and so has two colours by the certified theorem on odd cycles. The remarks are included for any numbers
+    m and k in place of 100 and 3, and for m, k >= 2 it is proved that no choice of colourings of the small parts
+    agrees at all common vertices. The remark that these colourings can be exchanged or changed is not formalised.'

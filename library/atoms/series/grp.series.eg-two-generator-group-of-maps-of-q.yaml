@@ -42,3 +42,22 @@ references:
 - grp.free.fg-subgroup-not-fg
 - grp.series.chain-conditions-closure
 - grp.series.endomorphisms-under-chain-conditions
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The statements that $G$ satisfies Max-n and lacks Max, Max-sn and Min-n use the corresponding chain conditions on subgroups or normal subgroups.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The assertion that the subgroups of the normal subgroup $A$ are subnormal in $G$ needs the definition of a subnormal subgroup.
+- atom: grp.series.chain-conditions-closure
+  capability: apply
+  reason: 'Part 2 of the closure theorem applies in its weaker form: the normal subgroups of $G$ inside $A$ satisfy the ascending chain condition, and $G/A \cong \mathbb{Z}$ satisfies Max-n, which gives Max-n for $G$.'
+- atom: grp.series.max-iff-subgroups-finitely-generated
+  capability: apply
+  reason: The failure of Max and of Max-n is inferred from the subgroup $A$ not being finitely generated.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: The classification of subgroups of $\mathbb{Z}$ gives the form of $B \cap \mathbb{Z}$ in the proof and shows that $\mathbb{Z}$ has no infinite strictly ascending chain of subgroups.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The map $[k,r] \mapsto k$ with kernel $A$ gives $G/A \cong \mathbb{Z}$ by the first isomorphism theorem.

@@ -15,3 +15,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The problem asks about elements of order $2$ in $A_4$, so the definition of $A_4$ as even permutations is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The problem asks for elements of order $2$ and for a group with exactly one element of order $2$, so that notion of order must be understood.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (b) asks about the centre, so the definition of the centre is needed.

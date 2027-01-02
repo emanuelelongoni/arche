@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of the embedding theorem: generators and relations inside a rational vector space.**
+  **Proof of the embedding theorem: generators and relations inside a rational vector space.**
 
   *Idea.* Write $G$ as a quotient $F/R$ of a group $F$ of integer coordinate vectors. Enlarge $F$ to the group $V$ of rational coordinate vectors, which is divisible, and keep $R$: then $F/R$ sits inside $V/R$, and a quotient of a divisible group is divisible.
 
@@ -20,27 +20,30 @@ source:
   last: 452
 cited_uses:
 - atom: grp.abelian.divisible-closure
-  citation: '[[grp.homs.first-isomorphism]], part 1 of [[grp.abelian.divisible-closure]]. Not Zorn''s
-    lemma, nor any form of choice: every object is given by a formula.'
+  citation: '[[grp.homs.first-isomorphism]], part 1 of [[grp.abelian.divisible-closure]]. Not Zorn''s lemma, nor
+    any form of choice: every object is given by a formula.'
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.homs.first-isomorphism]], part 1 of [[grp.abelian.divisible-closure]]. Not Zorn''s
-    lemma, nor any form of choice: every object is given by a formula.'
+  citation: '[[grp.homs.first-isomorphism]], part 1 of [[grp.abelian.divisible-closure]]. Not Zorn''s lemma, nor
+    any form of choice: every object is given by a formula.'
 references:
 - grp.abelian.divisible-closure
 - grp.homs.first-isomorphism
 annotations:
   uses_note:
-  - '[[grp.homs.first-isomorphism]], part 1 of [[grp.abelian.divisible-closure]]. Not Zorn''s lemma, nor
-    any form of choice: every object is given by a formula.'
+  - '[[grp.homs.first-isomorphism]], part 1 of [[grp.abelian.divisible-closure]]. Not Zorn''s lemma, nor any form
+    of choice: every object is given by a formula.'
   packaging:
   - 'Direct: a construction.'
 proves: grp.abelian.embeds-in-divisible
 requires:
 - atom: grp.abelian.divisible-closure
   capability: apply
-  reason: Pass divisibility from the rational vector space to its quotient by the
-    relation subgroup.
+  reason: Pass divisibility from the rational vector space to its quotient by the relation subgroup.
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: Identify the original group with the quotient of the free abelian group
-    by its relation kernel.
+  reason: Identify the original group with the quotient of the free abelian group by its relation kernel.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianDivisible2/Embedding.lean
+  declaration: Arche.Lessons.Astra.AbelianDivisible2.Embedding.presentation
+  scope: Every abelian group is isomorphic to a subgroup of a divisible group. Transfers the relations among integral
+    coordinate vectors to the rational vector space of finitely supported functions.

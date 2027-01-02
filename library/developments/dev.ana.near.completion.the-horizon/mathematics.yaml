@@ -2,15 +2,14 @@
 - id: m1
   place: 'The opening: lamps on a drawing'
   claim: >
-    An eye at the height 1 above a plane ground looks at an upright pane at the distance 1. The point of the ground at the
-    distance n (n >= 1) straight ahead appears on the pane at the depth 1/n below the height of the eye (the point of the
+    An eye at the height 1 above a plane ground looks at an upright pane at the distance 1, perpendicular to the direction straight ahead. The point of the ground that is n ahead (n >= 1),
+    measured along the ground from the point below the eye, appears on the pane at the depth 1/n below the height of the eye (the point of the
     pane on the segment from the eye to it).
   lean:
     path: lean/Arche/Developments/TheHorizon/Claim1.lean
     declaration: Arche.Developments.TheHorizon.Claim1.certificate
     scope: 'The claim, in coordinates in space: the segment from the eye to the point of the ground meets the pane in one
-      point, and that point is 1/n below the height of the eye. Proved for every real distance s >= 1, and also when the
-      point of the ground lies a to the right of the line straight ahead. For two such points the distance on the pane is
+      point, and that point is 1/n below the height of the eye. Proved for every real distance s >= 1, and also when the point of the ground lies a to the right of the line straight ahead (to the left for a < 0), so that s is only its forward coordinate, as for the lamps of the text. For two such points the distance on the pane is
       sqrt(a^2+1) |1/s - 1/t|, so it is |1/s - 1/t| for a = 0. That the horizon is drawn at the height of the eye is not
       part of the statement.'
     status: certified
@@ -46,7 +45,7 @@
   lean:
     path: lean/Arche/Developments/TheHorizon/Claim3.lean
     declaration: Arche.Developments.TheHorizon.Claim3.certificate
-    scope: All parts of the claim. The larger space {0, 1, 1/2, ...} has the distance of the real line. It is also proved
+    scope: All parts of the claim. In the tool of m10, with the lamps bright and dark in turn, the odd lamps from the seventh on are bright and the even ones dark; exchange 0 and 1. The first six are free there, and they change no limit. The larger space {0, 1, 1/2, ...} has the distance of the real line. It is also proved
       that the gap 1/n - 1/(n+1) is positive.
     status: certified
     axioms:
@@ -125,7 +124,7 @@
 - id: m8
   place: Exercise 'Maps move along'
   claim: >
-    Let i : X -> Y, i' : X' -> Y', i'' : X'' -> Y'' be completions (isometries with dense image into complete metric spaces),
+    Let i : X -> Y, i' : X' -> Y', i'' : X'' -> Y'' be completions (maps that preserve distances, with dense image, into complete metric spaces),
     f : X -> X' and g : X' -> X'' uniformly continuous. There is exactly one continuous F : Y -> Y' with F(i(x)) = i'(f(x));
     the map of g o f is the composite of the maps of g and f; if f is bijective with uniformly continuous inverse, F is
     bijective. For h(x) = x/(1+|x|) from the line to (-1,1), which has a continuous inverse and satisfies |h(x)-h(y)| <=
@@ -143,3 +142,46 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: '''The laws move in'': what passes from a dense part to the whole space'
+  claim: >-
+    Let D be a dense subset of a metric space X. If two continuous maps from X to a metric space are equal on D, they are equal everywhere. If two continuous
+    functions f and g from X to the real numbers satisfy f(x) <= g(x) for all x in D, then f(x) <= g(x) for all x in X. For < this fails: 0 < |x| holds
+    for all real x other than 0, which are dense on the line, and not for x = 0.
+  lean:
+    path: lean/Arche/Developments/TheHorizon/Claim9.lean
+    declaration: Arche.Developments.TheHorizon.Claim9.certificate
+    scope: 'All parts of the claim, for all metric spaces, by the argument of the text: take a sequence in D that converges to the point. Dense means, as
+      on the page, that every point is a limit of points of D. The application to the laws of a normed space in its completion is not part of the statement.'
+    status: certified
+    axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: >-
+    The lamps that the reader lights (web/components/study/hands/ana-near/horizon.tsx)
+  claim: >-
+    Let X = {1, 2, 3, ...} with d(m,n) = |1/m - 1/n|, and Y its completion {0, 1, 1/2, 1/3, ...} with i(n) = 1/n. A
+    function f from X to the real numbers extends to a continuous function on Y if and only if f(n) converges, and
+    changing finitely many values changes neither this nor the limit. For f(n) = 1 if 10 divides n and 0 otherwise,
+    and for f(n) = (1 + cos(pi log2 n))/2, there is no limit; for the second f(n+1) - f(n) tends to 0, and f(2n) = 1 -
+    f(n), with f(n) in {0, 1} for n a power of 2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaNearCompletionTheHorizon1/Horizon.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaNearCompletionTheHorizon1.Horizon.certificate
+    scope: "Continuous extension iff convergence in the reciprocal metric completion, invariance of all limits and extendibility under finite changes, both nonconvergence examples, vanishing successive differences for the cosine, doubling and powers of two. The formulas are the rules of the tool; a reader may change the first six values, and then the statements on limits still hold."
+- id: m11
+  place: >-
+    The two walks along the lamps (web/components/study/hands/ana-near/wishes.tsx)
+  claim: >-
+    On X = {1, 2, 3, ...} with d(m,n) = |1/m - 1/n| the sequences n, 2n and n^2 are Cauchy sequences, and the distance
+    of the nth terms of any two of them tends to 0. The distance of n, of 2n and of n^2 from the constant k tends to
+    1/k. The sequence 1, k, 1, k, ... is a Cauchy sequence only for k = 1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaNearCompletionTheHorizon1/Sequences.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaNearCompletionTheHorizon1.Sequences.certificate
+    scope: "All three walks indexed from n = 1 are Cauchy, with all pairwise distances tending to zero and distances to k tending to 1/k. Alternation between 1 and k is Cauchy exactly for k = 1."

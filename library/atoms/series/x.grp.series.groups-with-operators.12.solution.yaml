@@ -27,6 +27,34 @@ references:
 - grp.homs.n-over-c
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.factor-through-the-quotient
+requires:
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The cancellation in $c_{gn}(x)=g n x n^{-1} g^{-1}=g x g^{-1}$ uses that $N$ is abelian.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: That conjugation by $g$ maps $N$ into $N$, and that $H$ is normal in $G$ exactly when $gHg^{-1}\subseteq H$, are the normality criteria used here.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The symbols $t=gN$ and $t'=g'N$ are elements of the quotient group, and its identity coset acts as the identity.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The assertion that the restriction of $c_g$ to $N$ is an endomorphism of $N$ rests on conjugation by an element being an automorphism.
+- atom: grp.series.operator-group
+  capability: apply
+  reason: The characterization of a $G/N$-subgroup by $gHg^{-1}\subseteq H$ for all $g$ uses the definition of admissible subgroups for these operators.
+- atom: mod.balance.linear
+  capability: apply
+  reason: The module identities for $\alpha$ and $\beta$, and the closure test for submodules, are exactly the module and submodule conditions checked here.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The calculation for $G=S_3$ uses its two-element quotient and the fact that the non-identity coset consists of the transpositions.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The concrete subgroup $A_3$ must be normal in $S_3$ as the alternating subgroup, and the final count of normal subgroups inside it uses that fact.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The change from the $3$-cycle to its inverse under conjugation by a transposition uses the relabelling rule for conjugated permutations.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]] (conjugation gives a homomorphism $G \to \operatorname{Aut}(N)$

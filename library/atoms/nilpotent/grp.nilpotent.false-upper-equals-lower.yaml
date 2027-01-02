@@ -12,3 +12,10 @@ source:
   last: 387
 references:
 - grp.nilpotent.eg-series-of-small-p-groups
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The symbols $Z_i$ in the proposed identification are terms of the upper central series.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The symbols $\gamma_{c+1-i}$ in the proposed identification are terms of the lower central series.

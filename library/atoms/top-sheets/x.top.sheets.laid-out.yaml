@@ -1,0 +1,27 @@
+id: x.top.sheets.laid-out
+kind: problem
+cluster: top-sheets
+status: draft
+title: How many sheets make all sheets alike?
+gist: A covering is its own closure exactly if it is normal, and for each n there is a covering of the figure eight
+  with n sheets whose closure has n! sheets.
+body: |-
+  Let $X$ be path connected and locally path connected, and let $p:E\to X$ be a covering with path connected $E$ and $n$ sheets, $1\le n<\infty$. Let $q:\widehat E\to X$ be the normal covering of [[top.sheets.closure]].
+
+  (a) Show that $q$ has $n$ sheets if and only if $p$ is normal. Conclude that $p$ is normal if $n=2$.
+
+  (b) Let $X$ be the figure eight, the graph with one vertex and two edges $a$ and $b$. Let $p$ be the covering with the sheets $1,2,3$ for which $a$ exchanges $1$ and $2$ and $b$ exchanges $2$ and $3$. Draw $\widehat E$. What is the rank of its fundamental group?
+
+  (c) Show that for every $n\ge1$ the figure eight has a path connected covering with $n$ sheets for which $\widehat E$ has $n!$ sheets.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.sheets.closure
+  capability: read
+  reason: The normal covering made of all orderings of a fibre.
+exercises:
+- atom: top.coverings.graph-free
+  capability: apply
+cue: hinted

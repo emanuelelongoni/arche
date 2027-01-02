@@ -18,6 +18,10 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: The proof uses right angles, lengths, quarter turns and congruences of the corner triangles in the Euclidean plane.
 proves: geo.plane.pythagoras
 parts:
 - id: idea
@@ -34,6 +38,12 @@ steps:
   title: Areas
   after:
   - s1
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The area of the large square is $(a+b)^2$. It is also the area of four triangles and a tilted square,
+    $2ab+c^2$.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/PlaneGeometry/Pythagoras.lean
   declaration: Arche.Lessons.PlaneGeometry.Pythagoras.four

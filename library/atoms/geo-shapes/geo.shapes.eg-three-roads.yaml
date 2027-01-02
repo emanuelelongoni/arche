@@ -1,0 +1,53 @@
+id: geo.shapes.eg-three-roads
+kind: example
+cluster: geo-shapes
+status: draft
+title: A well that stays where it is
+gist: One of three towns moves far away along its road, and the best place for a common well does not change, while
+  the centroid runs after the town.
+body: |-
+  *The towns*
+
+  Three straight roads leave a point $f$ and make angles of $120^\circ$ with each other. Three towns lie on them at $1$, $2$ and $3$ kilometres from $f$. With $f=0$ and $\omega=e^{2\pi i/3}$ they are $a=1$, $b=2\omega$, $c=3\omega^2$. The distances between them are $\sqrt7$, $\sqrt{19}$ and $\sqrt{13}$, since $|s-t\omega|^2=s^2+st+t^2$.
+
+  By Step 1 of [[geo.plane.fermat.proof]] the point $f$ has the smallest sum of distances from the towns, because the three unit vectors towards them have the sum $0$. The sum is $6$.
+
+  *One town moves*
+
+  Let the third town move along its road until it is $30$ kilometres from $f$. The three unit vectors at $f$ stay the same. So $f$ is still the best point. The sum of the distances is now $33$.
+
+  *The centroid*
+
+  At first the centroid is $g=\frac{1+2\omega+3\omega^2}3=-\frac12-\frac{\sqrt3}6i$. The sum of its distances from the towns is about $6.13$, a little more than $6$. After the move the centroid has gone $9$ kilometres along the third road. The sum of its distances is then about $41.2$ instead of $33$.
+
+  The centroid is the point with the smallest sum of the *squares* of the distances. For every point $p$ the sum of the squares is $|g-a|^2+|g-b|^2+|g-c|^2+3|p-g|^2$, because the arrows from $g$ to the towns have the sum $0$. In the square a far town counts more than a near one. In the sum of the distances each town pulls with the same strength, however far away it is.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.fermat
+  capability: apply
+  reason: A point from which three towns are seen under equal angles is the best one.
+- atom: geo.plane.fermat.proof
+  capability: apply
+  reason: Its first step says that three unit vectors with the sum zero mark the best point.
+relations:
+- relation: illuminates
+  target: geo.plane.fermat
+  reason: The directions of the roads decide, and the lengths do not.
+parts:
+- id: the-towns
+  title: The towns
+- id: one-town-moves
+  title: One town moves
+- id: the-centroid
+  title: The centroid
+lean:
+  path: lean/Arche/Lessons/Next/N10Shapes/Examples.lean
+  declaration: Arche.Lessons.Next.N10Shapes.Examples.three_roads
+  scope: The angles of 120 degrees, the distances between the towns, the sums 6 and 33, the centroid and its move
+    by 9 kilometres along the third road, and the sums 6.13 and 41.2 with bounds for the rounding. By Step 1 of
+    geo.plane.fermat.proof the point f is the only best point for every place of the third town on its road. That
+    the centroid has the smallest sum of squares is proved for any three points. The last two sentences, on how
+    strongly a town pulls, are not formalised.

@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof B on supplements: a proper subgroup lies in a proper normal subgroup with abelian quotient above it.**
+  **Proof on supplements: a proper subgroup lies in a proper normal subgroup with abelian quotient above it.**
 
   *Idea.* Climb a subnormal chain from $H$ until the last step before $G$. That step is a proper normal subgroup $M$ containing $H$; the non-trivial nilpotent group $G/M$ is not equal to its own derived subgroup, so $M G'$ is still proper.
 
@@ -47,8 +47,15 @@ requires:
   reason: The quotient by the last proper term is a nontrivial nilpotent group.
 - atom: grp.nilpotent.lower-central-series-properties
   capability: apply
-  reason: A nontrivial nilpotent quotient cannot equal its own derived subgroup, as the lower series would
-    stabilize at the whole quotient.
+  reason: A nontrivial nilpotent quotient cannot equal its own derived subgroup, as the lower series would stabilize
+    at the whole quotient.
 - atom: grp.homs.correspondence
   capability: apply
   reason: The preimage of a proper subgroup of that quotient is still proper in G.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/SupplementsAndMaximalSubgroups.lean
+  declaration: Arche.Lessons.Nilpotent.SupplementsAndMaximalSubgroups.subnormal_chain_to_a_normal_subgroup
+  scope: 'The same theorem, for every nilpotent group, finite or not, by the route of its prose: the last proper
+    term M of a subnormal chain from H is normal, the non-trivial nilpotent group G/M is not its own derived subgroup
+    because its lower series would be constant, and (G/M)'' is the image of G'', so HG'' is not G. That every subgroup
+    of a nilpotent group is subnormal is Archē''s earlier certificate, and that quotients are nilpotent is Mathlib''s.'

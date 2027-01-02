@@ -1,0 +1,29 @@
+id: x.fld.equation.power-sums
+kind: problem
+cluster: fld-equation
+status: draft
+title: A sequence that knows the primes
+gist: The power sums of the roots of one cubic follow a simple rule, and for each prime p the p-th one is divisible
+  by p.
+body: |-
+  Let $\alpha,\beta,\gamma$ be the complex roots of $x^3=x+1$, and let $P(n)=\alpha^n+\beta^n+\gamma^n$ for $n\ge0$.
+
+  (a) Show that $P(0)=3$, $P(1)=0$, $P(2)=2$ and $P(n+3)=P(n+1)+P(n)$. Calculate $P(n)$ up to $n=13$.
+
+  (b) Show that $p$ divides $P(p)$ for every prime $p$.
+
+  (c) Let $A$ be a square matrix with integer entries and $p$ a prime. Show that the trace of $A^p$ and the trace of $A$ leave the same remainder modulo $p$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.equation.prime-powers
+  capability: apply
+  reason: Sums of p-th powers of roots.
+exercises:
+- atom: fld.equation.prime-powers
+  capability: apply
+cue: hinted
+difficulty:
+- idea

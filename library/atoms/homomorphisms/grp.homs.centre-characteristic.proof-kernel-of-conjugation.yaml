@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B of part 1: the centre is the kernel of a map that automorphisms respect.**
+  **Proof of part 1: the centre is the kernel of a map that automorphisms respect.**
 
   *Idea.* $Z(G)$ is the kernel of $g \mapsto c_g$, and an automorphism $f$ turns $c_z$ into $c_{f(z)}$ by conjugating inside $\operatorname{Aut}(G)$; conjugating the identity gives the identity.
 
@@ -41,3 +41,9 @@ requires:
 - atom: grp.homs.characteristic-equivalent-forms
   capability: apply
   reason: Use containment of the image of the centre as the characteristicity criterion.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/CharacteristicAndConjugation.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.CharacteristicAndConjugation.centre_characteristic_by_kernel
+  scope: For any group G and any automorphism f, the image of the centre under f is the centre. As in the prose,
+    the centre is the kernel of the map sending g to conjugation by g, and conjugation by f(z) is f times conjugation
+    by z times the inverse of f; equality then follows from the inclusion for all automorphisms.

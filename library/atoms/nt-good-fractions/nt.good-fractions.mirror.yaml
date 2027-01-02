@@ -1,0 +1,28 @@
+id: nt.good-fractions.mirror
+kind: statement
+cluster: nt-good-fractions
+status: draft
+title: Reading a period backwards
+gist: Reading the period backwards gives minus one over the other root, so the period of a square root is symmetric,
+  and an odd period writes the number as a sum of two squares.
+body: |-
+  (a) (Galois) Let $\alpha=[a_0;a_1,\ldots]$ be periodic from the beginning with the period $a_0,\ldots,a_{l-1}$, and let $\bar\alpha$ be the other root of its quadratic equation. Then $-\frac1{\bar\alpha}$ is periodic from the beginning with the period $a_{l-1},\ldots,a_1,a_0$.
+
+  Now let $d\ge2$ be an integer that is not a square, $\sqrt d=[a_0;a_1,a_2,\ldots]$, and let $l$ be the least period of $a_1,a_2,\ldots$
+
+  (b) We have $a_l=2a_0$ and $a_j=a_{l-j}$ for $0<j<l$.
+
+  (c) If $l=2m-1$ is odd, then the number $\alpha_m$ that belongs to $\sqrt d$ is $\frac{P+\sqrt d}Q$ with positive integers $P,Q$, and
+  $$d=P^2+Q^2.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.units.periodic
+  capability: read
+  reason: It describes periodic digits.
+relations:
+- relation: same-idea-as
+  target: nt.digits.matrix
+  reason: There too a product of matrices is transposed.

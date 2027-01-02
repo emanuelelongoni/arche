@@ -106,6 +106,8 @@ $H$ moves the left cosets of $K$ by $h \cdot gK = hgK$. The orbit of $K$ is the 
 | When is there equality? | when no left coset is missing | when there is only one orbit |
 | What it leads to | the size of $HK$ | all the other orbits: the double cosets $HgK$ |
 
+::proofs index-inside
+
 :::note
 *Where was finiteness used?* In one place only. Find the sentence before you read on.
 :::

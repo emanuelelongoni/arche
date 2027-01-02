@@ -6,3 +6,7 @@ body: A group $G$ of order $p^n$ has a normal abelian subgroup of order $p^a$ wi
 source:
   path: migration/source/blueprint/grp.pgroups.yaml
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement asserts the existence of a subgroup that is normal in $G$, so normality of a subgroup is part of the claim itself.

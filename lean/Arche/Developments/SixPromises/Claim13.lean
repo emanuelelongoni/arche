@@ -15,8 +15,7 @@ the sea?".
 def View {α : Type*} [LinearOrder α] (x : ℕ → α) (n : ℕ) : Prop := ∀ m > n, x m ≤ x n
 
 /-- Each sequence in a linear order has a subsequence that always falls or one that always rises,
-where equal neighbours are allowed. If infinitely many hills have the view, take these. If not, begin
-behind the last of them, and go on to a higher hill each time. -/
+where equal neighbours are allowed. If infinitely many hills have the view, take these. If not, begin behind the last of them, or anywhere if there is none, and go on to a higher hill each time. -/
 theorem hills {α : Type*} [LinearOrder α] (x : ℕ → α) :
     ∃ i : ℕ → ℕ, StrictMono i ∧ (Antitone (fun k => x (i k)) ∨ Monotone (fun k => x (i k))) := by
   by_cases inf : ∀ N, ∃ n > N, View x n

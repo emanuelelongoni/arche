@@ -23,6 +23,20 @@ source:
   original: true
 references: []
 proves: lin.svd.least-squares
+techniques:
+- atom: tech.a-square-is-never-negative
+  citation: At a solution $x$ of the normal equations, a step $h$ changes the squared error by exactly $\|Ah\|^2$.
+    This is never negative, and it is $0$ only if $Ah=0$.
+  distance: 1
+  span:
+  - s1
+  - s2
+- atom: tech.linearise
+  citation: For a small step $-\varepsilon g$ the linear change $-2\varepsilon\|g\|^2$ outweighs the change $\varepsilon^2\|Ag\|^2$.
+    If the error is least at $x$, then $g$ must be $0$.
+  distance: 2
+  span:
+  - s3
 requires:
 - atom: lin.spectral.kernel-image
   capability: apply

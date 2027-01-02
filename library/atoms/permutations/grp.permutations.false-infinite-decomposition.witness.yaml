@@ -7,7 +7,7 @@ body: |-
 
   A second witness fails for a different reason. Let $t$ exchange $2j$ and $2j + 1$ for every integer $j$. Every orbit of $t$ is finite, with two points, but there are infinitely many, so $t$ is not a product of finitely many cycles either.
 
-  *Where the arguments fail.* Proof A of the theorem takes one cycle for each orbit with at least two points: for $s$ there is no least $m \ge 1$ with $s^m(n) = n$, so the orbit is not a cycle (Part 2 of [[grp.permutations.orbits-of-a-permutation]]); for $t$ there are infinitely many cycles to multiply. Proof B inducts on the number of moved points, which is infinite for both. What does hold for every set is the partition into orbits, and the decomposition for permutations that move only finitely many points (Exercise 18).
+  *Where the arguments fail.* The orbit proof of the theorem takes one cycle for each orbit with at least two points: for $s$ there is no least $m \ge 1$ with $s^m(n) = n$, so the orbit is not a cycle (Part 2 of [[grp.permutations.orbits-of-a-permutation]]); for $t$ there are infinitely many cycles to multiply. The cycle-peeling proof inducts on the number of moved points, which is infinite for both. What does hold for every set is the partition into orbits, and the decomposition for permutations that move only finitely many points (Exercise 18).
 source:
   path: lessons/groups/permutations/01-cycles.md
   first: 449
@@ -15,3 +15,10 @@ source:
 refutes: grp.permutations.false-infinite-decomposition
 references:
 - grp.permutations.orbits-of-a-permutation
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The first object is the map $s(n)=n+1$ on $\mathbb{Z}$, so the reader needs the definition of a permutation to see that it is a bijection of this infinite set.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The refutation uses that a product of finitely many cycles moves only finitely many points, so the reader needs the definition of the support of a cycle.

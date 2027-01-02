@@ -12,3 +12,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question asks whether $\mathbb{Z} \times \mathbb{Z}$, with addition in each coordinate, is cyclic.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $\mathbb{Z} \times \mathbb{Z}$ with addition in each coordinate is the direct product of two copies of $\mathbb{Z}$.

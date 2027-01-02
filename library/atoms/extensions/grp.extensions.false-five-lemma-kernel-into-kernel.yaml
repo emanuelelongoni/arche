@@ -12,3 +12,13 @@ source:
   last: 385
 references:
 - grp.extensions.equivalence-is-isomorphism
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The claim is about a homomorphism of middle groups of extensions and uses $\iota(N)$, $\iota'(N)$ and the quotient $Q$ from the definition of an extension.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map between middle groups is assumed to be a homomorphism, so the definition of group homomorphism is needed.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion asserts that this homomorphism is an isomorphism of the middle groups.

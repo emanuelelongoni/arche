@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-basis-measures-basis" of the inquiry "dual" in docs/proposals/levels (issue 1297)
 checks: dev.lin.dual.basis.three-heights/checks/
 mathematics: dev.lin.dual.basis.three-heights/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -108,6 +110,8 @@ The height at $0$ counts *negatively*. If a parabola is raised at $0$ and held a
 [^negative]: ![negative]
   The parabola with the heights $1, 0, 0$ at $0, \frac14, 1$. Its area is the weight of the first height. More of it lies below the axis than above.
 
+::live lin-dual/own-places
+
 Simpson's rule has a bonus. It is right for polynomials of degree $3$ too, although nobody asked for it. The polynomial $q(x) = x(x - \frac12)(x - 1)$ has the height $0$ at all three places. Its area is $0$ too, since it is [turned into its negative when $0$ and $1$ change places][^cubic]. And every polynomial of degree $3$ is a multiple of $q$ plus a polynomial from $P$. At degree $4$ the luck ends: for $x^4$ the rule gives $\frac5{24}$, and the area is $\frac15$.
 
 [^cubic]: We have $q(1 - x) = (1 - x)(\frac12 - x)(-x) = -q(x)$. So what lies above the axis on the left lies below it on the right.
@@ -121,11 +125,13 @@ The symbol $b_1^*$ looks as if it belonged to the vector $b_1$. But one vector a
 :::pause
 Let $b_1 = (1, 0)$ and $b_2 = (t, 1)$ in $K^2$, for some scalar $t$. Find $b_1^*(x, y)$ and $b_2^*(x, y)$. Which of them depends on $t$?
 +++
-We have $(x, y) = (x - ty)\,b_1 + y\,b_2$. So $b_1^*(x, y) = x - ty$, and $b_2^*(x, y) = y$. The vector that was left alone has the dual vector that changes! The reason is [in the zeros][^tilted]: $b_1^*$ is $0$ exactly on the multiples of $b_2$, and these change with $t$. And $b_2^*$ is $0$ exactly on the multiples of $b_1$.
+We have $(x, y) = (x - ty)\,b_1 + y\,b_2$. So $b_1^*(x, y) = x - ty$, and $b_2^*(x, y) = y$. The vector that was left alone has the dual vector that changes! The reason is [in the zeros][^tilted]: $b_1^*$ is $0$ exactly on the multiples of $b_2$, and these change with $t$. And $b_2^*$ is $0$ exactly on the multiples of $b_1$, which stay. It also has the value $1$ at $(0, 1) = b_2 - t\,b_1$ for every $t$, so it stays the same.
 :::
 
 [^tilted]: ![tilted]
   The same vector $b_1$ in two bases, above with $t = 0$ and below with $t = 1$. The thin lines are those on which $b_1^*$ has the values $0$, $1$ and $2$.
+
+::live lin-dual/own-dual
 
 So in a space of dimension at least $2$ the question "what is $v^*$?" has no answer, as long as only $v$ is given. In dimension $1$ there are no other vectors in the basis, and each $b \ne 0$ does have its $b^*$. Choose one such $b$. Then there is exactly one *linear* map that sends $b$ to $b^*$, and it matches all vectors with all measurements. One might hope that this linear map does not depend on the choice of $b$.
 

@@ -21,3 +21,40 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The argument is about the group $S_3$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The subgroup $H = A_3$ is the alternating group on three points.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $(1\,2\,3)$ and $(1\,2)$ are written in cycle notation.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Step (1) asserts that $H$ is normal in $S_3$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Step (1) speaks of the index $2$ of $H$ in $S_3$.
+- atom: grp.cosets.index-two-normal
+  capability: state
+  reason: Step (1) justifies normality by the index $2$ of $H$.
+- atom: grp.cosets.product-formula
+  capability: state
+  reason: Step (3) quotes $|HK| = |H| \cdot |K| / |H \cap K| = 6$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Step (6) speaks of a homomorphism $H \times K \to S_3$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Step (6) concludes $S_3 \cong C_3 \times C_2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_3$ and $C_2$ are cyclic groups.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: Step (5) asserts that $k$ and $h'$ commute.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Step (6) says that $(h, k) \mapsto hk$ is a bijective homomorphism.

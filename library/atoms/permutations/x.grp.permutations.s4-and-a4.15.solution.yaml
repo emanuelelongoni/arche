@@ -39,6 +39,31 @@ references:
 - grp.zoo.eg-order-statistics-of-order-12
 - tech.count-elements-by-order
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The count for $C_{12}$ uses that a cyclic group of order $12$ has $\phi(d)$ elements of order $d$ for each divisor $d$ of $12$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: For $C_6 \times C_2$ the order of $(u, w)$ is the least common multiple of the orders of $u$ and $w$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: For $D_6$ the rotations form a cyclic group of order $6$ and the six reflections have order $2$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The simplification from $x a^i x^{-1}$ to $a^{-i}$ inside $(a^i x)^2$ uses that conjugation carries a power of $a$ to the corresponding power of its conjugate.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The assertion that $a^3$ has order $2$ follows from $a$ having order $6$ and the formula for the order of a power.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The orders of the identity, the three products of two disjoint transpositions and the eight $3$-cycles are read from their cycle lengths.
+- atom: grp.permutations.eg-class-splitting-a4
+  capability: apply
+  reason: The $A_4$ row uses its identity, three products of two disjoint transpositions and eight $3$-cycles.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The closing claim that different counts show the five groups are pairwise non-isomorphic uses that an isomorphism preserves the order of elements.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'

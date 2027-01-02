@@ -22,13 +22,27 @@ references:
 - grp.cosets.false-abelian-central-quotient
 - grp.linear.heisenberg-group
 - grp.linear.unitriangular-group
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The element $M(a,b,c)$ is central exactly when it commutes with every $M(a',b',c')$, which is the definition of the centre.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Multiplying out $M(a,b,c)\,M(a',b',c')=M(a+a',\,b+b'+ac',\,c+c')$ uses the rule that the rows of the first factor combine the rows of the second.
+- atom: ring.witt.field
+  capability: read
+  reason: The computation cancels $b+b'$ and uses the elements $1$ and $0$ of $F$, so it works with the field operations of $F$.
 annotations:
   technique_note:
-  - None from the registry. The solution writes the commuting condition in coordinates and specialises
-    it to two chosen elements.
+  - None from the registry. The solution writes the commuting condition in coordinates and specialises it to two
+    chosen elements.
   related_uses:
-  - This is the unitriangular group [[grp.linear.unitriangular-group]]; for $F$ with $p$ elements it is
-    [[grp.linear.heisenberg-group]], a non-abelian group of order $p^3$ to which Exercise 22 applies.
-    The map $M(a, b, c) \mapsto (a, c)$ is a homomorphism onto $F \times F$ with kernel $Z(\mathrm{UT}_3(F))$,
-    so here $\mathrm{UT}_3(F)/Z(\mathrm{UT}_3(F))$ is abelian although $\mathrm{UT}_3(F)$ is not, as in
-    [[grp.cosets.false-abelian-central-quotient]].
+  - This is the unitriangular group [[grp.linear.unitriangular-group]]; for $F$ with $p$ elements it is [[grp.linear.heisenberg-group]],
+    a non-abelian group of order $p^3$ to which Exercise 22 applies. The map $M(a, b, c) \mapsto (a, c)$ is a homomorphism
+    onto $F \times F$ with kernel $Z(\mathrm{UT}_3(F))$, so here $\mathrm{UT}_3(F)/Z(\mathrm{UT}_3(F))$ is abelian
+    although $\mathrm{UT}_3(F)$ is not, as in [[grp.cosets.false-abelian-central-quotient]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B34.lean
+  declaration: Arche.Lessons.Sol.L1.B34.centreUT3
+  scope: Over every field the product formula, commuting condition, centre and non-commutativity, and for the field
+    with p elements the orders p cubed and p.

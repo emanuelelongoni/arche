@@ -13,3 +13,10 @@ source:
 refutes: grp.series.false-direct-factor-is-a-product-of-given-factors
 references:
 - grp.series.false-factors-are-unique-as-subgroups
+requires:
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The witness shows that $\langle ab \rangle$ is a direct factor of $V_4 = \langle a \rangle \times \langle b \rangle$.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: In the decomposition $V_4 = \langle a \rangle \times \langle b \rangle$ the factors are indecomposable, and $\langle ab \rangle$ is not a product of some of them.

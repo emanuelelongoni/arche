@@ -1,0 +1,33 @@
+id: x.grp.layers.three-books
+kind: problem
+cluster: grp-layers
+status: draft
+title: Three books are enough if one walks longer
+gist: Show that three objects can compute the and of any number of switches with a list whose length grows exponentially,
+  and that two objects cannot do it even for two switches.
+body: |-
+  Use the programs of [[grp.layers.five-objects]], now with the group $S_3$ of the permutations of three books.
+
+  (a) Give a program of length $4$ that moves the books exactly if two given switches are both on.
+
+  (b) Show that for every $n\ge2$ there is a program of length $3\cdot2^{n-1}-2$ that moves the books exactly if all $n$ switches are on.
+
+  (c) Show that two books are not enough for two switches.
+
+  (d) The method of the theorem joins two halves with $n/2$ switches each. Why does it fail with three books for $n=4$?
+
+  *Hint.* A cycle of three letters and a transposition do not commute.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.layers.five-objects
+  capability: apply
+  reason: It defines the programs, and part (c) excludes two objects.
+exercises:
+- atom: grp.layers.five-objects
+  capability: apply
+cue: hinted
+difficulty:
+- idea

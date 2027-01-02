@@ -19,13 +19,13 @@ source:
 solves: x.grp.foundations.exponents.13
 techniques:
 - atom: tech.bezout-on-exponents
-  citation: '[[tech.bezout-on-exponents]] in (a): $1$ is written as $un + vN$, and every element is a
-    power of its own $n$-th power. [[tech.drop-a-hypothesis]] in (b): without the coprimality the conclusion
-    fails, with an element of prime order as witness.'
+  citation: '[[tech.bezout-on-exponents]] in (a): $1$ is written as $un + vN$, and every element is a power of its
+    own $n$-th power. [[tech.drop-a-hypothesis]] in (b): without the coprimality the conclusion fails, with an element
+    of prime order as witness.'
 - atom: tech.drop-a-hypothesis
-  citation: '[[tech.bezout-on-exponents]] in (a): $1$ is written as $un + vN$, and every element is a
-    power of its own $n$-th power. [[tech.drop-a-hypothesis]] in (b): without the coprimality the conclusion
-    fails, with an element of prime order as witness.'
+  citation: '[[tech.bezout-on-exponents]] in (a): $1$ is written as $un + vN$, and every element is a power of its
+    own $n$-th power. [[tech.drop-a-hypothesis]] in (b): without the coprimality the conclusion fails, with an element
+    of prime order as witness.'
 references:
 - grp.actions.cauchy
 - grp.cosets.lagrange
@@ -33,10 +33,33 @@ references:
 - grp.foundations.order-of-power.proof-divisor-case-then-bezout
 - tech.bezout-on-exponents
 - tech.drop-a-hypothesis
+requires:
+- atom: nt.division.euclid
+  capability: apply
+  reason: Part (a) starts with Bézout's identity $un+vN=1$ for the coprime integers $n$ and $N$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The order of every $y\in G$ divides $N$, which is used to reach $y^N=e$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Element order and the criterion for $g^k=e$ are used for $y^N=e$ in (a) and for an element of order $p$ in (b).
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The calculations $(x^n)^u=x^{un}=x^{1-vN}=x(x^N)^{-v}$ and the corresponding one for $y$ combine powers using the laws of exponents.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: When $\gcd(n,N)>1$, the proof picks a prime $p$ dividing both $n$ and $N$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem gives an element $y$ of order $p$ in $G$ because $p$ divides $|G|$.
 annotations:
   technique_note:
-  - '[[tech.bezout-on-exponents]] in (a): $1$ is written as $un + vN$, and every element is a power of
-    its own $n$-th power. [[tech.drop-a-hypothesis]] in (b): without the coprimality the conclusion fails,
-    with an element of prime order as witness.'
+  - '[[tech.bezout-on-exponents]] in (a): $1$ is written as $un + vN$, and every element is a power of its own $n$-th
+    power. [[tech.drop-a-hypothesis]] in (b): without the coprimality the conclusion fails, with an element of prime
+    order as witness.'
   related_uses:
   - '[[grp.foundations.order-of-power.proof-divisor-case-then-bezout]]; Exercise 4(c) of this lesson.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B48.lean
+  declaration: Arche.Lessons.Sol.L1.B48.power_map_bijective
+  scope: Parts (a) and (b) for any finite group and integer n, and unique square roots in groups of odd order.

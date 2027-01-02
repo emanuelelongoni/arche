@@ -1,0 +1,80 @@
+id: ring.quadratic.prime-from-root.proof
+kind: proof
+cluster: ring-gaussian
+status: draft
+title: The kernel of putting a for θ
+gist: The norm of a generator divides p², and the two extreme values 1 and p² are impossible.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $\theta^2=t\theta-k$, so sums and products of numbers $x+y\theta$ have this form again. As $t^2<4k$, the number $\theta$ is not real. So $x,y$ are determined by $x+y\theta$, the second root is $\bar\theta$, and $\theta+\bar\theta=t$, $\theta\bar\theta=k$. Hence $\bar\theta=t-\theta\in R$ and
+  $$N(x+y\theta)=(x+y\theta)(x+y\bar\theta)=x^2+txy+ky^2 .$$
+  This is an integer, positive for $x+y\theta\ne0$, and $N(zw)=N(z)N(w)$. If $N(z)=1$, then $z\bar z=1$ with $\bar z\in R$, so $z$ is a unit.
+
+  *Step 2.* The map $x+y\theta\mapsto x+ya$ modulo $p$ respects sums, sends $1$ to $1$, and is onto since every integer lies in $R$. It respects products. Indeed $(x+y\theta)(u+v\theta)=xu-kyv+(xv+yu+tyv)\theta$, and modulo $p$
+  $$(x+ya)(u+va)=xu+(xv+yu)a+yva^2\equiv xu-kyv+(xv+yu+tyv)a,$$
+  because $a^2\equiv ta-k$.
+
+  *Step 3.* The kernel contains $p$ and $\theta-a$. Conversely let $x+ya=pm$ with an integer $m$. Then $x+y\theta=pm+y(\theta-a)$ lies in $(p,\theta-a)$. So this ideal is the kernel. In particular it does not contain $1$.
+
+  *Step 4.* Let $(p,\theta-a)=(\pi)$. Then $p=\pi u$ with $u\in R$, so $p^2=N(\pi)N(u)$, and $N(\pi)$ is $1$, $p$ or $p^2$. If $N(\pi)=1$, then $\pi$ is a unit by Step 1 and the ideal contains $1$, against Step 3. If $N(\pi)=p^2$, then $N(u)=1$ and $u$ is a unit, so $(\pi)=(p)$. But then $p$ divides $\theta-a$ in $R$. This is false, since the multiples of $p$ are the numbers whose two coordinates are divisible by $p$, and the coefficient of $\theta$ is $1$. So $N(\pi)=p$. This proves (a).
+
+  *Step 5.* Let $\pi=x+y\theta$ and $x^2+txy+ky^2=p$. If $p$ divided $y$, then $p$ would divide $x^2$, so also $x$, and the left side would be divisible by $p^2$. So $y$ can be inverted modulo $p$, and there is an integer $a$ with $ya\equiv-x\pmod p$. Then
+  $$y^2f(a)=(ya)^2-ty(ya)+ky^2\equiv x^2+txy+ky^2\equiv0\pmod p,$$
+  so $f(a)\equiv0$. This proves (b).
+
+  *Step 6.* If $f$ has a root modulo $p$ and every ideal has one generator, then (a) gives an element of norm $p$. The converse is (b). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.quadratic.prime-from-root
+requires:
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: A number not divisible by p can be inverted modulo p.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\theta^2=t\theta-k$, so sums and products of numbers $x+y\theta$ have this form again.
+  title: The ring and its norm
+- id: s2
+  output: The map $x+y\theta\mapsto x+ya$ modulo $p$ respects sums, sends $1$ to $1$, and is onto since every integer
+    lies in $R$.
+  title: The homomorphism
+  after:
+  - s1
+- id: s3
+  output: The kernel contains $p$ and $\theta-a$.
+  title: The kernel
+  after:
+  - s2
+- id: s4
+  output: Let $(p,\theta-a)=(\pi)$.
+  title: A generator has norm p
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Let $\pi=x+y\theta$ and $x^2+txy+ky^2=p$.
+  title: An element of norm p gives a root
+  after:
+  - s1
+- id: s6
+  output: If $f$ has a root modulo $p$ and every ideal has one generator, then (a) gives an element of norm $p$.
+  title: The equivalence
+  after:
+  - s4
+  - s5
+lean:
+  path: lean/Arche/Lessons/Next/N1Gaussian/FromRoot.lean
+  declaration: Arche.Lessons.Next.N1Gaussian.FromRoot.prime_from_root
+  scope: 'All parts, by the six steps of the prose. R is modelled as the pairs x + y theta of integers with theta^2
+    = t theta - k; the theorem identifies it, for any complex root theta, with the subring Z[theta] of the complex
+    numbers, and states |x + y theta|^2 = x^2 + txy + ky^2. Then for each prime p: the homomorphism onto the field
+    with p elements and its kernel (p, theta - a), the norm p of a single generator, (b), and the equivalence when
+    every ideal has one generator. The conjugation, the positivity of the norm and the units of norm 1 (Step 1)
+    stand in Shared.lean. The example with 1009 is example_1009 and the counterexample in Z[sqrt(-5)] is generator_needed,
+    in the same file.'

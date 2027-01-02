@@ -26,6 +26,22 @@ references:
 - lesson.grp.abelian.primary-decomposition
 - tech.argue-one-prime-at-a-time
 - tech.separate-existence-completeness-distinctness
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The whole argument works with the product $G \times C_2$ and with the factor $C_2$, so the external direct product must be understood.
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: The product of primary cyclic decompositions of $G$ and of $C_2$ is used as a primary cyclic decomposition of $G \times C_2$, and every abelian group of order $2m$ is given such a decomposition.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The argument identifies the elementary divisors of $G \times C_2$ by adjoining one more $2$, so the primary cyclic decomposition that defines elementary divisors must be read.
+- atom: grp.abelian.isomorphism-criterion
+  capability: apply
+  reason: Equal lists of elementary divisors are used to pass from $G \times C_2 \cong G' \times C_2$ to $G \cong G'$ and to conclude $G \times C_2 \cong H$.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: Part 3 of the invariant-factor theorem puts the added $2$ into the largest invariant factor and gives $d_1, \dots, d_{r-1}, 2 d_r$.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]], [[tech.separate-existence-completeness-distinctness]].'

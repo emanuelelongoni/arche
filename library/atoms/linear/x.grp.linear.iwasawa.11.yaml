@@ -23,3 +23,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The action is assumed to be faithful.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The action is assumed to be primitive.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroups $N$ and the subgroups examined in part (b) are normal.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: Part (a) asks that $N$ act regularly on $X$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) asks that every non-identity element of $N$ have order $p$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Part (d) assumes that the finite group is solvable.

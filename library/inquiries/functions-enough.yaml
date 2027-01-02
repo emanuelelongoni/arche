@@ -1,0 +1,49 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: between-two-shapes
+  title: Between two shapes
+  question: |-
+    Two nonempty disjoint closed sets in the plane are given: two islands, a star and a circle around it, two spirals. Between them there is a continuous function that is $0$ on the one and $1$ on the other. In fact there are very many. Which one would you choose?
+
+    1. Draw three pairs of shapes. For each find two different functions, one from distances and one built up from contour lines. Draw the lines of the heights $\frac14$, $\frac12$ and $\frac34$.
+    2. Write down what a *good* passage should satisfy. Examples: it does not depend on how the plane is turned, it is as flat as possible, it has no hills on the way. Which of your wishes does the quotient of the distances fulfil?
+    3. How steep must every such function be if the sets have the distance $\delta$? Prove a bound, and find out for which pairs it is reached.
+    4. Now three shapes with the values $0$, $\frac12$ and $1$, or a whole curve on which the values change. Which of your methods survives?
+    5. Let one of the shapes move or grow. Does your function change continuously with it? Say what this could mean, and test it on one example.
+  good:
+    - "Each wish is so exact that one can prove or refute that a function fulfils it."
+    - "Two wishes that exclude each other are found, or it is argued that yours do not."
+    - "The drawings agree with values that were computed at some points."
+  why: |-
+    *Existence is the beginning.* The theorem says that there is a function. Whoever wants the best one arrives at questions of geometry, of physics and of computing pictures.
+- id: which-functions-suffice
+  title: Which functions are enough?
+  question: |-
+    The continuous functions on a compact Hausdorff space know the space. But perhaps one does not need all of them.
+
+    1. Choose three spaces, for example a circle, the surface of a ball, and three segments with a common end. For each find as few functions as possible that tell all points apart. Prove that fewer do not suffice, or say what you would need for a proof.
+    2. Allow only functions of a special kind: distances from chosen points, polynomials, functions with the values $0$ and $1$. For which of your spaces are there enough of them?
+    3. Which spaces can be told apart by distances from finitely many of their own points? Try the circle, the square and a tree. How many points does one need, and where should they stand?
+    4. A machine measures each value only up to an error of $\frac1{100}$. What does "tell apart" mean then? Which of your choices are good, and which are bad?
+    5. Take a set of real objects, such as faces, melodies or leaves, and propose five functions on it. What do they tell apart, and what do they confuse?
+  good:
+    - "In at least one case the smallest number is found and proved."
+    - "It is said where compactness was used, and what happens without it."
+    - "For the last part it is discussed whether a small change of the object changes the numbers only a little."
+  why: |-
+    *Coordinates are chosen.* A space does not come with coordinates. To find few and good ones is the same task for a surface and for a collection of data.
+- id: patching
+  title: Patchwork
+  question: |-
+    Many things are easy to do near each point and hard to do everywhere: to choose a direction, to name a root, to draw a map without distortion.
+
+    1. Collect eight tasks of this kind. Four should be about numbers or functions, and four about directions, colours or maps.
+    2. For each check four things. Does the space have a distance? Are there continuous local choices on open sets that cover it? Does the condition speak of single points only, and not of pairs of points as "keeps all distances" does? Do the allowed values at each point form a convex set in some $\mathbb R^m$? If the answer is always yes, write down the global solution with weights.
+    3. For at least two of the others show that there is no global solution, or find one in another way. What goes wrong when one walks once around a circle?
+    4. For one of these try to measure how much is missing: into how few pieces must one cut the space so that there is a solution on each piece?
+    5. Change one impossible task a little, so that it becomes possible. What did you give up?
+  good:
+    - "The space, the allowed values at each point, and the meaning of continuous are stated in each task."
+    - "A failed attempt is not counted as a proof that there is no solution."
+    - "At least one task is possible although its allowed values are not convex."
+  why: |-
+    *What remains when averaging fails* is the beginning of a large part of geometry. For example, let the task be to choose a square root of each number on the unit circle without a jump. Follow either choice once around, and it has changed its sign. So there is no choice for the whole circle.

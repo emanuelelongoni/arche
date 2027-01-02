@@ -1,0 +1,77 @@
+id: x.mod.lost.pieces.solution
+kind: solution
+cluster: mod-lost
+status: draft
+title: One loop fewer than common points, and one turn of the argument
+gist: The union has k−1 independent loops, and the two arguments of z agree in the upper half plane and differ by
+  a full turn in the lower one.
+body: |-
+  *The answer*
+
+  (a) $k-1$, so two loops for the two stars.
+
+  *The argument*
+
+  *Step 1.* Here $h(P)=h(Q)=0$, $c(P)=c(Q)=1$, $h(P\cap Q)=0$ and $c(P\cap Q)=k$, and the union has one piece. So $h(X)=k-1-1+1=k-1$ by [[mod.lost.two-networks]]. For the stars let a loop run in $P$ from the tip $a$ over the centre to the tip $b$ and in $Q$ back from $b$ to $a$. The part in $P$ has the boundary $b-a$. So $\delta$ sends the loop to the class of $b-a$ in $H_0(P\cap Q)$, which is the space with the basis of the three tips.
+
+  *Step 2.* Let $W=U\cap V$. It consists of the upper and the lower open half plane. For an open set $Y$ let $\mathcal O(Y)$ be the group of the holomorphic functions, $\mathcal O^*(Y)$ the group of those without zeros, with multiplication, and $\mathbb Z(Y)$ the group of the continuous functions to $\mathbb Z$. The rows
+  $$0\to\mathbb Z(U)\oplus\mathbb Z(V)\to\mathcal O(U)\oplus\mathcal O(V)\to\mathcal O^*(U)\oplus\mathcal O^*(V)\to0,\qquad0\to\mathbb Z(W)\to\mathcal O(W)\to\mathcal O^*(W)$$
+  with the maps $n\mapsto2\pi in$ and $g\mapsto e^g$ are exact. The upper one ends with $0$ by [[ana.conformal.star]], as $U$ contains with each point the segment to $1$, and $V$ the segment to $-1$. The vertical maps are $(u,v)\mapsto u-v$ on $W$, and $(u,v)\mapsto\frac uv$ at the right. Their kernels are $\mathbb Z(X)=\mathbb Z$, $\mathcal O(X)$ and $\mathcal O^*(X)$. The image of the first one is $\{(k,k)\}$ in $\mathbb Z(W)=\mathbb Z^2$, so its cokernel is $\mathbb Z$, by $(k,l)\mapsto k-l$, where $k$ belongs to the upper half plane. By [[mod.exact.snake]] the sequence
+  $$\mathcal O(X)\xrightarrow{\exp}\mathcal O^*(X)\xrightarrow{\delta}\mathbb Z$$
+  is exact.
+
+  *Step 3.* We have $\delta(z)=1$. A logarithm of $z$ on $U$ is $u=\log|z|+i\varphi$ with $-\pi<\varphi<\pi$, and one on $V$ is $v=\log|z|+i\psi$ with $0<\psi<2\pi$. In the upper half plane $u-v=0$, and in the lower one $u-v=-2\pi i$. So $\delta(z)=0-(-1)=1$.
+
+  *Step 4.* Let $h\in\mathcal O^*(X)$ and $n=\delta(h)$. Then $\delta(hz^{-n})=0$, so $hz^{-n}=e^g$ with $g\in\mathcal O(X)$. If $h=z^ne^g=z^le^{g'}$, then $n=\delta(h)=l$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.mod.lost.pieces
+requires:
+- atom: mod.lost.two-networks
+  capability: apply
+  reason: Part (b), and the connecting map.
+- atom: mod.exact.snake
+  capability: apply
+  reason: The connecting map for the two rows.
+- atom: ana.conformal.star
+  capability: apply
+  reason: Holomorphic logarithms on the slit planes.
+relations:
+- relation: same-idea-as
+  target: top.sheaves.exponential
+  reason: Part (b) there. There the number n is an integral around 0, and here it is the value of the connecting
+    map. Both use the two slit planes.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Here $h(P)=h(Q)=0$, $c(P)=c(Q)=1$, $h(P\cap Q)=0$ and $c(P\cap Q)=k$, and the union has one piece.
+  title: Two trees
+- id: s2
+  output: Let $W=U\cap V$.
+  title: Two rows
+- id: s3
+  output: We have $\delta(z)=1$.
+  title: The function z
+  after:
+  - s2
+- id: s4
+  output: Let $h\in\mathcal O^*(X)$ and $n=\delta(h)$.
+  title: All functions
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N9Lost/Pieces.lean
+  declaration: Arche.Lessons.Next.N9Lost.Pieces.pieces
+  scope: 'Both parts. (a) The count k-1 for two trees that are parts of a finite graph, by the certified two-networks
+    theorem, and the two stars written out: they are trees, h = 2, the classes of the three tips are a basis, and
+    the loop from a to b in P and back in Q has the image b-a for a different from b (in TwoTrees.lean). (b) The
+    two rows with continuous functions to Z, holomorphic functions and holomorphic functions without zeros, the
+    snake lemma, delta(z) = 1 by the two logarithms, and h = z^n e^g for exactly one n. Logarithms on the slit planes
+    come from the certificate of ana.conformal.star; the rule for delta by two logarithms is the separate theorem
+    sequence.'

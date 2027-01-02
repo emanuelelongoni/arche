@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The group has four elements $e,a,b,c$ with identity $e$ and $aa=b$, and the table must be that of a group, so the group laws are needed.
+- atom: grp.foundations.cayley-table
+  capability: read
+  reason: The question asks for the whole multiplication table of a group with four named elements.

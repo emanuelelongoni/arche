@@ -3,18 +3,18 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof B of the theorem on subgroups of every order: a normal piece of the top Sylow subgroup times a complement.**
+  **Proof of the theorem on subgroups of every order: a normal piece of the top Sylow subgroup times a complement.**
 
   *Idea.* Split $d$ into its part for the largest prime $p$ and the rest. The Sylow $p$-subgroup $P$ is normal; find a subgroup of the right order above it by induction, split off $P$ by the Schur–Zassenhaus theorem, and multiply the complement by a subgroup of $P$ of the right order that is normal in the subgroup found.
 
-  Induction on $|G|$; the case $|G| = 1$ is empty. Let $p$ be the largest prime dividing $|G|$, $|G| = p^a m$ with $p \nmid m$, and $d = p^b e$ with $b \le a$ and $p \nmid e$; then $e$ divides $m$. By the tower theorem ([[grp.solvable.supersolvable-sylow-tower]]) $G$ has a normal Sylow $p$-subgroup $P$, of order $p^a$. The group $G/P$ is supersolvable of order $m < |G|$, so by induction it has a subgroup of order $e$, which is $K/P$ with $P \le K$ and $|K| = p^a e$ ([[grp.homs.correspondence]]).
+  Induction on $|G|$; if $|G| = 1$, then $d = 1$ and $G$ itself will do. Let $|G| > 1$. Let $p$ be the largest prime dividing $|G|$, $|G| = p^a m$ with $p \nmid m$, and $d = p^b e$ with $b \le a$ and $p \nmid e$; then $e$ divides $m$. By the tower theorem ([[grp.solvable.supersolvable-sylow-tower]]) $G$ has a normal Sylow $p$-subgroup $P$, of order $p^a$. The group $G/P$ is supersolvable of order $m < |G|$, so by induction it has a subgroup of order $e$, which is $K/P$ with $P \le K$ and $|K| = p^a e$ ([[grp.homs.correspondence]]).
 
   $P$ is normal in $K$ with $\gcd(|P|, [K:P]) = \gcd(p^a, e) = 1$, so by the Schur–Zassenhaus theorem ([[grp.solvable.schur-zassenhaus]]) $P$ has a complement $L$ in $K$, of order $|K|/|P| = e$.
 
   $K$ is supersolvable ([[grp.solvable.supersolvable-closure]], part 1), and $P$ is normal in $K$, so $K$ has a chief series through $P$ ([[grp.series.chief-series-exists]]). Its factors have prime order ([[grp.solvable.supersolvable-chief-factors]]), and those below $P$ have order dividing $|P| = p^a$, so order $p$; so the terms below $P$ have orders $p^a, p^{a-1}, \dots, p, 1$, and they are normal in $K$. Let $Q$ be the one of order $p^b$. Since $Q$ is normal in $K$, $QL$ is a subgroup ([[grp.cosets.product-is-subgroup]]); $Q \cap L = 1$, because its order divides both $p^b$ and $e$; so $|QL| = p^b e = d$ ([[grp.cosets.product-formula]]). $\blacksquare$
 
 
-  *Comparing the two proofs.* Proof A peels off one prime at a time and needs only the abelian case of the Schur–Zassenhaus theorem, for a normal subgroup of prime order. Proof B peels off a whole Sylow subgroup and needs the general theorem, whose proof for a non-abelian normal subgroup is longer; in exchange, it shows the shape of the subgroup found: a normal piece of the top Sylow subgroup times a subgroup of the right order for the other primes, which is the tower theorem at work. Each proof spends supersolvability at one point: Proof A needs a normal subgroup of prime order, and Proof B needs a normal Sylow subgroup for the largest prime with subgroups of every order inside it that are normal in $K$. $A_4$ offers neither: its only minimal normal subgroup has order $4$, and its Sylow $3$-subgroups are not normal; and it has no subgroup of order $6$. Neither proof runs backwards, and the converse is false ([[grp.solvable.false-subgroups-of-every-order-implies-supersolvable]]).
+  *Comparing the two proofs.* The peeling proof peels off one prime at a time and needs only the abelian case of the Schur–Zassenhaus theorem, for a normal subgroup of prime order. The complement proof peels off a whole Sylow subgroup and needs the general theorem, whose proof for a non-abelian normal subgroup is longer; in exchange, it shows the shape of the subgroup found: a normal piece of the top Sylow subgroup times a subgroup of the right order for the other primes, which is the tower theorem at work. Each proof spends supersolvability at one point: the peeling proof needs a normal subgroup of prime order, and the complement proof needs a normal Sylow subgroup for the largest prime with subgroups of every order inside it that are normal in $K$. $A_4$ offers neither: its only minimal normal subgroup has order $4$, and its Sylow $3$-subgroups are not normal; and it has no subgroup of order $6$. Neither proof runs backwards, and the converse is false ([[grp.solvable.false-subgroups-of-every-order-implies-supersolvable]]).
 source:
   path: lessons/groups/solvable/09-supersolvable-groups.md
   first: 430
@@ -77,8 +77,8 @@ requires:
   reason: Find a normal Sylow subgroup for the largest prime so its order can be treated separately.
 - atom: grp.solvable.supersolvable-closure
   capability: apply
-  reason: Preserve supersolvability in the quotient for induction and in the lifted subgroup for constructing
-    a chief series.
+  reason: Preserve supersolvability in the quotient for induction and in the lifted subgroup for constructing a
+    chief series.
 - atom: grp.homs.correspondence
   capability: apply
   reason: Lift the quotient subgroup of the required prime-to-p order.
@@ -90,11 +90,16 @@ requires:
   reason: Choose a chief series through the normal Sylow subgroup of the lift.
 - atom: grp.solvable.supersolvable-chief-factors
   capability: apply
-  reason: Get prime-order factors below the Sylow subgroup and therefore a normal term of the desired prime
-    power order.
+  reason: Get prime-order factors below the Sylow subgroup and therefore a normal term of the desired prime power
+    order.
 - atom: grp.cosets.product-is-subgroup
   capability: apply
   reason: Multiply the chosen normal term and the complement to get a subgroup.
 - atom: grp.cosets.product-formula
   capability: apply
   reason: Multiply the two coprime orders to get the required divisor.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableSupersolvableGroups1/Orders.lean
+  declaration: Arche.Lessons.Astra.SolvableSupersolvableGroups1.Orders.byTower
+  scope: For every divisor in a finite supersolvable group, combines a suitable normal part of the largest-prime
+    Sylow subgroup with a Schur–Zassenhaus complement. The case of order one uses the trivial subgroup.

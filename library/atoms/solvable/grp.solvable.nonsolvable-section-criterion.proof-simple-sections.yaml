@@ -47,15 +47,13 @@ references:
 - grp.solvable.closure-properties
 annotations:
   uses_note:
-  - '[[grp.solvable.closure-properties]], [[grp.homs.simple-group]], [[grp.series.composition-series]],
-    [[grp.series.jordan-holder]].'
+  - '[[grp.solvable.closure-properties]], [[grp.homs.simple-group]], [[grp.series.composition-series]], [[grp.series.jordan-holder]].'
   packaging:
   - (a) by contradiction; (b) both directions direct.
 requires:
 - atom: grp.homs.simple-group
   capability: apply
-  reason: Show the derived subgroup of a simple solvable section is trivial since it cannot equal the whole
-    section.
+  reason: Show the derived subgroup of a simple solvable section is trivial since it cannot equal the whole section.
 - atom: grp.solvable.abelian-quotient-criterion
   capability: apply
   reason: Recognise normality of the derived subgroup and abelianness when it is trivial.
@@ -74,3 +72,11 @@ requires:
 - atom: grp.series.jordan-holder
   capability: apply
   reason: Make the condition on composition factors independent of the chosen series.
+lean:
+  path: lean/Arche/Lessons/Solvable/NonabelianSimpleSections.lean
+  declaration: Arche.Lessons.Solvable.NonabelianSimpleSections.simple_sections
+  scope: 'Part (a) for an arbitrary group, and part (b) for a finite group in all its forms: prime order of the
+    factors, or absence of non-abelian factors, for one composition series or for every one. It follows the text:
+    solvability passes to sections, a simple solvable group is abelian and so of prime order, a series with prime
+    factors is an abelian series, and the theorem of Jordan and Hölder, certified in an earlier file, gives the
+    independence of the series. The second route sketched at the end is not formalised.'

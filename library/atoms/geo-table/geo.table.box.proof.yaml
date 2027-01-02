@@ -1,0 +1,62 @@
+id: geo.table.box.proof
+kind: proof
+cluster: geo-table
+status: draft
+title: A box around the path
+gist: The tangents at the four points form a rectangle, and the path crosses it twice in width and twice in height.
+body: |-
+  *The argument*
+
+  As $\frac{a^4-b^4}{s^2}=a^2-b^2$, both ellipses have the same foci. And $\frac{a^2}s<a$, $\frac{b^2}s<b$. By Step 1 of [[geo.table.focal-product.proof]] a line $ux+vy=w$ with $w\ne0$ is tangent to the ellipse with the half axes $\sqrt A$ and $\sqrt B$ exactly if $Au^2+Bv^2=w^2$. For this the vector $(u,v)$ need not have the length one. A line through $0$ is never a tangent.
+
+  *Step 1.* Part (a) holds. Let $T$ be outside $S$, and let $L_1$ be a tangent through $T$ with the unit normal $(u,v)$, so $\langle T,(u,v)\rangle^2=a^2u^2+b^2v^2$. Let $L_2$ be the line through $T$ perpendicular to $L_1$. It has the unit normal $(-v,u)$. The two squares $\langle T,(u,v)\rangle^2$ and $\langle T,(-v,u)\rangle^2$ have the sum $|T|^2$. So $L_2$ is a tangent, that is, the second square is $a^2v^2+b^2u^2$, if and only if $|T|^2=a^2+b^2$.
+
+  *Step 2.* Part (b) holds. If the tangents at the ends of a chord meet in $T=(t_1,t_2)$, both ends satisfy $\frac{t_1x}{a^2}+\frac{t_2y}{b^2}=1$, so this is the line of the chord. It is tangent to $D$ exactly if $\frac{a^4}{s^2}\cdot\frac{t_1^2}{a^4}+\frac{b^4}{s^2}\cdot\frac{t_2^2}{b^4}=1$, that is, if $|T|=s$. If the two tangents are parallel, the ends are $P$ and $-P$, and the chord passes through $0$. Then it is not tangent to $D$.
+
+  *Step 3.* In (c) we have $P_2=-P_0$, $P_3=-P_1$ and $P_4=P_0$. By [[geo.table.caustic]] and [[geo.table.focal-product]] (a) all lines of the path are tangent to $D$. Let $t_i$ be the tangent of $S$ at $P_i$. By (a) and (b) $t_i$ and $t_{i+1}$ are perpendicular. So $t_0$ and $t_2$ are parallel, and $P_2$ is $P_0$ or $-P_0$. If $P_2=P_0$, the line $P_0P_1$ is its own mirror image in $t_1$ and not equal to $t_1$, so it is perpendicular to $t_1$. Then it is parallel to $t_0$ and contains $P_0$, so it is $t_0$. But $t_0$ has only one point in common with $S$. So $P_2=-P_0$. In the same way $P_3=-P_1$ and $P_4=-P_2=P_0$.
+
+  *Step 4.* The perimeter is $4s$. Use coordinates $X,Y$ with the origin $0$ such that $t_0$ is the line $X=p$ and $t_1$ the line $Y=q$. The point $(p,q)$ is the common point of $t_0$ and $t_1$, so $p^2+q^2=s^2$. Then $t_2$ is $X=-p$ and $t_3$ is $Y=-q$. Let $(\xi,\eta)$ be the unit vector in the direction from $P_0$ to $P_1$. The reflection in $t_1$ gives the direction $(\xi,-\eta)$ from $P_1$ to $P_2$, and the reflection in $t_2$ then gives $(-\xi,-\eta)$ from $P_2$ to $P_3$. Let $l$ and $l'$ be the lengths of $P_0P_1$ and $P_1P_2$. As $P_3-P_2=-(P_1-P_0)$, the length of $P_2P_3$ is $l$. From $P_0$ to $P_2$ the coordinate $X$ changes from $p$ to $-p$, so $(l+l')|\xi|=2|p|$. From $P_1$ to $P_3$ the coordinate $Y$ changes from $q$ to $-q$, so $(l'+l)|\eta|=2|q|$. Square and add. This gives $(l+l')^2=4(p^2+q^2)=4s^2$. So $l+l'=2s$, and the perimeter is $4s$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.table.box
+requires:
+- atom: geo.table.focal-product.proof
+  capability: apply
+  reason: Its first step says when a line is a tangent.
+- atom: geo.table.focal-product
+  capability: apply
+  reason: It says which ellipse with the same foci a line touches.
+- atom: geo.table.caustic
+  capability: apply
+  reason: All lines of the path touch the same ellipse.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Perpendicular tangents
+- id: s2
+  output: Part (b) holds.
+  title: Chords and their poles
+- id: s3
+  output: In (c) we have $P_2=-P_0$, $P_3=-P_1$ and $P_4=P_0$.
+  title: Four points
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The perimeter is $4s$.
+  title: The length
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N10Table/Box.lean
+  declaration: Arche.Lessons.Next.N10Table.Box.box
+  scope: 'D inside S with the same foci, and the parts (a), (b) and (c), along the four steps of the prose. Part
+    (a) also proves that there are exactly two tangents through an outer point. In (c): P₄ = P₀, P₁ - P₀ = P₂ -
+    P₃, P₂ is not on the line P₀P₁, and the four sides have the sum 4s. In step 4 the direction of the third side
+    is taken from P₃ = -P₁ and P₂ = -P₀ and not from the second reflection. The numbers for a = 4, b = 3 are in
+    Box.box_example.'

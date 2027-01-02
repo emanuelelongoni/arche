@@ -39,11 +39,42 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.restrict-the-action-to-a-subgroup
 - x.grp.actions.orbit-stabiliser.03
+requires:
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: It gives the action of $PGL_2$ on the projective line and the description that separates $P^1(\mathbb F_q)$ from its complement in $P^1(\mathbb F_{q^2})$.
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: apply
+  reason: It turns a fixed point into $A(z,1)=\lambda(z,1)$ and also gives the eigenvalue criterion used over the quadratic extension.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: It makes $\mathbb F_{q^2}^\ast$, and therefore its quotient by $\mathbb F_q^\ast$, cyclic.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: The quotient of the cyclic group of order $q^2-1$ by the subgroup of order $q-1$ is cyclic of order $q+1$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The image of the stabiliser is a subgroup of a cyclic group and hence is cyclic.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It gives $|S|=|PGL_2(\mathbb F_q)|/|\operatorname{orbit}(z)|$ for the stabiliser $S$ of $z$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes the order of an element of the stabiliser divide the stabiliser order $q+1$.
+- atom: fld.finite.splits-in-multiple
+  capability: apply
+  reason: It guarantees that the quadratic characteristic polynomial has a root in the degree-two field $\mathbb F_{q^2}$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]], [[tech.restrict-the-action-to-a-subgroup]], [[tech.classify-matrices-by-canonical-form]].'
   related_uses:
-  - The cyclic group $S$ is the image of a Singer cycle of $GL_2(\mathbb{F}_q)$ ([[grp.linear.singer-cycle]]);
-    the bound "an injective map to a group of order $q + 1$, an orbit of at most $q^2 - q$ points" is
-    the squeeze of [[x.grp.actions.orbit-stabiliser.03]]; the orders of elements of $GL_2(\mathbb{F}_q)$
-    are found the same way in [[grp.linear.element-order-in-gl2-by-eigenvalues]].
+  - The cyclic group $S$ is the image of a Singer cycle of $GL_2(\mathbb{F}_q)$ ([[grp.linear.singer-cycle]]); the
+    bound "an injective map to a group of order $q + 1$, an orbit of at most $q^2 - q$ points" is the squeeze of
+    [[x.grp.actions.orbit-stabiliser.03]]; the orders of elements of $GL_2(\mathbb{F}_q)$ are found the same way
+    in [[grp.linear.element-order-in-gl2-by-eigenvalues]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B33.lean
+  declaration: Arche.Lessons.Sol.L4.B33.line17
+  scope: 'For every finite field F and every extension E with |F|^2 elements: PGL_2(F) embeds in PGL_2(E), the stabiliser
+    in PGL_2(F) of a point of E outside F is cyclic of order |F|+1 and its orbit is all of E minus F, and every
+    element of PGL_2(F) with no fixed point on P^1(F) has order dividing |F|+1.'

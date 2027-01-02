@@ -30,6 +30,28 @@ references:
 - grp.zoo.infinite-dihedral
 - tech.distinguish-by-an-invariant
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The answer treats $G$ as the middle group of an extension of $A=\mathbb{Z}$ by $Q=C_2$, so the extension framework is used.
+- atom: grp.zoo.z-automorphisms
+  capability: apply
+  reason: The possible actions are found from the fact that the automorphisms of $\mathbb{Z}$ are $a\mapsto a$ and $a\mapsto -a$.
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: The classification of middle groups for each action uses the factor-set theorem.
+- atom: grp.extensions.h2-of-cyclic
+  capability: apply
+  reason: For each action the classes and middle groups are read from $A^Q/N(A)$ by the theorem for a cyclic quotient.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The groups $\mathbb{Z}\times C_2$ and $\mathbb{Z}\rtimes C_2$ are formed as semidirect products for the two actions.
+- atom: grp.foundations.cyclic-classification-exponent-map
+  capability: apply
+  reason: The case $G=\langle u\rangle$ with $u$ of infinite order is identified with $\mathbb{Z}$ by the classification of infinite cyclic groups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The final separation uses that $\mathbb{Z}$ has no element of finite order other than $e$ and that $\mathbb{Z}\times C_2$ has an element of order $2$.
 annotations:
   technique_note:
   - '[[tech.take-an-outside-element-and-find-its-relations]]: an element $u$ outside $A$ is described

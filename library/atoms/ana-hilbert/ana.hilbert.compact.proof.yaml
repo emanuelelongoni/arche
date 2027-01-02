@@ -44,3 +44,13 @@ lean:
   scope: The declaration bounded proves boundedness by contradiction on the unit ball. A separated sequence argument
     and nearest projection give finite-rank approximation, and diagonal extraction for the approximants gives a
     Cauchy subsequence for the operator.
+requires:
+- atom: ana.operators.bounded
+  capability: read
+  reason: The norm of an operator measures how well it is approximated.
+- atom: ana.measure.projection
+  capability: apply
+  reason: The projection to a space of finite dimension gives the nearest point there.
+- atom: ana.line.bolzano-weierstrass
+  capability: apply
+  reason: In finite dimension it gives convergent subsequences of bounded sequences, coordinate by coordinate.

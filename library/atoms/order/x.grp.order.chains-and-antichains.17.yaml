@@ -19,3 +19,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The five claims ask when subsets of a poset are chains or antichains and when these lie in maximal ones, so the definitions of chain and antichain are needed.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: Deciding whether a maximal chain contains a maximal element requires the notion of a maximal element of a poset.

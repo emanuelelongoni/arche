@@ -22,3 +22,37 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The lines speak of elements of order $2$, $3$ and $6$.
+- atom: grp.cosets.order-of-element-divides
+  capability: read
+  reason: Line A quotes that the order of each element divides $6$.
+- atom: grp.foundations.inverse-of-product
+  capability: read
+  reason: Line C computes $(xy)^{-1}=y^{-1}x^{-1}$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Lines D and Y speak of subgroups of order $4$ and of order $2$.
+- atom: grp.foundations.finite-subgroup-test
+  capability: read
+  reason: Line D infers from being closed under products that the four-element set is a subgroup.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Line E contradicts Lagrange's theorem with $4$ not dividing $6$.
+- atom: grp.foundations.order-of-power-finite
+  capability: read
+  reason: Line F says that if $g$ has order $6$ then $g^2$ has order $3$.
+- atom: grp.foundations.even-order-has-involution
+  capability: read
+  reason: Line X asserts that a group of even order has an element of order $2$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Line Y speaks of the index $3$ of a subgroup of order $2$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line Y concludes that a subgroup is normal.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Line C concludes that $G$ is abelian.

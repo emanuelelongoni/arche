@@ -15,22 +15,32 @@ source:
 solves: x.grp.foundations.binary-operations.10
 techniques:
 - atom: tech.drop-a-hypothesis
-  citation: '[[tech.drop-a-hypothesis]] (the statement holds in groups; the question is whether inverses
-    are needed), [[tech.look-at-the-smallest-case]] (the witness is found among the four maps of a two-point
-    set).'
+  citation: '[[tech.drop-a-hypothesis]] (the statement holds in groups; the question is whether inverses are needed),
+    [[tech.look-at-the-smallest-case]] (the witness is found among the four maps of a two-point set).'
 - atom: tech.look-at-the-smallest-case
-  citation: '[[tech.drop-a-hypothesis]] (the statement holds in groups; the question is whether inverses
-    are needed), [[tech.look-at-the-smallest-case]] (the witness is found among the four maps of a two-point
-    set).'
+  citation: '[[tech.drop-a-hypothesis]] (the statement holds in groups; the question is whether inverses are needed),
+    [[tech.look-at-the-smallest-case]] (the witness is found among the four maps of a two-point set).'
 references:
 - grp.actions.false-monoid-orbit-stabiliser
 - grp.foundations.false-one-sided-inverse-is-two-sided
 - tech.drop-a-hypothesis
 - tech.look-at-the-smallest-case
+requires:
+- atom: grp.foundations.eg-maps-of-a-set-under-composition
+  capability: apply
+  reason: The witness uses the monoid $\mathrm{Map}(\lbrace1,2\rbrace)$ under composition with $a=[1,1]$ and the swap $b=[2,1]$.
+- atom: grp.foundations.powers-in-a-monoid
+  capability: read
+  reason: The computations $(ab)^2=a\circ a$, $a^2=a$ and $b^2=[1,2]$ evaluate powers in the monoid $\mathrm{Map}(\lbrace1,2\rbrace)$.
 annotations:
   technique_note:
-  - '[[tech.drop-a-hypothesis]] (the statement holds in groups; the question is whether inverses are needed),
-    [[tech.look-at-the-smallest-case]] (the witness is found among the four maps of a two-point set).'
+  - '[[tech.drop-a-hypothesis]] (the statement holds in groups; the question is whether inverses are needed), [[tech.look-at-the-smallest-case]]
+    (the witness is found among the four maps of a two-point set).'
   related_uses:
-  - Dropping inverses also breaks the orbit–stabiliser count ([[grp.actions.false-monoid-orbit-stabiliser]])
-    and the uniqueness of one-sided inverses ([[grp.foundations.false-one-sided-inverse-is-two-sided]]).
+  - Dropping inverses also breaks the orbit–stabiliser count ([[grp.actions.false-monoid-orbit-stabiliser]]) and
+    the uniqueness of one-sided inverses ([[grp.foundations.false-one-sided-inverse-is-two-sided]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B10.lean
+  declaration: Arche.Lessons.Sol.L1.B10.ex10_square_of_product_in_monoids
+  scope: The statement is false for monoids, with the two maps of a two-point set as witness and all its stated
+    properties, and it holds in every group.

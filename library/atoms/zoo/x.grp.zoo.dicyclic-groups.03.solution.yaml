@@ -18,8 +18,27 @@ references:
 - grp.zoo.d4
 - grp.zoo.q8
 - tech.count-elements-by-order
+requires:
+- atom: grp.zoo.dicn-uniqueness
+  capability: apply
+  reason: The $2n$ elements outside $\langle a \rangle$ are counted by the normal form in $\mathrm{Dic}_n$.
+- atom: grp.zoo.dicn-element-orders
+  capability: apply
+  reason: The $2n$ elements outside $\langle a \rangle$ have order $4$, which is the element-order theorem for $\mathrm{Dic}_n$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic-count
+  capability: apply
+  reason: In the cyclic group $\langle a \rangle$ of order $2n$, the elements $a^{n/2}$ and $a^{3n/2}$ have order $4$ when $n$ is even, and there are no others of order $4$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion uses what it means for an element to have order $4$, and that $4$ divides $2n$ exactly when $n$ is even.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'
   related_uses:
   - Counting elements of order $4$ separates $Q_8$ (six) from $D_4$ (two), see [[grp.zoo.q8]] and [[grp.zoo.d4]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B13.lean
+  declaration: Arche.Lessons.Sol.L8.B13.dic_order_four
+  scope: The claim is false, Dic_2 has 6 elements of order 4, and for every n at least 2 the elements a^i b have
+    order 4 and the count is 2n for odd n and 2n+2 for even n, with a^(n/2) and a^(3n/2) of order 4 when n is even.
+    Dic_2 is shown isomorphic to Q_8 by an injective homomorphism onto the eight complex matrices.

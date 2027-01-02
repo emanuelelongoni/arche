@@ -22,6 +22,10 @@ source:
 references:
 - grp.order.poset
 - grp.order.quotient-set
+requires:
+- atom: grp.order.binary-relation
+  capability: read
+  reason: The three laws are conditions on a relation on one set.
 relations:
 - relation: specialises
   target: grp.order.binary-relation

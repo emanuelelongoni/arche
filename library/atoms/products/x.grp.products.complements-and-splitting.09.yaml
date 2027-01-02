@@ -15,3 +15,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: Both parts ask for a normal subgroup $N$ and its complement $H$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (a) requires the complements of $N$ to fall into conjugacy classes of subgroups.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (b) requires $H\cong N$ while $H$ is not normal.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Both parts ask for a group $G$ of the smallest possible order.

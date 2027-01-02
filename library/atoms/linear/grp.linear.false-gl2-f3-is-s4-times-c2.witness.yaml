@@ -14,3 +14,28 @@ refutes: grp.linear.false-gl2-f3-is-s4-times-c2
 references:
 - grp.linear.sl2-f3-structure
 - grp.zoo.gl2-f3-data-sheet
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The matrix $h$ with rows $(0, 1)$, $(1, 1)$ is considered inside $GL_2(\mathbb{F}_3)$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The refutation uses that $h$ has order $8$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The comparison group $S_4 \times C_2$ is an external direct product.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The factor $C_2$ is the cyclic group of order $2$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism would preserve the order $8$ of an element, so the other group would need an element of order $8$.
+- atom: grp.linear.sl2-f3-structure
+  capability: apply
+  reason: The quoted result states that no element of $S_4 \times C_2$ has order $8$.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B8.lean
+  declaration: Arche.Lessons.Sol.L4.B8.glTwoF3NotS4TimesC2
+  scope: The matrix (0,1;1,1) has order 8 and no element of S4 x C2 does, so there is no isomorphism. For the surjection
+    onto S4 given by the action on the four points of the projective line, with kernel {I,-I}, the preimages of
+    4-cycles are the twelve elements of order 8, and no subgroup maps isomorphically onto S4.

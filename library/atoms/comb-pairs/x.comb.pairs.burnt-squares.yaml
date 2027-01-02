@@ -1,0 +1,21 @@
+id: x.comb.pairs.burnt-squares
+kind: problem
+cluster: comb-pairs
+status: draft
+title: How much damage keeps the rooks away?
+gist: Find the least number of squares that must be removed from an n by n board so that k rooks cannot stand without
+  attacking each other.
+body: A rook attacks all squares in its row and in its column. Let $1\le k\le n$. How many squares of an $n\times
+  n$ board must one burn at least so that $k$ rooks can no longer stand on squares that are not burnt without attacking
+  each other?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.konig
+  capability: apply
+  reason: Rows and columns that contain all good squares stop the rooks.
+cue: named
+difficulty:
+- idea

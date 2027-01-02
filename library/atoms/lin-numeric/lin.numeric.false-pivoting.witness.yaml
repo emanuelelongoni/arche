@@ -1,0 +1,35 @@
+id: lin.numeric.false-pivoting.witness
+kind: witness
+cluster: lin-numeric
+status: draft
+title: Doubling in the last column
+gist: Each step adds the last entry of the pivot row to all rows that follow, and so doubles them.
+body: |-
+  Let $A$ have the entries $1$ on the diagonal and in the last column, $-1$ below the diagonal, and $0$ elsewhere. For $n=4$
+  $$A=\begin{pmatrix}1&0&0&1\\-1&1&0&1\\-1&-1&1&1\\-1&-1&-1&1\end{pmatrix}.$$
+  In the first column all entries have the absolute value $1$, so the first row may stay the pivot row. It is added to all the others. This makes the first column $0$ below the pivot, changes nothing in the columns $2$ to $n-1$, and makes every entry of the last column that follows equal to $2$. What remains is a matrix of the same kind with one row less, whose last column consists of $2$ in place of $1$. So the entries of the last column double in each step, and the last one becomes
+  $$u_{nn}=2^{n-1}.$$
+  For $n=5$ this is $16$, and for $n=60$ it is more than $5\cdot10^{17}$, and the next larger number of double precision is $128$ away. So the entries $1$ and $-1$ of $A$ are lost beside it. The determinant is $2^{n-1}$, so $A$ is invertible.
+
+  *What is true*
+
+  The entries can at most double in each step, so they never exceed $2^{n-1}$ times the largest entry of $A$. In practice such a growth is very rare, and elimination with exchange of rows is trusted because of long experience.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+refutes: lin.numeric.false-pivoting
+requires:
+- atom: lin.numeric.elimination
+  capability: read
+  reason: The factors enter the bound with their absolute values.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/FalsePivoting.lean
+  declaration: Arche.Lessons.Next.C4Numeric.FalsePivoting.falsePivoting
+  scope: For every n = m + 1 the matrix after k steps is given, the pivots are shown to be allowed, the last entry
+    and the determinant are 2^(n-1), and n = 5 refutes the claim. Also proved is the bound 2^(n-1) times the largest
+    entry for every matrix and every allowed choice of pivots. The sentences on n = 60 and double precision are
+    the separate theorem FalsePivoting.double; the remark on what happens in practice is not formalised.

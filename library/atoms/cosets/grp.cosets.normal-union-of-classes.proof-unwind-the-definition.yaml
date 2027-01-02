@@ -9,7 +9,9 @@ body: |-
 
   1. By condition 5 of [[grp.cosets.normal-subgroup]], $N$ contains the class of each of its elements, so $N$ is the union of those classes. Distinct classes are disjoint, since conjugacy is an equivalence relation ([[grp.cosets.conjugate]]). The class of $e$ is $\lbrace e \rbrace$, because $g e g^{-1} = e$, and $e \in N$.
   2. If $N$ is finite, the classes inside it are finitely many finite disjoint sets whose union is $N$, so their sizes add up to $|N|$.
-  3. If $G$ is finite, then so is $N$, and part 2 applies; and $|N|$ divides $|G|$ by Lagrange's theorem ([[grp.cosets.lagrange]]). $\blacksquare$
+  3. If $G$ is finite, then so is $N$, and part 2 applies; and $|N|$ divides $|G|$ by Lagrange's theorem ([[grp.cosets.lagrange]]).
+
+  *Conversely,* let $N$ be a subgroup that is a union of classes of $G$. If $x \in N$ and $g \in G$, then $g x g^{-1}$ lies in the class of $x$, which is contained in $N$. So $N$ is normal. $\blacksquare$
 source:
   path: lessons/groups/cosets/08-normal-subgroups.md
   first: 328
@@ -41,4 +43,13 @@ requires:
   reason: Closure under all conjugations is exactly normality.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: Restricts the cardinality of a finite normal subgroup.
+  reason: In a finite group G the order of N divides the order of G.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/QuotientOrdersAndClasses.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.QuotientOrdersAndClasses.normal_union_of_classes
+  scope: A normal subgroup is the disjoint union of the classes of its elements, one of which is the class of the
+    identity; if N is finite its order is the sum of the finitely many finite class sizes, with the summand 1 of
+    the identity split off, and if G is finite this order divides the order of G. The proof follows the prose, with
+    Mathlib's Lagrange theorem and its additivity of finite sums over disjoint sets. Also included are the converse
+    for a subgroup that is a union of classes, and a two-element union of classes in the cyclic group of order 4
+    that contains the identity and is not a subgroup.

@@ -1,0 +1,20 @@
+id: grp.rows.false-degree-divides-abelian-index
+kind: refuted-claim
+cluster: grp-rows
+status: draft
+title: Does a degree divide the index of a commutative subgroup?
+gist: It is claimed that the degree of an irreducible character divides the index of every commutative subgroup.
+body: Let $A$ be a commutative subgroup of a finite group $G$, and let $\chi$ be an irreducible complex character
+  of $G$. Then $\chi(e)$ divides $[G:A]$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.chars.abelian-index
+  capability: compare
+  reason: The degree is at most this index.
+relations:
+- relation: contrasts-with
+  target: grp.chars.degree-divides
+  reason: The degree divides the order of the group.

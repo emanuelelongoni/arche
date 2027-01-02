@@ -13,3 +13,19 @@ source:
   last: 478
 references:
 - grp.order.galois-closure
+requires:
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: The set $G_B$ is the intersection of the point stabilisers $G_y$ with $y \in B$, which the example computes for $S_3$ and $D_4$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The other map sends a set $A$ of group elements to the points $\operatorname{Fix}(A)$ that all of them fix.
+- atom: grp.order.galois-closure
+  capability: apply
+  reason: The closed subsets of $G$ and of $Y$ are those of the Galois connection given by $g \cdot y = y$, and they correspond to each other.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Elements such as $(2\,3)$ and $(1\,3)$ are written in cycle notation.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The second case uses the dihedral group $D_4$ with its rotation $r$ and reflection $s$ acting on the four corners.

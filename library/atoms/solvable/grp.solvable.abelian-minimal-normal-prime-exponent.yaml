@@ -12,3 +12,13 @@ source:
   last: 130
 references:
 - grp.solvable.false-infinite-abelian-minimal-normal-is-elementary
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The theorem is about a minimal normal subgroup $A$ of $G$ that is abelian and finite.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion is that every non-identity element of $A$ has order $p$.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The statement concludes that $A$ is an elementary abelian $p$-group.

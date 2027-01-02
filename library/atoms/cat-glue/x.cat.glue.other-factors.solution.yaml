@@ -1,0 +1,57 @@
+id: x.cat.glue.other-factors.solution
+kind: solution
+cluster: cat-glue
+status: draft
+title: Does the row ever stop growing?
+gist: If no factor is zero, the colimit is a growing union of cyclic groups inside the fractions, and it is cyclic
+  only if the growth stops.
+body: |-
+  *The argument*
+
+  *Step 1.* If no $k_n$ is $0$, let $K_1=1$ and $K_n=k_1k_2\cdots k_{n-1}$. Then $L$ is the group of all fractions $\frac x{K_n}$ with $x\in\mathbb Z$ and $n\ge1$. The proof of [[cat.glue.rationals]] applies with $K_n$ for $n!$. It is the union of the groups $L_n=\frac1{K_n}\mathbb Z$, and $L_n\subseteq L_{n+1}$. For $k_n=2$ these are the fractions whose denominators are powers of $2$. This answers (a).
+
+  *Step 2.* In (b) $L$ is trivial. For a cocone $(a_n)$ and any $n$ there is an $m\ge n$ with $k_m=0$. So $a_n(x)=a_{m+1}(0)=0$ for every $x$. Hence every cocone consists of zeros, and the trivial group is a colimit.
+
+  *Step 3.* If all but finitely many $k_n$ are $\pm1$, then $L_n=L_{n+1}$ from some $n$ on, so $L=L_n\cong\mathbb Z$. Conversely let $L\cong\mathbb Z$, and let $r$ be a generator. It lies in some $L_n$, so $L=L_n=L_m$ for all $m\ge n$. From $\frac1{K_{m+1}}\in L_m$ follows that $\frac{K_m}{K_{m+1}}=\frac1{k_m}$ is an integer, so $k_m=\pm1$ for all $m\ge n$.
+
+  *Step 4.* By [[cat.limits.dual]] a homomorphism from $\mathbb Q$ is a family of homomorphisms $a_n:\mathbb Z\to T$ with $a_n(x)=a_{n+1}((n+1)x)$. A homomorphism from $\mathbb Z$ is known from $t_n=a_n(1)$, and the condition is $t_n=(n+1)t_{n+1}$. For $T=\mathbb Z$ every $t_n$ is divisible by $(n+1)(n+2)\cdots m$ for each $m>n$, so all $t_n$ are $0$, and there is only the zero homomorphism. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.glue.other-factors
+requires:
+- atom: cat.glue.rationals
+  capability: compare
+  reason: The proof is repeated with the products of the given factors.
+- atom: cat.limits.dual
+  capability: apply
+  reason: Homomorphisms from a colimit are the cocones.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If no $k_n$ is $0$, let $K_1=1$ and $K_n=k_1k_2\cdots k_{n-1}$.
+  title: A union inside the fractions
+- id: s2
+  output: In (b) $L$ is trivial.
+  title: Zeros
+- id: s3
+  output: If all but finitely many $k_n$ are $\pm1$, then $L_n=L_{n+1}$ from some $n$ on, so $L=L_n\cong\mathbb
+    Z$.
+  title: When the union is cyclic
+  after:
+  - s1
+- id: s4
+  output: By [[cat.limits.dual]] a homomorphism from $\mathbb Q$ is a family of homomorphisms $a_n:\mathbb Z\to
+    T$ with $a_n(x)=a_{n+1}((n+1)x)$.
+  title: Maps out of the fractions
+lean:
+  path: lean/Arche/Lessons/Next/N6Glue/OtherFactors.lean
+  declaration: Arche.Lessons.Next.N6Glue.OtherFactors.otherFactors
+  scope: Step 1 and all four parts, by the steps of the prose. For factors that are not zero the group of all fractions
+    x/Kₙ is a colimit; parts (a), (b) and (c) are stated for every colimit, by the uniqueness in cat.limits.dual.
+    In (a) the group is that of the fractions whose reduced denominator is a power of 2. Part (d) is a bijection,
+    from f to the values f(1/n!), between the homomorphisms and the sequences, for an abelian group T in any universe;
+    the only homomorphism from ℚ to ℤ is zero.

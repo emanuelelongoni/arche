@@ -9,9 +9,31 @@ body: |-
 
   *Witnesses.* $C_{60}$, $A_4 \times C_5$ and $D_{30}$ all have order $60$, and each has a normal subgroup of order $5$, so none is simple: in $C_{60}$ every subgroup is normal; in $A_4 \times C_5$ the subgroup $\lbrace e \rbrace \times C_5$ is normal, being a factor; in $D_{30}$ the rotations by multiples of a fifth of a turn form the only subgroup of order $5$. In all three $n_5 = 1$, while $A_5$ has $n_5 = 6$. The element orders also differ: the elements of $A_5$ have orders $1$, $2$, $3$ and $5$ only, while $C_{60}$, $A_4 \times C_5$ and $D_{30}$ each have elements of order $10$ or more ($C_{60}$ has $16$ elements of order $60$, $A_4 \times C_5$ has elements of order $15$, and $D_{30}$ has elements of order $30$).
 
-  *Where the argument fails.* Both proofs use simplicity early: Proof A to rule out subgroups of index $2$, $3$ and $4$ and to discard $n_p = 1$, Proof B to discard $n_5 = 1$; and the faithfulness of each action uses simplicity again. Without simplicity the arithmetic allows $n_5 = 1$, and the theorem on several Sylow $5$-subgroups shows that for order $60$ the two cases are exactly the two values: $n_5 = 6$ gives $A_5$, and otherwise $n_5 = 1$.
+  *Where the argument fails.* Both proofs use simplicity early: the intersection proof to rule out subgroups of index $2$, $3$ and $4$ and to discard $n_p = 1$, the direct-reading proof to discard $n_5 = 1$; and the faithfulness of each action uses simplicity again. Without simplicity the arithmetic allows $n_5 = 1$, and the theorem on several Sylow $5$-subgroups shows that for order $60$ the two cases are exactly the two values: $n_5 = 6$ gives $A_5$, and otherwise $n_5 = 1$.
 source:
   path: lessons/groups/sylow/10-order-60-and-168.md
   first: 343
   last: 351
 references: []
+requires:
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: The claim names $A_5$, and that entry gives that the sixty even permutations of five points form a simple group.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The word simple in the statement that none is simple is defined there.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The first witness is the cyclic group $C_{60}$.
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: apply
+  reason: The subgroup lattice of $C_{60}$ gives a subgroup of order $5$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: A cyclic group such as $C_{60}$ is abelian.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Every subgroup of the abelian group $C_{60}$ is normal, in particular the subgroup of order $5$.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: An isomorphism from $C_{60}$ to $A_5$ would carry that normal subgroup to a normal subgroup of $A_5$, which contradicts the simplicity of $A_5$.

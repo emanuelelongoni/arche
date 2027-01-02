@@ -13,3 +13,10 @@ source:
   first: 431
   last: 437
 references: []
+requires:
+- atom: grp.free.rewriting-system
+  capability: read
+  reason: The non-examples are judged by termination, local confluence and the number of irreducible forms, which are the notions of a rewriting system.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The rules act on words in $a$ and $b$, and the argument compares irreducible words such as $a^m$ and $b^m$.

@@ -26,3 +26,25 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The whole question asks which listed sets are subgroups, so the defining closure conditions for a subgroup must be understood.
+- atom: grp.foundations.eg-number-systems
+  capability: read
+  reason: It introduces the groups $\mathbb{Q}^{\ast}$ and $\mathbb{C}^{\ast}$ and the complex numbers whose modulus appears in item (f).
+- atom: grp.zoo.s3
+  capability: read
+  reason: It fixes the notation for $S_3$ and the permutations $(1\,2)$ and $(1\,2\,3)$ appearing in (g) and (h).
+- atom: grp.foundations.eg-invertible-matrices
+  capability: read
+  reason: It identifies $GL_2(\mathbb{R})$ and the matrices whose determinants are tested in (i) and (j).
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Items (i) and (j) use the determinant of real matrices, whose definition is supplied there.
+- atom: ana.cont.continuous
+  capability: read
+  reason: Items (k) and (l) speak of continuous functions $f:\mathbb{R}\to\mathbb{R}$, so the notion of continuity is needed.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Items (d) and (e) use the powers $2^k$ for $k\in\mathbb{Z}$ and for $k\ge0$, so integer powers are needed.

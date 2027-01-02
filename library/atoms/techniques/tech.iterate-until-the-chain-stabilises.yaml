@@ -2,19 +2,94 @@ id: tech.iterate-until-the-chain-stabilises
 kind: technique
 cluster: techniques
 status: draft
-body: Form an ascending or descending chain of subgroups (the kernels or the images of the powers of an
-  endomorphism, a sequence of strictly larger choices) and use a chain condition to find the step at which
-  it stops.
+title: Repeat until it must stop
+gist: Carry out a step again and again, show that something can fall or grow only finitely often, and read off the answer
+  where no further step is possible.
+body: |-
+  *What one sees*
+
+  There is a step that improves things without finishing them. A pair of numbers can be replaced by a smaller pair. A list can take in one more element that was missing. One step is not enough, but one can do it again with the result. And something is used up each time: a whole number falls, or a set grows inside a finite one.
+
+  *The move*
+
+  (a) Say what the step is, and when it is possible.
+
+  (b) Find something that becomes strictly smaller, or strictly larger, in each step: a number, a dimension, a subgroup.
+
+  (c) Show that this cannot go on for ever. Whole numbers that are not negative cannot fall for ever: [[set.numbers.least]], part (c). They cannot grow for ever if there is a bound. For sets one may have a chain condition, which says that every growing, or every falling, sequence of sets of a certain kind stops.
+
+  (d) Look at the place where it stops. There the step is impossible. Read off what this says.
+
+  The hard step is mostly (b), and sometimes the obvious quantity is the wrong one. To find the step itself, begin with (d): ask what stands between you and the wanted situation, and remove a part of it. It is not enough that one step changes nothing. One must know that all later steps change nothing either. This is so if each state arises from the one before by the same rule.
+
+  *The same move in different places*
+
+  | | The step | Why it must stop | What holds at the end |
+  |---|---|---|---|
+  | [[nt.division.euclid.proof|The greatest common divisor]] | divide, and keep the divisor and the remainder | the remainder falls | the remainder is $0$, and the divisor is the answer |
+  | [[grp.foundations.exponent-two-order.proof-each-new-generator-doubles|Finite groups with all squares trivial]] | add an element that is outside the subgroup | its size doubles, and the group is finite | nothing is outside, so the group has $2^k$ elements |
+  | [[ring.chains.finish.proof|Finitely many generators for an ideal]] | add an element that is not yet generated | growing sequences of ideals stop in this ring | a finite list generates the ideal |
+  | [[grp.series.fitting-lemma.proof-stabilise-then-split|A normal endomorphism of a group]] | apply the map $f$ once more | kernels grow and images shrink, under two chain conditions | the group splits into last image and last kernel |
+  | [[nt.diophantine.markov.proof|Solutions of $x^2+y^2+z^2=3xyz$]] | exchange the largest number for a smaller one | the largest number falls | one has arrived at $(1,1,1)$ |
+  | [[geo.blow-ups.resolution.proof|Making a singular curve smooth]] | blow up the singular points | a slope falls by $1$ until the order falls | the curve is smooth over the old point |
+
+  The last column mostly says in other words that no step is left, or that one more step changes nothing. So a good step is one that is impossible only in the situation one wants. In the first row something else is needed too. The common divisors must stay the same all the time, since otherwise the end would say nothing about the beginning.
+
+  *Where it fails*
+
+  *It may go on for ever.* Let $f(x)=2x$ on the group $\mathbb Z$. The images of $f,f^2,f^3,\ldots$ are $2\mathbb Z\supset4\mathbb Z\supset8\mathbb Z\supset\cdots$, and they never stop. So (c) is false, and there is no last image. See [[grp.series.false-fitting-without-chain-conditions]].
+
+  *The quantity one looks at may stand still.* The curve $y^2=x^4$ has the order $2$ at the origin. After one blow-up, with $y=xt$, it is $t^2=x^2$, and the order is $2$ again. So the order does not fall in each step, and (b) is false for it. The slope in the last row does fall, from $2$ to $1$. After the second blow-up the two branches are separated. See [[geo.blow-ups.false-one.witness]].
+
+  *A pause is not yet the end.* Take the numbers $2,6,3$ one after another into a list. They generate the multiples of $2$, then again the multiples of $2$, and then all whole numbers. The second step changed nothing, because $6$ was not missing. In the third row each new element must be a missing one.
+
+  *Not the same*
+
+  Does the sequence only come nearer and nearer to something? Then see [[tech.iterate-until-it-settles]]. Do you need only the last thing and not the way to it? Then see [[tech.choose-an-extremal-object]]. Do you want to know what can never be reached? Then see [[tech.find-an-invariant-of-the-moves]].
+
+  *Try it*
+
+  - [[nt.thue.wronskian]]: in the proof, independent polynomials are replaced by others that all have different degrees. What falls in each step, and why does no polynomial become $0$?
+  - [[logic.termination.rewriting]], part (b): a word may become longer with each step. What becomes smaller?
+  - [[grp.solvable.solvable-residual]]: which subgroups form the chain, and what is special about the one at which it stops?
 source:
   path: lessons/techniques/registry.yaml
+references:
+- geo.blow-ups.false-one.witness
+- geo.blow-ups.resolution.proof
+- grp.foundations.exponent-two-order.proof-each-new-generator-doubles
+- grp.series.false-fitting-without-chain-conditions
+- grp.series.fitting-lemma.proof-stabilise-then-split
+- grp.solvable.solvable-residual
+- logic.termination.rewriting
+- nt.diophantine.markov.proof
+- nt.division.euclid.proof
+- nt.thue.wronskian
+- ring.chains.finish.proof
+- set.numbers.least
+- tech.choose-an-extremal-object
+- tech.find-an-invariant-of-the-moves
+- tech.iterate-until-it-settles
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
 details:
   id: tech.iterate-until-the-chain-stabilises
-  name: Iterate until the chain stabilises
-  move: Form an ascending or descending chain of subgroups (the kernels or the images of the powers of
-    an endomorphism, a sequence of strictly larger choices) and use a chain condition to find the step
-    at which it stops.
-  cue: A group with the ascending or the descending chain condition, or a construction that could be repeated
-    without end.
+  name: Repeat until it must stop
+  move: Carry out a step again and again, show that something can fall or grow only finitely often, and read off the
+    answer where no further step is possible.
+  cue: Repeating a step gives something smaller each time, or larger, and that cannot go on for ever.
   instances:
   - grp.series.chain-conditions
   - grp.series.fitting-lemma
@@ -22,14 +97,15 @@ details:
   - grp.series.composition-series
   - grp.order.chains-and-antichains
   near:
-  - tech.pigeonhole-on-powers
-  - tech.take-a-maximal-object-by-zorn
+  - tech.iterate-until-it-settles
   - tech.choose-an-extremal-object
+  - tech.find-an-invariant-of-the-moves
+  - tech.take-a-maximal-object-by-zorn
+  - tech.pigeonhole-on-powers
 requires:
 - atom: grp.order.chain-conditions
   capability: read
-  reason: Explains the property ensuring an ascending or descending process stops changing.
-references: []
+  reason: Says what it means that a growing or a falling sequence must stop.
 relations:
 - relation: catalogue-instance
   target: grp.order.chains-and-antichains
@@ -47,11 +123,20 @@ relations:
   target: grp.series.krull-remak-schmidt
   reason: The technique author lists this mathematical unit as an instance of the move.
 - relation: confusable-with
-  target: tech.choose-an-extremal-object
-  reason: The technique catalogue identifies these moves as easily confused.
-- relation: confusable-with
   target: tech.pigeonhole-on-powers
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: confusable-with
+  target: tech.iterate-until-it-settles
+  reason: There the steps become shorter and shorter, and the answer is a limit that one perhaps never reaches. Here
+    it is reached after finitely many steps.
+- relation: confusable-with
+  target: tech.choose-an-extremal-object
+  reason: There one takes the end of the chain at once, as a smallest or largest thing. The proof is often the same,
+    but the steps also give a procedure.
+- relation: confusable-with
+  target: tech.find-an-invariant-of-the-moves
+  reason: There one looks for something that the steps do not change. Here something must change in each step. Many procedures
+    need both.
+- relation: confusable-with
   target: tech.take-a-maximal-object-by-zorn
-  reason: The technique catalogue identifies these moves as easily confused.
+  reason: There the extending may go on without end, and only unions of chains are controlled.

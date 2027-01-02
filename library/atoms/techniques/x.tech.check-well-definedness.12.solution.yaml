@@ -31,6 +31,19 @@ references:
 - tech.check-well-definedness
 - tech.check-well-definedness.eg-rank
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.products.crt
+  capability: apply
+  reason: The Chinese remainder theorem gives $\mathbb{Z}/6\cong\mathbb{Z}/2\times\mathbb{Z}/3$ through an element of order $\operatorname{lcm}(2,3)=6$.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The equation $2y\equiv0\pmod m$ has the two solutions $0$ and $m/2$ exactly when $m$ is even, and only $0$ when $m$ is odd.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: In the product $2x=0$ holds exactly when $2x_i\equiv0\pmod{m_i}$ in every coordinate, so the solution counts multiply.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: An isomorphism preserves the equation $2x=0$, so the number of its solutions is a property of the common group $A$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]], comparing each decomposition with the choice-free count; [[tech.study-the-nth-power-map]]

@@ -13,3 +13,16 @@ source:
 refutes: grp.linear.false-every-mobius-map-has-a-fixed-point
 references:
 - grp.linear.fixed-points-of-mobius-maps
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The projective line and the Möbius map $z \mapsto 1/(z+1)$ are interpreted through that entry, including the point $\infty$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: To see that the $3$-cycle on the three points has no fixed point, the reader needs the meaning of a fixed point.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B8.lean
+  declaration: Arche.Lessons.Sol.L4.B8.mobiusWithoutFixedPoint
+  scope: Over F2 the matrix (0,1;1,1) cycles infinity, 0, 1 and fixes no point, and its characteristic polynomial
+    x^2+x+1 has no root; over R every nonzero multiple of (0,-1;1,0) fixes no point. The general correspondence
+    between fixed points and eigenlines, which the answer cites, is not restated.

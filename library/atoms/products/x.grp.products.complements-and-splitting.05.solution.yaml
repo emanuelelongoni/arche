@@ -34,6 +34,31 @@ references:
 - grp.products.eg-complements-of-klein-in-s4
 - grp.products.semidirect-intermediate-subgroups
 - tech.apply-dedekind-modular-law
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Subgroups of $S_4$ containing $V_4$ correspond to subgroups of $S_4/V_4$, which gives the six possible orders.
+- atom: grp.zoo.s4-quotient-by-v4
+  capability: apply
+  reason: The correspondence is applied to the known quotient $S_4/V_4\cong S_3$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The subgroups of $S_3$ are the trivial subgroup, three of order $2$, one of order $3$, and the whole group, giving the six subgroups above $V_4$.
+- atom: grp.products.complements-in-intermediate-and-quotient
+  capability: apply
+  reason: Since $\mathrm{Stab}(4)$ complements $V_4$ in $S_4$, intersecting it with each $K$ gives a complement of $V_4$ in $K$.
+- atom: grp.zoo.s4-point-stabiliser-complement
+  capability: apply
+  reason: The proof uses that a point stabiliser such as $\mathrm{Stab}(4)$ is a complement of $V_4$ in $S_4$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The equality $(1\,2\,3\,4)(1\,3)(1\,2\,3\,4)^{-1}=(2\,4)$ and the comparison of complements use the relabelling rule for conjugation.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: In $A_4$ the complements are the four subgroups of order $3$, described in this subgroup list and all meeting $V_4$ only in the identity.
+- atom: grp.products.eg-complements-of-klein-in-s4
+  capability: apply
+  reason: The final row for $K=S_4$ takes from this example the four complements of $V_4$ and their single conjugacy class.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]].'

@@ -13,3 +13,19 @@ source:
 refutes: grp.products.false-semidirect-centre-is-product
 references:
 - grp.products.semidirect-centre
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The witness computes $Z(S_3)$ and compares it with $Z(C_3) \times Z(C_2)$.
+- atom: grp.products.semidirect-centre
+  capability: apply
+  reason: The criterion for $(x, j)$ to be central in $C_3 \rtimes_{-1} C_2$ is what forces $j = 0$ and $x = 0$.
+- atom: grp.products.eg-dihedral
+  capability: read
+  reason: The identification $S_3 \cong C_3 \rtimes_{-1} C_2$ is the case $n = 3$ of this construction.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The comparison uses the direct product $Z(C_3) \times Z(C_2)$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $C_3$ and $C_2$ are cyclic groups.

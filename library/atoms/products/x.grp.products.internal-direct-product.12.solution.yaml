@@ -21,6 +21,28 @@ references:
 - grp.products.normal-trivial-intersection-commute
 - grp.sylow.counting
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.products.coprime-normal-subgroups
+  capability: apply
+  reason: Because $|P|=p$ and $|Q|=q$ are coprime with product $|G|$ and both are normal, $G$ is the internal direct product of $P$ and $Q$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Groups of prime order are cyclic, so $P$ has a generator $x$ and $Q$ has a generator $y$.
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: The two normal subgroups $P$ and $Q$ meet trivially, so their elements commute and $xy=yx$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The commuting elements $x$ and $y$ of coprime orders $p$ and $q$ have product $xy$ of order $pq$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element $xy$ of order $pq$ generates a subgroup of order $pq$, which must be all of $G$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The counts of subgroups of orders $q$ and $p$ divide $p$ and $q$ and are $1$ modulo $q$ and $p$, so for $15$, $35$ and $77$ both counts are forced to be $1$.
+- atom: grp.cosets.unique-subgroup-of-its-order-normal
+  capability: apply
+  reason: A subgroup that is the only one of its order is normal, so the forced subgroups of prime order are normal.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'

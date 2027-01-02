@@ -1,0 +1,16 @@
+- part: A formula fills the corner
+  ask: Which two rules must a term $p$ satisfy to compute the fourth corner?
+  say: $p(x, y, y) = x$ and $p(x, x, y) = y$. Applied to $(a, c), (b, c), (b, d)$ it gives $(a, d)$.
+- part: Ask the free algebra
+  ask: Let a class be described by laws. How do you find a formula if you only know that in its algebras of pairs the
+    fourth corner is always there?
+  say: In the free algebra on $x, y$ take the pairs $(x, x), (x, y), (y, y)$. They generate $(y, x)$, so a term makes it,
+    and this is the formula.
+- part: Did we use the laws?
+  ask: Why do the finite Latin squares, with the product alone, have no formula although no corner is missing?
+  say: A finite set of pairs that is closed under the product is closed under both divisions, so no corner is missing. But on the
+    clocks with $+$ a term is $\alpha x + \beta y + \gamma z$ with fixed $\alpha, \beta, \gamma \ge 0$. If $p(x, y, y) = x$ for every $n$, then
+    $\beta + \gamma = 0$, and $p(x, x, y) = y$ fails.
+- part: Blocks
+  ask: What does an algebra of pairs look like in which no corner is missing and every element of both sides occurs?
+  say: It consists of the pairs with $f(a) = g(b)$, for maps $f$ and $g$ onto a common quotient.

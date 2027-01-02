@@ -19,3 +19,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.abelian.indecomposable-group
+  capability: read
+  reason: Parts (a) to (e) ask whether the named groups or quotients are indecomposable.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The question names $\mathbb{Q}$, $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{Z}(p^\infty)$ in (b), (c) and (e).
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Part (e) asks whether an indecomposable direct summand of $\mathbb{Q}/\mathbb{Z}$ has the form $\mathbb{Z}(p^\infty)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts (b) and (e) use quotients of $\mathbb{Q}$ and the quotient group $\mathbb{Q}/\mathbb{Z}$.

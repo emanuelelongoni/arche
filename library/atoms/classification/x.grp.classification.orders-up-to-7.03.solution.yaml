@@ -30,6 +30,37 @@ references:
 - grp.sylow.counting
 - tech.distinguish-by-an-invariant
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: Part (a) reads off from the list of the nine groups that only $V_4$ and $S_3$ are non-cyclic, and part (b) uses that a group of order $6$ is $C_6$ or $S_3$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: In $C_6$ the elements of order $3$ are $r^2$ and $r^4$, by the formula for the order of a power.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: For $S_3$ the text uses that the elements of order $3$ are the two $3$-cycles and that there are three subgroups of order $2$, one for each transposition.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The intersection of the two subgroups $H$ and $K$ is again a subgroup, so its order is $1$ or $3$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem limits the order of the intersection and the possible subgroup orders used in the count.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The set $HK$ has $3\cdot 3/1=9$ elements by the product formula for subgroups.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: In part (d) an element must fail to commute with another in order to lie outside the centre.
+- atom: grp.foundations.involution
+  capability: read
+  reason: Part (d) says that when $|x|$ and $|y|$ are not greater than $2$, the elements $x$ and $y$ are involutions.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The computation $xy=(xy)^{-1}=y^{-1}x^{-1}=yx$ uses the inverse of a product.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Cancelling the $x$ on the left in $x\cdot xy=xy\cdot x$ gives $xy=yx$, the contradiction needed in part (d).
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] in (a) and (b), where groups are sorted by element orders and

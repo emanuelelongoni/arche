@@ -11,3 +11,13 @@ source:
   first: 423
   last: 431
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The hypothesis is that $N$ is a minimal normal subgroup of the finite group $G$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The hypothesis that $M$ is maximal and does not contain $N$ requires the definition of maximal subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: The conclusion $[G:M] = |N|$ compares the index of $M$ with the order of $N$.

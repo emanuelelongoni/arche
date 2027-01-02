@@ -1,0 +1,28 @@
+id: x.top.connected.small-commute
+kind: problem
+cluster: top-connected
+status: draft
+title: If small elements commute
+gist: What holds near the neutral element holds in a whole connected group.
+body: |-
+  Let $G$ be a connected topological group and $V$ a neighbourhood of $1$.
+
+  (a) Suppose that $xy=yx$ for all $x,y\in V$. Show that $G$ is abelian.
+
+  (b) Let $f$ and $g$ be homomorphisms from $G$ to some group with $f(x)=g(x)$ for all $x\in V$. Show that $f=g$.
+
+  (c) Show by the group $O(2)$ of the rotations of the plane around the origin and the reflections in the lines through it that both can fail in a group that is not connected.
+
+  (d) Show that a continuous homomorphism from $G$ to a group with the discrete topology sends every element to the neutral element.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.connected.group
+  capability: read
+  reason: A neighbourhood of 1 generates a connected group.
+exercises:
+- atom: top.connected.group
+  capability: apply
+cue: hinted

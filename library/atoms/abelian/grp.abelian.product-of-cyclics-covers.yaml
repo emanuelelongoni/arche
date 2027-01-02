@@ -16,3 +16,13 @@ source:
   last: 109
 references:
 - grp.abelian.false-torsion-generators-finite-nonabelian
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The first part describes the generated subgroup.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The second part maps a direct product to the group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The two maps are homomorphisms.

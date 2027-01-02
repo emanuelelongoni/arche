@@ -22,6 +22,19 @@ source:
   original: true
 references: []
 proves: lin.spectral.riesz
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: The vector $w$ has to be perpendicular to the kernel of $f$. So it is sought as a multiple of a unit
+    vector $u$ there, and the value $f(u)$ fixes the multiple.
+  distance: 2
+  span:
+  - s1
+- atom: tech.correct-it-by-a-known-element
+  citation: A general $v$ is not in the kernel of $f$, and $f(v)$ says by how much it misses it. Subtracting a multiple
+    of $u$ gives $f(u)v-f(v)u$, which is in the kernel and so perpendicular to $u$.
+  distance: 2
+  span:
+  - s1
 requires:
 - atom: lin.spectral.orthonormal-basis
   capability: apply

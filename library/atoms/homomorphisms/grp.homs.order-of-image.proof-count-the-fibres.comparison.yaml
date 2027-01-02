@@ -17,3 +17,25 @@ references:
 - grp.homs.order-of-image-finite-domain.proof
 - grp.homs.order-of-image.proof-count-the-fibres
 - grp.homs.order-of-image-index
+requires:
+- atom: grp.homs.order-of-image-finite-domain
+  capability: read
+  reason: The comparison is explicitly about the two proofs of this theorem, so the reader needs to know which statement they both prove.
+- atom: grp.homs.order-of-image-finite-domain.proof
+  capability: read
+  reason: The comparison describes this proof as using the quotient group and Lagrange's theorem together with the image-index formula.
+- atom: grp.homs.order-of-image.proof-count-the-fibres
+  capability: read
+  reason: The comparison describes this proof as avoiding the quotient group and Lagrange and as proving a special case of Lagrange by counting fibres.
+- atom: grp.homs.order-of-image-index
+  capability: read
+  reason: The comparison says the first proof uses the image-index formula and notes that the formula holds for arbitrary groups.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: The comparison contrasts a proof that invokes Lagrange's theorem with one that proves a special case of it on the way.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The comparison says the first proof needs the quotient group construction while the fibre proof does not.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: read
+  reason: The comparison says the two proofs share the fact that the fibres of a homomorphism are cosets of its kernel.

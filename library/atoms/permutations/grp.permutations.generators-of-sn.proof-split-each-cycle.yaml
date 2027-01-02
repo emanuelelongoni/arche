@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof A of parts (i) to (iii): split each cycle, then trade transpositions for others by conjugation.**
+  **Proof of parts (i) to (iii): split each cycle, then trade transpositions for others by conjugation.**
 
   *Idea.* Every permutation is a product of cycles and every cycle is a product of transpositions. A smaller set then generates as soon as every transposition can be built from it, and conjugation builds new transpositions out of old ones.
 
@@ -46,10 +46,16 @@ references:
 - grp.permutations.cycle-decomposition
 annotations:
   uses_note:
-  - '[[grp.permutations.cycle-as-transpositions]] (and through it [[grp.permutations.cycle-decomposition]]),
-    [[grp.permutations.conjugation-relabels]], [[grp.foundations.generated-subgroup]].'
+  - '[[grp.permutations.cycle-as-transpositions]] (and through it [[grp.permutations.cycle-decomposition]]), [[grp.permutations.conjugation-relabels]],
+    [[grp.foundations.generated-subgroup]].'
   packaging:
   - Direct for (i) and (ii); induction on $k$ for (iii). Each part reaches the set before it.
+techniques:
+- atom: tech.reach-a-known-generating-set
+  citation: 'All transpositions together generate $S_n$. From a smaller set, such as the $(1\,j)$, every transposition
+    is built by conjugation: $(1\,a)(1\,b)(1\,a) = (a\,b)$.'
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.cycle-as-transpositions
   capability: apply
@@ -60,3 +66,8 @@ requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Enlarge the available words by each demonstrated conjugation.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsGeneratorsOfSn1/Cycles.lean
+  declaration: Arche.Lessons.Astra.PermutationsGeneratorsOfSn1.Cycles.certificate
+  scope: All three sets via the certified cycle factorization into swaps, conjugation by swaps through the first
+    letter, then induction along adjacent letters.

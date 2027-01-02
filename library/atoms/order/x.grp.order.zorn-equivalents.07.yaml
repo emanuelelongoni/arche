@@ -23,3 +23,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The question and the displayed lines speak of chains of $P$ and of $M$ being a chain, so the definition of a chain in a poset is needed.
+- atom: grp.order.supremum
+  capability: read
+  reason: The lines use suprema of chains and an upper bound of a set when they define $M$ and infer that $m$ is a fixed point, so the definition of supremum is needed.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Line C speaks of $f$ being order-preserving, so the meaning of an order-preserving map is needed even though that property is not a hypothesis.
+- atom: grp.order.bourbaki-witt.proof-the-least-tower-is-a-chain
+  capability: state
+  reason: The question takes as known the comparison lemma that a tower contained in every tower is a chain, which is the result about the least tower established in that entry.

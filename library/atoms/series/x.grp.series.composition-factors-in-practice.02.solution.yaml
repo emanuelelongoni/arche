@@ -32,6 +32,43 @@ references:
 - grp.series.eg-three-groups-with-factors-c2-and-a5
 - grp.sylow.simple-of-order-60
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The order formula for $GL_2$ over the field with four elements gives the displayed product $(4^2 - 1)(4^2 - 4)$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The scalar-matrix description of the centre of $GL_2$ shows that the central matrices are the matrices $cI$ with $c$ nonzero.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: The determinant is surjective onto the nonzero scalars with kernel $SL$, so this theorem gives normality and the index needed for $|SL| = 60$.
+- atom: grp.products.internal-direct-product-equivalents
+  capability: apply
+  reason: Normality of $SL$ and $Z$, their trivial intersection and the product of their orders turn $G$ into the internal direct product $SL$ with $Z$.
+- atom: grp.series.eg-three-groups-with-factors-c2-and-a5
+  capability: apply
+  reason: The quoted computation over an arbitrary field shows that a matrix commuting with every element of $SL$ must be scalar.
+- atom: grp.linear.psl-simple
+  capability: apply
+  reason: For $q = 4$, outside the exceptional cases, the theorem makes $PSL_2$ simple, and triviality of the scalar centre identifies it with $SL$.
+- atom: grp.sylow.simple-of-order-60
+  capability: apply
+  reason: A simple group of order $60$ is determined up to isomorphism, so it identifies $SL$ with $A_5$.
+- atom: grp.series.composition-factors-of-products
+  capability: apply
+  reason: The factors of $G$ are obtained from the factors of the two direct factors $SL$ and $Z$ by this product theorem.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Because $M$ is maximal normal, the quotient $G/M$ is simple and can serve as the top factor of a composition series.
+- atom: grp.series.composition-series-through-a-normal-subgroup
+  capability: apply
+  reason: The refinement theorem places the maximal normal subgroup $M$ as the first term of a composition series, so its quotient is a top factor.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: When $G/M$ is $C_3$ it is abelian, so the criterion puts every commutator of $G$ inside $M$.
+- atom: grp.cosets.disjoint-normals-commute
+  capability: apply
+  reason: For $m$ in $M$ and $y$ in $SL$, the commutator lies in both normal subgroups, and their trivial intersection forces it to be the identity.
 annotations:
   technique_note:
   - '[[tech.trap-a-commutator-in-two-normal-subgroups]] for $M \le C_G(SL)$.'

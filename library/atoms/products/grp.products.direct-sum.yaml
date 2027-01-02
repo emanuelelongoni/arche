@@ -19,3 +19,16 @@ source:
   first: 158
   last: 170
 references: []
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The direct sum lies inside the product of all the groups and uses its operation and embeddings.
+- atom: grp.products.support
+  capability: read
+  reason: An element belongs to it when its support is finite.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The first part says that the direct sum is normal in the product.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The second part says that the coordinate subgroups generate it.

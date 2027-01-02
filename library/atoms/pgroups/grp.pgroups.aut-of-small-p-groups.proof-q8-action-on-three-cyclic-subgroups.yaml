@@ -33,20 +33,20 @@ source:
   last: 502
 cited_uses:
 - atom: grp.homs.determined-on-generators
-  citation: '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]],
-    [[grp.homs.first-isomorphism]], [[grp.zoo.s4]].'
+  citation: '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]], [[grp.homs.first-isomorphism]],
+    [[grp.zoo.s4]].'
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]],
-    [[grp.homs.first-isomorphism]], [[grp.zoo.s4]].'
+  citation: '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]], [[grp.homs.first-isomorphism]],
+    [[grp.zoo.s4]].'
 - atom: grp.homs.inner-automorphisms
-  citation: '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]],
-    [[grp.homs.first-isomorphism]], [[grp.zoo.s4]].'
+  citation: '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]], [[grp.homs.first-isomorphism]],
+    [[grp.zoo.s4]].'
 - atom: grp.zoo.q8
-  citation: '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]],
-    [[grp.homs.first-isomorphism]], [[grp.zoo.s4]].'
+  citation: '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]], [[grp.homs.first-isomorphism]],
+    [[grp.zoo.s4]].'
 - atom: grp.zoo.s4
-  citation: '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]],
-    [[grp.homs.first-isomorphism]], [[grp.zoo.s4]].'
+  citation: '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]], [[grp.homs.first-isomorphism]],
+    [[grp.zoo.s4]].'
 proves: grp.pgroups.aut-of-quaternion-order-eight
 scope_review: reconciled
 references:
@@ -62,13 +62,12 @@ annotations:
   - '[[grp.zoo.q8]], [[grp.homs.determined-on-generators]], [[grp.homs.inner-automorphisms]], [[grp.homs.first-isomorphism]],
     [[grp.zoo.s4]].'
   packaging:
-  - 'Direct: count by generator images, then two actions ([[tech.rewrite-to-a-normal-form]] in Step 1,
-    [[tech.identify-by-a-faithful-action-and-order]] in Steps 3 to 5).'
+  - 'Direct: count by generator images, then two actions ([[tech.rewrite-to-a-normal-form]] in Step 1, [[tech.identify-by-a-faithful-action-and-order]]
+    in Steps 3 to 5).'
 requires:
 - atom: grp.zoo.q8
   capability: apply
-  reason: The possible images of two quaternion generators of distinct cyclic subgroups satisfy the defining
-    relations.
+  reason: The possible images of two quaternion generators of distinct cyclic subgroups satisfy the defining relations.
 - atom: grp.homs.determined-on-generators
   capability: apply
   reason: The two quaternion generator images determine the automorphism.
@@ -77,8 +76,17 @@ requires:
   reason: The centre quotient identifies the Klein four subgroup of inner automorphisms.
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: The action on cyclic subgroups of order four identifies the quotient by the inner automorphism
-    group with the symmetric group on three objects.
+  reason: The action on cyclic subgroups of order four identifies the quotient by the inner automorphism group with
+    the symmetric group on three objects.
 - atom: grp.zoo.s4
   capability: apply
   reason: A faithful action on four objects and the order twenty-four identify the full automorphism group.
+lean:
+  path: lean/Arche/Lessons/PGroups/AutOfQ8.lean
+  declaration: Arche.Lessons.PGroups.AutOfQ8.action_on_three_cyclic_subgroups
+  scope: 'Aut(Q8) is isomorphic to S4; Inn(Q8) is normal, isomorphic to V4 and consists exactly of the automorphisms
+    that map each subgroup of order four to itself; there are exactly three such subgroups, all cyclic; and Out(Q8)
+    is isomorphic to S3. The five steps of the prose are followed: 24 automorphisms from the images of i and j,
+    the action on the three subgroups with kernel Inn(Q8), and the faithful action on the four pairs of opposite
+    frames; statements about single elements and about the eight frames are finite checks. The closing remark on
+    C2 x C2 x S3 is not formalised.'

@@ -34,6 +34,22 @@ references:
 - grp.products.crt-general-gcd
 - grp.products.crt.proof-kernel-and-counting
 - tech.fibres-are-cosets
+requires:
+- atom: grp.products.crt-general-gcd
+  capability: apply
+  reason: The theorem describes the image of the map from $\mathbb{Z}$ as the pairs with congruent entries modulo the greatest common divisor and gives that image has $l$ elements.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The proof uses the kernel and image of the homomorphism, both notions from this definition.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The map from $\mathbb{Z}$ to the product and the residues $x$ modulo $mn$ are read in the additive residue groups.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: The intersection of the multiples of $m$ and of $n$ is the multiples of the least common multiple, as the subgroup lattice of $\mathbb{Z}$ states.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: It says that the residues mapping to one image element form a coset of the kernel and hence all have the size of the kernel.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]].'

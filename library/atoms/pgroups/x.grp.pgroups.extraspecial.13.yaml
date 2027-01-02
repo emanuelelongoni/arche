@@ -21,3 +21,25 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: '$G$ is extraspecial of order $32$ with centre $Z$ and $V=G/Z$.'
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The space $V$ is the quotient group $G/Z$, and subgroups containing $Z$ are discussed through this quotient.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) asks which subgroups are normal.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (a) and (b) ask which subgroups are abelian and describe their centres.
+- atom: grp.pgroups.central-product
+  capability: read
+  reason: Part (d) distinguishes $G=D_4\circ D_4$ from $G=D_4\circ Q_8$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The two models in part (d) use the dihedral group $D_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: One of the two models in part (d) uses the quaternion group $Q_8$.

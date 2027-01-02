@@ -17,6 +17,31 @@ techniques: []
 references:
 - grp.extensions.eg-transfer-from-the-integers
 - grp.extensions.transfer-into-central-subgroup
+requires:
+- atom: grp.extensions.transfer-into-central-subgroup
+  capability: apply
+  reason: Because $H$ is central of index $3$, the theorem gives $V(x)=x^3$ for every element $x$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The group $G$ is cyclic and therefore abelian, which makes $H$ central.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The stated order $4$ of $H$ is obtained as the order of the power $g^3$ of an element of order $12$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: From the orders $12$ and $4$, Lagrange's theorem gives that $H$ has index $3$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The condition $g^{3k}=e$ is equivalent to $12\mid3k$, hence to $4\mid k$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The image is the cyclic subgroup $\langle g^3\rangle$, and the kernel is $\langle g^4\rangle=\{e,g^4,g^8\}$.
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: The check with transversal $e,g,g^2$ computes the factors $g\cdot e$, $g\cdot g$ and $g\cdot g^2$ by the definition of the transfer.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel is described as the set of $g^k$ with $g^{3k}=e$, and the image as the set of values of the homomorphism $V$.
 annotations:
   technique_note:
   - None from the registry. The answer is read off the power-map form of the transfer, [[grp.extensions.transfer-into-central-subgroup]].

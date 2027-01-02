@@ -45,3 +45,13 @@ lean:
   declaration: Arche.Lessons.CommutativeRings.FractionIdeals.ideals
   scope: Recovers ideals by contraction and extension, transfers chain stabilization, and characterizes prime membership
     by numerators. The monotone inverse maps identify the unique maximal ideal at a prime.
+requires:
+- atom: ring.comm.fractions
+  capability: apply
+  reason: Calculations with fractions show which numerators an ideal contains.
+- atom: ring.spec.prime
+  capability: recognise
+  reason: Both directions of the correspondence check that an ideal is prime.
+- atom: ring.maximal.definition
+  capability: read
+  reason: The last part finds the only maximal ideal.

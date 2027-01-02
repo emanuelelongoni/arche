@@ -1,0 +1,70 @@
+id: grp.self.centreless.proof
+kind: proof
+cluster: grp-self
+status: draft
+title: Repair it on the conjugations
+gist: After a correction by a conjugation an automorphism of A does nothing on I, and then it does nothing at all
+  because an element of A is known by what it does to I.
+body: |-
+  *The argument*
+
+  Write $c_g$ for conjugation by $g$. By [[grp.homs.inner-automorphisms]] $fc_gf^{-1}=c_{f(g)}$ for $f\in A$, so $I$ is normal in $A$, and $g\mapsto c_g$ is an isomorphism from $G$ to $I$, because the centre of $G$ is trivial.
+
+  *Step 1.* Let $f\in A$ commute with all $c_g$. Then $c_{f(g)}=fc_gf^{-1}=c_g$, so $f(g)=g$ for all $g$, and $f=\mathrm{id}$. This is (a).
+
+  *Step 2.* If $A$ is complete, then every automorphism of $A$ is conjugation by an element of $A$. It keeps $I$, because $I$ is normal in $A$. So $I$ is characteristic in $A$.
+
+  *Step 3.* Now let $I$ be characteristic in $A$, and let $\beta$ be an automorphism of $A$. Then $\beta(I)=I$, so for each $g\in G$ there is exactly one $\alpha(g)\in G$ with $\beta(c_g)=c_{\alpha(g)}$. As $\beta$ restricts to an automorphism of $I$ and $I$ is a copy of $G$, the map $\alpha$ is an automorphism of $G$, that is, $\alpha\in A$. We have $\beta(c_g)=c_{\alpha(g)}=\alpha c_g\alpha^{-1}$. Let $\gamma(f)=\alpha^{-1}\beta(f)\alpha$ for $f\in A$. This is an automorphism of $A$ with $\gamma(c_g)=c_g$ for all $g$. We apply it to $fc_gf^{-1}=c_{f(g)}$ and get
+  $$\gamma(f)\,c_g\,\gamma(f)^{-1}=c_{f(g)}=f\,c_g\,f^{-1} .$$
+  So $f^{-1}\gamma(f)$ commutes with all $c_g$. By Step 1 $\gamma(f)=f$. Hence $\beta(f)=\alpha f\alpha^{-1}$ for all $f$, so $\beta$ is conjugation by $\alpha$. Together with (a) this shows that $A$ is complete.
+
+  *Step 4.* Let $G$ be simple and not abelian. Its centre is a normal subgroup other than $G$, so it is trivial, as assumed. By (b) we have to show $\beta(I)=I$ for every automorphism $\beta$ of $A$. Both $I$ and $\beta(I)$ are normal in $A$, and both are simple groups, being isomorphic to $G$. Their intersection $D$ is normal in both. Suppose $D$ were trivial. For $x\in I$ and $y\in\beta(I)$ the element $xyx^{-1}y^{-1}$ lies in both subgroups, because they are normal, so it is the identity. Then all of $\beta(I)$ would commute with $I$, and $\beta(I)$ would be trivial by Step 1. But it is isomorphic to $G$. So $D$ is not trivial, and therefore $D=I$ and $D=\beta(I)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.self.centreless
+requires:
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The rule for conjugating a conjugation, and the inner automorphisms are a copy of the group.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: The centre is a normal subgroup.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $f\in A$ commute with all $c_g$.
+  title: Nothing commutes with I
+- id: s2
+  output: If $A$ is complete, then every automorphism of $A$ is conjugation by an element of $A$.
+  title: One direction of (b)
+  after:
+  - s1
+- id: s3
+  output: Now let $I$ be characteristic in $A$, and let $\beta$ be an automorphism of $A$.
+  title: The other direction of (b)
+  after:
+  - s1
+- id: s4
+  output: Let $G$ be simple and not abelian.
+  title: Simple groups
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: The centre of G is trivial
+  used_in:
+  - s1
+  - s3
+  note: So an element is determined by its conjugation.
+lean:
+  path: lean/Arche/Lessons/Next/N2Self/Centreless.lean
+  declaration: Arche.Lessons.Next.N2Self.Centreless.centreless
+  scope: 'All of (a), (b) and (c), for every group, by the four steps of the prose: the automorphism alpha read
+    off from the conjugations, the corrected automorphism gamma, and in Step 4 the intersection of Inn(G) with its
+    image. Complete means that the centre is trivial and every automorphism is a conjugation. In (c) the trivial
+    centre is proved, not assumed. In Step 4 the intersection is normal in the whole automorphism group, and this
+    is what is used in place of its normality in the two simple subgroups.'

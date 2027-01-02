@@ -38,6 +38,31 @@ references:
 - tech.count-elements-by-order
 - tech.distinguish-by-an-invariant
 - tech.shear-the-complement
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The maps $\gamma_w:n\mapsto wnw^{-1}$ are automorphisms of $D_4$, and $\gamma_s^2=\gamma_r^2=\mathrm{id}$.
+- atom: grp.homs.homs-from-finite-cyclic
+  capability: apply
+  reason: To see that $c\mapsto\gamma_s$ and $c\mapsto\gamma_r$ define actions, and later that $c\mapsto s$ is a homomorphism, it suffices to check the image of the generator of $C_2$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It gives the five involutions of $D_4$ and the centre $\{e,r^2\}$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: In $D_4\times C_2$ one has $(n,h)^2=(n^2,e)$, which gives $6\cdot2-1=11$ involutions.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The identity $(n,c)^2=(n\,wnw^{-1},e)$ used to count involutions outside $\widehat N$ comes from the semidirect product law.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: The numbers $7$ and $11$ of involutions prevent $G_r$ from being isomorphic to $D_4\times C_2$.
+- atom: grp.products.inner-action-gives-direct-product
+  capability: apply
+  reason: With $t(c)=s$, the action of $G_s$ is conjugation by a homomorphism and gives $G_s\cong D_4\times C_2$.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The elements $n$ with $\gamma_n=\gamma_r$ form the coset $rZ(D_4)=\{r,r^3\}$, whose elements have order $4$, so no $C_2\to D_4$ has image $\gamma_r$.
 annotations:
   technique_note:
   - '[[tech.shear-the-complement]] for $G_s$; [[tech.count-elements-by-order]] and [[tech.distinguish-by-an-invariant]]

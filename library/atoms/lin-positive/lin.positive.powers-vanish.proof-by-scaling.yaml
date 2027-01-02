@@ -11,6 +11,8 @@ body: |-
 
   *The argument*
 
+  For $n=0$ there is no eigenvalue and no entry, and both conditions hold. Let $n\ge1$ from now on.
+
   *Step 1.* If $A^k\to0$, then $|\lambda|<1$ for every eigenvalue. Let $Av=\lambda v$ with $v\ne0$. Then $A^kv=\lambda^kv$ tends to $0$, so $|\lambda|^k\to0$.
 
   *Step 2.* If $|\lambda|<1$ for every eigenvalue, there is an invertible $Q$ for which $B=Q^{-1}AQ$ satisfies $\sum_j|b_{ij}|\le\rho$ for every $i$, with a number $\rho<1$. By [[lin.charpoly.triangular]] $T=P^{-1}AP$ is upper triangular for some $P$, with the eigenvalues on its diagonal. For $\varepsilon>0$ let $D$ be the diagonal matrix with the entries $1,\varepsilon,\ldots,\varepsilon^{n-1}$. The entry of $D^{-1}TD$ in row $i$ and column $j$ is $\varepsilon^{j-i}t_{ij}$. For $j=i$ it is an eigenvalue, for $j<i$ it is $0$, and for $j>i$ it tends to $0$ with $\varepsilon$. So for small $\varepsilon$ all row sums of the moduli are less than $1$. Take $Q=PD$ and let $\rho$ be the largest row sum.

@@ -24,11 +24,24 @@ references:
 - grp.sylow.product-with-normal-p-subgroup
 - tech.lift-from-a-quotient
 - tech.multiply-by-a-normal-subgroup
+requires:
+- atom: grp.sylow.product-with-normal-p-subgroup
+  capability: apply
+  reason: The reason applies the proposition to the normal $p$-subgroup $N$ and the $p$-subgroup $P$ to show that $NP$ is a $p$-subgroup containing $P$.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: The step $NP=P$ uses that $P$ is a Sylow $p$-subgroup and hence maximal among $p$-subgroups.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The explanation that $N\le P$ is forced by the correspondence theorem's pairing with subgroups of $G/N$ containing $N$ relies on that theorem.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expression $P/N$ in the missing step is a quotient only once $N\le P$, so the quotient-group construction is what is at stake.
 annotations:
   technique_note:
   - '[[tech.multiply-by-a-normal-subgroup]] in step 1, which is the solver''s move; [[tech.lift-from-a-quotient]]
     in the given steps 3 and 4, which the solver reads and does not supply.'
   related_uses:
-  - Proof A of [[grp.sylow.normal-sylow-index]] lifts from $G/N$ in the same way. When $N$ is any normal
+  - The Cauchy proof of [[grp.sylow.normal-sylow-index]] lifts from $G/N$ in the same way. When $N$ is any normal
     subgroup, not a $p$-group, the image $PN/N$ is still a Sylow subgroup of $G/N$, but the proof needs
     the order of $P$; it is in the lesson on normalisers and inheritance.

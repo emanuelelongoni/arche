@@ -1,0 +1,22 @@
+id: top.fixed.derivative-kept
+kind: statement
+cluster: top-fixed
+status: draft
+title: A change of names with an invertible derivative keeps the eigenvalues
+gist: If two maps are matched by a change of coordinates that has an invertible derivative at the fixed point, their
+  derivatives there are similar matrices.
+body: |-
+  Let $n\ge1$, and let $F,G:\mathbb R^n\to\mathbb R^n$ be maps that fix $0$ and are differentiable at $0$. Let $h:\mathbb R^n\to\mathbb R^n$ be a map with $h(0)=0$ that is differentiable at $0$ with an invertible derivative $H=Dh(0)$, and let
+  $$h(F(x))=G(h(x))\qquad\text{for all }x\text{ in some ball around }0.$$
+  Then $DG(0)=H\,DF(0)\,H^{-1}$. So $DF(0)$ and $DG(0)$ have the same eigenvalues with the same multiplicities. For $n=1$ they are the same number.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.map-of-systems
+  capability: read
+  reason: Know maps of systems and conjugacies.
+- atom: ana.linearise.derivative
+  capability: read
+  reason: Know the derivative of a map as a linear map.

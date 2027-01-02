@@ -1,0 +1,47 @@
+id: comb.series.connected-graphs.proof
+kind: proof
+cluster: comb-series
+status: draft
+title: Who hangs together with the last point?
+gist: Sort all graphs by the component of the last vertex, or see a graph as a set of connected graphs.
+body: |-
+  *The argument*
+
+  *Step 1.* The equation in (a) holds. The left side counts all graphs with the vertices $1,\ldots,n+1$. Sort them by the component of $n+1$. If it has $k$ further vertices, there are $\binom nk$ choices for them and $c_{k+1}$ connected graphs on the component. The other $n-k$ vertices carry any graph, and no edge leads from them to the component.
+
+  *Step 2.* The numbers are determined and begin as claimed. The term with $k=n$ is $c_{n+1}$, and the others contain only earlier numbers. So $c_2=2-1=1$, $c_3=8-2-2=4$, $c_4=64-8-3\cdot2-3\cdot4=38$ and $c_5=1024-64-4\cdot8-6\cdot4\cdot2-4\cdot38=728$.
+
+  *Step 3.* Part (b) holds. A graph with the vertices $1,\ldots,n$ is given by the partition of this set into its components and a connected graph on each block. By [[comb.partitions.exponential]] the series of all graphs is the exponential of the series of the $c_n$. Take the logarithm, with part (a) of [[comb.partitions.exp-log]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.series.connected-graphs
+requires:
+- atom: comb.partitions.exponential
+  capability: apply
+  reason: A graph is a set of connected graphs on the blocks of a partition.
+- atom: comb.partitions.exp-log
+  capability: apply
+  reason: Logarithm and exponential undo each other.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The equation in (a) holds.
+  title: The component of one point
+- id: s2
+  output: The numbers are determined and begin as claimed.
+  title: The numbers
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The logarithm
+lean:
+  path: lean/Arche/Lessons/Next/N7Series/Connected.lean
+  declaration: Arche.Lessons.Next.N7Series.Connected.connectedGraphs
+  scope: The number of all graphs, the recursion (a) by the component of the last vertex, the fact that it determines
+    all c_n with n >= 1, the values c_1,...,c_5, and part (b). Part (b) imports the certified division of a graph
+    into connected graphs on its components, the exponential formula and the inverse of exp.

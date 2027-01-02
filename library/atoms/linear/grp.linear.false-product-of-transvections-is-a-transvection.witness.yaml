@@ -13,3 +13,20 @@ source:
 refutes: grp.linear.false-product-of-transvections-is-a-transvection
 references:
 - grp.linear.transvection-properties
+requires:
+- atom: grp.linear.transvection-properties
+  capability: apply
+  reason: Part 4 gives that every transvection over $\mathbb{F}_2$ has order $2$, whereas the computed matrix $r$ has order $3$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: 'The contrast uses element order: $r^3=I$ with $r^2\ne I$ gives order $3$, while a transvection has order $2$.'
+- atom: grp.linear.transvection
+  capability: read
+  reason: This defines the elementary transvections $E_{12}(1)$ and $E_{21}(1)$ whose product is computed.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B11.lean
+  declaration: Arche.Lessons.Sol.L4.B11.product_of_transvections
+  scope: E12(1)E21(1) is neither the identity nor a transvection over any field (trace 3 against 2), has order 3
+    over F2 where transvections have order 2, fixes no non-zero vector, and has real eigenvalues (3 plus or minus
+    root 5)/2; a product of two transvections fixes the common part of their hyperplanes, of dimension n-2 when
+    these differ.

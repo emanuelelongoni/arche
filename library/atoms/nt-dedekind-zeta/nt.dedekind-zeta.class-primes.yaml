@@ -1,0 +1,36 @@
+id: nt.dedekind-zeta.class-primes
+kind: statement
+cluster: nt-dedekind-zeta
+status: draft
+title: A prime ideal in every ideal class
+gist: In an imaginary quadratic field the prime ideals are spread evenly over the ideal classes.
+body: |-
+  Let $K$ be an imaginary quadratic field with the discriminant $D$, the ring of integers $\mathcal O$ and the class number $h$.
+
+  (a) For each ideal class $A$ the set of the prime ideals in $A$ whose norm is a prime number has the density $\frac1h$. In particular every class contains infinitely many prime ideals.
+
+  (b) Let $q(x,y)=ax^2+bxy+cy^2$ with integers $a,b,c$, $a>0$ and $b^2-4ac=D$. Then $q(x,y)$ is a prime number for infinitely many pairs of integers $x,y$, and infinitely many primes occur.
+
+  (c) The following are equivalent: $h\le2$; for each element of $\mathcal O$ that is neither $0$ nor a unit, all factorisations into irreducible elements have the same number of factors.
+source:
+  path: docs/commissions/trust-2026-12/02-small-gaps-algebra.md
+  original: true
+references: []
+requires:
+- atom: nt.dedekind-zeta.density
+  capability: state
+  reason: The statement gives the density of a set of prime ideals.
+- atom: nt.ideals.classes
+  capability: state
+  reason: The prime ideals are sorted by their ideal classes.
+relations:
+- relation: generalises
+  target: nt.dedekind-zeta.primes
+  reason: There the density of all prime ideals together is found. Here each class gets the same share.
+- relation: illuminates
+  target: ring.factors.carlitz
+  reason: It shows that the condition on prime ideals in every class holds for the integers of an imaginary quadratic
+    field.
+- relation: illuminates
+  target: nt.analytic.dirichlet
+  reason: Ideal classes take the place of the residues modulo $m$, and the proof has the same plan.

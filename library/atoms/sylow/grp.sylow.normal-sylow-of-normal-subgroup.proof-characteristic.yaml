@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof A of the theorem on a normal Sylow subgroup of a normal subgroup (it is characteristic).**
+  **Proof of the theorem on a normal Sylow subgroup of a normal subgroup (it is characteristic).**
 
   *Idea.* $P$ is the only Sylow $p$-subgroup of $N$, so every automorphism of $N$ fixes it; conjugation by an element of $G$ is an automorphism of $N$.
 
@@ -40,3 +40,9 @@ requires:
 - atom: grp.homs.characteristic-in-normal
   capability: apply
   reason: A characteristic subgroup of a normal subgroup is normal in the ambient group.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/SylowSubgroupsAndNormalisers.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.SylowSubgroupsAndNormalisers.normal_by_characteristic
+  scope: For N normal in a finite group G and P a normal Sylow p-subgroup of N, every automorphism of N maps P to
+    itself, and P is normal in G. As in the prose, P is the only Sylow p-subgroup of N, and conjugation by an element
+    of G is an automorphism of N.

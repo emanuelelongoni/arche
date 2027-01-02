@@ -2,8 +2,8 @@ id: grp.zoo.q-not-finitely-generated.proof-halve-the-generator.comparison
 kind: comparison
 cluster: zoo
 status: draft
-body: '**Comparing the two proofs.** Proof A does not use the theorem on finitely generated subgroups
-  and proves the sharper last sentence of the statement. Proof B is shorter and uses one property of $\mathbb{Q}$
+body: '**Comparing the two proofs.** The missing-prime proof does not use the theorem on finitely generated subgroups
+  and proves the sharper last sentence of the statement. The halving proof is shorter and uses one property of $\mathbb{Q}$
   only, that every element can be halved; with the theorem it shows that no non-zero subgroup $S$ of $\mathbb{Q}$
   with $2S = S$ is finitely generated, for instance $\mathbb{Z}[1/2]$, which contains $1/p$ for no odd
   prime $p$ and so is outside the reach of the last sentence of the statement.'
@@ -15,3 +15,22 @@ source_proof_group:
 - grp.zoo.q-not-finitely-generated.proof-a-prime-missing-from-the-denominators
 - grp.zoo.q-not-finitely-generated.proof-halve-the-generator
 references: []
+requires:
+- atom: grp.zoo.q-not-finitely-generated.proof-a-prime-missing-from-the-denominators
+  capability: reconstruct
+  reason: This is the missing-prime proof compared, which does not use the theorem on finitely generated subgroups and proves the sharper last sentence.
+- atom: grp.zoo.q-not-finitely-generated.proof-halve-the-generator
+  capability: reconstruct
+  reason: This is the halving proof compared, which, apart from the theorem on finitely generated subgroups, uses only the property of $\mathbb{Q}$ that every element can be halved.
+- atom: grp.zoo.q-finitely-generated-subgroups-cyclic
+  capability: apply
+  reason: Combined with the theorem on finitely generated subgroups, the halving argument shows that no non-zero subgroup $S$ with $2S=S$ is finitely generated.
+- atom: grp.zoo.q-not-finitely-generated
+  capability: read
+  reason: The comparison refers twice to the last sentence of the theorem's statement, including the claim about $1/p$ for odd primes.
+- atom: grp.foundations.eg-dyadic-rationals
+  capability: read
+  reason: The group $\mathbb{Z}[1/2]$ named as an example is the group of dyadic rationals.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The conclusion about a subgroup $S$ not being finitely generated uses the notion of finite generation.

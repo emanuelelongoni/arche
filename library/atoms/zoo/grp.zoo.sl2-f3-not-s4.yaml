@@ -12,6 +12,16 @@ source:
   last: 221
 references:
 - grp.zoo.eg-a4-as-psl2-f3
+requires:
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The statement compares this group of determinant-$1$ matrices over the field with three elements with $S_4$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The claim distinguishes the groups by the centre of order $2$ of $SL_2$ and the trivial centre of $S_4$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The statement uses elements of order $2$, which are the involutions defined there, to separate the two groups.
 relations:
 - relation: same-idea-as
   target: grp.linear.false-sl2-f3-is-s4

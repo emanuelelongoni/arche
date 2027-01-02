@@ -13,3 +13,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.permutations.finitary-permutation
+  capability: read
+  reason: '$\operatorname{FSym}(\mathbb{N})$ is the group of permutations of $\mathbb{N}$ that move only finitely many points.'
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The other group is the external direct sum $\bigoplus_{n \ge 2} S_n$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question asks whether these two groups are isomorphic.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The factors $S_n$ of the direct sum are symmetric groups.

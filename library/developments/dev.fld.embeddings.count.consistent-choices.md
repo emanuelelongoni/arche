@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-many-places" of the inquiry "places-for-a-field" in docs/proposals/levels, for issue 1294 (docs/commissions/first-readings/README.md)
 checks: dev.fld.embeddings.count.consistent-choices/checks/
 mathematics: dev.fld.embeddings.count.consistent-choices/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: fld.embeddings.one-root, capability: apply}
   - {atom: fld.embeddings.extend, capability: apply}
@@ -16,6 +18,8 @@ Every positive number has two square roots, and somebody has to decide which one
 Three roots, two choices for each: there are eight ways to print the book. Look at the equations that are made from these three roots and from rational numbers by adding and multiplying. In how many of the eight ways do all the true ones stay true?
 
 Not in all. The book says $\sqrt2\cdot\sqrt3=\sqrt6$. If the printer changes the sign of $\sqrt2$ and of $\sqrt3$, then $\sqrt6$ must stay as it is. The signs of the first two decide the third. So [at most four][^signs] of the eight ways are good.
+
+::live fld-embeddings/printer
 
 [^signs]: ![signs]
   The eight choices of signs for $\sqrt2,\sqrt3,\sqrt6$. In the filled ones the product of the first two signs is the third.
@@ -30,7 +34,7 @@ Does a field of degree $n$ over a smaller one always have $n$ such good choices?
 
 ## A tree of choices
 
-A good choice is an [embedding][^embedding]: a map $\tau$ from the field into $\mathbb{C}$ that respects sums and products and sends $1$ to $1$. For it keeps every such equation true. To count the embeddings of $\mathbb{Q}(\sqrt2,\sqrt3)$, let us make them in two steps.
+A good choice is an [embedding][^embedding]: a map $\tau$ from the field into $\mathbb{C}$ that respects sums and products and sends $1$ to $1$. For an embedding keeps every such equation true. And a choice that keeps them all true gives an embedding: each element of the field is made from the roots and rational numbers by adding and multiplying, and two ways to make the same element have the same image. To count the embeddings of $\mathbb{Q}(\sqrt2,\sqrt3)$, let us make them in two steps.
 
 [^embedding]: Since $\tau(1)=1$, the map fixes every rational number. If $a$ is algebraic over $K$ and $K$ has been placed, then to place $K(a)$ is to choose a root of the minimal polynomial of $a$, after its coefficients have been carried along. [Why is there no preferred square root of minus one?](/read/dev.fld.embeddings.splitting-unique.no-preferred-root)
 
@@ -90,7 +94,7 @@ There is one root, $p$ times. So the extension $K(b)/K$ has degree $p$, and it h
 [^minimal]: A factor over $K$ of degree $k$ would be $(X-b)^k$, up to a constant, so $b^k$ would lie in $K$. For $0<k<p$ there are integers $u,v$ with $uk+vp=1$, and $b=(b^k)^u(b^p)^v$ would lie in $K$. [The whole argument](/atom/fld.embeddings.false-count.witness)
 
 [^line]: ![line]
-  For $p=5$. On the left the tree for five different fifth roots, as over the rational numbers. On the right the five branches are one, and the rings count how often the root is taken.
+  For $p=5$. On the left the tree for five different fifth roots, as over the rational numbers. On the right the five branches are one. The dot and its four rings count how often the root is taken.
 
 :::atom fld.embeddings.separable | Separable
 An element $a$ of an extension of $K$ is *separable* over $K$ if it is algebraic over $K$ and its minimal polynomial over $K$ has no multiple root in any extension of $K$, that is, no $b$ such that $(X-b)^2$ divides it. An extension is separable if all its elements are.
@@ -157,6 +161,8 @@ And what of the sum of all values, or their product? They lie in $K$. Up to sign
 
 ::drills values
 
+::live fld-embeddings/own-values
+
 :::write whole-proof proof | At most the degree, without looking back
 Let $L/K$ be a finite extension and $\sigma:K\to\Omega$ an embedding. Prove that at most $[L:K]$ embeddings of $L$ into $\Omega$ extend $\sigma$. You may use that the embeddings of $E(a)$ that extend $\tau:E\to\Omega$ correspond to the roots in $\Omega$ of the carried minimal polynomial of $a$ over $E$, and that in a tower the degrees multiply.
 +++ hint
@@ -177,7 +183,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To count maps out of something that is generated step by step, count the choices at each step.
 - When a count is smaller than its bound, ask whether the target is too small or whether choices have fallen together.
 - If the full number is reached, it is reached at every step. So one count says something about every element.
-- To understand an element, look at all its values together. How many there are is its degree.
+- To understand an element, look at all its values together. If the number of embeddings is full, the number of different values is the degree of the element.
 - What holds in $\mathbb{C}$ need not hold where $1+1+\dots+1=0$.
 :::
 

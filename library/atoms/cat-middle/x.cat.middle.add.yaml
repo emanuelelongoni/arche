@@ -1,0 +1,25 @@
+id: x.cat.middle.add
+kind: problem
+cluster: cat-middle
+status: draft
+title: Copy, apply, collect
+gist: Recognise the usual sum of homomorphisms, show that functors which keep products keep sums of arrows, and
+  test the hypotheses for groups.
+body: |-
+  (a) Compute the sum of [[cat.middle.addition-forced]] for two homomorphisms $f,g:X\to Y$ of abelian groups.
+
+  (b) Let $F:\mathcal A\to\mathcal B$ be a functor between additive categories that sends zero objects to zero objects and a product of two objects, with its projections, to a product. Show that $F(f+g)=F(f)+F(g)$ for all $f,g:X\to Y$.
+
+  (c) Which of the hypotheses (i) and (ii) hold for the category of groups?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.middle.addition-forced
+  capability: apply
+  reason: The formula for the sum is used.
+cue: named
+difficulty:
+- idea
+- coordination

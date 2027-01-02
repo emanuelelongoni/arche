@@ -13,8 +13,21 @@ source:
   first: 192
   last: 194
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: You need the four elements $e, a, b, c$ of $V_4$ and how they multiply.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The theorem determines the group $\operatorname{Aut}(V_4)$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Restriction to $\lbrace a, b, c \rbrace$ is claimed to be an isomorphism onto the symmetric group on these three elements.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The closing claim compares with $\operatorname{Inn}(V_4)$, which is trivial.
 relations:
 - relation: specialises
   target: grp.products.aut-of-elementary-abelian
-  reason: V_4 is C_2 x C_2, and Proof B identifies Aut(V_4) with GL_2(F_2), the case p = 2, n = 2 of Aut(C_p^n)
+  reason: V_4 is C_2 x C_2, and the linear-algebra proof identifies Aut(V_4) with GL_2(F_2), the case p = 2, n = 2 of Aut(C_p^n)
     = GL_n(F_p).

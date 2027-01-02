@@ -23,3 +23,43 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The hypothesis makes the centre $Z$ have prime order and every commutator central.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The commutator assertions use $[x,y]$, $[x,g]$ and $[y,g]$.
+- atom: grp.pgroups.class-two-identities
+  capability: read
+  reason: The claim about multiplicativity in the second variable relies on commutators being central.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroup $H$ is defined as $\langle x,y\rangle$, and the later assertions use generated subgroups.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The subgroup $C$ is defined as $C_G(H)$, and the assertions about kernels identify centralisers.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The proposed maps from $G$ to $Z\times Z$ or $Z$ and their kernels require the notion of a homomorphism.
+- atom: grp.cosets.index
+  capability: read
+  reason: The bounds $[G:C] \le p^2$ or $[G:C] \le p$ are used for the index of $C$.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: read
+  reason: The assertion that $f(\bar x,\bar y)\ne0$ forces linear independence on $G/Z$ uses the commutator form.
+- atom: grp.cosets.product-formula
+  capability: read
+  reason: The quoted size $|H|\,|C|/|H\cap C| = p^2|C|$ of a subgroup product is used in the claim about $HC$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The assertions about $Z(H)$ use the centre of the subgroup $H$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The assertion about $H/Z$ and $G/Z$ forms quotient groups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The direct-product assertion states that $H$ and $C$ are normal subgroups of $G$.
+- atom: grp.products.internal-direct-product
+  capability: recognise
+  reason: Line E claims that normal subgroups with trivial intersection make $HC$ their internal direct product, which that entry characterises.

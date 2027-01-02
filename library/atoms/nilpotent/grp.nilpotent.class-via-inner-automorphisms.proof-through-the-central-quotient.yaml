@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof A of the theorem on inner automorphisms: go through $G/Z(G)$.**
+  **Proof of the theorem on inner automorphisms: go through $G/Z(G)$.**
 
   *Idea.* $\mathrm{Inn}(G)$ is a copy of $G/Z(G)$, and the central-quotient criterion relates the class of $G$ to that of $G/Z(G)$ in both directions.
 
@@ -54,3 +54,10 @@ requires:
 - atom: grp.solvable.derived-subgroup
   capability: apply
   reason: The central quotient is abelian exactly when the derived subgroup lies in the centre.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/ClassOfInnerAutomorphisms.lean
+  declaration: Arche.Lessons.Nilpotent.ClassOfInnerAutomorphisms.through_the_central_quotient
+  scope: 'The whole theorem for an arbitrary group: the equivalence for every c, the equivalence of nilpotency,
+    the three equivalent conditions for class at most 2, and the reading for c = 0. As in the prose, Inn(G) is identified
+    with G/Z(G), and the two directions are proved for G/Z(G); the central-quotient criterion that the prose cites
+    is taken from Mathlib.'

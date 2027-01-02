@@ -1,0 +1,45 @@
+id: comb.series.multisets.proof
+kind: proof
+cluster: comb-series
+status: draft
+title: Each thing pays with one coin
+gist: Every thing contributes a geometric series, and the logarithm of a geometric series is known.
+body: |-
+  *The argument*
+
+  *Step 1.* The first equation holds. A thing of the size $m$ is taken $j=0,1,2,\ldots$ times, and this contributes $1+X^m+X^{2m}+\cdots=\frac1{1-X^m}$. A collection chooses a number $j$ for each thing. For the coefficient of $X^n$ only the finitely many things of the size at most $n$ count, so the product is defined.
+
+  *Step 2.* The second equation holds. We have $\log\frac1{1-X^m}=\sum_{k\ge1}\frac{X^{mk}}k$. By part (b) of [[comb.partitions.exp-log]] the logarithm of the product is
+  $$\sum_{m\ge1}g_m\sum_{k\ge1}\frac{X^{mk}}k=\sum_{k\ge1}\frac1k\sum_{m\ge1}g_mX^{km}=\sum_{k\ge1}\frac{G(X^k)}k .$$
+  For each power of $X$ only finitely many terms contribute. Take the exponential. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.series.multisets
+requires:
+- atom: comb.partitions.exp-log
+  capability: apply
+  reason: Logarithms of products are sums, also for infinitely many factors.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first equation holds.
+  title: The product
+- id: s2
+  output: The second equation holds.
+  title: The logarithm
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Series/Shapes.lean
+  declaration: Arche.Lessons.Next.N7Series.Shapes.multisets
+  scope: 'For every sequence g_1, g_2, … of natural numbers: there are finitely many collections (finitely supported
+    multiplicities on the things) of each size n, their series is the product of the 1/(1 - X^m)^(g_m), and it is
+    exp S with S = Σ G(X^k)/k. Convergence is stated by coefficients: the coefficient of X^n in a partial product
+    or partial sum has its final value as soon as the first n factors or terms are present. Step 1 writes down the
+    share of n that each thing contributes. Step 2 uses log 1/(1 - X^m) = Σ X^(mk)/k, the exchange of the double
+    sum and part (b) of comb.partitions.exp-log, applied as the rule for exp of an infinite sum instead of the rule
+    for log of an infinite product.'

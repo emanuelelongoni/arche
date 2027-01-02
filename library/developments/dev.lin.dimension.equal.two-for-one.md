@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-equal-dimension-buy" of the inquiry "dimension" in docs/proposals/levels (issue 1297)
 checks: dev.lin.dimension.equal.two-for-one/checks/
 mathematics: dev.lin.dimension.equal.two-for-one/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -32,6 +34,8 @@ There is a polynomial for *every* choice of five rational values. [No formula wa
 
 [^curve]: ![curve]
   The only polynomial of degree at most $4$ through the five points. In this case it is $x^4 - \tfrac{47}{6}x^3 + 19x^2 - \tfrac{85}{6}x + 3$.
+
+::live lin-dimension/own-points
 
 :::atom lin.dimension.injective-iff-surjective | Between spaces of equal finite dimension, injective means surjective
 Let $V$ and $W$ be vector spaces over a field with $\dim V = \dim W = n$ finite, and let $T : V \to W$ be linear. Then the following are equivalent.
@@ -80,9 +84,13 @@ $$\dim V = \dim \ker T + \dim \operatorname{im} T .$$
 
 The dimension of the image is called the *rank* of $T$.
 
+::live lin-dimension/own-balance
+
 So the dimension of $V$ is divided into two parts: what is lost, and what arrives. The space $Y$ does not occur in the formula: it may be as large as you like.
 
 The first statement follows from this one. If $\dim V = \dim W$ is finite, then the kernel is $0$ exactly if the image has the full dimension, that is, if it is all of $W$.
+
+::proofs two-proofs
 
 :::pause
 Let $V$ have dimension $n \ge 1$, and let $T : V \to K$ be a linear map to the scalars that is not $0$ everywhere. What is the dimension of the kernel? What does this say about *one* equation $a_1x_1 + \dots + a_nx_n = 0$ in which not all coefficients are $0$?
@@ -194,7 +202,7 @@ For (b): the unknowns are the temperatures of the $n$ inner cells, and there is 
 
 (c) This is the remark.
 
-Physicists ask the same question for a real plate, with infinitely many points. There too it is easy to see that there is at most one solution. But the space has infinite dimension, so this no longer gives a solution. For plates with a good border there is one, and to prove it was a hard question of the nineteenth century. For some other plates there is none.
+Physicists ask the same question for a real plate, with infinitely many points. There too it is easy to see that there is at most one solution. But the space has infinite dimension, so this no longer gives a solution. For plates with a good border there is one for all border temperatures that vary continuously, and to prove it was a hard question of the nineteenth century. On some other plates there are border temperatures of this kind for which there is none. [Zaremba](https://zenodo.org/records/2273356) gave the simplest example in 1911: a round plate without its centre, with $1$ on the circle and $0$ at the centre.
 :::
 
 :::write division proof | Dividing without a formula
@@ -212,5 +220,5 @@ For (b): multiplying by $s$ is a map from $A$ to $A$. What does it lose?
 
 (b) The set $A$ is a vector space over the rational numbers. It is spanned by $1, r, r^2$, so its dimension is finite. The map $T(x) = sx$ from $A$ to $A$ is linear. If $sx = 0$, then $x = 0$, since $s \neq 0$ and these are real numbers. So $T$ is injective. A space has the same dimension as itself, so $T$ is surjective. In particular it reaches $1$: there is an $x$ in $A$ with $sx = 1$.
 
-(c) In the step from injective to surjective. Take a number $t$ that is not a root of any polynomial with rational coefficients except $0$, for example $\pi$. (That $\pi$ is such a number is a deep theorem, which we quote.) Let $\frac1t = a_0 + a_1t + \dots + a_nt^n$. Then $a_0t + a_1t^2 + \dots + a_nt^{n+1} - 1 = 0$, and $t$ would be a root of a polynomial that is not $0$. So $\frac1t$ does not lie in this set, although multiplying by $t$ loses nothing. It is the shift again: multiplying by $t$ moves every coefficient one place on.
+(c) In the step from injective to surjective. Take a number $t$ that is not a root of any polynomial with rational coefficients except $0$, for example $\pi$. (That $\pi$ is such a number is [a deep theorem of Lindemann](https://zenodo.org/records/1428234), which we quote.) Let $\frac1t = a_0 + a_1t + \dots + a_nt^n$. Then $a_0t + a_1t^2 + \dots + a_nt^{n+1} - 1 = 0$, and $t$ would be a root of a polynomial that is not $0$. So $\frac1t$ does not lie in this set, although multiplying by $t$ loses nothing. It is the shift again: multiplying by $t$ moves every coefficient one place on.
 :::

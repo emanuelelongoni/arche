@@ -55,5 +55,12 @@ requires:
   reason: Reflexivity, antisymmetry, and transitivity are checked for the relation encoded by the meet.
 - atom: grp.order.supremum
   capability: apply
-  reason: Upper and lower bound characterisations establish the laws and recover the binary supremum and
-    infimum.
+  reason: Upper and lower bound characterisations establish the laws and recover the binary supremum and infimum.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/LatticeLaws.lean
+  declaration: Arche.Lessons.GroupProofs.Order.LatticeLaws.lattice_two_descriptions
+  scope: 'The theorem on the two descriptions of a lattice, for any set, possibly empty: the laws and the order
+    characterisation from a lattice order, idempotence, the partial order and its infima and suprema from the laws,
+    and the fact that the two passages undo each other. The proof follows the prose law by law and axiom by axiom,
+    using only the three laws in statement 2. Duality is stated as the exchange of meet and join in the dual order
+    and in the laws; the general principle that every statement has a dual is not formalised.'

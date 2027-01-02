@@ -24,3 +24,22 @@ references:
 - grp.homs.correspondence
 - grp.zoo.q8-hamiltonian
 - grp.zoo.q8-subgroup-lattice
+requires:
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: state
+  reason: It supplies the six subgroups of $Q_8$ and the subgroups labelled $\langle A \rangle$, $\langle B \rangle$ and $\langle C \rangle$ in the diagram.
+- atom: grp.zoo.q8-hamiltonian
+  capability: apply
+  reason: It gives that every subgroup of $Q_8$ is normal, so the lattice of normal subgroups is the same picture.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The picture is a Hasse diagram, with each line joining a subgroup to one just above it.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: It gives $Q_8 / Z \cong V_4$, identifying the quotient of $Q_8$ by the centre.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It gives the correspondence between the subgroups of $Q_8$ containing $Z$ and the subgroups of $Q_8/Z$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: It identifies the upper part of the diagram and the quotient $Q_8/Z$ as the Klein four-group $V_4$.

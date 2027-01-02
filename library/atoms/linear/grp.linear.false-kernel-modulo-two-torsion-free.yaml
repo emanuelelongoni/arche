@@ -9,3 +9,16 @@ source:
   first: 817
   last: 817
 references: []
+requires:
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: read
+  reason: The domain is $GL_n(\mathbb{Z})$, the invertible matrices over the integers.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The codomain is $GL_n(\mathbb{F}_2)$ under reduction modulo $2$.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: The claim asserts that this kernel is torsion-free.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The definition of the kernel of a homomorphism is needed to read the kernel of reduction modulo $2$.

@@ -28,6 +28,25 @@ references:
 - grp.abelian.quotient-from-the-diagonal
 - grp.abelian.smith-normal-form-unique
 - tech.diagonalise-the-relation-matrix
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The matrix $A$ is used through the row subgroup $R(A)=H_t$ and its Smith operations.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The solution computes the determinant $10-t^2$ of the displayed matrix and observes that it is never zero.
+- atom: grp.abelian.index-is-determinant
+  capability: apply
+  reason: The cited theorem gives that $\mathbb Z^2/H_t$ is finite of order $N=\lvert 10-t^2\rvert$.
+- atom: grp.abelian.smith-normal-form
+  capability: apply
+  reason: The entries $d_1\mid d_2$ are the diagonal of a Smith normal form, whose existence is supplied by the theorem.
+- atom: grp.abelian.smith-normal-form-unique
+  capability: apply
+  reason: Part 2 identifies $d_1$ with the gcd of the entries and $d_1d_2$ with $\lvert\det A\rvert$.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: The same diagonal form yields $\mathbb Z^2/H_t\cong C_1\times C_N\cong C_N$.
 annotations:
   technique_note:
   - '[[tech.diagonalise-the-relation-matrix]], with the diagonal read off the gcds of minors, without

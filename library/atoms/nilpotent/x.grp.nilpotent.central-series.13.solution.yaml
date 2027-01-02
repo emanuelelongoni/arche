@@ -24,10 +24,32 @@ references:
 - grp.nilpotent.lower-factors-from-generators.proof-commutators-are-bilinear-modulo-the-next-term
 - grp.solvable.derived-subgroup
 - tech.commutator-map-is-a-homomorphism
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: The element criterion makes every $[x, g]$ central when $x \in Z_2$ and conversely yields $x \in Z_2$ when all $[x, g]$ lie in $Z(G)$.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: Translated to the convention $[a,b]=a^{-1}b^{-1}ab$ of this cluster, its inverse and product rules supply the commutator identities used in (a) and (c).
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: It defines $G'$ and provides the abelian-image criterion that puts $G'$ inside the kernel in part (b).
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: 'It produces the unique factor $\psi_x \circ \pi$ through $\psi_x : G/G'' \to Z(G)$ representing $\varphi_x$.'
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: In part (d) it makes the image order divide $u$, the order of $G/G'$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It is the divisibility step that bounds the image order by $u$ and $v$ in part (d).
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: It states that $Z(G)$ is abelian, which makes pointwise multiplication of homomorphisms $G \to Z(G)$ define the group in part (c).
 annotations:
   technique_note:
   - '[[tech.commutator-map-is-a-homomorphism]].'
   related_uses:
-  - Part (a) is Proof A of Grün's lemma ([[grp.nilpotent.grun-lemma.proof-commutator-map-is-a-homomorphism]])
+  - Part (a) is the homomorphism proof of Grün's lemma ([[grp.nilpotent.grun-lemma.proof-commutator-map-is-a-homomorphism]])
     made into a criterion. The same homomorphism, for $x$ in the higher terms and taken modulo $\gamma_{i+2}$,
     is the move of [[grp.nilpotent.lower-factors-from-generators.proof-commutators-are-bilinear-modulo-the-next-term]].

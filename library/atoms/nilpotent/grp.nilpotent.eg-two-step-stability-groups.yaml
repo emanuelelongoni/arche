@@ -13,3 +13,28 @@ source:
   last: 418
 references:
 - grp.nilpotent.stability-group-of-two-steps
+requires:
+- atom: grp.nilpotent.stability-group-of-two-steps
+  capability: state
+  reason: Part 3 identifies the stability group of $D_4\ge Z(D_4)\ge1$ with $\mathrm{Hom}(D_4/Z,Z)$, and the theorem is also being compared with crossed homomorphisms.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The counts of elements of $\mathrm{Hom}(D_4/Z,Z)$ and $\mathrm{Hom}(A_4/V_4,V_4)$ use the notion of homomorphism.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The identifications $D_4/Z(D_4)=V_4$ and $V_4=C_2\times C_2$ use the multiplication of $V_4$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It supplies $Z(D_4)=\lbrace e,r^2\rbrace$, so that $D_4/Z(D_4)$ is $V_4$.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: It gives the inner automorphisms as conjugations, of order $4$ for $D_4$, and these are also the four maps $c_v$ for $v\in V_4$ in $A_4$.
+- atom: grp.zoo.a4-derived-subgroup-and-quotient
+  capability: apply
+  reason: It supplies $A_4/V_4\cong C_3$ and the normality of $V_4$ used in the second example.
+- atom: grp.zoo.v4-automorphisms
+  capability: state
+  reason: It describes the action on the three involutions of $V_4$, which is the cyclic action used in the crossed-homomorphism count.
+- atom: grp.products.crossed-homomorphism
+  capability: read
+  reason: The four maps $gV_4\mapsto v g v^{-1}g^{-1}$ are identified as the crossed homomorphisms of the second example.

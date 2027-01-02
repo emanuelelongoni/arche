@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof A of the theorem on composition and chief series: descend by maximal normal subgroups; bound chains by the length.**
+  **Proof of the theorem on composition and chief series: descend by maximal normal subgroups; bound chains by the length.**
 
   *Idea.* The ascending condition supplies, below each term, a largest possible next term; the descending condition stops the descent, and it can only stop at $1$. Conversely, a chain of subnormal (or normal) subgroups can be completed to a series without repeated terms, and the length of such a series is bounded by the composition (or chief) length.
 
@@ -70,18 +70,17 @@ annotations:
   - '[[grp.series.subnormal-closure-properties]], [[grp.homs.maximal-normal-subgroup]], [[grp.series.refine-to-composition-series]],
     [[grp.series.chief-iff-minimal-normal-factors]], [[grp.series.chief-jordan-holder]], [[grp.series.chain-conditions]].'
   packaging:
-  - The series are built by a descent with one choice at each step, stopped by the descending condition
-    ([[tech.iterate-until-the-chain-stabilises]], [[tech.take-a-maximal-normal-subgroup]]). The bounds
-    are direct.
+  - The series are built by a descent with one choice at each step, stopped by the descending condition ([[tech.iterate-until-the-chain-stabilises]],
+    [[tech.take-a-maximal-normal-subgroup]]). The bounds are direct.
 requires:
 - atom: grp.series.chain-conditions
   capability: apply
-  reason: Choose a maximal next term by the ascending condition and force the strict descent to stop by the
-    descending condition.
+  reason: Choose a maximal next term by the ascending condition and force the strict descent to stop by the descending
+    condition.
 - atom: grp.series.subnormal-closure-properties
   capability: apply
-  reason: Use transitivity to keep all candidates subnormal in G and restrict subnormality between comparable
-    subnormal subgroups when extending a chain to a series.
+  reason: Use transitivity to keep all candidates subnormal in G and restrict subnormality between comparable subnormal
+    subgroups when extending a chain to a series.
 - atom: grp.homs.maximal-normal-subgroup
   capability: apply
   reason: Turn each relative maximal normal step into a simple composition factor.
@@ -90,8 +89,17 @@ requires:
   reason: Recognise the chain of ambient maximal normal steps as a chief series.
 - atom: grp.series.refine-to-composition-series
   capability: apply
-  reason: Use composition length to bound a repetition-free series containing the given chain of subnormal
-    subgroups.
+  reason: Use composition length to bound a repetition-free series containing the given chain of subnormal subgroups.
 - atom: grp.series.chief-jordan-holder
   capability: apply
   reason: Use chief length to bound the normal series obtained from a prescribed normal chain.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/CompositionSeriesChainConditions.lean
+  declaration: Arche.Lessons.GroupSeries.CompositionSeriesChainConditions.composition_and_chief_series
+  scope: 'Both numbered parts for an arbitrary group, each with the equivalence and the bound on chains (stated
+    for the length of every composition or chief series, so that the length need not be known to be unique), and
+    the consequence that a group with a composition series has a chief series. It follows the prose: descent through
+    maximal members stopped by the descending condition, completion of a chain to a series, deletion of repeated
+    terms, and the bound by the length. The two bounds that the prose cites are proved in the file from the grid
+    proof of the refinement theorem. The construction from the bottom and the closing remarks of the statement on
+    examples (the integers, Prüfer groups, the false converse) are not formalised.'

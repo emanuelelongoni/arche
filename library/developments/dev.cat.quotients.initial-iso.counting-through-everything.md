@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-end-category" of the inquiry "uniqueness" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.quotients.initial-iso.counting-through-everything/checks/
 mathematics: dev.cat.quotients.initial-iso.counting-through-everything/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -30,6 +32,8 @@ Somebody has invented things to count with, and they also have exactly one way i
 A set $X$ with an element $x$ to start and a map $s : X \to X$ is called here a *system*. An arrow from the system $(X, x, s)$ to the system $(Y, y, t)$ is a map $f$ with $f(x) = y$ and $f(s(z)) = t(f(z))$ for all $z$: the start goes to the start, and a step to a step. This is a [category][^category]. The numbers $0, 1, 2, \dots$ with the start $0$ and the step $n \mapsto n + 1$ sit at one end of it, and look out at everything.
 
 [^category]: Objects and arrows. If $f$ ends where $g$ begins, there is a composite $g \circ f$, first $f$ and then $g$. Brackets do not matter, and each object $A$ has an identity $1_A$. [More about it](/read/dev.cat.products.arrows.one-after-another).
+
+::live cat-quotients/two-systems
 
 :::atom cat.cancel.initial | Initial and terminal objects
 An object $I$ of a category is *initial* if for every object $X$ there is exactly one arrow $I \to X$. An object $T$ is *terminal* if for every object $X$ there is exactly one arrow $X \to T$.
@@ -108,7 +112,7 @@ An object that is both initial and terminal is called a *null object*.
 A group is initial among all groups if and only if it has exactly one element, and terminal if and only if it has exactly one element.
 :::
 
-What does one gain if both ends meet? [An arrow between any two objects][^zero], without a choice: from $G$ to the null object, and on to $H$. For groups it is the homomorphism that sends everything to the neutral element. It does not matter which null object one takes, since between two of them there is only one arrow. With such an arrow one can ask, in the language of arrows, *what an arrow $f$ makes trivial*, and speak of its kernel. Among sets there is in general no such arrow. In a set with two or more elements none is distinguished, and from a non-empty set to the empty one there is no map at all.
+What does one gain if both ends meet? [An arrow between any two objects][^zero], without a choice: from $G$ to the null object $O$, and on to $H$. For groups it is the homomorphism that sends everything to the neutral element. It does not matter which null object one takes. If $O'$ is another, go from $G$ to $O$, on to $O'$, and then to $H$. The first two arrows together are the only arrow $G \to O'$, and the last two together are the only arrow $O \to H$. So the ways through $O$ and through $O'$ are the same. With such an arrow one can ask, in the language of arrows, *what an arrow $f$ makes trivial*, and speak of its kernel. Among sets there is in general no such arrow. In a set with two or more elements none is distinguished, and from a non-empty set to the empty one there is no map at all.
 
 [^zero]: ![zero]
   The arrow $G \to O$ is the only one, and so is $O \to H$. The arrow drawn heavily is their composite. There may be others from $G$ to $H$.
@@ -130,7 +134,7 @@ This is how the theorem on initial objects is used. Someone describes a thing by
 :::pause
 Let $n \ge 1$. Find a condition on rings, as weak as you can, such that $\mathbb{Z}/n$ is initial among the rings that satisfy it.
 +++
-Among the rings in which $n \cdot 1 = 0$. From $\mathbb{Z}$ there is exactly one homomorphism to such a ring $R$, and it sends all multiples of $n$ to $0$. So it depends only on the remainder, and gives a homomorphism $\mathbb{Z}/n \to R$. There is no other, since each element of $\mathbb{Z}/n$ is a sum of ones.
+Among the rings in which $n \cdot 1 = 0$. From $\mathbb{Z}$ there is exactly one homomorphism to such a ring $R$, and it sends all multiples of $n$ to $0$. So it depends only on the remainder, and gives a homomorphism $\mathbb{Z}/n \to R$. There is no other, since each element of $\mathbb{Z}/n$ is a sum of ones. The ring $\mathbb{Z}/n$ satisfies the condition itself. And no weaker condition will do: a homomorphism $\mathbb{Z}/n \to R$ sends $n \cdot 1 = 0$ to $n \cdot 1_R$, so $n \cdot 1_R = 0$ in every ring $R$ to which there is one.
 :::
 
 ::drills change

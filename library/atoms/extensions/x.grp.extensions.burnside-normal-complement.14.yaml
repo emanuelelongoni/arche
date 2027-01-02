@@ -13,3 +13,19 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question asks for a Sylow $p$-subgroup $P$ satisfying two conditions.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The phrase not in the centre of $N_G(P)$ uses the normaliser of $P$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Being central in $N_G(P)$ is membership in $Z(N_G(P))$, whose notion is defined there.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The construction must also produce a normal subgroup of index $p$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The required normal subgroup is measured by its index $p$.

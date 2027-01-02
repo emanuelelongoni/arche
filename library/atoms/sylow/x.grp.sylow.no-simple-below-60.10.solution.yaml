@@ -34,9 +34,25 @@ references:
 - tech.compare-the-order-with-n-factorial
 - tech.narrow-the-sylow-count
 - tech.normalise-a-sylow-intersection
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: 'It gives $n_3 \in \lbrace 1, 4, 16 \rbrace$ and later the divisibility of $t = [M : P]$ by $n_3(M)$.'
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Simplicity excludes $n_3 = 1$ because that Sylow $3$-subgroup would be normal.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: The assumption that $G$ is simple of order $144$ begins with $G$ not abelian.
+- atom: grp.sylow.simple-embeds-in-alternating
+  capability: apply
+  reason: When the index is $4$ or $2$, it gives the bounds that $|G|$ divides $4!/2 = 12$ and $2!/2 = 1$.
+- atom: grp.sylow.sylow-intersection-normaliser
+  capability: apply
+  reason: Since $16 \equiv 7 \pmod 9$, its parts 2 and 3 produce $P \ne Q$ with $D$ of order $3$ and $|M| = 9t$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.normalise-a-sylow-intersection]], [[tech.compare-the-order-with-n-factorial]].'
   related_uses:
-  - The same lemma settles $24$, $36$ and $48$ in Proof B of [[grp.sylow.no-simple-below-60]]; [[grp.sylow.simple-of-order-60]]
+  - The same lemma settles $24$, $36$ and $48$ in the family-by-family proof of [[grp.sylow.no-simple-below-60]]; [[grp.sylow.simple-of-order-60]]
     uses the normaliser of an intersection to find a subgroup of index $5$.

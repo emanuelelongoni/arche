@@ -16,3 +16,10 @@ source:
   last: 427
 refutes: grp.order.false-conjugate-inside-is-equal
 references: []
+requires:
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: 'The equality $gHg^{-1}=\lbrace t_{2m} : m\in\mathbb{Z}\rbrace$ uses the conjugate of the subset $H$ by $g$, so its meaning comes from the definition of conjugates of subsets.'
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: The conclusion $t_1\notin gHg^{-1}$ uses the injectivity of conjugation by $g$, which says that conjugation is a bijection of the group.

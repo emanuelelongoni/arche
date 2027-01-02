@@ -17,3 +17,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.gl2-f3
+  capability: read
+  reason: The questions about elements of order $8$ and of order $4$ with determinant $1$ concern $GL_2(\mathbb{F}_3)$, so its definition supplies the group in question.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The group $SL_2(\mathbb{F}_3)$ is the group whose elements of order $8$ are being tested, and its definition supplies its matrices of determinant $1$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: All three statements ask whether an element has order $8$ or order $4$, so the definition of element order is required.

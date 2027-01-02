@@ -15,3 +15,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The problem starts with $GL_2(\mathbb{R})$ and its action on the lines through the origin.
+- atom: grp.actions.action
+  capability: read
+  reason: The maps $\sigma$ and $\tau$ are considered as permutations coming from an action of matrices on the set $\Omega$.
+- atom: grp.free.free-product
+  capability: read
+  reason: The domain of $f$ is the free product $C_2\ast\mathbb{Z}$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The problem defines a homomorphism $f\colon C_2\ast\mathbb{Z}\to\mathrm{Sym}(\Omega)$ and asks when it is injective.
+- atom: grp.free.psl2z-cyclic-factor-map-injective
+  capability: read
+  reason: It defines $S$ with rows $(0,-1)$ and $(1,0)$, the matrix that gives $\sigma$.

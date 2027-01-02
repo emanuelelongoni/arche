@@ -30,7 +30,7 @@ body: |-
 
   (c) In $SD_{2^m}$, $r$ has order $2^{m-1}$ and $u - 1 = 2^{m-2} - 2 = 2 (2^{m-3} - 1)$, where $2^{m-3} - 1$ is odd for $m \ge 4$. So $(u-1)^c$ is $2^c$ times an odd number, and $2^{m-1}$ divides it exactly when $c \ge m - 1$. The class is $m - 1$.
 
-  *What else a reader might find.* The rule also covers $C_\ell \times C_2$ ($u = 1$, class $1$), the modular group of order $16$ ($\ell = 8$, $u = 5$, class $2$), and $C_{12} \rtimes C_2$ with $\ell = 12$ and $u = 7$ (class $2$, since $12$ divides $6^2$). In the nilpotent members of the three families other than $D_1$, the class equals $\log_2 |A|$, and the order of the group is $2|A|$, so a group of order $2^{j}$ among them has class $j - 1$, as large as the class of a group of that order can be: these are $2$-groups of maximal class, [[grp.nilpotent.maximal-class]].
+  *What else a reader might find.* The rule also covers $C_\ell \times C_2$ ($u = 1$, class $1$), the modular group of order $16$ ($\ell = 8$, $u = 5$, class $2$), and $C_{12} \rtimes C_2$ with $\ell = 12$ and $u = 7$ (class $2$, since $12$ divides $6^2$). In the nilpotent members of the three families other than $D_1$, the class equals $\log_2 |A|$, and the order of the group is $2|A|$, so a group of order $2^{j}$ among them has class $j - 1$, as large as the class of a group of that order can be: those of order at least $8$ are $2$-groups of maximal class, [[grp.nilpotent.maximal-class]].
 source:
   path: lessons/groups/nilpotent/02-nilpotent-groups.md
   first: 772
@@ -44,6 +44,31 @@ references:
 - grp.nilpotent.maximal-class
 - grp.pgroups.dihedral-quaternion-semidihedral
 - tech.tabulate-and-guess
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The rule is proved by computing $\gamma_{i+1}(G)=[\gamma_i(G),G]$ and reading nilpotency and class from these terms.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $A=\langle a\rangle$ has index $2$, so it is normal and $G$ is union of $A$ and $Ag$.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: The proof computes $[a^m,h]$ and identifies $[\langle a^j\rangle,G]$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The subgroup $L=\langle a^{u-1}\rangle$ is normal because it is the only subgroup of its order in the cyclic group $A$.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: Modulo $L$ the generators commute, so the quotient is abelian and $\gamma_2(G)\le L$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The term $\langle a^{(u-1)^{i-1}}\rangle$ is trivial exactly when $\ell$ divides $(u-1)^{i-1}$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The reformulation that every prime dividing $\ell$ divides $u-1$ uses the additive behaviour of prime exponents in a power.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: In part (a) the definition of $D_n$ gives the value $u=-1$ for the cyclic generator.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

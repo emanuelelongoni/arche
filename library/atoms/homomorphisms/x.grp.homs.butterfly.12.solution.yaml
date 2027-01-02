@@ -29,6 +29,13 @@ references:
 - grp.homs.false-butterfly-without-normality
 - grp.series.jordan-holder
 - tech.multiply-by-a-normal-subgroup
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The count that $XY$ has $|X||Y|/|X \cap Y|$ elements is applied three times, to the products of subgroups whose sizes are computed as $|L|$, $|L_0|$ and $|K|$.
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The subgroups $C$, $K$, $L$, $L_0$, $R$, $R_0$ whose orders are computed, and the containments $A_0 \le A$ and $B_0 \le B$ behind $A_0 \cap C = A_0 \cap B$, come from the definition of a butterfly configuration.
 annotations:
   technique_note:
   - '[[tech.multiply-by-a-normal-subgroup]]. Each of $L$, $L_0$ and $K$ is a product of a subgroup with

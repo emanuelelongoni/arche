@@ -69,9 +69,9 @@ references:
 - grp.order.maximal-subgroup-exists
 annotations:
   uses_note:
-  - '[[grp.homs.conjugation-automorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.correspondence]],
-    [[grp.homs.simple-abelian]], [[grp.order.maximal-subgroup-exists]], [[grp.foundations.cyclic-classification]],
-    [[grp.cosets.prime-index-maximal]], [[grp.foundations.subgroups-of-cyclic]].'
+  - '[[grp.homs.conjugation-automorphism]], [[grp.cosets.normal-subgroup]], [[grp.homs.correspondence]], [[grp.homs.simple-abelian]],
+    [[grp.order.maximal-subgroup-exists]], [[grp.foundations.cyclic-classification]], [[grp.cosets.prime-index-maximal]],
+    [[grp.foundations.subgroups-of-cyclic]].'
   packaging:
   - Parts 1 and 2 direct; part 3 by contradiction for "$\langle g \rangle = G$", then direct.
 requires:
@@ -106,3 +106,10 @@ requires:
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
   reason: List the prime-index subgroups in the finite cyclic case and prove the converse in prime-power order.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/UniqueMaximalSubgroup.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.UniqueMaximalSubgroup.unique_maximal_subgroup
+  scope: Parts 1, 2 and 3 for an arbitrary group with exactly one maximal subgroup, finite generation being assumed
+    only in part 3, and the converse for cyclic groups of order p^k. The Lean follows the prose; it also proves
+    the cited existence of maximal subgroups by Zorn's lemma and the cited maximality of subgroups of prime index.
+    The closing remarks on groups that are not finitely generated or have no maximal subgroup are left out.

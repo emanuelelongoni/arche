@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The group $G$ is a non-trivial finite $p$-group.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The set $\Omega$ is defined using $Z(G)$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Parts (b) and (c) count the minimal normal subgroups of $G$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (c) uses the cyclic groups $C_p$ and $C_{p^2}$ in the stated products.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) considers $C_p^n$ and $C_{p^2}\times C_p$ as direct products.

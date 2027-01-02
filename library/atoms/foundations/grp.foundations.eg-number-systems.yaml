@@ -18,3 +18,13 @@ source:
   last: 270
 references:
 - grp.foundations.units-of-a-monoid
+requires:
+- atom: grp.foundations.group
+  capability: recognise
+  reason: Each number system is tested against the group axioms step by step, for addition and for multiplication.
+- atom: grp.foundations.monoid
+  capability: recognise
+  reason: Under multiplication the four number systems pass every step except inverses, so they are monoids.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The groups found under addition and on the non-zero numbers are stated to be abelian.

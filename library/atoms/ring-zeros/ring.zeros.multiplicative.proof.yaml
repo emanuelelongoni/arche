@@ -1,0 +1,43 @@
+id: ring.zeros.multiplicative.proof
+kind: proof
+cluster: ring-zeros
+status: draft
+title: Compare the zeros
+gist: The zeros of f are zeros of the determinant, so f divides a power of it.
+body: '*Step 1.* If $f\ne0$, every zero of $f$ is a zero of $\det$. Let $f(A)\ne0$. From $f(A)=f(A)f(I)$ we get
+  $f(I)=1$. If $\det B\ne0$, then $f(B)f(B^{-1})=f(I)=1$, so $f(B)\ne0$.
+
+
+  *Step 2.* $f=c\det^k$ with $c\in K$ and $k\ge0$. By the first step $\det$ vanishes at all zeros of the ideal $(f)$.
+  By [[geo.vanish.strong]] $\det^N=fg$ for some $N\ge1$ and some polynomial $g$. The polynomial ring has unique
+  factorisation, and $\det$ is irreducible by [[ring.zeros.det-irreducible]]. So $f$ is a constant times a power
+  of $\det$.
+
+
+  *Step 3.* $c=1$. Insert $I$: $1=f(I)=c$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+proves: ring.zeros.multiplicative
+requires:
+- atom: geo.vanish.strong
+  capability: apply
+  reason: Pass from zeros to divisibility.
+- atom: ring.zeros.det-irreducible
+  capability: apply
+  reason: Find all divisors of a power of the determinant.
+steps:
+- id: s1
+  output: If $f\ne0$, every zero of $f$ is a zero of $\det$.
+  title: Invertible matrices are no zeros
+- id: s2
+  output: $f=c\det^k$ with $c\in K$ and $k\ge0$.
+  title: Only one prime factor
+  after:
+  - s1
+- id: s3
+  output: $c=1$.
+  title: The constant
+  after:
+  - s2

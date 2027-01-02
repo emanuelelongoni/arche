@@ -12,3 +12,13 @@ source:
   last: 486
 references:
 - grp.pgroups.unique-subgroup-of-order-p
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim singles out an element of order $2$, so the reader needs the definition of the order of an element.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The claim says the group is cyclic, so the reader needs the definition of a cyclic group.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The claim says the group is a $2$-group, so the reader needs the definition of a group of prime power order.

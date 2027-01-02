@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The hypothesis says that $G$ is nilpotent, possibly infinite.
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroup $H$ is assumed to have finite index $n$, and the question concerns indices of $K$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The desired subgroup $K$ is required to be normal in $G$.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: Part (a) asks that the quotient have exponent dividing $n$.

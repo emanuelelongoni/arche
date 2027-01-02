@@ -1,0 +1,40 @@
+id: comb.colours.round-robin.proof
+kind: proof
+cluster: comb-colours
+status: draft
+title: Add the numbers of the teams
+gist: For an odd number of teams, two teams meet in the round that is the sum of their numbers, and one additional
+  team fills the gaps.
+body: |-
+  *The argument*
+
+  *Step 1.* For even $n$ the least number is $n-1$. A team has $n-1$ games, so fewer rounds are not enough. Let $m=n-1$. It is odd. Call the teams $0,1,\ldots,m-1$ and $\infty$, and number the rounds with the remainders modulo $m$. Let $i\ne j$ with $i,j\ne\infty$ meet in the round $i+j$, and let $i$ meet $\infty$ in the round $2i$. The team $i$ plays the others $j\ne\infty$ in the different rounds $i+j$ with $j\ne i$. This leaves the round $2i$ for $\infty$. The team $\infty$ plays in the rounds $2i$, and these are different because $m$ is odd.
+
+  *Step 2.* For odd $n$ the least number is $n$. Add one team and take the plan of the first step with $n$ rounds. Whoever should play the additional team has a break. In one round there are at most $\frac{n-1}2$ games. There are $\frac{n(n-1)}2$ games in all, so $n$ rounds are necessary. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.colours.round-robin
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: Each team has one game with every other.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For even $n$ the least number is $n-1$.
+  title: Even n
+- id: s2
+  output: For odd $n$ the least number is $n$.
+  title: Odd n
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Colours/Rounds.lean
+  declaration: Arche.Lessons.Next.N7Colours.Rounds.round_robin
+  scope: 'The full statement for any set of n teams, n at least 2: the least number of rounds is n-1 for even n
+    and n for odd n. The plan is i+j and 2i modulo n-1 with one team at infinity; odd n adds a team, and the lower
+    bound counts the games of a round and of all rounds (both counts are doubled in Lean to avoid halves).'

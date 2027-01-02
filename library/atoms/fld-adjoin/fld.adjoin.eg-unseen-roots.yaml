@@ -1,0 +1,50 @@
+id: fld.adjoin.eg-unseen-roots
+kind: example
+cluster: fld-adjoin
+status: draft
+title: The sum of two roots that nobody has seen
+gist: For the quartic with the terms x to the fourth, x and 1 an equation of degree 6 for the sum of two roots has
+  a real solution, and it gives two real quadratic factors.
+body: |-
+  *Suppose there are roots*
+
+  The polynomial $f=X^4+X+1$ has no real root. Its smallest value is taken where $4x^3=-1$. There $x^4=-\frac x4$, so $f(x)=\frac34x+1$, and this is positive because $x>-1$.
+
+  Suppose that $f$ has four roots somewhere, and let $y$ be the sum of two of them. Then
+  $$f=(X^2-yX+u)(X^2+yX+v)$$
+  with the products $u$ and $v$ of the two pairs, since the four roots have the sum $0$. Comparing coefficients gives
+  $$u+v=y^2,\qquad y(u-v)=1,\qquad uv=1 .$$
+  So $4=4uv=(u+v)^2-(u-v)^2=y^4-\frac1{y^2}$, that is,
+  $$y^6-4y^2-1=0 .$$
+
+  *The equation for the sum has a real solution*
+
+  For $y=0$ the left side is $-1$, and for $y=2$ it is $47$. So there is a real solution $y$ between, about $1.4543$.
+
+  *Two real factors*
+
+  Now forget the roots. Take this real $y$ and put $u=\frac12\bigl(y^2+\frac1y\bigr)$ and $v=\frac12\bigl(y^2-\frac1y\bigr)$. The three equations hold, so
+  $$X^4+X+1=(X^2-yX+u)(X^2+yX+v)$$
+  with real $y$, $u\approx1.4013$ and $v\approx0.7136$. Each factor has two roots in $\mathbb C$, by a square root. The real number $y$ was the sum of two roots, and it could be found before they were.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.fundamental-algebra.proof-by-sums-of-roots
+  capability: compare
+  reason: The first step of the general descent is carried out for one quartic.
+parts:
+- id: suppose-there-are-roots
+  title: Suppose there are roots
+- id: the-equation-for-the-sum-has-a-real-solution
+  title: The equation for the sum has a real solution
+- id: two-real-factors
+  title: Two real factors
+lean:
+  path: lean/Arche/Lessons/Next/N3Adjoin/UnseenRoots.lean
+  declaration: Arche.Lessons.Next.N3Adjoin.UnseenRoots.unseen
+  scope: The least value of x⁴+x+1 and the absence of a real root, the equations for y, u, v and y⁶-4y²-1=0 for
+    four roots in any field, a real solution y between 0 and 2, the two real factors, and two different complex
+    roots of each factor, with y the sum of the two roots of the first. The three decimal values are proved with
+    an error below 0.00005.

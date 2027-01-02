@@ -32,6 +32,43 @@ references:
 - grp.products.internal-direct-product
 - grp.products.internal-semidirect-product
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The orders of $H$ and $K$ in parts (a) and (b) are the orders $3$, $4$ and $6$ of powers of the cyclic generator.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In (a) the group is abelian, so both $H$ and $K$ are normal.
+- atom: grp.products.coprime-normal-subgroups
+  capability: apply
+  reason: In (a) the normal subgroups $H$ and $K$ of coprime orders $3$ and $4$ with product $12$ make the group their internal direct product.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Part 2 shows that in (f) the external direct product $S_3\times C_2$ is the internal direct product of its coordinate subgroups.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: In (c) the list of elements $r^{2i}$ and $r^a s$ and the product rules for them use the normal form in the dihedral group.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: In (c) the six elements of $K$ are closed under products, so $K$ is a subgroup.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: In (c) $K$ has index $2$ and in (g) $H$ has index $2$, so each is normal.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: In (g) the trivial intersection and the hypothesis that $H$ has index $2$ give $HK = G$ by counting.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: 'Parts (d) and (g) disprove normality by exhibiting a conjugate outside the subgroup: $r s r^{-1} = r^2 s \notin K$, and $((2\,3), a) \notin K$.'
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: In (e) the subgroups $H$ and $K$ of the quaternion group meet in $\lbrace \pm 1 \rbrace$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: In (g) conjugating $((1\,2), a)$ by $((1\,3), e)$ gives $((2\,3), a)$, which lies outside $K$.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The definition's conditions that $H$ and $K$ be normal, that $HK=G$, and that $H\cap K=\lbrace e\rbrace$ settle parts (b), (c), (d), (e) and (g).
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'

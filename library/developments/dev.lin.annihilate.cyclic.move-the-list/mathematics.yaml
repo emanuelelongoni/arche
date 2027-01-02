@@ -62,7 +62,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
-  place: The problem "A step to the right, written with derivatives"
+  place: The problem "From x to x + 1, written with derivatives"
   claim: On the real polynomials of degree at most n let D be the derivative and E f(x) = f(x+1). Then x^n, D x^n, ..., D^n x^n are a basis, ED = DE, and
     E is the sum of D^k/k! for k from 0 to n.
   lean:
@@ -76,3 +76,14 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: >-
+    What the tool "own-list" says
+  claim: >-
+    Let x be a real sequence with x_(m+2) = 5x_(m+1) - 6x_m for all m. Then x = (x_1 - 5x_0)e + x_0 Se, and x_m = (x_1 - 2x_0)3^m + (3x_0 - x_1)2^m. The
+    sequences x and Sx are a basis of the space of all these sequences if and only if x_1 is neither 2x_0 nor 3x_0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinAnnihilateCyclicMoveTheList1/Own.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinAnnihilateCyclicMoveTheList1.Own.certificate
+    scope: "Both sequence formulas and both directions of the basis criterion for every real solution. Basis means that both sequences solve the recurrence and every solution has a unique pair of real coordinates. Full claim."

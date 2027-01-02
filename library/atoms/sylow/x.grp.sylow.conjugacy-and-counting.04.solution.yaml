@@ -42,6 +42,46 @@ references:
 - grp.sylow.normaliser-self-normalising
 - tech.narrow-the-sylow-count
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Parts (a) and (b) use that every Sylow $p$-subgroup is a conjugate $gSg^{-1}$ and every Sylow $p$-subgroup of $H$ is an $hPh^{-1}$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (a) verifies that $x\mapsto gxg^{-1}$ is an isomorphism from $S$ to $T$ by checking the product rule and the inverse.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: In part (b) a Sylow $p$-subgroup is recognised as a $p$-subgroup contained in no larger one.
+- atom: grp.sylow.sylow-of-dihedral
+  capability: apply
+  reason: Part (c) uses $D_6$ with $p=2$, for which the Sylow $2$-subgroups give $n_2=3$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Part (d) uses that $n_3$ divides $11$ and is $1$ modulo $3$, and that $n_{11}$ divides $9$ and is $1$ modulo $11$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The unique Sylow subgroups $P$ and $Q$ of orders $9$ and $11$ are normal by the uniqueness criterion.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The intersection $P\cap Q$ is trivial because the finite subgroups have coprime orders $9$ and $11$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The equality $|PQ|=9\cdot11=99$ uses the subgroup-product size formula.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Two normal subgroups with trivial intersection and product $G$ make $G$ their internal direct product, so every element of $P$ commutes with every element of $Q$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The subgroup $P$ is abelian because its order is the square of a prime.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The subgroup $Q$ is cyclic because its order is prime, hence abelian.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The group $D_4$ is the non-abelian witness of order $8$, so it is its own unique Sylow $2$-subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: For any other prime $q$ a $q$-subgroup of this group of order $8$ is trivial because its order would have to divide $8$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]] and [[tech.recognise-a-product-from-inside]] in (d). Parts (a) and

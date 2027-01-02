@@ -2,7 +2,7 @@
 - id: m1
   place: 'The opening'
   claim: >-
-    In Z/5 the values of 1/2, 7/3, 10/15 = 2/3 and 15/2 are 3, 4, 4 and 0. The rational numbers whose denominator in lowest terms is not divisible by 5 form a subring of Q, and it is isomorphic to the localisation of Z at the prime ideal (5). In it 2 and 7 have inverses, and 5 and 10 have none.
+    The value at 5 of a rational number a/b in lowest terms, with b not divisible by 5, is a times the inverse of b in Z/5. The values of 1/2, 7/3, 10/15 = 2/3 and 15/2 are 3, 4, 4 and 0. The rational numbers whose denominator in lowest terms is not divisible by 5 form a subring of Q, and it is isomorphic to the localisation of Z at the prime ideal (5). In it 2 and 7 have inverses, and 5 and 10 have none.
   lean:
     path: lean/Arche/Developments/AroundAPrime/Claim1.lean
     declaration: Arche.Developments.AroundAPrime.Claim1.certificate
@@ -13,7 +13,7 @@
 - id: m2
   place: '"Near a point", the end'
   claim: >-
-    Let x be a rational number other than 0 whose denominator in lowest terms is not divisible by 5. There are exactly one k >= 0 and exactly one rational v with x = 5^k v, such that v and 1/v both have a denominator not divisible by 5. A real polynomial g with g(0) not 0 has no zero in some interval (-d, d) with d > 0.
+    Let x be a rational number other than 0 whose denominator in lowest terms is not divisible by 5. There is exactly one pair of an integer k >= 0 and a rational v with x = 5^k v, such that v and 1/v both have a denominator in lowest terms that is not divisible by 5. A real polynomial g with g(0) not 0 has no zero in some interval (-d, d) with d > 0.
   lean:
     path: lean/Arche/Developments/AroundAPrime/Claim2.lean
     declaration: Arche.Developments.AroundAPrime.Claim2.certificate
@@ -87,3 +87,23 @@
     status: certified
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: >-
+    What the tool "divides-near" says under "Back from all points"
+  claim: >-
+    Let a and b be positive integers. For every prime p, a divides b or b divides a in the localisation of Z at (p). The integers r for which rb is a multiple of a are the multiples of a/gcd(a, b), and a divides b in the localisation at (p) if and only if p does not divide a/gcd(a, b).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingPointsNearAroundAPrime1/Local.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingPointsNearAroundAPrime1.Local.certificate
+    scope: "All integer multipliers, comparability in the actual localization at each prime ideal (p), and the exact criterion using the reduced denominator for positive integers."
+- id: m10
+  place: >-
+    What the tool "in-view" says under "What is still in view?"
+  claim: >-
+    In the ring of polynomials in X and Y with real coefficients, the multiples of X - 1, those of Y - X^2 and those of X^2 + Y^2 - 2 form prime ideals. Each of them is contained in the ideal of the polynomials that are zero at a point (x, y) of the real plane if and only if the polynomial that generates it is zero at (x, y).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingPointsNearAroundAPrime1/Curves.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingPointsNearAroundAPrime1.Curves.certificate
+    scope: "In real polynomials represented as ℝ[X][Y], proves primality for all three principal ideals and the exact criterion for containment in the kernel of evaluation at every real point, including each concrete equation."

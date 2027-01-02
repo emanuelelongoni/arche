@@ -1,0 +1,46 @@
+id: lin.numeric.eg-small-pivot
+kind: example
+cluster: lin-numeric
+status: draft
+title: A small pivot drowns an equation
+gist: With three digits the same two equations give a wrong and a right answer, according to which is used first.
+body: |-
+  Consider the equations
+  $$0.0001\,x+y=1,\qquad x+y=2.$$
+  The exact answer is $x=\frac{10000}{9999}$, $y=\frac{9998}{9999}$. Both are nearly $1$. The matrix is easy: its condition number is about $2.6$. We calculate with three decimal digits.
+
+  *With the first equation as it stands*
+
+  Subtract $10000$ times the first equation from the second. The coefficient of $y$ is $1-10000=-9999$, rounded $-10000$. The right side is $2-10000=-9998$, rounded $-10000$. So $y=1$. From the first equation $0.0001\,x=1-1=0$, so $x=0$.
+
+  *With the equations exchanged*
+
+  Subtract $0.0001$ times $x+y=2$ from the other equation. The coefficient of $y$ is $0.9999$, rounded $1.00$, and the right side is $0.9998$, rounded $1.00$. So $y=1$ and $x=2-1=1$.
+
+  *What was lost*
+
+  In the first way the numbers $1$ and $2$ of the second equation were rounded away beside $10000$. The factors that were calculated belong to
+  $$\begin{pmatrix}1&0\\10000&1\end{pmatrix}\begin{pmatrix}0.0001&1\\0&-10000\end{pmatrix}=\begin{pmatrix}0.0001&1\\1&0\end{pmatrix}.$$
+  The entry $1$ in the lower right corner has become $0$. So a different system was solved, and the matrix was not to blame.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: lin.numeric.elimination
+  capability: read
+  reason: The change of the matrix is measured by the size of the factors.
+parts:
+- id: with-the-first-equation-as-it-stands
+  title: With the first equation as it stands
+- id: with-the-equations-exchanged
+  title: With the equations exchanged
+- id: what-was-lost
+  title: What was lost
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/SmallPivot.lean
+  declaration: Arche.Lessons.Next.C4Numeric.SmallPivot.smallPivot
+  scope: The exact answer, both calculations with three decimal digits, and the product of the calculated factors.
+    The floating-point numbers are those of lin.numeric.floating, the elimination rounds after each operation, and
+    the results hold for every rule that rounds to a nearest number, with all intermediate values of the prose.
+    The condition number in the operator norm is shown to lie between 2.617 and 2.619.

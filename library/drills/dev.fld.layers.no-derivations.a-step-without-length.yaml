@@ -1,0 +1,256 @@
+owner: dev.fld.layers.no-derivations.a-step-without-length
+piles:
+- name: steps
+  title: Move by a small amount
+  show: 2
+  place: after the jumps
+  note: '*Insert $a+u\varepsilon$ and look at what stands at $\varepsilon$.* For a polynomial $f$ the answer is $f''(a)u$. If $f$ is the minimal polynomial of $a$ over $K$, then $a$ can move by $u\varepsilon$ in $K(a)$ exactly if $f''(a)u=0$.'
+  items:
+  - id: dev.fld.layers.no-derivations.a-step-without-length/square-moves
+    marks:
+      purpose: calculate-small-step
+      capability: apply
+      about:
+      - fld.layers.first-order
+      needs: []
+      world: numbers with a small part
+      load: 1
+      belief: The square of a moved element moves by the square of the step.
+    form: choice
+    question: In characteristic $5$ let $x$ move to $x+u\varepsilon$ with $\varepsilon^2=0$. Where does $x^6$ go?
+    options:
+    - $x^6+6x^5u\varepsilon=x^6+x^5u\varepsilon$
+    - $x^6+u^6\varepsilon$
+    - $x^6$
+    - $x^6+x^5\varepsilon$
+    notes:
+    - ''
+    - The factor $\varepsilon^6$ is $0$.
+    - This would be right for $x^5$.
+    - The amount $u$ is missing.
+    answer: 0
+    explanation: $(x+u\varepsilon)^6=x^6+6x^5u\varepsilon$, since all further terms contain $\varepsilon^2$. And $6=1$ modulo $5$.
+    lean:
+      status: open
+  - id: dev.fld.layers.no-derivations.a-step-without-length/who-moves
+    marks:
+      purpose: jump-or-creep
+      capability: recognise
+      about:
+      - fld.layers.first-order
+      needs: []
+      world: algebraic elements
+      load: 2
+      belief: An element with several embeddings can also move a little.
+    form: choice
+    many: true
+    question: Which of these elements can be moved over $K$ by an infinitely small amount, so that all relations over $K$ are kept? Take $K(a)$ as the field.
+    options:
+    - $a=\sqrt2$ over $\mathbb{Q}$
+    - $a^3=t$ over $K=\mathbb{F}_3(t)$
+    - $a^3=t$ over $K=\mathbb{F}_2(t)$
+    - $a^6=t$ over $K=\mathbb{F}_2(t)$
+    notes:
+    - $(\sqrt2+u\varepsilon)^2=2+2\sqrt2u\varepsilon$.
+    - ''
+    - $3a^2u=a^2u$ is $0$ only for $u=0$.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: One needs $f'(a)u=0$ with $u\neq0$ for the minimal polynomial $f$. The polynomials $X^3-t$ modulo $3$ and $X^6-t$ modulo $2$ are irreducible by Eisenstein with $t$, so they are minimal, and their derivative is $0$. The last element
+      can both jump and creep. For $X^6-t=(X^3-a^3)^2$, and $X^3-a^3$ has three different roots in an algebraic closure, since its derivative $X^2$ is $0$ only at $0$.
+    lean:
+      status: open
+  - id: dev.fld.layers.no-derivations.a-step-without-length/inverse-rule
+    marks:
+      purpose: use-product-rule
+      capability: apply
+      about:
+      - fld.layers.first-order
+      needs: []
+      world: derivations
+      load: 2
+      belief: A derivation sends the inverse to the inverse of the image.
+    form: choice
+    question: Let $D$ be a derivation of a field and $a\neq0$. Which formula for $D(a^{-1})$ holds always, in every characteristic?
+    options:
+    - $D(a)^{-1}$
+    - $-D(a)$
+    - $-a^{-2}D(a)$
+    - $a^{-2}D(a)$
+    notes:
+    - $D(a)$ may be $0$.
+    - Apply $D$ to $a\cdot a^{-1}=1$.
+    - ''
+    - In characteristic $2$ this is the same as the right answer. But it fails for $a=x$ and the usual derivative on $\mathbb{F}_3(x)$.
+    answer: 2
+    explanation: $0=D(1)=D(a\cdot a^{-1})=D(a)a^{-1}+aD(a^{-1})$. This holds in every characteristic.
+    lean:
+      status: open
+- name: coordinates
+  title: Coordinates and directions
+  show: 2
+  place: after the Taylor formula
+  note: '*Over the field of the $p$th powers, derivatives read off coordinates.* And one may choose the values of a derivation freely on the generators of a basis
+    of this kind, and nowhere else.'
+  items:
+  - id: dev.fld.layers.no-derivations.a-step-without-length/read-off
+    marks:
+      purpose: coordinates-by-derivatives
+      capability: apply
+      about:
+      - fld.inseparable.derivations
+      needs: []
+      world: rational functions modulo 3
+      load: 2
+      belief: The coordinates are the coefficients of the polynomial.
+    form: choice
+    question: Modulo $3$ write $f=(x+1)^5=u+vx+wx^2$ with functions $u,v,w$ of $x^3$. What is $w$?
+    options:
+    - $1$
+    - $x^3+1$
+    - $x^3+2$
+    - $x^3$
+    notes:
+    - Use $(x+1)^3=x^3+1$.
+    - ''
+    - The coefficient of $x^2$ in $(x+1)^5$ is $10$, and this is $1$ modulo $3$. So the constant term of $w$ is $1$.
+    - Calculate $(x^3+1)(x+1)^2$.
+    answer: 1
+    explanation: '$(x+1)^5=(x^3+1)(x^2+2x+1)$. So $u=w=x^3+1$ and $v=2(x^3+1)$. The derivatives give the same: $f''''=20(x+1)^3=2(x^3+1)$, and $w=-f''''=x^3+1$.'
+    lean:
+      status: open
+  - id: dev.fld.layers.no-derivations.a-step-without-length/how-many-directions
+    marks:
+      purpose: dimension-of-derivations
+      capability: apply
+      about:
+      - fld.inseparable.derivations
+      needs: []
+      world: degrees
+      load: 1
+      belief: There are as many directions as the degree.
+    form: numbers
+    question: Let $L$ have characteristic $5$ and the degree $125$ over $M$, and let all fifth powers of elements of $L$ lie in $M$. What is the dimension over $L$ of the space of derivations
+      of $L$ over $M$? And what is its dimension over $M$?
+    rows:
+    - over $L$
+    - over $M$
+    answer:
+    - 3
+    - 375
+    explanation: $125=5^3$, so there are three independent directions over $L$. Over $M$ each of them counts $[L:M]=125$ times. The degree $125$ is tempting as an
+      answer to the first question. But one step of degree $5$ gives one direction, and three such steps give three, although their degrees multiply.
+    lean:
+      status: open
+  - id: dev.fld.layers.no-derivations.a-step-without-length/free-values
+    marks:
+      purpose: prescribe-values
+      capability: explain
+      about:
+      - fld.inseparable.derivations
+      needs: []
+      world: function fields in two variables
+      load: 2
+      belief: One may prescribe the values of a derivation on any set of elements.
+    form: choice
+    many: true
+    question: Let $L=\mathbb{F}_p(x,y)$ and $M=\mathbb{F}_p(x^p,y^p)$. For which conditions is there a derivation $D$ of $L$ over $M$?
+    options:
+    - $D(x)=y$ and $D(y)=x$
+    - $D(x)=1$ and $D(x^2)=1$, for $p\neq2$
+    - $D(x+y)=0$ and $D(x)=1$
+    - $D(xy)=1$ and $D(x)=0$
+    notes:
+    - ''
+    - The product rule gives $D(x^2)=2x$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The products $x^iy^j$ with $0\le i,j<p$ are a basis of $L$ over $M$, as the note at the Taylor formula shows. So the values at $x$ and $y$ are free, and they determine everything. In the third case $D(y)=-1$. In the fourth $xD(y)=1$, so $D(y)=\frac1x$.
+    lean:
+      status: open
+- name: test
+  title: Test with derivations
+  show: 2
+  place: after the theorem
+  note: '*For a finite extension $L$ of $K$ in characteristic $p$ three things say the same: it is separable, every derivation of $L$ over $K$ is $0$, and $KL^p=L$.* The third condition is often the quickest to check.'
+  items:
+  - id: dev.fld.layers.no-derivations.a-step-without-length/generated-by-powers
+    marks:
+      purpose: test-with-powers
+      capability: apply
+      about:
+      - fld.layers.no-derivations
+      needs: []
+      world: finite extensions
+      load: 2
+      belief: If K(a) is separable over K, then a must be a p-th power in K(a).
+    form: choice
+    question: Let $K=\mathbb{F}_2(t)$ and $L=K(a)$ with $a^3=t$. Is $L$ separable over $K$, and how does one see it with squares?
+    options:
+    - No, since $a^2$ is a square.
+    - Yes, since $a=\frac{(a^2)^2}t$ lies in $KL^2$.
+    - Yes, since $a^2$ lies in $L$.
+    - No, since $a$ is not a square in $L$.
+    notes:
+    - Every field contains squares.
+    - ''
+    - One has to show that $a$ lies in $KL^2$.
+    - One may multiply by elements of $K$.
+    answer: 1
+    explanation: $a^4=ta$, so $a=\frac{a^4}t\in KL^2$, and $KL^2=L$.
+    lean:
+      status: open
+  - id: dev.fld.layers.no-derivations.a-step-without-length/top-step
+    marks:
+      purpose: only-top-step
+      capability: explain
+      about:
+      - fld.layers.no-derivations
+      needs: []
+      world: iterated roots
+      load: 2
+      belief: The dimension of the derivations gives the hidden degree.
+    form: numbers
+    question: Let $K=\mathbb{F}_3(t)$ and $L=K(a)$ with $a^{27}=t$. What is the degree $[L:K]$, what is $[L:KL^3]$, and what is the dimension over $L$ of the derivations
+      of $L$ over $K$?
+    rows:
+    - $[L:K]$
+    - $[L:KL^3]$
+    - dimension
+    answer:
+    - 27
+    - 3
+    - 1
+    explanation: By Eisenstein with $t$ the polynomials $X^{27}-t$ and $X^9-t$ are irreducible over $K$. So $L$ has the degree $27$, and $KL^3=K(a^3)$ has the degree $9$. The derivations see only the top step. If one adjoins cube roots $x,y,z$ of the variables $r,s,t$ to $\mathbb{F}_3(r,s,t)$, one has the
+      same degree $27$, since the $27$ products $x^iy^jz^k$ with exponents below $3$ are a basis. But all third powers lie below, and the dimension is $3$.
+    lean:
+      status: open
+  - id: dev.fld.layers.no-derivations.a-step-without-length/fault-derivation
+    marks:
+      purpose: test-not-converse
+      capability: explain
+      about:
+      - fld.layers.no-derivations
+      needs: []
+      world: finite extensions
+      load: 3
+      belief: An element that all derivations send to zero is separable.
+    form: fault
+    question: Let $L$ be a finite extension of $K$ in characteristic $p$, and let $b\in L$ with $D(b)=0$ for all derivations $D$ of $L$ over $K$. Which line contains
+      the mistake?
+    lines:
+    - All derivations of $L$ over $K$ vanish on $KL^p$.
+    - For $x\in L$ outside $KL^p$ there is a derivation with $D(x)\neq0$.
+    - So $b\in KL^p$.
+    - So $b$ is separable over $K$.
+    answer: 3
+    explanation: Take $K=\mathbb{F}_p(t)$ and $L=K(a)$ with $a^{p^2}=t$, and $b=a^p$. All derivations of $L$ over $K$ send $b$ to $0$, but its minimal polynomial is $X^p-t$, which is irreducible by Eisenstein. The equation $KL^p=L$ would say
+      that all of $L$ is separable. For a single element $b\in KL^p$ nothing follows.
+    lean:
+      status: open

@@ -33,10 +33,34 @@ references:
 - grp.linear.bruhat-cell-size
 - grp.linear.eg-the-big-cell
 - grp.linear.flag-action
+requires:
+- atom: grp.linear.bruhat-cell-size
+  capability: apply
+  reason: It supplies both the polynomial identity for the length counts in $S_4$ and the size formula $|C(w)|$ used in the table.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: The order $|B|=2^6=64$ of the upper triangular group over $\mathbb{F}_2$ is the factor in every cell size.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The check $64\cdot315=20160=|GL_4(\mathbb{F}_2)|$ and the general fraction use the order formula for $GL_n(\mathbb{F}_q)$.
+- atom: grp.linear.eg-the-big-cell
+  capability: apply
+  reason: The fraction in question is that of the big cell of the longest permutation.
+- atom: grp.permutations.inversions
+  capability: apply
+  reason: The number $N_0=0+1+\dots+(n-1)$ is the inversion length of the longest permutation.
+- atom: top.baire.sequences
+  capability: apply
+  reason: The conclusion that each factor tends to $1$ as $q\to\infty$ uses the notion of convergence of a sequence.
 annotations:
   technique_note:
-  - None from the registry. The answers are read off from the polynomial identity and the sizes of the
-    cells.
+  - None from the registry. The answers are read off from the polynomial identity and the sizes of the cells.
   related_uses:
-  - The identity is proved without matrices in Exercise 9; [[grp.linear.eg-the-big-cell]]; the count of
-    flags in [[grp.linear.flag-action]].
+  - The identity is proved without matrices in Exercise 9; [[grp.linear.eg-the-big-cell]]; the count of flags in
+    [[grp.linear.flag-action]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B15.lean
+  declaration: Arche.Lessons.Sol.L4.B15.solution04
+  scope: The length distribution of S_4, the cell sizes and totals for GL_4(F_2), the fraction in the big cell for
+    GL_4(F_2), GL_2 over every finite field and GL_n, its product form, and that each factor and the product tend
+    to 1 as q grows through the natural numbers.

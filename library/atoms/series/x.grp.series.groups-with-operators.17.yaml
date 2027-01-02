@@ -16,3 +16,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The hypothesis is that $P$ is a finite $p$-group, and the required factor order is $p$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed normal in $P$, and the claims concern normal subgroups and factors $H/K$.
+- atom: grp.series.operator-group
+  capability: read
+  reason: The statement asks for $P$-composition factors of $N$ under the conjugation operators.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: The terms $P$-composition factor and $P$-composition series are used in the first question.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The claim about chief series of $P$ concerns every chief series and its factors $H/K$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion says that $H/K$ lies in the centre of $P/K$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient group $P/K$ is the group whose centre is mentioned.

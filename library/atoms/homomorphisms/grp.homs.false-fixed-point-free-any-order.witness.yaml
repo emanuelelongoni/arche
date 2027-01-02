@@ -12,3 +12,10 @@ source:
   last: 534
 refutes: grp.homs.false-fixed-point-free-any-order
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: In $V_4$ every non-identity element has order $2$, so $|V_4|=4$ is even and inversion is the identity.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: Every permutation of the three non-identity elements of $V_4$ extends to an automorphism, so $a \mapsto b \mapsto c \mapsto a$ is an automorphism fixing only $e$.

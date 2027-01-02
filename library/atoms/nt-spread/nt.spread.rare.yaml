@@ -1,0 +1,22 @@
+id: nt.spread.rare
+kind: statement
+cluster: nt-spread
+status: draft
+title: The primes have share zero
+gist: For every positive share there is a point from which on the primes are fewer than that share of the numbers.
+body: |-
+  Let $\pi(x)$ be the number of primes $p\le x$. Then
+  $$\frac{\pi(x)}x\to0\qquad\text{for }x\to\infty.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.prime-divisor
+  capability: read
+  reason: The statement speaks of prime numbers.
+relations:
+- relation: contrasts-with
+  target: nt.primes.reciprocals
+  reason: Both follow from the fact that only the number 1 avoids all primes. There it shows that the primes are
+    many, and here that they are few.

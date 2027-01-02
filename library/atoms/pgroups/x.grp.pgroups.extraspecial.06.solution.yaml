@@ -37,6 +37,37 @@ references:
 - grp.pgroups.order-p-cubed.proof-distinct-by-exponent-and-commutativity
 - tech.distinguish-by-an-invariant
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: Part (a) is exactly part 1 of the theorem.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: In (b), a group of order $p$ has no nontrivial proper subgroup, so its only maximal subgroup is trivial.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: In (b), $\Phi(G)$ is read as the intersection of maximal subgroups, which is trivial for a group of order $p$.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: In (b) the theorem makes $G/\Phi(G)$ abelian, hence $G'\le\Phi(G)=Z(G)$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Part (b) needs that the nonzero subgroup $G'$ lies in the order-$p$ subgroup $Z(G)$ and therefore equals it.
+- atom: grp.pgroups.false-derived-of-order-p-extraspecial.witness
+  capability: apply
+  reason: Part (c) is refuted by the witness, where $G'=\Phi(G)$ has order $2$ but $Z(G)$ has order $4$.
+- atom: grp.pgroups.eg-extraspecial-groups-of-order-32
+  capability: apply
+  reason: Part (d) uses the generators of $D_4\circ D_4$ to form $S=\langle r_1,s_1,r_2\rangle$ and see that $r_2$ and $z$ centralise it.
+- atom: grp.pgroups.extraspecial-classes
+  capability: apply
+  reason: Part (e) uses part 3, which for $n=2$ limits an abelian subgroup to order $p^3$.
+- atom: grp.pgroups.extraspecial-classification
+  capability: apply
+  reason: Part (f) uses the classification into two groups and the differing numbers of solutions.
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: In (b) the conclusion that all three listed subgroups have order $p$ is exactly the defining condition of an extraspecial group.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for the witnesses; [[tech.distinguish-by-an-invariant]] in

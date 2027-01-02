@@ -5,6 +5,8 @@ status: draft
 commission: the reading "evidence" of the inquiry "proof-objects" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.logic.objects.evidence.name-the-numbers/checks/
 mathematics: dev.logic.objects.evidence.name-the-numbers/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -14,7 +16,7 @@ Look at the number $c = \sqrt{2}^{\sqrt{2}}$. If $c$ is rational, we are done, s
 
 $$c^{\sqrt{2}} = \sqrt{2}^{\,\sqrt{2} \cdot \sqrt{2}} = \sqrt{2}^{\,2} = 2 .$$
 
-This is rational, and we are done as well.
+This is rational, and we are done as well. (The proof is usually credited to [a short note by Dov Jarden](https://oeis.org/A078333) from 1953.)
 
 Very well. *Now name the two numbers.*
 
@@ -35,6 +37,10 @@ Something with which you can get a proof of $B$ as soon as you have a proof of $
 :::
 
 So let us take a statement as the set of its proofs, or, as one says here, as a *type*, and its proofs as the elements of this type. $a : A$ is read "$a$ is an element of $A$", or "$a$ is a proof of $A$". Pairs, elements of one of two sets with a sign saying of which, and functions [we know](/read/dev.set.maps.by-parts.known-in-pieces) from sets. For each there is a way to make it and a way to use it:
+
+:::aloud
+$a : A$ | a of type A, or: a proves A
+:::
 
 :::atom logic.typed.types | Making and using
 | | made from | used by |
@@ -109,7 +115,7 @@ One writes $\neg a$ for $a \to 0$.
 
 The last condition is the rule for "if" itself: *to get from $c$ to "if $a$, then $b$", take $a$ in addition, and get to $b$.* So $a \to b$ is the largest value that together with $a$ stays below $b$.
 
-The smallest new example has three values, $0 < \frac{1}{2} < 1$. There $a \land b$ is the smaller and $a \lor b$ the larger of the two. If $a \le b$, then every $c$ satisfies $c \land a \le b$, so $a \to b$ is $1$. If $a > b$, only the $c \le b$ do, so $a \to b$ is $b$.
+The smallest example with more than two values has three, $0 < \frac{1}{2} < 1$. There $a \land b$ is the smaller and $a \lor b$ the larger of the two. If $a \le b$, then every $c$ satisfies $c \land a \le b$, so $a \to b$ is $1$. If $a > b$, only the $c \le b$ do, so $a \to b$ is $b$.
 
 Give each variable of a formula a value, and calculate with $\land$, $\lor$, $\to$, and $0$ for $\bot$. Then the formula gets a value too.
 
@@ -158,13 +164,15 @@ It is false: $p \lor \neg p$ is true for both truth values, and has no intuition
 
 ::drills values
 
+::live log-objects/own-open-set
+
 ## The merchant
 
 So "$P$ or not $P$" cannot be proved here for a basic type $P$. Can it be *refuted*? Is there perhaps a statement for which neither side holds?
 
 A merchant offers you a closed box. "In it," he says, "is either a piece of gold, or a voucher. And on the voucher it says: *whoever brings me a piece of gold gets the moon.*" You know that he cannot give anybody the moon. You also know that he has no idea whether there is any gold in this country. And still he offers you the box without hesitation. How can he be so sure of himself?
 
-You open the box: a voucher. You travel for years, and one day you have a piece of gold. You go to the merchant and ask for the moon. He looks at the gold, takes it, and says: "I see that I have made a mistake. In the box *was* a piece of gold. Here it is." And he hands you your own gold.
+You open the box: a voucher. You travel for years, and one day you have a piece of gold. You go to the merchant and ask for the moon. He looks at the gold, takes it, and says: "I see that I have made a mistake. In the box *was* a piece of gold. Here it is." And he hands you your own gold. (Philip Wadler [tells such a story](https://homepages.inf.ed.ac.uk/wadler/papers/dual/dual.pdf) of the devil and a billion dollars, and says that Peter Selinger tells a similar one.)
 
 Gold is $P$, and the moon is $\mathbf{0}$. The merchant's trick is a term:
 
@@ -185,6 +193,8 @@ Now we can say what the proof at the beginning has given us. It has *not* given 
 > $a = \sqrt{2}$ and $b = 2 \log_2 3$. Then $a^b = 2^{\log_2 3} = 3$.
 
 And $b$ is irrational: it is positive, and if $b = \frac{m}{n}$ with natural numbers $m, n \ge 1$, then $2^m = 2^{b n} = 3^{2n}$. But $2^m$ is even and $3^{2n}$ is odd.
+
+::proofs two-hands
 
 (In fact $\sqrt{2}^{\sqrt{2}}$ is irrational too. But this follows from a theorem of Gelfond and Schneider of 1934, which is far deeper than everything here.)
 
@@ -214,9 +224,9 @@ In the second part move $g$ to the other side of $\le$.
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A proof can be an object: for "and" a pair, for "or" a side with its proof, for "if" a function.
-- The rules of proof are the rules for making and using such objects.
+- The rules of proof, except the rule of contradiction, are the rules for making and using such objects.
 - "$P$ or not $P$" has no proof of this kind that is the same for all $P$, but nobody can refute it either.
-- To show that something has no proof, look for more values than two, such that no rule loses anything.
+- To show that something has no proof of this kind, look for more values than two, such that no rule loses anything and the statement does not get the value $1$.
 - Of a proof one may ask not only whether it convinces, but what one has in one's hand after it.
 :::
 

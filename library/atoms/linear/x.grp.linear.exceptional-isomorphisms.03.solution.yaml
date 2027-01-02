@@ -13,7 +13,7 @@ body: |-
 
   The matrix $B$ of $b$, with rows $(0, 2), (5, 1)$, has determinant $-10 = 1$ and trace $1$, so $B^2 = B - I$ and $B^3 = B^2 - B = -I$: $b^3 = e$ and $b \ne e$. Also $a^2 = e$. The composite $ab$ (first $b$) is $z \mapsto -(5z + 1)/2 = -6(5z + 1) = 3z + 5$, using $1/2 = 6$ and $-30 = 3$, $-6 = 5$ modulo $11$. It fixes the point $3$, since $3 \cdot 3 + 5 = 14 = 3$, and in the coordinate $y = z - 3$ it is $y \mapsto 3y$. Its $n$-th power is $y \mapsto 3^n y$, and $3^5 = 243 = 1$ in $\mathbb{F}_{11}$ while $3 \ne 1$. So $(ab)^5 = e$ and $ab \ne e$.
 
-  So $a, b$ satisfy $a^2 = b^3 = (ab)^5 = e$. As in Proof B of [[grp.linear.psl2-f9-is-a6]]: by [[grp.free.polyhedral-presentations]] and von Dyck's theorem there is a homomorphism from $A_5$ onto $\langle a, b \rangle$, it is injective because $A_5$ is simple and $a \ne e$, and so $\langle a, b \rangle$ has order $60$ and index $660/60 = 11$.
+  So $a, b$ satisfy $a^2 = b^3 = (ab)^5 = e$. As in the index-6 proof of [[grp.linear.psl2-f9-is-a6]]: by [[grp.free.polyhedral-presentations]] and von Dyck's theorem there is a homomorphism from $A_5$ onto $\langle a, b \rangle$, it is injective because $A_5$ is simple and $a \ne e$, and so $\langle a, b \rangle$ has order $60$ and index $660/60 = 11$.
 source:
   path: lessons/groups/linear/11-exceptional-isomorphisms.md
   first: 818
@@ -21,11 +21,11 @@ source:
 solves: x.grp.linear.exceptional-isomorphisms.03
 techniques:
 - atom: tech.define-on-generators-and-check-relations
-  citation: '[[tech.identify-by-a-faithful-action-and-order]] in (b), with the step from $S_9$ to $A_9$
-    by simplicity; [[tech.define-on-generators-and-check-relations]] in (c).'
+  citation: '[[tech.identify-by-a-faithful-action-and-order]] in (b), with the step from $S_9$ to $A_9$ by simplicity;
+    [[tech.define-on-generators-and-check-relations]] in (c).'
 - atom: tech.identify-by-a-faithful-action-and-order
-  citation: '[[tech.identify-by-a-faithful-action-and-order]] in (b), with the step from $S_9$ to $A_9$
-    by simplicity; [[tech.define-on-generators-and-check-relations]] in (c).'
+  citation: '[[tech.identify-by-a-faithful-action-and-order]] in (b), with the step from $S_9$ to $A_9$ by simplicity;
+    [[tech.define-on-generators-and-check-relations]] in (c).'
 references:
 - grp.actions.simple-group-embeds-in-an
 - grp.free.polyhedral-presentations
@@ -36,10 +36,66 @@ references:
 - grp.permutations.subgroup-half-even
 - tech.define-on-generators-and-check-relations
 - tech.identify-by-a-faithful-action-and-order
+requires:
+- atom: grp.linear.small-projective-groups-by-the-line
+  capability: apply
+  reason: Statement 3 gives $\pi(SL_2(\mathbb{F}_4))\cong PGL_2(\mathbb{F}_4)\cong A_5$, which settles part (a).
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: The nine points of $P^1(\mathbb{F}_8)$ carry the action giving $G\le S_9$, and the maps $a$ and $b$ are read in this Möbius action.
+- atom: grp.permutations.subgroup-half-even
+  capability: apply
+  reason: The even permutations in $G$ form a subgroup of index $1$ or $2$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index $2$ in $G$ is normal.
+- atom: grp.linear.psl-simple
+  capability: apply
+  reason: '$G=PSL_2(\mathbb{F}_8)$ is simple with more than two elements, so the index $2$ case is impossible.'
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The conclusion $G\le A_9$ uses that $A_9$ is the alternating group of even permutations.
+- atom: grp.linear.projective-groups
+  capability: apply
+  reason: The group $G=PSL_2(\mathbb{F}_{11})$ and the quotient by its centre come from this definition.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: The order of $SL_2(\mathbb{F}_{11})$ supplies $|G|=11\cdot120/2=660$.
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: The determinant $-10=1$ shows that the matrix $B$ of $b$ lies in $SL_2(\mathbb{F}_{11})$.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: The determinant and trace of $B$ give $B^2=B-I$ and hence $B^3=-I$.
+- atom: ring.residues.classes
+  capability: apply
+  reason: The arithmetic $-10=1$, $1/2=6$, $-30=3$, $-6=5$ and $3^5=243=1$ takes place in residue classes modulo $11$.
+- atom: grp.free.polyhedral-presentations
+  capability: apply
+  reason: The relations $a^2=b^3=(ab)^5=e$ present a homomorphic image of the polyhedral presentation for $n=5$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Von Dyck's theorem produces a homomorphism from $A_5$ onto $\langle a,b\rangle$ from the assignment of $a$ and $b$.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: Simplicity of $A_5$ is what rules out a nontrivial kernel.
+- atom: grp.homs.homs-from-simple
+  capability: apply
+  reason: The homomorphism from the simple group $A_5$ with $a\ne e$ is injective.
+- atom: grp.cosets.index
+  capability: apply
+  reason: Then $\langle a,b\rangle$ has order $60$ and index $660/60=11$ in $G$.
 annotations:
   technique_note:
-  - '[[tech.identify-by-a-faithful-action-and-order]] in (b), with the step from $S_9$ to $A_9$ by simplicity;
-    [[tech.define-on-generators-and-check-relations]] in (c).'
+  - '[[tech.identify-by-a-faithful-action-and-order]] in (b), with the step from $S_9$ to $A_9$ by simplicity; [[tech.define-on-generators-and-check-relations]]
+    in (c).'
   related_uses:
   - '[[grp.actions.simple-group-embeds-in-an]]; [[grp.linear.psl2-f9-is-a6.proof-icosahedral-subgroup-of-index-six]];
     Exercise 12 looks for such pairs $a, b$ systematically.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B19.lean
+  declaration: Arche.Lessons.Sol.L4.B19.iso03
+  scope: All three verdicts are true. (a) and (b) for every field of 4 resp. 8 elements, (b) as an injective homomorphism
+    into A_9, and (c) with the two matrices of the answer, their relations in PSL_2(F_11), and the subgroup they
+    generate of order 60 and index 11. The formula for the composite as 3z+5 and the Cayley-Hamilton computation
+    are not stated.

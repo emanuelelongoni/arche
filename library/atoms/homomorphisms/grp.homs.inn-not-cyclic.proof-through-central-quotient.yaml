@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof A that $\operatorname{Inn}(G)$ is never non-trivial cyclic: carry the statement across the isomorphism.**
+  **Proof that $\operatorname{Inn}(G)$ is never non-trivial cyclic: carry the statement across the isomorphism.**
 
   *Idea.* $\operatorname{Inn}(G)$ is a copy of $G/Z(G)$, and a group whose quotient by its centre is cyclic is abelian.
 
@@ -46,3 +46,10 @@ requires:
 - atom: grp.homs.conjugation-automorphism
   capability: apply
   reason: Recognise triviality of the inner automorphisms as every element belonging to the centre.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/InnerAutomorphismGroup.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.InnerAutomorphismGroup.inn_not_cyclic_through_quotient
+  scope: 'The same claim as for the other proof, by the other route: cyclicity is carried along the isomorphism
+    from G/Z(G) to Inn(G), and the certified theorem on a cyclic quotient by the centre gives that G is abelian.
+    That Inn(G) is then trivial is read from the second sentence of the theorem instead of from Inn(G) being isomorphic
+    to G/G.'

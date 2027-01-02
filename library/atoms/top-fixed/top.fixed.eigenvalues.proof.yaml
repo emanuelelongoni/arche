@@ -1,0 +1,83 @@
+id: top.fixed.eigenvalues.proof
+kind: proof
+cluster: top-fixed
+status: draft
+title: Choose the norm first
+gist: In norms that fit the linear part one sees each step shrink, or sees one component grow while it stays the
+  largest.
+body: |-
+  *The argument*
+
+  We may assume $p=0$. Let $F(x)=Ax+R(x)$. Then $\frac{|R(x)|}{|x|}\to0$ for $x\to0$, $x\ne0$, and this is true for every norm, because any two norms bound each other up to constant factors.
+
+  *Step 1.* Part (a) holds. Choose $s_0<s$ that is still larger than the absolute values of all eigenvalues and positive. Let $|\cdot|'$ be a norm with $|Ax|'\le s_0|x|'$ from [[top.fixed.fitting-norm]]. There is $r>0$ with $|R(x)|'\le(s-s_0)|x|'$ for $|x|'<r$. So $|F(x)|'\le s|x|'<r$ for these $x$, and $|F^k(x)|'\le s^k|x|'$ for all $k$. Passing back to the given norm costs a constant factor $C$.
+
+  *Step 2.* Let some eigenvalue have an absolute value greater than $1$. There are subspaces $V\ne\{0\}$ and $W$ with $\mathbb R^n=V\oplus W$ that $A$ maps into themselves, numbers $1<b<a$, and norms on $V$ and $W$ with $|Av|\ge a|v|$ for $v\in V$ and $|Aw|\le b|w|$ for $w\in W$. Choose $1<b<a$ such that $a$ is smaller than all absolute values of eigenvalues that are greater than $1$. The characteristic polynomial of $A$ is a product $fg$, where $f$ has the zeros $\mu$ with $|\mu|>1$ and $g$ those with $|\mu|\le1$, with their multiplicities. Zeros occur in conjugate pairs, so $f$ and $g$ are real, and they are coprime. By the theorem of Cayley and Hamilton and [[lin.operator.coprime-kernels]] we have $\mathbb R^n=V\oplus W$ with $V=\ker f(A)$ and $W=\ker g(A)$. The eigenvalues of $A$ on $V$ are zeros of $f$ and those on $W$ are zeros of $g$. As $f$ has a zero that is an eigenvalue of $A$, $f(A)$ is not invertible and $V\ne\{0\}$. On $W$ use [[top.fixed.fitting-norm]] with the number $b$. On $V$ the map $A$ is invertible, and the eigenvalues of the inverse have absolute values less than $\frac1a$. The norm for the inverse with the number $\frac1a$ satisfies $|A^{-1}v|\le\frac1a|v|$, so $|Av|\ge a|v|$.
+
+  *Step 3.* Write $x=v+w$ with $v\in V$, $w\in W$, and let $|x|=\max(|v|,|w|)$. There are $c>1$ and $r>0$ such that for $|x|<r$ with $|w|\le|v|$ the parts $v_1,w_1$ of $F(x)$ satisfy $|w_1|\le|v_1|$ and $|v_1|\ge c|v|$. Let $\varepsilon>0$ be so small that $2\varepsilon\le a-b$ and $\varepsilon<a-1$, and let $c=a-\varepsilon$. There is $r>0$ with $|R(x)|\le\varepsilon|x|$ for $|x|<r$. If $|w|\le|v|$, then $|x|=|v|$. So $|v_1|\ge a|v|-\varepsilon|v|=c|v|$ and $|w_1|\le b|v|+\varepsilon|v|\le c|v|\le|v_1|$.
+
+  *Step 4.* Part (b) holds. Let $v\in V$ with $0<|v|<r$. As long as the orbit of $v$ stays in the ball $|x|<r$, Step 3 can be repeated, and the part in $V$ has at least the length $c^k|v|$ after $k$ steps. This cannot go on for ever, so some $F^k(v)$ has at least the length $r$. Such $v$ are arbitrarily close to $0$. In the given norm the length is at least some $\varrho>0$ that does not depend on $v$.
+
+  *Step 5.* Part (c) holds. If all eigenvalues have an absolute value greater than $1$, then $W=\{0\}$, and Step 4 applies to every $x\ne0$ with $|x|<r$. Let $\varrho>0$ be such that in the given norm all points with a length less than $\varrho$ satisfy $|x|<r$. Every $x\neq0$ that is closer than $\varrho$ to $0$ has a point in its orbit outside the ball $|x|<r$, and this point has at least the distance $\varrho$ from $0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.fixed.eigenvalues
+requires:
+- atom: top.fixed.fitting-norm
+  capability: apply
+  reason: Choose a norm for each part of the space.
+- atom: lin.operator.coprime-kernels
+  capability: apply
+  reason: Split the space by a factorisation of the characteristic polynomial.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: The characteristic polynomial of the matrix kills the whole space.
+- atom: ana.linearise.derivative
+  capability: apply
+  reason: The error of the linear approximation is small compared with the distance.
+- atom: ana.near.finite-dimension
+  capability: apply
+  reason: Any two norms bound each other.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: All eigenvalues inside
+- id: s2
+  output: Let some eigenvalue have an absolute value greater than $1$.
+  title: Two parts of the space
+- id: s3
+  output: Write $x=v+w$ with $v\in V$, $w\in W$, and let $|x|=\max(|v|,|w|)$.
+  title: The outer part stays the larger one
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Leaving the ball
+  after:
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: All eigenvalues outside
+  after:
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $F$ is differentiable at $p$
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/Eigenvalues.lean
+  declaration: Arche.Lessons.Next.N14Fixed.Eigenvalues.eigenvalues
+  scope: 'Parts (a), (b) and (c), for a map of any real normed space of finite dimension at least one, so for every
+    norm on R^n. The lemmas follow Steps 1 to 5: the fitting norm for A, the factors f and g of the characteristic
+    polynomial with their kernels V and W, fitting norms for A on W and for the inverse on V, the maximum norm,
+    and the growth of the part in V. That V is not {0} is shown by contradiction: otherwise g(A) = 0 and every eigenvalue
+    would be a zero of g. The remark that A decides nothing when the largest absolute value is 1 belongs to top.fixed.eg-turning
+    and is not formalised here.'

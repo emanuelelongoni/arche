@@ -1,0 +1,114 @@
+owner: dev.grp.self.no-three.exactly-three
+piles:
+- name: inside
+  title: How many from inside?
+  show: 2
+  place: after the pair of $S_3$ and $V_4$
+  note: '*Divide by the centre.* The number of conjugations is the number of elements of $G/Z(G)$.'
+  items:
+  - id: dev.grp.self.no-three.exactly-three/count-inner
+    marks:
+      purpose: count-inner
+      capability: apply
+      about:
+      - grp.homs.inner-automorphisms
+      needs: []
+      world: small groups
+      load: 2
+      belief: Different elements give different conjugations.
+    form: numbers
+    question: How many different conjugations has
+    rows:
+    - the group of the square?
+    - the group of the regular pentagon?
+    - the group of the regular hexagon?
+    - $C_{12}$?
+    answer:
+    - 4
+    - 10
+    - 6
+    - 1
+    explanation: 'The centres have $2$, $1$, $2$ and $12$ elements. So one gets $\frac82$, $\frac{10}{1}$, $\frac{12}{2}$ and $\frac{12}{12}$. If one counted one conjugation for each element, one would get $8$, $10$, $12$ and $12$. But for a square the half turn $r^2$ commutes with everything, so $g$ and $gr^2$ give the same conjugation. For the pentagon no half turn is there, and every element gives its own.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.self.no-three.exactly-three/conjugate-the-conjugation
+    marks:
+      purpose: symmetry-moves-conjugation
+      capability: reconstruct
+      about:
+      - grp.homs.inner-automorphisms
+      needs: []
+      world: any group
+      load: 3
+      belief: Conjugations commute with other symmetries.
+    form: choice
+    question: $f$ is a symmetry of $G$. What is $f^{-1}c_a f$?
+    options:
+    - $c_a$
+    - $c_{f(a)}$
+    - $c_{f^{-1}(a)}$
+    - $c_{a^{-1}}$
+    answer: 2
+    notes:
+    - Only if $f$ changes $a$ by at most an element of the centre.
+    - This is $f c_a f^{-1}$.
+    - ''
+    - ''
+    explanation: Put $f^{-1}$ in the place of $f$ in $f c_a f^{-1} = c_{f(a)}$.
+    lean:
+      status: open
+      scope: To be written.
+- name: which-gift
+  title: Which gift is not empty?
+  show: 2
+  place: after the theorem
+  note: '*Three questions.* Do all elements commute? Is each its own inverse? Are there more than two?'
+  items:
+  - id: dev.grp.self.no-three.exactly-three/gift-for-group
+    marks:
+      purpose: choose-gift
+      capability: select
+      about:
+      - grp.self.no-three
+      needs: []
+      world: small groups
+      load: 2
+      belief: A commutative group has only the identity as a symmetry.
+    form: choice
+    many: true
+    question: Which of these groups have a symmetry of order two that is an inversion?
+    options:
+    - $C_9$
+    - $C_2 \times C_2$
+    - $S_3$
+    - $\mathbb Z$ with addition
+    answer:
+    - 0
+    - 3
+    notes:
+    - ''
+    - Here inversion changes nothing. There are shears.
+    - It is not commutative, so inversion is no symmetry.
+    - ''
+    explanation: Inversion must be a symmetry and must change something.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.self.no-three.exactly-three/five-symmetries
+    marks:
+      purpose: odd-cyclic-aut
+      capability: apply
+      about:
+      - grp.self.no-three
+      needs: []
+      world: any group
+      load: 3
+      belief: A large enough group can have any number of symmetries.
+    form: yesno
+    question: Is there an infinite group with exactly five symmetries?
+    answer: false
+    explanation: 'If $G$ had exactly five symmetries, the group of all its symmetries would be cyclic, because five is a prime number. The theorem holds for infinite $G$ too. It says that the group of all symmetries, if it is finite, cyclic and has more than one element, has an even number of elements. Five is odd. An infinite group with few symmetries does exist: $\mathbb Z$ with addition has exactly two, because $1$ must go to a generator, and these are $1$ and $-1$.'
+    lean:
+      status: open
+      scope: To be written.

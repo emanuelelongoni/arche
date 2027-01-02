@@ -24,11 +24,17 @@ references:
 - tech.search-the-small-groups-first
 - x.grp.actions.class-equation.06
 - x.grp.actions.class-equation.07
+requires:
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: In $C_4 = \lbrace 0, 1, 2, 3 \rbrace$ under addition every class has one element because the group is abelian, which lets $\lbrace 0, 1 \rbrace$ be a union of classes.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: The proof in (b) that $gng^{-1}$ lies in the class of $n$, and hence in $N$, is the direction of this theorem from a union of classes to normality.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: (a) is settled by testing the groups of orders $1$ to $4$
     in turn.'
   related_uses:
   - The useful direction, that the order of a normal subgroup is a sum of class sizes including $1$, is
-    [[tech.build-normal-subgroups-from-classes]], used in [[x.grp.actions.class-equation.06]] and in Proof
-    A of [[grp.actions.few-classes]].
+    [[tech.build-normal-subgroups-from-classes]], used in [[x.grp.actions.class-equation.06]] and in the class-equation proof of [[grp.actions.few-classes]].

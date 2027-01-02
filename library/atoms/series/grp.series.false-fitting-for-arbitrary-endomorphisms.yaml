@@ -11,3 +11,19 @@ source:
   first: 550
   last: 560
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The claim quantifies over an endomorphism $f$ of a finite group $G$ and contrasts a nilpotent endomorphism with an automorphism.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim speaks of the kernels and images of the powers $f^n$, so the kernel and image of a group homomorphism must be understood.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The asserted decomposition of $G$ into the image and kernel of $f^n$ says that these subgroups are direct factors.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The second part of the claim restricts to a finite indecomposable group, so indecomposability by direct decomposition is used.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The conclusion that the endomorphism is nilpotent uses the definition of a nilpotent endomorphism of a group.

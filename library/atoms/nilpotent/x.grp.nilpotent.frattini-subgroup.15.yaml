@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Part (a) asks for a subgroup to lie in $\Phi(G)$, so the Frattini subgroup must be understood.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The statement uses $Z(G)$ as the centre of an arbitrary group, so that definition is needed.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The statement and part (b) use the derived subgroup $G'$, so its definition is needed.

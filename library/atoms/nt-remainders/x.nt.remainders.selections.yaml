@@ -1,0 +1,28 @@
+id: x.nt.remainders.selections
+kind: problem
+cluster: nt-remainders
+status: draft
+title: Selections of vectors with sum zero
+gist: Find how many vectors with two integer coordinates guarantee a selection whose sum vanishes modulo a prime.
+body: |-
+  Let $p$ be a prime. A list of vectors in $\mathbb Z^2$ is given, and vectors may occur several times. A *selection* is a non-empty set of positions in the list, and its sum is the sum of the vectors at these positions.
+
+  (a) Prove that a list of $2p-1$ vectors has a selection whose sum has both coordinates divisible by $p$.
+
+  (b) Give a list of $2p-2$ vectors without such a selection.
+
+  (c) Prove that a list of $3p-2$ vectors has such a selection with exactly $p$ or exactly $2p$ positions.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.modular.chevalley-warning
+  capability: apply
+  reason: A selection becomes a common zero of a few polynomials.
+exercises:
+- atom: nt.modular.chevalley-warning
+  capability: apply
+cue: hinted
+difficulty:
+- idea

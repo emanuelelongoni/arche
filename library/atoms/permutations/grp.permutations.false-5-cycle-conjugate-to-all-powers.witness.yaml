@@ -13,3 +13,19 @@ source:
 refutes: grp.permutations.false-5-cycle-conjugate-to-all-powers
 references:
 - grp.permutations.classes-of-a5
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness takes the $5$-cycle $x=(1\,2\,3\,4\,5)$ and its square.
+- atom: grp.permutations.conjugate-by-even-or-odd
+  capability: read
+  reason: The witness uses the distinction between conjugacy by an even permutation and by an odd permutation to conclude that $x$ and $x^2$ are not conjugate in $A_5$.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The theorem makes the $4$-cycle $(2\,3\,5\,4)$ odd and the $5$-cycle $x$ even.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Because $C_{S_5}(x)=\langle x\rangle$ is even, multiplicativity of the sign makes every conjugator carrying $x$ to $x^2$ odd.
+- atom: grp.permutations.centraliser-of-n-cycle
+  capability: apply
+  reason: For the $5$-cycle $x$, the theorem gives $C_{S_5}(x) = \langle x \rangle$.

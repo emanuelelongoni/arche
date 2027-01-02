@@ -15,3 +15,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: ring.residues.classes
+  capability: read
+  reason: The maps $t\mapsto at+b$ and the matrices are taken over $\mathbb{Z}/p^2$, so its residue arithmetic must be understood.
+- atom: grp.pgroups.order-p-cubed-models
+  capability: read
+  reason: The question asks which of the five groups of order $p^3$ the constructed one is.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (b) asks for an isomorphism to $A_p$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part (c) asks for Sylow $p$-subgroups of $GL_3(\mathbb{F}_p)$ and of the affine group.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It defines $GL_3(\mathbb{F}_p)$, the group whose Sylow subgroup is sought in part (c).
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Part (c) restricts $a$ to a unit modulo $p^2$, so the group of invertible classes is the relevant notion.

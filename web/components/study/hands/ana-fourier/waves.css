@@ -1,0 +1,58 @@
+.art :is(.wv-f, .wv-s, .wv-t, .wv-old, .wv-edge, .wv-arm) {
+  fill: none;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.art .wv-f {
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+.art .wv-s {
+  stroke: var(--other);
+  stroke-width: 2.4;
+}
+.art .wv-t {
+  stroke: var(--canopy);
+  stroke-width: 2.6;
+}
+.art .wv-old {
+  stroke: var(--ink-5);
+  stroke-width: 1.6;
+}
+.art .wv-edge {
+  stroke: var(--ink-4);
+  stroke-dasharray: 3 5;
+}
+.art .wv-arm {
+  stroke: var(--canopy);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.art .wv-field {
+  fill: transparent;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.art .wv-on {
+  fill: var(--other);
+}
+.art .wv-off {
+  fill: var(--moss);
+  opacity: 0.55;
+}
+.art .wv-green {
+  fill: var(--canopy);
+}
+.wv-key::before {
+  content: "";
+  display: inline-block;
+  width: 1.3em;
+  margin-right: 0.35em;
+  vertical-align: 0.25em;
+  border-top: 3px solid var(--key);
+}
+.art .wv-near {
+  fill: var(--air-2);
+  stroke: none;
+  pointer-events: none;
+}

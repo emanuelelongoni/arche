@@ -1,0 +1,30 @@
+id: x.top.connected.one-wall-point
+kind: problem
+cluster: top-connected
+status: draft
+title: How much of the wall is needed?
+gist: The two branches of the curve hold together as soon as one point of the wall is there, and no path ever crosses.
+body: |-
+  Let $G$ be the set of all points $(x,\sin\frac1x)$ with $x\ne0$, and let $W$ be the set of all $(0,y)$ with $-1\le y\le1$. For a subset $S\subseteq W$ let $X_S=G\cup S$.
+
+  (a) For which $S$ is $X_S$ connected?
+
+  (b) For which $S$ is $X_S$ path connected?
+
+  (c) Now take the points $(x,x\sin\frac1x)$ with $x\ne0$ together with the point $(0,0)$. Is this space path connected? Which step of the solution of (b) fails here?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.trace.curve
+  capability: read
+  reason: The curve and the wall, here with a second branch to the left.
+exercises:
+- atom: top.connected.building
+  capability: apply
+- atom: top.trace.obstruction
+  capability: recognise
+cue: hinted
+difficulty:
+- idea

@@ -9,7 +9,7 @@ body: |-
 
   Every group of order at most $5$ is abelian ([[grp.classification.order-up-to-7]]), hence nilpotent, so no smaller $G$ exists.
 
-  The contrast is with solvability, which passes from $N$ and $G/N$ to $G$ ([[grp.solvable.closure-properties]]). Nilpotency does pass when $N$ is central or when $G$ is a $p$-group ([[grp.nilpotent.p-groups-nilpotent]]), and that is why the witness must mix two primes.
+  The contrast is with solvability, which passes from $N$ and $G/N$ to $G$ ([[grp.solvable.closure-properties]]). Nilpotency does pass when $N$ is central or when $G$ is a finite $p$-group ([[grp.nilpotent.p-groups-nilpotent]]), and that is why the witness must mix two primes.
 source:
   path: lessons/groups/extensions/01-extension-problem.md
   first: 528
@@ -26,6 +26,19 @@ references:
 - grp.solvable.closure-properties
 - grp.zoo.s3
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: Abelian groups such as $A_3$ and $S_3/A_3$ are nilpotent of class at most $1$ by this definition and its first consequence.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The centre of $S_3$ is trivial, as this theorem records, so its upper central series never grows beyond the identity.
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: The chain $\lbrace e \rbrace = Z_0 = Z_1 = Z_2 = \cdots$ is computed from the definition of the upper central series, which gives $Z_0=\lbrace e\rbrace$, $Z_1=Z(G)$ and $Z_{i+1}/Z_i=Z(G/Z_i)$.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: Every group of order at most $5$ is abelian by this classification, so no smaller group can give the required counterexample.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

@@ -17,7 +17,7 @@ body: |-
 
   So the product is $(1\,3\,2)$.
 
-  In both parts the answer is a $3$-cycle built from $x$ and one conjugate of $x$. They are the two computations of Proof B with $(a, b, c, d, f) = (1, 3, 2, 5, 4)$ in (a) and $(a, b, c, d, f) = (1, 3, 5, 2, 4)$ in (b); the formulas there give $(a\,b\,f) = (1\,3\,4)$ for the product in the order used in (a), and $(a\,b\,d) = (1\,3\,2)$ in (b).
+  In both parts the answer is a $3$-cycle built from $x$ and one conjugate of $x$. They are the two computations of the 3-cycle proof with $(a, b, c, d, f) = (1, 3, 2, 5, 4)$ in (a) and $(a, b, c, d, f) = (1, 3, 5, 2, 4)$ in (b); the formulas there give $(a\,b\,f) = (1\,3\,4)$ for the product in the order used in (a), and $(a\,b\,d) = (1\,3\,2)$ in (b).
 source:
   path: lessons/groups/permutations/10-a5-simple.md
   first: 491
@@ -32,6 +32,19 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.conjugation-relabels
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The computation composes and inverts permutations, so the symmetric-group operation by composition is used.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof reads cycles entry by entry and turns a cycle backwards to obtain $x^{-1}$, relying on the definition of a cycle.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating by $g$ is computed by applying $g$ to every entry of the cycle, which is the relabelling rule stated there.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The product is simplified using that $(2\,5)$ commutes with $(3\,4)$ because these disjoint cycles have disjoint supports.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]].'

@@ -19,3 +19,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: All five statements use the normaliser $N_G(H)$; parts (a), (d) and (e) concern it being strictly larger than the subgroup.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Parts (a), (b) and (c) concern subgroups of a finite $p$-group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (c) asks whether the normaliser of a subgroup of a finite $p$-group is normal in $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (d) assumes that $p$ divides the index $[G:H]$.

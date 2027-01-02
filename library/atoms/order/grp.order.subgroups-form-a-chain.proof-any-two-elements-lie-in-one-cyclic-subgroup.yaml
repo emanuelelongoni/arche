@@ -70,12 +70,20 @@ requires:
   reason: Powers provide subgroups of every required prime-power order below an existing element order.
 - atom: grp.order.subgroups-of-cyclic-as-divisors
   capability: apply
-  reason: Cyclic groups of p-power order have a chain of subgroups and each larger cyclic subgroup contains
-    the required smaller one.
+  reason: Cyclic groups of p-power order have a chain of subgroups and each larger cyclic subgroup contains the
+    required smaller one.
 - atom: grp.abelian.prufer-group
   capability: apply
-  reason: The Prüfer group is the union of the increasing cyclic subgroups of orders p^k, which are all
-    its proper subgroups.
+  reason: The Prüfer group is the union of the increasing cyclic subgroups of orders p^k, which are all its proper
+    subgroups.
 - atom: grp.order.maps-induced-on-subgroups
   capability: apply
   reason: An isomorphism of groups transports the subgroup chains.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ChainsOfSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ChainsOfSubgroups.any_two_elements_lie_in_one_cyclic_subgroup
+  scope: 'For an arbitrary group the subgroups form a chain exactly when the group is cyclic of prime power order
+    or isomorphic to a Pruefer group, built as the stated subgroup of the rationals modulo the integers. The theorem
+    also proves what the statement recalls about the subgroups P_m: they are cyclic of order p to the m, strictly
+    increasing, exhaust the group, and are all its proper subgroups. The steps are those of the prose, including
+    the choice of compatible generators and the explicit isomorphism, which is stated in the direction from G.'

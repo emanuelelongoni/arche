@@ -22,6 +22,13 @@ references:
 - grp.permutations.transposition-and-n-cycle.proof-relabel-to-adjacent-or-find-blocks
 - grp.permutations.transposition-graph.proof-conjugate-along-a-path
 - tech.track-a-parity-invariant
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The reachable permutations with the gap in cell $4$ are the identity and the two $3$-cycles, so they are described in cycle notation.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Choosing the gap and the tile $A$ and rotating the circuit gives the count $3\cdot4=12$ by the product rule.
 annotations:
   technique_note:
   - 'None from the registry: the solution finds a quantity that each move preserves and then shows that

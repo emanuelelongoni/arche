@@ -1,0 +1,44 @@
+# Two proofs that not every group has a best finite quotient. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two ways that rise to one goal: not every group has a best finite quotient. Left, with a clock: a clock with n hours does not give the clock with n + 1 hours. Right, with a product: an infinite product of finite groups with at least two elements is infinite. This way also needs the room in the middle: if every group had a best finite quotient, all products of finite groups would be finite. The left room and the middle one rest on what best means.
+caption: 'The left stem names the group, $\mathbb{Z}$, and the clock that is missing. The right stem names no group. But it says what it is about “finite” that does the harm, and the same question can be put to every other condition.'
+height: {wide: 556, narrow: 730}
+ground: {wide: 418, narrow: 580}
+rooms:
+  goal:
+    text: 'Not every group has<br>a best finite quotient'
+    wide: [50, 50, 46, 82]
+    narrow: [50, 50, 80, 82]
+    tone: goal
+  left:
+    text: 'No clock with<br>$n$ hours gives<br>that with $n + 1$'
+    wide: [17, 240, 29, 118]
+    narrow: [19, 232, 37, 128]
+  middle:
+    text: 'If all had one,<br>all products<br>would be finite'
+    wide: [50, 240, 29, 118]
+    narrow: [50, 408, 42, 124]
+  right:
+    text: 'An infinite<br>product<br>is infinite'
+    wide: [83, 240, 29, 118]
+    narrow: [81, 232, 37, 128]
+  lower-left:
+    text: 'What “best” means:<br>all others<br>come from it'
+    wide: [30, 482, 40, 112]
+    narrow: [24, 656, 44, 124]
+    tone: ground
+  lower-right:
+    text: 'Two choices<br>in infinitely<br>many places'
+    wide: [77, 482, 36, 112]
+    narrow: [77, 656, 42, 124]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [middle, goal, 14, 0]
+  - [right, goal, 14, 20]
+  - [lower-left, left, 14, [-10, -24]]
+  - [lower-left, middle, 14, 10]
+  - [lower-right, right, 14, [10, 24]]
+routes:
+  - {text: with a clock, wide: [14, 136], narrow: [14, 140]}
+  - {text: with a product, wide: [86, 136], narrow: [86, 140]}

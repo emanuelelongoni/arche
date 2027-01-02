@@ -14,3 +14,10 @@ source:
   last: 295
 references:
 - grp.permutations.power-of-a-cycle
+requires:
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: The displayed powers $c^2,c^3,c^4,c^5,c^6$ and their cycle lengths come from the formula using $\gcd(6,m)$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The list of types $6^1$, $3^2$, $2^3$, $3^2$, $6^1$, $1^6$ is read as cycle types of the powers.

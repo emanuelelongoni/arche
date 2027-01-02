@@ -70,3 +70,30 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: 'The opening, the zeros of t^5 - t - 1'
+  claim: >-
+    No complex zero of t^5 - t - 1 can be obtained from rational numbers by adding, subtracting,
+    multiplying, dividing and taking n-th roots, in any order and any number of steps.
+  lean:
+    path: lean/Arche/Developments/RootsThatAdd/Claim5.lean
+    declaration: Arche.Developments.RootsThatAdd.Claim5.certificate
+    scope: >-
+      The whole claim, for every complex zero of t^5 - t - 1. The numbers obtained are defined step
+      by step: every rational number, sums, differences, products, quotients by numbers other than
+      0, and every complex x for which x^n, with n at least 1, was obtained before. The proof shows
+      on the way that the Galois group consists of all permutations of the five zeros; the statement
+      itself does not say this.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: >-
+    The instrument with two polynomials of the reader's own
+  claim: >-
+    Let A and B be the companion matrices of t^2 + bt + c and t^2 + b't + c' with whole coefficients, let a_1, a_2 and b_1, b_2 be the complex roots of the two polynomials, listed with multiplicity. Then the characteristic polynomial of A (x) 1 + 1 (x) B is the product of the four factors t - (a_i + b_j), that of A (x) B is the product of the four factors t - a_i b_j, and all coefficients of both are whole numbers.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinTensorsSideRootsThatAdd1/Pairs.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinTensorsSideRootsThatAdd1.Pairs.certificate
+    scope: "Both Kronecker characteristic polynomials over the integers mapped to the complex numbers, with all four factors each. The two Vieta identities specify each root pair with multiplicity using the companion convention in the margin note."

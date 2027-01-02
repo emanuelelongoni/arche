@@ -1,0 +1,27 @@
+id: x.top.mapping.sines
+kind: problem
+cluster: top-mapping
+status: draft
+title: Sines without a convergent subsequence
+gist: No subsequence of the sines whose frequencies double converges at every point, but antiderivatives of bounded
+  functions always have a uniformly convergent subsequence.
+body: |-
+  (a) Let $f_k(x)=x^k$ on $[0,1]$ for $k\ge1$. At which points do these functions have a common margin?
+
+  (b) Let $g_1,g_2,\dots:[0,1]\to[-1,1]$ be continuous, and let $G_k(x)=\int_0^xg_k(s)\,ds$. Show that a subsequence of $G_1,G_2,\dots$ converges uniformly.
+
+  (c) Let $h_j(x)=\sin(2^j\pi x)$ on $[0,1]$ for $j\ge0$. Show that no subsequence of $h_0,h_1,\dots$ converges at every point of $[0,1]$. A subsequence may be made thinner again. Look for intervals inside intervals.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.mapping.ascoli
+  capability: read
+  reason: A common margin and bounded values give a compact closure.
+exercises:
+- atom: top.mapping.ascoli
+  capability: apply
+cue: hinted
+difficulty:
+- idea

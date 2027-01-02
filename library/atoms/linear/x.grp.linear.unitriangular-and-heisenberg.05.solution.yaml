@@ -18,6 +18,19 @@ references:
 - grp.linear.stabilisers-on-the-line
 - grp.linear.superdiagonal-filtration
 - grp.linear.triangular-group-solvable
+requires:
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: read
+  reason: The series are written in terms of $B_n(\mathbb F_q)$ and $U_n(\mathbb F_q)$.
+- atom: grp.linear.triangular-group-solvable
+  capability: apply
+  reason: It gives $B_n(\mathbb F_q)'=U_n(\mathbb F_q)$ for $q>2$ and $U_n(\mathbb F_q)^{(d)}=U_{n,2^d}$.
+- atom: grp.linear.superdiagonal-filtration
+  capability: apply
+  reason: Part 4 gives the orders of the terms $U_{n,k}$ in the derived series.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The answers list the successive derived terms and derived lengths of the three groups.
 annotations:
   technique_note:
   - None from the registry. The answers are read off the theorem on $B_n(F)$ and the orders of the levels.

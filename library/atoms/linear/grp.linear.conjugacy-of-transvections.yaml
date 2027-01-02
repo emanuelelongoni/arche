@@ -12,6 +12,16 @@ source:
   first: 145
   last: 150
 references: []
+requires:
+- atom: grp.linear.transvection
+  capability: read
+  reason: The lemma computes conjugates of the transvections $t_{u,f}$ and of the elementary matrices $E_{12}(c)$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Both parts are about the conjugate $g x g^{-1}$ and when two elements are conjugate.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: Part 2 asks for conjugacy inside $SL_2(F)$, so the conjugating matrix must have determinant $1$.
 relations:
 - relation: same-idea-as
   target: grp.permutations.conjugacy-is-cycle-type

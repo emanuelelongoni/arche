@@ -1,0 +1,69 @@
+id: x.fld.equation.biquadratic.solution
+kind: solution
+cluster: fld-equation
+status: draft
+title: Follow two square roots
+gist: The product of two roots and the difference of their squares are square roots of known numbers, and a symmetry
+  changes their signs in a way that one can read off.
+body: |-
+  *The answer*
+
+  (c) Cyclic with $4$ elements, $8$ elements, and the group of the first case in (b).
+
+  *The argument*
+
+  Let $s=uv$ and $t=u^2-v^2$. The numbers $u^2$ and $v^2$ are the roots of $y^2+by+d$. So $s^2=d$ and $t^2=b^2-4d$. Since $f$ is irreducible, $b^2-4d$ is not a square in $K$, and in particular $t\ne0$. Also $d\ne0$. So the four roots are different.
+
+  *Step 1.* The group has $4$ or $8$ elements. Let $\sigma\in G$. Since $\sigma(-u)=-\sigma(u)$, $\sigma$ is determined by $\sigma(u)$ and $\sigma(v)$. For $\sigma(u)$ there are $4$ possibilities, and then $2$ remain for $\sigma(v)$. So $|G|\le8$. As $G$ is transitive [[fld.symmetry.roots]], $4$ divides $|G|$. If $|G|=4$, only the identity fixes a root.
+
+  *Step 2.* If $d$ is a square in $K$, the group is the first one in (b). Now $s\in K$, so $\sigma(v)=\frac s{\sigma(u)}$ is determined by $\sigma(u)$, and $|G|=4$. For $\sigma(u)=v$ we get $\sigma(v)=u$. For $\sigma(u)=-u$ we get $\sigma(v)=-v$. For $\sigma(u)=-v$ we get $\sigma(v)=-u$. So the three elements are products of two disjoint exchanges.
+
+  *Step 3.* If $d(b^2-4d)$ is a square in $K$, the group is cyclic with $4$ elements. Now $st\in K$ and $st\ne0$. The number $t=2u^2+b$ lies in $K(u)$. So $s$ and $v=\frac su$ lie in $K(u)$, and $|G|=[K(u):K]=4$. Let $\sigma(u)=v$. Then $\sigma(v)=\pm u$, so $\sigma(t)=v^2-u^2=-t$. As $\sigma(st)=st$, $\sigma(s)=-s$. So $\sigma(v)=\frac{-s}v=-u$. The powers of $\sigma$ send $u$ to $v,-u,-v,u$, and $G$ is cyclic.
+
+  *Step 4.* If $|G|=4$, then $d$ or $d(b^2-4d)$ is a square in $K$. Only the identity fixes a root. Let $\rho(u)=-u$. Then $\rho(v)$ is $v$ or $-v$, and $v$ is impossible. So $\rho$ fixes $s$ and $t$. Let $\sigma(u)=v$. As before $\sigma(t)=-t$, and $\sigma(s)$ is $s$ or $-s$. The group consists of $1,\rho,\sigma,\rho\sigma$. If $\sigma(s)=s$, all of $G$ fixes $s$, so $s\in K$ and $d$ is a square. If $\sigma(s)=-s$, all of $G$ fixes $st$, so $d(b^2-4d)$ is a square.
+
+  *Step 5.* The groups in (c) are as in the answer. For $x^4-5x^2+5$ we have $d(b^2-4d)=5\cdot5=25$. For $x^4-2$ neither $-2$ nor $-2\cdot8=-16$ is a square. For $x^4+1$ we have $d=1$. All three are irreducible: the first two by the criterion of Eisenstein for $5$ and $2$, and $x^4+1$ becomes $x^4+4x^3+6x^2+4x+2$ if $x$ is replaced by $x+1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.fld.equation.biquadratic
+requires:
+- atom: fld.symmetry.roots
+  capability: apply
+  reason: The group is transitive on the roots of an irreducible polynomial.
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: The number of symmetries is the degree, and what all of them fix lies in K.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The group has $4$ or $8$ elements.
+  title: Eight at most
+- id: s2
+  output: If $d$ is a square in $K$, the group is the first one in (b).
+  title: A square
+- id: s3
+  output: If $d(b^2-4d)$ is a square in $K$, the group is cyclic with $4$ elements.
+  title: Another square
+- id: s4
+  output: If $|G|=4$, then $d$ or $d(b^2-4d)$ is a square in $K$.
+  title: Conversely
+- id: s5
+  output: The groups in (c) are as in the answer.
+  title: Three examples
+  after:
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/Biquadratic.lean
+  declaration: Arche.Lessons.Next.N3Equation.Biquadratic.main
+  scope: Parts (a) and (b) for every field K in which 2 is not 0 and every irreducible x^4+bx^2+d, with the existence
+    of the roots u,-u,v,-v and the fact that they are different; part (c) for the three polynomials over Q, with
+    their irreducibility by Eisenstein's criterion. The proof follows the five steps. The finite facts about permutations
+    of four numbers are checked by the kernel.

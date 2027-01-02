@@ -41,8 +41,8 @@ annotations:
 requires:
 - atom: grp.homs.correspondence
   capability: apply
-  reason: Identify normal subgroups of a factor with the normal subgroups of the upper term containing the
-    lower one.
+  reason: Identify normal subgroups of a factor with the normal subgroups of the upper term containing the lower
+    one.
 - atom: grp.homs.simple-group
   capability: interpret
   reason: Identify a failure of simplicity in a nontrivial factor with a proper nontrivial normal subgroup.
@@ -53,3 +53,10 @@ requires:
   capability: apply
   reason: Use the first new term inside an interval to give a strict intermediate normal subgroup and interpret
     a single insertion as a proper refinement.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/UnrefinableSeries.lean
+  declaration: Arche.Lessons.GroupSeries.UnrefinableSeries.isComposition_iff_unrefinable
+  scope: 'The full equivalence, for a subnormal series without repeated terms of an arbitrary group. It follows
+    the prose: a normal subgroup of a factor that is not simple is lifted by the correspondence theorem and inserted,
+    and in a proper subnormal refinement the first term below the upper end of the interval is normal in it and
+    lies strictly between two consecutive terms.'

@@ -1,0 +1,28 @@
+id: mod.lost.residues-projective
+kind: statement
+cluster: mod-lost
+status: draft
+title: Which cyclic groups are projective over the integers modulo n?
+gist: The group of order m is projective as a module over Z/n, for a divisor m of n, exactly if m and n/m have no
+  common factor.
+body: |-
+  Let $n\ge1$. A module over $\mathbb Z/n$ is an abelian group in which $n$ kills every element, and linear maps are the homomorphisms.
+
+  (a) Let $m\ge1$ divide $n$. The $\mathbb Z/n$-module $\mathbb Z/m$ is projective if and only if $m$ and $\frac nm$ have no common factor larger than $1$.
+
+  (b) Every $\mathbb Z/n$-module is projective if and only if no square of a prime number divides $n$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.projective
+  capability: read
+  reason: Four descriptions of projective modules.
+relations:
+- relation: illuminates
+  target: mod.exact.projective
+  reason: Whether a module is projective depends on the ring.
+- relation: illuminates
+  target: mod.exact.false-projective
+  reason: Over Z/6 the groups with two and with three elements are projective and not free.

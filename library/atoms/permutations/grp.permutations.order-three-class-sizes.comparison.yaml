@@ -1,0 +1,54 @@
+id: grp.permutations.order-three-class-sizes.comparison
+kind: comparison
+cluster: permutations
+status: draft
+title: Divide two formulas, or count the ways to add a cycle
+gist: >-
+  The quotient of the sizes has a meaning: it is the number of ways to complete one 3-cycle, divided by k.
+body: |-
+  *What each proof does*
+
+  [[grp.permutations.order-three-class-sizes.proof-compare-the-two-counts]] divides the two formulas and follows the quotient while fixed points and $3$-cycles are added.
+
+  [[grp.permutations.order-three-class-sizes.proof-count-the-pairs]] counts pairs of a $3$-cycle and a product of $k$ disjoint $3$-cycles that contains it. The quotient is $N/k$, where $N$ is the number of ways to complete a $3$-cycle. For $n=6$ and $k=2$ the other three points carry exactly $2$ cycles, a cycle and its inverse. So the sizes are equal.
+
+  *How far it reaches*
+
+  The count does not use the number $3$. For cycles of length $m$ and any $k\ge2$ the only two solutions are $m=3$, $k=2$ and $m=2$, $k=3$, both in degree $6$ [[grp.permutations.cycles-of-equal-length]]. So the exception here and the one for elements of order $2$ are two solutions of one equation [[grp.permutations.involution-class-sizes]].
+
+  In $S_6$ the two classes with $40$ elements are exchanged by every automorphism that is not inner [[grp.permutations.outer-automorphism-of-s6]].
+
+  *Where it stops*
+
+  The count compares with single $3$-cycles only. Two classes with several $3$-cycles each can be equally large in other degrees: in $S_{25}$ there are as many products of seven disjoint $3$-cycles as of eight.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
+  original: true
+references: []
+compares:
+- grp.permutations.order-three-class-sizes.proof-compare-the-two-counts
+- grp.permutations.order-three-class-sizes.proof-count-the-pairs
+requires:
+- atom: grp.permutations.order-three-class-sizes.proof-compare-the-two-counts
+  capability: read
+  reason: The proof with the quotient.
+- atom: grp.permutations.order-three-class-sizes.proof-count-the-pairs
+  capability: read
+  reason: The proof with pairs.
+- atom: grp.permutations.cycles-of-equal-length
+  capability: read
+  reason: The common theorem for cycles of any length.
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops
+relations:
+- relation: illuminates
+  target: grp.permutations.outer-automorphism-of-s6
+  reason: It exchanges the two classes with 40 elements.
+- relation: illuminates
+  target: grp.permutations.involution-class-sizes
+  reason: The other solution of the same equation.

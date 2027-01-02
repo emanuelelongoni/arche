@@ -15,3 +15,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The question asks how many complements the normal subgroup of order $3$ has in each group of order $12$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: It asks in how many conjugacy classes those complements fall.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_6\times C_2$ in the list is an external direct product, which fixes its multiplication and order.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The list contains the dihedral group $D_6$, whose rotations and reflections must be understood.

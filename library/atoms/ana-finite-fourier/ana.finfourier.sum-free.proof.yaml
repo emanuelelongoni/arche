@@ -18,6 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: The number $3\cdot M!-1$ has a prime divisor congruent to $2$ modulo $3$ and larger than $M$.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: Modulo the prime $p$, multiplication by a nonzero class permutes all nonzero classes, so $ra$ runs through every nonzero class.
+- atom: comb.tally.double-count
+  capability: apply
+  reason: Counting the pairs $(a,r)$ with $ra\in C$ gives the average $\frac{k+1}{3k+1}|A|$ over $r$.
 proves: ana.finfourier.sum-free
 parts:
 - id: idea
@@ -42,6 +52,13 @@ hypotheses:
 - hypothesis: $A$ is finite and not empty.
   used_in:
   - s1
+  - s2
+techniques:
+- atom: tech.average-forces-a-good-one
+  citation: Each $ra$ lies in the middle third of the classes modulo $p$ for more than a third of the multipliers
+    $r$. So some $r$ brings more than a third of the set there, and the middle third contains no sums.
+  distance: 1
+  span:
   - s2
 lean:
   path: lean/Arche/Lessons/FiniteFourier/SumFree.lean

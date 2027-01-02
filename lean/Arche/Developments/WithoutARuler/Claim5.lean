@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 /-!
 Certificate for the claim `m5` of `dev.geo.affine.thales.without-a-ruler`, stated in the section
-"Equal ratios, and no parallels". The two fences are those of `geo.affine.false-thales.witness`.
+"Is there a converse?". The two fences are those of `geo.affine.false-thales.witness`.
 
 `AffineMap.lineMap A B t` is the point `A + t (B - A)`, that is, `(1 - t) A + t B`.
 -/

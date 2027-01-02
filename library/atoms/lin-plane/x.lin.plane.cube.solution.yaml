@@ -1,0 +1,44 @@
+id: x.lin.plane.cube.solution
+kind: solution
+cluster: lin-plane
+status: draft
+title: Calculate with lists of zeros and ones
+gist: The scalar product of two lists of zeros and ones counts the places where both have a one.
+body: |-
+  *The answer*
+
+  (a) $\frac13$. (b) $\frac1{\sqrt3}$, and in general $\frac1{\sqrt n}$. The angle tends to a right angle. (c) Those with exactly $\frac n4$ ones. They exist only if $4$ divides $n$.
+
+  *The argument*
+
+  *Step 1.* The cosine in (a) is $\frac13$. Put the centre of the cube at $0$ and the corners at the points $(\pm1,\pm1,\pm1)$. A diagonal has the direction of a corner. Two different diagonals have directions $p$ and $q$ that differ in the sign of one or of two coordinates, so $p\cdot q$ is $1$ or $-1$, and $|p||q|=3$. The smaller angle has the cosine $\frac13$.
+
+  *Step 2.* The cosine in (b) is $\frac1{\sqrt n}$. The diagonal $(1,\ldots,1)$ has the length $\sqrt n$, the edge $(1,0,\ldots,0)$ has the length $1$, and their scalar product is $1$. Every other edge has the same direction as one of the $n$ edges at $0$, with the same result. For growing $n$ the cosine tends to $0$.
+
+  *Step 3.* Part (c) holds. Let $q$ have $k\ge1$ ones. Then $\cos\theta=\frac k{\sqrt n\sqrt k}=\sqrt{\frac kn}$. This is $\frac12$ exactly for $k=\frac n4$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/tables.yaml
+  original: true
+references: []
+solves: x.lin.plane.cube
+requires:
+- atom: lin.plane.scalar
+  capability: apply
+  reason: Divide the scalar product by the two lengths.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two diagonals
+  output: The cosine in (a) is $\frac13$.
+- id: s2
+  title: A diagonal and an edge
+  output: The cosine in (b) is $\frac1{\sqrt n}$.
+- id: s3
+  title: Sixty degrees
+  output: Part (c) holds.
+  after:
+  - s2

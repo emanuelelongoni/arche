@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The hypothesis is that the group of order less than $24$ is not supersolvable.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The requested conclusion mentions a minimal normal subgroup of order $4$, so that notion must be known.

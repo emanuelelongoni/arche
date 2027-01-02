@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { Recall } from "../../../../components/Ask";
 import { Html } from "../../../../components/Html";
+import { ReadingBar } from "../../../../components/study/ReadingBar";
 import { Header } from "../../../../components/Mark";
 import { Piece } from "../../../../components/Piece";
 import { Answer } from "../../../../components/study/Answer";
@@ -30,7 +31,7 @@ function Part({ b, inquiry }: { b: View; inquiry: string }) {
     case "h2":
       return <h2 id={b.id} dangerouslySetInnerHTML={{ __html: b.html }} />;
     case "piece":
-      return <Piece inquiry={inquiry} name={b.name} />;
+      return <Piece inquiry={inquiry} name={b.name} said={b.said} />;
     case "law":
       return (
         <section className="inq__law">
@@ -98,12 +99,8 @@ export default async function ChapterPage({ params }: Props) {
   const home = `/inquiry/${name}`;
   const next = q.chapters[n];
   return (
-    <div className="inq" style={{ "--you": q.colour } as CSSProperties}>
-      <Header map={`/map?in=${name}`}>
-        <nav className="crumbs" aria-label="Where you are">
-          <Link href={home}>{q.plain}</Link>
-        </nav>
-      </Header>
+    <div className="inq" style={{ "--own": q.colour } as CSSProperties}>
+      <Header immersive />
       <main className="inq__page" key={n}>
         <header className="inq__head">
           <details className="inq__where">
@@ -126,6 +123,7 @@ export default async function ChapterPage({ params }: Props) {
             <Part key={i} b={b} inquiry={name} />
           ))}
         </div>
+        <ReadingBar />
         <nav className="inq__on" aria-label="The way on">
           <Link href={next ? `${home}/${n + 1}` : home} prefetch={false}>
             <span>{next ? "Next chapter" : "Back to"}</span>

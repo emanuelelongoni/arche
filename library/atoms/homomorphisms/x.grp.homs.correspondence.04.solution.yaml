@@ -27,6 +27,31 @@ references:
 - grp.homs.correspondence
 - grp.homs.false-extension-determined-by-ends
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Part (a) is Lagrange's theorem applied to the subgroup $H/N$ of the finite group $G/N$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The witness in (b) uses $V_4$, whose non-identity elements have order $2$ and which is not cyclic.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The subgroup $N=\lbrace e,a\rbrace$ of the abelian group $V_4$ is normal.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The quotient of order $2$ in (b) and the subgroup of order $3$ in (d) are cyclic.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Part (c) is part 5 of the correspondence theorem with $K=G$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The witness in (d) uses $S_3$ and the products $(1\,2)(1\,3) = (1\,3\,2)\ne (1\,2\,3) = (1\,3)(1\,2)$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The index-two criterion gives that $A_3$ is normal in $S_3$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Both the cyclic subgroup $N$ of order $3$ and the quotient of order $2$ are abelian because cyclic groups are abelian.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for (b) and (d): the witnesses are the smallest non-cyclic

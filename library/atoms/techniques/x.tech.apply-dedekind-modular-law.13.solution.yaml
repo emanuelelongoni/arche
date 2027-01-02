@@ -34,9 +34,33 @@ references:
 - tech.apply-dedekind-modular-law
 - tech.choose-an-extremal-object
 - tech.supplement-a-maximal-subgroup
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: apply
+  reason: Since $\Phi(G)$ is the intersection of the maximal subgroups, $A\cap H\not\le\Phi(G)$ supplies a maximal subgroup $M$ omitting $A\cap H$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The subgroup $M$ is maximal, so $(A\cap H)M$ strictly containing $M$ forces $G=(A\cap H)M$.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: For $a\in A$ and $y\in A\cap H$, the commutativity of $A$ gives $a y a^{-1}=y$, which normalises $A\cap H$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The verification that $A\cap H$ is normal in $G$ uses the conjugation condition from the definition of normality.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Because $A\cap H$ is normal, the product $(A\cap H)M$ is a subgroup, allowing its strict containment of $M$ to be used.
+- atom: grp.cosets.dedekind-intermediate
+  capability: apply
+  reason: With $G=(A\cap H)M$ and $A\cap H\le H$, the intermediate-subgroup form of the modular law gives $H=(A\cap H)(M\cap H)$.
+- atom: grp.products.complement
+  capability: apply
+  reason: The minimal subgroup $H$ is then shown to satisfy $A\cap H=\lbrace e\rbrace$, which is exactly the complement condition for $A$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In $C_4$ the only subgroup of order $2$ is $A$, which shows that no complement can meet $A$ trivially.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]], [[tech.supplement-a-maximal-subgroup]], then [[tech.apply-dedekind-modular-law]].'
   related_uses:
-  - '[[grp.nilpotent.abelian-normal-complemented]], which is this statement; Problem 3 of this lesson,
-    with the same three moves; [[grp.solvable.maximal-subgroup-complements-minimal-normal]].'
+  - '[[grp.nilpotent.abelian-normal-complemented]], which is this statement; [[grp.solvable.maximal-subgroup-complements-minimal-normal]].'

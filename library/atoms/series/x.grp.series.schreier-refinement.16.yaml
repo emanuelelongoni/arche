@@ -3,7 +3,7 @@ kind: problem
 cluster: series
 status: draft
 body: |-
-  The construction of Proof B of the theorem on normal series can be run in the lattice of all subgroups of a group, with $P \vee Q = \langle P, Q \rangle$ in place of the product. Run it in $A_4$ on the chains
+  The construction of the modular-lattice proof of the theorem on normal series can be run in the lattice of all subgroups of a group, with $P \vee Q = \langle P, Q \rangle$ in place of the product. Run it in $A_4$ on the chains
 
   $$a:\ A_4 > C_3 > 1 \qquad\text{and}\qquad b:\ A_4 > V_4 > C_2 > 1,$$
 
@@ -21,3 +21,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The construction takes place in the lattice of all subgroups with $P \vee Q = \langle P,Q\rangle$.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The question asks for a failed instance of the modular law and why the lattice of normal subgroups cannot exhibit it.
+- atom: grp.series.refinement-of-normal-series.proof-modular-lattice-perspectivity
+  capability: read
+  reason: The exercise runs the cell calculation of the modular-lattice proof on the two chains of $A_4$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The chain $b$ uses $V_4$ as a subgroup of $A_4$, and that entry identifies its elements.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The subgroups $C_3$ and $C_2$ are specified by the cycles $(1 2 3)$ and $(1 2)(3 4)$.

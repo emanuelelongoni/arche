@@ -45,17 +45,17 @@ source:
 solves: x.grp.foundations.mixed-sheet.24
 techniques:
 - atom: tech.ask-for-the-converse
-  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.realise-inside-a-concrete-group]], for
-    the groups of maps $x \mapsto mx + c$; [[tech.count-elements-by-order]] in Case 1; [[tech.ask-for-the-converse]].'
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.realise-inside-a-concrete-group]], for the groups
+    of maps $x \mapsto mx + c$; [[tech.count-elements-by-order]] in Case 1; [[tech.ask-for-the-converse]].'
 - atom: tech.count-elements-by-order
-  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.realise-inside-a-concrete-group]], for
-    the groups of maps $x \mapsto mx + c$; [[tech.count-elements-by-order]] in Case 1; [[tech.ask-for-the-converse]].'
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.realise-inside-a-concrete-group]], for the groups
+    of maps $x \mapsto mx + c$; [[tech.count-elements-by-order]] in Case 1; [[tech.ask-for-the-converse]].'
 - atom: tech.realise-inside-a-concrete-group
-  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.realise-inside-a-concrete-group]], for
-    the groups of maps $x \mapsto mx + c$; [[tech.count-elements-by-order]] in Case 1; [[tech.ask-for-the-converse]].'
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.realise-inside-a-concrete-group]], for the groups
+    of maps $x \mapsto mx + c$; [[tech.count-elements-by-order]] in Case 1; [[tech.ask-for-the-converse]].'
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.realise-inside-a-concrete-group]], for
-    the groups of maps $x \mapsto mx + c$; [[tech.count-elements-by-order]] in Case 1; [[tech.ask-for-the-converse]].'
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.realise-inside-a-concrete-group]], for the groups
+    of maps $x \mapsto mx + c$; [[tech.count-elements-by-order]] in Case 1; [[tech.ask-for-the-converse]].'
 references:
 - grp.classification.cyclic-orders
 - grp.foundations.commuting-coprime-orders
@@ -74,10 +74,57 @@ references:
 - tech.tabulate-and-guess
 - x.grp.foundations.coprime-orders.16
 - x.grp.foundations.cyclic-groups.19
+requires:
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The proof uses that the order of an element divides the order of a finite group to settle prime orders and to find the order of an element outside $H$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It uses that an element of order $p$ generates a subgroup of $p$ elements, so in a group of order $p$ it generates the whole group.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The table and the proof use the residue groups $(\mathbb{Z}/8)^\times$ and $(\mathbb{Z}/24)^\times$ and the unit group modulo $5$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Case 1 works with the additive residue groups $\mathbb{Z}/p$ and $\mathbb{Z}/(n/p)$, and the cyclic additive groups arise from residues modulo a positive integer.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: In part (c) the formula $\varphi(n)=\prod q_i^{k_i-1}(q_i-1)$ lets a prime divisor $p$ of $\varphi(n)$ divide some $q_i^{k_i-1}$ or some $q_i-1$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Part (c) uses that a prime dividing a product of prime powers and differences $q_i-1$ divides one factor, and that $p\mid q_i^{k_i-1}$ forces $p=q_i$.
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: Case 1 counts the solutions of $px=0$ using $\gcd(p,n/p)=p$ and $\gcd(p,n)=p$, giving $p^2$ elements against $p$ in a cyclic group.
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: In Case 2 the group $(\mathbb{Z}/q)^\times$ is cyclic of order $q-1$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Case 2 takes the subgroup $M$ of order $p$ inside the cyclic group $(\mathbb{Z}/q)^\times$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Case 2 produces a non-abelian group of order $n$, which is therefore not cyclic.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: For $n=15$, commuting elements of orders $3$ and $5$ have a product of order $15$, so $G$ is cyclic.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The counting proof uses the product rule for the $15^4$ tuples, the partition into rotation classes, and the counting of the subgroup products.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The unique subgroup $H$ of order $5$ is carried to another subgroup of order $5$ by conjugation, so it is preserved by conjugation.
 annotations:
   technique_note:
-  - '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.realise-inside-a-concrete-group]], for the groups
-    of maps $x \mapsto mx + c$; [[tech.count-elements-by-order]] in Case 1; [[tech.ask-for-the-converse]].'
+  - '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.realise-inside-a-concrete-group]], for the groups of maps
+    $x \mapsto mx + c$; [[tech.count-elements-by-order]] in Case 1; [[tech.ask-for-the-converse]].'
   related_uses:
-  - '[[grp.sylow.order-pq-structure]]; [[grp.zoo.dn]], the maps $x \mapsto \pm x + c$ as symmetries of
-    a polygon; [[x.grp.foundations.cyclic-groups.19]], the same kind of question for the unit groups.'
+  - '[[grp.sylow.order-pq-structure]]; [[grp.zoo.dn]], the maps $x \mapsto \pm x + c$ as symmetries of a polygon;
+    [[x.grp.foundations.cyclic-groups.19]], the same kind of question for the unit groups.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B24.lean
+  declaration: Arche.Lessons.Sol.L1.B24.mixed_sheet_24
+  scope: Every group of order 1, 2, 3, 5, 7, 11, 13 or 15 is cyclic, each other n up to 15 has a non-cyclic group,
+    the gcd condition matches the list up to 15, and every n with gcd(n, phi n) > 1 has a non-cyclic group. The
+    witnesses come from the general construction of (c), not the table of (a); the cited converse and the closing
+    remark on abelian groups of order pq and groups of order 21 are left out.

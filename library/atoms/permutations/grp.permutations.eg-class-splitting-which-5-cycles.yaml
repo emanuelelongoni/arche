@@ -20,3 +20,19 @@ source:
 references:
 - grp.permutations.conjugation-relabels
 - grp.permutations.conjugators-of-one-parity
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The equality $\sigma x \sigma^{-1}=(1\,a\,b\,c\,d)$ is obtained by relabelling the entries of the $5$-cycle $x$ with $\sigma$.
+- atom: grp.permutations.conjugators-of-one-parity
+  capability: apply
+  reason: The theorem decides that $(1\,a\,b\,c\,d)$ lies in the $A_5$-class of $x$ exactly when $\sigma$ is even.
+- atom: grp.permutations.centraliser-of-n-cycle
+  capability: apply
+  reason: The theorem gives $C_{S_5}(x)=\langle x\rangle$, and since the $5$-cycle $x$ is even, this centraliser is contained in $A_5$.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The split into $12+12$ by the parity of the rearrangement of $2,3,4,5$ uses what it means for $\sigma$ to be even.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The assertion that twelve rearrangements of $2,3,4,5$ are even uses the count of even permutations of four points.

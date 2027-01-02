@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B that the units modulo $2^e$ are not cyclic for $e \ge 3$: square repeatedly.**
+  **Proof that the units modulo $2^e$ are not cyclic for $e \ge 3$: square repeatedly.**
 
   *Idea.* Squaring an odd number makes it $1$ modulo $8$, and each further squaring raises by at least one the exponent of the power of $2$ dividing the number minus $1$. So $e - 2$ squarings, that is the power $u^{2^{e-2}}$, reach $1$ modulo $2^e$, and no unit can have order $2^{e-1}$.
 
@@ -40,3 +40,8 @@ requires:
 - atom: grp.cosets.euler-phi
   capability: apply
   reason: Compare the exponent bound with the size of the unit group to rule out a generator.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/UnitsModuloPowersOfTwo.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.UnitsModuloPowersOfTwo.exponent_bound
+  scope: 'For every e ≥ 3: every unit modulo 2^e has 2^(e-2)-th power equal to 1, the unit group has order 2^(e-1),
+    and it is not cyclic. The Lean carries out the induction on repeated squaring over the integers as in the prose.'

@@ -1,0 +1,53 @@
+id: x.phys.observers.stacked.solution
+kind: solution
+cluster: phys-observers
+status: draft
+title: Up to nine times the height
+gist: Seen from the big ball the small one arrives with twice the speed.
+body: |-
+  *Answer*
+
+  (a) The small ball has the upward velocity $\frac{3M-m}{M+m}v$, and the big one $\frac{M-3m}{M+m}v$. (b) To the height $\left(\frac{3M-m}{M+m}\right)^2h$, which is less than $9h$ and comes as near to $9h$ as one likes. The number is $9$. (c) For $M=3m$.
+
+  *The argument*
+
+  *Step 1.* Count upward velocities as positive. Before the second collision the big ball has the velocity $v$ and the small one $-v$. The common velocity is $c=\frac{M-m}{M+m}v$. By [[phys.observers.elastic]] the velocities afterwards are $2c+v=\frac{3M-m}{M+m}v$ for the small ball and $2c-v=\frac{M-3m}{M+m}v$ for the big one. The other solution of the two equations would leave the velocities as they were, and then the balls would have to pass through each other.
+
+  *Step 2.* A ball that falls from the height $h$ arrives with the speed $v$, and with the upward speed $v$ it would rise to $h$ again. So the small ball rises to $\left(\frac{3M-m}{M+m}\right)^2h$. Since $\frac{3M-m}{M+m}=3-\frac{4m}{M+m}$ lies between $1$ and $3$, and is less than $3$, the height is less than $9h$. If $\frac mM$ tends to $0$, the number tends to $3$, so no number smaller than $9$ would do.
+
+  *Step 3.* The big ball stops exactly if $M=3m$. Then the small one leaves with the speed $2v$ and rises to $4h$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+solves: x.phys.observers.stacked
+requires:
+- atom: phys.observers.elastic
+  capability: apply
+  reason: Both velocities are reflected in the common one.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The velocities afterwards are $\frac{3M-m}{M+m}v$ and $\frac{M-3m}{M+m}v$.
+  title: Reflect
+- id: s2
+  output: The height is less than nine times the first one, and comes as near to it as one likes.
+  title: The height
+  after:
+  - s1
+- id: s3
+  output: For $M=3m$ the big ball stops.
+  title: Everything in the small ball
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Physics/Collisions.lean
+  declaration: Arche.Lessons.Physics.Collisions.stacked
+  scope: All three answers, from the certified elastic collision, and in the theorem stacked_best that 9 cannot be replaced
+    by a smaller number; the unchanged velocities are excluded by the condition that the upper ball is not slower upwards
+    than the lower one. That the big ball has the velocity v and the small one -v before they meet, and that a ball with
+    the speed w rises to k w² with k > 0, are the assumptions of the problem.

@@ -1,0 +1,54 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: four-elements
+  title: All rings with four elements
+  question: |-
+    Every ring here has an element $1$ with $1 \cdot r = r \cdot 1 = r$.
+
+    1. Find all rings with two and with three elements, up to a renaming of the elements that respects sums and products. Why is the answer so short?
+    2. Find four different rings with four elements. For each write down the characteristic, the number of units, and the number of solutions of $x^2 = x$, of $x^2 = 1$ and of $x^2 = 0$. Which of these numbers are enough to tell the four apart?
+    3. Prove that there is no fifth. *A way to begin:* what can the characteristic be? If it is $2$, there is an element $x$ outside $\{0, 1\}$. What can $x^2$ be?
+    4. For which numbers of elements besides primes can you still give the whole list? Try $6$ and $9$, and then say what is new with $8$.
+  good:
+    - "Two rings are called different only after a property has been named that one has and the other has not."
+    - "The proof that the list is complete treats every case, also those that lead to a ring already found."
+    - "For eight elements it says what is proved and what is only a list of examples."
+  note: |-
+    There are eleven rings with eight elements, and exactly one of them is not commutative. We quote this from published tables and do not prove it.
+  why: |-
+    *Make a complete list in a small case.* A complete list tests every idea that one has about all rings, and it shows which numbers attached to a ring say much and which say little.
+- id: three-equations
+  title: Three equations on every clock
+  question: |-
+    Count on the clock with $m$ hours the solutions of
+
+    - $x^2 = x$,
+    - $x^2 = 1$,
+    - $x^2 = 0$.
+
+    1. Make a table for $m$ from $2$ to $30$, by hand or with a program.
+    2. For each of the three equations guess a formula that uses the prime factors of $m$. Which of the three needs a special word about the prime $2$?
+    3. Prove as much of your formulas as you can. It helps to ask first what happens when $m$ is a power of one prime, and then how two clocks without a common factor work together.
+    4. Which numbers of solutions never occur, for each of the three equations?
+  good:
+    - "The guess is written down before the proof, and tested on a number that was not used to find it."
+    - "The case of a power of $2$ is calculated separately where it has to be."
+    - "The last part follows from the formulas and is not read off from the table."
+  why: |-
+    *Calculate, guess, prove.* The three equations look alike, and each of them listens to something else in the number $m$.
+- id: every-element-obeys
+  title: If every element obeys an equation
+  question: |-
+    On the clock with two hours every hour satisfies $x^2 = x$, and on the clocks with three and with six hours $x^3 = x$. Now suppose only that such an equation holds for all elements of some ring, which may have infinitely many elements and in which we do not assume $xy = yx$.
+
+    1. Let $x^2 = x$ for all $x$. Put $x + y$ in the place of $x$, and see what this says. Show that $x + x = 0$ and that $xy = yx$ for all $x$ and $y$.
+    2. How many elements can such a ring have, if it is finite? Find one with infinitely many elements.
+    3. Let $x^3 = x$ for all $x$. Which characteristics are possible? Does the ring commute? Write down what you try, also if it does not succeed.
+    4. For which exponents $n \ge 2$ does $x^n = x$ hold on the clock with $m$ hours, if $m = 5$, $m = 10$, $m = 4$? What makes the difference?
+  good:
+    - "In the first part no step uses $xy = yx$ before it is proved."
+    - "The examples in the second part are checked to be rings of the kind that is asked for."
+    - "The third part says clearly which steps are proved and where it stopped."
+  note: |-
+    If for some $n \ge 2$ every element satisfies $x^n = x$, the ring commutes. This is a theorem of Jacobson, published in 1945, that we quote and do not prove. For $n = 3$ there is a proof with nothing but calculation, and it is not easy to find.
+  why: |-
+    *Put something else in the place of the letter.* An equation that holds for all elements holds for sums and products too. That it forces $xy = yx$ is a surprise.

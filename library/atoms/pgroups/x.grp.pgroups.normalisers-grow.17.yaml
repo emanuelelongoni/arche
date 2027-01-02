@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The hypothesis says that every maximal subgroup of $G$ is normal.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis and parts (a) and (b) speak of normal subgroups.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part (a) asks to prove that every Sylow subgroup of $G$ is normal.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (b) asks that every subgroup not equal to $G$ be strictly smaller than its normaliser.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Part (c) asks for an example showing that $G$ need not be a $p$-group.

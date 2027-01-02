@@ -1,0 +1,29 @@
+id: x.fld.power.normal-eight
+kind: problem
+cluster: fld-power
+status: draft
+title: Which elements give a basis of their squares?
+gist: For eight and for sixteen elements all elements are found whose repeated squares form a basis.
+body: |-
+  (a) Let $K$ be a field with $8$ elements. For which $b\in K$ is $b,b^2,b^4$ a basis over $\mathbb F_2$? How many such $b$ are there?
+
+  (b) Let $K$ be a field with $16$ elements. Show that $b,b^2,b^4,b^8$ is a basis over $\mathbb F_2$ if and only if $b+b^2+b^4+b^8=1$. How many such $b$ are there?
+
+  Hint. Factor $X^3-1$ and $X^4-1$ over $\mathbb F_2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.power.normal-basis
+  capability: read
+  reason: A basis of repeated powers.
+- atom: lin.annihilate.vector
+  capability: apply
+  reason: The minimal polynomial of one vector.
+exercises:
+- atom: fld.power.normal-basis
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

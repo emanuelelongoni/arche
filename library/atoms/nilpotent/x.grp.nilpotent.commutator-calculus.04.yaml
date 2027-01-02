@@ -21,3 +21,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: It defines $\gamma_2(G)$ and $\gamma_4(G)$ occurring in parts (a) and (d).
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: It defines the upper central term $Z_2(G)$ occurring in part (b).
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The derived subgroups $G'$ and $\gamma_2(G)'$ in parts (a), (b) and (d) are defined there.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: Part (c) asks whether $[H, K]$ is normal, and that commutator subgroup is defined there.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (c) asks for a normal subgroup, so the meaning of normality is required.

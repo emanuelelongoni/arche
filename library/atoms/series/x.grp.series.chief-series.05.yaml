@@ -18,3 +18,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The opening speaks of a chief factor $H/K$ of prime order $p$.
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: read
+  reason: It defines $C = C_G(H/K)$ and asks for properties of $G/C$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expression $G/C$ denotes the quotient by the centraliser.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) asks to show that $G/C$ is cyclic and that its order divides $p - 1$.

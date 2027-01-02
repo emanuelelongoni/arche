@@ -41,6 +41,34 @@ references:
 - tech.classify-actions-up-to-equivalence
 - tech.count-orbits-by-averaging
 - x.grp.free.nielsen-schreier.19
+requires:
+- atom: grp.free.counting-finite-index-subgroups.proof-count-transitive-actions
+  capability: apply
+  reason: The proof takes the description of a subgroup of index $3$ as $L(\Delta(\pi),1)$ for a connected tuple of permutations of three points.
+- atom: grp.free.walks-in-folded-graphs
+  capability: apply
+  reason: Statement 4 identifies the conjugates of $H=L(\Delta(\pi),1)$ with the subgroups $L(\Delta(\pi),v)$ at the three vertices.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The number of conjugacy classes is counted as the average number of fixed connected tuples under $S_3$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: 'The fixed-point count uses the classes of $S_3$: only $e$ and a transposition commute with a transposition, and only the three powers commute with a $3$-cycle.'
+- atom: grp.free.normal-subgroups-by-quotient
+  capability: apply
+  reason: A normal subgroup of index $3$ is the kernel of a surjection onto $C_3$, and two surjections have the same kernel exactly when they differ by an automorphism of $C_3$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives the two automorphisms of $C_3$ by which the $3^n-1$ surjections are divided.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: The count of $3^n-1$ surjections starts from the choices of images of the $n$ generators in $C_3$.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The check computes the size of the class as the index of its normaliser under conjugation.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Since the normaliser contains $H$ and $[F_n:H]=3$, the class size divides $3$.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]]; [[tech.classify-actions-up-to-equivalence]]: subgroups up to

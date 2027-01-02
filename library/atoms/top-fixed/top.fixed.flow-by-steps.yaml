@@ -1,0 +1,30 @@
+id: top.fixed.flow-by-steps
+kind: statement
+cluster: top-fixed
+status: draft
+title: Look at the flow once a second
+gist: A resting point of a flow is stable, or attracting, exactly if it is so for the map that shows the flow after
+  a fixed positive time.
+body: |-
+  Let $\varphi$ be a flow on a metric space $X$, let $p$ be a point with $\varphi_t(p)=p$ for all $t$, and let $a>0$. The point $p$ is called *stable* for the flow if for every $\varepsilon>0$ there is $\delta>0$ such that $d(x,p)<\delta$ implies $d(\varphi_t(x),p)<\varepsilon$ for all $t\ge0$. It is called *attracting* for the flow if there is $\delta>0$ such that $d(x,p)<\delta$ implies $\varphi_t(x)\to p$ for $t\to\infty$.
+
+  (a) $p$ is stable for the flow if and only if it is stable for the map $\varphi_a$.
+
+  (b) $p$ is attracting for the flow if and only if it is attracting for the map $\varphi_a$.
+
+  (c) Let $X=\mathbb R^n$ and $\varphi_t(x)=\exp(tA)x$ with a real $n\times n$ matrix $A$. The eigenvalues of $\varphi_a$ are the numbers $e^{a\mu}$, where $\mu$ runs through the eigenvalues of $A$, and $|e^{a\mu}|<1$ if and only if $\operatorname{Re}\mu<0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.flow
+  capability: read
+  reason: Know flows and the step that belongs to a fixed time.
+- atom: top.fixed.words
+  capability: read
+  reason: Know stable and attracting fixed points of a map.
+relations:
+- relation: illuminates
+  target: ana.ode.stability
+  reason: It explains why negative real parts take the place of absolute values less than one.

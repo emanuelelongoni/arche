@@ -1,0 +1,27 @@
+id: top.orbits.two-means
+kind: statement
+cluster: top-orbits
+status: draft
+title: Two means that meet
+gist: Replacing two positive numbers by their arithmetic and their harmonic mean, again and again, leads to the
+  square root of their product.
+body: |-
+  Let $a_0,b_0>0$ be real numbers, and let
+  $$a_{n+1}=\frac{a_n+b_n}2,\qquad b_{n+1}=\frac{2a_nb_n}{a_n+b_n}\qquad(n\ge0).$$
+
+  (a) $a_nb_n=a_0b_0$ for all $n$, and both sequences converge to $\sqrt{a_0b_0}$.
+
+  (b) For all $n\ge0$ the number $\sqrt{a_0b_0}$ lies between $a_n$ and $b_n$, possibly equal to both, and
+  $$0\le a_{n+1}-b_{n+1}=\frac{(a_n-b_n)^2}{2(a_n+b_n)}\le\frac{(a_n-b_n)^2}{4\sqrt{a_0b_0}}.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.watched-quantity
+  capability: read
+  reason: Know what a quantity that never grows says about an orbit.
+relations:
+- relation: illuminates
+  target: ana.deriv.newton
+  reason: The first of the two numbers then follows Newton's method for a square root.

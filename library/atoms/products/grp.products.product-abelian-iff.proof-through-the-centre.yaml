@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof B: through the centre, and through subgroups.**
+  **Proof: through the centre, and through subgroups.**
 
   *Idea.* A group is abelian exactly when it equals its centre, and the centre of the product is the product of the centres. A subgroup of a cyclic group is cyclic, and each factor is a subgroup of the product up to isomorphism.
 
@@ -50,3 +50,10 @@ requires:
 - atom: grp.products.order-in-product
   capability: apply
   reason: Rule out a generator of order four in the product of two cyclic groups of order two.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect5/AbelianAndCyclic.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect5.AbelianAndCyclic.abelian_cyclic_through_centre
+  scope: 'The same full statement by the second route: a group is abelian exactly when it equals its centre, the
+    centre of a product is the product of the centres (from Mathlib), and a product of subgroups is everything exactly
+    when both are. Cyclicity passes to the subgroups G x 1 and 1 x H, which are isomorphic to the factors. The example
+    C_2 x C_2 uses the same lemma on orders as the first proof, as the text does.'

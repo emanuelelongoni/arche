@@ -1,0 +1,82 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: $g$ keeps all distances
+- id: B
+  says: $g$ carries corners of the polygon to corners
+- id: C
+  says: $n \ge 3$
+lines:
+- says: $g$ carries the corner $0$ to some corner $c$. There are $n$ possibilities.
+  uses:
+  - B
+- says: The corner $1$ is as near to $0$ as any other corner. So $g$ carries it to one of the two corners next to $c$.
+  uses:
+  - 1
+  - A
+  - B
+  - C
+- says: $g$ leaves the centre alone, since it is the only point that is equally far from all corners.
+  uses:
+  - A
+  - B
+  - C
+- says: A motion is known from the images of three points that do not lie on a line. The centre and the corners $0$ and $1$ are such points.
+  uses:
+  - A
+  - C
+- says: So there are at most $2n$ motions $g$.
+  uses:
+  - 1
+  - 2
+  - 3
+  - 4
+- says: The turns by $0, 1, \dots, n-1$ steps carry the polygon to itself. They carry the corner $x$ to $x + b$.
+  uses: []
+- says: The reflection in the line through the centre and the corner $0$ carries the polygon to itself. It carries $x$ to $-x$.
+  uses: []
+- says: So for every $b$ there is a motion that carries $x$ to $x + b$, and one that carries $x$ to $-x + b$.
+  uses:
+  - 6
+  - 7
+- says: These $2n$ motions are different, because $1$ and $-1$ are different modulo $n$.
+  uses:
+  - 8
+  - C
+- says: So there are exactly $2n$.
+  uses:
+  - 5
+  - 9
+without:
+  A:
+    instead: $g$ is any permutation of the corners
+    stands:
+    - 1
+    - 6
+    - 7
+    - 8
+    - 9
+    why: 'Line 2 falls: neighbours need not go to neighbours. Line 3 and line 4 speak of points that $g$ does not even move.'
+    still: The $2n$ motions are still there. But there may be other permutations.
+    example: For the square there are $24$ permutations of the corners, and only $8$ of them come from motions.
+  B:
+    instead: $g$ is any motion of the plane
+    stands:
+    - 4
+    - 6
+    - 7
+    - 8
+    - 9
+    why: The first line falls. The corner $0$ can go to any point of the plane.
+    still: Line 4 speaks of all motions, and the lines from 6 on speak only of motions that we know.
+    example: Every shift of the plane keeps all distances, and there are infinitely many.
+  C:
+    instead: $n = 2$, two points opposite to one another
+    stands:
+    - 1
+    - 6
+    - 7
+    - 8
+    why: 'Line 2 falls: next to $c$ there is only one corner. Line 3 falls: every point halfway between them is equally far from both. Line 4 falls: the three points lie on a line. And line 9 falls, since $1 = -1$ modulo $2$.'
+    still: The lines that produce motions stand, but some of these motions do the same with the two points.
+    example: 'Two points are carried to themselves by four motions: $e$, the half turn and two reflections. The two points are permuted in only two ways.'

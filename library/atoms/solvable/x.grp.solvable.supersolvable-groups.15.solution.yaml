@@ -31,6 +31,43 @@ references:
 - grp.solvable.supersolvable-closure
 - tech.map-into-a-product-by-components
 - tech.take-a-minimal-counterexample
+requires:
+- atom: x.grp.solvable.supersolvable-groups.14.solution
+  capability: apply
+  reason: The assertion that $G$ is solvable for this least counterexample is the result of Exercise 14.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The maximal subgroups of $G/N$ are exactly the subgroups $M/N$ with $M$ maximal in $G$ and $N\le M$, and their index is $[G:M]$.
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The discussion of whether $G$, $G/N$ and the trivial group are supersolvable uses the definition given there.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The intersection $N_1\cap N_2$ is trivial because $N_1$ and $N_2$ are distinct minimal normal subgroups under this definition.
+- atom: grp.series.minimal-normal-subgroup-exists
+  capability: apply
+  reason: Since $G\ne1$ is finite, the existence lemma guarantees that $G$ has a minimal normal subgroup.
+- atom: grp.cosets.normal-intersections-and-joins
+  capability: apply
+  reason: The subgroup $N_1\cap N_2$ is normal because an intersection of normal subgroups is normal.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: Because $G$ is solvable, each minimal normal subgroup is an elementary abelian $p$-group of order $p^d$.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: This gives the homomorphism $g\mapsto(gN_1,gN_2)$ into the product $G/N_1\times G/N_2$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The map $g\mapsto(gN_1,gN_2)$ has kernel $N_1\cap N_2=1$, so this kernel test makes $G$ a subgroup of $G/N_1\times G/N_2$.
+- atom: grp.solvable.supersolvable-closure
+  capability: apply
+  reason: Products, subgroups, quotients and cyclic extensions of supersolvable groups are supersolvable by the relevant parts of this closure theorem.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: If $d=1$, then $N$ has prime order $p$ and is therefore cyclic by this corollary.
+- atom: grp.solvable.maximal-subgroup-complements-minimal-normal
+  capability: apply
+  reason: For a maximal subgroup $M$ with $N\not\le M$, this theorem gives $[G:M]=|N|=p^d$.
 annotations:
   technique_note:
   - '[[tech.take-a-minimal-counterexample]], [[tech.map-into-a-product-by-components]].'

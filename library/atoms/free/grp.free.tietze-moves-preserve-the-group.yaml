@@ -19,8 +19,18 @@ source:
   first: 158
   last: 170
 references: []
+requires:
+- atom: grp.free.tietze-transformations
+  capability: read
+  reason: The theorem treats the four moves (T1) to (T4) one by one, with their generators and relators.
+- atom: grp.free.presentation
+  capability: read
+  reason: Both sides are presented groups $\langle X \mid R \rangle$, and part 1 compares the normal closures $\langle\!\langle R \rangle\!\rangle$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim is that there is exactly one isomorphism $\tau$ fixing the common generators.
 relations:
 - relation: uses
   target: grp.free.von-dyck
-  reason: Proof A builds the isomorphism for a new generator and its inverse by von Dyck's theorem, checking
+  reason: The normal-closure proof builds the isomorphism for a new generator and its inverse by von Dyck's theorem, checking
     relators in each direction.

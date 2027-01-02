@@ -12,3 +12,10 @@ source:
   last: 322
 refutes: grp.actions.false-monoid-acts-by-permutations
 references: []
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The witness verifies that the identity map and the constant map $c$ form a monoid under composition, so the notion of a monoid is used.
+- atom: cat.graphs.monoid-action
+  capability: read
+  reason: The evaluation $m \cdot x = m(x)$ is checked against the action laws (A1) and (A2), so the definition of a set with an action of a monoid is required.

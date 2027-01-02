@@ -1,0 +1,27 @@
+id: top.turns.zero-inside
+kind: statement
+cluster: top-turns
+status: draft
+title: If a map turns on the rim, it has a zero inside
+gist: A continuous map from a disc to the plane that runs around zero on the rim has a zero, and a small disturbance
+  does not change the number of turns.
+body: |-
+  Let $D=\{z\in\mathbb C:|z|\le1\}$. For a continuous map $f:S^1\to\mathbb C\setminus\{0\}$ let $W(f)$ be the degree of $\frac f{|f|}:S^1\to S^1$. It is the number of turns of $f$ around $0$.
+
+  (a) Let $f,g:S^1\to\mathbb C$ be continuous with $|g(z)|<|f(z)|$ for all $z\in S^1$. Then $W(f+g)=W(f)$.
+
+  (b) Let $F:D\to\mathbb C$ be continuous without a zero on $S^1$, and let $W(F|_{S^1})\ne0$. Then $F$ has a zero in the open disc.
+
+  (c) Let $n\ge1$, let $c\ne0$ be a complex number, and let $g:\mathbb C\to\mathbb C$ be continuous with $\frac{g(z)}{|z|^n}\to0$ for $|z|\to\infty$. Then there is $z\in\mathbb C$ with $cz^n+g(z)=0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.loops.degree-homotopy
+  capability: read
+  reason: What the degree decides.
+relations:
+- relation: generalises
+  target: ana.complex.fundamental-algebra
+  reason: In part (c) the disturbance need not be a polynomial.

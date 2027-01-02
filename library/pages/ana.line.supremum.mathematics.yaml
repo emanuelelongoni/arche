@@ -1,0 +1,94 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: ceiling
+  place: How low may the ceiling be? and the table
+  claim: 'For real numbers: the set of all x < 2 has no largest element and the least upper bound 2; the set of all x ≤
+    2 has the largest element 2 and the least upper bound 2. The areas (n/2)·sin(2π/n), n = 3, 4, 5, …, of the regular n-gons
+    with corners on a circle of radius 1 have no largest element and the least upper bound π. The set of all x > 0 with
+    x² < 2 has no largest element and the least upper bound √2, and so has the set of all fractions x > 0 with x² < 2; this
+    set of fractions has no least upper bound among the fractions. The set {1, 2, 3, …} has no upper bound. Every real number
+    is an upper bound of the empty set, and there is no least one.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/LeastUpperBounds.lean
+    declaration: Arche.Drills.Claims.LeastUpperBounds.ceiling
+    scope: The whole claim, line by line. The areas of the regular n-gons are given by the formula (n/2)·sin(2π/n) for whole
+      n ≥ 3; the formula itself is not derived. The fractions are treated as a set of real numbers and, for the last statement
+      about them, in the ordered set of the fractions.
+- id: move
+  place: The move it allows
+  claim: 'Let s be a least upper bound of S in an ordered set. Then for every b: s ≤ b exactly if x ≤ b for all x in S.
+    Conversely, if s is an element such that for every b: s ≤ b exactly if x ≤ b for all x in S, then s is the least upper
+    bound of S. For real numbers, if b < s, some x in S has x > b.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/LeastUpperBounds.lean
+    declaration: Arche.Drills.Claims.LeastUpperBounds.move
+    scope: The whole claim. The first two parts hold in every partially ordered set, and it is also proved that s is then
+      the only least upper bound. The last part is for sets of real numbers.
+- id: sum
+  place: Boxes on the roof
+  claim: Let S and T be non-empty sets of real numbers with upper bounds. For every b, x + y ≤ b holds for all x in S and
+    y in T exactly if sup S + sup T ≤ b. So sup S + sup T is the least upper bound of all x + y. If T is empty, every b
+    satisfies the condition. For S = all x with 0 < x < 2 and T = all y with 0 < y < 1/2 the least upper bound of the sums
+    is 5/2.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/LeastUpperBounds.lean
+    declaration: Arche.Drills.Claims.LeastUpperBounds.sum
+    scope: The whole claim. The statement for empty T holds for every set S of real numbers.
+- id: between
+  place: One demand, three ways
+  claim: 'For a partially ordered set K are equivalent: (a) every non-empty subset with an upper bound has a least upper
+    bound; (b) for non-empty subsets A, B with a ≤ b for all a in A, b in B there is c with a ≤ c ≤ b for all a in A, b
+    in B; (c) every non-empty subset with a lower bound has a greatest lower bound.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/LeastUpperBounds.lean
+    declaration: Arche.Drills.Claims.LeastUpperBounds.between
+    scope: The whole claim, for every partially ordered set K, the empty one included. The three conditions are written
+      out in the words of the page.
+- id: rivals
+  place: the second table
+  claim: 'For a set S of real numbers: a largest element is the least upper bound. If S has no largest element, then the
+    numbers greater than all elements of S are exactly the upper bounds of S. For S = {2} there is no smallest number that
+    is greater than all elements of S. If S is not empty, s is the least upper bound exactly if s is an upper bound and
+    for every ε > 0 some x in S has x > s − ε.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/LeastUpperBounds.lean
+    declaration: Arche.Drills.Claims.LeastUpperBounds.rivals
+    scope: The whole claim. The first two parts hold for every set of real numbers, the empty one included.
+- id: neighbours
+  place: Its neighbours
+  claim: If S is a set of real numbers and −S the set of all −x with x in S, then s is the least upper bound of −S exactly
+    if −s is the greatest lower bound of S. A finite non-empty set of real numbers has a largest element, and it is its
+    least upper bound. A positive whole number is a multiple of 4 and of 6 exactly if it is a multiple of 12. A set contains
+    each set of a family exactly if it contains their union. For subgroups H, K of a group the least subgroup containing
+    both is their join, and there are H, K whose union is not a subgroup. The sequence 3, 1, 1, 1, … converges to 1 and
+    its set of values has the least upper bound 3. If x < b for all x in a non-empty S, then sup S ≤ b. In the ordered set
+    of all real x with x < 1 or x ≥ 2 the least upper bound of all x < 1 is 2. In a partially ordered set, s is a least
+    upper bound of a family (x_j) exactly if s, in the category with one arrow from x to y when x ≤ y, is a coproduct of
+    the x_j.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/LeastUpperBounds.lean
+    declaration: Arche.Drills.Claims.LeastUpperBounds.neighbours
+    scope: The whole claim. The join of two subgroups is also shown to be the subgroup generated by their union. The example
+      of a union that is not a subgroup is that of the multiples of 2 and the multiples of 3 in the whole numbers. The coproduct
+      is Mathlib's, in the category of an ordered set, for families of any size, the empty one included.
+- id: problems
+  place: Problems
+  claim: (1) If in a partially ordered set every subset has a least upper bound, then for every subset S the least upper
+    bound of the set of all lower bounds of S is the greatest lower bound of S. For a set S of positive divisors of 60,
+    the least common multiple of its elements (1 for the empty set) is a divisor of 60 and the least upper bound of S in
+    the order of divisibility, and the least common multiple of all common divisors of S that divide 60 is the greatest
+    lower bound. (2) For non-empty sets A, B of real numbers with a ≤ b for all a in A, b in B, c satisfies a ≤ c ≤ b for
+    all a, b exactly if sup A ≤ c ≤ inf B, and there is exactly one such c exactly if for every ε > 0 there are a in A,
+    b in B with b − a < ε.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/LeastUpperBounds.lean
+    declaration: Arche.Drills.Claims.LeastUpperBounds.problems
+    scope: The whole claim. For sets of divisors of 60 the bounds in the order of divisibility are written out as conditions
+      on divisors, and the least common multiple is Mathlib's for finite sets of natural numbers. It is also proved that
+      it divides every common multiple, not only those that divide 60.

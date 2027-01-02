@@ -27,9 +27,14 @@ annotations:
   - '[[tech.use-the-smallest-prime-divisor]].'
   related_uses:
   - 'Part (b) holds for every group, finite or not, by a different argument: [[grp.foundations.union-of-two-subgroups]].
-    The index of a proper subgroup is at least the smallest prime $p$ dividing $|G|$, and when it equals
-    $p$ the subgroup is normal ([[grp.actions.smallest-prime-index]]); for $p = 2$ that is [[grp.cosets.index-two-normal]].'
+    The index of a proper subgroup is at least the smallest prime $p$ dividing $|G|$, and when it equals $p$ the
+    subgroup is normal ([[grp.actions.smallest-prime-index]]); for $p = 2$ that is [[grp.cosets.index-two-normal]].'
 requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The order of G is the number of cosets times |H|.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B42.lean
+  declaration: Arche.Lessons.Sol.L1.B42.lagrange_16
+  scope: Both parts for every finite group, with part (a) for any prime divisor of the order that is at most every
+    other prime divisor.

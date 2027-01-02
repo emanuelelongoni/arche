@@ -28,6 +28,20 @@ source:
   original: true
 references: []
 proves: geo.infinity.desargues
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: Each point fixes its vector only up to a factor. The factors are chosen so that the centre is $o=a+a'=b+b'=c+c'$,
+    and then the three meeting points are $a-b$, $b-c$ and $c-a$.
+  distance: 1
+  span:
+  - s1
+  - s2
+- atom: tech.telescope
+  citation: The three meeting points belong to the differences $a-b$, $b-c$ and $c-a$. In their sum everything cancels,
+    so it is 0, and the three points lie on one line.
+  distance: 2
+  span:
+  - s3
 requires:
 - atom: geo.infinity.space
   capability: apply

@@ -1,0 +1,66 @@
+id: x.geo.walls.orders.solution
+kind: solution
+cluster: geo-walls
+status: draft
+title: Faces are divisions of the places into blocks
+gist: The largest number goes to the place with the largest coefficient, and equal coefficients leave a choice.
+body: |-
+  *The answer*
+
+  (a) At the orders for which a larger coefficient always has a larger number. (b) An edge joins two orders that differ by exchanging two consecutive numbers $k$ and $k+1$. (c) $h_i$ is the number of the orders in which exactly $i$ of the numbers $k=1,\dots,n-1$ stand to the left of $k+1$. For $n=4$ we have $h=(1,11,11,1)$.
+
+  *The argument*
+
+  *Step 1.* If $c_i<c_j$ and $x_i>x_j$, exchange the two numbers. The sum grows by $(c_j-c_i)(x_i-x_j)>0$. So at a largest value a larger coefficient has a larger number. All orders with this property have the same sum, because they differ only at places with equal coefficients. So these orders are exactly the ones with the largest value.
+
+  *Step 2.* Let the places be divided into blocks $B_1,\dots,B_r$, in this succession, where places are in the same block exactly if they have the same coefficient, and the coefficients grow from block to block. The face for $c$ is the convex hull of the orders that put the smallest $|B_1|$ numbers in $B_1$, the next $|B_2|$ in $B_2$, and so on. Inside a block all arrangements are possible. The differences of these orders span the space of all vectors for which the sum over each block is $0$. By exchanging two consecutive numbers of a block one gets multiples of $e_i-e_j$, and by such exchanges any two places of a block are connected. So the dimension of the face is $n-r$. For one block this is $P$, and the dimension is $n-1$. Every division into blocks in a succession comes from some $c$, and different ones give different faces, because the numbers that occur at the places tell the blocks.
+
+  *Step 3.* For different coefficients the face is one order. So all $n!$ points are vertices. Take an order, and let $p_k$ be the place of the number $k$. A face contains it exactly if its blocks are pieces of the sequence $p_1,\dots,p_n$ in this succession. So a face is given by the set of those $k<n$ for which $p_k$ and $p_{k+1}$ are in the same block, and each set is possible. If it has $m$ elements, the dimension is $m$. So there are $n-1$ edges, one for each $k<n$, and its other end has the numbers $k$ and $k+1$ exchanged. Each choice of $m$ of these edges belongs to exactly one face of dimension $m$ that has exactly these edges at the vertex.
+
+  *Step 4.* Choose $c_1<\dots<c_n$ such that $\sum c_jx_j$ has different values at all orders. If the numbers $k$ and $k+1$ are at the places $p_k$ and $p_{k+1}$, the value is larger than after the exchange by $c_{p_{k+1}}-c_{p_k}$. So the edge arrives exactly if $p_k<p_{k+1}$. This is the claim on $h_i$. The equation $h_i=h_{n-1-i}$ says that as many orders have exactly $i$ numbers $k$ to the left of $k+1$ as have exactly $i$ such numbers to the right. One sees this also by reading each order from right to left. For $n=4$ only one order has $i=0$, namely $(4,3,2,1)$. So $h_0=h_3=1$, and $h_1=h_2=\frac{24-2}2=11$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.walls.orders
+requires:
+- atom: geo.polytopes.faces
+  capability: apply
+  reason: It says what faces are and which vertices they have.
+- atom: geo.polytopes.dehn-sommerville
+  capability: apply
+  reason: It gives the symmetry.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $c_i<c_j$ and $x_i>x_j$, exchange the two numbers.
+  title: The largest value
+- id: s2
+  output: Let the places be divided into blocks $B_1,\dots,B_r$, in this succession, where places are in the same
+    block exactly if they have the same coefficient, and the coefficients grow from block to block.
+  title: All faces
+  after:
+  - s1
+- id: s3
+  output: For different coefficients the face is one order.
+  title: The polytope is simple
+  after:
+  - s2
+- id: s4
+  output: Choose $c_1<\dots<c_n$ such that $\sum c_jx_j$ has different values at all orders.
+  title: The numbers
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N10Walls/Orders.lean
+  declaration: Arche.Lessons.Next.N10Walls.Orders.orders
+  scope: 'All parts for every n at least 2, with n = m + 1: the largest orders, the simple polytope of dimension
+    n - 1 with n! vertices, its edges, the dimension of a face as n minus the number of blocks and as the number
+    of the k in a common block with k + 1, one face for each vertex and each set of the k, the numbers h_i for every
+    linear function with different values at the vertices, what the symmetry says (also by reading from right to
+    left), and 1, 11, 11, 1 for n = 4. The remark that different divisions into blocks give different faces is formalised
+    only for the faces at one vertex. Steps 1 and 2 are in OrdersFaces.lean.'

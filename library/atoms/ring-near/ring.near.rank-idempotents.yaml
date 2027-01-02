@@ -1,0 +1,33 @@
+id: ring.near.rank-idempotents
+kind: statement
+cluster: ring-near
+status: draft
+title: A matrix that measures its own rank
+gist: The coefficients of one determinant of an idempotent matrix are idempotents that divide the ring into the
+  parts on which the rank is 0, 1, 2 and so on.
+body: |-
+  Let $R$ be a commutative ring with $1$, and let $E$ be an $n\times n$ matrix over $R$ with $E^2=E$. Define $e_0,\dots,e_n\in R$ by
+  $$\det\bigl(1+(T-1)E\bigr)=e_0+e_1T+\dots+e_nT^n\qquad\text{in }R[T].$$
+
+  (a) $e_0+e_1+\dots+e_n=1$, $e_r^2=e_r$ for all $r$, and $e_re_s=0$ for $r\ne s$.
+
+  (b) Let $P$ be a prime ideal. If $E$ has the rank $r$ over $k(P)=R_P/PR_P$, then $e_r$ has the value $1$ in $k(P)$, and all other $e_s$ have the value $0$.
+
+  (c) If $R\ne0$ has no elements $e$ with $e^2=e$ except $0$ and $1$, then $E$ has the same rank over $k(P)$ for all prime ideals $P$.
+
+  For example let $R=\mathbb Z/6$ and $E=(3)$. Then $1+(T-1)3=4+3T$. The rank is $0$ at the prime ideal $(3)$ and $1$ at $(2)$, in agreement with $e_0=4$ and $e_1=3$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Determinants over the ring of polynomials in one variable are used.
+- atom: ring.points.local-prime
+  capability: read
+  reason: The rank is taken over the residue field of a prime ideal.
+relations:
+- relation: illuminates
+  target: ring.split.product
+  reason: The idempotents found here divide the ring into a product.

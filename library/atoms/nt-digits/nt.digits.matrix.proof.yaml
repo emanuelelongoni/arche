@@ -24,6 +24,14 @@ source:
   original: true
 references: []
 proves: nt.digits.matrix
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The product of the matrices with entries $a_k,1,1,0$ is computed from both ends. From the left it follows
+    the recursion for $p_k$ and $q_k$, from the right it evaluates the continued fraction.
+  distance: 1
+  span:
+  - s1
+  - s2
 requires:
 - atom: nt.digits.finite
   capability: apply

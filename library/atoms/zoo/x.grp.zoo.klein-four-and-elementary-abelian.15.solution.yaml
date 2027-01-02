@@ -30,9 +30,40 @@ references:
 - grp.zoo.elementary-abelian-subgroup-count
 - tech.do-linear-algebra-over-fp
 - tech.partition-and-compare-sizes
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Letting $H$ have index $p$ starts from the index as the number of cosets, which determines the order of $E/H$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Because $E$ is abelian, every subgroup such as the index $p$ subgroup $H$ is normal, so $E/H$ is a quotient group.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $E/H$ has order $p$, as stated there for a quotient group of index $p$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of order $p$ such as $E/H$ is cyclic and has an isomorphism to $\mathbb{F}_p$, and a nonzero subgroup of $\mathbb{F}_p$ is already the whole group.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The converse, that the kernel of a surjective homomorphism $E \to \mathbb{F}_p$ has index $p$, is taken from the first isomorphism theorem.
+- atom: grp.zoo.elementary-abelian-automorphisms.proof-additive-maps-are-linear
+  capability: apply
+  reason: The reduction of a homomorphism $E \to \mathbb{F}_p$ to a linear map uses the proof here that an additive map on $E=\mathbb{F}_p^n$ is already linear over $\mathbb{F}_p$.
+- atom: lin.maps.extension
+  capability: apply
+  reason: The statement that a homomorphism $E \to \mathbb{F}_p$ is fixed by its values on the $n$ standard basis vectors, and that every choice extends, is the linear-map extension principle for a basis.
+- atom: grp.zoo.elementary-abelian-subgroup-count
+  capability: apply
+  reason: The final identification with the number of subgroups of order $p$ uses the subgroup count supplied by that theorem.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], [[tech.partition-and-compare-sizes]].'
   related_uses:
-  - The equality of the two counts is the case $k = 1$ of the symmetry in Exercise 16; maximal subgroups
-    of a $p$-group are counted this way in [[grp.pgroups.maximal-subgroups]] and [[grp.pgroups.burnside-basis]].
+  - The equality of the two counts is the case $k = 1$ of the symmetry in Exercise 16; maximal subgroups of a $p$-group
+    are counted this way in [[grp.pgroups.maximal-subgroups]] and [[grp.pgroups.burnside-basis]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B23.lean
+  declaration: Arche.Lessons.Sol.L8.B23.index_p_count
+  scope: For every prime p and n at least 1, C_p^n has (p^n-1)/(p-1) subgroups of index p, as many as subgroups
+    of order p. The count goes through the Gaussian binomial formula and its symmetry instead of through homomorphisms
+    to F_p.

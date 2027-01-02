@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The question asks about $S_3$ and $S_4$, so it uses the symmetric group of all permutations of a finite set.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The question asks about $A_4$ and $A_5$, so it uses the alternating group of even permutations.
+- atom: grp.permutations.order-of-sn
+  capability: read
+  reason: Testing the divisors of the orders of $S_3$ and $S_4$ uses the number of elements of a symmetric group.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The symbol $D_6$ in the question denotes the dihedral group of order $12$, so its definition as a rotation-reflection group is needed.

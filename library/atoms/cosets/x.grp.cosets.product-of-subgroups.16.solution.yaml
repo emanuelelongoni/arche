@@ -42,7 +42,11 @@ references:
 - grp.foundations.generated-subgroup
 annotations:
   related_uses:
-  - 'The same induction is used in [[grp.cosets.join-of-permuting-family.proof-shorten-words]]. A subgroup that permutes with every subgroup is studied in [[grp.cosets.permutable-subgroups]]. To check that $H$ permutes with every subgroup it is enough to check the cyclic subgroups: if it permutes with each, then for any $K$ and $k \in K$, $Hk \subseteq H \langle k \rangle = \langle k \rangle H \subseteq KH$, so $HK \subseteq KH$, and inverting gives equality.'
+  - 'The same induction is used in [[grp.cosets.join-of-permuting-family.proof-shorten-words]]. A subgroup that
+    permutes with every subgroup is studied in [[grp.cosets.permutable-subgroups]]. To check that $H$ permutes with
+    every subgroup it is enough to check the cyclic subgroups: if it permutes with each, then for any $K$ and $k
+    \in K$, $Hk \subseteq H \langle k \rangle = \langle k \rangle H \subseteq KH$, so $HK \subseteq KH$, and inverting
+    gives equality.'
 title: Moving a subgroup through a word
 gist: A subgroup permuting with two others also permutes with their join.
 steps:
@@ -84,3 +88,8 @@ requires:
 - atom: grp.cosets.product-set
   capability: apply
   reason: The rules for inverses turn one inclusion into the other.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B45.lean
+  declaration: Arche.Lessons.Sol.L1.B45.prod16
+  scope: HJ = JH for the join of two subgroups permuting with H, and for the join of any family of them, in all
+    groups.

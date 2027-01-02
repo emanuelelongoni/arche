@@ -1,0 +1,98 @@
+owner: geo.curves.fenchel
+piles:
+- name: sphere
+  title: Directions as points
+  show: 2
+  note: '*The length of the way of the directions is the total bending.*'
+  items:
+  - id: geo.curves.fenchel/sphere-circle
+    marks: {purpose: translate-to-directions, capability: recognise, about: [geo.curves.fenchel], needs: [], world: a circle and its directions, load: 1}
+    form: choice
+    question: A circle in space of radius $7$ is run through once. Which curve do its directions form on the unit sphere?
+    options:
+    - A great circle, run through once
+    - A small circle
+    - A circle of radius $7$
+    - A single point
+    notes:
+    - ''
+    - The directions lie in the plane of the circle, moved to the centre of the sphere. So the circle is a great one.
+    - Directions are unit vectors, and all lie on the unit sphere.
+    - This would be so for a straight line.
+    answer: 0
+    explanation: 'The size of the circle is lost, because a direction has no size. The length of the great circle is $2\pi$, the total bending of every
+      circle. This is the least possible. One sees at once, too, why the plane of the circle does not matter: a turn of space only turns the great circle.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.curves.fenchel/sphere-half
+    marks: {purpose: use-the-half-sphere, capability: recognise, about: [geo.curves.fenchel], needs: [], world: directions near the north pole, load: 1}
+    form: yesno
+    question: All directions of a flight make an angle of at most $80^\circ$ with the vertical direction upwards. Can the flight end at its start?
+    answer: false
+    explanation: 'Each direction then has a positive part upwards, at least $\cos80^\circ$. So the plane climbs all the time. In general the curve of the
+      directions of a closed way lies in no open half sphere. "At most $90^\circ$" is the limit: then the plane could stay at one height, and there it may
+      come back.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.curves.fenchel/sphere-square
+    marks: {purpose: add-the-bending, capability: apply, about: [geo.curves.fenchel], needs: [], world: a way with rounded corners, load: 1}
+    form: numbers
+    question: A closed way in space consists of straight pieces and of five bends. Each bend is a quarter of a circle in some plane. How large is the total
+      bending, divided by $\pi$? How much is it above the least possible, divided by $\pi$?
+    rows:
+    - the total bending over $\pi$
+    - above the least over $\pi$
+    answer:
+    - 2.5
+    - 0.5
+    explanation: Each quarter of a circle turns the direction by $\frac\pi2$, whatever its radius is. So the sum is $\frac52\pi$, and the least possible
+      is $2\pi$. In a plane, five bends of this kind would never close, since their signed sum would have to be a whole number of full turns. In space the bends may lie
+      in different planes.
+    lean:
+      status: open
+      scope: To be written.
+- name: ball
+  title: Long and in a small space
+  show: 2
+  note: '*Length over radius* is a lower bound for the bending.'
+  items:
+  - id: geo.curves.fenchel/ball-cable
+    marks: {purpose: use-the-ball, capability: apply, about: [geo.curves.fenchel], needs: [], world: a cable in a box, load: 1}
+    form: numbers
+    question: 'A closed cable of $12$ metres lies in a round box of the radius $20$ centimetres. How large is its total bending at least, in radians? Which
+      of the two bounds is better for a cable of $1$ metre in this box: enter $1$ for Fenchel''s bound and $2$ for length over radius.'
+    rows:
+    - at least
+    - the better one
+    answer:
+    - 60
+    - 1
+    explanation: '$\frac{12}{0.2} = 60$ radians, that is more than nine full turns. For $1$ metre the bound is $5$, and Fenchel''s bound $2\pi \approx 6.28$
+      is larger. A frequent slip is the unit: $20$ centimetres are $0.2$ metres. The bound says nothing about how the cable lies, only that it cannot do
+      with less.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.curves.fenchel/ball-equality
+    marks: {purpose: find-equality, capability: reconstruct, about: [geo.curves.fenchel], needs: [], world: a curve that needs only the least, load: 2}
+    form: choice
+    question: For which closed curves in the ball of radius $r$ is the total bending exactly $\frac Lr$?
+    options:
+    - For great circles of its surface, run through once or several times
+    - For all curves on the surface of the ball
+    - For all circles in the ball
+    - For no curve
+    notes:
+    - ''
+    - On a small circle the bend does not point to the centre of the ball, and there is a loss.
+    - A circle of radius $\frac r2$ has $2\pi$, and $\frac Lr$ is only $\pi$.
+    - The great circle has $L = 2\pi r$ and the bending $2\pi$.
+    answer: 0
+    explanation: In the proof two inequalities must be equalities. The place must have the distance $r$ from the centre wherever the way bends, and the
+      bend must point exactly to the centre. So $T' = -c\gamma$ with $c \ge 0$, and the way stays in the plane of $\gamma$ and $T$ through the centre. To
+      find the case of equality, go through the proof line by line.
+    lean:
+      status: open
+      scope: To be written.

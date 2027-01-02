@@ -17,6 +17,16 @@ source:
 references:
 - grp.solvable.false-hall-subgroups-conjugate-in-every-group
 - grp.solvable.false-hall-subgroups-exist-in-every-group
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The theorem is about finite solvable groups.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: Both parts speak of Hall $\pi$-subgroups for a set of primes $\pi$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (b) says that any two Hall $\pi$-subgroups are conjugate in $G$.
 relations:
 - relation: uses
   target: grp.solvable.schur-zassenhaus
@@ -29,8 +39,8 @@ relations:
     pi.
 - relation: uses
   target: grp.solvable.schur-zassenhaus-abelian-case
-  reason: Proof A meets a minimal normal subgroup M whose order is coprime to its index and takes its
-    complements from the abelian case of the Schur–Zassenhaus theorem; Proof B avoids it.
+  reason: The Schur–Zassenhaus proof meets a minimal normal subgroup M whose order is coprime to its index and takes its
+    complements from the abelian case of the Schur–Zassenhaus theorem; the Frattini proof avoids it.
 - relation: uses
   target: grp.solvable.minimal-normal-elementary-abelian
   reason: Both proofs induct through a minimal normal subgroup and split into cases by whether its prime

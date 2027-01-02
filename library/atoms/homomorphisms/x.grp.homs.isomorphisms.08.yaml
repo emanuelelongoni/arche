@@ -18,3 +18,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question starts with a homomorphism $f\colon G\to H$ and writes $f(G)$ and $f(Z(G))$ for its images.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The inclusions in (a), (b), (c) and (d) all concern the centres $Z(G)$ and $Z(H)$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (d) applies the results to an isomorphism between $G$ and $H$.

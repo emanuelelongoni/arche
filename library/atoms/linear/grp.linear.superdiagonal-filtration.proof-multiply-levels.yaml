@@ -50,8 +50,8 @@ references:
 - grp.linear.triangular-and-diagonal-groups
 annotations:
   uses_note:
-  - '[[grp.linear.triangular-and-diagonal-groups]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]];
-    multiplication of matrices.'
+  - '[[grp.linear.triangular-and-diagonal-groups]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]]; multiplication
+    of matrices.'
   packaging:
   - Direct, with a descending induction on $m$ in part 3.
 requires:
@@ -67,3 +67,9 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Multiply the orders of the consecutive factors to count the matrices at each level.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearUnitriangularAndHeisenberg1/Levels.lean
+  declaration: Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Levels.certificate
+  scope: Multiplies entry gaps, lifts all supported matrices using the nilpotent inverse, proves normality in the
+    triangular group and generation by successively clearing diagonals. Gives the superdiagonal map, kernel, quotient
+    equivalence and exact cardinalities.

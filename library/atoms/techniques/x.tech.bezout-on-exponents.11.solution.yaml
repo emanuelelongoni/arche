@@ -26,6 +26,31 @@ references:
 - grp.products.false-subgroup-count-multiplies
 - grp.products.goursat
 - tech.bezout-on-exponents
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: It gives componentwise products and powers in the direct product, so $(g,h)^{vN}=(g^{vN},(h^N)^v)$ and the products in the argument are computed coordinate by coordinate.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: It says the image of the subgroup $S$ under each projection is a subgroup, which is why $A$ and $B$ are subgroups.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Coprimality of $M=|G|$ and $N=|H|$ gives integers $u,v$ with $uM+vN=1$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes the order of $g$ divide $M$ and the order of $h$ divide $N$, from which the text takes $g^M=e$ and $h^N=e$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It converts those divisibilities into the identities $g^M=e$ and $h^N=e$ used in the calculation.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: They compute $(g,h)^{vN}=(g^{vN},(h^N)^v)=(g^{1-uM},e)=(g,e)$ and the matching expression for $uM$.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Since $S$ is a subgroup, it contains the powers $(g,e)$ and $(e,h)$ and is closed under the product of $(a,e)$ and $(e,b)$ that yields $(a,b)$.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: It supplies the group modulo $2$ whose product with itself contains the diagonal subgroup used as counterexample.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]].'

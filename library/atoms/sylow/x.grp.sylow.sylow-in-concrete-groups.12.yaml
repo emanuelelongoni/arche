@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It defines $GL_n(\mathbb{F}_q)$ and its invertible matrices.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: It defines what it means for every matrix in $g^{-1} Q g$ to be upper unitriangular.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: It fixes the conjugate subgroup $g^{-1} Q g$ occurring in the statement.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: It fixes what it means for $Q$ to fix a non-zero vector.

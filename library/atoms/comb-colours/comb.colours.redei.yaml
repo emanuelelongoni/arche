@@ -1,0 +1,20 @@
+id: comb.colours.redei
+kind: statement
+cluster: comb-colours
+status: draft
+title: Everybody has beaten the next one
+gist: After a tournament without draws the players can be put in a row such that each has beaten the next one.
+body: (Rédei) Let $n\ge1$ players be given, and let any two of them have played one game that one of them has won.
+  Then the players can be put in a row $x_1,\ldots,x_n$ such that $x_i$ has beaten $x_{i+1}$ for all $i<n$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.chromatic.gallai-roy
+  capability: read
+  reason: A tournament is an orientation of a complete graph.
+relations:
+- relation: specialises
+  target: comb.chromatic.gallai-roy
+  reason: For complete graphs the long path contains all vertices.

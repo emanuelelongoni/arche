@@ -15,3 +15,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: Parts (a) and (c) ask for automorphisms of a chain and of divisor posets, which are order isomorphisms from a poset onto itself.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Part (a) is about a finite chain, and the definition states that every two elements of it are comparable.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (b) begins with a permutation $\sigma$ of $X$ and the group formed by all such permutations, so the symmetric group on $X$ must be known.
+- atom: grp.order.eg-power-set
+  capability: read
+  reason: Part (b) uses $\mathcal{P}(X)$ as an ordered set, and that entry states that its order is inclusion.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: read
+  reason: Part (c) asks about $D(30)$ and $D(12)$, the divisor posets described with cyclic subgroup lattices in this theorem.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (b) asks for an isomorphism of groups onto $\operatorname{Aut}(\mathcal{P}(X))$, so the meaning of a group isomorphism is needed.

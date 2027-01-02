@@ -11,3 +11,10 @@ source:
   first: 285
   last: 293
 references: []
+requires:
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The hypothesis is that an action is faithful, so the reader must know that faithfulness means the permutation representation has trivial kernel.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The conclusion says that an element moves every point, so the reader must know what it means for an element to fix a point.

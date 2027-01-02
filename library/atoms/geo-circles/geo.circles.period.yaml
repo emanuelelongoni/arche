@@ -1,0 +1,29 @@
+id: geo.circles.period
+kind: statement
+cluster: geo-circles
+status: draft
+title: When a fractional linear map comes home
+gist: If one point that is not fixed returns after some steps, then all points do, the trace tells after how many
+  steps, and with rational coefficients only two, three, four and six are possible.
+body: |-
+  Let $f\ne\mathrm{id}$ be a fractional linear map of $\hat{\mathbb C}$ with the matrix $M$, and let $\tau=\frac{(\operatorname{tr}M)^2}{\det M}$. The *period* of $f$ is the smallest $n\ge1$ with $f^n=\mathrm{id}$, if there is one.
+
+  (a) If $f^n(z)=z$ for some $n\ge1$ and some point $z$ that $f$ does not fix, then $f^n=\mathrm{id}$.
+
+  (b) For $n\ge2$ the map $f$ has the period $n$ if and only if $\tau=4\cos^2\frac{\pi q}n$ for an integer $q$ that is prime to $n$.
+
+  (c) If the entries of $M$ are rational numbers and $f$ has a period, then the period is $2$, $3$, $4$ or $6$. The maps
+  $$-z,\qquad\frac1{1-z},\qquad\frac{1+z}{1-z},\qquad\frac{2z+1}{1-z}$$
+  have the periods $2,3,4,6$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.inversion.moebius
+  capability: read
+  reason: It brings each map to a simple form and defines the number that decides.
+relations:
+- relation: illuminates
+  target: geo.inversion.moebius
+  reason: The number trace squared over determinant is used to find the period.

@@ -15,6 +15,19 @@ techniques: []
 references:
 - grp.homs.false-two-generators-free-choice
 - grp.products.aut-of-elementary-abelian
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The counterexample $x=(1,0)$, $y=(2,0)$ and the formula $(s,t)\mapsto s x+t y=(s+2t,0)$ use coordinatewise addition in $C_4\times C_2$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It gives that every element $x$ of order $4$ in $C_4\times C_2$ satisfies $2x=(2,0)$.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: The chosen images $x$ and $y$ define the homomorphism $(s,t)\mapsto s x+t y$, and its bijectivity fails when they do not generate the whole group.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Counting the one bad choice among the order-$2$ elements for each of the four order-$4$ choices gives the count $12-4=8$.
 annotations:
   technique_note:
   - None from the registry; the flaw is found with one witness.

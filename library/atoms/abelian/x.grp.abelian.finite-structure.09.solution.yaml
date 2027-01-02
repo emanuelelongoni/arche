@@ -10,7 +10,7 @@ body: |-
   (a) Type $(2, 2, 2)$: the third part $2$ exceeds $1$. No.
   (b) Type $(3, 3)$: the second part $3$ exceeds $2$. No.
   (c) Type $(2, 2, 1)$: allowed. The subgroup $\langle x^2 \rangle \times \langle y \rangle \times \langle w \rangle$ has factors of orders $4$, $4$, $2$, by [[grp.foundations.order-of-power]].
-  (d) Type $(1, 1, 1, 1)$: four parts. No. Directly: a quotient $Q$ of exponent $2$ has $Q^2$ trivial, so $|Q| = |Q[2]| \le |G[2]| = 8$ by Proof B of the theorem.
+  (d) Type $(1, 1, 1, 1)$: four parts. No. Directly: a quotient $Q$ of exponent $2$ has $Q^2$ trivial, so $|Q| = |Q[2]| \le |G[2]| = 8$ by the p-th-power proof of the theorem.
   (e) Type $(3, 1)$: allowed. The map $G \to \langle x \rangle \times \langle w \rangle$ that forgets the component in $\langle y \rangle$ is a surjective homomorphism with kernel $\langle y \rangle$, so $G / \langle y \rangle \cong C_8 \times C_2$.
 source:
   path: lessons/groups/abelian/06-finite-structure.md
@@ -23,6 +23,34 @@ references:
 - grp.abelian.subgroup-and-quotient-types
 - grp.abelian.subgroups-and-quotients-match
 - grp.foundations.order-of-power
+requires:
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The first sentence reads the type of $G$ as $(3,2,1)$ from its cyclic factors, which uses the definition of type and elementary divisors.
+- atom: grp.abelian.subgroup-and-quotient-types
+  capability: apply
+  reason: Parts (a) through (e) decide whether a type occurs among subgroups or quotients using the criterion stated in the theorem.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The factor $\langle x^2 \rangle$ has order $4$, which is obtained from the formula for the order of a power of $x$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The direct argument in (d) uses the subgroups $G[2]$ and $Q^2$, so the n-th torsion and n-th power subgroups must be understood.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The equality $|G[2]| = 8$ in (d) is obtained from the cyclic factor decomposition by the theorem on the sizes of killed and power subgroups.
+- atom: grp.abelian.subgroup-and-quotient-types.proof-induct-through-pth-powers
+  capability: apply
+  reason: The bound $|Q[2]| \le |G[2]|$ in (d) is attributed in the text to the p-th-power proof of the subgroup-and-quotient type theorem.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Part (e) identifies $G / \langle y \rangle$ with $C_8 \times C_2$ from a surjective homomorphism and its kernel, which is the first isomorphism theorem.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map in (e) that forgets the component in $\langle y \rangle$ is checked as a surjective homomorphism, so the definitions of homomorphism and kernel are used.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The subgroup in (c) and the target in (e) are coordinate products inside or beside $G$, so the product-group structure is used.
 annotations:
   technique_note:
   - None from the registry. The solution applies [[grp.abelian.subgroup-and-quotient-types]] and writes

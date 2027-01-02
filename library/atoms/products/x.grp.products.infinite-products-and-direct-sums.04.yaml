@@ -19,3 +19,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The ambient object is the product $\prod_{n \in \mathbb{N}} \mathbb{Z}/n$, whose elements choose a residue in every place.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The coordinates are residues modulo $n$ in the additive cyclic groups $\mathbb{Z}/n$, with place $1$ trivial.
+- atom: grp.products.support
+  capability: read
+  reason: Each of $x$, $y$, $z$ is described by the places where its coordinate is not the identity, which is the support that the question asks for.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for the order of each of $x$, $y$, $z$, and part of the data is whether that order is infinite.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: Whether each element lies in the direct sum depends on the restricted condition on its non-identity places.

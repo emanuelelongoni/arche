@@ -18,9 +18,25 @@ references:
 - grp.classification.order-12
 - grp.classification.order-8
 - tech.count-elements-by-order
+requires:
+- atom: grp.zoo.dic3
+  capability: apply
+  reason: The computation $(a^i b)^2 = a^i (b a^i) b = a^i a^{-i} b^2 = b^2 = a^3$ uses the relations of $\mathrm{Dic}_3$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The order of $a^k$ in the cyclic group $\langle a \rangle$ of order $6$ is $6/\gcd(6, k)$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Since $(a^i b)^2 = a^3 \ne e$ and $(a^i b)^4 = a^6 = e$, the least positive exponent is $4$ and the order is $4$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'
   related_uses:
-  - The same sorting by order separates the groups of order $12$ in [[grp.classification.order-12]] and
-    the groups of order $8$ in [[grp.classification.order-8]].
+  - The same sorting by order separates the groups of order $12$ in [[grp.classification.order-12]] and the groups
+    of order $8$ in [[grp.classification.order-8]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B13.lean
+  declaration: Arche.Lessons.Sol.L8.B13.dic3_orders
+  scope: In Mathlib's dicyclic group of order 12, the order of each element a^i b^j is as stated, (a^i b)^2 = a^3,
+    a^k has order 6/gcd(6,k), the twelve products are distinct and exhaust the group, and a^3 is the only element
+    of order 2.

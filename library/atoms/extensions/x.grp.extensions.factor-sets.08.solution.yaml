@@ -33,6 +33,37 @@ references:
 - grp.extensions.h2-of-cyclic
 - grp.extensions.twisted-classes
 - tech.tabulate-and-guess
+requires:
+- atom: grp.extensions.h2-of-cyclic
+  capability: apply
+  reason: It identifies the classes in part (a) with $A/3A$ and gives the corresponding cyclic computation in part (c), so the carry cocycles represent all classes.
+- atom: grp.extensions.extension
+  capability: apply
+  reason: The construction starts from $E=(G,\iota,\pi)$ and $E'=(G',\iota',\pi')$ and uses that the kernel of an extension is the image of its kernel map.
+- atom: grp.extensions.section
+  capability: read
+  reason: The elements $s,s'$ and $s''$ are normalised sections, and the text checks $s''(e)=(e,e)D$.
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: It defines the factor set of a section and shows that its cohomology class depends only on the extension, so the class of $f+f'$ is independent of the chosen sections.
+- atom: grp.extensions.outer-action
+  capability: apply
+  reason: It gives the conjugation rule used to prove that $D$ is normal and that $s''(x)$ acts on the kernel by the original action.
+- atom: grp.cosets.normal-subgroup
+  capability: recognise
+  reason: The check that conjugation sends $D$ into itself is what makes $D$ a normal subgroup, so that $P/D$ can be formed.
+- atom: grp.products.fibre-product
+  capability: apply
+  reason: The set $P$ of pairs with $\pi(g)=\pi'(g')$ is the fibre product of $\pi$ and $\pi'$, hence a subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The construction forms $G''=P/D$ and uses cosets of the normal subgroup $D$.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: It justifies the well-defined homomorphism $\pi''$ on $P/D$ because the map to $Q$ kills $D$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: It is used when $u^3=a\ne0$ is read as order $9$ and when $u^p=a$ forces the order $p^2$ in part (c).
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] in (a) and (c).'

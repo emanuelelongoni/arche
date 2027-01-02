@@ -18,3 +18,13 @@ references:
 - grp.actions.induced-actions
 - grp.permutations.cycle-decomposition
 - x.grp.actions.actions.12
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The formula $(g \cdot f)(x) = f(g^{-1} \cdot x)$ defines an action of $G$ on colourings, built from the action of $G$ on $X$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The cycles of $g$ are defined through the cyclic subgroup $\langle g \rangle$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: A cycle of $g$ is an orbit of $\langle g \rangle$ on $X$, and colourings are the same up to symmetry when they share an orbit.

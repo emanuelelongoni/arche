@@ -4,7 +4,7 @@ import { hasAtom, incoming, loadAtom, type Atom } from "./repo";
 import { lineToHtml } from "./study/words";
 
 /** Some reasons name an atom by its id. A reader is given its title. */
-const named = (s: string) => s.replace(/\b(?:x\.)?(?:grp|tech|ring|lin|found)\.[\w.\-]*\w/g, (id) => (hasAtom(id) && !isUntitled(id) ? `“${atomTitle(id)}”` : id));
+const named = (s: string) => s.replace(/(?<![\w./[|:`-])[a-z]+(?:\.[\w-]*\w)+/g, (id) => (hasAtom(id) && !isUntitled(id) ? `“${atomTitle(id)}”` : id));
 /** Reasons are written with TeX or in plain text. */
 const said = (s: string) => (s.includes("$") || s.includes("[[") ? noLinks(inline(named(s))) : lineToHtml(named(s).replace(/\$([^$]*)\$/g, "$1")));
 const noLinks = (html: string) => html.replace(/<\/?a\b[^>]*>/g, "");
@@ -99,12 +99,12 @@ export function usesOf(id: string): { id: string; kind: string }[] {
   return out.sort((p, q) => Number(isUntitled(p.id)) - Number(isUntitled(q.id)) || p.id.localeCompare(q.id));
 }
 
-/** Exercises: first those written for the statement, then those that name it, then those whose solution calls on it; the easier first. */
+/** Exercises: first those written for the statement, then those that train it (lib/practises.ts), then those that name it, then those whose solution calls on it; the easier first. */
 export function problemsOf(id: string): { id: string; html: string }[] {
   const rank = (p: string) => {
     const a = loadAtom(p);
     const said = [...(a?.requires ?? []).map((r) => r?.atom), ...(a?.relations ?? []).map((r) => r?.target), ...(a?.references ?? [])];
-    return p.startsWith(`x.${id}.`) ? 0 : said.includes(id) ? 1 : 2;
+    return p.startsWith(`x.${id}.`) ? 0 : incoming(p).practises.includes(id) ? 1 : said.includes(id) ? 2 : 3;
   };
   return incoming(id)
     .problems.map((p) => ({ id: p, rank: rank(p), level: loadAtom(p)?.task?.level ?? 9 }))

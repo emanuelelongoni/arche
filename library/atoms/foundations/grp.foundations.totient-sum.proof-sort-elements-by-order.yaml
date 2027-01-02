@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof A of the totient identity: sort a cyclic group of order $n$ by order.**
+  **Proof of the totient identity: sort a cyclic group of order $n$ by order.**
 
   *Idea.* Count the $n$ elements of a cyclic group of order $n$ once, and again sorted by their orders; the class of order $d$ has $\varphi(d)$ elements.
 
@@ -31,6 +31,17 @@ annotations:
   - '[[grp.foundations.eg-residues-under-addition]], [[grp.foundations.elements-of-order-d-in-cyclic]].'
   packaging:
   - 'Direct: one finite set counted in two ways ([[tech.count-two-ways]], [[tech.count-elements-by-order]]).'
+techniques:
+- atom: tech.count-elements-by-order
+  citation: The n elements of $\mathbb Z/n$ are sorted by their order. For each divisor d of n there are $\varphi(d)$
+    elements of order d, and together they make up all n elements.
+  distance: 1
+  span: whole
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The elements of a cyclic group of order n are counted once all together, which gives n, and once by
+    their orders, which gives the sum of $\varphi(d)$ over the divisors d.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.eg-residues-under-addition
   capability: apply
@@ -38,3 +49,9 @@ requires:
 - atom: grp.foundations.elements-of-order-d-in-cyclic-count
   capability: apply
   reason: Partition the group by all divisor orders and count each part by the corresponding totient.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/TotientIdentity.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.TotientIdentity.identity_by_order
+  scope: The identity for every n at least 1, with the terms of the example n = 12. As in the prose, the elements
+    of the integers modulo n, written multiplicatively, are sorted by order; that the class of order d has phi(d)
+    elements is the cited theorem, taken from its own certificate, which does not use this identity.

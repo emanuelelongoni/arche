@@ -17,16 +17,26 @@ source:
 references:
 - grp.linear.false-pgl3-three-transitive
 - grp.linear.pgl2-sharply-three-transitive
+requires:
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: A frame is a tuple of points of $P^{n-1}(F)$, which invertible matrices move by $\langle v \rangle \mapsto \langle gv \rangle$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The elements of $PGL_n(F)$ that carry one frame to another are invertible matrices taken up to non-zero scalars.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The defining condition of a frame is that vectors spanning any $n$ of its points form a basis of $F^n$.
 relations:
 - relation: generalises
   target: grp.linear.pgl2-sharply-three-transitive
   reason: For n = 2 an ordered projective frame of P^1(F) is an ordered triple of distinct points, so
-    simple transitivity of PGL_n(F) on frames is, for n = 2, sharp 3-transitivity; Proof B here is the
+    simple transitivity of PGL_n(F) on frames is, for n = 2, sharp 3-transitivity; the counting proof here is the
     case n = 2 of the rescaling argument.
 - relation: generalises
   target: grp.linear.pgl2-sharply-three-transitive
   reason: For n = 2 a projective frame is an ordered triple of distinct points, and simple transitivity
-    on frames is sharp 3-transitivity; Proof A here is Proof B there in dimension n.
+    on frames is sharp 3-transitivity; the basis-rescaling proof here is the basis-rescaling proof there, carried out in dimension n.
 - relation: same-idea-as
   target: grp.linear.isometry-determined-by-three-points
   reason: Both say that a group element is determined by the image of a rigid configuration of points,

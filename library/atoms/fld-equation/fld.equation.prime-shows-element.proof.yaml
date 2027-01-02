@@ -1,0 +1,57 @@
+id: fld.equation.prime-shows-element.proof
+kind: proof
+cluster: fld-equation
+status: draft
+title: The p-th power is another map
+gist: Following a map to characteristic p by the p-th power gives a second map, and the symmetry between the two
+  moves the roots as the p-th power does.
+body: |-
+  *The argument*
+
+  *Step 1.* There is exactly one such $\sigma$. In $\Omega$ we have $(x+y)^p=x^p+y^p$ [[ring.characteristic.additive-power]]. So $a\mapsto\varphi(a)^p$ is a ring homomorphism $R\to\Omega$. Apply [[fld.equation.places-modulo-p]] (b) to it and $\varphi$.
+
+  *Step 2.* The cycles have the lengths $n_1,\ldots,n_r$. By [[fld.equation.places-modulo-p]] (a) $\varphi$ is a bijection from the complex roots of $f$ to the roots of $\bar f$, which is $f$ modulo $p$, in $\Omega$. By the first step it turns $\sigma$ into the map $x\mapsto x^p$. The roots of $\bar f$ generate a finite field $K$ over $\mathbb F_p$. By [[fld.power.orbit-polynomial]] the orbits of $x\mapsto x^p$ on $K$ are the sets of roots of irreducible polynomials over $\mathbb F_p$, and the size of the orbit is the degree. Since $\bar f$ has no multiple root, its roots fall into the orbits that belong to its irreducible factors.
+
+  *Step 3.* For $\varphi\circ\tau$ one gets $\tau^{-1}\sigma\tau$. For $a\in R$ we have $\varphi\bigl(\tau(\tau^{-1}\sigma\tau(a))\bigr)=\varphi(\sigma(\tau(a)))=\varphi(\tau(a))^p$. By the first step only one element of $G$ has this property for $\varphi\circ\tau$. By [[fld.equation.places-modulo-p]] (b) every homomorphism $R\to\Omega$ is $\varphi\circ\tau$ for some $\tau$. The choice of $\Omega$ does not matter either. The image of $R$ lies in the field of all elements of $\Omega$ that are algebraic over $\mathbb F_p$, which is an algebraic closure of $\mathbb F_p$. Two algebraic closures of $\mathbb F_p$ are isomorphic, and an isomorphism respects $p$th powers. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.equation.prime-shows-element
+requires:
+- atom: fld.equation.places-modulo-p
+  capability: apply
+  reason: Two maps differ by exactly one symmetry.
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: The pth power respects sums in characteristic p.
+- atom: fld.power.orbit-polynomial
+  capability: apply
+  reason: The orbits of the pth power are the sets of roots of irreducible polynomials.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is exactly one such $\sigma$.
+  title: The element
+- id: s2
+  output: The cycles have the lengths $n_1,\ldots,n_r$.
+  title: Its cycles
+  after:
+  - s1
+- id: s3
+  output: For $\varphi\circ\tau$ one gets $\tau^{-1}\sigma\tau$.
+  title: Another map
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N3Equation/PrimeShows.lean
+  declaration: Arche.Lessons.Next.N3Equation.PrimeShows.prime_shows
+  scope: 'All three parts, in the setting of places-modulo-p: exactly one σ with φ(σ(a)) = φ(a)^p on R; and for
+    every factorisation of f modulo p into irreducible polynomials the multiset of the lengths of all cycles of
+    σ on the roots, with 1 for a fixed root, is the multiset of the degrees; for φ∘τ exactly the element τ⁻¹στ has
+    the property, and the elements that belong to any two homomorphisms are conjugate in G, also if Ω is replaced
+    by another algebraically closed field of characteristic p. The three steps of the prose; the comparison of two
+    fields Ω, which the prose does not spell out, goes through the algebraic closure of F_p; that the roots of one
+    factor form one orbit of the p-th power uses the certified fld.power.orbit-polynomial.'

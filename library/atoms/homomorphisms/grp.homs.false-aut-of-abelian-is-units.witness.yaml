@@ -5,7 +5,7 @@ status: draft
 body: |-
   $V_4$. It has six automorphisms ([[grp.homs.aut-of-v4]]), while $(\mathbb{Z}/4)^\times$ has two. On $V_4$ the power maps are only the identity ($k$ odd) and the trivial map ($k$ even), since $x^2 = e$ for every $x$.
 
-  *Where the argument fails.* In Proof B of [[grp.homs.aut-of-cyclic]], an automorphism is recorded by the image of one generator. $V_4$ has no single generator, and an automorphism may send its two generators to any two distinct non-identity elements, $3 \cdot 2 = 6$ choices, while a power map $x \mapsto x^k$ sends both generators to their own $k$-th powers, which leaves only the identity map and the trivial map. The related false statement [[grp.homs.false-aut-of-abelian-is-abelian]] fails for the same reason.
+  *Where the argument fails.* In the choice-of-generator proof of [[grp.homs.aut-of-cyclic]], an automorphism is recorded by the image of one generator. $V_4$ has no single generator, and an automorphism may send its two generators to any two distinct non-identity elements, $3 \cdot 2 = 6$ choices, while a power map $x \mapsto x^k$ sends both generators to their own $k$-th powers, which leaves only the identity map and the trivial map. The related false statement [[grp.homs.false-aut-of-abelian-is-abelian]] fails for the same reason.
 source:
   path: lessons/groups/homomorphisms/10-aut-of-cyclic.md
   first: 456
@@ -15,3 +15,13 @@ references:
 - grp.homs.aut-of-cyclic
 - grp.homs.aut-of-v4
 - grp.homs.false-aut-of-abelian-is-abelian
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The counterexample is $V_4$, a finite abelian group of order $4$.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: The theorem on automorphisms of the four-group gives the six automorphisms of $V_4$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The comparison group is the group of units modulo $4$, of which the text needs only its two elements.

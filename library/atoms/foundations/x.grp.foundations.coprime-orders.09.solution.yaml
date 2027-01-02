@@ -28,8 +28,36 @@ references:
 - grp.foundations.exponent-and-element-orders
 - grp.permutations.order-from-cycle-type
 - grp.zoo.s3-exponent
+requires:
+- atom: grp.foundations.exponent-and-element-orders
+  capability: apply
+  reason: Part 3 gives that the exponent is the least common multiple of the element orders in every part.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It certifies the element orders read off from the powers modulo $24$ and modulo $16$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It supplies the unit groups modulo $24$ and $16$ whose elements are listed and squared.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: It supplies the additive groups modulo $6$ and $10$ in part (e).
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: It justifies that the cycle lengths of a permutation of five points form a partition of $5$ and give the listed shapes.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives the listed orders of the permutations of five points from their cycle lengths.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: 'Its first part lists the elements of $A_4$: $e$, the three double transpositions of order $2$, and the eight $3$-cycles of order $3$.'
 annotations:
   technique_note:
   - None from the registry. Each part lists the element orders and takes their least common multiple.
   related_uses:
   - '[[grp.foundations.eg-exponents-of-small-groups]]; [[grp.zoo.s3-exponent]]; [[grp.abelian.maximal-order-and-exponent]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B12.lean
+  declaration: Arche.Lessons.Sol.L1.B12.exponents
+  scope: All five exponents and whether an element of that order exists, with the element counts in the unit groups
+    and A4, the largest order 6 in S5 and the lcm rule in Z/6 x Z/10. The cycle-type table of S5 is replaced by
+    a direct check.

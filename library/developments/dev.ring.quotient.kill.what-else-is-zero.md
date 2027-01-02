@@ -64,15 +64,17 @@ Draw $a + bi$ on squared paper as the point $(a, b)$. Then to multiply by $i$ is
 Suppose that nobody finds a calculation that makes $1$ zero. This proves nothing, for somebody may find one tomorrow. But one ring map that sends $x$ to $0$, and $1$ not, would settle the matter for ever.
 
 :::pause
-We turned $a + bi$ into $a + 2b$ and then counted by fives. Let $f(a + bi)$ be the class of $a + 2b$ in $\mathbb{Z}/5$. Does $f$ respect products?
+Find a map from $\mathbb{Z}[i]$ to $\mathbb{Z}/5$ that could do this. Does it respect products?
 +++
+If $i$ goes to $2$, then $a + bi$ has to go to the class of $a + 2b$.
+
 We have $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$, and this goes to $ac - bd + 2ad + 2bc$. On the other side $(a + 2b)(c + 2d) = ac + 4bd + 2ad + 2bc$. The two differ by $5bd$, and this is $0$ in $\mathbb{Z}/5$.
 :::
 
-It does, because the two sides differ by a multiple of $5$: in $\mathbb{Z}/5$ the number $2$ really has the square $-1$. Sums and the number $1$ are no problem. So $f$ is a ring map. It sends $i - 2$ to $0$, and the numbers $0, 1, 2, 3, 4$ to five different elements. *So no calculation, however long, makes $1$ zero, and exactly five numbers are left.*
+If $i$ is to go to $2$, then $a + bi$ has to go to $a + 2b$. Let $f(a + bi)$ be the class of this number in $\mathbb{Z}/5$. This map respects products, because $f$ of a product and the product of the values differ by a multiple of $5$, which is $5bd$ for $a + bi$ and $c + di$: in $\mathbb{Z}/5$ the number $2$ really has the square $-1$. Sums and the number $1$ are no problem. So $f$ is a ring map. It sends $i - 2$ to $0$, and the numbers $0, 1, 2, 3, 4$ to five different elements. *So no calculation, however long, makes $1$ zero, and exactly five numbers are left.*
 
 :::figure digits
-At each point $a + bi$ stands its value $f(a + bi)$. A step to the right adds $1$, and a step up adds $2$. The dark points are those that $f$ sends to $0$. They form a tilted net of squares. Adding and subtracting $i - 2$ gives only one row of it. The quarter turn gives the rest.
+At each point $a + bi$ stands its value $f(a + bi)$. A step to the right adds $1$, and a step up adds $2$. The dark points are those that $f$ sends to $0$. They form a tilted net of squares. Adding and subtracting $i - 2$ gives only one row of it. Turn this row by a quarter about $0$, and add each of its points to each point of the first row. This gives the whole net.
 :::
 
 Any other integer $n$ will do in the place of $2$. Then $n^2 + 1$ becomes $0$, so at most $n^2 + 1$ numbers are left. Send $a + bi$ to $a + nb$ in $\mathbb{Z}/(n^2 + 1)$, and the two sides differ by $(n^2 + 1)bd$. So if $i$ is set equal to $n$, exactly $n^2 + 1$ numbers are left. For $n = 0$ this is a single one.
@@ -101,12 +103,12 @@ The products without an element of $X$ do not notice whether $0$ is put in. So t
 
 [^inside]: There may be further elements of $X$ in $r$ or in $s$. This does no harm, for they are elements of $R$ like all the others.
 
-So what calculations make zero are the finite sums of products $rxs$. If $u$ and $v$ are among them, one can go on calculating: $u + v$, $-u$, and $ru$ and $ur$ for every $r$ in $R$ are among them too. A set with this property has [a name][^dedekind].
+So what calculations make zero are the finite sums of products $rxs$. The number of products may be zero, so $0$ is among them. If $u$ and $v$ are among them, one can go on calculating: $u + v$, $-u$, and $ru$ and $ur$ for every $r$ in $R$ are among them too. A set with this property has [a name][^dedekind].
 
 [^dedekind]: Richard Dedekind introduced it in 1871, for numbers, and named it after Ernst Kummer's "ideal numbers". He needed only two conditions, one for sums and differences and one for products. [His text in English, translated by Jeremy Avigad](https://www.andrew.cmu.edu/user/avigad/Papers/ideals71.pdf)
 
 :::atom ring.split.ideals | Ideals
-An *ideal* of a ring $R$ is a subgroup $I$ of $R$ under addition such that, for every $u$ in $I$ and every $r$ in $R$, both $ru$ and $ur$ lie in $I$.
+An *ideal* of a ring $R$ is a subgroup $I$ of $R$ under addition such that, for every $u$ in $I$ and every $r$ in $R$, both $ru$ and $ur$ lie in $I$. To stress *both*, one also says *two-sided ideal*.
 
 If only the products $ru$ are asked for, one speaks of a *left ideal*, and if only the products $ur$, of a *right ideal*.
 :::
@@ -129,7 +131,7 @@ $(X)$ lies in every ideal that contains $X$, and it is the intersection of all t
 
 A ring map $f$ out of $R$ brings an ideal with it, its *kernel*. This is the set of all elements that $f$ sends to $0$. If $f(u) = 0$, then $f(ru) = f(r) \cdot 0 = 0$ and $f(ur) = 0 \cdot f(r) = 0$. So if the kernel contains $X$, it contains all of $(X)$. *A map that sends the generators of an ideal to zero sends the whole ideal to zero.*
 
-If the ring is commutative, $rxs$ is $(rs)x$. Then $(x)$ consists of the multiples of $x$, and $(x, y)$ of all $rx + sy$. Otherwise one needs both sides, and [perhaps several terms with the same $x$][^twice]. In the ring of the $2 \times 2$ matrices with integer entries let $E$ have a single $1$, in the upper left corner. Then
+If the ring is commutative, $rxs$ is $(rs)x$. Then $(x)$ consists of the multiples of $x$, and $(x, y)$ of all $rx + sy$. Otherwise one may need both sides, and [several terms with the same $x$][^twice]. In the ring of the $2 \times 2$ matrices with integer entries let $E$ have a single $1$, in the upper left corner. Then
 
 $$\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = E + \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} E \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} .$$
 
@@ -256,11 +258,13 @@ $$(x_1, \dots, x_n) = (x_1) + \dots + (x_n) .$$
 Here the sum on the right consists of all sums with one term from each $(x_k)$.
 :::
 
-In $\mathbb{Z}$ set $6$ and $10$ to zero. Then $2 \cdot 6 - 10 = 2$ becomes zero, and $6$ and $10$ are even, so $(6, 10) = (6) + (10) = (2)$. And $(6) \cap (10) = (30)$. The sum of two ideals of $\mathbb{Z}$ belongs to the greatest common divisor, and the intersection to the least common multiple.
+In $\mathbb{Z}$ set $6$ and $10$ to zero. Then $2 \cdot 6 - 10 = 2$ becomes zero, and $6$ and $10$ are even, so $(6, 10) = (6) + (10) = (2)$. And $(6) \cap (10) = (30)$. The sum of two ideals of $\mathbb{Z}$ belongs to the greatest common divisor, and the intersection to the least common multiple. The numbers that lie in $(6)$ or in $(10)$ do not form an ideal: $4 = 10 - 6$ lies in neither.
 
-There two wishes were only one wish, $2$. It need not be so. In $\mathbb{Z}[t]$ set $2$ and $t$ to zero. Suppose that one polynomial $p$ did the same work alone. Then $2$ would be a multiple of $p$, so $p$ would be a constant, $\pm 1$ or $\pm 2$. But $t$ is no multiple of $2$. So $p$ would be $\pm 1$, and everything would be zero. Yet the map that puts $0$ for $t$ and counts modulo $2$ spares $1$. *So some ideals do not consist of the multiples of a single element.*
+::drills sums
 
-One can also fulfil the wishes one after the other. First divide by $I$. Then set some cosets to zero in $R/I$. Which cosets follow? Calculate with members in $R$, and find the ideal $J$ that is generated by $I$ and these members. What becomes zero in $R/I$ are the cosets of the elements of $J$. Is the coset of $r$ among them? One need only look at $r$ itself.
+In $\mathbb{Z}$ the two wishes $6$ and $10$ were only one wish, $2$. It need not be so. In $\mathbb{Z}[t]$ set $2$ and $t$ to zero. Suppose that one polynomial $p$ did the same work alone. Then $2$ would be a multiple of $p$, so $p$ would be a constant, $\pm 1$ or $\pm 2$. But $t$ is no multiple of $2$. So $p$ would be $\pm 1$, and everything would be zero. Yet the map that puts $0$ for $t$ and counts modulo $2$ spares $1$. *So some ideals do not consist of the multiples of a single element.*
+
+One can also fulfil the wishes one after the other. First divide by $I$. Then set some cosets to zero in $R/I$. Which cosets follow? Calculate with members in $R$, and find the ideal $J$ that is generated by $I$ and these members. What becomes zero in $R/I$ are the cosets of the elements of $J$. For a sum of products of cosets is the coset of the same sum in $R$, and to add an element of $I$ changes no coset. Is the coset of $r$ among the cosets of the elements of $J$? One need only look at $r$ itself.
 
 :::atom ring.quotient.membership | Which cosets belong
 Let $I$ be an ideal of $R$, and let $H$ be a subgroup of $R$ under addition that contains $I$. The coset $r + I$ is one of the cosets $h + I$ with $h$ in $H$ exactly if $r$ itself lies in $H$.
@@ -271,8 +275,6 @@ For if $r + I = h + I$, then $r - h$ lies in $I$, and so in $H$. That $H$ contai
 For example, set $12$ to zero in $\mathbb{Z}/30$. In $\mathbb{Z}$ we have $(30, 12) = (6)$, since $30 - 2 \cdot 12 = 6$ divides both. So the cosets of $0, 6, 12, 18$ and $24$ become zero, and six elements are left.
 
 ::drills left
-
-::drills sums
 
 ## The same question in a group
 
@@ -288,7 +290,7 @@ Close the first factor at once: $g_0\,x\,g_0^{-1}$. To continue, one has to open
 
 It is $\bigl(g_0\,x\,g_0^{-1}\bigr) \cdot \bigl((g_0g_1)\,y\,(g_0g_1)^{-1}\bigr)$, a product of two conjugates. With more factors it goes on in the same way, and the inverse of a conjugate of $x$ is a conjugate of $x^{-1}$. So what calculations make equal to $e$ are the products of conjugates of the chosen elements and of their inverses. Nothing else must become $e$, for these products form a subgroup that is closed under conjugation, and one can divide by it.
 
-In a ring we found everything closed under sums and under multiplication by all elements. In a group we find everything closed under products and inverses and under conjugation by all elements. This is a *normal subgroup*. So the two definitions, which look so different, say the same thing twice: *closed under every calculation that makes nothing out of nothing.*
+In a ring, what becomes zero is closed under sums and differences, and under multiplication by all elements. This is an ideal. In a group, what becomes $e$ is closed under products and inverses, and under conjugation by all elements. This is a *normal subgroup*. So the two definitions, which look so different, say the same thing twice: *closed under every calculation that makes nothing out of nothing.*
 
 In $S_3$ set $(1\,2\,3)$ equal to $e$. Its conjugates are $(1\,2\,3)$ and $(1\,3\,2)$. With $e$ they are a subgroup of three elements, and two elements are left. Set $(1\,2)$ equal to $e$. All three swaps are conjugate, their products are all of $S_3$, and only $e$ is left.
 
@@ -311,20 +313,20 @@ No. Take the integers with addition. Let $\mathtt{a}$ and $\mathtt{e}$ be $1$, a
 With two pairs $\mathtt{a}$ can be saved, by a map to the integers. But *be* sounds like *bee*. So $\mathtt{e}$ is the identity, and now $\mathtt{a}$ is too. A letter that has gone helps to remove others: without $\mathtt{a}$ and $\mathtt{e}$, *maid* and *made* are $\mathtt{mid}$ and $\mathtt{md}$, and $\mathtt{i}$ goes.
 
 :::pause
-Go on with pairs of your own. Does any letter resist for ever?
+Go on with pairs of your own. How many letters can you remove?
 +++
-None does. In this order each pair removes one more letter, if one leaves out those that have gone:
+All of them. In this order each pair removes one more letter, if one leaves out those that have gone:
 
 - $\mathtt{e}$ be, bee; $\mathtt{a}$ see, sea; $\mathtt{k}$ knight, night; $\mathtt{u}$ by, buy; $\mathtt{o}$ to, too; $\mathtt{w}$ to, two;
 - $\mathtt{n}$ in, inn; $\mathtt{d}$ ad, add; $\mathtt{r}$ bur, burr; $\mathtt{t}$ but, butt; $\mathtt{b}$ climb, clime; $\mathtt{h}$ hour, our;
 - $\mathtt{i}$ maid, made; $\mathtt{s}$ base, bass; $\mathtt{c}$ cent, sent; $\mathtt{y}$ die, dye; $\mathtt{l}$ all, awl; $\mathtt{g}$ rein, reign;
-- $\mathtt{m}$ gram, gramme; $\mathtt{q}$ key, quay; $\mathtt{x}$ tax, tacks; $\mathtt{f}$ draft, draught; $\mathtt{p}$ coup, coo; $\mathtt{z}$ phase, faze;
+- $\mathtt{q}$ key, quay; $\mathtt{x}$ tax, tacks; $\mathtt{f}$ draft, draught; $\mathtt{p}$ coup, coo; $\mathtt{m}$ comptroller, controller; $\mathtt{z}$ phase, faze;
 - $\mathtt{j}$ gene, jean; $\mathtt{v}$ chivvy, chivy.
 :::
 
 You cannot keep a single one. Twenty-six pairs of words, each of them a short calculation, make all 26 letters the identity, whichever group you choose. English spelling has the fate of $\mathbb{Z}[i]$ when $i$ is $0$. [In Turkish one map saves most of the alphabet.][^letters]
 
-[^letters]: Jean-François Mestre, René Schoof, Lawrence Washington and Don Zagier showed in 1993 that nothing is left [in English and in French](https://geodesic.mathdoc.fr/item/EXMA_1993__2_3_233741). For Turkish, Herbert Gangl, Gizem Karaali and Woohyung Lee find [22 letters with no equation between them](https://arxiv.org/abs/1808.04254). Both results are quoted here. Which words sound alike depends a little on who speaks.
+[^letters]: Jean-François Mestre, René Schoof, Lawrence Washington and Don Zagier showed in 1993 that nothing is left [in English and in French](https://geodesic.mathdoc.fr/item/EXMA_1993__2_3_233741). For Turkish, Herbert Gangl, Gizem Karaali and Woohyung Lee find [22 letters with no equation between them](https://arxiv.org/abs/1808.04254). Both results are quoted here. Which words sound alike depends a little on who speaks. And some pairs, such as *bur* and *burr*, *draft* and *draught*, *chivvy* and *chivy*, can be taken as two spellings of one word.
 
 ## What to take with you
 
@@ -400,5 +402,5 @@ So ask what the two conditions force, and nothing else. Begin with a commutative
 
 In the quotient $\mathbb{Z}[s, t]/(s^2, t^2)$ let $x$ and $y$ be the cosets of $s$ and $t$. Then $x^2 = 0$ and $y^2 = 0$, but $xy \ne 0$. So the answer is no.
 
-*If a statement cannot be derived, the quotient is the place where it fails.* One need not guess the example, for the conditions themselves build it.
+*If an equation does not follow from others by calculating, it fails in the ring that is made from these others alone.* One need not guess the example, for the conditions themselves build it.
 :::

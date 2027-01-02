@@ -66,7 +66,7 @@ export default function Twice() {
         <circle cx={wx} cy={wy} r={17} className="twice__without" />
         <circle cx={zx} cy={zy} r={11} className="twice__with" />
         {([[ZERO, "0"], [[1, 0], "1"], [[0, 1], "i"]] as [G, string][]).map(([g, t]) => (
-          <text key={t} x={at(g)[0] + (t === "i" ? -18 : 18)} y={at(g)[1] + (t === "i" ? -10 : 29)} className={t === "i" ? "sym" : undefined}>
+          <text key={t} x={at(g)[0] + (t === "i" ? -18 : t === "1" ? 14 : 18)} y={at(g)[1] + (t === "0" ? 29 : -12)} className={t === "i" ? "sym" : undefined}>
             {t}
           </text>
         ))}

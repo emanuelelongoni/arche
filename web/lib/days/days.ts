@@ -68,7 +68,7 @@ export const POSTS: Record<PostId, Post> = {
     ways: [
       way(ON, "dev.ana.contract.picard.one-future", "cone", "When does a law of change fix the future?", "The same step, repeated on whole films instead of points."),
       way(UNDER, "dev.ana.contract.banach.repeating-a-step", "steps", "When does repeating a step lead to a solution?", "The theorem of the bench, with its proof, and with all of its small print put to the test."),
-      way(ALIKE, "dev.set.numbers.recursion.postman", "follow", "What are the natural numbers, if all we know is what comes next?", "One step, again and again, before there are any distances."),
+      way(ALIKE, "dev.set.numbers.recursion.postman", "digits", "What are the natural numbers, if all we know is what comes next?", "One step, again and again, before there are any distances."),
     ],
     look: "A survey sheet: contour lines, layered tints for the height, a pale sea.",
     cards: { grounds: ["#547748", "#1f4a4d", "#8a5a3c"], line: "#eef1de", spark: "#ffd27a" },

@@ -1,0 +1,72 @@
+reading: dev.set.numbers.recursion.postman
+candidates:
+- title: The last digit, in other number systems
+  asks: >-
+    If one writes numbers in the usual way, with base ten, the last digit of n does not settle the last digit of 2ⁿ. Here n is any of the
+    numbers 0, 1, 2, 3, … Are there other bases b ≥ 2 in which it does?
+  decisions:
+  - see that only the step back from the last digit to 0 can fail, so that everything hangs on whether the doubling is back at 1 after b steps
+  - do not stay with the base b, but read the same numbers in a smaller base, namely a prime factor of b
+  - take the smallest prime factor, because the length of the way back to 1 must then have a factor for which there is no room
+  solution: >-
+    There is none. Let b ≥ 2 be such a base. The numbers 0 and b both end in 0, so 2⁰ = 1 and 2ᵇ end in the same digit in base b. So b divides
+    2ᵇ − 1. Then b is odd, for 2ᵇ − 1 is odd. Let q be the smallest prime factor of b, so q ≥ 3. Look at the remainders on division by q. Begin
+    with 1 and always double. This is a walk among the q − 1 remainders that are not 0, since q is an odd prime. No two of them have the same
+    double. So the walk first comes back to its beginning 1, say after d steps, with d ≤ q − 1, and from there on it runs in a circle of length d. So
+    2ⁿ has the remainder 1 exactly if d divides n. Since q divides b, it divides 2ᵇ − 1, and so d divides b. If d were greater than 1, it
+    would have a prime factor. This would divide b and be at most d, so smaller than q, although q is the smallest one. So d = 1. Then 2 has
+    the remainder 1, and q divides 1. This is impossible.
+  needs: [dev.set.numbers.recursion.postman]
+  uses_subjects: [numbers]
+  for: reading
+  origin: The statement that n divides 2ⁿ − 1 only for n = 1 is classical. The question about number systems is our wording.
+  found: >-
+    One begins by trying bases. In each of them it fails, and always at the same place, where the last digit comes back to 0. So b must divide
+    2ᵇ − 1. Even bases fail at once. For odd ones one tries in vain to work with b itself: the doubling does come back to 1 after some number
+    of steps, but nothing seems to forbid that this number divides b. The idea is to compare this number with the prime factors of b. It
+    divides b, and if one counts on division by a prime factor q, it is smaller than q. That is a contradiction if q is the smallest.
+  next:
+    ask: >-
+      Leave out n = 0, so that n is one of 1, 2, 3, …, and ask for more: in which bases b ≥ 2 does the last digit of n settle the last digit of
+      aⁿ for every whole number a ≥ 0 at once?
+    answer: >-
+      In the bases 2, 6, 42 and 1806. If the last digit settles it, then for n = 1 and n = b + 1 we see that b divides a·(aᵇ − 1) for every a. This is also
+      enough, as one sees by multiplying by powers of a. If p² divided b for a prime p, then a = p would fail, because p²
+      does not divide p·(pᵇ − 1). So b is a product of different primes. Let p be one of them. There is a number a whose powers give all remainders
+      except 0 on division by p (a primitive root), and p divides aᵇ − 1. So p − 1 divides b. Conversely, if b is a product of different primes p for which
+      p − 1 divides b, then by Fermat each p divides a·(aᵇ − 1), and so does b. Now put the primes of b in order. All prime factors of p − 1 are smaller than p
+      and belong to b, and p − 1 divides b. So p − 1 is a product of some of the smaller primes of b, each taken once. The smallest prime is
+      therefore 2. The next has p − 1 = 2, so it is 3. For the next, p − 1 is a divisor of 6 and p is not 2 or 3, so p = 7. Then p − 1 divides 42, and only 43 is new. Then
+      p − 1 would divide 1806 = 2·3·7·43. The divisors of 1806 plus one are 2, 3, 4, 7, 8, 15, 22, 43, 44, 87, 130, 259, 302, 603, 904
+      and 1807 = 13·139, and none of them is a new prime. So b is 2, 2·3, 2·3·7 or 2·3·7·43.
+  by: Opus 5.6
+- title: One town for all ten digits
+  asks: >-
+    A town has a first house and at each house a sign that points to one house, and every house can be reached from the first. An
+    instruction writes a digit at the first house, and at each next house a digit that depends only on the digit before, by a fixed rule.
+    Somebody wants one single town in which every such instruction can be carried out. Is there a finite one? If so, how few houses can it have?
+  decisions:
+  - see that a finite town is a road and a circle, and that an instruction is itself a walk in a town whose houses are the digits
+  - separate the two demands, one on the length of the road and one on the length of the circle
+  solution: >-
+    Yes, with 2529 houses and no fewer. Let the town have m houses on the road and p on the circle, so m + p in all, where m = 0 is
+    allowed. After m steps and after m + p steps one is at the same house, and all other clashes follow from this one, because
+    the rule looks only at the digit. So an instruction can be carried out exactly if its digits after m and after m + p steps are the same.
+    The digits themselves run along a road of m′ digits and then round a circle of p′, with m′ + p′ ≤ 10 and p′ ≥ 1. So the two are the same exactly if
+    m ≥ m′ and p′ divides p. Every pair m′, p′ with m′ + p′ ≤ 10 occurs for some instruction. With p′ = 1 and m′ = 9 we get
+    m ≥ 9. With m′ = 0 we see that p is divisible by 1, 2, …, 10, so by 2520. Conversely m = 9 and p = 2520 serve every
+    instruction. So the smallest number is 2529.
+  needs: [dev.set.numbers.recursion.postman]
+  uses_subjects: [sets, numbers]
+  for: reading
+  origin: ours
+  found: >-
+    One would first count instructions, and there are 10 · 10¹⁰ of them. This leads nowhere. With two digits instead of ten one can try everything,
+    and finds 3 houses. With three digits it is 8 = 2 + 6, and the two parts show themselves.
+  next:
+    ask: And if the rule may look at the house as well?
+    answer: >-
+      Then no finite town will do, not even for two digits. In a finite town with every house reached, one can arrive at some house in two ways.
+      If a sign points to the first house, write 0 there and 1 at each next house. If the signs of two houses a ≠ b lead to one house, write 1 at each
+      next house if one comes from a, and 0 otherwise. In both cases two digits are due at one house.
+  by: Opus 5.6

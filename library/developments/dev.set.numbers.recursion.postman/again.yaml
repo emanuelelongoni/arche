@@ -1,19 +1,29 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
-- part: Three towns with a fault
-  ask: What do the three postulates forbid, and why does the third speak of sets of houses, and not of numbers of steps?
-  say: 'That a sign leads back to the first house $0$, that two signs lead to the same house, and that something is left over. The third
-    says: a set of houses that contains $0$, and with each house the next one, contains all. One cannot say "after some number of steps",
-    because the numbers are what is to be described.'
-- part: Why does the order succeed?
-  ask: Every door gets a value, by induction. Why does this not yet prove that the order can be carried out, and how is the rest shown?
-  say: A map gives each element exactly one value, and the induction does not show that there is only one. Take the smallest set of
-    pairs (house, value) that contains the first pair, and with each pair the one that it requires. A second value at a door could be
-    struck out, because "no way back" and "no meeting" say that nothing requires it. But in a smallest set nothing can be struck out.
+- part: Where did you come from?
+  ask: Which single instruction fails in every town in which one can arrive at some house in two ways, and why does it?
+  say: 'Write "nobody" at the first house $0$, and at each next house $s(n)$ the house $n$ from which one comes. If this gives a map $r$, then
+    $s(n)$ is never $0$, and $r(s(n)) = n$ shows that $s(m) = s(n)$ only if $m = n$. Conversely, if $0$ is no next house and no house is the next
+    one of two, each next house has one origin, and the instruction can be carried out.'
+- part: Nothing left over
+  ask: Why does the third postulate speak of sets of houses, and not of numbers of steps, and what does it say about the origin of a house?
+  say: 'One cannot say "after some number of steps", because the numbers are what is to be described. The postulate says: a set of houses that
+    contains $0$, and with each house the next one, contains all. It follows that every house is $0$ or a next house.'
+- part: One instruction stands for all
+  ask: Every house gets a value, by induction. Why does this not yet prove that an instruction can be carried out, and how does one exclude a second value?
+  say: A map gives each element exactly one value, and the induction shows only that there is at least one. Make a town of the pairs (house, value),
+    and leave out all that can be left out. Then each pair is the first one or comes from another pair in it. If there is no way back and no
+    meeting, a second value at a house would need a second origin, and there is none.
 - part: There is only one such town
-  ask: Two systems satisfy the postulates. Why do they differ only in the names, though nobody has compared their elements?
-  say: There is exactly one map from the first to the second that respects the beginning and the next one, and exactly one back. There
-    and back respects them too, and so does the map that changes nothing. There is only one such map, so there and back changes nothing.
-- part: What all journeys have in common
-  ask: What has a walk in an arbitrary town to do with $\mathbb{N}$, and what happens if the walker comes to an old house?
-  say: The walk is the only map $r$ from $\mathbb{N}$ to the town with $r(0) = c$ and $r(n + 1) = g(r(n))$. The next house depends only
-    on the present one. So if $r(m) = r(n)$ with $m < n$, the walk repeats for ever what it did between $m$ and $n$.
+  ask: Two towns satisfy the postulates. Why do they differ only in the names, though nobody has compared their houses?
+  say: Go through both at once. The pairs that one meets contain exactly one house of the second town for each house of the first. The description
+    of these pairs treats both towns alike, so they also contain exactly one house of the first town for each house of the second.
+- part: One, two, many
+  ask: What happens to a town with nothing left over if each house remembers where one came from, and for which towns does this give nothing new?
+  say: There is one new house for each old one, and the beginning on top. So a finite town gets exactly one house more, before its circle, and the
+    circle stays as long as it was. Forgetting leads back to the old town, and it is a bijection exactly if the first house is no next one
+    and every other house is the next one of exactly one. Where nothing is left over, these are the towns that satisfy the postulates.
+- part: Two who remember nothing
+  ask: Two walkers remember nothing. How do they find the house with two origins in a finite town, and what do they find out in the town of the numbers?
+  say: 'They begin together, and the quick one takes two steps at each move. When they meet, the slow one goes back to the beginning, and both
+    take single steps until they are together again. If they had to move again after that, they stood at two different houses one move earlier, so two signs point to this house. If they
+    had met at the first house itself, a sign leads back to it. Among the numbers they never meet, and at no time do they know this.'

@@ -1,11 +1,48 @@
 owner: dev.set.numbers.recursion.postman
 piles:
+- name: from
+  title: Two ways to arrive
+  show: 1
+  place: after "can all the others be carried out too?"
+  note: '*Look for a second origin.* Go through the next ones, and ask of each where else one could have come from. Do not
+    forget the first element.'
+  items:
+  - id: dev.set.numbers.recursion.postman/one-origin
+    marks: {purpose: test-postulates, capability: recognise, about: [cat.numbers.postulates], needs: [], world: sets of numbers,
+      load: 2, belief: 'One can arrive somewhere in two ways only if the signs run in a circle through several elements.'}
+    form: choice
+    many: true
+    question: 'Each of these sets has a first element and a next one for each element. "Nobody" is to be written at the first
+      element, and at each next element the one from which one comes. Nothing may be due twice with different values. In which
+      of the sets does this work?'
+    options:
+    - All integers, first $0$, and next $n \to n + 1$
+    - The numbers $0, 1, 2, 3, \dots$, first $0$, and next $n \to n + 2$
+    - The numbers $0, 1, 2, 3, \dots$, first $0$, and next $n \to 2n$
+    - The numbers $1, 2, 3, \dots$, first $1$, and next $n \to 2n$
+    - All integers, first $2$, and next $n \to n^2$
+    notes:
+    - What comes before $0$?
+    - ''
+    - What comes after $0$?
+    - ''
+    - Which integers have the square $9$?
+    answer:
+    - 1
+    - 3
+    explanation: 'In the first set $0$ comes after $-1$, so at $0$ both "nobody" and $-1$ are due. In the third $0$ comes after itself.
+      It is tempting to overlook this, because one never leaves $0$. In the last set $9$ comes after $3$ and after $-3$. In the second and the
+      fourth no next element is the first one, and none is the next one of two. That some elements are never reached there, such as the odd numbers
+      in the second set, does no harm to this instruction.'
+    lean:
+      status: open
+      scope: To be written.
 - name: towns
   title: Left over, or asked twice
   show: 2
-  place: after "forbids something that the others allow"
+  place: after "no house has two answers"
   note: '*Leave out what you can.* Keep the first element, and with each element the next one. If something can be thrown
-    away, induction fails. And if one comes to an element twice, look whether the two orders agree.'
+    away, induction fails. And if one comes to an element twice, look whether the same is to be written there both times.'
   items:
   - id: dev.set.numbers.recursion.postman/induction-holds
     marks: {purpose: test-postulates, capability: recognise, about: [cat.numbers.postulates], needs: [], world: small sets
@@ -74,10 +111,43 @@ piles:
       scope: Rules 1, 2 and 3 (counted from 0) can be carried out on the circle of four houses, rules 0 and 4 cannot. For
         every rule on the integers this is possible exactly if four steps from 0 lead back to 0. The numbers listed in the
         explanation are computed.
+- name: fault
+  title: Where does it break?
+  show: 1
+  place: after "So by induction every house has a value"
+  note: '*Ask each line what it proves.* "There is one" and "there is only one" are two claims.'
+  items:
+  - id: dev.set.numbers.recursion.postman/at-least-one
+    marks: {purpose: recursion-can-fail, capability: explain, about: [set.numbers.false-induction-suffices], needs: [],
+      world: any sets, load: 2, belief: Induction alone allows definitions by recursion.}
+    form: fault
+    question: 'Let $N$ be a set with an element $0$ and a map $s : N \to N$. Of these it is known only that every subset
+      that contains $0$, and with each $n$ also $s(n)$, is all of $N$. Someone wants to show that for a set $Y$, an element
+      $c \in Y$ and a map $g : Y \to Y$ there is a map $r : N \to Y$ with $r(0) = c$ and $r(s(n)) = g(r(n))$ for all $n$.
+      Which is the first line that does not follow?'
+    lines:
+    - Write $c$ at $0$. Whenever $y$ is written at $n$, write $g(y)$ at $s(n)$, also if something is written there already.
+    - Let $A$ be the set of all $n$ at which something is written. It contains $0$, and with each $n$ also $s(n)$.
+    - 'So $A = N$: something is written at every element.'
+    - So one value is written at every element, and this defines the map $r$.
+    answer: 3
+    explanation: The first three lines are right. They show that every $n$ has at least one value. But an element may be
+      reached in two ways and get two different values. On the circle $0 \to 1 \to 2 \to 0$ with $c = 0$ and the rule "add
+      $1$" the element $0$ gets $0$ and also $3$. To exclude this for every $Y$, $c$ and $g$ one needs that $0$ is not of
+      the form $s(n)$, and that $s$ is injective.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Postman.lean
+      declaration: Arche.Drills.Items.Postman.at_least_one
+      scope: 'For every N in which induction holds, something is written at every element, so the lines before the last
+        follow. The last does not: on the circle of three with first value 0 and the rule "add 1" the element 0 gets 0 and
+        3, and no map r exists. If 0 is not of the form s(n) and s is injective, there is exactly one value at each element
+        and exactly one map r; conversely, given induction, a map r for all Y, c and g forces both conditions. That the
+        first line is only an instruction is left to the reader.'
 - name: orders
   title: And so on
-  show: 3
-  place: after "that the steps fit together"
+  show: 2
+  place: after the guess is shown again
   note: '*First value, then the rule.* The rule for the next value may use the value before, and also the place where one
     is. Write down the first few values.'
   items:
@@ -129,33 +199,6 @@ piles:
       declaration: Arche.Drills.Items.Postman.name_the_rule
       scope: 'The sum r(n) = 1 + 2 + … + n satisfies r(n + 1) = g(n, r(n)) for all n with the rule y + n + 1 and with none
         of the other three. It is also proved what each rule gives from 0: n, the sum up to n - 1, r itself, and 0 everywhere.'
-  - id: dev.set.numbers.recursion.postman/at-least-one
-    marks: {purpose: recursion-can-fail, capability: explain, about: [set.numbers.false-induction-suffices], needs: [],
-      world: any sets, load: 2, belief: Induction alone allows definitions by recursion.}
-    form: fault
-    question: 'Let $N$ be a set with an element $0$ and a map $s : N \to N$. Of these it is known only that every subset
-      that contains $0$, and with each $n$ also $s(n)$, is all of $N$. Someone wants to show that for a set $Y$, an element
-      $c \in Y$ and a map $g : Y \to Y$ there is a map $r : N \to Y$ with $r(0) = c$ and $r(s(n)) = g(r(n))$ for all $n$.
-      Which is the first line that does not follow?'
-    lines:
-    - Write $c$ at $0$. Whenever $y$ is written at $n$, write $g(y)$ at $s(n)$, also if something is written there already.
-    - Let $A$ be the set of all $n$ at which something is written. It contains $0$, and with each $n$ also $s(n)$.
-    - 'So $A = N$: something is written at every element.'
-    - So one value is written at every element, and this defines the map $r$.
-    answer: 3
-    explanation: The first three lines are right. They show that every $n$ has at least one value. But an element may be
-      reached in two ways and get two different values. On the circle $0 \to 1 \to 2 \to 0$ with $c = 0$ and the rule "add
-      $1$" the element $0$ gets $0$ and also $3$. To exclude this for every $Y$, $c$ and $g$ one needs that $0$ is not of
-      the form $s(n)$, and that $s$ is injective.
-    lean:
-      status: certified
-      path: lean/Arche/Drills/Items/Postman.lean
-      declaration: Arche.Drills.Items.Postman.at_least_one
-      scope: 'For every N in which induction holds, something is written at every element, so the lines before the last
-        follow. The last does not: on the circle of three with first value 0 and the rule "add 1" the element 0 gets 0 and
-        3, and no map r exists. If 0 is not of the form s(n) and s is injective, there is exactly one value at each element
-        and exactly one map r; conversely, given induction, a map r for all Y, c and g forces both conditions. That the
-        first line is only an instruction is left to the reader.'
 - name: one-town
   title: The same with other names
   show: 3

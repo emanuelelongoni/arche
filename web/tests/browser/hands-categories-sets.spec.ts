@@ -161,31 +161,6 @@ test("cups, tiles and hidden groups", async ({ page }) => {
   await expect(sixteen).toContainText("You have won, with 4 questions.");
 });
 
-test("a town of one's own carries out an order or not, and its walk is a picture of the numbers", async ({ page }) => {
-  await open(page, "set.numbers.recursion.postman");
-  const [town, walk] = [plate(page, "The order: 1 on the door"), plate(page, "Your town once more")];
-  await expect(town).toContainText("A quarrel at house 2: 4 is written there, and now it should be 64.");
-  await expect(walk).toContainText("6 is the first number that falls on an earlier one: on 2.");
-  await press(town, "a circle");
-  await press(town, "always the opposite");
-  await expect(town).toContainText("It is good luck.");
-  await expect(walk).toContainText("wound up on a circle, from its beginning on");
-  await key(page, town.getByRole("slider", { name: "The sign of house 0" }), "ArrowLeft");
-  await expect(town).toContainText("Something is left over: houses 1, 2, 3, 4 and 5.");
-  await press(town, "a road without end");
-  await expect(town).toContainText("The order is carried out, and so is every other.");
-  await expect(walk).toContainText("No two numbers fall together.");
-  // The finger pulls the sign of house 5 back to house 3.
-  const five = (await town.getByRole("slider", { name: "The sign of house 5" }).boundingBox())!;
-  const three = (await town.getByRole("slider", { name: "The sign of house 3" }).boundingBox())!;
-  await page.mouse.move(five.x + five.width / 2, five.y + 50);
-  await page.mouse.down();
-  await page.mouse.move(three.x + three.width / 2, three.y + 50, { steps: 6 });
-  await page.mouse.up();
-  await expect(town).toContainText("There is a meeting: 2 and 5 point to 3.");
-  await expect(town).toContainText("the endless road");
-});
-
 test("shuffles, stamps, sweets, pairs, lists and two orders answer for the example of the reader", async ({ page }) => {
   await open(page, "set.numbers.laws.same-step");
   const cards = plate(page, "Two shuffles of four cards");

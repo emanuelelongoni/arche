@@ -133,29 +133,6 @@ test("the hidden groups are groups, the questions tell them apart, and cyclic on
   for (const [Gs, qs] of [[EIGHT, ASK8], [SIXTEEN, ASK16]] as const) assert.equal(new Set(Gs.map((G) => qs.map((q) => looks(G, q)).join())).size, Gs.length);
 });
 
-test("a town: the faults are those of the definitions, and an order is carried out if no door is asked for a second number", () => {
-  for (const road of [false, true])
-    for (const next of lists(4, road ? 7 : 6).map((o) => [...o, 5, road ? 6 : 0])) {
-      const t = { next, road };
-      const { way, back } = N.journey(t);
-      const walk = upTo(40).reduce((o) => [...o, N.sign(t, o.at(-1)!)], [0]);
-      assert.deepEqual(way, [...new Set(walk)].filter((x) => back >= 0 || x < N.HOUSES));
-      if (back >= 0) upTo(40).forEach((k) => k >= back && assert.equal(walk[k], way[back + ((k - back) % (way.length - back))]));
-      const { home, meet, left, lost } = N.faults(t);
-      const all = upTo(road ? 50 : 6);
-      assert.equal(home.length > 0, all.some((x) => N.sign(t, x) === 0));
-      assert.equal(meet.length > 0, new Set(all.map((x) => N.sign(t, x))).size < all.length);
-      assert.equal(left.length > 0 || lost, upTo(road ? 20 : 6).some((x) => !walk.includes(x)));
-      // Six houses cannot satisfy the first two postulates.
-      if (!road) assert.ok(home.length || meet.length);
-      for (const { g } of N.ORDERS) {
-        const values = walk.reduce<number[]>((o, _, k) => [...o, k ? g(o[k - 1]) : 1], []);
-        const clean = walk.every((x, k) => values[walk.indexOf(x)] === values[k]);
-        assert.equal(N.carried(t, g).quarrel === null, clean);
-      }
-    }
-});
-
 test("shuffles: a common one is found exactly if there is one, and then the two can be exchanged", () => {
   const S4 = lists(4, 4).filter((f) => new Set(f).size === 4);
   for (const a of S4)

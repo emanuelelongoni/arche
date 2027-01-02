@@ -1,0 +1,120 @@
+id: grp.linear.sylow-subgroups-of-sl2.proof-who-fixes-a-vector
+kind: proof
+cluster: linear
+status: draft
+proves: grp.linear.sylow-subgroups-of-sl2
+title: Ask who fixes a vector
+gist: An element that fixes a nonzero vector has order 1 or p, so for all other primes the Sylow subgroups fix nothing,
+  and this alone gives their shape.
+body: |-
+  *The idea*
+
+  The elements of $SL_2(\mathbb F_q)$ that fix a given nonzero vector form a Sylow $p$-subgroup. So a Sylow subgroup for any other prime, odd or not, has no element except $I$ that fixes a nonzero vector. Groups of this kind are cyclic or generalised quaternion. For the prime $2$ only one question is left, and the orders of the elements answer it: $2$ is the only prime that can divide both $q-1$ and $q+1$.
+
+  *Notation*
+
+  Let $G=SL_2(\mathbb F_q)$, where $q$ is a power of the prime $p$. Its order is $q(q-1)(q+1)$ [[grp.linear.order-of-sl]]. For $v\ne0$ in $\mathbb F_q^2$ let $G_v$ be the group of all $g\in G$ with $gv=v$. We write $e_1=(1,0)$, as a column.
+
+  *The argument*
+
+  *Step 1.* The groups $G_v$ are the Sylow $p$-subgroups. A matrix of determinant $1$ with first column $e_1$ has the form $\begin{pmatrix}1&a\\0&1\end{pmatrix}$. So $G_{e_1}=U$, and $U$ has $q$ elements. Multiplying two such matrices adds the numbers $a$. So $U$ is isomorphic to the additive group of $\mathbb F_q$, and $u^p=I$ for $u\in U$. As $p$ does not divide $(q-1)(q+1)$, the group $U$ is a Sylow $p$-subgroup. Every $v\ne0$ is the first column of a matrix $g\in G$, so $v=ge_1$ and $G_v=gUg^{-1}$. By Sylow's theorem [[grp.sylow.conjugacy]] all Sylow $p$-subgroups have this form.
+
+  *Step 2.* The Sylow $p$-subgroups correspond to the lines. The matrix in $U$ with $a=1$ fixes only the multiples of $e_1$. So the vectors that are fixed by all of $G_v=gUg^{-1}$ are the multiples of $ge_1=v$. Thus $G_v$ determines the line of $v$. Conversely $G_{cv}=G_v$ for $c\ne0$, so the line determines $G_v$. This is the bijection in part 1, and there are $(q^2-1)/(q-1)=q+1$ lines. For $g\in G$ we have $gUg^{-1}=G_{ge_1}$. It equals $U$ exactly if $ge_1$ is a multiple of $e_1$, that is, if $g$ is upper triangular. There are $q(q-1)$ such matrices of determinant $1$. This proves part 1.
+
+  *Step 3.* If $g\in G$ fixes a nonzero vector and $p$ does not divide the order of $g$, then $g=I$. By Step 1 we have $g^p=I$.
+
+  *Step 4.* If $p$ does not divide the order of $g\in G$, this order divides $q-1$ or $q+1$. Let $\lambda$ be an eigenvalue of $g$ in an extension field of $\mathbb F_q$. Since $\det g=1$, the characteristic polynomial is $(x-\lambda)(x-\lambda^{-1})$. Its coefficients lie in $\mathbb F_q$ and do not change if one raises them to the power $q$. So $\lambda^q$ is a root too. Hence $\lambda^q=\lambda$ or $\lambda^q=\lambda^{-1}$, and $\lambda^m=1$ with $m=q-1$ or $m=q+1$. Then $1$ is an eigenvalue of $g^m$, so $g^m$ fixes a nonzero vector of $\mathbb F_q^2$. By Step 3 $g^m=I$.
+
+  *Step 5.* Let $r\neq p$ be a prime that divides $|G|$, and let $S$ be a Sylow $r$-subgroup. By Step 3 no element of $S$ except $I$ fixes a nonzero vector. By [[grp.linear.no-fixed-vector]] $S$ is cyclic, or $r=2$ and $S$ is a generalised quaternion group. The order of $S$ is the largest power of $r$ that divides $(q-1)(q+1)$.
+
+  *Step 6.* If $r$ is odd, then $r$ divides only one of the numbers $q-1$ and $q+1$, because their difference is $2$. So $S$ is cyclic, and its order is the largest power of $r$ dividing this number. This is part 2.
+
+  *Step 7.* If $r=2$, then $q$ is odd and both $q-1$ and $q+1$ are even. One of them is divisible by $4$. So the order $2^n$ of $S$ is at least $8$, and it divides neither $q-1$ nor $q+1$. By Step 4 no element of $S$ has order $2^n$. So $S$ is not cyclic, and $S\cong Q_{2^n}$. Let $u\in S$ have order $2$. Then $(u-I)(u+I)=0$. Since $u$ fixes only the vector $0$, the matrix $u-I$ is invertible, and $u=-I$. This is part 3.
+
+  *Step 8.* The quotient by $Z=\{I,-I\}$ for odd $q$. By [[grp.linear.centre-of-gl]] $Z$ is the centre of $G$. The Sylow subgroups of $G/Z$ are the images of those of $G$ [[grp.sylow.sylow-of-quotient]]. For an odd prime $\ell$ a Sylow $\ell$-subgroup meets $Z$ only in $I$, so it is mapped isomorphically onto its image. For the prime $2$ we have $Z\le S$, and $-I$ is the only element of order $2$ in $S\cong Q_{2^n}$. By [[grp.pgroups.generalised-quaternion-properties]] $Z$ is the centre of $S$, and $S/Z$ is $D_{2^{n-2}}$ for $n\ge4$ and a Klein four-group for $n=3$. We have $n=3$ exactly if neither $q-1$ nor $q+1$ is divisible by $8$, that is, if $q\equiv3$ or $5\pmod 8$. This is part 4. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-31-weekly.md
+  original: true
+requires:
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: The order shows that the stabiliser of a vector is a Sylow subgroup and gives the orders of the others.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: All Sylow p-subgroups are conjugate to the stabiliser of the first basis vector.
+- atom: grp.linear.no-fixed-vector
+  capability: apply
+  reason: It gives the shape of the Sylow subgroups for all primes other than p.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The centre consists of I and −I for odd q.
+- atom: grp.sylow.sylow-of-quotient
+  capability: apply
+  reason: It describes the Sylow subgroups of the quotient by the centre.
+- atom: grp.pgroups.generalised-quaternion-properties
+  capability: apply
+  reason: It gives the quotient of a generalised quaternion group by its centre.
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: notation
+  title: Notation
+- id: argument
+  title: The argument
+steps:
+- id: stabilisers
+  title: Stabilisers of vectors
+  output: The stabilisers of the nonzero vectors are the Sylow p-subgroups; they are elementary abelian of order
+    q.
+- id: lines
+  title: Lines
+  output: The Sylow p-subgroups correspond to the q + 1 lines, and the normaliser of U consists of the upper triangular
+    matrices.
+  after:
+  - stabilisers
+- id: no-fixed
+  title: No fixed vector
+  output: An element of order prime to p that fixes a nonzero vector is I.
+  after:
+  - stabilisers
+- id: orders
+  title: Orders of elements
+  output: An order that is not divisible by p divides q − 1 or q + 1.
+  after:
+  - no-fixed
+- id: shape
+  title: One reason for all other primes
+  output: For r ≠ p a Sylow r-subgroup is cyclic, or r = 2 and it is generalised quaternion.
+  after:
+  - no-fixed
+- id: odd
+  title: Odd primes
+  output: Part 2 of the theorem.
+  after:
+  - shape
+- id: two
+  title: The prime 2
+  output: Part 3 of the theorem.
+  after:
+  - orders
+  - shape
+- id: quotient
+  title: The quotient by the centre
+  output: Part 4 of the theorem.
+  after:
+  - odd
+  - two
+hypotheses:
+- hypothesis: The determinant is 1
+  used_in:
+  - stabilisers
+  - orders
+- hypothesis: The field is finite, with q elements
+  used_in:
+  - stabilisers
+  - lines
+  - orders
+  - shape
+  - odd
+  - two

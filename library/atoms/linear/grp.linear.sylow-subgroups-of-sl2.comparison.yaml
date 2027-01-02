@@ -1,0 +1,55 @@
+id: grp.linear.sylow-subgroups-of-sl2.comparison
+kind: comparison
+cluster: linear
+status: draft
+compares:
+- grp.linear.sylow-subgroups-of-sl2.proof-a-single-involution-forces-quaternion
+- grp.linear.sylow-subgroups-of-sl2.proof-who-fixes-a-vector
+title: Large cyclic subgroups, or no fixed vectors
+gist: One proof exhibits subgroups prime by prime, the other uses one property that all primes except the characteristic
+  share.
+body: |-
+  *What each proof does*
+
+  [[grp.linear.sylow-subgroups-of-sl2.proof-a-single-involution-forces-quaternion]] constructs two cyclic subgroups, one of order $q-1$ and one of an order divisible by $q+1$. An odd prime $r\ne p$ finds its Sylow subgroup in one of them. For the prime $2$ neither is large enough. There the proof uses that $-I$ is the only element of order $2$, and a nonabelian subgroup of order $8$.
+
+  [[grp.linear.sylow-subgroups-of-sl2.proof-who-fixes-a-vector]] constructs no subgroup for the primes $r\ne p$. It uses that an element which fixes a nonzero vector has order $1$ or $p$. So every Sylow subgroup for another prime moves every nonzero vector, and [[grp.linear.no-fixed-vector]] gives its shape.
+
+  *How they are related*
+
+  They are different ideas for the odd primes. For the prime $2$ both end with the same theorem on groups with one subgroup of order $2$ [[grp.pgroups.unique-subgroup-of-order-p]], and the second proof uses it for all primes. In the first proof the exception is found by looking for it. In the second it has a reason: the order of an element divides $q-1$ or $q+1$ if it is prime to $p$, and $2$ is the only prime that can divide both numbers. The first proof shows more of the group, namely the two cyclic subgroups themselves.
+
+  *How far it reaches*
+
+  The second proof does not depend on the dimension, or on a finite field. Whenever a finite group acts linearly and only the identity fixes a nonzero vector, its Sylow subgroups are cyclic or generalised quaternion. For real orthogonal matrices this says which Sylow subgroups a finite group can have if every element except the identity moves every point of a sphere. Two commuting orthogonal matrices of prime order $r$ that generate a group of order $r^2$ never have this property, in any dimension.
+
+  Here a small theorem touches the classification of the finite simple groups. There one asks which $2$-groups can be Sylow subgroups of a simple group that is not commutative. The cyclic ones cannot, and by a theorem of Brauer and Suzuki the generalised quaternion groups cannot either. So $SL_2(\mathbb F_q)$ for odd $q$ is not simple already because of its Sylow $2$-subgroups, and its central element $-I$ shows it directly.
+
+  *Where it stops*
+
+  The reason is gone as soon as an element of order prime to $p$ fixes a vector. In $GL_2(\mathbb F_q)$ the matrix $\operatorname{diag}(1,c)$ with $c\ne1$ does so, and for an odd prime $r$ dividing $q-1$ the Sylow $r$-subgroups are not cyclic [[grp.linear.false-odd-sylow-of-gl2-cyclic]]. In $SL_3(\mathbb F_q)$ the matrix $\operatorname{diag}(1,c,c^{-1})$ does the same, and for a prime $r$ dividing $q-1$ the diagonal matrices contain a group of order $r^2$ that is not cyclic.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-31-weekly.md
+  original: true
+requires:
+- atom: grp.linear.sylow-subgroups-of-sl2.proof-a-single-involution-forces-quaternion
+  capability: read
+  reason: The proof with two cyclic subgroups and one involution.
+- atom: grp.linear.sylow-subgroups-of-sl2.proof-who-fixes-a-vector
+  capability: read
+  reason: The proof that asks which elements fix a vector.
+- atom: grp.linear.no-fixed-vector
+  capability: read
+  reason: The general theorem behind the second proof.
+references:
+- grp.pgroups.unique-subgroup-of-order-p
+- grp.linear.false-odd-sylow-of-gl2-cyclic
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: how-they-are-related
+  title: How they are related
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops

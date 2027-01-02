@@ -1,0 +1,31 @@
+id: grp.linear.no-fixed-vector
+kind: statement
+cluster: linear
+status: draft
+title: Groups in which only the identity fixes a vector
+gist: If no element except the identity fixes a nonzero vector, the Sylow subgroups can have only two shapes.
+body: |-
+  Let $V\ne0$ be a vector space over a field $F$, and let $G$ be a finite group of invertible linear maps from $V$ to $V$. Suppose that for $g\in G$ with $g\ne e$ the only vector $v$ with $gv=v$ is $v=0$.
+
+  (a) The characteristic of $F$ does not divide $|G|$.
+
+  (b) For a prime $r$, every subgroup of $G$ of order $r^2$ is cyclic.
+
+  (c) For an odd prime $r$ every Sylow $r$-subgroup of $G$ is cyclic. A Sylow $2$-subgroup of $G$ is cyclic or a generalised quaternion group [[grp.zoo.dicn]].
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-31-weekly.md
+  original: true
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: The elements of the group are linear maps.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part (c) describes the Sylow subgroups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts (b) and (c) say that subgroups are cyclic.
+- atom: grp.zoo.dicn
+  capability: recognise
+  reason: The generalised quaternion groups are the exception at the prime 2.
+references: []

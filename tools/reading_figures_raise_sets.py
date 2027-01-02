@@ -71,10 +71,10 @@ with Fig("misfits", 282) as f:
         f.text(x, 271, "–" if n == 0 else str(n - 1), size=13)
     f.text(180, 247, "…"); house(f, 226, 242, "c"); f.loop(226, 240); f.text(226, 271, "itself", size=13)
 
-with Fig("columns", 300, 640) as f:
+with Fig("columns", 300, 440) as f:
     Y = lambda y: 250 - 40 * math.log2(y)
-    for left, width, sign, count in ((70, 3, lambda n: (n + 1) % 3, 6), (370, 5, lambda n: n + 1, 5)):
-        X = lambda n: left + (70 if width == 3 else 52) * n
+    for left, width, sign, count in ((54, 3, lambda n: (n + 1) % 3, 6), (252, 5, lambda n: n + 1, 5)):
+        X = lambda n: left + (48 if width == 3 else 36) * n
         way = reached((0, 1), lambda p: (sign(p[0]), 2 * p[1]), count - 1)[:count]
         per = [sum(n == m for m, _ in way) for n in range(width)]
         assert per == ([2, 2, 2] if width == 3 else [1] * 5)
@@ -88,13 +88,15 @@ with Fig("columns", 300, 640) as f:
             f.arrow(X(p[0]), Y(p[1]), X(q[0]), Y(q[1]), cut=(9, 9), head=5)
         x, y = way[-1]
         u, v = sign(x), 2 * y
-        f.path(f"M{n1(X(x) + (X(u) - X(x)) * .16)} {n1(Y(y) + (Y(v) - Y(y)) * .16)}L{n1(X(x) + (X(u) - X(x)) * .42)} {n1(Y(y) + (Y(v) - Y(y)) * .42)}", more=' stroke-dasharray="3 4"')
+        p, q, a, b = X(x), Y(y), X(u) - X(x), Y(v) - Y(y)
+        one = math.hypot(a, b)
+        f.path(f"M{n1(p + 8 * a / one)} {n1(q + 8 * b / one)}L{n1(p + 34 * a / one)} {n1(q + 34 * b / one)}", more=' stroke-dasharray="3 4"')
         for n, y in way:
             f.dot(X(n), Y(y), "a", 6.5)
         for k in range(6):
-            f.text(left - 30, Y(2 ** k) + 5, str(2 ** k), "end", size=15)
+            f.text(left - 20, Y(2 ** k) + 5, str(2 ** k), "end", size=15)
         if width == 5:
-            f.text(X(5) - 12, 284, "…", size=15)
+            f.text(X(5) - 6, 284, "…", size=15)
 
 with Fig("both", 200) as f:
     X, Y = lambda n: 76 + 46 * n, lambda k: 156 - 40 * k

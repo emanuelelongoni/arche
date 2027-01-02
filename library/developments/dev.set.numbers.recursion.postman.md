@@ -35,7 +35,7 @@ After $9$ comes $0$ again. In the first row $3 + 7 = 10$, and a $0$ stands there
 Among the numbers $0, 1, 2, \dots$ themselves nobody is afraid of such a clash. One says "and so on" and means a definite thing. But the ten digits have a first one too, and each of them has a next one. *What do the numbers have that the digits have not?*
 
 :::write guess line
-What must a place be like, so that every instruction of this kind, "begin with this, and then always do that", can be carried out in it? Guess in one line.
+What must a place be like, so that every instruction of this kind, "begin with this, and then always do that", can be carried out in it, and in exactly one way? Guess in one line.
 :::
 
 ## Where did you come from?
@@ -92,7 +92,9 @@ What must stand at $\infty$?
 A positive whole number that is its own double. There is none. (If $0$ were allowed as a value, it would do.)
 :::
 
-Nothing clashes at $\infty$. The walk from $0$ simply never comes there, and so the instruction cannot tell what to write. Houses of this kind must be forbidden as well.
+Nothing clashes at $\infty$, and still nothing can stand there. The walk from $0$ never comes to this house, so what stands at $0$ does not settle what stands at $\infty$.
+
+Another time one has too much choice. Take all the numbers, begin at $0$, and let the sign at $n$ lead to $n + 2$. The walk never comes to $1, 3, 5, \dots$, and one may begin at $1$ with any value one likes. But an instruction should say exactly what stands at each house. So we forbid houses that are left over.
 
 :::pause
 We should like to demand: "every house is reached from $0$ after some number of steps". Why may we not say this here? And how can one say it otherwise?
@@ -114,12 +116,14 @@ Let $N$ be a set with an element $0$ and a map $s : N \to N$. The *Dedekind–Pe
 If they hold, the elements of $N$ are called *numbers*, and $s(n)$ is the *successor* of $n$.
 :::
 
-The first two together say that *where from* can be carried out. None of the three follows from the others, as [three small towns][^misfits] show.
+The first two together say that *where from* can be carried out. None of the three follows from the others, as [three towns][^misfits] show.
 
 [^misfits]: ![misfits]
   In each row one postulate fails and the other two hold. Below each house: where one comes from. Above, a sign leads back to the first house. In the middle, two signs lead to one house. Below, one house is left over.
 
 The third postulate makes proofs possible. To show something for every number, let $A$ be the set of the numbers for which it is true. Show that $0$ is in $A$, and that with $n$ also $s(n)$ is in $A$. Then $A = N$. This is a *proof by induction*.
+
+For example, *no number is its own next one*. Let $A$ be the set of all $n$ with $s(n) \ne n$. It contains $0$, because $0$ is not a next house at all. Now let $n$ be in $A$. Then $n$ and $s(n)$ are two different houses, so by "no meeting" their next houses are different too: $s(n) \ne s(s(n))$. So $s(n)$ is in $A$. Hence $A = N$.
 
 :::pause
 Show by induction: in a town with nothing left over, every house is the first one or a next one.
@@ -155,7 +159,7 @@ Its houses are the pairs $(n, y)$, to be read as "at $n$ stands $y$". The first 
 Doubling, in two towns. Across: the houses. Up: some of the values. The dark points are the pairs in $R$, with their signs. On the left the town is the circle $0 \to 1 \to 2 \to 0$, and each house gets one value after the other. On the right the town is $0 \to 1 \to 2 \to \cdots$, and each house has one value.
 :::
 
-$R$ contains the first pair, and with each pair the next one, because all those sets do. And in $R$ nothing is left over any more: a part of $R$ that contains the first pair, and with each pair the next, is itself one of those sets, and so it contains $R$. Therefore in $R$, too, *every pair is the first one, or the next one of a pair in $R$*. This is all we need.
+$R$ contains the first pair, and with each pair the next one, because all those sets do. And in $R$ nothing is left over any more: a part of $R$ that contains the first pair, and with each pair the next, is itself one of those sets, and so it contains $R$. Therefore in $R$, too, *every pair is the first one, or the next one of a pair in $R$*.
 
 :::atom set.numbers.recursion | Instructions can be carried out
 Let $N$ with $0$ and $s$ satisfy the postulates. Let $Y$ be a set, $c \in Y$, and let $g : N \times Y \to Y$ be a map. Then there is exactly one map $r : N \to Y$ with
@@ -230,7 +234,7 @@ Yes. Leave out what can be left out, and $1, 2, 4, 8, \dots$ remains. The number
 On the circle $0 \to 1 \to 2 \to 0$ this does not help. There nothing can be left out.
 :::
 
-So there are natural numbers as soon as there is a set that can be mapped injectively to a proper part of itself. That there is such a set cannot be proved from finite sets. [It is an axiom][^infinity], the *axiom of infinity*.
+So there are natural numbers as soon as there is a set that can be mapped injectively to a proper part of itself. That there is such a set does not follow from the other axioms of set theory. [It is an axiom of its own][^infinity], the *axiom of infinity*.
 
 [^infinity]: Dedekind thought in 1888 that he could prove it. For $X$ he took all things that can be objects of his thought, and for $t(x)$ the thought that $x$ can be such an object. Today one does not accept "all things" as a set.
 
@@ -259,15 +263,15 @@ Now the second of them can be reached from the first, and from itself. So it bec
 
 *Remembering adds exactly one house.* For each old house $y$ there is one new house $(g(y), y)$, all these are different because of their second entries, and $(c, \text{nobody})$ comes on top. None of them can be left out. So a town with $k$ houses becomes one with $k + 1$, and in a finite town there is always something left to remember.
 
-One can also see *where* the house is added. By the recursion theorem there is exactly one walk through the old town, a map $r : \mathbb{N} \to Y$ with $r(0) = c$ and $r(n + 1) = g(r(n))$, where $Y$ is the set of its houses. In the new town one stands after $n + 1$ steps at $(r(n + 1), r(n))$. When is this an old place? Exactly when $r(n)$ was one, for $r(n)$ decides $r(n + 1)$. So everything happens [as before, one step later][^lasso]: one more house stands before the circle, and the circle is as long as it was.
+One can also see *where* the house is added. By the recursion theorem there is exactly one walk through the old town, a map $r : \mathbb{N} \to Y$ with $r(0) = c$ and $r(n + 1) = g(r(n))$, where $Y$ is the set of its houses. In the new town one stands after $n + 1$ steps at $(r(n + 1), r(n))$. When has one been there before? Exactly when one had already been at $r(n)$ in the old town, for $r(n)$ decides $r(n + 1)$. So everything happens [as before, one step later][^lasso]: one more house stands before the circle, and the circle is as long as it was.
 
-[^lasso]: If a walk comes to an old house, it repeats from there on for ever, since each house decides the next. So a town with nothing left over is $\mathbb{N}$ with other names, or it is finite: a circle, perhaps with a road that leads to it. A circle without a road violates only "no way back". A circle with a road violates only "no meeting".
+[^lasso]: If a walk comes to a house where it has been before, it repeats from there on for ever, since each house decides the next. So a town with nothing left over is $\mathbb{N}$ with other names, or it is finite: a circle, perhaps with a road that leads to it. A circle without a road violates only "no way back". A circle with a road violates only "no meeting".
 
 Is there a town to which remembering gives nothing new? Forgetting leads back, from $(x, y)$ to $x$. Every house is found in this way, and it is found only once exactly if it has a single origin: it is the first house and no next one, or it is the next one of exactly one house. These are the towns that satisfy the postulates. In $\mathbb{N}$ the new house $(n + 1, n)$ says nothing that $n + 1$ did not say already.
 
-*The natural numbers are the town that has nothing to remember: each number is the first, or the next one of exactly one number.* [They too get one house more][^lambek], and they do not notice it: $n \mapsto n + 1$ matches all numbers with the numbers without $0$.
+*Among the towns in which nothing is left over, the natural numbers are the one that has nothing to remember: each number is the first and no next one, or the next one of exactly one number.* [They too get one house more][^lambek], and they do not notice it: $n \mapsto n + 1$ matches all numbers with the numbers without $0$.
 
-[^lambek]: In the language of categories: $\mathbb{N}$ matches $1 + \mathbb{N}$, "one thing more than $\mathbb{N}$", and it has exactly one walk into every town. With this last property as definition it is called a *natural numbers object*. That one element is made in two ways, as $0$ or as a next one, [is also how one introduces it as a type](/read/dev.logic.objects.constructors.a-world-of-points).
+[^lambek]: In the language of categories: $\mathbb{N}$ matches $1 + \mathbb{N}$, "one thing more than $\mathbb{N}$", and it has exactly one walk into every town. With this last property as definition it is called a *natural numbers object*. That each element is made in one of two ways, as $0$ or as a next one, [is also how one introduces it as a type](/read/dev.logic.objects.constructors.a-world-of-points).
 
 The old question is useful in finite towns too. Let somebody walk in a town with finitely many houses, where no two signs point to the same house. At some time they come to a house in which they have been before.
 
@@ -281,21 +285,23 @@ Without meetings a walk in a finite town comes back to its beginning before it s
 
 ## Two who remember nothing
 
-What if nobody can remember anything, neither the houses nor the walker? Somebody who walks alone then passes the house with two origins again and again, and it looks like any other. But [two together][^two] can find it.
+You walk in an unknown town and can remember nothing. Will you ever notice that the way has come back to where it was? Not if you are alone. You may go round a circle for ever, and every house looks new. But [two together][^two] can find out.
 
 [^two]: Computer programs find out in this way whether a calculation has begun to repeat itself, without storing what they have seen. Donald Knuth ascribes the idea to Robert Floyd (*The Art of Computer Programming*, volume 2).
 
-They begin together at the first house. At each move the slow one takes one step and the quick one takes two, and after each move they look whether they stand at the same house. As soon as they do, the slow one goes back to the beginning. From now on both take one step at each move, until they stand together again. (If they have met at the first house, this is so at once.)
+They know the way back to the first house, and they see whether they stand together. They need nothing else. They begin together at the first house. At each move the slow one takes one step and the quick one takes two, and after each move they look whether they stand at the same house. As soon as they do, the slow one goes back to the beginning. From now on both take one step at each move, until they stand together again. (If they have met at the first house, this is so at once.)
 
 ::live set-numbers/arrivals show=two
 
 :::pause
-The second time they always stand together at the house that one can reach in two ways. Why?
+What is special about the house at which they stand together the second time? Ask where they came from.
 +++
-Ask where they came from. One move earlier they stood at two different houses, for otherwise they would have been together before. So the signs of two houses point to the house where they stand.
+One can reach it in two ways. One move earlier they stood at two different houses, for otherwise they would have been together before.
 
 If no move was needed, they had met at the first house itself. Then a sign leads back to it.
 :::
+
+*The second meeting is at the fault itself.* A moment before, the two still stood apart. So the signs of two houses lead to the place where they meet, or it is the first house and a sign leads back to it.
 
 Do they come together at all? In a finite town each of them gets into the circle at some time. Once both are in it, the quick one is some number of houses behind the slow one, and with each move one house less. So they meet, say after $n$ moves. The slow one has made $n$ steps and the quick one $2n$, so $n$ more steps have led from the meeting place back to it. Now the slow one begins again. After $n$ moves it is at the meeting place once more, and so is the other. They meet again then, if they have not met before.
 
@@ -309,11 +315,11 @@ And in $\mathbb{N}$? After $n$ moves the quick one is $n$ houses ahead, and they
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - "And so on" is a definition by recursion: a first value, and a rule for the next one. It is safe where nothing is left over and no place can be reached in two ways.
-- To define a map, show that there is a value, and that there is only one. Induction along the houses gives the first half only.
+- To define a map, show that there is a value, and that there is only one. Induction alone gives only the first half. For the second, no house may have two origins.
 - If a second value troubles you, ask where it came from.
 - If you have no numbers to count steps with, take what lies in every set that contains the beginning and with each thing the next. In it each thing is the beginning, or comes from another one in it.
-- A fault shows itself if one goes on long enough. That there is none never shows itself, and so it stands among the postulates.
-- It does not matter what the numbers are made of. Each is the first, or the next one of exactly one, and nothing is left over.
+- If the way comes back to where it was, this shows itself when one goes on long enough. That it never comes back shows itself at no time, and so one has to demand it.
+- It does not matter what the numbers are made of. Each is the first and no next one, or the next one of exactly one, and nothing is left over.
 :::
 
 ## Problems
@@ -377,7 +383,7 @@ Let $N$ be a set with an element $0$ and a map $s : N \to N$. Suppose that for e
 :::write decimals proof | Why the decimals of a fraction repeat
 Let $\frac pq$ be a fraction in lowest terms between $0$ and $1$. Divide $p$ by $q$ by hand, without ever stopping. For $\frac17$ one gets $0.142857\,142857\dots$, and for $\frac1{12}$ one gets $0.08333\dots$ Why do the decimals always repeat in the end, and for which fractions do they repeat from the first place after the point?
 +++
-One may first look for a pattern in the decimals, and find none. The digits do not decide one another: in $0.08333\dots$ an $8$ is followed by a $3$, and elsewhere by something else. What decides everything that follows is the *remainder*. At each step one writes a zero behind it and divides again by $q$.
+One may first look for a pattern in the decimals, and find none. The digits do not decide one another: in $\frac1{17} = 0.05882352\dots$ the first $5$ is followed by an $8$, and the second by a $2$. What decides everything that follows is the *remainder*. At each step one writes a zero behind it and divides again by $q$.
 
 So the division is a walk. The houses are the remainders $0, 1, \dots, q - 1$, the walk begins at $p$, and after $x$ comes the remainder of $10x$ on division by $q$. The digit written on this step is the whole part of $\frac{10x}q$, so it depends only on the house. There are finitely many houses, so some house comes twice, and from there on everything repeats.
 

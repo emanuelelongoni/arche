@@ -109,7 +109,7 @@ function Try() {
             : back >= 0
               ? `It comes back to house ${way[back]} with the value ${signed(written[back])}, and this is what stands there.`
               : "It never comes back to a house."}
-          {missed && " At the houses with dashed walls it never arrives."}
+          {missed && " At the houses with dashed walls it never arrives, and what must stand there is not asked here."}
         </p>
       </div>
     </>

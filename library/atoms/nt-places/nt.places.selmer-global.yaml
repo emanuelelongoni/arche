@@ -1,0 +1,34 @@
+id: nt.places.selmer-global
+kind: statement
+cluster: nt-places
+status: draft
+title: Selmer's cubic has no rational solution
+gist: The equation 3x³ + 4y³ + 5z³ = 0 has no solution in fractions except zero, although no test with remainders
+  shows it.
+body: |-
+  If $x,y,z$ are rational numbers with
+  $$3x^3+4y^3+5z^3=0,$$
+  then $x=y=z=0$. The same is true for the equation
+  $$X^3+6Y^3=10Z^3.$$
+
+  By [[nt.places.selmer]] the first equation is solvable everywhere locally. So the local-global principle fails for this one equation of degree $3$ in three variables.
+
+  E. S. Selmer proved this in 1951 (*The Diophantine equation $ax^3+by^3+cz^3=0$*, Acta Mathematica 85, 203–362).
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.places.everywhere
+  capability: read
+  reason: Know what it means to be solvable everywhere locally, and the local-global principle.
+- atom: nt.places.selmer
+  capability: read
+  reason: The equation has solutions at every place.
+relations:
+- relation: contrasts-with
+  target: nt.quadratic.hasse-minkowski
+  reason: For forms of degree $2$ solutions at every place are enough.
+- relation: same-idea-as
+  target: nt.places.quartic
+  reason: There an equation of degree $4$, or two of degree $2$, pass every local test and have no rational solution.

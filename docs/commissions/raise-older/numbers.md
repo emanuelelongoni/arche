@@ -27,4 +27,9 @@ This lane holds the tool folders `nt-quadratic`, `nt-places`, `nt-whole`, `nt-di
 - `dev.nt.digits.euclid.what-euclid-writes-down` (1) What do the quotients in Euclid's algorithm know?
 - `dev.nt.quadratic.hasse-minkowski.one-new-prime` (1) What changes with four unknowns?
 - `dev.nt.approx.convergents.name-for-every-number` (0) How can every number be given a name in whole numbers?
+
+## Last
+
+No other reading of the plan rests on these, now or later.
+
 - `dev.nt.places.quartic.one-sign-too-many` (0) Where does the principle fail?

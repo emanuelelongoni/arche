@@ -21,16 +21,21 @@ This lane holds the tool folders `grp-foundations`, where they exist.
 - `dev.grp.foundations.cyclic-by-counting.counts` (27) Which counts betray a cyclic group?
 - `dev.grp.foundations.primitive-root-mod-p.units-of-a-prime` (25) Why are the units modulo a prime cyclic?
 - `dev.grp.foundations.finitely-generated-has-maximal.just-before-everything` (14) What makes sure that a proper subgroup lies in a maximal one?
+- `dev.grp.foundations.order-of-commuting-product.two-orders` (10) What is the order of a product of commuting elements? *Counted as 10: 9 now, 73 when the plan is written.*
 
 ## Third
 
-- `dev.grp.foundations.order-of-commuting-product.two-orders` (9) What is the order of a product of commuting elements?
 - `dev.grp.order.subgroup-lattice.hidden-names` (2) What does the pattern of subgroups remember of the group?
 - `dev.grp.foundations.one-sided-axioms.how-little` (1) How little must one assume to have a group?
+- `dev.grp.homs.cyclic-unit-groups.which-moduli` (0) For which $n$ are the units modulo $n$ cyclic?
+
+## Last
+
+No other reading of the plan rests on these, now or later.
+
 - `dev.grp.foundations.even-order-has-involution.left-alone` (0) Why do elements of order two decide a parity?
 - `dev.grp.foundations.exponent-two-abelian.which-rules` (0) Which rules for powers make a group abelian?
 - `dev.grp.foundations.primary-factorisation-of-element.one-prime-each` (0) How is an element made from pieces of prime power order?
-- `dev.grp.homs.cyclic-unit-groups.which-moduli` (0) For which $n$ are the units modulo $n$ cyclic?
 - `dev.grp.order.every-set-a-group.some-operation` (0) Can every set be made into a group?
 - `dev.grp.order.normal-subgroup-lattice.which-survive` (0) Which families of subgroups are closed under intersection and join?
 - `dev.grp.order.ore-locally-cyclic.two-sides` (0) When do intersection and join of subgroups distribute over each other?

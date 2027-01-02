@@ -22,6 +22,11 @@ This lane holds the tool folders `grp-sylow`, `grp-classification`, `grp-small-s
 - `dev.grp.extensions.prime-power-class.two-primes` (1) What do representations prove about orders?
 - `dev.grp.sylow.flags.what-each-one-belongs-to` (1) What do the Sylow subgroups of matrices and of permutations belong to?
 - `dev.grp.sylow.sylow-of-subgroup.cut-and-divide` (1) What happens to Sylow subgroups in subgroups and quotients?
+
+## Last
+
+No other reading of the plan rests on these, now or later.
+
 - `dev.grp.classification.cyclic-orders.only-one-group` (0) Which orders allow only one group?
 - `dev.grp.classification.order-4p.twenty-and-twenty-eight` (0) What are the groups of order $4\ell$, and of order $18$?
 - `dev.grp.classification.order-statistics.counting-orders` (0) Which numbers tell two groups apart?

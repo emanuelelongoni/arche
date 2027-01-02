@@ -28,7 +28,12 @@ This lane holds the tool folders `lin-dual`, `lin-rank`, `lin-det`, `lin-tensors
 - `dev.lin.tensors.maps.in-and-out` (3) How does a linear map become a tensor?
 - `dev.lin.rank.normal.sixteen-matrices` (1) What is left when both bases are free?
 - `dev.lin.tensors.rings.cube-and-tetrahedron` (1) What changes over a ring?
+- `dev.lin.rank.products.falling-ranks` (0) How does rank behave under sums and products?
+
+## Last
+
+No other reading of the plan rests on these, now or later.
+
 - `dev.lin.det.permanent.all-signs-plus` (0) What if all the signs are plus?
 - `dev.lin.dual.second.baskets-and-prices` (0) Why does only the second dual come for free?
-- `dev.lin.rank.products.falling-ranks` (0) How does rank behave under sums and products?
 - `dev.lin.tensors.side.roots-that-add` (0) What does a tensor product do to maps?

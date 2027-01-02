@@ -17,15 +17,15 @@ This lane holds the tool folders `geo-motions`, `geo-infinity`, `geo-between`, `
 - `dev.geo.infinity.cross-ratio.the-car` (15) What does a photograph of a plane keep?
 - `dev.comb.graphs.maps.same-graph` (12) What is a graph, and when are two graphs the same?
 - `dev.comb.graphs.connected.every-point` (11) When can one get from every point to every other?
+- `dev.comb.tally.exactly.what-overlaps` (10) How does one count what overlaps? *Counted as 10: 3 now, 52 when the plan is written.*
+- `dev.comb.genfun.operations.series-multiply` (10) What happens to objects when their series are multiplied? *Counted as 10: 3 now, 48 when the plan is written.*
+- `dev.geo.between.wall.sea-and-garden` (10) When does a wall fit between two sets? *Counted as 10: 9 now, 42 when the plan is written.*
 
 ## Third
 
-- `dev.geo.between.wall.sea-and-garden` (9) When does a wall fit between two sets?
 - `dev.comb.graphs.trees.hold-together` (7) How few lines hold everything together?
 - `dev.geo.infinity.duality.off-the-paper` (6) What if points and equations change places?
 - `dev.comb.heights.loops.which-sign-is-wrong` (5) When do differences come from heights?
-- `dev.comb.genfun.operations.series-multiply` (3) What happens to objects when their series are multiplied?
-- `dev.comb.tally.exactly.what-overlaps` (3) How does one count what overlaps?
 - `dev.comb.graphs.colouring.how-few-colours` (2) How few colours keep neighbours apart?
 - `dev.geo.infinity.frames.boat-in-the-painting` (2) How much of a projective map must one know to know all of it?
 - `dev.geo.projective.moulton.half-of-glass` (1) What do Pappus and Desargues know about numbers?
@@ -33,5 +33,10 @@ This lane holds the tool folders `geo-motions`, `geo-infinity`, `geo-between`, `
 - `dev.comb.genfun.solutions.recurrence-knows` (0) What does a recurrence know about its solutions?
 - `dev.comb.graphs.eulerian.every-line-once` (0) When can one walk along every line exactly once?
 - `dev.comb.paths.objects.same-cut` (0) Why do brackets, trees and polygons have the same numbers?
+
+## Last
+
+No other reading of the plan rests on these, now or later.
+
 - `dev.geo.motions.solids.three-pentagons` (0) Which regular solids are there, and why no others?
 - `dev.geo.projective.order.one-picture-in-common` (0) When does a plane made only of points and lines have coordinates?

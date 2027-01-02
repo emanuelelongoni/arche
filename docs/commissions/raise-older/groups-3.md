@@ -30,6 +30,11 @@ This lane holds the tool folders `grp-cosets`, `grp-extensions`, where they exis
 - `dev.grp.actions.smallest-prime-index.image-or-orbits` (1) Why is a subgroup of smallest prime index normal?
 - `dev.grp.cosets.index.multiply-and-meet` (1) How do indices multiply and intersect?
 - `dev.grp.cosets.product-formula.permute` (1) When do two subgroups permute?
+
+## Last
+
+No other reading of the plan rests on these, now or later.
+
 - `dev.grp.cosets.double-cosets.count` (0) In how many ways can an element of a double coset be written?
 - `dev.grp.cosets.one-way-monoid.into-itself` (0) Can a subgroup be conjugated into itself without filling itself?
 - `dev.grp.cosets.transversals.coordinates` (0) What does one gain by choosing a point in every coset?

@@ -26,9 +26,14 @@ This lane holds the tool folders `ring-quotient`, `ring-free`, `ring-cancel`, `r
 ## Third
 
 - `dev.ring.cancel.one-shift.the-lost-constant` (1) What if $ab=1$, but $ba$ is not $1$?
+- `dev.ring.cancel.few-divisors.nine-at-most` (0) What does a finite ring know by counting?
+
+## Last
+
+No other reading of the plan rests on these, now or later.
+
 - `dev.mod.free.rank.how-many` (0) How many elements does a basis have?
 - `dev.ring.cancel.corner.six-is-one` (0) Can a part of a ring have a one of its own?
-- `dev.ring.cancel.few-divisors.nine-at-most` (0) What does a finite ring know by counting?
 - `dev.ring.cancel.rectangular.a-hundred-rows` (0) What does $1-ab$ know about $1-ba$?
 - `dev.ring.free.monoid.instead-of-exponents` (0) What can take the place of the exponents?
 - `dev.ring.quotient.kill.units` (0) What can a ring map do to units and identities?

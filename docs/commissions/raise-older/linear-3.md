@@ -17,17 +17,22 @@ This lane holds the tool folders `lin-invariant`, `lin-annihilate`, `lin-canonic
 - `dev.lin.annihilate.own.four-zeros` (26) Why does an operator satisfy its own polynomial?
 - `dev.lin.annihilate.nilpotent.hundredth-power` (21) What do the powers of a nilpotent matrix show?
 - `dev.lin.canonical.primary.four-derivatives` (18) How do the factors of a polynomial split a space?
+- `dev.lin.invariant.flag.point-line-plane` (10) Which triangles can be reached? *Counted as 10: 4 now, 40 when the plan is written.*
 
 ## Third
 
 - `dev.lin.annihilate.cyclic.move-the-list` (5) When does one vector carry the whole operator?
 - `dev.lin.forms.diagonal.table-of-squares` (5) How is a form made diagonal?
 - `dev.lin.canonical.chains.impossible-ranks` (4) What are the chains of a nilpotent operator?
-- `dev.lin.invariant.flag.point-line-plane` (4) Which triangles can be reached?
 - `dev.lin.canonical.jordan.one-tiny-entry` (2) Which numbers decide whether two matrices are similar?
 - `dev.lin.annihilate.module.times-t` (1) What if polynomials are the scalars?
 - `dev.lin.canonical.cyclic.six-of-168` (1) Is there a normal form when the eigenvalues are missing?
 - `dev.lin.canonical.fields.a-real-one` (0) Can more numbers make two matrices similar?
+
+## Last
+
+No other reading of the plan rests on these, now or later.
+
 - `dev.lin.canonical.squares.a-few-zeros` (0) Which operators have square roots?
 - `dev.lin.forms.finite.circle-on-a-clock` (0) What are the forms over a finite field?
 - `dev.lin.forms.inertia.no-more-plus` (0) What do the signs of a real form mean?

@@ -18,6 +18,11 @@ This lane holds the tool folders `grp-products`, `grp-sections`, where they exis
 
 - `dev.grp.products.crt.two-wheels` (4) When is a product of cyclic groups cyclic?
 - `dev.grp.products.goursat.matching-quotients` (1) Which subgroups does a product have besides the obvious ones?
+
+## Last
+
+No other reading of the plan rests on these, now or later.
+
 - `dev.grp.products.aut-of-product-factorwise.more-than-pairs` (0) What are the symmetries of a product?
 - `dev.grp.products.cancellation.count-the-maps` (0) May a common factor be cancelled?
 - `dev.grp.products.complements.no-copy-inside` (0) How does one show that a normal subgroup has no complement?

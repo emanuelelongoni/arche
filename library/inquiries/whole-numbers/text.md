@@ -112,7 +112,7 @@ In the other direction each whole table has whole numbers as its eigenvalues, si
 :::piece disc
 :::
 
-*Choose an equation and an exponent.* On the left you see the circle with the radius $1$ and in it the powers of the companions. Below stands the power of the largest solution together with the sum of all.
+*Choose an equation and an exponent.* The picture shows the circle with the radius $1$ and the powers of the companions. The line above it gives the power of the largest solution and the sum of all.
 
 :::try cubic
 The equation $x^3 = x + 1$ has one real solution $\rho = 1.3247\dots$ Show that both companions lie inside the circle. Calculate $s_0, \dots, s_{10}$.

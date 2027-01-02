@@ -1,0 +1,27 @@
+id: x.nt.dedekind-zeta.which-lists
+kind: problem
+cluster: nt-dedekind-zeta
+status: draft
+title: Three polynomials and their primes
+gist: Decide for three polynomials whether a list of remainders tells modulo which primes they have as many roots
+  as their degree, and find the list.
+body: |-
+  For which of the polynomials
+  $$X^3-3X+1,\qquad X^4+1,\qquad X^4-2$$
+  is there a list of remainders that tells, for all but finitely many primes $p$, whether the polynomial has as many different roots modulo $p$ as its degree? Give the list where there is one.
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.dedekind-zeta.lists
+  capability: read
+  reason: It says when there is a list.
+exercises:
+- atom: nt.dedekind-zeta.lists
+  capability: apply
+- atom: nt.frobenius.cyclotomic
+  capability: apply
+cue: named
+difficulty:
+- idea

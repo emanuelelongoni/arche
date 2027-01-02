@@ -1,0 +1,26 @@
+id: comb.lozenges.ellipse
+kind: statement
+cluster: comb-lozenges
+status: draft
+title: The ellipse that touches six sides
+gist: The points of a hexagon where the triangle exists are the inside of an ellipse that touches all sides, and for
+  equal sides it is the inscribed circle.
+body: |-
+  Let $\alpha,\beta,\gamma>0$. For a point $P$ of the hexagon $H(\alpha,\beta,\gamma)$ let $u_1,u_2,u_3$ be the products of distances from opposite sides as in [[comb.lozenges.triangle]], and let
+  $$F=2(u_1u_2+u_2u_3+u_3u_1)-u_1^2-u_2^2-u_3^2 .$$
+
+  (a) For $P$ in the interior of the hexagon there is a triangle with the sides $\sqrt{u_1},\sqrt{u_2},\sqrt{u_3}$ exactly if $F(P)>0$.
+
+  (b) The points with $F=0$ form an ellipse that touches each of the six sides in one point. It lies in the hexagon, and $F>0$ exactly inside of it. On the vertical side with the ends $(0,0)$ and $(0,\gamma)$ the point is $\bigl(0,\frac{\beta\gamma}{\alpha+\beta}\bigr)$.
+
+  (c) If $\alpha=\beta=\gamma$, the ellipse is in the picture the circle inscribed in the regular hexagon.
+
+  (d) If one takes the ellipse and its inside away from the interior of the hexagon, six connected pieces remain, one at each corner. In the piece at a corner where sides with the directions $(j)$ and $(k)$ meet, the third direction $(i)$ wins: $\sqrt{u_i}\ge\sqrt{u_j}+\sqrt{u_k}$.
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+requires:
+- atom: comb.lozenges.triangle
+  capability: read
+  reason: Know the three numbers of a point and what the triangle means.

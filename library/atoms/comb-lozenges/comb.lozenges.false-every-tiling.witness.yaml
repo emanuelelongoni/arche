@@ -1,0 +1,32 @@
+id: comb.lozenges.false-every-tiling.witness
+kind: witness
+cluster: comb-lozenges
+status: draft
+title: The empty room
+gist: If there are no cubes at all, three corners are filled with wrong lozenges only.
+body: |-
+  Let all walks of [[comb.lozenges.walks]] first go up in $n$ steps and then stay in $n$ steps: $x_i(t)=i-1+\min(t,n)$ for $1\le i\le n$. These are $n$ walks that never meet, from the places $0,\ldots,n-1$ to $n,\ldots,2n-1$. So they give a tiling. The segment from $(t,x)$ to $(t,x+1)$ is a diagonal exactly if $x<\min(t,n)$, for $0<t<2n$. In the picture of the cubes this is the empty room: the floor and two walls, each covered by $n^2$ lozenges of one kind.
+
+  Look at the corner $(0,0)$, where a side of the direction (1) and one of the direction (2) meet. By the claim nearly all lozenges in the piece at this corner should be of the kind $3$. But for $t<n$ each step of a walk goes up, so its lozenge is of the kind $2$. All others are of the kind $1$. The piece lies in the part $t<n$, because on the side of the direction (2) it ends at the middle of the side, and it is contained in a triangle with the corners $(0,0)$, $(0,\frac n2)$ and $(\frac n2,0)$. So it contains no lozenge of the kind $3$. The number of its lozenges is its area up to an error of the order $n$, and the area is a positive multiple of $n^2$. For small $\varepsilon$ and large $n$ the claim fails.
+
+  *What is true*
+
+  By [[comb.lozenges.typical]] the claim holds for all tilings except a share that tends to $0$. The circle is not a property of the grid. It is where nearly all of the tilings agree.
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+refutes: comb.lozenges.false-every-tiling
+requires:
+- atom: comb.lozenges.false-every-tiling
+  capability: read
+  reason: Test the claim on the simplest tiling.
+- atom: comb.lozenges.walks
+  capability: apply
+  reason: Describe the tiling by its walks.
+- atom: comb.lozenges.typical
+  capability: read
+  reason: Know the true statement.
+parts:
+- id: what-is-true
+  title: What is true

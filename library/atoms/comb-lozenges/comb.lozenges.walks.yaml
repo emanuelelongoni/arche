@@ -1,0 +1,24 @@
+id: comb.lozenges.walks
+kind: statement
+cluster: comb-lozenges
+status: draft
+title: Tilings of the hexagon as walks that do not meet
+gist: Pass from left to right through the lozenges with vertical sides; the walks that arise know the whole tiling.
+body: |-
+  Let $a,b,c$ be positive integers and $H=H(a,b,c)$ the hexagon of [[comb.lozenges.hexagon]]. A *family of walks* consists of integers $x_i(t)$ for $1\le i\le c$ and $0\le t\le a+b$ such that
+
+  - $x_i(0)=i-1$ and $x_i(a+b)=a+i-1$,
+  - $x_i(t+1)-x_i(t)$ is $0$ or $1$,
+  - $x_i(t)\ne x_j(t)$ for $i\ne j$.
+
+  (a) There is a bijection between the tilings of $H$ and the families of walks. If $X_t$ is the set of the $c$ places $x_i(t)$, then for $0<t<a+b$ the vertical unit segment of $H$ from $(t,x)$ to $(t,x+1)$ is a diagonal of the tiling exactly if $x\notin X_t$.
+
+  (b) All places $x\in X_t$ satisfy $\max(0,t-b)\le x\le c-1+\min(a,t)$. These are exactly the $x$ for which the segment from $(t,x)$ to $(t,x+1)$ lies in $H$.
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+requires:
+- atom: comb.lozenges.hexagon
+  capability: recognise
+  reason: Use the coordinates of the grid and the three kinds of lozenges.

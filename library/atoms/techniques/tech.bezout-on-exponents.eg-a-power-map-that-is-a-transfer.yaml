@@ -33,7 +33,7 @@ requires:
   reason: It provides $ur+v|H|=1$ from $gcd(r,|H|)=1$.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: It gives $x^{|H|}=e$ for every $x\in H$, so the Bézout expression reduces to $e$ when $x^r=e$.
+  reason: It gives $|G|/|H|=[G:H]=r$, so the kernel $K$ has order $r$.
 - atom: grp.foundations.laws-of-exponents
   capability: apply
   reason: It combines the exponents in $x=(x^r)^u (x^{|H|})^v$ and in the powers used to see that $\tau$ is injective on $H$.
@@ -52,3 +52,9 @@ requires:
 - atom: grp.products.direct-factor
   capability: read
   reason: With $H,K$ normal, $HK=G$ and $H\cap K=\{e\}$, its definition makes $G$ the internal direct product $H\times K$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The order of each $x\in H$ divides $|H|$, so $x^{|H|}=e$ and the Bézout expression for $x$ reduces to $e$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Only $x=e$ in $H$ satisfies $x^r=e$, so the restriction of $\tau$ to $H$ has trivial kernel and is injective.

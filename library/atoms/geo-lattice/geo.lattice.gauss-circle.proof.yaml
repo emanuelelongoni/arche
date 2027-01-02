@@ -36,7 +36,10 @@ requires:
   reason: The squares do not overlap, so their areas add to $N(r)$ by additivity of area.
 - atom: ana.gamma.ball
   capability: apply
-  reason: The disc areas $\pi(r+\delta)^2$ and $\pi(r-\delta)^2$ are the two-dimensional case of the ball volume given there.
+  reason: For $n=2$ it gives the unit disc the area $\pi$, from which the areas of the larger and smaller discs follow by scaling.
+- atom: ana.lebesgue.linear
+  capability: apply
+  reason: Stretching the plane by the factor $r$ multiplies areas by $r^2$, so a disc of radius $r$ has the area $\pi r^2$.
 proves: geo.lattice.gauss-circle
 parts:
 - id: idea

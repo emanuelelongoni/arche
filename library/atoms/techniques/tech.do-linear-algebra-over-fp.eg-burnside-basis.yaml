@@ -62,3 +62,12 @@ requires:
 - atom: grp.free.finitely-generated-group
   capability: read
   reason: The number $d(G)$ used in the claim is the least number of generators defined in that entry.
+- atom: lin.exchange.isomorphic
+  capability: apply
+  reason: A space of dimension $n$ over $\mathbb{F}_p$ has $p^n$ elements, so a hyperplane, of dimension $d-1$, has index $p$ in $V$.
+- atom: grp.homs.image-preimage-formulas
+  capability: apply
+  reason: If the image of $S$ generates $V=G/\Phi(G)$, the preimage of that image is $\langle S\rangle\Phi(G)$, which is therefore $G$.
+- atom: lin.bases.free
+  capability: apply
+  reason: A linear map $V\to\mathbb{F}_p$ is a free choice of $d$ values on a basis, so there are $p^d-1$ non-zero ones.

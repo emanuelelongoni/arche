@@ -30,13 +30,16 @@ requires:
   reason: The formula $2\langle x,y\rangle=|x|^2+|y|^2-|x-y|^2$ makes the preservation of distances give preservation of scalar products.
 - atom: lin.spectral.orthonormal-basis
   capability: apply
-  reason: The orthonormal list $g(e_1),\ldots,g(e_n)$ is completed and used to expand $g(x)$ as $\sum\langle g(x),g(e_i)\rangle g(e_i)$.
+  reason: An orthonormal list extends to an orthonormal basis, so the $n$ vectors $g(e_1),\ldots,g(e_n)$ already form one.
 - atom: grp.linear.orthogonal-group
   capability: read
   reason: The matrix with columns $g(e_1),\ldots,g(e_n)$ is recognised as orthogonal from its orthonormal columns.
 - atom: lin.bases.matrix
   capability: read
   reason: Writing $g(x)=Ax$ uses the matrix whose columns are the images $g(e_i)$ of the standard basis.
+- atom: lin.nearest.projection
+  capability: apply
+  reason: For $U=\mathbb R^n$ its formula gives $g(x)=\sum\langle g(x),g(e_i)\rangle g(e_i)$.
 proves: geo.plane.isometry
 parts:
 - id: idea

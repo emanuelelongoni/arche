@@ -43,6 +43,9 @@ requires:
 - atom: comb.tally.rules
   capability: apply
   reason: The case split proving $E\le3(p-1)^2$, and the count of $p-1$ different pairs, use the rules for counting by cases and products.
+- atom: ring.divisors.field
+  capability: apply
+  reason: As $z$ and $w$ are roots of $(X-x)(X-y)$ over the field $\mathbb Z/p$, each of them is $x$ or $y$.
 proves: nt.finite-equations.kloosterman
 parts:
 - id: idea

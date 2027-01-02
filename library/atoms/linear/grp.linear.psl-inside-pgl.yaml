@@ -24,6 +24,9 @@ requires:
 - atom: grp.cosets.index
   capability: read
   reason: Part 4 computes the index of $\pi(SL_n(\mathbb{F}_q))$ in $PGL_n(\mathbb{F}_q)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Parts 1 and 2 speak of the kernel and image of the restriction of $\pi$ to $SL_n(F)$ and of isomorphisms of groups.
 relations:
 - relation: same-idea-as
   target: grp.linear.sl-normal-in-gl

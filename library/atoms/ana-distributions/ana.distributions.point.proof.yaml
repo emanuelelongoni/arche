@@ -37,6 +37,9 @@ requires:
 - atom: geo.manifolds.partition
   capability: apply
   reason: A cutoff test function $\chi$ equal to $1$ near $0$ and $0$ outside the ball of radius $2$ is needed.
+- atom: ana.contract.compact
+  capability: apply
+  reason: The continuous derivatives of $\varphi$ and $\chi$ are bounded on closed balls, which gives the constants $C_1$ and $C_2$.
 proves: ana.distributions.point
 parts:
 - id: idea

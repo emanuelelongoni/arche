@@ -20,6 +20,12 @@ requires:
 - atom: top.simplicial.complex
   capability: apply
   reason: The proof uses zero-chains and one-chains of a simplicial complex and identifies $H_0(K)$ with the quotient by boundaries.
+- atom: mod.kernel.image
+  capability: apply
+  reason: The map $C_0(K)\to R^S$ is surjective with kernel $\partial C_1(K)$, so it identifies $H_0(K)$ with $R^S$.
+- atom: mod.sequences.complex
+  capability: read
+  reason: Homology is cycles modulo boundaries, so $H_0(K)$ is the quotient of $C_0(K)$ by $\partial C_1(K)$.
 proves: top.simplicial.components
 parts:
 - id: idea

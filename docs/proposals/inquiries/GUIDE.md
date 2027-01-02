@@ -22,7 +22,7 @@ It goes beyond the design. The design in `docs/proposals/levels/designs/<name>.y
 
 - Simple, exact English in short sentences. Say what is true, under which conditions. It must also be a pleasure to read: one voice, a movement from each thing to the next, no row of settings one after another.
 - **A page does not speak about itself** (the owner, 27 December 2026): no "this inquiry", "in the next chapter", "you will be asked again". Show it. `check.mjs` finds most of these.
-- **No visible prerequisites.** They go into `needs:` in the head, which is not shown.
+- **No visible prerequisites.** They go into `needs:` in the head, which is not shown, and as a list into `library/requires/inquiry/<inquiry>.yaml` ([how](../../../library/requires/README.md)).
 - Nothing about AI, Lean or certificates on the page.
 - Do not explain what the reader plainly knows, and do not say how signs are read aloud.
 - No dashes (— –), no "Proof A", no closing maxim at the end of every section, no praise of the reader, no rhetorical drum roll.

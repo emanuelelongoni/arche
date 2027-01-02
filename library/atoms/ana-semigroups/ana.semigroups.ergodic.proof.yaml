@@ -39,6 +39,12 @@ requires:
 - atom: ana.measure.riesz
   capability: apply
   reason: The existence of the adjoint $T(t)^*$ comes from the representation of continuous linear functionals by scalar products.
+- atom: ana.operators.transpose
+  capability: apply
+  reason: The adjoint $C^*$ has the same norm as the contraction $C$, so $\|C^*x\|\le\|x\|$.
+- atom: ana.linearise.growth
+  capability: apply
+  reason: As the derivative of $t\mapsto T(t)x$ is $0$, this vector-valued function is constant, so $x\in F$.
 proves: ana.semigroups.ergodic
 parts:
 - id: idea

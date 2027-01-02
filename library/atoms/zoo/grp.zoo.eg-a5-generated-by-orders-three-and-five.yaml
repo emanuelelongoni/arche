@@ -28,13 +28,19 @@ requires:
   reason: The hypothesis and conclusion refer to elements of orders $3$ and $5$.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: If $3$ and $5$ divide $|H|$, then $15$ divides $|H|$, so $|H|$ is $15$, $30$, or $60$.
+  reason: As $H$ is a subgroup of $A_5$, its order divides $60$, so a multiple of $15$ must be $15$, $30$ or $60$.
 - atom: grp.zoo.a5-missing-subgroup-orders
   capability: apply
   reason: It rules out subgroups of $A_5$ of orders $15$ and $30$, leaving only $H=A_5$.
 - atom: grp.permutations.cycle
   capability: read
   reason: The explicit product $(1\,2\,3)(3\,4\,5)=(1\,2\,3\,4\,5)$ is computed in cycle notation.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Since $3$ and $5$ are coprime and both divide $|H|$, their product $15$ divides $|H|$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The orders $3$ and $5$ of the elements $u$ and $v$ divide the order of the subgroup $H$ that contains them.
 lean:
   path: lean/Arche/Lessons/EasyPieces/OrdersThreeAndFive.lean
   declaration: Arche.Lessons.EasyPieces.OrdersThreeAndFive.main

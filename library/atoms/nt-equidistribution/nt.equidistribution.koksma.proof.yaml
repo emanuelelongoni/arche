@@ -31,6 +31,9 @@ requires:
 - atom: ana.line.supremum
   capability: read
   reason: The bound $|\Delta(x)|=|\Delta(x)-\Delta(0)|\le D_N$ and the passage from $D_N\to0$ to the interval shares use the definition of supremum and limit.
+- atom: ana.fourier.weyl
+  capability: read
+  reason: It defines equidistribution modulo $1$ by the shares of points in intervals, which Step 2 compares with $D_N$.
 proves: nt.equidistribution.koksma
 parts:
 - id: idea

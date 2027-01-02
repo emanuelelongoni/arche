@@ -38,3 +38,9 @@ requires:
 - atom: grp.solvable.closure-properties
   capability: apply
   reason: The induction closes with the fact that an extension of a solvable group by a cyclic group is solvable.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The cyclic quotient $G/K$ is abelian and therefore solvable, so solvability passes from $K$ to $G$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: In a group of squarefree order the Sylow subgroups have prime order, so they are cyclic and the claim applies.

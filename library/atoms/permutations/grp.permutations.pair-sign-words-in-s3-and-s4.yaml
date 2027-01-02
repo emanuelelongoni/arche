@@ -49,3 +49,6 @@ requires:
 - atom: comb.tally.maps
   capability: apply
   reason: The totals $3 + 9 + 27 + 81 + 243 = 363$ and $6 + 36 + 216 + 1296 + 7776 = 9330$ are the counts of words of length one to five over three and over six transpositions.
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: The parity is predicted by $n-c(\sigma)$, where $c(\sigma)$ counts the cycles in the disjoint decomposition of $\sigma$, fixed points included.

@@ -31,6 +31,18 @@ requires:
 - atom: fld.unity.separable-iff
   capability: apply
   reason: The roots of $x^3-1$ are distinct because $3\ne0$ in $K$, giving the three choices for $\omega$ and $\omega'$.
+- atom: logic.models.closed-fields.proof
+  capability: apply
+  reason: An algebraically closed field is infinite, so further pairwise non-proportional forms can be added until there are four.
+- atom: ring.poly.grid
+  capability: apply
+  reason: A form that is $0$ at all $(s,t)$ over the infinite field $K$ is $0$ as a polynomial.
+- atom: lin.volume.kernel
+  capability: apply
+  reason: A matrix over a field with non-zero determinant kills no non-zero column; applied to the transpose, this makes the four cubes independent.
+- atom: lin.coords.basis
+  capability: read
+  reason: The linear forms in $s,t$ have the basis $s,t$, so four forms that span them are not all proportional.
 proves: geo.varieties.lines
 parts:
 - id: idea

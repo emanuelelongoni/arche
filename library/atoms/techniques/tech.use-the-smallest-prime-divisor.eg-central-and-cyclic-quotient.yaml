@@ -45,3 +45,9 @@ requires:
 - atom: grp.cosets.quotient-by-centre-cyclic
   capability: apply
   reason: Once $G/Z(G)$ is known to be cyclic, this theorem gives that $G$ is abelian.
+- atom: grp.sylow.order-pq-structure
+  capability: apply
+  reason: For an odd prime $q$ it gives that an abelian group of order $2q$ is cyclic, which finishes the consequence.
+- atom: tech.use-the-smallest-prime-divisor
+  capability: read
+  reason: It fixes $p$ as the smallest prime dividing $|G|$, which is why $\gcd(|G|,p-1)=1$ holds in the argument.

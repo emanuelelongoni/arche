@@ -71,7 +71,10 @@ references:
 - tech.go-through-a-third-point
 - tech.let-the-derivative-judge
 - tech.split-into-few-and-small
-requires: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: The opening example and the failure cases ask whether an infinite sum is finite, that is, whether its partial sums converge.
 grain: strategy
 parts:
 - id: cue

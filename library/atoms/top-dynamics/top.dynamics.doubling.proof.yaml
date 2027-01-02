@@ -33,6 +33,12 @@ requires:
 - atom: ana.line.supremum
   capability: read
   reason: The statements that the spacing gets arbitrarily small and that arbitrarily small $2^{-n}$ give closeness use real sequence limits.
+- atom: ana.series.ratio-root.proof
+  capability: apply
+  reason: Summing the geometric series with ratio $\frac12$ shows that two numbers with the same first $n$ binary digits differ by at most $2^{-n}$.
+- atom: prob.chance.endless.proof
+  capability: apply
+  reason: Its third step defines the binary digits of a number in $[0,1)$, which supply the first $n$ digits of the point $y$.
 proves: top.dynamics.doubling
 parts:
 - id: idea

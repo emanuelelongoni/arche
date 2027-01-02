@@ -43,7 +43,10 @@ requires:
   reason: It makes the direct product of the prime-power factors nilpotent and also supplies the unique Sylow $p$-subgroup $N_p$ and the product decomposition of a nilpotent normal subgroup $N$.
 - atom: grp.homs.characteristic-subgroup
   capability: read
-  reason: Uniqueness of the subgroup $N_p$ of its order is what shows that $N_p$ is characteristic in $N$.
+  reason: 'It says what is claimed of $N_p$: every automorphism of $N$ maps $N_p$ into itself.'
 - atom: grp.homs.characteristic-in-normal
   capability: apply
   reason: Because $N_p$ is characteristic in $N$ and $N$ is normal in $G$, this implication makes $N_p$ normal in $G$.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: A subgroup that is the only one of its order is characteristic, which is applied to the Sylow subgroup $N_p$ of $N$.

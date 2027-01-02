@@ -22,6 +22,9 @@ requires:
 - atom: grp.foundations.isomorphic-groups
   capability: apply
   reason: The bijection is not an isomorphism because $f([1] + [1])$ differs from $f([1]) + f([1])$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The order of a non-zero residue divides $5$ and is not $1$, so all four non-zero elements of $\mathbb{Z}/5$ have order $5$.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B47.lean
   declaration: Arche.Lessons.Sol.L1.B47.orderBijectionNotIso

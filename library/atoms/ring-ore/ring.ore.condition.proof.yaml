@@ -56,6 +56,12 @@ requires:
 - atom: ring.forced.map
   capability: read
   reason: Part (b) asks for an isomorphism of division rings fixing $R$, so the proof uses ring homomorphisms preserving addition, multiplication and the identity.
+- atom: ring.maps.units
+  capability: apply
+  reason: A ring homomorphism sends inverses to inverses, so one that fixes $R$ must send $a^{-1}b$ to $a^{-1}b$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: A partial map that sends only $0$ to $0$ is injective, and so is $r\mapsto\varrho_r$.
 proves: ring.ore.condition
 parts:
 - id: idea

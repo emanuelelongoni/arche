@@ -68,7 +68,10 @@ references:
 - nt.padic-analysis.sums.proof
 - tech.approach-and-take-the-limit
 - tech.strengthen-the-statement-to-induct
-requires: []
+requires:
+- atom: ana.line.supremum
+  capability: read
+  reason: The obstacle can be a greatest lower bound that is not reached, and the last step lets $\varepsilon$ go to $0$ in a convergent quantity.
 grain: tactic
 parts:
 - id: cue

@@ -37,6 +37,9 @@ requires:
 - atom: set.size.countable-union
   capability: apply
   reason: The meagre set $A$ is contained in a countable union of closed sets, and $O$ is a countable union of sets $U\times V$.
+- atom: top.built.product-map
+  capability: apply
+  reason: Projections of a product are open maps, so $G_n$ is open, and the sets $U\times V$ with open $U$ and $V$ form a base.
 proves: logic.games.kuratowski-ulam
 parts:
 - id: idea

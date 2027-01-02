@@ -41,7 +41,22 @@ requires:
   reason: It makes $1\times C_2=Z(W)$ invariant under every $\varphi\in\operatorname{Aut}(W)$, a step used for $\psi^\epsilon\circ\varphi$.
 - atom: grp.zoo.s3-classes-and-centre
   capability: apply
-  reason: It gives the element orders and parity in $S_3$ and shows that $S_3$ has no normal subgroup of order $2$, ruling out a nontrivial kernel of $p_1|_T$.
+  reason: The classes of $S_3$ have sizes $1,3,2$, so no normal subgroup has order $2$, and the centre is trivial.
 - atom: grp.products.internal-direct-product
   capability: read
   reason: The final conclusion reads the commuting subgroups of orders $6$ and $2$ as an internal direct product $\operatorname{Aut}(W)\cong S_3\times C_2$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of $p_1$ restricted to $T$ is a normal subgroup of $T$.
+- atom: grp.homs.eg-sign-on-s3
+  capability: apply
+  reason: The sign on $S_3$ is a homomorphism onto a group of order $2$, as the map $\psi$ requires.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: As the kernel of $p_1$ on $T$ is trivial, $p_1$ maps $T$ injectively into $S_3$.
+- atom: x.grp.products.homs-and-automorphisms-of-products.02.solution
+  capability: apply
+  reason: Part (b) finds the two homomorphisms $S_3\to C_2$, the trivial one and the sign.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An automorphism $\alpha$ of $S_3$ keeps the order of each element, so $\operatorname{sgn}(\alpha(g))=\operatorname{sgn}(g)$.

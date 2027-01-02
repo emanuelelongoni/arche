@@ -43,6 +43,9 @@ requires:
 - atom: geo.affine.flat
   capability: read
   reason: The equality cases place $p$ on the line through $f$ and $a$ and on the line through $f$ and $b$, or in part (b) on the lines $ab$ and $ac$, forcing the stated point.
+- atom: ana.deriv.rolle
+  capability: apply
+  reason: At a least value of $S$ that is not a vertex the derivative in each coordinate direction is $0$, so the gradient vanishes.
 proves: geo.plane.fermat
 parts:
 - id: idea

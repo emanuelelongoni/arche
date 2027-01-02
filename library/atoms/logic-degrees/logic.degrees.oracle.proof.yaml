@@ -24,6 +24,9 @@ requires:
 - atom: logic.diagonal.computable
   capability: apply
   reason: The proof runs a program for $|\sigma|$ steps to show that the relation $\varphi_e^\sigma(x)=y$ is decidable, and uses the notion of a partial computable function.
+- atom: set.size.same-size
+  capability: read
+  reason: It defines countable sets, and the programs form one because they can be numbered by natural numbers.
 proves: logic.degrees.oracle
 parts:
 - id: idea

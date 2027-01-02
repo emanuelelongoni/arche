@@ -807,7 +807,7 @@ Cut the space into finitely many parts, give each part a letter, and write down 
 ### What dimension has a set that repeats itself?
 
 1. **How are boxes counted?** 3 atoms.
-   - *Needs, traced:* [What does a determinant do to volume?](analysis.md#measure) · [What is length for a complicated set?](analysis.md#measure)
+   - *Needs, traced:* [What does a determinant do to volume?](analysis.md#measure) · [What is length for a complicated set?](analysis.md#measure) · [What fits into a list?](logic.md#sizes) · [Which points does a set touch?](topology.md#without-distance)
 2. **What does self-similarity give?** 4 atoms.
    - *Needs, traced:* [What does compactness mean for a distance?](topology.md#compact) · [How are boxes counted?](#fractals) · [How few sets decide a measure?](analysis.md#measure)
 

@@ -39,7 +39,7 @@ requires:
   reason: In the field, $x^2=y^2$ forces $y=\pm x$, since a nonzero factor cannot multiply to zero; this supports the description by squares.
 - atom: grp.foundations.one-step-subgroup-test
   capability: apply
-  reason: The nonzero squares are closed under products and inverses, so they form a subgroup of $F^\times$ and $\chi$ is multiplicative.
+  reason: If $x^2$ and $y^2$ are nonzero squares, so is $x^2y^{-2}=(xy^{-1})^2$, and hence the nonzero squares form a subgroup of $F^\times$.
 - atom: comb.tally.rules
   capability: apply
   reason: Each nonzero square has exactly two square roots $\pm x$, so equal fibres count the squares and show that $\chi$ takes $1$ and $-1$ equally often.
@@ -49,6 +49,12 @@ requires:
 - atom: grp.cosets.order-of-element-divides
   capability: apply
   reason: An element of order $4$ in $F^\times$ would make $4$ divide $q-1$, contradicting $q\equiv3\pmod4$.
+- atom: grp.cosets.index-two-parity
+  capability: apply
+  reason: For the subgroup of squares, of index $2$ in $F^\times$, membership signs multiply, so $\chi(xy)=\chi(x)\chi(y)$ for nonzero $x,y$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The nonzero squares are half of the elements of $F^\times$, so the subgroup that they form has index $2$.
 proves: comb.algebraic.hadamard
 parts:
 - id: idea

@@ -19,6 +19,9 @@ requires:
 - atom: grp.actions.conjugation-on-subgroups
   capability: apply
   reason: The conjugates of $Q$ are its orbit under conjugation, so the only distinct ones are $\langle s\rangle$ and $\langle r^2s\rangle$, giving two in all.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: The conjugacy class of $s$ in $D_4$ is $\lbrace s, r^2s\rbrace$, so $\langle s\rangle$ has exactly two conjugates.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B38.lean
   declaration: Arche.Lessons.Sol.L8.B38.only_itself_witness

@@ -39,6 +39,9 @@ requires:
 - atom: ana.integral.integral-test
   capability: apply
   reason: The claim that $|f|^2$ is not integrable when it is at least a positive multiple of $1/|x|$ for large $|x|$ uses the divergence test for $1/|x|$.
+- atom: ana.integrate.riemann
+  capability: apply
+  reason: It identifies integrals over bounded intervals with Riemann integrals and those over a half-line with their limits, so $\frac1{|x|}$ has infinite integral.
 proves: ana.hilbert.uncertainty
 parts:
 - id: idea

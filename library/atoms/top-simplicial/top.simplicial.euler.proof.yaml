@@ -39,6 +39,9 @@ requires:
 - atom: lin.dimension.quotient
   capability: apply
   reason: The first formula is obtained by the same argument with dimensions, so the dimension of each successive quotient is used.
+- atom: mod.sequences.complex
+  capability: read
+  reason: It defines the cycles $Z_n$, the boundaries $B_n$ and the homology $H_n=Z_n/B_n$ whose traces are compared.
 proves: top.simplicial.euler
 parts:
 - id: idea

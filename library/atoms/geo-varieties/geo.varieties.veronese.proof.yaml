@@ -29,6 +29,9 @@ requires:
 - atom: geo.varieties.affine
   capability: read
   reason: Step 3 says that outside a hyperplane projective space is affine space and that the part of a closed set lying there is closed in the affine space.
+- atom: lin.coords.between
+  capability: apply
+  reason: The linear form of the hyperplane can be completed to a basis of the forms, so its complement looks like a coordinate chart $K^N$.
 proves: geo.varieties.veronese
 parts:
 - id: idea

@@ -49,6 +49,9 @@ requires:
 - atom: grp.linear.reflection-in-a-hyperplane
   capability: read
   reason: The reflection matrix supplies that its transpose times itself is the identity and that it sends $x$ to $-x$.
+- atom: ana.linearise.partials
+  capability: read
+  reason: The gradients, the Laplace operators and the matrix $\partial_i\varphi_j$ are written with partial derivatives, defined there.
 proves: ana.potential.kelvin
 parts:
 - id: idea

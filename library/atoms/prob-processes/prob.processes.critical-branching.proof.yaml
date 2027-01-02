@@ -44,9 +44,9 @@ requires:
 - atom: ana.series.cesaro
   capability: apply
   reason: The convergent increments $\frac1{1-q_{n+1}}-\frac1{1-q_n}\to\frac{\sigma^2}2$ have averages tending to the same limit, giving $\frac1{n(1-q_n)}\to\frac{\sigma^2}2$.
-- atom: prob.martingales.conditional
+- atom: prob.martingales.families.proof
   capability: apply
-  reason: The identity $E(Z_n\mid Z_n>0)=\frac1{P(Z_n>0)}$ uses conditional expectation given the event $\{Z_n>0\}$ and the value $E(Z_n)=1$.
+  reason: Its Step 3 states $E(Z_n)=\mu^n$, which is $1$ here because the mean number of children is $1$.
 proves: prob.processes.critical-branching
 parts:
 - id: idea

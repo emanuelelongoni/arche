@@ -4,7 +4,8 @@ An inquiry that is written has a folder here, named as its design: `<inquiry>/te
 
 | File | Holds |
 |---|---|
-| `text.md` | The head (`title`, `question`, `design`, `needs`, `colour`, `form`) and the chapters with their tasks. `needs` is not shown: it is for recommendations. |
+| `text.md` | The head (`title`, `question`, `design`, `needs`, `colour`, `form`) and the chapters with their tasks. `needs` is not shown. It says in words what a reader must bring. |
+| `../../requires/inquiry/<inquiry>.yaml` | The same as a list that recommendations are computed from, with the chapter where each thing is first needed: [how to write it](../requires/README.md). `tools/check.py` fails without it. |
 | `pieces.js`, `math.js`, `style.css` | What the reader works with, and what it computes. `draw.js` beside the folders is what all of them draw with; it stands in `web/inquiry/`. |
 | `check.mjs` | Tests by numbers of what the text and the pieces say. Run `node docs/proposals/inquiries/workshop/check.mjs <inquiry>`. |
 | `mathematics.yaml` | The claims of the text that no atom holds, each with its `id`, its `place`, the `claim` and `lean`, `open` or with its certificate, as for a reading. What the text says and the claim change together. |

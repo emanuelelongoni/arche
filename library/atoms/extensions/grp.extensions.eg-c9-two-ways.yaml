@@ -49,3 +49,12 @@ requires:
 - atom: grp.pgroups.order-p-squared-classification
   capability: apply
   reason: The example uses the classification of groups of order $9$ as $C_9$ or $C_3 \times C_3$ to count the classes on each middle group.
+- atom: grp.pgroups.subgroups-of-order-p-squared-group
+  capability: apply
+  reason: It gives the single subgroup of order $3$ in $C_9$ and the four in $C_3\times C_3$, the possible kernels.
+- atom: lin.bases.finite-selection
+  capability: apply
+  reason: A non-zero vector $v$ of $\mathbb{F}_3^2$ can be completed to a basis $v,w$, so some invertible matrix carries $(1,0)$ to $v$.
+- atom: grp.extensions.equivalence-is-isomorphism
+  capability: apply
+  reason: A morphism $E_1\to E_2$ of extensions is an isomorphism of middle groups, hence an automorphism of $\mathbb{Z}/9$.

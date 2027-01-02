@@ -38,6 +38,9 @@ requires:
 - atom: ana.gamma.bernoulli
   capability: apply
   reason: The estimate uses the formula for the sum of the first $n$ squares, which comes from the Bernoulli-number formulas.
+- atom: ana.optimisation.bounds
+  capability: apply
+  reason: Since $q_r$ is convex, the point where its gradient is $0$ is a minimum.
 proves: ana.optimisation.lower-bound
 parts:
 - id: idea

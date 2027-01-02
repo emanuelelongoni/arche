@@ -41,6 +41,16 @@ def test_a_changed_atom_or_drill_brings_the_module_that_it_names(tmp_path):
         ["Arche.Lessons.C"], {"Arche.Lessons.C": ["Arche.c"]})
 
 
+def test_an_atom_whose_certificate_was_named_before_brings_no_module(tmp_path):
+    root = example(tmp_path)
+    path, texts = "library/atoms/x/x.b.yaml", dict()
+    texts[path] = (root / path).read_text(encoding="utf-8")
+    (root / path).write_text("requires: []\n" + texts[path], encoding="utf-8")
+    assert check.lean_scope({path}, root, texts.get)[0] == []
+    texts[path] = texts[path].replace("Arche.b", "Arche.other")
+    assert check.lean_scope({path}, root, texts.get)[0] == ["Arche.Lessons.B"]
+
+
 def test_a_list_or_a_text_brings_nothing(tmp_path):
     assert check.lean_scope({"lean/Arche/Lessons.lean", "docs/x.md"}, example(tmp_path)) == ([], {}, [])
 

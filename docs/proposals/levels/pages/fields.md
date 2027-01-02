@@ -928,9 +928,9 @@ Objects that become matrices over a larger field.
 2. **How do they form a group?** 5 atoms.
    - *Needs, traced:* [How is one built from a cyclic extension?](#brauer) · [What is a central simple algebra?](#brauer)
 3. **How is one built from a cyclic extension?** 3 atoms.
-   - *Needs, traced:* [What is a central simple algebra?](#brauer) · [How much must two subspaces share?](linear.md#dimension) · [What does equal dimension buy?](linear.md#dimension) · [Which maps leave a quotient, and which ideals does it have?](rings.md#kill) · [What does it mean that a ring acts?](rings.md#ring-actions)
+   - *Needs, traced:* [What does a matrix know about a map?](linear.md#basis) · [What is a central simple algebra?](#brauer) · [How much must two subspaces share?](linear.md#dimension) · [What does equal dimension buy?](linear.md#dimension) · [Which maps leave a quotient, and which ideals does it have?](rings.md#kill) · [What does it mean that a ring acts?](rings.md#ring-actions) · [What can one element generate?](rings.md#ring-actions)
 4. **Which are there over the real numbers?** 2 atoms.
-   - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [What do all the roots cost together?](#adjoin) · [What may a linear map do on a basis?](linear.md#basis) · [What does it mean that a ring acts?](rings.md#ring-actions) · [What does a small field see in a larger one?](#seen-from-below) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [What do all the roots cost together?](#adjoin) · [What may a linear map do on a basis?](linear.md#basis) · [What does it mean that a ring acts?](rings.md#ring-actions) · [What does a small field see in a larger one?](#seen-from-below) · [Why does the sum of two roots satisfy an equation too?](#seen-from-below) · [Which complex operators have an orthonormal basis of eigenvectors?](linear.md#spectral)
 
 <a id="descent"></a>
 

@@ -66,7 +66,10 @@ references:
 - tech.enlarge-the-problem
 - tech.exchange-the-order
 - tech.let-the-conditions-force-it
-requires: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: The forbidden step is typically to use a series where it does not converge, as with $1+2+4+\cdots$, and the check cuts it off after $N$ terms.
 grain: tactic
 parts:
 - id: cue

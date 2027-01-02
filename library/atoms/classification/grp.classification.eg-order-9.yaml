@@ -36,6 +36,12 @@ requires:
 - atom: grp.products.internal-direct-product
   capability: apply
   reason: It turns the two subgroups of order $3$ into an isomorphism $G \cong C_3 \times C_3$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: Every element of $C_3\times C_3$ other than $e$ has order $3$, so there is none of order $9$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Isomorphic groups have equally many elements of order $9$, so $C_9$ and $C_3\times C_3$ are not isomorphic.
 relations:
 - relation: uses
   target: grp.pgroups.order-p-squared

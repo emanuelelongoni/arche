@@ -30,6 +30,9 @@ requires:
 - atom: lin.rail.pair
   capability: read
   reason: The estimate $|cz+d|\ge|c|\operatorname{Im}z$ and the meaning of $|z'|\ge1$ use the complex modulus from complex pairs.
+- atom: grp.actions.action
+  capability: apply
+  reason: Applying another matrix to an image $\gamma z$ gives again an image of $z$, so the height of the moved point is not larger.
 proves: geo.lattice.half-plane
 parts:
 - id: idea

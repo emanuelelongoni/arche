@@ -28,7 +28,13 @@ requires:
   reason: The fractions in $D$ are matched with all elements of $A$ in order, so the resulting bijection is an order isomorphism.
 - atom: comb.ramsey.pigeonhole
   capability: apply
-  reason: 'By the infinite pigeonhole principle, Step 2 rules out that $a_m$ stays unused: otherwise each stage would use a different element with list number smaller than $m$, while only $m-1$ such list numbers exist.'
+  reason: If $a_m$ were unused in the first $m$ stages, $m$ different elements would have numbers among the $m-1$ numbers smaller than $m$.
+- atom: set.size.same-size
+  capability: read
+  reason: Countability gives the list $a_1,a_2,\ldots$ in which every element of $A$ occurs once.
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: Two sets that are both isomorphic to $D$ are isomorphic to each other, because inverses and composites of order isomorphisms are order isomorphisms.
 proves: logic.models.dense-orders
 parts:
 - id: idea

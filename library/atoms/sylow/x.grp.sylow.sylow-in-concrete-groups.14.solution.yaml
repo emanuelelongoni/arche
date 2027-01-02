@@ -77,6 +77,12 @@ requires:
 - atom: ring.divisors.matrices
   capability: apply
   reason: It supplies matrix addition and multiplication used to compute $i^2 = j^2 = -I$, $k = ij$, $k^2 = -I$ and $ji = -k$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Each non-identity element generates its subgroup of order $3$, so the four conjugates of $U$ share only $I$ and contain $4\cdot2=8$ elements of order $3$.
+- atom: x.grp.sylow.sylow-in-concrete-groups.10.solution
+  capability: apply
+  reason: Its part (c) shows that $-g$ has order $6$ whenever $g$ has order $3$, which gives eight further elements outside every Sylow $2$-subgroup.
 annotations:
   technique_note:
   - '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.count-elements-by-order]]; [[tech.compare-sizes-to-force-equality]]

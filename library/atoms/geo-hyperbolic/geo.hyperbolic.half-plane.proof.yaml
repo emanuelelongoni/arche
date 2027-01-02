@@ -30,6 +30,9 @@ requires:
 - atom: grp.homs.circle-models
   capability: read
   reason: Writing $a=\cos\alpha$ and $c=-b=\sin\alpha$ from $a^2+c^2=1$ uses the circle parametrisation of rotations.
+- atom: grp.linear.projective-line-coordinate-action
+  capability: apply
+  reason: Composing maps $z\mapsto\frac{az+b}{cz+d}$ multiplies their matrices, so the inverse matrix gives the inverse map.
 proves: geo.hyperbolic.half-plane
 parts:
 - id: idea

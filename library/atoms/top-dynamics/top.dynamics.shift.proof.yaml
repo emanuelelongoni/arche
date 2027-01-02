@@ -29,13 +29,22 @@ requires:
   reason: The definition of an infinite sum is needed to read $\pi(a)=\sum_{j\ge1}a_j2^{-j}$ and to estimate its tails.
 - atom: ana.series.ratio-root
   capability: apply
-  reason: Comparison with a geometric series gives convergence of the binary sum and the bound that two sequences agreeing at the first $m$ places have distance at most $2^{-m}$.
+  reason: Since the terms $a_j2^{-j}$ are at most $2^{-j}$, the root test gives that the series defining $\pi(a)$ converges.
 - atom: top.dynamics.doubling
   capability: apply
   reason: Part (c) uses that $D$ has only the fixed point $0$, while $\sigma$ has two fixed points.
 - atom: top.orbits.map-of-systems
   capability: read
   reason: Factor maps and conjugacy are the notions used when part (a) says $D$ is a factor and part (c) says the systems are not conjugate.
+- atom: ana.near.maps
+  capability: read
+  reason: The estimate for sequences that agree at the first $m$ places proves continuity of $\pi$ in the sense of distances.
+- atom: ana.series.ratio-root.proof
+  capability: apply
+  reason: The sum of the geometric series gives $\sum_{j>n}2^{-j}=2^{-n}$, the bound for tails and the exact threshold in part (b).
+- atom: prob.chance.endless.proof
+  capability: apply
+  reason: Its third step gives the binary digits of each number in $[0,1)$, so every point of the circle has a preimage under $\pi$.
 proves: top.dynamics.shift
 parts:
 - id: idea

@@ -27,8 +27,8 @@ requires:
   capability: read
   reason: The text explains that neither refined series is a composition series because the factor isomorphic to the integers is not simple.
 - atom: grp.foundations.subgroups-of-cyclic
-  capability: state
-  reason: Every term of a series of the integers is of the form $a\mathbb{Z}$, and $2\mathbb{Z}\cong\mathbb{Z}\cong3\mathbb{Z}$.
+  capability: apply
+  reason: Every subgroup of $\mathbb{Z}$ is cyclic, so every term of a series of $\mathbb{Z}$ is $a\mathbb{Z}$ for some $a\ge0$.
 - atom: grp.foundations.lattice-of-z-gcd-and-lcm
   capability: apply
   reason: It gives $a\mathbb{Z}+b\mathbb{Z}=gcd(a,b)\mathbb{Z}$ and $a\mathbb{Z}\cap b\mathbb{Z}=lcm(a,b)\mathbb{Z}$, hence the entries for $2$ and $3$.
@@ -41,3 +41,6 @@ requires:
 - atom: grp.homs.simple-abelian-iff-cyclic-prime-order
   capability: state
   reason: The infinite cyclic factor is not simple because a simple abelian group has prime order.
+- atom: grp.foundations.subgroups-of-infinite-cyclic
+  capability: apply
+  reason: It gives $a\mathbb{Z}\cong\mathbb{Z}$ for $a\ge1$, and that $a\mathbb{Z}\ge b\mathbb{Z}$ means that $a$ divides $b$.

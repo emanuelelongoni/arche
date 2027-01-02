@@ -52,6 +52,15 @@ requires:
 - atom: grp.permutations.conjugacy-is-cycle-type
   capability: apply
   reason: Conjugation keeps cycle type, which moves one $3$-cycle to every other and shows that $V_4$ is normal in $A_4$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: It shows that the identity and the three double transpositions form a subgroup $V_4$ contained in $A_4$.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The example also determines $S_n^{\mathrm{ab}}=S_n/A_n$ and $A_4^{\mathrm{ab}}$, the quotients by the derived subgroups found.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: $A_3$ and $A_4/V_4$ have order $3$, so they are cyclic and therefore abelian.
 relations:
 - relation: uses
   target: grp.permutations.sign

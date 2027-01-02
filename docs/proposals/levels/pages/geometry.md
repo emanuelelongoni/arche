@@ -23,6 +23,7 @@ The study of what everybody finds, wherever they put zero. Differences of points
    - *Afterwards the reader can* find balance points step by step, and prove that lines meet by doing it in several ways
    - *Afterwards the reader can* find the three weights of a point of the plane, and over the real numbers read its position from their signs
    - *Afterwards the reader can* recover the linear part of a map that respects averages
+   - *Needs* [What do columns, functions and sequences have in common?](linear.md#adding-scaling): The shifts of a plane are called a vector space, and the page does not say what a vector space, a linear map or a subspace is.
    - *Leads to* [When do three lines meet, and what if they are parallel?](#affine): Masses in the corners, used with other weights.
    - *Leads to* [When do two flat pieces of a space meet?](#affine): The non-empty sets that contain all averages of their points.
    - *Leads to* [How much of a map must one know to know all of it?](#affine): Averages as names of points, and a map known from three images.
@@ -827,11 +828,11 @@ Almost everything. The record of the steering wheel gives back the whole road, u
 1. **How is bending measured?** 3 atoms.
    - *Needs, traced:* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 2. **What does not change when a surface is bent?** 2 atoms.
-   - *Needs, traced:* [How is bending measured?](#inside-surface)
+   - *Needs, traced:* [How is one basis exchanged for another?](linear.md#dimension) · [How is bending measured?](#inside-surface)
 3. **What is a straight path, and when is it shortest?** 4 atoms.
-   - *Needs, traced:* [What takes the place of the slope?](analysis.md#best-linear) · [When does a law of change fix the future?](analysis.md#contraction) · [What does an invertible derivative give?](analysis.md#implicit) · [What does carrying a direction round a loop do to it?](#riemannian)
+   - *Needs, traced:* [What takes the place of the slope?](analysis.md#best-linear) · [When does a law of change fix the future?](analysis.md#contraction) · [What does the sign of a slope say?](analysis.md#derivative-first) · [What does an invertible derivative give?](analysis.md#implicit) · [What does carrying a direction round a loop do to it?](#riemannian)
 4. **What does the total curvature know?** 4 atoms.
-   - *Needs, traced:* [How often does a map cover a sphere?](topology.md#degree) · [What does a walk round a field know about its inside?](analysis.md#flux) · [How is bending measured?](#inside-surface)
+   - *Needs, traced:* [How often does a map cover a sphere?](topology.md#degree) · [How is one basis exchanged for another?](linear.md#dimension) · [What does a walk round a field know about its inside?](analysis.md#flux) · [How is bending measured?](#inside-surface)
 
 <a id="riemannian"></a>
 
@@ -853,7 +854,7 @@ Almost everything. The record of the steering wheel gives back the whole road, u
 ### What if there is more than one parallel?
 
 1. **What does the hyperbolic plane look like from inside?** 4 atoms.
-   - *Needs, traced:* [How does a number know that four points lie on a circle?](#circles) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
+   - *Needs, traced:* [How does a number know that four points lie on a circle?](#circles) · [Which groups are sharply transitive on triples?](groups.md#multiply) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
 2. **What do angles determine?** 4 atoms.
    - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [What does the hyperbolic plane look like from inside?](#hyperbolic) · [What are its motions?](#hyperbolic)
 3. **What are its motions?** 4 atoms.
@@ -985,7 +986,7 @@ In a space of dimension $n$, for at least $n+1$ sets, it is enough that any $n+1
 ### When must a convex body contain a lattice point?
 
 1. **What does volume force?** 6 atoms.
-   - *Needs, traced:* [What is length for a complicated set?](analysis.md#measure) · [What fits into a list?](logic.md#sizes)
+   - *Needs, traced:* [What does a determinant do to volume?](analysis.md#measure) · [What is length for a complicated set?](analysis.md#measure) · [What fits into a list?](logic.md#sizes)
 2. **What is a good basis of a lattice?** 3 atoms.
    - *Needs, traced:* [What are the integer matrices of determinant one made of?](groups.md#integer-matrices) · [What does volume force?](#lattice-points)
 3. **How many lattice points are there?** 7 atoms.
@@ -1084,7 +1085,7 @@ A solid with flat walls is given by its corners or by its walls. In space the nu
 2. **When does a frame stand still?** 4 atoms.
    - *Needs, traced:* [How does one check a factorisation in many variables without multiplying out?](rings.md#polynomials) · [How does the rank show without any choice?](linear.md#rank) · [Why is the row rank the column rank?](linear.md#rank) · [Must a pattern with two centres repeat?](groups.md#rotations)
 3. **Can a closed surface move?** 3 atoms.
-   - *Needs, traced:* [When does a frame stand still?](#cut-and-paste) · [Why does the count not depend on the cutting?](topology.md#euler) · [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [What is a face?](#polytopes)
+   - *Needs, traced:* [When can a function be undone?](analysis.md#continuity) · [When does a frame stand still?](#cut-and-paste) · [Why does the count not depend on the cutting?](topology.md#euler) · [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [What is a face?](#polytopes)
 
 <a id="isoperimetric"></a>
 
@@ -1127,9 +1128,9 @@ Shapes given by polynomials.
 2. **What do fibres and projections do?** 2 atoms.
    - *Needs, traced:* [What does one equation do?](rings.md#dimension-ring) · [What do invariants know about a point?](rings.md#integral) · [How many free coordinates has a set of solutions?](rings.md#nullstellensatz) · [What is a variety?](#varieties-dict)
 3. **What space do all the lines form?** 2 atoms.
-   - *Needs, traced:* [What does a linear map do to every volume?](linear.md#determinant) · [What does a determinant say where one cannot divide?](linear.md#determinant) · [Why are all volumes multiples of one?](linear.md#determinant) · [How does the rank show without any choice?](linear.md#rank)
+   - *Needs, traced:* [What does a matrix know about a map?](linear.md#basis) · [What does a linear map do to every volume?](linear.md#determinant) · [What does a determinant say where one cannot divide?](linear.md#determinant) · [Why are all volumes multiples of one?](linear.md#determinant) · [How does the rank show without any choice?](linear.md#rank) · [Why is the row rank the column rank?](linear.md#rank)
 4. **Why are there twenty-seven lines?** 4 atoms.
-   - *Needs, traced:* [How does one count a meeting point?](#bezout) · [How is a determinant computed cleverly?](linear.md#determinant) · [Do two polynomials share a root, if nobody can find the roots?](rings.md#polynomials) · [What does one root sign look like in the group?](fields.md#radicals)
+   - *Needs, traced:* [How does one count a meeting point?](#bezout) · [How is a determinant computed cleverly?](linear.md#determinant) · [What does a determinant say where one cannot divide?](linear.md#determinant) · [Do two polynomials share a root, if nobody can find the roots?](rings.md#polynomials) · [How does one check a factorisation in many variables without multiplying out?](rings.md#polynomials) · [What does one root sign look like in the group?](fields.md#radicals)
 5. **Which classical curves and surfaces should one know?** *(tangent)* 4 atoms.
    - *Needs, traced:* [Which curves can be drawn by a formula?](#cubic-group) · [How much of a matrix can be read off from lines?](groups.md#gl) · [How is a form made diagonal?](linear.md#quadratic) · [What is a variety?](#varieties-dict)
 

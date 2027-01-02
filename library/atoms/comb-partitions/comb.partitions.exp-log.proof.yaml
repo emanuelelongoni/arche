@@ -35,6 +35,12 @@ requires:
 - atom: comb.count.binomial-theorem
   capability: apply
   reason: The identity $\frac{(A+B)^n}{n!}=\sum_{i+j=n}\frac{A^i}{i!}\frac{B^j}{j!}$ follows from the binomial theorem.
+- atom: comb.partitions.series
+  capability: read
+  reason: It says when infinite sums and products of series converge, which the limits for infinite sums in the last step of part (b) use.
+- atom: comb.genfun.invertible
+  capability: apply
+  reason: The geometric series $\sum_{n\ge1}(-A)^{n-1}=\frac1{1+A}$ turns the derivative of $\log(1+A)$ into $\frac{A'}{1+A}$.
 proves: comb.partitions.exp-log
 parts:
 - id: idea

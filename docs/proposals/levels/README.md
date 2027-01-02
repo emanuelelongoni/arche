@@ -28,7 +28,7 @@ A designed inquiry has a `title` of a few words, an `answer`, and says what `bel
 | `question`, `answer` | The question as a reader would ask it, and the answer in a sentence or two. If the answer cannot be written, the reading is not designed yet |
 | `opening` | The example or picture that makes the question necessary |
 | `able` | What the reader can do afterwards, so that an exercise can test it |
-| `needs` | Readings that must come first, each with the reason |
+| `needs` | Readings that must come first, each with the reason. `{}` if there are none: a designed reading without the field fails `tools/requires.py` |
 | `helps` | Readings that make this one easier or richer, each with the reason. One can do without them |
 | `atoms` | The statements it shows, at most nine |
 | `shows` | The other atoms it shows: `terms`, `proofs` (chosen for teaching), `examples`, `refutes`, `compares` |

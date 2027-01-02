@@ -25,6 +25,9 @@ requires:
 - atom: comb.graphs.colouring
   capability: read
   reason: The induction produces a proper colouring with six colours, and at most five colours are forbidden for the removed vertex.
+- atom: comb.count.handshake
+  capability: apply
+  reason: The sum of the degrees is twice the number of edges, hence at most $2(3n-6)<6n$.
 proves: comb.chromatic.six
 parts:
 - id: idea

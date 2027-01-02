@@ -40,8 +40,11 @@ requires:
   capability: apply
   reason: The inner-product computation uses the adjoint $U_j^*$ and the trace.
 - atom: grp.extensions.elementary-trace-identities
+  capability: read
+  reason: The inner product $\langle B_j,B_k\rangle$ is half the trace of $U_j^*U_k$, that is, half the sum of its diagonal entries.
+- atom: lin.spectral.normal
   capability: apply
-  reason: The trace calculation uses that $U_j^*U_j=1$ and that the listed matrices have trace zero.
+  reason: An orthonormal basis of eigenvectors writes a mixed joint state as $\sum_lp_l\Psi_l\Psi_l^*$ with unit vectors $\Psi_l$.
 proves: ana.quantum.teleportation
 parts:
 - id: idea

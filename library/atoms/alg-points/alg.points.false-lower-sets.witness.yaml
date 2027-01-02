@@ -29,6 +29,9 @@ requires:
 - atom: grp.order.interval-and-down-set
   capability: read
   reason: Because $p,q,r$ are pairwise incomparable, every one of their subsets is a down-set.
+- atom: comb.order.birkhoff
+  capability: read
+  reason: It defines irreducible elements, so that $1=p\vee q$ is not one of them and only $p$, $q$ and $r$ remain.
 refutes: alg.points.false-lower-sets
 relations:
 - relation: illuminates

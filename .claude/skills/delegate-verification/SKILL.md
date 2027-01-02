@@ -41,7 +41,8 @@ The verifier's report is a claim, like any other agent's. Before you commit:
 1. `git status --short` shows only the files the brief allowed. Revert anything else and note it in the PR.
 2. Rerun the evidence yourself. The Sage script exits 0, its output equals the `output` in the JSON record, and its SHA-256 equals the recorded one. `cd lean && lake env lean <file>` exits 0, and the file has no `sorry` and no new axiom.
 3. Read the Lean statement against the prose: same hypotheses, same conclusion. Read each `scope` text: a finite replay must not be described as testing the general statement, and no recorded command may contain a home-directory path.
-4. Run the checks in AGENTS.md. Run a full `lake build` once the family is settled, since the verifier compiles only its own file.
+4. Compare what the certificate uses with the entry's `requires`. A result that the written argument uses too, and that the list lacks, is added ([library/requires/README.md](../../../library/requires/README.md)).
+5. Run the checks in AGENTS.md. Run a full `lake build` once the family is settled, since the verifier compiles only its own file.
 
 Then act on the report. For each defect it names in your atoms, fix it yourself or record why it is not one. Copy the proposed `lean:` block onto the statement atom once you agree with its scope. Commit atoms and evidence together, with a message that says an Opus 5.6 subagent produced the evidence.
 

@@ -53,3 +53,5 @@ This is about the first five. The state of the others is in the pull request tha
 - **A simulated beginner** read the pages on a screen. The pictures now follow the sentences where it was lost.
 - **The scenes** were tried in Chromium at 1280 and 390 pixels. Nobody has heard the sound.
 - **No independent review** has taken place.
+
+What a reader must bring also stands as a list in `library/requires/treatise/<name>.yaml`, from which recommendations are computed: [how to write it](../requires/README.md). `tools/check.py` fails without it.

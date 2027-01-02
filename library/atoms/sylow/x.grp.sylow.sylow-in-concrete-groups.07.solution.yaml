@@ -25,6 +25,9 @@ requires:
 - atom: grp.sylow.counting
   capability: apply
   reason: It supplies $n_p \equiv 1 \pmod p$, which line E applies to the number of Sylow subgroups found in A.
+- atom: grp.sylow.sylow-of-sp
+  capability: apply
+  reason: It gives the normaliser of a Sylow $p$-subgroup of $S_p$ the order $p(p-1)$, which shows that line G is false for $p\ge3$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

@@ -34,6 +34,12 @@ requires:
 - atom: ana.lebesgue.linear
   capability: apply
   reason: The comparison of $2^nV_n$ and $(R-2)^nV_n$ uses that dilating the unit ball multiplies its volume by the $n$-th power of the factor.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: The measure of a union is at most the sum of the measures, so the covering balls have at least the volume $(R-2)^nV_n$ together.
+- atom: ana.contract.compact
+  capability: apply
+  reason: Infinitely many points of a bounded ball have a convergent subsequence, so only finitely many with mutual distance at least $2$ lie in it.
 proves: geo.packing.greedy
 parts:
 - id: idea

@@ -32,8 +32,11 @@ requires:
   capability: apply
   reason: For different vertices $w$ the prepared values lie at different places in the independent lists, so the $k$ conditions are independent and their probabilities multiply.
 - atom: ana.measure.probability
+  capability: read
+  reason: It defines events, independence of infinitely many random variables and the mean as an integral, which the argument with the lists of independent values uses.
+- atom: ana.measure.monotone
   capability: apply
-  reason: It gives the probability space for the infinite lists of independent values, the expectation of a count, and the independence of functions of disjoint groups of variables.
+  reason: The number of trees that occur is an infinite sum of indicators, and monotone convergence makes its mean the sum of their probabilities.
 proves: comb.probabilistic.resampling
 parts:
 - id: idea

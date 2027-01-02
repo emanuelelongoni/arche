@@ -30,6 +30,12 @@ requires:
 - atom: ring.differentials.derivation
   capability: read
   reason: The condition that not all partial derivatives of $Q$ vanish at $p$ is used to see that the linear form $\ell$ is nonzero.
+- atom: geo.projective.line-and-curve.proof
+  capability: apply
+  reason: Its first step shows that a form in two variables is divisible by the linear form of each of its zeros, so $\ell$ divides $q$.
+- atom: lin.coords.between
+  capability: apply
+  reason: A vector spanning $p$ can be completed to a basis of $K^3$, which gives an invertible map taking $p$ to $(0:0:1)$.
 proves: geo.projective.conic-parametrised
 parts:
 - id: idea

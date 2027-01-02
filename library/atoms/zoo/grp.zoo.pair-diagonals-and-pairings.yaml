@@ -69,3 +69,12 @@ requires:
 - atom: grp.permutations.klein-four-in-s4
   capability: read
   reason: The kernel in Case 2 is the normal four-group $V$ of $S_4$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The elements that fix every object form the kernel of a homomorphism, which is why $V$ is normal in $S_4$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The action on the three splittings is onto $S_3$ with kernel $V$, so $S_4/V\cong S_3$.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: It turns each of the two actions into a homomorphism to the symmetric group of the set acted on.

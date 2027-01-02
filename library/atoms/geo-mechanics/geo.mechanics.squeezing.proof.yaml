@@ -32,6 +32,9 @@ requires:
 - atom: lin.nearest.cauchy-schwarz
   capability: apply
   reason: The crucial bound $1=|a^TJc|\le|a||c|$ is the Cauchy-Schwarz inequality.
+- atom: geo.mechanics.symplectic-determinant
+  capability: read
+  reason: It defines the matrix $J$ and the condition $A^TJA=J$ for a symplectic matrix, from which the first step starts.
 proves: geo.mechanics.squeezing
 parts:
 - id: idea

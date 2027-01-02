@@ -1495,8 +1495,9 @@ Surfaces, manifolds, knots and bundles.
 ### How does one prove that a knot cannot be undone?
 
 1. **What does colouring a diagram prove?** 3 atoms.
-   - *Needs, traced:* [What is the largest group that obeys given relations?](groups.md#presentations) · [What do two mirrors make?](groups.md#small-specimens)
+   - *Needs, traced:* [What can one still do when only remainders are kept?](numbers.md#division) · [What is the largest group that obeys given relations?](groups.md#presentations) · [When are two lists the same group?](groups.md#presentations) · [What do two mirrors make?](groups.md#small-specimens)
 2. **What does a polynomial attached to a knot detect?** 4 atoms.
+   - *Needs, traced:* [How many crossings must be changed?](#knots)
 3. **How many crossings must be changed?** *(tangent)* 5 atoms.
    - *Needs, traced:* [What does colouring a diagram prove?](#knots)
 4. **Why have the two presentations of the trefoil the same group?** *(bridge)* 3 atoms.

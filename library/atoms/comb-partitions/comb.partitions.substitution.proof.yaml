@@ -33,6 +33,9 @@ requires:
 - atom: ring.free.universal
   capability: apply
   reason: The universal property of the polynomial ring gives the homomorphism $R[X]\to R[\![X]\!]$ with $X\mapsto G$, so substitution of a polynomial $A$ into $G$ respects sums and products.
+- atom: comb.partitions.series
+  capability: apply
+  reason: A sum of series converges if their orders tend to infinity, so $\sum a_nG^n$ converges, since $a_nG^n$ has order at least $n$.
 proves: comb.partitions.substitution
 parts:
 - id: idea

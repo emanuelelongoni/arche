@@ -316,6 +316,9 @@ Whether a system of linear equations over a field has a solution, and what all s
    - *Afterwards the reader can* describe all solutions from the free columns of the reduced form
    - *Afterwards the reader can* count solutions over a finite field from the rank
    - *Afterwards the reader can* find the average number of solutions without solving anything
+   - *Needs* [Why are tables multiplied in this strange way?](#tables): A system is written as $Av=b$, and a step of the elimination multiplies both sides by a matrix that can be undone.
+   - *Helped by* [How is one basis exchanged for another?](#dimension): The number of free unknowns does not depend on the way of calculating, because it is the dimension of the space of solutions of $Av=0$.
+   - *Helped by* [What does equal dimension buy?](#dimension): The rank is the dimension of the image, and the page takes from there that the dimensions of kernel and image add up to the number of unknowns.
    - *Helped by* [What does a table of four numbers do to the plane?](#tables): Two equations with two unknowns ask which point a table carries to a given one.
    - *Helped by* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): Let $N$ be the set of solutions of $Ax=0$. If $Ax=b$ has a solution $u$, all its solutions together are the coset $u+N$. So the solution sets for all $b$ that are reached have the same size.
 2. **What prevents a system from being solvable?** **Exists:** `dev.lin.systems.obstruction.no-solution`. 1 atoms.
@@ -428,6 +431,8 @@ By how much a linear map multiplies volume, with a sign. In a space of dimension
    - *Afterwards the reader can* turn a parallelogram into a rectangle by slides and read off its area, with the sign
    - *Afterwards the reader can* derive the formula $ad-bc$ from stretching and sliding
    - *Afterwards the reader can* explain why a volume is defined by the value zero for equal vectors and not by the change of sign
+   - *Needs* [What do columns, functions and sequences have in common?](#adding-scaling): The area is a map on pairs of vectors from a vector space over any field, and the page asks whether it is linear in each of them.
+   - *Needs* [When does a family give every vector exactly one name?](#basis): The formula $ad-bc$ is calculated from the coordinates of two vectors in a basis, and the area is zero exactly if the two vectors are dependent.
    - *Helped by* [What does a table of four numbers do to the plane?](#tables): The number $ad-bc$ is the factor by which a table multiplies areas in the plane.
    - *Helped by* [How many solutions does a system of linear equations have?](#elimination): Slides and exchanges are the steps of elimination.
    - *Leads to* [What does a determinant do to volume?](analysis.md#measure): There the area of a set in the plane is defined by covering it with boxes, and the theorem that a linear map multiplies it by the size of the determinant joins the two meanings.
@@ -731,7 +736,7 @@ In finite dimension, exactly when every polynomial in the one has the same rank 
 ### When can several operators be made simple at once?
 
 1. **What do commuting operators share?** 4 atoms.
-   - *Needs, traced:* [How much must two subspaces share?](#dimension) · [What does a kept subspace look like in the matrix?](#invariant) · [Which lines does a map keep?](#invariant) · [Which triangles can be reached?](#invariant) · [What is the adjoint of an operator?](#spectral) · [Which complex operators have an orthonormal basis of eigenvectors?](#spectral) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
+   - *Needs, traced:* [How much must two subspaces share?](#dimension) · [What does a kept subspace look like in the matrix?](#invariant) · [Which lines does a map keep?](#invariant) · [Which triangles can be reached?](#invariant) · [Why does unique factorisation survive one more variable?](rings.md#polynomials) · [What is the adjoint of an operator?](#spectral) · [Which complex operators have an orthonormal basis of eigenvectors?](#spectral) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 2. **How large can a commuting family be?** *(tangent)* 2 atoms.
    - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [Can more numbers make two matrices similar?](#canonical) · [What does a subspace become among the measurements?](#dual) · [What do commuting operators share?](#several)
 
@@ -1039,7 +1044,7 @@ It makes an ellipsoid of it, which may be flat. There are perpendicular directio
 ### How far can eigenvalues move when a matrix moves?
 
 1. **How does an extremal principle find an eigenvalue?** 4 atoms.
-   - *Needs, traced:* [Which operators are almost finite?](analysis.md#compact-operators) · [How much must two subspaces share?](#dimension) · [Which complex operators have an orthonormal basis of eigenvectors?](#spectral) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
+   - *Needs, traced:* [Which operators are almost finite?](analysis.md#compact-operators) · [How much must two subspaces share?](#dimension) · [How is the shadow of a vector computed?](#nearest) · [Which complex operators have an orthonormal basis of eigenvectors?](#spectral) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 2. **Which diagonals can a symmetric matrix have?** 3 atoms.
    - *Needs, traced:* [What does convexity give for nothing?](analysis.md#inequalities-ana)
 3. **Where must the eigenvalues lie?** 4 atoms.

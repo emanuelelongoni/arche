@@ -34,6 +34,9 @@ requires:
 - atom: ana.cont.intermediate
   capability: apply
   reason: In each interval where $p_{n+1}$ changes sign, the intermediate value theorem supplies a zero.
+- atom: lin.rail.next
+  capability: apply
+  reason: Orthogonalising $1,x,x^2,\ldots$ step by step gives the polynomials $p_n$, which span the same spaces as the monomials.
 proves: ana.orthogonal.recurrence
 parts:
 - id: idea

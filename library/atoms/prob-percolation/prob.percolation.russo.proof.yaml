@@ -31,6 +31,12 @@ requires:
 - atom: ana.linearise.chain
   capability: apply
   reason: The derivative along $p_1=\cdots=p_n=p$ is the sum of the partial derivatives by the multivariable chain rule.
+- atom: prob.percolation.harris
+  capability: read
+  reason: It defines increasing events, and this property of $A$ gives $A^-\subseteq A^+$.
+- atom: ana.linearise.partials
+  capability: apply
+  reason: Continuous partial derivatives give $Df(a)h=\sum_ih_i\,\partial_if(a)$, so the derivative along the diagonal is their sum.
 proves: prob.percolation.russo
 parts:
 - id: idea

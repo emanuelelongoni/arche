@@ -35,6 +35,9 @@ requires:
 - atom: ring.content.criteria
   capability: apply
   reason: Since the factors $x_i-x_j$ are prime and none is a multiple of another, their product $\Delta$ divides $h$.
+- atom: fld.symm.elementary
+  capability: read
+  reason: It says what permuting the variables does to a polynomial and when a polynomial is symmetric, as tested for $b$.
 proves: ring.invariants.alternating
 parts:
 - id: idea

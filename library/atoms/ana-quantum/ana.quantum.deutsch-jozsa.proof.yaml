@@ -25,6 +25,12 @@ requires:
 - atom: lin.spectral.orthonormal-basis
   capability: read
   reason: The operator $W$ is defined on the orthonormal basis $e_x$, and coefficients in that basis are used.
+- atom: lin.spectral.isometry
+  capability: apply
+  reason: As $W$ maps the orthonormal basis $(e_x)$ to an orthonormal basis, it preserves inner products.
+- atom: comb.boolean.expansion.proof
+  capability: apply
+  reason: Its first step, changing one sign, shows that $\sum_y(-1)^{(x+x')\cdot y}=0$ for $x\ne x'$.
 proves: ana.quantum.deutsch-jozsa
 parts:
 - id: idea

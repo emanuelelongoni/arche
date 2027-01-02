@@ -68,10 +68,10 @@ requires:
   reason: One column of the table gives the order statistics of each group.
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
-  reason: It gives the $\varphi(d)$ elements of order $d$ used for the cyclic rows.
+  reason: $C_n$ has exactly one subgroup of each order $d$ dividing $n$, and it is cyclic, so its generators are the elements of order $d$.
 - atom: grp.products.direct-product
-  capability: apply
-  reason: The order of a pair $(g, h)$ is computed as a least common multiple to fill the rows of the products.
+  capability: read
+  reason: The rows for $C_4\times C_2$, $C_2^3$, $C_3\times C_3$ and $C_6\times C_2$ are about groups of tuples multiplied coordinate by coordinate.
 - atom: grp.zoo.dn
   capability: read
   reason: The rows for $D_n$ are computed from its rotations and reflections.
@@ -87,3 +87,15 @@ requires:
 - atom: grp.free.presentation
   capability: read
   reason: Each non-abelian group in the list is also given by a presentation on two generators.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order of $(g,h)$ is the least common multiple of the orders of $g$ and $h$, which fills the rows of direct products.
+- atom: grp.zoo.s3-realisations
+  capability: apply
+  reason: It identifies $S_3$ with $D_3$, so the row for $S_3$ comes from the computation for dihedral groups.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It lists the rotations $r^k$ and reflections $r^ks$ and gives $srs^{-1}=r^{-1}$, from which orders and classes are computed.
+- atom: grp.foundations.elements-of-order-d-in-cyclic-count
+  capability: apply
+  reason: It gives the $\varphi(d)$ elements of order $d$ in $C_n$ for each divisor $d$ of $n$, which fills the cyclic rows.

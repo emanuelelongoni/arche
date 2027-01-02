@@ -30,6 +30,9 @@ requires:
 - atom: grp.order.finite-poset-has-maximal
   capability: apply
   reason: The induction starts by choosing a maximal element $a$ of the finite partially ordered set $P$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Different elements of an antichain with $k$ elements lie in different chains, so this injective map to the $k$ chains $C_i$ reaches every chain.
 proves: comb.order.dilworth
 parts:
 - id: idea

@@ -51,3 +51,9 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: It shows that $P\cap Q$ is trivial from the coprime orders and that the image order $p$ forces $p$ to divide $q-1$.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: It turns the subgroups $Q$ and $P$ into an isomorphism $G\cong C_q\rtimes C_p$, with $P$ acting on $Q$ by conjugation.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: The image of $C_p$ in $\operatorname{Aut}(C_q)$ has order dividing $p$, so a nontrivial action has an image of order exactly $p$.

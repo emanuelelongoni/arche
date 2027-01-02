@@ -29,6 +29,9 @@ requires:
 - atom: lin.exterior.multiplicative
   capability: apply
   reason: The identities $C_{i+j}=\sum_k B_{ik}B_{jk}$ exhibit the Catalan matrices as $BB^{\mathsf T}$ and $B'B'^{\mathsf T}$, whose determinants multiply.
+- atom: comb.count.catalan
+  capability: apply
+  reason: Read as steps up and down, the balanced bracket sequences are the Dyck paths, so $C_{i+j}$ counts the Dyck paths with $2i+2j$ steps.
 proves: comb.paths.hankel
 parts:
 - id: idea

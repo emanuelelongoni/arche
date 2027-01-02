@@ -22,6 +22,12 @@ requires:
 - atom: top.simplicial.complex
   capability: apply
   reason: The proof compares chain groups of the cone and of its boundary and uses the boundary formula for simplices.
+- atom: mod.free.extension
+  capability: apply
+  reason: The map $h$ is fixed by its values on one orientation of each simplex, because these symbols form a basis of $C_n$.
+- atom: mod.sequences.complex
+  capability: read
+  reason: Homology vanishes when every cycle is a boundary, and in degree $m-1$ of $\partial\Delta^m$ it is the whole kernel of $\partial$.
 proves: top.simplicial.cone
 parts:
 - id: idea

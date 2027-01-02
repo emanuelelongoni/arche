@@ -19,6 +19,9 @@ requires:
 - atom: mod.balance.linear
   capability: apply
   reason: The proof forms the submodules $\ker f^n$, uses that powers of a linear map are linear and that $f^n(y)=0$ means $y\in\ker f^n$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Step 2 shows that only $0$ is sent to $0$, and this makes $f$ injective.
 proves: ring.climb.surjective
 parts:
 - id: argument

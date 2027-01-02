@@ -80,6 +80,12 @@ requires:
 - atom: comb.tally.rules
   capability: apply
   reason: Counting the choices of $c$ and $d$, and the possible images of $\alpha$ and $\beta$, gives $|A|=q(q-1)$ and at most $(q-1)q$ automorphisms.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Since $G$ is normal in $A$, conjugation by elements of $A$ gives a homomorphism $\kappa\colon A\to\mathrm{Aut}(G)$ whose kernel is the centraliser of $G$ in $A$.
+- atom: grp.products.affine-group
+  capability: apply
+  reason: It gives the composition and inverse formulas for all $f_{c,d}\in A$, used to compute $g\alpha^rg^{-1}$, and the order $|A|=q(q-1)$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]] in Steps 1 and 2; [[tech.pin-down-a-map-by-generator-images]]

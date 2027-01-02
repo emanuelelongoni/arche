@@ -40,6 +40,9 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: It turns the index $120$ into the normaliser order $5040 / 120 = 42$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: It gives $|S_7|=7!=5040=7\cdot720$, so $7$ divides the order exactly once and the normaliser has order $5040/120=42$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

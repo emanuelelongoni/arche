@@ -24,6 +24,9 @@ requires:
 - atom: top.sheaves.sheaf
   capability: apply
   reason: The proof uses the sheaf uniqueness and gluing axioms whenever local equalities on a neighbourhood cover are turned into global sections.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Injectivity of $\varphi_x$ and of $F(U)\to G(U)$ is tested only on elements with image $0$.
 proves: top.sheaves.stalks
 parts:
 - id: idea

@@ -36,6 +36,9 @@ requires:
 - atom: grp.permutations.order-from-cycle-type
   capability: apply
   reason: The orders $2$, $3$ and $5$ are read from the cycle types of these permutations.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: Each relator gives a linear equation by its exponent sums, so vectors spanning $\mathbb{Z}^2$ leave only the trivial homomorphism to an abelian group.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B35.lean
   declaration: Arche.Lessons.Sol.L8.B35.trivial_abelianisation

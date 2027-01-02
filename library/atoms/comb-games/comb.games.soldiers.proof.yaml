@@ -35,6 +35,9 @@ requires:
 - atom: ana.series.ratio-root
   capability: apply
   reason: Because $0<w<1$, the ratio test justifies the convergence of the geometric series over the points below the line.
+- atom: ana.series.ratio-root.proof
+  capability: apply
+  reason: Its sum of the geometric series gives $\sum_{k\ge5}w^k=\frac{w^5}{1-w}$ and $1+2\sum_{x\ge1}w^x=\frac{1+w}{1-w}$.
 proves: comb.games.soldiers
 parts:
 - id: idea

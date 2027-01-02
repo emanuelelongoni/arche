@@ -34,6 +34,9 @@ requires:
 - atom: top.dyadic.floor
   capability: apply
   reason: The integer choices $d=\lceil\sqrt{\ln N}\rceil$ and $m$ equal to the integer part of $\frac12N^{1/d}$ rely on the floor inequality.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: The $m^d$ points of $X$ are distributed over at most $dm^2$ values of $\sum x_i^2$, so some value belongs to at least $\frac{m^{d-2}}d$ points.
 proves: nt.additive.behrend
 parts:
 - id: idea

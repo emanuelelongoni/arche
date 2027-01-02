@@ -57,3 +57,9 @@ requires:
 - atom: grp.zoo.a4-derived-subgroup-and-quotient
   capability: apply
   reason: The bullet for $A_4$ uses the stated quotient $A_4^{\mathrm{ab}} \cong C_3$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: A homomorphism preserves powers, so the image $x$ of $u$ must satisfy $x^k=e$ because $u^k=e$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: After division by $\gcd(k,m)$ it turns $m\mid tk$ into the condition that $m/\gcd(k,m)$ divides $t$.

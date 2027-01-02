@@ -32,6 +32,18 @@ requires:
 - atom: grp.order.finite-injective-iff-surjective
   capability: apply
   reason: The step from injectivity and equal finite sizes to surjectivity uses the theorem that an injective map between finite sets of the same size is onto.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It defines $S_3$ as the permutations of three objects and composes them right to left, as the check $(2\,3)(1\,3)=(1\,2\,3)$ does.
+- atom: grp.linear.pair-gl2-f2-and-gl2-f3
+  capability: read
+  reason: Its table fixes the numbering $v_1,v_2,v_3$ and the names $u,l,s,r,r'$ of the matrices whose permutations the example lists.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The target of $\rho$ is $S_3$, the group of the six permutations of $1,2,3$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Only $g=I$ gives the identity permutation, and a homomorphism with trivial kernel is injective.
 relations:
 - relation: illuminates
   target: grp.zoo.s3

@@ -46,3 +46,9 @@ requires:
 - atom: grp.actions.cauchy
   capability: apply
   reason: A prime $p$ divides the finite order $|M|$, so Cauchy gives an element of order $p$ and hence a non-identity element of $\Omega$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: An automorphism $\alpha$ of $M$ satisfies $\alpha(x)^p=\alpha(x^p)$, so it maps $\Omega$ into itself.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: In the abelian group $M$ it gives $(xy)^p=x^py^p$, which makes $\Omega$ closed under products.

@@ -24,6 +24,9 @@ requires:
 - atom: comb.graphs.graph
   capability: read
   reason: The proof sums $p_xp_y$ over the edges $xy$ and speaks of the neighbours of a vertex, so it uses the graph notions of edge and neighbour.
+- atom: ana.ineq.amgm-two
+  capability: apply
+  reason: For two remaining weights $t$ and $1-t$ with the sum $1$ it gives $t(1-t)\le\frac14$.
 proves: comb.graphs.mantel
 parts:
 - id: idea

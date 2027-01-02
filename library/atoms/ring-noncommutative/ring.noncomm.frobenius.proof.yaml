@@ -46,6 +46,12 @@ requires:
 - atom: lin.channels.closed
   capability: apply
   reason: For $x\in D_+$ the ring $\mathbb C[x]$ is a finite extension field of $\mathbb C$, and algebraic closedness of $\mathbb C$ forces $x\in\mathbb C$.
+- atom: fld.extensions.finite
+  capability: apply
+  reason: An element of a finite extension is algebraic, so $x\in D_+$ is a root of a polynomial over $\mathbb C$.
+- atom: ring.noncomm.simple-module
+  capability: read
+  reason: It defines division rings, in which nonzero elements have inverses, and algebras, in which real scalars commute with everything.
 proves: ring.noncomm.frobenius
 parts:
 - id: idea

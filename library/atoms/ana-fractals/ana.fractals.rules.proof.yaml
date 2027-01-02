@@ -34,13 +34,22 @@ requires:
   reason: Choosing coverings whose sums exceed the truncated Hausdorff measure by prescribed small amounts uses the infimum property of that measure.
 - atom: ana.measure.space
   capability: read
-  reason: The comparison with the volume of a ball uses monotonicity and subadditivity of the measure for coverings by the sets $U_i$.
+  reason: Volume is used as a measure on $\mathbb R^d$, whose values on a ball and on the balls covering it are compared.
 - atom: ana.lebesgue.existence
   capability: apply
   reason: The volume of a cube and the comparison between the volume of a ball and the volumes of balls covering it rely on Lebesgue measure having the stated box volumes.
 - atom: ana.lebesgue.linear
   capability: apply
   reason: The formula for the volume of a ball of radius $|U_i|$ as a constant times $|U_i|^d$ uses that scaling space multiplies volume by the scale raised to the power $d$.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: In part (e) the volume of the ball is at most the sum of the volumes of the balls that cover it.
+- atom: ana.series.ratio-root.proof
+  capability: apply
+  reason: The errors $\varepsilon2^{-j}$ of the chosen coverings form a geometric series with the sum $\varepsilon$.
+- atom: set.size.countable-union
+  capability: apply
+  reason: Countably many coverings, each by countably many sets, together give one covering of $\bigcup E_j$ by countably many sets.
 proves: ana.fractals.rules
 parts:
 - id: idea

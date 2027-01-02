@@ -131,3 +131,14 @@ for n, (x, y) in places.items():
     s = ", ".join(str(d) for d in range(1, n + 1) if n % d == 0)
     parts += [box(x - half[n] - 5, y - 13, 2 * half[n] + 10, 26, "l"), T(x, y + 5, s)]
 write("divisors", 176, parts)
+
+# The texts that two letters can write. Each letter leads up, delete leads back down.
+places = {"": (128, 166), "a": (68, 104), "b": (188, 104), "aa": (32, 40), "ab": (100, 40), "ba": (156, 40), "bb": (224, 40)}
+parts = [line("h", (x, 24), (x + s * 9, 8)) for w, (x, _) in places.items() if len(w) == 2 for s in (-1, 1)]
+for w, (x, y) in places.items():
+    if w:
+        u, v = places[w[:-1]]
+        out = -1 if w[-1] == "a" else 1
+        parts += [arrow((u, v), (x, y), gap=15), bow((x, y), (u, v), 18 * out, gap=15, c="x"), T((u + x) / 2 - 9 * out, (v + y) / 2 + 2, it(w[-1]), size=13)]
+    parts.append(T(x, y + 5, it(w)) if w else T(x, y + 5, "empty", size=13))
+write("texts", 178, parts)

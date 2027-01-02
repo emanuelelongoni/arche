@@ -327,6 +327,25 @@ Was it luck that the two laws were enough here? Perhaps there is some other equa
 
 So for equations one may think of elements in every category, even where there are none. And whoever doubts an equation need not look further than sets for a counterexample. Does $l \circ f = 1$ force $f \circ l = 1$? No, for $3.7$ is rounded down to $3$.
 
+**The delete key.** Would finite sets be enough too? Take a keyboard with the letters $a$ and $b$ and a delete key $d$. [Its states are the texts on the screen][^texts], of any length. A letter adds itself at the end. Delete takes the last letter away, and does nothing if there is none. So $d \circ a = 1$ and $d \circ b = 1$: each letter can be taken back at once. But first delete and then $a$ turns $bb$ into $ba$.
+
+[^texts]: ![texts]
+  Each letter leads up to a longer text. Delete, in red, leads back down.
+
+A real telephone has room for only so much.
+
+:::pause
+Is there a lamp with only finitely many states that has such buttons, with $d \circ a = 1$ and $d \circ b = 1$, where $a$ and $b$ do different things?
+:::
+
+There is none. The button $a$ leads from different states to different states, since $d$ brings each of them back. If there are only finitely many, then $a$ leads to every state. So each state is $a(x)$ for some $x$, and there delete leads to $x$, and then $a$ leads back. This means that $a \circ d = 1$ as well, and now the brackets do the rest:
+
+$$b = (a \circ d) \circ b = a \circ (d \circ b) = a .$$
+
+*If the memory is finite and delete takes back every letter in every state, then all letters do the same.* So with a finite memory and two different letters there is always a state in which delete does not take back what was typed. Suppose that there is room for a hundred letters. When it is full, the next letter does not appear, and delete then takes away an older one.
+
+So finite sets are not enough. For maps of a finite set to itself, $d \circ a = 1$ and $d \circ b = 1$ force $a = b$. The laws do not, and to see it one needs an infinite set.
+
 :::pause no
 Between two sets there is always a map, at least in one of the two directions. Is there always an arrow, in at least one direction, between two objects of a category?
 +++
@@ -351,7 +370,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To see that the laws hold, look for something that the arrows move: composites one after the other, identities not at all, and different arrows from $A$ to $B$ differently. For sets with structure, check only that identities and composites are allowed.
 - An order says whether one gets from $A$ to $B$. A category says in which ways, and which ways are the same.
 - How arrows are composed is part of a category. The list of arrows need not decide it.
-- What equations between composites force for all sets and maps, they force in every category. That an arrow exists is another matter.
+- What equations between composites force for all sets and maps, they force in every category. Finite sets are not enough for this. That an arrow exists is another matter.
 :::
 
 ## Problems
